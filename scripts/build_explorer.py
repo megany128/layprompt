@@ -23,13 +23,15 @@ def why(check, info):
     if isinstance(v, list): return "; ".join(str(x) for x in v)[:200]
     return str(v)[:200] if v else ""
 docs = ROOT / "docs"; res = ROOT / "results"
-for d in (docs / "p", res): shutil.rmtree(d, ignore_errors=True)
-(docs / "p").mkdir(parents=True); res.mkdir()
+shutil.rmtree(docs / "p", ignore_errors=True); (docs / "p").mkdir(parents=True); res.mkdir(exist_ok=True)
+for d in res.iterdir():
+    if d.is_dir(): shutil.rmtree(d)   # per-run folders are rebuilt; files such as parity.json are kept
 pages, runs = {}, {}
 for sc in sorted(G.glob("*/*/score.json")):
     arm, model = sc.parts[-3], sc.parts[-2]; key = f"{arm}/{model}"
     out = res / arm / model; out.mkdir(parents=True); shutil.copy(sc, out / "score.json"); shutil.copy(sc.parent / "rewards.jsonl", out / "rewards.jsonl")
-    s = json.loads(sc.read_text()); runs[key] = {k: round(v, 4) for k, v in s.items() if isinstance(v, (int, float)) and not k.startswith("x_")}
+    if arm not in ("plain", "savvy"): continue   # the explorer shows the benchmark and its paired arm; control runs are in results/ only
+    s = json.loads(sc.read_text()); runs[key] = {k: round(v, 4) for k, v in s.items() if isinstance(v, (int, float)) and not k.startswith("x_") and k != "pale_share"}
     for f in sorted(sc.parent.glob("*/reward.json")):
         task = f.parts[-2]; r = json.loads(f.read_text()); dt = f.parent / "reward.detail.json"; d = json.loads(dt.read_text()) if dt.exists() else {"info": {}}
         (docs / "p" / arm / model).mkdir(parents=True, exist_ok=True); shutil.copy(f.parent / "index.html", docs / "p" / arm / model / f"{task}.html")
@@ -45,7 +47,9 @@ for m in sorted({k.split("/")[1] for k in runs}):
     gaps[m] = {"plain": round(sum(pages[f"plain/{m}/{t}"]["s"] for t in both) / len(both), 4), "savvy": round(sum(pages[f"savvy/{m}/{t}"]["s"] for t in both) / len(both), 4), "gap": round(sum(d) / len(d), 4), "lo": round(bs[250], 4), "hi": round(bs[9750], 4), "n": len(both)}
 (res / "gaps.json").write_text(json.dumps(gaps, indent=1))
 (res / "summary.json").write_text(json.dumps(runs, indent=1))
-data = {"tag": tag, "names": NAMES, "runs": runs, "pages": pages, "gaps": gaps, "checks": {c["id"]: [c["category"], c["what"], c["basis"]] for c in checks},
+import os
+example = os.environ.get("PLAIN_ASK_EXAMPLE", "kimi-k3/07b-tea-house")   # the pair the explorer opens on; any other can be picked there
+data = {"tag": tag, "example": example, "names": NAMES, "runs": runs, "pages": pages, "gaps": gaps, "checks": {c["id"]: [c["category"], c["what"], c["basis"]] for c in checks},
         "tasks": [{"id": b["id"], "name": b["name"], "plain": b["plain"] + " " + b["need"]} for b in biz]}
 (docs / "data.js").write_text("window.PA = " + json.dumps(data) + ";\n")
 (docs / "index.html").write_text((ROOT / "scripts/explorer.html").read_text())

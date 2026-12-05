@@ -75,9 +75,9 @@ const __overflow = () => document.documentElement.scrollWidth > document.documen
 const __visibleChars = () => { const areas = [...document.forms].map((f) => (f.parentElement && !f.parentElement.matches('main, body, section, article, header, footer') ? f.parentElement : f)); let n = 0;
   for (const [el, own] of __textEls()) { if (!__vis(el) || __opacity(el) < 0.15 || areas.some((w) => w.contains(el))) continue; const r = el.getBoundingClientRect(); if (r.right < 0 || r.left > document.documentElement.clientWidth) continue; n += own.reduce((a, t) => a + t.nodeValue.trim().length, 0); } return n; };
 const __moving = async (gap, textChars) => { const a = []; let i = 0; for (const e of document.body.querySelectorAll('*')) { if (i++ > 5000) break; const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2 || r.bottom < 0 || r.top > innerHeight) continue; a.push([e, r.x, r.y, r.width, r.height]); }
-  const moved = new Set(); for (let k = 0; k < 5; k++) { await new Promise((r) => setTimeout(r, gap / 5 + k * 17)); for (const [e, x, y, w, h] of a) { const r = e.getBoundingClientRect(); if (Math.abs(r.x - x) > 1 || Math.abs(r.y - y) > 1 || Math.abs(r.width - w) > 1 || Math.abs(r.height - h) > 1) moved.add(e); } }
-  if (!textChars) return moved.size;   // with textChars: how much text is on the move (characters in the moving elements' own text)
-  let n = 0; for (const e of moved) for (const t of e.childNodes) if (t.nodeType === 3) n += t.nodeValue.trim().length; return n; };
+  const moved = new Set(), far = new Set(); for (let k = 0; k < 5; k++) { await new Promise((r) => setTimeout(r, gap / 5 + k * 17)); for (const [e, x, y, w, h] of a) { const r = e.getBoundingClientRect(); if (Math.abs(r.x - x) > 1 || Math.abs(r.y - y) > 1 || Math.abs(r.width - w) > 1 || Math.abs(r.height - h) > 1) moved.add(e); if (Math.abs(r.x - x) >= 8 || Math.abs(r.y - y) >= 8) far.add(e); } }
+  if (!textChars) return moved.size;   // with textChars: how much text is travelling (8px or more in under a second, i.e. a ticker and not a slow decorative drift)
+  let n = 0; for (const e of far) for (const t of e.childNodes) if (t.nodeType === 3) n += t.nodeValue.trim().length; return n; };
 `;
 const ev = (page, fn, arg) => page.evaluate(`(async () => { ${HELPERS}; return (${fn.toString()})(${JSON.stringify(arg ?? null)}); })()`);
 

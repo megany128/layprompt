@@ -35,13 +35,47 @@ if any(a == "savvy" for a, _ in R):
         if not d: continue
         lo, hi = ci(d); g = sum(d) / len(d); mark = " *" if lo > 0 or hi < 0 else ""
         out += f"| {name(m)} | {sum(p[t].get('reward', 0) for t in both) / len(both):.2f} | {sum(s[t].get('reward', 0) for t in both) / len(both):.2f} | {g:+.2f}{mark} | {lo:+.2f} to {hi:+.2f} | {S[('plain', m)].get('defects', float('nan')):.1f} to {S[('savvy', m)].get('defects', float('nan')):.1f} |\n"
-if any(a == "designer" for a, _ in R):
-    out += "\n### What taste words buy: plain against a designer brief\n\nRange is how different a model's pages for unrelated businesses are from one another (0 = one template, 1 = as varied as designer-briefed pages). Pale pages are light, low-colour pages.\n\n"
-    out += "| Model | Craft, plain | Craft, designer | Range, plain | Range, designer | Pale pages, plain | Pale pages, designer |\n| --- | --- | --- | --- | --- | --- | --- |\n"
+if any(a == "savvy2" for a, _ in R):
+    out += "\n### Robustness: the savvy ask in different words\n\nTo check that the gap does not hang on one wording, three models were run again with a second sentence that shares none of its key words: \"Also, I want everyone to be able to use it, including on a phone, so please check your work carefully for anything that doesn't work.\"\n\n"
+    out += "| Model | Plain | Savvy (first wording) | Savvy (second wording) | Gap, second wording | 95% interval |\n| --- | --- | --- | --- | --- | --- |\n"
     for m in models:
-        if ("designer", m) not in S: continue
-        a, b = S[("plain", m)], S[("designer", m)]
-        out += f"| {name(m)} | {a['reward']:.2f} | {b['reward']:.2f} | {a.get('range', float('nan')):.2f} | {b.get('range', float('nan')):.2f} | {a.get('pale_share', 0) * 100:.0f}% | {b.get('pale_share', 0) * 100:.0f}% |\n"
+        if ("savvy2", m) not in R: continue
+        p, s2 = R[("plain", m)], R[("savvy2", m)]; both = sorted(set(p) & set(s2)); d = [s2[t].get("reward", 0) - p[t].get("reward", 0) for t in both]
+        if len(d) < 12: continue
+        lo, hi = ci(d); mark = " *" if lo > 0 or hi < 0 else ""
+        out += f"| {name(m)} | {S[('plain', m)]['reward']:.2f} | {S[('savvy', m)]['reward']:.2f} | {sum(s2[t].get('reward', 0) for t in both) / len(both):.2f} | {sum(d) / len(d):+.2f}{mark} | {lo:+.2f} to {hi:+.2f} |\n"
+trust = "- **Reference solution.** On Valkyrie the reference page scores 100% on all 24 frozen tasks.\n"
+pf = ROOT / "results/parity.json"
+if pf.exists():
+    j = json.loads(pf.read_text())
+    trust += f"- **Sandbox against laptop.** {j['pages']} pages graded inside the Modal sandbox on Valkyrie and again on a laptop with the same `grade.mjs`: mean score {j['mean_hosted']:.3f} against {j['mean_local']:.3f}, {j['check_results'] - j['check_results_that_differ']} of {j['check_results']} individual check results identical, largest difference on one page {j['max_abs_difference']:.2f}. The differences are concentrated in the layout stress checks (320px, one long word, wider text spacing), which we attribute to the different fonts installed in the Linux sandbox and on a Mac; we did not verify that cause. The sandbox is the stricter of the two.\n"
+vf = ROOT / "validation/result.json"
+if vf.exists():
+    j = json.loads(vf.read_text())
+    trust += f"- **Blind picks.** One person compared {j['pairs']} pairs of pages for the same business without seeing scores or model names and picked the better-built page. Where they had a preference ({j['decided']} pairs), the code score agreed on {j['agree']}.\n"
+if trust: out += "\n### Checks on the grader\n\n" + trust
+out += "\n### Looks: what asking does to variety\n\nRange is how different a model's pages for unrelated businesses are from one another, from a design fingerprint (colour, lightness, type size and weight, corner radius, density, heading style). 0 is one template for every business. It is reported next to craft and never mixed into it.\n\n"
+out += "| Model | Range, plain | Range, savvy |\n| --- | --- | --- |\n"
+f2 = lambda d, k: f"{d[k]:.2f}" if d and k in d else "·"
+for m in models: out += f"| {name(m)} | {f2(S[('plain', m)], 'range')} | {f2(S.get(('savvy', m)), 'range')} |\n"
+ctl = [(S[("plain", m)]["reward"], S[("designer", m)]["reward"]) for m in models if len(R.get(("designer", m), {})) >= 20]
+if ctl:
+    up = sum(1 for a, b in ctl if b > a + 0.005)
+    out += f"\n### Control: is the gap only a longer prompt?\n\n{len(ctl)} models were also given a designer-written brief for each business, several times longer and more specific than the savvy ask, with audience, tone and visual direction but no request for care. Mean craft was {sum(a for a, b in ctl) / len(ctl):.2f} on the plain ask and {sum(b for a, b in ctl) / len(ctl):.2f} on the designer brief; it rose for {up} of {len(ctl)} models. Saying more does not buy craft. Asking for care does. (Scores for these runs are in `results/designer/`.)\n"
+def clean(arm): return sum(1 for (a, m), p in R.items() if a == arm for r in p.values() if r.get("built") and all(v == 1 for k, v in r.items() if k.startswith("c_")))
+def total(arm): return sum(len(p) for (a, m), p in R.items() if a == arm)
+pl = [S[("plain", m)] for m in models]; head = "**In short.** "
+head += f"{len(models)} models each built 24 small-business websites from a plain request. Scores run from {min(x['reward'] for x in pl):.2f} to {max(x['reward'] for x in pl):.2f}. {clean('plain')} of {total('plain')} pages passes every check; a page has between {min(x['defects'] for x in pl):.1f} and {max(x['defects'] for x in pl):.1f} defects on average, depending on the model. "
+sv = [m for m in models if ("savvy", m) in S]
+if sv:
+    gs = []
+    for m in sv:
+        p, q = R[("plain", m)], R[("savvy", m)]; both = sorted(set(p) & set(q)); d = [q[t].get("reward", 0) - p[t].get("reward", 0) for t in both]; lo, hi = ci(d); gs.append((sum(d) / len(d), lo, hi))
+    sd = [S[("savvy", m)] for m in sv]
+    head += f"One added sentence asking for accessibility and tested edge cases raises the score of {sum(1 for g in gs if g[0] > 0)} of {len(sv)} models, by {min(g[0] for g in gs):.2f} to {max(g[0] for g in gs):.2f}; for {sum(1 for g in gs if g[1] > 0)} the 95% interval excludes zero. It still leaves {min(x['defects'] for x in sd):.1f} to {max(x['defects'] for x in sd):.1f} defects a page, and {clean('savvy')} of {total('savvy')} pages are clean. "
+    rg = [(S[("plain", m)].get("range"), S[("savvy", m)].get("range")) for m in sv]; rg = [x for x in rg if x[0] is not None and x[1] is not None]
+    if rg: head += f"The same sentence makes the pages look more alike: range falls for {sum(1 for a, b in rg if b < a)} of {len(rg)} models (mean {sum(a for a, b in rg) / len(rg):.2f} to {sum(b for a, b in rg) / len(rg):.2f})."
+out = head.strip() + "\n\n" + out
 (ROOT / "results").mkdir(exist_ok=True); (ROOT / "results/tables.md").write_text(out)
 rd = ROOT / "README.md"; s = rd.read_text(); a, b = "<!-- RESULTS:START -->", "<!-- RESULTS:END -->"
 if a in s and b in s:

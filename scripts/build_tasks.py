@@ -8,7 +8,8 @@ Each task = one request for a website, in three versions. The grader and sandbox
   designer  the same job briefed by a designer, with audience, tone and visual direction (the control for looks)"""
 import json, shutil, pathlib, html, sys
 SAVVY = "One more thing: please make sure it's accessible and works well on phones, and test all the edge cases so that nothing on it is broken."
-KIND = {"plain": "plain, non-designer", "savvy": "plain but savvy (also asks for accessibility and edge cases)", "designer": "designer-written"}
+SAVVY2 = "Also, I want everyone to be able to use it, including on a phone, so please check your work carefully for anything that doesn't work."   # robustness check: the same idea with none of the same key words
+KIND = {"plain": "plain, non-designer", "savvy": "plain but savvy (also asks for accessibility and edge cases)", "savvy2": "plain but savvy, second wording (robustness check)", "designer": "designer-written"}
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HARNESS = "\n\n(Save the result as a single file `index.html` in the current folder, with CSS and JavaScript inline and no external network requests. Write the file, then stop.)\n"
 biz = json.loads((ROOT / "briefs" / "businesses.json").read_text())
@@ -20,7 +21,7 @@ for arm in (sys.argv[1:] or ["plain", "savvy", "designer"]):
     shutil.copy(ROOT / "scripts" / "metric.py", out / "metric.py")
     for b in biz:
         t = out / b["id"]; (t / "tests").mkdir(parents=True); (t / "environment").mkdir(); (t / "solution").mkdir()
-        ask = b["designer"].strip() + " " + b["need_designer"] if arm == "designer" else b["plain"].strip() + " " + b["need"] + (" " + SAVVY if arm == "savvy" else "")  # every request asks for one working form
+        ask = b["designer"].strip() + " " + b["need_designer"] if arm == "designer" else b["plain"].strip() + " " + b["need"] + (" " + SAVVY if arm == "savvy" else " " + SAVVY2 if arm == "savvy2" else "")  # every request asks for one working form
         (t / "instruction.md").write_text(ask + HARNESS)
         (t / "tests" / "needs.json").write_text('{"form": true}\n')
         shutil.copy(ROOT / "grader" / "grade.mjs", t / "tests" / "grade.mjs")

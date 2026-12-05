@@ -14,35 +14,35 @@
  "headline": "A benchmark of what AI builds when an ordinary person asks for a website in plain words. Every page is scored in code, with no model acting as judge.",
  "running": [
   {
-   "text": "Plain and savvy arms: all ten models scored",
+   "text": "Grader frozen 4:27 PM, self-test all pass",
    "state": "done"
   },
   {
-   "text": "Designer arm: pages built, scoring in progress",
+   "text": "Final re-score, red-team re-run and Valkyrie parity check",
    "state": "run"
-  },
-  {
-   "text": "Grader freeze about 4:35 PM, everything ready by 5:20 PM",
-   "state": "wait"
   },
   {
    "text": "Blind picks from Megan: waiting",
    "state": "wait"
   },
   {
-   "text": "Modal spend: $101 of $250",
-   "state": "done"
+   "text": "Everything ready by 5:20 PM",
+   "state": "wait"
   }
  ],
  "standing": [
   "Public repository: <a href=\"https://github.com/megany128/plain-ask\">github.com/megany128/plain-ask</a>. It holds the tasks, grader, self-test, red-team pages, agent, run scripts, results, the results explorer and this log as PROGRESS.md.",
-  "Ten models have 24 pages each on the plain ask and on the savvy ask. Plain scores run from 0.77 to 0.94. The savvy sentence raises every model, by 0.01 to 0.13.",
+  "Ten models have 24 pages each on the plain ask and on the savvy ask, all scored by one frozen copy of the grader.",
   "The grader has 38 scored checks in six categories and six more that are reported only. The reference page scores 1.00, and each deliberately broken copy fails exactly the check it should.",
   "The grader has been attacked by a red team (62 pages) and audited against 39 real pages by hand. Every false alarm found by reading real failures is listed in the work log with its fix.",
   "The results explorer (docs/index.html in the repository) opens every score to the page and the reasons behind it."
  ],
  "score_note": "Claude models ran through the Claude Code command line on this Mac (no API key for Valkyrie); the open models ran one-shot on Valkyrie with Modal. All pages are scored by the same grader.",
  "changes": [
+  {
+   "title": "Two arms, not three",
+   "body": "The benchmark is the plain ask and the savvy ask. The designer brief and a second wording of the savvy sentence are control sets, kept out of the headline."
+  },
   {
    "title": "A third arm, the savvy ask, makes the benchmark's claim measurable",
    "body": "The plain score is what an ordinary person gets. The savvy score is what the same person gets if they add one sentence asking for accessibility and edge cases. The gap is the cost of not knowing to ask. The designer brief stays as a side result about looks."
@@ -75,15 +75,49 @@
   }
  ],
  "findings": [
-  "Nobody gets a clean page by default. Of 240 pages built from plain requests, one passes every check. An ordinary person gets between 2.2 defects per page (Claude Opus 5.5) and 7.4 (GLM 5.4, Qwen 3.8 Max).",
+  "Nobody gets a clean page by default. Of 240 pages built from plain requests, one passes every check. An ordinary person gets between 2.2 defects per page (Claude Opus 5.5) and 7.4 (GLM 5.4).",
   "One sentence closes part of the gap for every model. Adding \"make sure it's accessible and works well on phones, and test all the edge cases\" raises all ten scores; for nine the 95% interval excludes zero. The gap is about 0.02 for the strongest models and 0.09 to 0.13 for the four weakest.",
   "Asking never closes all of it. With the savvy sentence, 8 of 240 pages are clean and models still ship 1.2 to 4.9 defects per page.",
-  "What asking fixes: text contrast (52% of pages pass on the plain ask, 84% on the savvy ask), respect for reduced motion (70% to 94%), a main landmark (80% to 100%), layouts that survive one long word (64% to 82%).",
+  "What asking fixes: pages with no contrast failures (34% on the plain ask, 72% on the savvy ask), layouts that survive one long word (64% to 82%), pages readable with JavaScript off (73% to 90%), form fields that do not make an iPhone zoom (79% to 97%).",
   "What asking does not fix: feedback when you press a button (28% of pages, then 24%), hover feedback (82%, then 81%), navigation links that land under a sticky header (87% both times). Models hear \"accessible\" and get more defensive, but not more responsive.",
-  "Models with the same total differ in kind. Claude Sonnet 5.5 has the most legible pages (0.99) and the weakest function score of the Claude models (0.75: 29% of its pages have hover feedback). DeepSeek V4.1 Flash has the best function score of all ten (0.93) and the worst integrity score (0.85).",
-  "Qwen 3.8 Max sets form fields under 16px on every plain page that has a form, so an iPhone zooms the page on every tap into a field. With JavaScript off, only 21% of its pages still show their content."
+  "Care costs character. A fingerprint of each page's look shows a model's 24 sites are more alike under the savvy ask, for all ten models (mean range 0.75 to 0.62).",
+  "It is the asking, not the length. Nine models given long designer-written briefs with no request for care scored 0.85 on craft, the same as on the plain ask.",
+  "The gap does not hang on one wording. A second savvy sentence with none of the same key words raised all three models it was tried on (by 0.02, 0.04 and 0.12).",
+  "The grader gives nearly the same answer in the Valkyrie sandbox as on a laptop: 1,530 of 1,554 check results identical on 48 pages. The sandbox is about 0.01 stricter, on layout stress checks."
  ],
  "log": [
+  {
+   "time": "4:35 PM",
+   "title": "Final numbers, parity and controls",
+   "body": "Final re-score complete; every score is from the frozen grader. On Valkyrie the reference page scores 100% on all 24 frozen tasks. Parity: 48 pages graded in the Modal sandbox and on this Mac agree on 1,530 of 1,554 check results (mean 0.913 against 0.922); the differences are layout stress checks. Second wording: Haiku +0.02, DeepSeek +0.04, Muse +0.12, all with intervals that exclude zero. Designer-brief control: mean craft 0.85 against 0.85 on the plain ask."
+  },
+  {
+   "time": "4:30 PM",
+   "title": "Designer brief demoted from an arm to a control",
+   "body": "Megan's point: the eval is the craft grader on two versions of the request, plain and savvy. The designer brief is not needed for that. It is removed from the explorer, the tables and the video, and kept as one control result: a much longer designer-written brief did not raise craft, so the gap comes from asking for care and not from saying more. The share of pale pages is no longer reported.",
+   "decision": "Two arms. Controls are labelled as controls."
+  },
+  {
+   "time": "4:27 PM",
+   "title": "Grader frozen",
+   "body": "The full self-test passes: the reference page scores 1.00 and all 54 deliberately broken copies fail exactly the check they target and nothing else. The frozen task sets are published to Valkyrie (plain@4, savvy@2). All published numbers come from re-grading saved pages with this one copy of the grader."
+  },
+  {
+   "time": "4:20 PM",
+   "title": "The explorer gets a guided example and thumbnails of every page",
+   "body": "The explorer now opens on one request from start to finish (the request, the page from the plain ask next to the page from the savvy ask, and the reason for every lost point), and has a section with a thumbnail of every page so the look of a model's 24 sites can be compared at a glance."
+  },
+  {
+   "time": "4:15 PM",
+   "title": "Robustness: the savvy ask in different words",
+   "body": "To test whether the gap hangs on one wording, Haiku, DeepSeek and Muse were run again with a second sentence that shares none of the key words (\"I want everyone to be able to use it, including on a phone, so please check your work carefully for anything that doesn't work\")."
+  },
+  {
+   "time": "4:10 PM",
+   "title": "Moving-text check narrowed after reading its failures",
+   "body": "The check for moving text without a pause control applied to 26 plain pages. Reading them showed most were real tickers, but four were slow decoration: a seal rotating once in two minutes, labels bobbing a few pixels. Experts would not agree those need a pause button, so the check now counts only text that travels about 10px a second or faster.",
+   "decision": "A check is scored only where the sources agree. 98 affected pages re-scored."
+  },
   {
    "time": "4:00 PM",
    "title": "Modal spend check",
@@ -206,9 +240,8 @@
   }
  ],
  "queue": [
-  "Score the designer arm.",
-  "Freeze the grader: self-test, red-team re-run, rebuild and re-push the tasks, parity check on Valkyrie.",
-  "Guided example in the explorer for the video.",
-  "Final tables, write-up and video script by 5:20 PM."
+  "Final tables and explorer from the frozen grader.",
+  "Write-up and video script with exact numbers.",
+  "Final commit and push."
  ]
 }

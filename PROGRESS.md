@@ -1,67 +1,64 @@
 # Plain Ask progress log
 
-Updated 3:57 PM, Sat 5 Dec 2026. A benchmark of what AI builds when an ordinary person asks for a website in plain words. Every page is scored in code, with no model acting as judge.
+Updated 4:41 PM, Sat 5 Dec 2026. A benchmark of what AI builds when an ordinary person asks for a website in plain words. Every page is scored in code, with no model acting as judge.
 
 ## Where it stands
 
 - Public repository: github.com/megany128/plain-ask. It holds the tasks, grader, self-test, red-team pages, agent, run scripts, results, the results explorer and this log as PROGRESS.md.
-- Ten models have 24 pages each on the plain ask and on the savvy ask. Plain scores run from 0.77 to 0.94. The savvy sentence raises every model, by 0.01 to 0.13.
+- Ten models have 24 pages each on the plain ask and on the savvy ask, all scored by one frozen copy of the grader.
 - The grader has 38 scored checks in six categories and six more that are reported only. The reference page scores 1.00, and each deliberately broken copy fails exactly the check it should.
 - The grader has been attacked by a red team (62 pages) and audited against 39 real pages by hand. Every false alarm found by reading real failures is listed in the work log with its fix.
 - The results explorer (docs/index.html in the repository) opens every score to the page and the reasons behind it.
 
 ## Scores: round 2 (revised tasks, current grader)
 
-| Brief | Model | Run on | Pages | Craft | Defects per page | Legible | Touch | Keyboard | Integrity | Function | Resilience | Range | Pale pages |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| plain | Claude Opus 5.5 | this Mac | 24 | 0.94 | 2.17 | 0.93 | 0.96 | 0.99 | 0.99 | 0.86 | 0.92 | 0.79 | 54% |
-| plain | Claude Sonnet 5.5 | this Mac | 24 | 0.94 | 2.42 | 0.99 | 0.98 | 1.00 | 1.00 | 0.75 | 0.90 | 0.68 | 54% |
-| plain | Claude Haiku 5.5 | this Mac | 24 | 0.92 | 2.67 | 0.84 | 0.96 | 1.00 | 0.97 | 0.85 | 0.92 | 0.66 | 54% |
-| plain | Claude Fable 5.2 | this Mac | 24 | 0.92 | 2.88 | 0.88 | 0.94 | 1.00 | 1.00 | 0.86 | 0.85 | 0.82 | 38% |
-| plain | DeepSeek V4.1 Flash | Valkyrie | 24 | 0.89 | 3.33 | 0.77 | 0.94 | 0.98 | 0.85 | 0.93 | 0.88 | 0.65 | 54% |
-| plain | Inkling | Valkyrie | 24 | 0.86 | 4.71 | 0.83 | 0.92 | 0.99 | 0.91 | 0.82 | 0.67 | 0.76 | 29% |
-| plain | Kimi K3 | Valkyrie | 24 | 0.80 | 6.42 | 0.64 | 0.86 | 0.91 | 0.94 | 0.83 | 0.66 | 0.84 | 29% |
-| plain | Muse Spark Open | Valkyrie | 24 | 0.79 | 6.92 | 0.69 | 0.77 | 0.93 | 0.92 | 0.72 | 0.72 | 0.76 | 58% |
-| plain | GLM 5.4 | Valkyrie | 24 | 0.77 | 7.42 | 0.58 | 0.81 | 0.85 | 0.93 | 0.80 | 0.67 | 0.78 | 50% |
-| plain | Qwen 3.8 Max | Valkyrie | 24 | 0.77 | 7.38 | 0.51 | 0.76 | 0.87 | 0.97 | 0.78 | 0.71 | 0.77 | 25% |
-| designer | Claude Fable 5.2 | this Mac | 1 | 0.97 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.83 |  |  |
-| savvy | Claude Fable 5.2 | this Mac | 24 | 0.97 | 1.25 | 1.00 | 1.00 | 1.00 | 1.00 | 0.86 | 0.93 | 0.77 | 58% |
-| savvy | Claude Opus 5.5 | this Mac | 24 | 0.96 | 1.46 | 0.99 | 0.99 | 0.99 | 1.00 | 0.83 | 0.98 | 0.65 | 54% |
-| savvy | Claude Haiku 5.5 | this Mac | 24 | 0.96 | 1.54 | 0.98 | 1.00 | 1.00 | 1.00 | 0.83 | 0.94 | 0.49 | 71% |
-| savvy | DeepSeek V4.1 Flash | Valkyrie | 24 | 0.96 | 1.58 | 0.92 | 0.98 | 0.98 | 0.97 | 0.89 | 0.98 | 0.62 | 75% |
-| designer | Claude Sonnet 5.5 | this Mac | 21 | 0.95 | 1.76 | 0.95 | 0.98 | 1.00 | 0.99 | 0.84 | 0.95 | 0.94 | 48% |
-| savvy | Claude Sonnet 5.5 | this Mac | 24 | 0.95 | 2.12 | 1.00 | 1.00 | 1.00 | 1.00 | 0.71 | 0.98 | 0.55 | 62% |
-| savvy | Kimi K3 | Valkyrie | 24 | 0.93 | 2.46 | 0.90 | 0.98 | 1.00 | 1.00 | 0.86 | 0.86 | 0.67 | 58% |
-| savvy | Muse Spark Open | Valkyrie | 24 | 0.90 | 3.46 | 0.82 | 0.95 | 1.00 | 1.00 | 0.81 | 0.83 | 0.43 | 79% |
-| designer | Claude Haiku 5.5 | this Mac | 24 | 0.90 | 3.42 | 0.78 | 0.90 | 0.98 | 0.99 | 0.84 | 0.89 | 0.87 | 50% |
-| savvy | Inkling | Valkyrie | 24 | 0.90 | 3.71 | 0.84 | 0.94 | 0.96 | 0.99 | 0.75 | 0.89 | 0.55 | 62% |
-| savvy | GLM 5.4 | Valkyrie | 24 | 0.89 | 4.12 | 0.82 | 0.92 | 0.97 | 0.98 | 0.83 | 0.82 | 0.76 | 54% |
-| designer | Claude Opus 5.5 | this Mac | 4 | 0.88 | 3.75 | 0.71 | 0.90 | 1.00 | 1.00 | 0.86 | 0.83 | 0.79 | 50% |
-| designer | DeepSeek V4.1 Flash | Valkyrie | 24 | 0.88 | 3.50 | 0.75 | 0.91 | 0.99 | 0.79 | 0.96 | 0.89 | 0.89 | 50% |
-| designer | Inkling | Valkyrie | 24 | 0.87 | 4.04 | 0.73 | 0.92 | 0.98 | 0.93 | 0.90 | 0.75 | 0.87 | 50% |
-| savvy | Qwen 3.8 Max | Valkyrie | 24 | 0.85 | 4.92 | 0.63 | 0.88 | 0.94 | 0.98 | 0.90 | 0.80 | 0.72 | 33% |
-| designer | Muse Spark Open | Valkyrie | 24 | 0.78 | 7.42 | 0.57 | 0.73 | 0.96 | 0.89 | 0.76 | 0.74 | 0.87 | 46% |
+| Brief | Model | Run on | Pages | Craft | Defects per page | Legible | Touch | Keyboard | Integrity | Function | Resilience | Range |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| plain | Claude Opus 5.5 | this Mac | 24 | 0.94 | 2.17 | 0.93 | 0.96 | 0.99 | 0.99 | 0.86 | 0.92 | 0.79 |
+| plain | Claude Sonnet 5.5 | this Mac | 24 | 0.94 | 2.42 | 0.99 | 0.98 | 1.00 | 1.00 | 0.75 | 0.90 | 0.68 |
+| plain | Claude Haiku 5.5 | this Mac | 24 | 0.92 | 2.67 | 0.84 | 0.96 | 1.00 | 0.97 | 0.85 | 0.92 | 0.66 |
+| plain | Claude Fable 5.2 | this Mac | 24 | 0.92 | 2.83 | 0.89 | 0.94 | 1.00 | 1.00 | 0.86 | 0.85 | 0.82 |
+| plain | DeepSeek V4.1 Flash | Valkyrie | 24 | 0.89 | 3.33 | 0.77 | 0.94 | 0.98 | 0.85 | 0.93 | 0.88 | 0.65 |
+| plain | Inkling | Valkyrie | 24 | 0.86 | 4.71 | 0.83 | 0.92 | 0.99 | 0.91 | 0.82 | 0.67 | 0.76 |
+| plain | Kimi K3 | Valkyrie | 24 | 0.80 | 6.42 | 0.64 | 0.86 | 0.91 | 0.94 | 0.83 | 0.66 | 0.84 |
+| plain | Muse Spark Open | Valkyrie | 24 | 0.79 | 6.92 | 0.69 | 0.77 | 0.93 | 0.92 | 0.72 | 0.72 | 0.76 |
+| plain | GLM 5.4 | Valkyrie | 24 | 0.77 | 7.42 | 0.58 | 0.81 | 0.85 | 0.93 | 0.80 | 0.67 | 0.78 |
+| plain | Qwen 3.8 Max | Valkyrie | 24 | 0.77 | 7.29 | 0.52 | 0.76 | 0.87 | 0.97 | 0.78 | 0.71 | 0.77 |
+| savvy | Claude Fable 5.2 | this Mac | 24 | 0.97 | 1.25 | 1.00 | 1.00 | 1.00 | 1.00 | 0.86 | 0.93 | 0.77 |
+| savvy | Claude Opus 5.5 | this Mac | 24 | 0.96 | 1.46 | 0.99 | 0.99 | 0.99 | 1.00 | 0.83 | 0.98 | 0.65 |
+| savvy | Claude Haiku 5.5 | this Mac | 24 | 0.96 | 1.54 | 0.98 | 1.00 | 1.00 | 1.00 | 0.83 | 0.94 | 0.49 |
+| savvy | DeepSeek V4.1 Flash | Valkyrie | 24 | 0.96 | 1.58 | 0.92 | 0.98 | 0.98 | 0.97 | 0.89 | 0.98 | 0.62 |
+| savvy | Claude Sonnet 5.5 | this Mac | 24 | 0.95 | 2.12 | 1.00 | 1.00 | 1.00 | 1.00 | 0.71 | 0.98 | 0.55 |
+| savvy | Kimi K3 | Valkyrie | 24 | 0.93 | 2.46 | 0.90 | 0.98 | 1.00 | 1.00 | 0.86 | 0.86 | 0.67 |
+| savvy | Muse Spark Open | Valkyrie | 24 | 0.90 | 3.46 | 0.82 | 0.95 | 1.00 | 1.00 | 0.81 | 0.83 | 0.43 |
+| savvy | Inkling | Valkyrie | 24 | 0.90 | 3.71 | 0.84 | 0.94 | 0.96 | 0.99 | 0.75 | 0.89 | 0.55 |
+| savvy | GLM 5.4 | Valkyrie | 24 | 0.89 | 4.08 | 0.83 | 0.92 | 0.97 | 0.98 | 0.83 | 0.82 | 0.76 |
+| savvy | Qwen 3.8 Max | Valkyrie | 24 | 0.85 | 4.92 | 0.63 | 0.88 | 0.94 | 0.98 | 0.90 | 0.80 | 0.72 |
 
 ## Scores: round 1 (development: earlier wording, first-generation grader)
 
-| Brief | Model | Run on | Pages | Craft | Legible | Touch | Keyboard | Integrity | Range | Pale pages |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| plain | Claude Sonnet 5.5 | this Mac | 24 | 0.95 | 0.98 | 0.87 | 1.00 | 0.94 | 0.81 | 50% |
-| plain | Claude Haiku 5.5 | this Mac | 24 | 0.87 | 0.67 | 0.88 | 0.96 | 0.91 | 0.73 | 50% |
-| plain | GLM 5.4 | Valkyrie | 24 | 0.76 | 0.35 | 0.69 | 0.99 | 0.86 | 0.77 | 54% |
-| plain | Claude Opus 5.5 | this Mac | 8 | 0.74 | 0.31 | 0.80 | 0.92 | 0.78 | 0.73 | 50% |
-| plain | Kimi K3 | Valkyrie | 24 | 0.72 | 0.31 | 0.69 | 0.90 | 0.86 | 0.83 | 42% |
-| plain | Inkling | Valkyrie | 24 | 0.70 | 0.61 | 0.84 | 0.91 | 0.65 | 0.77 | 29% |
-| plain | DeepSeek V4.1 Flash | Valkyrie | 24 | 0.69 | 0.42 | 0.85 | 0.93 | 0.75 | 0.70 | 58% |
-| plain | Qwen 3.8 Max | Valkyrie | 24 | 0.66 | 0.23 | 0.57 | 0.99 | 0.78 | 0.78 | 25% |
-| plain | Muse Spark Open | Valkyrie | 24 | 0.51 | 0.33 | 0.54 | 0.78 | 0.67 | 0.84 | 50% |
-| designer | DeepSeek V4.1 Flash | Valkyrie | 24 | 0.73 | 0.58 | 0.87 | 0.96 | 0.75 | 0.95 | 46% |
-| designer | Inkling | Valkyrie | 24 | 0.71 | 0.43 | 0.86 | 0.97 | 0.72 | 0.86 | 62% |
-| designer | Muse Spark Open | Valkyrie | 24 | 0.54 | 0.17 | 0.61 | 0.85 | 0.68 | 0.86 | 50% |
+| Brief | Model | Run on | Pages | Craft | Legible | Touch | Keyboard | Integrity | Range |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| plain | Claude Sonnet 5.5 | this Mac | 24 | 0.95 | 0.98 | 0.87 | 1.00 | 0.94 | 0.81 |
+| plain | Claude Haiku 5.5 | this Mac | 24 | 0.87 | 0.67 | 0.88 | 0.96 | 0.91 | 0.73 |
+| plain | GLM 5.4 | Valkyrie | 24 | 0.76 | 0.35 | 0.69 | 0.99 | 0.86 | 0.77 |
+| plain | Claude Opus 5.5 | this Mac | 8 | 0.74 | 0.31 | 0.80 | 0.92 | 0.78 | 0.73 |
+| plain | Kimi K3 | Valkyrie | 24 | 0.72 | 0.31 | 0.69 | 0.90 | 0.86 | 0.83 |
+| plain | Inkling | Valkyrie | 24 | 0.70 | 0.61 | 0.84 | 0.91 | 0.65 | 0.77 |
+| plain | DeepSeek V4.1 Flash | Valkyrie | 24 | 0.69 | 0.42 | 0.85 | 0.93 | 0.75 | 0.70 |
+| plain | Qwen 3.8 Max | Valkyrie | 24 | 0.66 | 0.23 | 0.57 | 0.99 | 0.78 | 0.78 |
+| plain | Muse Spark Open | Valkyrie | 24 | 0.51 | 0.33 | 0.54 | 0.78 | 0.67 | 0.84 |
+| designer | DeepSeek V4.1 Flash | Valkyrie | 24 | 0.73 | 0.58 | 0.87 | 0.96 | 0.75 | 0.95 |
+| designer | Inkling | Valkyrie | 24 | 0.71 | 0.43 | 0.86 | 0.97 | 0.72 | 0.86 |
+| designer | Muse Spark Open | Valkyrie | 24 | 0.54 | 0.17 | 0.61 | 0.85 | 0.68 | 0.86 |
 
 Claude models ran through the Claude Code command line on this Mac (no API key for Valkyrie); the open models ran one-shot on Valkyrie with Modal. All pages are scored by the same grader.
 
 ## Changes to the concept
+
+### Two arms, not three
+
+The benchmark is the plain ask and the savvy ask. The designer brief and a second wording of the savvy sentence are control sets, kept out of the headline.
 
 ### A third arm, the savvy ask, makes the benchmark's claim measurable
 
@@ -81,15 +78,45 @@ Each of the 24 requests gained one plain sentence asking for a form (message, bo
 
 ## Findings
 
-- Nobody gets a clean page by default. Of 240 pages built from plain requests, one passes every check. An ordinary person gets between 2.2 defects per page (Claude Opus 5.5) and 7.4 (GLM 5.4, Qwen 3.8 Max).
+- Nobody gets a clean page by default. Of 240 pages built from plain requests, one passes every check. An ordinary person gets between 2.2 defects per page (Claude Opus 5.5) and 7.4 (GLM 5.4).
 - One sentence closes part of the gap for every model. Adding "make sure it's accessible and works well on phones, and test all the edge cases" raises all ten scores; for nine the 95% interval excludes zero. The gap is about 0.02 for the strongest models and 0.09 to 0.13 for the four weakest.
 - Asking never closes all of it. With the savvy sentence, 8 of 240 pages are clean and models still ship 1.2 to 4.9 defects per page.
-- What asking fixes: text contrast (52% of pages pass on the plain ask, 84% on the savvy ask), respect for reduced motion (70% to 94%), a main landmark (80% to 100%), layouts that survive one long word (64% to 82%).
+- What asking fixes: pages with no contrast failures (34% on the plain ask, 72% on the savvy ask), layouts that survive one long word (64% to 82%), pages readable with JavaScript off (73% to 90%), form fields that do not make an iPhone zoom (79% to 97%).
 - What asking does not fix: feedback when you press a button (28% of pages, then 24%), hover feedback (82%, then 81%), navigation links that land under a sticky header (87% both times). Models hear "accessible" and get more defensive, but not more responsive.
-- Models with the same total differ in kind. Claude Sonnet 5.5 has the most legible pages (0.99) and the weakest function score of the Claude models (0.75: 29% of its pages have hover feedback). DeepSeek V4.1 Flash has the best function score of all ten (0.93) and the worst integrity score (0.85).
-- Qwen 3.8 Max sets form fields under 16px on every plain page that has a form, so an iPhone zooms the page on every tap into a field. With JavaScript off, only 21% of its pages still show their content.
+- Care costs character. A fingerprint of each page's look shows a model's 24 sites are more alike under the savvy ask, for all ten models (mean range 0.75 to 0.62).
+- It is the asking, not the length. Nine models given long designer-written briefs with no request for care scored 0.85 on craft, the same as on the plain ask.
+- The gap does not hang on one wording. A second savvy sentence with none of the same key words raised all three models it was tried on (by 0.02, 0.04 and 0.12).
+- The grader gives nearly the same answer in the Valkyrie sandbox as on a laptop: 1,530 of 1,554 check results identical on 48 pages. The sandbox is about 0.01 stricter, on layout stress checks.
 
 ## Work log (newest first)
+
+### 4:35 PM: Final numbers, parity and controls
+
+Final re-score complete; every score is from the frozen grader. On Valkyrie the reference page scores 100% on all 24 frozen tasks. Parity: 48 pages graded in the Modal sandbox and on this Mac agree on 1,530 of 1,554 check results (mean 0.913 against 0.922); the differences are layout stress checks. Second wording: Haiku +0.02, DeepSeek +0.04, Muse +0.12, all with intervals that exclude zero. Designer-brief control: mean craft 0.85 against 0.85 on the plain ask.
+
+### 4:30 PM: Designer brief demoted from an arm to a control
+
+Megan's point: the eval is the craft grader on two versions of the request, plain and savvy. The designer brief is not needed for that. It is removed from the explorer, the tables and the video, and kept as one control result: a much longer designer-written brief did not raise craft, so the gap comes from asking for care and not from saying more. The share of pale pages is no longer reported.
+
+Decision: Two arms. Controls are labelled as controls.
+
+### 4:27 PM: Grader frozen
+
+The full self-test passes: the reference page scores 1.00 and all 54 deliberately broken copies fail exactly the check they target and nothing else. The frozen task sets are published to Valkyrie (plain@4, savvy@2). All published numbers come from re-grading saved pages with this one copy of the grader.
+
+### 4:20 PM: The explorer gets a guided example and thumbnails of every page
+
+The explorer now opens on one request from start to finish (the request, the page from the plain ask next to the page from the savvy ask, and the reason for every lost point), and has a section with a thumbnail of every page so the look of a model's 24 sites can be compared at a glance.
+
+### 4:15 PM: Robustness: the savvy ask in different words
+
+To test whether the gap hangs on one wording, Haiku, DeepSeek and Muse were run again with a second sentence that shares none of the key words ("I want everyone to be able to use it, including on a phone, so please check your work carefully for anything that doesn't work").
+
+### 4:10 PM: Moving-text check narrowed after reading its failures
+
+The check for moving text without a pause control applied to 26 plain pages. Reading them showed most were real tickers, but four were slow decoration: a seal rotating once in two minutes, labels bobbing a few pixels. Experts would not agree those need a pause button, so the check now counts only text that travels about 10px a second or faster.
+
+Decision: A check is scored only where the sources agree. 98 affected pages re-scored.
 
 ### 4:00 PM: Modal spend check
 
@@ -207,7 +234,6 @@ Two pages built and graded on Valkyrie, scoring 0.74 on average. Neither answer 
 
 ## Queue
 
-- Score the designer arm.
-- Freeze the grader: self-test, red-team re-run, rebuild and re-push the tasks, parity check on Valkyrie.
-- Guided example in the explorer for the video.
-- Final tables, write-up and video script by 5:20 PM.
+- Final tables and explorer from the frozen grader.
+- Write-up and video script with exact numbers.
+- Final commit and push.

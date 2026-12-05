@@ -6,7 +6,7 @@ C = json.loads((ROOT / "report/content.json").read_text())
 e = html.escape
 COLS = [("reward", "Craft"), ("defects", "Defects per page"), ("craft_legibility", "Legible"), ("craft_touch", "Touch"), ("craft_keyboard", "Keyboard"),
         ("craft_integrity", "Integrity"), ("craft_function", "Function"), ("craft_resilience", "Resilience"),
-        ("range", "Range"), ("pale_share", "Pale pages")]
+        ("range", "Range"), ]
 NAMES = C.get("model_names", {})
 
 GRADES = C.get("grades_tag", "v3")
@@ -16,6 +16,8 @@ def rows(rnd=2):
         for s in sorted(ROOT.glob(f"runs/grades/{GRADES}/*/*/score.json")):
             d = json.loads(s.read_text()); n = sum(1 for l in open(s.parent / "rewards.jsonl") if l.strip())
             hosted = (ROOT / "runs/valk" / f"{s.parent.parent.name}-{s.parent.name}").exists()
+            if s.parent.parent.name not in ("plain", "savvy"): continue   # control runs are in results/ only
+            d.pop("pale_share", None)
             out.append(dict(model=s.parent.name, arm=s.parent.parent.name, where="Valkyrie" if hosted else "this Mac", n=n, d=d, note=""))
         return out
     for s in sorted(ROOT.glob("runs/dev1/local/*/*/score.json")):
@@ -48,7 +50,7 @@ def table(rnd=2):
     body = ""
     for arm in sorted({r["arm"] for r in rs}, key=lambda a: a != "plain"):
         sub = sorted([r for r in rs if r["arm"] == arm], key=lambda r: -r["d"].get("reward", 0))
-        body += f'<tr class="grp"><th colspan="{len(cols)+4}">{e({"plain": "Plain ask (the benchmark)", "savvy": "Savvy ask (plain plus one sentence asking for care)", "designer": "Designer brief"}.get(arm, arm))}</th></tr>'
+        body += f'<tr class="grp"><th colspan="{len(cols)+4}">{e({"plain": "Plain ask (the benchmark)", "savvy": "Savvy ask (plain plus one sentence asking for care)", "designer": "Designer brief (control)"}.get(arm, arm))}</th></tr>'
         for r in sub:
             body += (f'<tr><th scope="row">{e(NAMES.get(r["model"], r["model"]))}</th><td>{e(r["where"])}</td><td class="num">{r["n"]}</td>'
                      + "".join(cell(r["d"].get(k), k) for k, _ in cols) + f'<td class="note">{e(r["note"])}</td></tr>')
@@ -110,7 +112,7 @@ a {{ color:var(--accent); }}
 </style></head><body><main>
 <header><p class="meta">Updated {now}, Sat 5 Dec · submission due 6:00 PM</p><h1>Plain Ask progress</h1><p>{C["headline"]}</p><ul class="chips">{chips}</ul></header>
 <section><h2>Where it stands</h2>{items(C["standing"])}</section>
-<section><h2>Scores: round 2</h2><p>Revised tasks (every request asks for a form), current grader. Every page is re-scored from the saved model output with one copy of the grader, so all rows are comparable.</p>{table(2)}<h2 style="margin-top:28px">Scores: round 1 (development)</h2><p>Earlier wording, first-generation grader with 17 checks.</p>{table(1)}<p class="key">Craft is the mean of the category columns, each 0 to 1. Range is how far apart a model's pages for different businesses are, 0 to 1. Pale pages is the share of pages with a light, low-colour first screen. {C.get("score_note","")}</p></section>
+<section><h2>Scores: round 2</h2><p>Revised tasks (every request asks for a form), current grader. Every page is re-scored from the saved model output with one copy of the grader, so all rows are comparable.</p>{table(2)}<h2 style="margin-top:28px">Scores: round 1 (development)</h2><p>Earlier wording, first-generation grader with 17 checks.</p>{table(1)}<p class="key">Craft is the mean of the category columns, each 0 to 1. Range is how far apart a model's pages for different businesses are, 0 to 1. {C.get("score_note","")}</p></section>
 <section><h2>Changes to the concept</h2>{changes}</section>
 <section><h2>What I need from you</h2>{"".join(f'<div class="ask"><h3>{e(a["title"])}</h3><p>{a["body"]}</p></div>' for a in C["asks"])}</section>
 <section><h2>Findings</h2>{items(C["findings"])}</section>

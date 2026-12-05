@@ -70,6 +70,28 @@ footer { max-width: 1180px; margin: 56px auto 0; padding: 20px 20px 48px; color:
 :root { --c-plain: #c2570c; --c-savvy: #0a8f80; --d2: #9ec5f0; --d1: #d6e6f8; --d0: #efefef; --dm1: #f9dcd9; --dm2: #f4b6b0; }
 @media (prefers-color-scheme: dark) { :root { --c-plain: #cf7a2e; --c-savvy: #2a9d8f; --d2: #1f4f80; --d1: #27405c; --d0: #383838; --dm1: #55302e; --dm2: #7a2e2a; } }
 .d2 { background: var(--d2); } .d1 { background: var(--d1); } .d0 { background: var(--d0); } .dm1 { background: var(--dm1); } .dm2 { background: var(--dm2); }
+.pick { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 14px 0 4px; }
+.pick label { display: grid; gap: 4px; font-size: 0.875rem; color: var(--soft); }
+.pick select { font: inherit; font-size: 1rem; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; min-height: 44px; max-width: 100%; }
+.step { margin-top: 26px; }
+.step h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.step h3 b { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: 0.85em; margin-right: 8px; }
+.ask.add { border-left: 4px solid var(--c-savvy); }
+ul.does { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 0; }
+ul.does li { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 0.875rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 12px; align-items: start; }
+@media (max-width: 760px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.side { background: var(--panel); border: 1px solid var(--line); border-top: 5px solid var(--k); border-radius: 10px; padding: 16px; }
+.side h4 { margin: 0 0 2px; font-size: 1rem; }
+.side .phone { margin: 12px auto 0; } .side .phone iframe { height: 560px; }
+.tag { display: inline-block; font-size: 0.75rem; font-weight: 600; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-left: 6px; color: var(--soft); white-space: nowrap; }
+.tag.fixed { color: var(--ink); border-color: var(--c-savvy); }
+.strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 6px; margin: 8px 0 0; }
+.strip button { padding: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--panel); cursor: pointer; display: block; }
+.strip img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+@media (hover: hover) { .strip button:hover { outline: 2px solid var(--ink); outline-offset: 1px; } }
+.strip button:active { transform: scale(0.97); }
+.lk h3 { margin: 22px 0 0; font-size: 1rem; } .lk h3 span { font-weight: 400; color: var(--soft); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -77,9 +99,19 @@ footer { max-width: 1180px; margin: 56px auto 0; padding: 20px 20px 48px; color:
 <header class="top">
   <h1>Plain Ask: results explorer</h1>
   <p>What an AI builds when an ordinary person asks for a website in plain words. Every score on this page comes from code that uses the page: it tabs through it, opens the menu, submits the form, shrinks the screen. Select any score to see the page and the reasons.</p>
-  <nav class="jump" aria-label="Sections"><a href="#gap">What asking buys</a><a href="#board">Leaderboard</a><a href="#pages">Every page</a><a href="#checks">Check by check</a></nav>
+  <nav class="jump" aria-label="Sections"><a href="#example">One example</a><a href="#gap">What asking buys</a><a href="#board">Leaderboard</a><a href="#looks">Looks</a><a href="#pages">Every page</a><a href="#checks">Check by check</a></nav>
 </header>
 <main>
+  <section aria-labelledby="h-example" id="exampleSection">
+    <h2 id="example"><span id="h-example">One request, start to finish</span></h2>
+    <p class="soft">The whole benchmark on one business. The same model gets the same request twice; the second time the owner adds one sentence. Pick any model and business.</p>
+    <div class="pick"><label for="exM">Model<select id="exM"></select></label><label for="exT">Business<select id="exT"></select></label></div>
+    <div class="step"><h3><b>1</b>A business owner asks</h3><div class="ask" id="exAsk"></div>
+      <div class="ask add"><span class="small soft">The savvy ask adds one sentence</span><br>One more thing: please make sure it's accessible and works well on phones, and test all the edge cases so that nothing on it is broken.</div></div>
+    <div class="step"><h3><b>2</b>The grader uses each page, in code</h3>
+      <ul class="does"><li>Tabs through every control</li><li>Opens the phone menu</li><li>Clicks every button</li><li>Submits the form empty, then filled in</li><li>Follows every navigation link</li><li>Measures contrast from the pixels</li><li>Shrinks the screen to 320px</li><li>Widens the text spacing</li><li>Makes the headings longer</li><li>Switches JavaScript off</li><li>Asks for reduced motion</li></ul></div>
+    <div class="step"><h3><b>3</b>The score, with the reason for every lost point</h3><div class="pair" id="exPair" aria-live="polite"></div></div>
+  </section>
   <section aria-labelledby="h-gap" id="gapSection">
     <h2 id="gap"><span id="h-gap">What knowing to ask buys</span></h2>
     <p class="soft">Each model built the same 24 websites twice: once from the plain request, and once with one sentence added that asks for accessibility and tested edge cases. The line between the two dots is the gap: what an ordinary person loses by not knowing to ask.</p>
@@ -90,6 +122,13 @@ footer { max-width: 1180px; margin: 56px auto 0; padding: 20px 20px 48px; color:
     <h2 id="board"><span id="h-board">Leaderboard</span></h2>
     <p class="soft"><strong>Plain</strong> is the benchmark: the request as a business owner would write it. <strong>Savvy</strong> is the same request plus one sentence asking for accessibility and tested edge cases. The <strong>gap</strong> is what knowing to ask buys. Category columns are for the plain ask.</p>
     <div class="scroll" id="boardTable" tabindex="0" role="region" aria-label="Leaderboard table"></div>
+  </section>
+  <section aria-labelledby="h-looks" id="looksSection">
+    <h2 id="looks"><span id="h-looks">What the request does to the look</span></h2>
+    <p class="soft">All 24 websites one model built, from the plain ask and from the savvy ask. <strong>Range</strong> measures how different they are from one another, from colour, lightness, type, corner radius and density (0 is one template for every business). Looks are reported next to the score and never mixed into it. Select a thumbnail to open the page.</p>
+    <div class="pick"><label for="lkM">Model<select id="lkM"></select></label></div>
+    <div class="lk" id="lkRows"></div>
+    <p class="soft" id="lkNote" style="margin-top:14px"></p>
   </section>
   <section aria-labelledby="h-pages">
     <h2 id="pages"><span id="h-pages">Every page</span></h2>
@@ -112,7 +151,7 @@ footer { max-width: 1180px; margin: 56px auto 0; padding: 20px 20px 48px; color:
   var D = window.PA, $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var run = function (arm, m) { return D.runs[arm + '/' + m]; };
-  var arms = ['plain', 'savvy', 'designer'].filter(function (a) { return Object.keys(D.runs).some(function (k) { return k.indexOf(a + '/') === 0; }); });
+  var arms = ['plain', 'savvy'].filter(function (a) { return Object.keys(D.runs).some(function (k) { return k.indexOf(a + '/') === 0; }); });
   var models = Object.keys(D.runs).map(function (k) { return k.split('/')[1]; }).filter(function (m, i, a) { return a.indexOf(m) === i; })
     .sort(function (a, b) { return ((run('plain', b) || {}).reward || -1) - ((run('plain', a) || {}).reward || -1); });
   var name = function (m) { return D.names[m] || m; };
@@ -146,7 +185,7 @@ footer { max-width: 1180px; margin: 56px auto 0; padding: 20px 20px 48px; color:
     var fails = p.f.map(function (f) { var c = D.checks[f[0]] || ['', f[0], '']; return '<li><strong>' + esc(c[1]) + '</strong><span class="small soft">' + (f[1] ? 'Found: ' + esc(f[1]) + '. ' : '') + 'Rule: ' + esc(c[2]) + ' · <code>' + esc(f[0]) + '</code></span></li>'; }).join('');
     $('detail').innerHTML = '<div><h3>' + esc(name(parts[1])) + ' · ' + esc(t.name) + '</h3><p class="soft small">' + esc(parts[0]) + ' ask</p>' +
       '<p class="big">' + Math.round(p.s * 100) + '<span class="small soft"> / 100</span></p>' +
-      '<div class="ask"><span class="small soft">The request</span><br>' + esc(t.plain) + (parts[0] === 'savvy' ? ' <em>One more thing: please make sure it\'s accessible and works well on phones, and test all the edge cases so that nothing on it is broken.</em>' : parts[0] === 'designer' ? ' <em>(shown here in its plain form; this arm used the designer-written brief)</em>' : '') + '</div>' +
+      '<div class="ask"><span class="small soft">The request</span><br>' + esc(t.plain) + (parts[0] === 'savvy' ? ' <em>One more thing: please make sure it\'s accessible and works well on phones, and test all the edge cases so that nothing on it is broken.</em>' : '') + '</div>' +
       (p.thin ? '<p><strong>Scored 0:</strong> the page has fewer than 40 words, so it is not a website for this request.</p>' : '<p><strong>' + p.f.length + ' of ' + p.n + ' checks failed.</strong></p>') +
       '<ul class="fails">' + fails + '</ul></div>' +
       '<div><div class="phone"><iframe title="The page, at phone width" sandbox="allow-scripts allow-forms" src="p/' + esc(sel) + '.html"></iframe></div><p class="small" style="margin-top:8px"><a href="p/' + esc(sel) + '.html" target="_blank" rel="noopener">Open the page on its own</a></p></div>';
@@ -156,6 +195,48 @@ footer { max-width: 1180px; margin: 56px auto 0; padding: 20px 20px 48px; color:
     [].forEach.call($('gridTable').querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === b); }); detail(); });
   var m0 = /^#p=(.+)$/.exec(location.hash); if (m0 && D.pages[m0[1]]) { sel = m0[1]; arm = sel.split('/')[0]; }
   grid(); detail(); if (sel) $('pages').scrollIntoView();
+
+  // Looks: every page of one model as thumbnails, one strip per kind of request
+  (function () {
+    var lm = (D.example || '').split('/')[0]; if (models.indexOf(lm) < 0) lm = models[0];
+    var LAB = { plain: 'Plain ask', savvy: 'Savvy ask' };
+    $('lkM').innerHTML = models.map(function (m) { return '<option value="' + m + '"' + (m === lm ? ' selected' : '') + '>' + esc(name(m)) + '</option>'; }).join('');
+    function draw() { $('lkRows').innerHTML = arms.map(function (a) { var r = run(a, lm); if (!r) return '';
+        var th = D.tasks.map(function (t) { var key = a + '/' + lm + '/' + t.id; if (!D.pages[key]) return '';
+          return '<button type="button" data-key="' + key + '" title="' + esc(t.name) + '"><img loading="lazy" width="320" height="200" src="t/' + key + '.jpg" alt="' + esc(t.name) + '"></button>'; }).join('');
+        return '<h3>' + LAB[a] + ' <span>· range ' + num(r.range) + ' · score ' + num(r.reward) + '</span></h3><div class="strip">' + th + '</div>'; }).join(''); }
+    $('lkM').addEventListener('change', function () { lm = this.value; draw(); });
+    $('lkRows').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; sel = b.dataset.key; arm = sel.split('/')[0]; history.replaceState(null, '', '#p=' + sel); grid(); detail(); $('pages').scrollIntoView(); });
+    var both = models.filter(function (m) { return run('plain', m) && run('savvy', m) && run('plain', m).range != null && run('savvy', m).range != null; });
+    if (both.length) { var down = both.filter(function (m) { return run('savvy', m).range < run('plain', m).range; }).length;
+      $('lkNote').textContent = 'With the savvy sentence, range falls for ' + down + ' of ' + both.length + ' models: the pages look more alike. Asking for care buys fewer defects and costs some character.'; }
+    draw();
+  })();
+
+  // One example: the same model and business, plain next to savvy
+  (function () {
+    var ms = models.filter(function (m) { return run('plain', m) && run('savvy', m); }); if (!ms.length) { $('exampleSection').hidden = true; return; }
+    var ex = (D.example || '').split('/'), em = ms.indexOf(ex[0]) >= 0 ? ex[0] : ms[ms.length - 1], et = ex[1] || D.tasks[0].id;
+    var mh = /^#e=([^/]+)\/(.+)$/.exec(location.hash); if (mh && ms.indexOf(mh[1]) >= 0) { em = mh[1]; et = mh[2]; }
+    $('exM').innerHTML = ms.map(function (m) { return '<option value="' + m + '"' + (m === em ? ' selected' : '') + '>' + esc(name(m)) + '</option>'; }).join('');
+    $('exT').innerHTML = D.tasks.map(function (t) { return '<option value="' + t.id + '"' + (t.id === et ? ' selected' : '') + '>' + esc(t.name) + '</option>'; }).join('');
+    function side(a, other, label, color) { var key = a + '/' + em + '/' + et, p = D.pages[key], o = D.pages[other + '/' + em + '/' + et];
+      if (!p) return '<div class="side" style="--k:' + color + '"><h4>' + label + '</h4><p class="soft">No page for this pair.</p></div>';
+      var of = o ? o.f.map(function (f) { return f[0]; }) : [];
+      var fails = p.f.map(function (f) { var c = D.checks[f[0]] || ['', f[0], ''], inOther = of.indexOf(f[0]) >= 0;
+        var tag = !o ? '' : a === 'plain' ? (inOther ? '' : '<span class="tag fixed">fixed when asked</span>') : (inOther ? '<span class="tag">still there</span>' : '<span class="tag">new</span>');
+        return '<li><strong>' + esc(c[1].split('. ')[0].replace(/\.$/, '')) + tag + '</strong><span class="small soft">' + (f[1] ? 'Found: ' + esc(f[1]) + '. ' : '') + 'Rule: ' + esc(c[2]) + '</span></li>'; }).join('');
+      return '<div class="side" style="--k:' + color + '"><h4>' + label + '</h4><p class="big">' + Math.round(p.s * 100) + '<span class="small soft"> / 100</span></p>' +
+        '<p class="small" style="margin:6px 0 0"><strong>' + (p.f.length ? p.f.length + ' of ' + p.n + ' checks failed' : 'All ' + p.n + ' checks passed') + '</strong></p>' +
+        '<div class="phone"><iframe title="' + label + ': the page at phone width" sandbox="allow-scripts allow-forms" loading="lazy" src="p/' + esc(key) + '.html"></iframe></div>' +
+        '<p class="small" style="margin:8px 0 0"><a href="p/' + esc(key) + '.html" target="_blank" rel="noopener">Open the page on its own</a></p><ul class="fails">' + fails + '</ul></div>'; }
+    function draw() { var t = D.tasks.filter(function (x) { return x.id === et; })[0] || D.tasks[0];
+      $('exAsk').innerHTML = '<span class="small soft">The plain ask</span><br>' + esc(t.plain);
+      $('exPair').innerHTML = side('plain', 'savvy', 'Plain ask', 'var(--c-plain)') + side('savvy', 'plain', 'Savvy ask', 'var(--c-savvy)'); }
+    $('exM').addEventListener('change', function () { em = this.value; draw(); history.replaceState(null, '', '#e=' + em + '/' + et); });
+    $('exT').addEventListener('change', function () { et = this.value; draw(); history.replaceState(null, '', '#e=' + em + '/' + et); });
+    draw();
+  })();
 
   // Gap chart: one row per model, plain dot joined to savvy dot
   (function () {
