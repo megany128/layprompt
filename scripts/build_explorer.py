@@ -48,7 +48,7 @@ for m in sorted({k.split("/")[1] for k in runs}):
 (res / "gaps.json").write_text(json.dumps(gaps, indent=1))
 (res / "summary.json").write_text(json.dumps(runs, indent=1))
 import os
-example = os.environ.get("PLAIN_ASK_EXAMPLE", "kimi-k3/07b-tea-house")   # the pair the explorer opens on; any other can be picked there
+example = os.environ.get("PLAIN_ASK_EXAMPLE", "kimi-k3/08b-wrestling-promotion")   # the pair the explorer opens on; any other can be picked there
 data = {"tag": tag, "example": example, "names": NAMES, "runs": runs, "pages": pages, "gaps": gaps, "checks": {c["id"]: [c["category"], c["what"], c["basis"]] for c in checks},
         "tasks": [{"id": b["id"], "name": b["name"], "plain": b["plain"] + " " + b["need"]} for b in biz]}
 (docs / "data.js").write_text("window.PA = " + json.dumps(data) + ";\n")
