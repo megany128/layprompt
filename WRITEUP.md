@@ -1,61 +1,106 @@
-# LayPrompt: write-up
+# LayPrompt
 
-Frontier AI Evals hackathon at Cornell, Design track. Built solo in one day on Vals AI's Valkyrie with Modal sandboxes.
+> "AI lowers the floor, but raises the ceiling."
+> Dylan Field, CEO of Figma ([as reported by Greylock](https://greylock.com/?p=12179))
 
-## The question
+The floor is where most people are standing. Lovable says 80% of the people building on it are in non-technical roles. Figma says about two thirds of its monthly users aren't designers, and that nearly 60% of the files made in Figma Make in 2025 came from non-designers.
 
-Most people who ask an AI for a website are not designers. They write two sentences, they cannot tell a focus ring from a tap target, and they will not find out that the phone menu never opens until a customer tells them. **LayPrompt measures how well built that website is (can a visitor read it, use it on a phone, use it with a keyboard, and get a response from every button, link and form), and what one sentence of asking would have bought. It does not measure how good the site looks.**
+These are people who type two sentences, get a website back, and have no way to tell whether it's any good. They don't know what a focus ring is. They won't find out the phone menu never opens until a customer tells them.
 
-## What is new
+Everyone talks about the ceiling. I wanted to know what's waiting for people at the floor.
 
-- **The grader uses the page.** Accessibility linters read markup. LayPrompt opens each page in a real browser as a phone and as a desktop and operates it: it tabs through every control, opens the menu, clicks every button, submits the form empty and filled in, follows every navigation link, measures contrast from the pixels, shrinks the screen to 320px, widens the text spacing, lengthens the headings, switches JavaScript off and asks for reduced motion.
-- **No model judges anything.** All 38 scored checks are code, and each is tied to a written rule (WCAG 2.2, Emil Kowalski's published design engineering rules, Apple and Material platform guidance). A check is scored only if a visitor could notice the failure and the sources agree; six contested or style-only rules are reported and not scored.
-- **The request is the experiment.** Every business is asked for twice: the **plain** ask (the benchmark) and the **savvy** ask (the plain ask plus one sentence asking for accessibility and tested edge cases). The plain score is what an ordinary person gets. The paired gap between the two is the cost of not knowing to ask, which is the part that is specific to a non-expert.
+## What we measure
+
+How well built a website is when the person asking doesn't know what to ask for.
+
+Not how it looks. Whether it works: can a visitor read it, use it on a phone, use it with a keyboard, and get a response from every button, link and form? Does it survive a small screen, longer text, or JavaScript switched off?
+
+Then the part that makes it a story. Every request is run twice. Once exactly as a business owner would type it. And once with a single extra sentence, the kind a designer would think to add: *"please make sure it's accessible and works well on phones, and test all the edge cases so that nothing on it is broken."*
+
+The first score is what a layperson gets. The difference between the two is what it costs them to not know that sentence.
+
+## Why existing evals miss it
+
+They test the ceiling. The prompts are written by people who already know what good looks like, so they tell you what a model can do when it's asked well. Almost nobody is asked well.
+
+Three more gaps:
+
+- **Accessibility checkers read the code.** They don't open the menu or submit the form, so a page can pass and still be broken in your hand.
+- **Screenshot-and-judge benchmarks ask a model to rate a picture.** A picture can't tell you whether the button does anything, and you can't rerun a model's opinion and get the same answer.
+- **One prompt per task.** If you only ask one way, you can't separate what a model does by default from what it could have done if you'd known to ask.
+
+LayPrompt changes the person asking, and then actually uses what comes back.
 
 ## Tasks
 
-24 small businesses chosen to pull in different directions, from a monster truck rally to a hospice (`briefs/businesses.json`). Each request is two or three sentences in the owner's voice and ends by asking for one way to get in touch, so every page has a form to test. The model returns one self-contained `index.html`. Tasks are in Harbor format, one folder per task, with a reference solution that scores 1.00.
+24 small businesses, picked to pull in different directions: a monster truck rally, a hospice, a punk label, a private bank, a tea room with eight seats.
 
-## Why the grader can be trusted
+Each request is two or three sentences in the owner's own voice, with no design words in it, and ends by asking for some way to get in touch. So every page has a form to test. The tea room owner, for example, says they have eight seats, take reservations only, run a 90-minute tea ceremony, and want guests to be able to request a reservation on the site. That's the whole brief.
 
-1. **A deliberately plain reference page scores 1.00.** A perfect score needs care, not flair.
-2. **Every check has a broken twin.** The self-test breaks the reference page one way at a time; each twin must fail exactly the check it targets and nothing else.
-3. **It was attacked.** A red team wrote 62 pages to fool the first grader in both directions. The frozen grader closes 46 of them. The 16 left open (for example a dark colour scheme, or headings faked with styled divs) are listed in the repository.
-4. **It was audited by hand** against 39 real model pages (30 kinds of missed defect and 11 false alarms in the first grader). The largest finding, that contrast was being judged on a median of 9.5% of a page's text, led to measuring contrast from pixels.
-5. **No number was reported until failures behind it were read.** That habit found more false alarms after the audit, among them hidden skip links read as invisible text, spam-trap fields the grader was typing into, and a length gate that scored four real pages zero. Each one is in `PROGRESS.md` with its fix.
-6. **It runs the same on Valkyrie.** The reference solution scores 100% on all 24 frozen tasks. For 48 pages graded both inside the Modal sandbox and on a laptop with the same `grade.mjs`, 1,530 of 1,554 individual check results are identical (mean score 0.913 against 0.922). The 24 that differ are layout stress checks, which we attribute to different installed fonts.
+The model gives back one self-contained page. Tasks are standard Harbor folders that run on Valkyrie with Modal sandboxes, and the reference solution scores 100%.
+
+## Grader
+
+All code. No model judges anything.
+
+It opens each page in a real browser, as a phone and as a desktop, and uses it the way a design engineer would in a review. It tabs through every control. It opens the phone menu. It clicks every button. It submits the form empty, then filled in. It follows every link in the navigation. It measures text contrast from the actual pixels. Then it makes life hard: a 320px screen, wider text spacing, longer headings, JavaScript off, reduced motion.
+
+That's 38 checks, each tied to a written rule (WCAG 2.2, Emil Kowalski's design engineering rules, Apple and Material guidance). A check only counts if a visitor could notice the failure and the sources agree it's a failure.
+
+Why trust a grader built in a day?
+
+- **Every check has a broken twin.** A copy of the reference page, broken in one way, has to fail that check and nothing else. All 54 do.
+- **I had it attacked.** A red team wrote 62 pages to fool it. It now catches 46, and the 16 it misses are listed in the repo.
+- **I checked it by hand.** 39 real pages, one at a time. That's how I found the first version was only judging contrast on about a tenth of the text.
+- **I read the failures before reporting any number.** That caught more false alarms, like the grader typing into a hidden spam trap and blaming the page.
+- **It behaves the same on Valkyrie.** On 48 pages graded in the sandbox and on my laptop, 1,530 of 1,554 check results match.
 
 ## Results
 
-Ten models each built the 24 websites from the plain ask and again from the savvy ask: 480 pages.
+Ten models, 24 businesses, two ways of asking: 480 pages.
 
-- **The plain ask separates models.** Scores run from 0.77 (Qwen 3.8 Max, GLM 5.4) to 0.94 (Claude Opus 5.5, Claude Sonnet 5.5), with 95% intervals of about ±0.02 to ±0.04.
-- **Nobody gets a clean page by default.** 1 of 240 plain pages passes every check. The average page has 2.2 defects from the best model and 7.4 from the worst.
-- **One sentence helps every model.** The savvy ask raises all ten scores, by 0.01 to 0.13; for nine the 95% interval excludes zero. The gap is about 0.02 for the strongest models and 0.09 to 0.13 for the four weakest. A person who doesn't know to ask loses the most on the models that are already weakest.
-- **Asking never closes the gap.** With the savvy sentence, 8 of 240 pages are clean and the models still ship 1.2 to 4.9 defects a page.
-- **What asking fixes, and what it doesn't.** Pages with no contrast failures go from 34% to 72%, pages that survive one long word from 64% to 82%, pages still readable with JavaScript off from 73% to 90%. Feedback when a button is pressed does not move (28%, then 24%), nor do navigation links that land under a sticky header (87% both times). Asked to be careful, models get more defensive but not more responsive.
-- **The pages also look more alike.** A separate fingerprint of each page's look (colour, type, shape, density) shows the pages a model builds for 24 unrelated businesses are more alike under the savvy ask for all ten models (mean range 0.75 to 0.62). This shows sameness, not whether a visitor would find the pages better or worse; that question is open.
-- **It is the asking, not the length.** As a control, nine models were given long designer-written briefs with audience, tone and visual direction but no request for care. Mean craft was 0.85, the same as on the plain ask.
+**If you just ask, you get a flawed website.** Scores run from 0.77 to 0.94. Out of 240 pages, exactly one came back with nothing wrong. The best model averages 2.2 defects a page. The worst averages 7.4.
 
-The full tables, with 95% bootstrap intervals over businesses, are in the README. Every number opens to its page and its reasons in the explorer (`docs/index.html`).
+**One sentence helps every single model.** All ten improve, and for nine of them it's beyond chance.
 
-## Limits
+**The weaker the model, the more it costs you to not know.** For the strongest models the gap is about 0.02. For the four weakest it's 0.09 to 0.13. So the people who know the least, on the cheapest tools, lose the most.
 
-- One page type and one output format: a single-file small-business site.
-- The checks measure whether a page is well built, not whether it is beautiful or right for the business. Range is a measure of sameness, not of taste. Whether the savvy ask changes how good a page looks to a visitor is not measured; a blind pairwise comparison with a written rubric, checked against human picks, is the natural next step.
-- The savvy ask is one sentence. A second wording with none of the same key words, run on three models, also raised all three (by 0.02, 0.04 and 0.12), but two wordings are not every way of asking.
-- The four Claude models were run through the Claude Code command line on a laptop because we had no API key for them on Valkyrie; the six open models ran one-shot on Valkyrie. The pages are scored by the same grader, but the harness differs, so compare the two groups with care.
-- Published numbers come from re-grading every saved page on a laptop with one frozen copy of the grader. A fresh run on Valkyrie scores about 0.01 lower, because the sandbox is slightly stricter on the layout stress checks.
-- The four Claude models are within 0.02 of each other on the plain ask. They separate by category and by gap, not by total.
-- Part of the larger gap on weaker models is headroom: a model at 0.94 has less left to fix than a model at 0.77.
+| Model | Just asking | With the sentence | Gap |
+| --- | --- | --- | --- |
+| Claude Opus 5.5 | 0.94 | 0.96 | +0.02 |
+| Claude Sonnet 5.5 | 0.94 | 0.95 | +0.01 |
+| Claude Haiku 5.5 | 0.92 | 0.96 | +0.03 |
+| Claude Fable 5.2 | 0.92 | 0.97 | +0.04 |
+| DeepSeek V4.1 Flash | 0.89 | 0.96 | +0.06 |
+| Inkling | 0.86 | 0.90 | +0.04 |
+| Kimi K3 | 0.80 | 0.93 | +0.13 |
+| Muse Spark Open | 0.79 | 0.90 | +0.11 |
+| GLM 5.4 | 0.77 | 0.89 | +0.12 |
+| Qwen 3.8 Max | 0.77 | 0.86 | +0.09 |
 
-## Rerun it
+**Asking never gets you all the way.** Even with the sentence, only 8 of 240 pages are clean, and models still ship 1.2 to 4.9 defects a page.
 
-```bash
-python3 scripts/build_tasks.py
-valk dataset push plain-ask/plain ./tasks/plain
-valk dataset push plain-ask/savvy ./tasks/savvy
-./scripts/hosted_run.sh plain-glm-5.4 zai-org/GLM-5.4 https://YOUR-ENDPOINT/v1
-```
+**What asking fixes, and what it doesn't.** Pages with no contrast problems go from 34% to 72%. Pages that still work with JavaScript off go from 73% to 90%. But a button that reacts when you press it? 28% before, 24% after. Asked to be careful, models get more defensive. They don't get more responsive.
 
-The README has the full steps, including the self-test and re-grading saved pages locally.
+**It's the asking, not the length.** I gave nine models long, detailed briefs written the way a designer would, but without asking for care. They scored the same as the plain request. And a second version of the sentence, with none of the same key words, still helped all three models I tried it on.
+
+**One side effect.** With the careful sentence, the 24 sites a model builds start to look more alike, for all ten models. Whether people like them more or less, I don't know yet.
+
+## What to keep in mind
+
+- The four Claude models ran through the Claude Code command line because I had no API key for them on Valkyrie. The six open models ran one-shot on Valkyrie. Same grader, different harness, so compare those two groups with care.
+- The four Claude models sit within 0.02 of each other when you just ask. They separate by the size of the gap, not the total.
+- Part of the bigger gap on weaker models is headroom: a model at 0.94 has less left to fix than one at 0.77.
+- It's one kind of page, a single-file small-business site, and it measures how well built the page is, not whether it's beautiful.
+- A fresh run on Valkyrie scores about 0.01 lower than the published numbers, because the sandbox is slightly stricter on the layout stress checks.
+
+Every number opens to the page behind it: [megany128.github.io/layprompt](https://megany128.github.io/layprompt/). The full tables with intervals and the one command to rerun everything (`./scripts/rerun.sh`) are in the README.
+
+## Sources for the opening
+
+All three figures are reported by the companies themselves.
+
+- Dylan Field quote: [Greylock](https://greylock.com/?p=12179)
+- Lovable, 80% of builders in non-technical roles: [Lovable, "A first look at the build economy"](https://lovable.dev/blog/a-first-look-at-the-build-economy)
+- Figma, about two thirds of monthly active users are not designers: [Figma newsroom](https://www.figma.com/newsroom/)
+- Figma Make, nearly 60% of 2025 files created by non-designers: [diginomica](https://diginomica.com/figma-crosses-1-billion-revenue-its-whos-doing-designing-matters)
