@@ -1,6 +1,6 @@
 # Plain Ask progress log
 
-Updated 4:41 PM, Sat 5 Dec 2026. A benchmark of what AI builds when an ordinary person asks for a website in plain words. Every page is scored in code, with no model acting as judge.
+Updated 5:00 PM, Sat 5 Dec 2026. A benchmark of what AI builds when an ordinary person asks for a website in plain words. Every page is scored in code, with no model acting as judge.
 
 ## Where it stands
 
@@ -83,12 +83,18 @@ Each of the 24 requests gained one plain sentence asking for a form (message, bo
 - Asking never closes all of it. With the savvy sentence, 8 of 240 pages are clean and models still ship 1.2 to 4.9 defects per page.
 - What asking fixes: pages with no contrast failures (34% on the plain ask, 72% on the savvy ask), layouts that survive one long word (64% to 82%), pages readable with JavaScript off (73% to 90%), form fields that do not make an iPhone zoom (79% to 97%).
 - What asking does not fix: feedback when you press a button (28% of pages, then 24%), hover feedback (82%, then 81%), navigation links that land under a sticky header (87% both times). Models hear "accessible" and get more defensive, but not more responsive.
-- Care costs character. A fingerprint of each page's look shows a model's 24 sites are more alike under the savvy ask, for all ten models (mean range 0.75 to 0.62).
+- The pages also look more alike under the savvy ask. A fingerprint of each page's look shows a model's 24 sites are closer to one another for all ten models (mean range 0.75 to 0.62). This is sameness, not a verdict on whether visitors would like them more or less.
 - It is the asking, not the length. Nine models given long designer-written briefs with no request for care scored 0.85 on craft, the same as on the plain ask.
 - The gap does not hang on one wording. A second savvy sentence with none of the same key words raised all three models it was tried on (by 0.02, 0.04 and 0.12).
 - The grader gives nearly the same answer in the Valkyrie sandbox as on a laptop: 1,530 of 1,554 check results identical on 48 pages. The sandbox is about 0.01 stricter, on layout stress checks.
 
 ## Work log (newest first)
+
+### 4:55 PM: Taste judge considered and left out
+
+Megan asked whether the savvy ask also changes how good a page looks to a person. A blind model judge was drafted and stopped before any result was used. It would not move any judging criterion, it would put a model-judged number next to an all-code grader, and it needs human picks to validate in the last hour. The claim "care costs character" went further than the data, so it now says only that the pages look more alike.
+
+Decision: No judge. State the open question in the limits.
 
 ### 4:35 PM: Final numbers, parity and controls
 

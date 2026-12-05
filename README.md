@@ -134,7 +134,7 @@ A second, separate number, **range**, comes from a design fingerprint taken at d
 
 1. **A reference page scores 1.00.** `oracle/index.html` is deliberately plain. A perfect score needs no visual flair, only care.
 2. **Every check has a broken twin.** `grader/selftest/run.py` breaks the reference page one way at a time. Each twin must fail exactly the check it targets and nothing else.
-3. **It was attacked.** `grader/redteam/` holds 62 pages written to fool the first grader in both directions: bad pages that scored 1.00 and good pages that lost points. `regrade.py` there re-runs them against the current grader. The holes that real models could fall into were fixed; the rest are listed under Limits.
+3. **It was attacked.** `grader/redteam/` holds 62 pages written to fool the first grader in both directions: bad pages that scored 1.00 and good pages that lost points. `regrade.py` there re-runs them against the current grader: the frozen grader closes 46 of the 62, and the 16 still open are listed in `grader/redteam/results.json`. The holes that real models could fall into were fixed; the rest are listed under Limits.
 4. **It was audited against real pages by hand.** `grader/audit/` is a review of 39 real model pages: 30 kinds of defect the first grader missed and 11 false alarms. The biggest finding (contrast was being measured on a median of 9.5% of the text) led to measuring contrast from pixels.
 5. **The reasons behind the scores were read.** Before any number was reported, a sample of the failures on real pages was checked by hand; `PROGRESS.md` lists each false alarm found this way and the fix.
 6. **Stress checks only count new damage.** A page that already scrolls sideways at 390px is not penalised again at 320px.
