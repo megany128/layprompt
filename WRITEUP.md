@@ -4,7 +4,7 @@ Frontier AI Evals hackathon at Cornell, Design track. Built solo in one day on V
 
 ## The question
 
-Most people who ask an AI for a website are not designers. They write two sentences, they cannot tell a focus ring from a tap target, and they will not find out that the phone menu never opens until a customer tells them. **LayPrompt measures the design quality an ordinary person gets without knowing to ask for it, and what one sentence of asking would have bought them.**
+Most people who ask an AI for a website are not designers. They write two sentences, they cannot tell a focus ring from a tap target, and they will not find out that the phone menu never opens until a customer tells them. **LayPrompt measures how well built that website is (can a visitor read it, use it on a phone, use it with a keyboard, and get a response from every button, link and form), and what one sentence of asking would have bought. It does not measure how good the site looks.**
 
 ## What is new
 

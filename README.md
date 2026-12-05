@@ -2,7 +2,7 @@
 
 **What does an AI build when an ordinary person asks for a website in plain words, and nobody checks the details?**
 
-Most people who ask an AI for a website are not designers. They write one or two sentences ("I run a funeral home in a small town, can you make me a website?"), they cannot tell a focus ring from a tap target, and they will not notice that the phone menu never opens until a customer tells them. LayPrompt measures the part of design quality those people cannot ask for and cannot inspect.
+Most people who ask an AI for a website are not designers. They write one or two sentences ("I run a funeral home in a small town, can you make me a website?"), they cannot tell a focus ring from a tap target, and they will not notice that the phone menu never opens until a customer tells them. LayPrompt measures how well built the site is: whether a visitor can read it, use it on a phone, use it with a keyboard, and get a response from every button, link and form. That is the part those people cannot ask for and cannot inspect. It does not measure how good the site looks.
 
 Each task is a short request from a business owner. The model returns one self-contained page. The grader then **uses** the page the way a design engineer would in review: it tabs through it, opens the phone menu, clicks every button, submits the form empty and filled, follows the navigation links, shrinks the screen, widens the text spacing, lengthens the headings, switches JavaScript off and asks for reduced motion. Every check is code. No model judges anything.
 
