@@ -142,7 +142,15 @@ A second, separate number, **range**, comes from a design fingerprint taken at d
 6. **Stress checks only count new damage.** A page that already scrolls sideways at 390px is not penalised again at 320px.
 7. **It gives the same answer in the sandbox and on a laptop.** `scripts/parity.py` compares the scores written inside the Modal sandbox with a local re-grade of the same pages; the result is in `results/parity.json` and under Results.
 
-## Run it
+## Rerun the results with one command
+
+```bash
+./scripts/rerun.sh
+```
+
+This re-grades all 480 published pages (`docs/p/`, exactly as the models wrote them) with the frozen grader and rebuilds the tables above. It needs node and python3, installs Playwright into `grader/` on first run, and takes about an hour at four browsers. `./scripts/rerun.sh 4 plain/kimi-k3` does one model in a few minutes.
+
+## Run it on a new model
 
 Requirements: the Valkyrie CLI (`valk`), a sandbox provider (we used Modal), and an OpenAI-compatible endpoint for each model.
 
@@ -173,6 +181,7 @@ python3 scripts/build_results.py v3     # the tables in this README
 
 ```
 briefs/businesses.json   the 24 businesses and their requests
+scripts/rerun.sh         one command: re-grade every published page and rebuild the tables
 scripts/build_tasks.py   builds the Harbor task folders
 tasks/{plain,savvy}/      the benchmark (tasks/savvy2 and tasks/designer are the two control sets): task.toml, instruction.md, tests/, environment/Dockerfile, solution/solve.sh, metric.py
 grader/                  grade.mjs, checks.json, test.sh, Dockerfile, selftest/, redteam/, audit/
