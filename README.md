@@ -2,7 +2,7 @@
 
 **What does an AI build when an ordinary person asks for a website in plain words, and nobody checks the details?**
 
-**[Open the results explorer](https://megany128.github.io/layprompt/)**: one worked example, the leaderboard, and every score with the page and the reasons behind it.
+**[Read the write-up](WRITEUP.md)** for the story in two minutes. **[Open the results explorer](https://megany128.github.io/layprompt/)**: one worked example, the leaderboard, and every score with the page and the reasons behind it.
 
 Most people who ask an AI for a website are not designers. They write one or two sentences ("I run a funeral home in a small town, can you make me a website?"), they cannot tell a focus ring from a tap target, and they will not notice that the phone menu never opens until a customer tells them. LayPrompt measures how well built the site is: whether a visitor can read it, use it on a phone, use it with a keyboard, and get a response from every button, link and form. That is the part those people cannot ask for and cannot inspect. It does not measure how good the site looks.
 
@@ -88,6 +88,24 @@ Range is how different a model's pages for unrelated businesses are from one ano
 Every number opens to its page and its reasons in the [explorer](https://megany128.github.io/layprompt/) (`docs/index.html`).
 
 <!-- RESULTS:END -->
+
+### What asking fixes, and what it doesn't
+
+Share of pages that pass a check completely, plain ask then savvy ask, across all ten models:
+
+| Check | Plain | Savvy |
+| --- | --- | --- |
+| No text below AA contrast | 34% | 72% |
+| Survives one long word | 64% | 82% |
+| Readable with JavaScript off | 73% | 90% |
+| Inputs at 16px or more | 79% | 97% |
+| Respects reduced motion | 70% | 94% |
+| Has a main landmark | 80% | 100% |
+| Buttons react when pressed | 28% | 24% |
+| Hover styles kept off touch screens | 82% | 81% |
+| Navigation links land clear of a sticky header | 87% | 87% |
+
+Asked to be careful, models get more defensive but not more responsive: the checks about feedback do not move. With the savvy ask, 8 of 240 pages pass every check.
 
 ## Why this is different from existing design benchmarks
 
@@ -204,6 +222,8 @@ PROGRESS.md              the build log: every decision, false alarm and fix, in 
 - Thresholds (95 characters a line, 24px targets, 11px text) follow the cited rules where they give a number and are stated in `checks.json` where they do not.
 - A single file with no network cannot send a form anywhere, so the form checks test that the page validates and answers, not that a message arrives.
 - Known holes left open, each with a page in `grader/redteam/`: a dark colour scheme is not graded (1 of 96 pages we looked at had one), headings faked with styled divs, text scaled down with a transform, lines that overlap, and pages built to sit exactly on a threshold.
+- Part of the larger gap on weaker models is headroom: a model at 0.94 has less left to fix than a model at 0.77.
+- The four Claude models are within 0.02 of each other on the plain ask. They separate by category and by gap, not by total.
 - The Claude models were run through the Claude Code command line on a laptop, not through Valkyrie, because we had no API key for them. Their pages are scored by the same grader, but the harness differs from the one-shot agent the open models used, so compare the two groups with care.
 - All published numbers come from re-grading the saved pages with one frozen copy of the grader (`scripts/regrade.py`), so every model and arm is scored by identical code. The scores Valkyrie showed during the day came from earlier versions of the grader. A fresh run on Valkyrie will score about 0.01 lower than the tables here, because the sandbox is slightly stricter on the layout stress checks (see Checks on the grader).
 
