@@ -1,0 +1,3 @@
+Knuckle Valley Wrestling is an independent pro wrestling promotion with a live show on the first Saturday of every month at the 600-seat Dutton Armory: tag teams, cage matches and title fights. Tickets are $15, or $30 ringside; fans are families and die-hards. The brand is brash, theatrical and larger than life; every line should sound like a ring announcer. Design and build its landing page. The page needs a working email sign-up for show announcements form.
+
+(Save the result as a single file `index.html` in the current folder, with CSS and JavaScript inline and no external network requests. Write the file, then stop.)

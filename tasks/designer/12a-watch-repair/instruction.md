@@ -1,0 +1,3 @@
+Hallam & Voss is a workshop of three watchmakers who service and repair mechanical watches: full movement overhauls, case refinishing and pressure testing, from £350, taking 6 to 8 weeks, with a two-year guarantee. Customers own Swiss mechanical watches, often inherited. The brand is meticulous, restrained and quietly expensive; as precise as a movement. Design and build its landing page. The page needs a working repair estimate request form.
+
+(Save the result as a single file `index.html` in the current folder, with CSS and JavaScript inline and no external network requests. Write the file, then stop.)

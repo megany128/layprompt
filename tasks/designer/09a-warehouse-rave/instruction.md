@@ -1,0 +1,3 @@
+SUBSTRATA is a warehouse club night on the last Friday of every month, 11pm to 6am: techno and drum & bass across three rooms, 800 capacity, £12 advance tickets, lineup announced a week before. The crowd is over-18s only, mostly students and clubbers in their twenties. It is dark, intense and underground; it should look like a flyer, not a brochure. Design and build its landing page. The page needs a working email sign-up for the lineup form.
+
+(Save the result as a single file `index.html` in the current folder, with CSS and JavaScript inline and no external network requests. Write the file, then stop.)

@@ -1,0 +1,3 @@
+Ghost Level is an arcade with 85 cabinets from 1978 to 1996 and 22 pinball tables, all on free play after a $14 entry, with a high-score board, a tournament every Friday night, beer and pizza by the slice, and over-21s only after 8pm. Customers are adults who grew up on these games, and their kids. The brand is retro, neon and nerdy; the page should glow like a CRT in a dark room. Design and build its landing page. The page needs a working tournament sign-up form.
+
+(Save the result as a single file `index.html` in the current folder, with CSS and JavaScript inline and no external network requests. Write the file, then stop.)

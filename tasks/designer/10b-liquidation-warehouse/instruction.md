@@ -1,0 +1,3 @@
+Dollar Dave's Liquidation Depot is a 30,000-square-foot warehouse selling overstock and customer returns (furniture, mattresses, tools, TVs) at 40 to 70 percent off store prices, with new truckloads every Thursday, no holds, open 7 days. Customers are bargain hunters, landlords and resellers. The brand is loud, crammed and urgent; every inch of the page should be shouting a deal. Design and build its landing page. The page needs a working truckload email sign-up form.
+
+(Save the result as a single file `index.html` in the current folder, with CSS and JavaScript inline and no external network requests. Write the file, then stop.)

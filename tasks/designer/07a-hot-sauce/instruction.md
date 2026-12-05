@@ -1,0 +1,3 @@
+Gutpunch makes small-batch hot sauce in five heat levels, the hottest made with Carolina Reapers at 1.2 million Scoville, sold at $9 a bottle online and at chili festivals. There's a monthly wing challenge with a waiver to sign; customers are chili-heads who film themselves trying it. The brand is fiery, brash and a little unhinged; it should dare you. Design and build its landing page. The page needs a working wing challenge sign-up form.
+
+(Save the result as a single file `index.html` in the current folder, with CSS and JavaScript inline and no external network requests. Write the file, then stop.)
