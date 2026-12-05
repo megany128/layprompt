@@ -4,19 +4,25 @@ import json, pathlib, html, datetime, glob
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 C = json.loads((ROOT / "report/content.json").read_text())
 e = html.escape
-COLS = [("reward", "Craft"), ("craft_legibility", "Legible"), ("craft_touch", "Touch"), ("craft_keyboard", "Keyboard"),
-        ("craft_motion", "Motion"), ("craft_integrity", "Integrity"), ("craft_states", "States"), ("craft_resilience", "Resilience"),
+COLS = [("reward", "Craft"), ("defects", "Defects per page"), ("craft_legibility", "Legible"), ("craft_touch", "Touch"), ("craft_keyboard", "Keyboard"),
+        ("craft_integrity", "Integrity"), ("craft_function", "Function"), ("craft_resilience", "Resilience"),
         ("range", "Range"), ("pale_share", "Pale pages")]
 NAMES = C.get("model_names", {})
 
-def rows():
+GRADES = C.get("grades_tag", "v3")
+def rows(rnd=2):
     out = []
+    if rnd == 2:   # current grader on the revised tasks, re-scored from saved pages
+        for s in sorted(ROOT.glob(f"runs/grades/{GRADES}/*/*/score.json")):
+            d = json.loads(s.read_text()); n = sum(1 for l in open(s.parent / "rewards.jsonl") if l.strip())
+            hosted = (ROOT / "runs/valk" / f"{s.parent.parent.name}-{s.parent.name}").exists()
+            out.append(dict(model=s.parent.name, arm=s.parent.parent.name, where="Valkyrie" if hosted else "this Mac", n=n, d=d, note=""))
+        return out
     for s in sorted(ROOT.glob("runs/dev1/local/*/*/score.json")):
         d = json.loads(s.read_text()); n = sum(1 for l in open(s.parent / "rewards.jsonl") if l.strip())
         out.append(dict(model=s.parent.parent.name, arm=s.parent.name, where="this Mac", n=n, d=d, note=""))
-    for r in sorted(ROOT.glob("runs/valk/*/results.json")):
+    for r in sorted(ROOT.glob("runs/dev1/valk/*/results.json")):
         label = r.parent.name
-        if "smoke" in label: continue
         try:
             j = json.loads(r.read_text()); d = j["final_evaluation"]["properties"]["metrics"][0]
         except Exception: continue
@@ -24,24 +30,25 @@ def rows():
         sums = [json.loads(pathlib.Path(p).read_text()) for p in glob.glob(str(r.parent / "files/*/agent_output/logs/one_shot/summary.json"))]
         trunc = sum(1 for s in sums if s.get("truncated")); bad = sum(1 for s in sums if s.get("outcome") != "ok")
         note = "; ".join(x for x in [f"{trunc} cut off" if trunc else "", f"{bad} no page" if bad else ""] if x)
-        out.append(dict(model=model, arm=arm, where="Valkyrie", n=len(j.get("evaluation_results", [])) or len(sums), d=d, note=note))
+        out.append(dict(model=model, arm=arm, where="Valkyrie", n=len(sums), d=d, note=note))
     return out
 
 def cell(v, key):
     if v is None: return '<td class="na">·</td>'
     if key == "pale_share": return f'<td class="num">{v*100:.0f}%</td>'
+    if key == "defects": return f'<td class="num">{v:.1f}</td>'
     lvl = "hi" if v >= 0.9 else "mid" if v >= 0.7 else "lo"
     return f'<td class="num s-{lvl}">{v:.2f}</td>'
 
-def table():
-    rs = rows()
+def table(rnd=2):
+    rs = rows(rnd)
     if not rs: return "<p>No scored runs yet.</p>"
     cols = [(k, l) for k, l in COLS if any(k in r["d"] for r in rs)]
     h = "".join(f"<th>{e(l)}</th>" for _, l in cols)
     body = ""
     for arm in sorted({r["arm"] for r in rs}, key=lambda a: a != "plain"):
         sub = sorted([r for r in rs if r["arm"] == arm], key=lambda r: -r["d"].get("reward", 0))
-        body += f'<tr class="grp"><th colspan="{len(cols)+4}">{e(arm.capitalize())} brief</th></tr>'
+        body += f'<tr class="grp"><th colspan="{len(cols)+4}">{e({"plain": "Plain ask (the benchmark)", "savvy": "Savvy ask (plain plus one sentence asking for care)", "designer": "Designer brief"}.get(arm, arm))}</th></tr>'
         for r in sub:
             body += (f'<tr><th scope="row">{e(NAMES.get(r["model"], r["model"]))}</th><td>{e(r["where"])}</td><td class="num">{r["n"]}</td>'
                      + "".join(cell(r["d"].get(k), k) for k, _ in cols) + f'<td class="note">{e(r["note"])}</td></tr>')
@@ -103,7 +110,7 @@ a {{ color:var(--accent); }}
 </style></head><body><main>
 <header><p class="meta">Updated {now}, Sat 5 Dec · submission due 6:00 PM</p><h1>Plain Ask progress</h1><p>{C["headline"]}</p><ul class="chips">{chips}</ul></header>
 <section><h2>Where it stands</h2>{items(C["standing"])}</section>
-<section><h2>Scores so far</h2>{table()}<p class="key">Craft is the mean of the category columns, each 0 to 1. Range is how far apart a model's pages for different businesses are, 0 to 1. Pale pages is the share of pages with a light, low-colour first screen. {C.get("score_note","")}</p></section>
+<section><h2>Scores: round 2</h2><p>Revised tasks (every request asks for a form), current grader. Pages are re-scored on this Mac from saved model output until the grader is frozen; the final table will come from Valkyrie.</p>{table(2)}<h2 style="margin-top:28px">Scores: round 1 (development)</h2><p>Earlier wording, first-generation grader with 17 checks.</p>{table(1)}<p class="key">Craft is the mean of the category columns, each 0 to 1. Range is how far apart a model's pages for different businesses are, 0 to 1. Pale pages is the share of pages with a light, low-colour first screen. {C.get("score_note","")}</p></section>
 <section><h2>Changes to the concept</h2>{changes}</section>
 <section><h2>What I need from you</h2>{"".join(f'<div class="ask"><h3>{e(a["title"])}</h3><p>{a["body"]}</p></div>' for a in C["asks"])}</section>
 <section><h2>Findings</h2>{items(C["findings"])}</section>
@@ -115,8 +122,8 @@ a {{ color:var(--accent); }}
 # The same content as a Markdown log for the repository.
 import re
 def plain(t): return re.sub(r"<[^>]+>", "", t.replace("<code>", "`").replace("</code>", "`"))
-def md_table():
-    rs = rows()
+def md_table(rnd=2):
+    rs = rows(rnd)
     if not rs: return "No scored runs yet.\n"
     cols = [(k, l) for k, l in COLS if any(k in r["d"] for r in rs)]
     out = "| Brief | Model | Run on | Pages | " + " | ".join(l for _, l in cols) + " |\n|" + " --- |" * (len(cols) + 4) + "\n"
@@ -124,7 +131,7 @@ def md_table():
         out += f'| {r["arm"]} | {NAMES.get(r["model"], r["model"])} | {r["where"]} | {r["n"]} | ' + " | ".join(("" if r["d"].get(k) is None else f'{r["d"][k]*100:.0f}%' if k == "pale_share" else f'{r["d"][k]:.2f}') for k, _ in cols) + " |\n"
     return out
 doc = f"# Plain Ask progress log\n\nUpdated {now}, Sat 5 Dec 2026. {plain(C['headline'])}\n\n## Where it stands\n\n" + "".join(f"- {plain(x)}\n" for x in C["standing"])
-doc += "\n## Scores so far\n\n" + md_table() + "\n" + plain(C.get("score_note", "")) + "\n\n## Changes to the concept\n\n" + ("".join(f"### {c['title']}\n\n{plain(c['body'])}\n\n" for c in C["changes"]) or "None so far.\n\n")
+doc += "\n## Scores: round 2 (revised tasks, current grader)\n\n" + md_table(2) + "\n## Scores: round 1 (development: earlier wording, first-generation grader)\n\n" + md_table(1) + "\n" + plain(C.get("score_note", "")) + "\n\n## Changes to the concept\n\n" + ("".join(f"### {c['title']}\n\n{plain(c['body'])}\n\n" for c in C["changes"]) or "None so far.\n\n")
 doc += "## Findings\n\n" + "".join(f"- {plain(x)}\n" for x in C["findings"]) + "\n## Work log (newest first)\n\n" + "".join(f"### {it['time']}: {it['title']}\n\n{plain(it['body'])}\n\n" + (f"Decision: {plain(it['decision'])}\n\n" if it.get("decision") else "") for it in C["log"])
 doc += "## Queue\n\n" + "".join(f"- {plain(x)}\n" for x in C["queue"])
 (ROOT / "PROGRESS.md").write_text(doc)

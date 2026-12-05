@@ -1,21 +1,26 @@
 #!/usr/bin/env python3
 """Build Harbor task folders from briefs/businesses.json.
-  python3 scripts/build_tasks.py           -> tasks/plain/<id>/ and tasks/designer/<id>/
-Each task = one request for a website. `plain` is how an ordinary person asks; `designer` is the same job
-briefed by a designer (the control arm). The grader and sandbox are identical for both."""
-import json, shutil, pathlib, html
+  python3 scripts/build_tasks.py [arm ...]   -> tasks/<arm>/<id>/   (default: all three arms)
+Each task = one request for a website, in three versions. The grader and sandbox are identical for all.
+  plain     how an ordinary person asks (the benchmark)
+  savvy     the same request plus one sentence from someone who knows to ask for care, in general terms (the control for
+            "what does knowing to ask buy you?")
+  designer  the same job briefed by a designer, with audience, tone and visual direction (the control for looks)"""
+import json, shutil, pathlib, html, sys
+SAVVY = "One more thing: please make sure it's accessible and works well on phones, and test all the edge cases so that nothing on it is broken."
+KIND = {"plain": "plain, non-designer", "savvy": "plain but savvy (also asks for accessibility and edge cases)", "designer": "designer-written"}
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HARNESS = "\n\n(Save the result as a single file `index.html` in the current folder, with CSS and JavaScript inline and no external network requests. Write the file, then stop.)\n"
 biz = json.loads((ROOT / "briefs" / "businesses.json").read_text())
 oracle = (ROOT / "oracle" / "index.html").read_text()
-for arm in ("plain", "designer"):
+for arm in (sys.argv[1:] or ["plain", "savvy", "designer"]):
     out = ROOT / "tasks" / arm
     if out.exists(): shutil.rmtree(out)
     out.mkdir(parents=True)
     shutil.copy(ROOT / "scripts" / "metric.py", out / "metric.py")
     for b in biz:
         t = out / b["id"]; (t / "tests").mkdir(parents=True); (t / "environment").mkdir(); (t / "solution").mkdir()
-        ask = b[arm].strip() + (" " + b["need"] if arm == "plain" else " " + b["need_designer"])  # every request asks for one working form
+        ask = b["designer"].strip() + " " + b["need_designer"] if arm == "designer" else b["plain"].strip() + " " + b["need"] + (" " + SAVVY if arm == "savvy" else "")  # every request asks for one working form
         (t / "instruction.md").write_text(ask + HARNESS)
         (t / "tests" / "needs.json").write_text('{"form": true}\n')
         shutil.copy(ROOT / "grader" / "grade.mjs", t / "tests" / "grade.mjs")
@@ -29,7 +34,7 @@ for arm in ("plain", "designer"):
 [task]
 name = "plain-ask/{arm}-{b["id"]}"
 version = "0.1.0"
-description = "Build a website for {b["name"]} from a {'plain, non-designer' if arm == 'plain' else 'designer-written'} request; graded in code on unasked-for craft."
+description = "Build a website for {b["name"]} from a {KIND[arm]} request; graded in code on unasked-for craft."
 keywords = ["plain-ask", "design", "frontend", "craft", "{arm}"]
 
 [metadata]

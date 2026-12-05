@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plain Ask: results explorer</title>
+<style>
+:root { --bg:#f6f5f1; --panel:#ffffff; --ink:#1b1d1c; --soft:#5b615e; --line:#dcdad2; --accent:#0b5d57; --on:#ffffff;
+  --s0:#f3c4bb; --s1:#f6dcb3; --s2:#f1ecb4; --s3:#cfe8c4; --s4:#a5dcc9; --na:#ecebe5; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg:#131615; --panel:#1b1f1e; --ink:#eceeed; --soft:#a4aba8; --line:#303634; --accent:#7fd6c8; --on:#0d1514;
+  --s0:#6b2f27; --s1:#664a1c; --s2:#55531d; --s3:#2f5631; --s4:#1f5a4d; --na:#232827; } }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: break-word; }
+main, header.top { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+header.top { padding-top: 36px; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.1; margin: 0 0 10px; letter-spacing: -0.01em; }
+h2 { font-size: 1.35rem; margin: 48px 0 6px; }
+p { margin: 0 0 12px; max-width: 72ch; }
+.soft { color: var(--soft); }
+.small { font-size: 0.875rem; }
+a { color: var(--accent); }
+nav.jump { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 14px 0 0; }
+nav.jump a { display: inline-block; padding: 10px 0; min-height: 44px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.scroll { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; margin-top: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; position: sticky; left: 0; background: var(--panel); }
+thead th { font-weight: 600; color: var(--soft); font-size: 0.8rem; vertical-align: bottom; white-space: normal; }
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+tbody th { font-weight: 600; }
+td.k { font-weight: 700; }
+.s0 { background: var(--s0); } .s1 { background: var(--s1); } .s2 { background: var(--s2); } .s3 { background: var(--s3); } .s4 { background: var(--s4); } .na { background: var(--na); color: var(--soft); }
+tr.cat th { text-align: left; background: var(--bg); color: var(--soft); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; position: static; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); margin-top: 10px; }
+.seg button { font: inherit; border: 0; background: transparent; color: var(--ink); padding: 10px 16px; min-height: 44px; cursor: pointer; transition: background-color 0.15s ease; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--on); font-weight: 600; }
+@media (hover: hover) { .seg button:not([aria-pressed="true"]):hover { background: var(--na); } .grid button:hover { outline: 2px solid var(--ink); outline-offset: -2px; } }
+.seg button:active, .grid button:active { transform: scale(0.97); }
+.grid td { padding: 2px; border-bottom: 0; }
+.grid th { border-bottom: 0; }
+.grid thead th { text-align: center; font-size: 0.72rem; padding: 6px 2px; }
+.grid button { font: inherit; font-size: 0.8rem; font-variant-numeric: tabular-nums; width: 100%; min-width: 34px; min-height: 34px; border: 0; border-radius: 5px; color: var(--ink); cursor: pointer; padding: 0; }
+.grid button[aria-pressed="true"] { outline: 3px solid var(--ink); outline-offset: -3px; font-weight: 700; }
+.detail { display: grid; grid-template-columns: minmax(0, 1fr) 410px; gap: 28px; margin-top: 22px; align-items: start; }
+@media (max-width: 900px) { .detail { grid-template-columns: minmax(0, 1fr); } }
+.detail h3 { margin: 0 0 4px; font-size: 1.15rem; }
+.ask { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
+.big { font-size: 2.2rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+ul.fails { list-style: none; margin: 12px 0 0; padding: 0; }
+ul.fails li { border-top: 1px solid var(--line); padding: 10px 0; }
+ul.fails strong { display: block; }
+code { font: 0.85em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--na); padding: 1px 5px; border-radius: 4px; }
+.phone { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: #fff; width: 100%; max-width: 392px; }
+.phone iframe { display: block; width: 100%; height: 700px; border: 0; background: #fff; }
+footer { max-width: 1180px; margin: 56px auto 0; padding: 20px 20px 48px; color: var(--soft); font-size: 0.875rem; border-top: 1px solid var(--line); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Plain Ask: results explorer</h1>
+  <p>What an AI builds when an ordinary person asks for a website in plain words. Every score on this page comes from code that uses the page: it tabs through it, opens the menu, submits the form, shrinks the screen. Select any score to see the page and the reasons.</p>
+  <nav class="jump" aria-label="Sections"><a href="#board">Leaderboard</a><a href="#pages">Every page</a><a href="#checks">Check by check</a></nav>
+</header>
+<main>
+  <section aria-labelledby="h-board">
+    <h2 id="board"><span id="h-board">Leaderboard</span></h2>
+    <p class="soft"><strong>Plain</strong> is the benchmark: the request as a business owner would write it. <strong>Savvy</strong> is the same request plus one sentence asking for accessibility and tested edge cases. The <strong>gap</strong> is what knowing to ask buys. Category columns are for the plain ask.</p>
+    <div class="scroll" id="boardTable" tabindex="0" role="region" aria-label="Leaderboard table"></div>
+  </section>
+  <section aria-labelledby="h-pages">
+    <h2 id="pages"><span id="h-pages">Every page</span></h2>
+    <p class="soft">One row per model, one column per business. Scores are out of 100.</p>
+    <div class="seg" id="arms" role="group" aria-label="Which request"></div>
+    <div class="scroll grid" id="gridTable" tabindex="0" role="region" aria-label="Scores for every page"></div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+  </section>
+  <section aria-labelledby="h-checks">
+    <h2 id="checks"><span id="h-checks">Check by check</span></h2>
+    <p class="soft">Share of plain-ask pages that pass each check. A dot means the check did not apply to any page (for example, no images).</p>
+    <div class="scroll" id="checkTable" tabindex="0" role="region" aria-label="Pass rate for each check"></div>
+  </section>
+</main>
+<footer>Plain Ask, built for the Frontier AI Evals hackathon at Cornell (Design track). Pages are shown exactly as the models wrote them, inside a sandboxed frame.</footer>
+<script src="data.js"></script>
+<script>
+(function () {
+  var D = window.PA, $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var run = function (arm, m) { return D.runs[arm + '/' + m]; };
+  var arms = ['plain', 'savvy', 'designer'].filter(function (a) { return Object.keys(D.runs).some(function (k) { return k.indexOf(a + '/') === 0; }); });
+  var models = Object.keys(D.runs).map(function (k) { return k.split('/')[1]; }).filter(function (m, i, a) { return a.indexOf(m) === i; })
+    .sort(function (a, b) { return ((run('plain', b) || {}).reward || -1) - ((run('plain', a) || {}).reward || -1); });
+  var name = function (m) { return D.names[m] || m; };
+  var lvl = function (v) { return v == null ? 'na' : v >= 0.93 ? 's4' : v >= 0.85 ? 's3' : v >= 0.75 ? 's2' : v >= 0.6 ? 's1' : 's0'; };
+  var num = function (v, d) { return v == null ? '·' : v.toFixed(d == null ? 2 : d); };
+  var CATS = [['craft_legibility', 'Legible'], ['craft_touch', 'Touch'], ['craft_keyboard', 'Keyboard'], ['craft_integrity', 'Integrity'], ['craft_function', 'Function'], ['craft_resilience', 'Resilience']];
+
+  // Leaderboard
+  var h = '<table><thead><tr><th scope="col">Model</th><th scope="col">Plain</th>' + (arms.indexOf('savvy') >= 0 ? '<th scope="col">Savvy</th><th scope="col">Gap</th>' : '') + '<th scope="col">Defects per page</th>' +
+    CATS.map(function (c) { return '<th scope="col">' + c[1] + '</th>'; }).join('') + '<th scope="col">Range</th></tr></thead><tbody>';
+  models.forEach(function (m) { var p = run('plain', m) || {}, s = run('savvy', m);
+    h += '<tr><th scope="row">' + esc(name(m)) + '</th><td class="k ' + lvl(p.reward) + '">' + num(p.reward) + '</td>';
+    if (arms.indexOf('savvy') >= 0) h += '<td class="' + lvl(s ? s.reward : null) + '">' + num(s ? s.reward : null) + '</td><td>' + (s && p.reward != null ? (s.reward - p.reward >= 0 ? '+' : '−') + Math.abs(s.reward - p.reward).toFixed(2) : '·') + '</td>';
+    h += '<td>' + num(p.defects, 1) + '</td>' + CATS.map(function (c) { return '<td class="' + lvl(p[c[0]]) + '">' + num(p[c[0]]) + '</td>'; }).join('') + '<td>' + num(p.range) + '</td></tr>'; });
+  $('boardTable').innerHTML = h + '</tbody></table>';
+
+  // Grid and detail
+  var arm = arms[0], sel = null;
+  function grid() {
+    $('arms').innerHTML = arms.map(function (a) { return '<button type="button" data-arm="' + a + '" aria-pressed="' + (a === arm) + '">' + a.charAt(0).toUpperCase() + a.slice(1) + '</button>'; }).join('');
+    var g = '<table><thead><tr><th scope="col">Model</th>' + D.tasks.map(function (t, i) { return '<th scope="col" title="' + esc(t.name) + '">' + (i + 1) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    models.forEach(function (m) { if (!run(arm, m)) return; g += '<tr><th scope="row">' + esc(name(m)) + '</th>';
+      D.tasks.forEach(function (t) { var key = arm + '/' + m + '/' + t.id, p = D.pages[key];
+        g += '<td>' + (p ? '<button type="button" class="' + lvl(p.s) + '" data-key="' + key + '" aria-pressed="' + (key === sel) + '" aria-label="' + esc(name(m) + ', ' + t.name + ': ' + Math.round(p.s * 100)) + '">' + Math.round(p.s * 100) + '</button>' : '<span class="na small">·</span>') + '</td>'; });
+      g += '</tr>'; });
+    $('gridTable').innerHTML = g + '</tbody></table>';
+  }
+  function detail() {
+    if (!sel || !D.pages[sel]) { $('detail').innerHTML = '<p class="soft">Select a score above to open that page.</p>'; return; }
+    var parts = sel.split('/'), p = D.pages[sel], t = D.tasks.filter(function (x) { return x.id === parts[2]; })[0] || { name: parts[2], plain: '' };
+    var fails = p.f.map(function (f) { var c = D.checks[f[0]] || ['', f[0], '']; return '<li><strong>' + esc(c[1]) + '</strong><span class="small soft">' + (f[1] ? 'Found: ' + esc(f[1]) + '. ' : '') + 'Rule: ' + esc(c[2]) + ' · <code>' + esc(f[0]) + '</code></span></li>'; }).join('');
+    $('detail').innerHTML = '<div><h3>' + esc(name(parts[1])) + ' · ' + esc(t.name) + '</h3><p class="soft small">' + esc(parts[0]) + ' ask</p>' +
+      '<p class="big">' + Math.round(p.s * 100) + '<span class="small soft"> / 100</span></p>' +
+      '<div class="ask"><span class="small soft">The request</span><br>' + esc(t.plain) + (parts[0] === 'savvy' ? ' <em>One more thing: please make sure it\'s accessible and works well on phones, and test all the edge cases so that nothing on it is broken.</em>' : parts[0] === 'designer' ? ' <em>(shown here in its plain form; this arm used the designer-written brief)</em>' : '') + '</div>' +
+      (p.thin ? '<p><strong>Scored 0:</strong> the page has fewer than 120 words, so it is not a website for this request.</p>' : '<p><strong>' + p.f.length + ' of ' + p.n + ' checks failed.</strong></p>') +
+      '<ul class="fails">' + fails + '</ul></div>' +
+      '<div><div class="phone"><iframe title="The page, at phone width" sandbox="allow-scripts allow-forms" src="p/' + esc(sel) + '.html"></iframe></div><p class="small" style="margin-top:8px"><a href="p/' + esc(sel) + '.html" target="_blank" rel="noopener">Open the page on its own</a></p></div>';
+  }
+  $('arms').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; arm = b.dataset.arm; grid(); $('arms').querySelector('[aria-pressed="true"]').focus(); });
+  $('gridTable').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; sel = b.dataset.key; history.replaceState(null, '', '#p=' + sel);
+    [].forEach.call($('gridTable').querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === b); }); detail(); });
+  var m0 = /^#p=(.+)$/.exec(location.hash); if (m0 && D.pages[m0[1]]) { sel = m0[1]; arm = sel.split('/')[0]; }
+  grid(); detail(); if (sel) $('pages').scrollIntoView();
+
+  // Check matrix (plain arm)
+  var order = ['legibility', 'touch', 'keyboard', 'integrity', 'function', 'resilience'], c = '<table><thead><tr><th scope="col">Check</th>' + models.map(function (m) { return '<th scope="col">' + esc(name(m)) + '</th>'; }).join('') + '</tr></thead><tbody>';
+  order.forEach(function (cat) { c += '<tr class="cat"><th colspan="' + (models.length + 1) + '">' + cat + '</th></tr>';
+    Object.keys(D.checks).filter(function (k) { return D.checks[k][0] === cat; }).forEach(function (k) {
+      c += '<tr><th scope="row" title="' + esc(D.checks[k][1]) + '"><code>' + k + '</code></th>' + models.map(function (m) { var v = (run('plain', m) || {})['c_' + k]; return '<td class="' + lvl(v) + '">' + (v == null ? '·' : Math.round(v * 100) + '%') + '</td>'; }).join('') + '</tr>'; }); });
+  $('checkTable').innerHTML = c + '</tbody></table>';
+})();
+</script>
+</body>
+</html>

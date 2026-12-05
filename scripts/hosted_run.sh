@@ -12,6 +12,7 @@ valk run start --agent one_shot --dataset "$DATASET" --provider modal --model "$
 RUN=$(grep -oE 'run results [0-9a-f-]{36}' "$OUT/follow.log" | awk '{print $3}' | tail -1)
 [ -z "$RUN" ] && { echo "$LABEL: no run id (see $OUT/follow.log)"; exit 1; }
 echo "$RUN" > "$OUT/run_id"
+rm -rf "$OUT/results.json" "$OUT/files"
 valk run results "$RUN" --output "$OUT/results.json" >/dev/null 2>&1
 valk run download "$RUN" --output "$OUT/files" >/dev/null 2>&1
 echo "$LABEL done: $RUN"

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Local single-session runs with the Claude Code CLI (no skills, no MCP), for development and calibration.
-# Usage: scripts/local_run.sh <model> <arm: plain|designer> [rev]  -> runs/local/<model>/<arm>/<task>/index.html
+# Usage: scripts/local_run.sh <model> <arm: plain|savvy|designer> [rev]  -> runs/local/<model>/<arm>/<task>/index.html
 # Resumable; a task folder that already exists is skipped, so two chains (one with `rev`) can share a model.
 set -u
 MODEL="$1"; ARM="$2"; ORDER="${3:-}"; ROOT="$(cd "$(dirname "$0")/.." && pwd)"

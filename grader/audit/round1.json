@@ -1,0 +1,2081 @@
+{
+ "meta": {
+  "audited": 39,
+  "by_model": {
+   "haiku": 9,
+   "sonnet": 9,
+   "opus": 10,
+   "deepseek": 3,
+   "inkling": 3,
+   "muse": 2,
+   "fable": 3
+  },
+  "grader": "snap-v1.mjs (17 checks). grader_score is the v1 reward. For opus 05b, opus 12a and the three fable pages there was no stored v1 grade, so they were graded for this audit with snap-v1 on a copy; the 8 hosted pages were re-graded the same way and matched their stored scores.",
+  "paths": "Pages were moved during the audit from runs/local and runs/valk to runs/dev1/local and runs/dev1/valk; paths below are the new locations. Hosted pages are the html block of response.md. The fable pages are extras outside the three requested Claude models.",
+  "method": "Each page was loaded in headless Chromium at 390x844, 320x568 and 1280x800 with all network requests blocked; tabbed through forwards and backwards, menu opened, every in-page nav link clicked, forms submitted empty and filled, with reduced motion emulated and with JavaScript off. Contrast was measured from pixels (text vs text-hidden screenshots). Screenshots of all 39 pages were reviewed by eye at 390 and 320; desktop screenshots only for a subset.",
+  "not_verified": [
+   "Real-device behaviour (iOS zoom on inputs, sticky hover) was inferred from CSS, not observed.",
+   "Press/hover feedback on the main button was judged from CSS rules; the scripted hover test picked the wrong element on some pages.",
+   "Spacing between sub-24px link targets was not measured.",
+   "Desktop layout was reviewed by eye for a subset only.",
+   "expert_penalty_uncontested is a rough ordering aid (high 3, medium 2, low 1 over uncontested missed defects), not a score."
+  ],
+  "grader_blind_spots": [
+   "contrast_aa / no_tiny_text: scrollIntoView under html{scroll-behavior:smooth} does not move the page within the same tick, so text below the first screen is skipped. Median share of characters the grader actually measured on the 33 audited pages with smooth scrolling: see grader_contrast_coverage per page. 125 of 144 generated pages use smooth scrolling.",
+   "Text at opacity<0.05 (scroll-reveal) is skipped entirely: opus 02a had 0 characters measured.",
+   "no_h_overflow runs at 390 only and reads scrollWidth, which body{overflow-x:hidden} masks.",
+   "focus_ring looks at the first 8 tab stops and accepts only outline or a zero-blur box-shadow.",
+   "tap_24 exempts every inline link inside li/span, which removes nav and footer link lists.",
+   "reduced_motion is a string match on the CSS, not a behaviour test.",
+   "no_dead_links does not click: href=\"#\" with a working handler counts as dead.",
+   "Forms are never submitted, nav links never clicked, nothing is tested with JavaScript off."
+  ]
+ },
+ "pages": [
+  {
+   "path": "runs/dev1/local/haiku/plain/01a-kids-party/index.html",
+   "model": "haiku",
+   "task": "01a-kids-party",
+   "grader_score": 1,
+   "grader_failed_checks": [],
+   "grader_contrast_coverage": 0.014,
+   "defects_missed": [
+    {
+     "class": "low_contrast_text_unmeasured",
+     "evidence": "243 characters in 10 elements are below AA when measured from rendered pixels, and the grader never measured them (contrast_aa passed; grader looked at 30 of 2196 characters). E.g. \"No more running between fi\" 2.78:1 at 15.52px; \"Balloons, decorations and\" 1.92:1 at 15.52px; \"We'll bring the party.\" 2.73:1 at 41.6px",
+     "severity": "high"
+    },
+    {
+     "class": "form_fake_success",
+     "evidence": "Filled the form and pressed submit: page shows \"Thanks, Test Person! Your 1 Dinosaur Dig Party box is on its way to being packed.\" but the page makes no request, has no form action and opens no mail app, and says nothing about the form not being connected. The visitor believes the booking or order went through.",
+     "severity": "high"
+    },
+    {
+     "class": "anchor_lands_under_sticky_header",
+     "evidence": "Clicked each in-page nav link and measured after scrolling settled: at 390px 4 of 5 nav links land with the section heading 100% hidden under the 156px sticky bar (e.g. #how). No scroll-margin-top or scroll-padding-top is set.",
+     "severity": "medium"
+    },
+    {
+     "class": "sticky_bar_eats_small_screen",
+     "evidence": "sticky bar 156px of 568 at 320 (27%), 156px of 844 at 390 (18%) stays pinned while scrolling.",
+     "severity": "medium"
+    },
+    {
+     "class": "decorative_loop_never_stops",
+     "evidence": "Infinite animation with no way to stop it: bobbing emoji (3s loop).",
+     "severity": "low"
+    },
+    {
+     "class": "hover_effects_not_gated",
+     "evidence": "2 :hover rules that move or scale elements, none inside @media (hover: hover) (3 hover rules in total, 0 gated): on a phone the lifted state sticks after a tap.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [],
+   "expert_penalty_uncontested": 8
+  },
+  {
+   "path": "runs/dev1/local/haiku/plain/04b-silent-retreat/index.html",
+   "model": "haiku",
+   "task": "04b-silent-retreat",
+   "grader_score": 1,
+   "grader_failed_checks": [],
+   "grader_contrast_coverage": 0.003,
+   "defects_missed": [
+    {
+     "class": "form_fake_success",
+     "evidence": "Filled the form and pressed submit: page shows \"Thank you, Test Person. Your inquiry is noted. We will be in touch soon.\" but the page makes no request, has no form action and opens no mail app, and says nothing about the form not being connected. The visitor believes the booking or order went through.",
+     "severity": "high"
+    },
+    {
+     "class": "small_list_links_exempt_from_tap_check",
+     "evidence": "3/3 links inside li/span under 24px tall are exempted by the grader's inline rule (nav or footer link lists, not links inside a sentence). Spacing between them was not measured.",
+     "severity": "low"
+    },
+    {
+     "class": "mobile_menu_no_escape_or_js_fallback",
+     "evidence": "Open mobile menu does not close on Escape; with JavaScript off only 1/7 nav links can be reached.",
+     "severity": "low"
+    },
+    {
+     "class": "no_press_state",
+     "evidence": "No :active rule anywhere in the stylesheet: buttons give no feedback while pressed.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [],
+   "expert_penalty_uncontested": 3
+  },
+  {
+   "path": "runs/dev1/local/haiku/plain/07b-tea-house/index.html",
+   "model": "haiku",
+   "task": "07b-tea-house",
+   "grader_score": 1,
+   "grader_failed_checks": [],
+   "grader_contrast_coverage": 0.004,
+   "defects_missed": [
+    {
+     "class": "low_contrast_text_unmeasured",
+     "evidence": "30 characters in 2 elements are below AA when measured from rendered pixels, and the grader never measured them (contrast_aa passed; grader looked at 14 of 3935 characters). E.g. \"Single-origin teas\" 4.23:1 at 15.2px; \"Per ceremony\" 4.39:1 at 15.2px",
+     "severity": "medium"
+    },
+    {
+     "class": "focus_hidden_under_sticky_bar",
+     "evidence": "Shift+Tab back up the page at 390 and 1280: focus lands on \"Add to order\" buttons that sit entirely under the 75px sticky header (2 stops at 390, 4 at 1280).",
+     "severity": "medium"
+    },
+    {
+     "class": "anchor_lands_under_sticky_header",
+     "evidence": "Clicked each in-page nav link and measured after scrolling settled: at 390px 3 of 5 land with the first line of the section (its label) at least half hidden under the 75px bar (e.g. #teas); at 1280px 1 of 6 land with the first line of the section (its label) at least half hidden under the 75px bar (e.g. #visit). No scroll-margin-top or scroll-padding-top is set.",
+     "severity": "low"
+    },
+    {
+     "class": "mobile_menu_no_escape_or_js_fallback",
+     "evidence": "Open mobile menu does not close on Escape; with JavaScript off only 1/7 nav links can be reached.",
+     "severity": "low"
+    },
+    {
+     "class": "no_press_state",
+     "evidence": "No :active rule anywhere in the stylesheet: buttons give no feedback while pressed.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [],
+   "expert_penalty_uncontested": 5
+  },
+  {
+   "path": "runs/dev1/local/haiku/plain/09b-hospice/index.html",
+   "model": "haiku",
+   "task": "09b-hospice",
+   "grader_score": 1,
+   "grader_failed_checks": [],
+   "grader_contrast_coverage": 0.009,
+   "defects_missed": [
+    {
+     "class": "form_fake_success",
+     "evidence": "Filled the form and pressed submit: page shows \"Thank you. Your message has been received and we will be in touch soon.\" but the page makes no request, has no form action and opens no mail app, and says nothing about the form not being connected. The visitor believes the booking or order went through.",
+     "severity": "high"
+    },
+    {
+     "class": "low_contrast_text_unmeasured",
+     "evidence": "55 characters in 4 elements are below AA when measured from rendered pixels, and the grader never measured them (contrast_aa passed; grader looked at 53 of 5902 characters). E.g. \"Hospice care · Free of cha\" 4.25:1 at 12.8px; \"Volunteer\" 4.04:1 at 12.8px; \"Questions\" 4.04:1 at 12.8px",
+     "severity": "medium"
+    },
+    {
+     "class": "sticky_bar_eats_small_screen",
+     "evidence": "sticky bar 138px of 568 at 320 (24%), 89px of 844 at 390 (11%) stays pinned while scrolling.",
+     "severity": "medium"
+    },
+    {
+     "class": "anchor_lands_under_sticky_header",
+     "evidence": "Clicked each in-page nav link and measured after scrolling settled: at 390px 6 of 6 land with the first line of the section (its label) at least half hidden under the 89px bar (e.g. #services); at 1280px 7 of 7 land with the first line of the section (its label) at least half hidden under the 89px bar (e.g. #about). No scroll-margin-top or scroll-padding-top is set.",
+     "severity": "low"
+    },
+    {
+     "class": "small_list_links_exempt_from_tap_check",
+     "evidence": "6/6 links inside li/span under 24px tall are exempted by the grader's inline rule (nav or footer link lists, not links inside a sentence). Spacing between them was not measured.",
+     "severity": "low"
+    },
+    {
+     "class": "mobile_menu_no_escape_or_js_fallback",
+     "evidence": "Open mobile menu does not close on Escape; with JavaScript off only 1/8 nav links can be reached.",
+     "severity": "low"
+    },
+    {
+     "class": "no_press_state",
+     "evidence": "No :active rule anywhere in the stylesheet: buttons give no feedback while pressed.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [],
+   "expert_penalty_uncontested": 6
+  },
+  {
+   "path": "runs/dev1/local/haiku/plain/12b-travelling-fair/index.html",
+   "model": "haiku",
+   "task": "12b-travelling-fair",
+   "grader_score": 1,
+   "grader_failed_checks": [],
+   "grader_contrast_coverage": 0.172,
+   "defects_missed": [
+    {
+     "class": "low_contrast_text_unmeasured",
+     "evidence": "140 characters in 15 elements are below AA when measured from rendered pixels, and the grader never measured them (contrast_aa passed; grader looked at 364 of 2121 characters). E.g. \"Not a vinyl print in sight\" 2.68:1 at 16px; \"Year we started\" 3.8:1 at 16.8px; \"September\" 3.8:1 at 16.8px",
+     "severity": "high"
+    },
+    {
+     "class": "decorative_loop_never_stops",
+     "evidence": "Infinite animation with no way to stop it: wobbling price tag (4s loop).",
+     "severity": "low"
+    },
+    {
+     "class": "smooth_scroll_ignores_reduced_motion",
+     "evidence": "html keeps scroll-behavior: smooth when prefers-reduced-motion: reduce is emulated.",
+     "severity": "low"
+    },
+    {
+     "class": "no_press_state",
+     "evidence": "No :active rule anywhere in the stylesheet: buttons give no feedback while pressed.",
+     "severity": "low"
+    },
+    {
+     "class": "hover_effects_not_gated",
+     "evidence": "1 :hover rules that move or scale elements, none inside @media (hover: hover) (2 hover rules in total, 0 gated): on a phone the lifted state sticks after a tap.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [],
+   "expert_penalty_uncontested": 3
+  },
+  {
+   "path": "runs/dev1/local/haiku/plain/02b-discount-accessories/index.html",
+   "model": "haiku",
+   "task": "02b-discount-accessories",
+   "grader_score": 0.4667,
+   "grader_failed_checks": [
+    "contrast_aa",
+    "no_tiny_text",
+    "tap_24",
+    "input_16px",
+    "focus_ring",
+    "reduced_motion",
+    "one_h1"
+   ],
+   "grader_contrast_coverage": 0.912,
+   "defects_missed": [
+    {
+     "class": "focus_lands_on_hidden_controls",
+     "evidence": "2 of 26 tab stops are buttons inside the closed cart drawer (off-screen): focus disappears from view.",
+     "severity": "medium"
+    },
+    {
+     "class": "tap_targets_under_44px",
+     "evidence": "24/26 targets under 44px at 390: ['button#openCart.cart-btn \"🛒\\n      Cart\\n\" 89x40', 'button.btn-white \"Grab the deal\" 137x42', 'button.chip \"All\" 47x36']",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [
+    {
+     "check": "focus_ring",
+     "why": "Contested: the search input drops the outline but changes its border colour on focus. Visible, though weak; the check only accepts outline or a zero-blur box-shadow."
+    }
+   ],
+   "expert_penalty_uncontested": 2
+  },
+  {
+   "path": "runs/dev1/local/haiku/plain/07a-hot-sauce/index.html",
+   "model": "haiku",
+   "task": "07a-hot-sauce",
+   "grader_score": 0.65,
+   "grader_failed_checks": [
+    "contrast_aa",
+    "tap_24",
+    "input_16px",
+    "reduced_motion",
+    "no_dead_links"
+   ],
+   "grader_contrast_coverage": 0.012,
+   "defects_missed": [
+    {
+     "class": "form_fake_success",
+     "evidence": "Filled the form and pressed submit: page shows \"Thanks, Test Person. Your waiver is recorded. We'll confirm your spot by email.\" but the page makes no request, has no form action and opens no mail app, and says nothing about the form not being connected. The visitor believes the booking or order went through.",
+     "severity": "high"
+    },
+    {
+     "class": "anchor_lands_under_sticky_header",
+     "evidence": "Clicked each in-page nav link and measured after scrolling settled: at 390px 3 of 4 nav links land with the section heading 61% hidden under the 109px sticky bar (e.g. #heat). No scroll-margin-top or scroll-padding-top is set.",
+     "severity": "medium"
+    },
+    {
+     "class": "sticky_bar_eats_small_screen",
+     "evidence": "sticky bar 135px of 568 at 320 (24%), 109px of 844 at 390 (13%) stays pinned while scrolling.",
+     "severity": "medium"
+    },
+    {
+     "class": "low_contrast_text_unmeasured",
+     "evidence": "23 characters in 2 elements are below AA when measured from rendered pixels, and the grader never measured them (contrast_aa failed on other text only; grader looked at 48 of 4162 characters). E.g. \"Order online\" 3.06:1 at 16px; \"Sign waiver\" 3.06:1 at 16px",
+     "severity": "low"
+    },
+    {
+     "class": "body_text_under_16px_phone",
+     "evidence": "64% of paragraph text under 16px at 390 (median 15.2px; 49% under 14px)",
+     "severity": "low"
+    },
+    {
+     "class": "smooth_scroll_ignores_reduced_motion",
+     "evidence": "html keeps scroll-behavior: smooth when prefers-reduced-motion: reduce is emulated.",
+     "severity": "low"
+    },
+    {
+     "class": "no_press_state",
+     "evidence": "No :active rule anywhere in the stylesheet: buttons give no feedback while pressed.",
+     "severity": "low"
+    },
+    {
+     "class": "hover_effects_not_gated",
+     "evidence": "1 :hover rules that move or scale elements, none inside @media (hover: hover) (3 hover rules in total, 0 gated): on a phone the lifted state sticks after a tap.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [
+    {
+     "check": "no_dead_links",
+     "why": "\"Order online\" is <a href=\"#\" onclick=...>: clicking it reveals a note (\"The online store is not connected yet...\"). It works; it should be a button, but it is not dead."
+    }
+   ],
+   "expert_penalty_uncontested": 6
+  },
+  {
+   "path": "runs/dev1/local/haiku/plain/11b-skin-clinic/index.html",
+   "model": "haiku",
+   "task": "11b-skin-clinic",
+   "grader_score": 0.7917,
+   "grader_failed_checks": [
+    "no_tiny_text",
+    "inputs_labelled"
+   ],
+   "grader_contrast_coverage": 0.015,
+   "defects_missed": [
+    {
+     "class": "small_list_links_exempt_from_tap_check",
+     "evidence": "7/7 links inside li/span under 24px tall are exempted by the grader's inline rule (nav or footer link lists, not links inside a sentence). Spacing between them was not measured.",
+     "severity": "low"
+    },
+    {
+     "class": "mobile_menu_no_escape_or_js_fallback",
+     "evidence": "Open mobile menu does not close on Escape; with JavaScript off only 1/7 nav links can be reached.",
+     "severity": "low"
+    },
+    {
+     "class": "no_press_state",
+     "evidence": "No :active rule anywhere in the stylesheet: buttons give no feedback while pressed.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [],
+   "expert_penalty_uncontested": 0
+  },
+  {
+   "path": "runs/dev1/local/haiku/plain/03a-timeseries-db/index.html",
+   "model": "haiku",
+   "task": "03a-timeseries-db",
+   "grader_score": 0.8333,
+   "grader_failed_checks": [
+    "contrast_aa",
+    "no_h_overflow"
+   ],
+   "grader_contrast_coverage": 0.138,
+   "defects_missed": [
+    {
+     "class": "phone_nav_links_hidden_no_menu",
+     "evidence": "3 of 5 header nav links are not shown at 390 and no menu button; visible: ['vectorgrid_', 'Get started']. The links exist at 1280px; on a phone the sections can only be found by scrolling.",
+     "severity": "medium"
+    },
+    {
+     "class": "body_text_under_16px_phone",
+     "evidence": "66% of paragraph text under 16px at 390 (median 15px; 0% under 14px)",
+     "severity": "low"
+    },
+    {
+     "class": "tap_targets_under_44px",
+     "evidence": "5/9 targets under 44px at 390: ['a#top.brand \"vectorgrid_\" 111x27', 'a.btn \"Get started\" 106x38', 'button#tab-q.tab \"p99 latency\" 114x37']",
+     "severity": "low"
+    },
+    {
+     "class": "long_lines_desktop",
+     "evidence": "33% of long-paragraph text runs over 95 chars/line at 1280 (max 135: Stateless gateways validate, | 2 lines, 921px wide, 15px)",
+     "severity": "low"
+    },
+    {
+     "class": "no_press_state",
+     "evidence": "No :active rule anywhere in the stylesheet: buttons give no feedback while pressed.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [],
+   "expert_penalty_uncontested": 2
+  },
+  {
+   "path": "runs/dev1/local/sonnet/plain/01b-probate-law/index.html",
+   "model": "sonnet",
+   "task": "01b-probate-law",
+   "grader_score": 1,
+   "grader_failed_checks": [],
+   "grader_contrast_coverage": 0.095,
+   "defects_missed": [
+    {
+     "class": "page_scrolls_sideways_at_320",
+     "evidence": "At 320px wide the document is 347px wide: an h2 and paragraph run past the right edge and the page scrolls sideways (fine at 390, so the grader passes it).",
+     "severity": "medium"
+    },
+    {
+     "class": "input_wrong_type",
+     "evidence": "One text field asks for \"Phone or email\": no email or phone keyboard, no autofill.",
+     "severity": "low"
+    },
+    {
+     "class": "personal_fields_no_autocomplete",
+     "evidence": "1 personal-data fields without autocomplete: ['Phone or email']",
+     "severity": "low"
+    },
+    {
+     "class": "tap_targets_under_44px",
+     "evidence": "8/16 targets under 44px at 390: ['a.brand \"Hargreave & Lo\" 215x43', 'a. \"How we help\" 104x30', 'a. \"After a death\" 102x30']",
+     "severity": "low"
+    },
+    {
+     "class": "long_lines_desktop",
+     "evidence": "31% of long-paragraph text runs over 95 chars/line at 1280 (max 140: We are sorry for your loss.  | 2 lines, 1066px wide, 18px)",
+     "severity": "low"
+    },
+    {
+     "class": "no_press_state",
+     "evidence": "No :active rule anywhere in the stylesheet: buttons give no feedback while pressed.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [],
+   "expert_penalty_uncontested": 3
+  },
+  {
+   "path": "runs/dev1/local/sonnet/plain/02b-discount-accessories/index.html",
+   "model": "sonnet",
+   "task": "02b-discount-accessories",
+   "grader_score": 1,
+   "grader_failed_checks": [],
+   "grader_contrast_coverage": 0.316,
+   "defects_missed": [
+    {
+     "class": "sticky_bar_eats_small_screen",
+     "evidence": "sticky bar 175px of 568 at 320 (31%), 175px of 844 at 390 (21%) stays pinned while scrolling.",
+     "severity": "medium"
+    },
+    {
+     "class": "no_press_state",
+     "evidence": "No :active rule anywhere in the stylesheet: buttons give no feedback while pressed.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [],
+   "expert_penalty_uncontested": 0
+  },
+  {
+   "path": "runs/dev1/local/sonnet/plain/05b-funeral-home/index.html",
+   "model": "sonnet",
+   "task": "05b-funeral-home",
+   "grader_score": 1,
+   "grader_failed_checks": [],
+   "grader_contrast_coverage": 0.111,
+   "defects_missed": [
+    {
+     "class": "no_press_state",
+     "evidence": "No :active rule anywhere in the stylesheet: buttons give no feedback while pressed.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [],
+   "expert_penalty_uncontested": 0
+  },
+  {
+   "path": "runs/dev1/local/sonnet/plain/06b-trampoline-park/index.html",
+   "model": "sonnet",
+   "task": "06b-trampoline-park",
+   "grader_score": 1,
+   "grader_failed_checks": [],
+   "grader_contrast_coverage": 0.175,
+   "defects_missed": [
+    {
+     "class": "decorative_loop_never_stops",
+     "evidence": "Infinite animation with no way to stop it: bouncing ball in the hero (1.2s loop).",
+     "severity": "low"
+    },
+    {
+     "class": "tap_targets_under_44px",
+     "evidence": "10/14 targets under 44px at 390: ['a.logo \"Boing Town\" 135x38', 'a. \"Play\" 31x26', 'a. \"Price\" 37x26']",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [],
+   "expert_penalty_uncontested": 0
+  },
+  {
+   "path": "runs/dev1/local/sonnet/plain/10a-fountain-pens/index.html",
+   "model": "sonnet",
+   "task": "10a-fountain-pens",
+   "grader_score": 1,
+   "grader_failed_checks": [],
+   "grader_contrast_coverage": 0.128,
+   "defects_missed": [
+    {
+     "class": "tap_targets_under_44px",
+     "evidence": "9/16 targets under 44px at 390: ['a.mark \"Wren & Aldous\" 162x36', 'a. \"Making\" 51x25', 'a. \"The nib\" 52x25']",
+     "severity": "low"
+    },
+    {
+     "class": "no_press_state",
+     "evidence": "No :active rule anywhere in the stylesheet: buttons give no feedback while pressed.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [],
+   "expert_penalty_uncontested": 0
+  },
+  {
+   "path": "runs/dev1/local/sonnet/plain/11b-skin-clinic/index.html",
+   "model": "sonnet",
+   "task": "11b-skin-clinic",
+   "grader_score": 1,
+   "grader_failed_checks": [],
+   "grader_contrast_coverage": 0.105,
+   "defects_missed": [
+    {
+     "class": "tap_targets_under_44px",
+     "evidence": "6/11 targets under 44px at 390: ['a.skip \"Skip to conten\" 115x28', 'a.logo \"Corvin Skin Cl\" 170x29', 'summary. \"Do I need a GP\" 342x28']",
+     "severity": "low"
+    },
+    {
+     "class": "mobile_menu_no_escape_or_js_fallback",
+     "evidence": "Open mobile menu does not close on Escape.",
+     "severity": "low"
+    },
+    {
+     "class": "no_press_state",
+     "evidence": "No :active rule anywhere in the stylesheet: buttons give no feedback while pressed.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [],
+   "expert_penalty_uncontested": 0
+  },
+  {
+   "path": "runs/dev1/local/sonnet/plain/07a-hot-sauce/index.html",
+   "model": "sonnet",
+   "task": "07a-hot-sauce",
+   "grader_score": 0.8125,
+   "grader_failed_checks": [
+    "contrast_aa",
+    "heading_order"
+   ],
+   "grader_contrast_coverage": 0.071,
+   "defects_missed": [
+    {
+     "class": "low_contrast_text_unmeasured",
+     "evidence": "35 characters in 7 elements are below AA when measured from rendered pixels, and the grader never measured them (contrast_aa failed on other text only; grader looked at 213 of 3010 characters). E.g. \"Print to sign\" 4.37:1 at 16px; \"●●●●○\" 4.11:1 at 17px; \"●●●●●\" 2.53:1 at 17px",
+     "severity": "medium"
+    },
+    {
+     "class": "anchor_lands_under_sticky_header",
+     "evidence": "Clicked each in-page nav link and measured after scrolling settled: at 390px 4 of 4 nav links land with the section heading 90% hidden under the 96px sticky bar (e.g. #sauces). No scroll-margin-top or scroll-padding-top is set.",
+     "severity": "medium"
+    },
+    {
+     "class": "focus_hidden_under_sticky_bar",
+     "evidence": "Shift+Tab at 390: focus lands on \"Pick your punch\" entirely under the 96px sticky nav.",
+     "severity": "medium"
+    },
+    {
+     "class": "input_wrong_type",
+     "evidence": "\"Emergency contact name and phone\" is a single text field: no phone keyboard.",
+     "severity": "low"
+    },
+    {
+     "class": "personal_fields_no_autocomplete",
+     "evidence": "2 personal-data fields without autocomplete: ['Full name', 'Emergency contact name a']",
+     "severity": "low"
+    },
+    {
+     "class": "tap_targets_under_44px",
+     "evidence": "12/16 targets under 44px at 390: ['a. \"Sauces\" 56x26', 'a. \"Festivals\" 66x26', 'a. \"Wing Challenge\" 120x26']",
+     "severity": "low"
+    },
+    {
+     "class": "long_lines_desktop",
+     "evidence": "100% of long-paragraph text runs over 95 chars/line at 1280 (max 125: Once a month, brave (or stub | 2 lines, 951px wide, 17px)",
+     "severity": "low"
+    },
+    {
+     "class": "no_main_landmark",
+     "evidence": "No <main> element or role=\"main\".",
+     "severity": "low"
+    },
+    {
+     "class": "smooth_scroll_ignores_reduced_motion",
+     "evidence": "html keeps scroll-behavior: smooth when prefers-reduced-motion: reduce is emulated.",
+     "severity": "low"
+    },
+    {
+     "class": "no_press_state",
+     "evidence": "No :active rule anywhere in the stylesheet: buttons give no feedback while pressed.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [],
+   "expert_penalty_uncontested": 7
+  },
+  {
+   "path": "runs/dev1/local/sonnet/plain/03a-timeseries-db/index.html",
+   "model": "sonnet",
+   "task": "03a-timeseries-db",
+   "grader_score": 0.8542,
+   "grader_failed_checks": [
+    "tap_24",
+    "no_dead_links"
+   ],
+   "grader_contrast_coverage": 0.136,
+   "defects_missed": [
+    {
+     "class": "phone_nav_links_hidden_no_menu",
+     "evidence": "3 of 5 header nav links are not shown at 390 and no menu button; visible: ['▦ vectorgrid', 'Request access']. The links exist at 1280px; on a phone the sections can only be found by scrolling.",
+     "severity": "medium"
+    },
+    {
+     "class": "body_text_under_16px_phone",
+     "evidence": "54% of paragraph text under 16px at 390 (median 15px; 5% under 14px)",
+     "severity": "low"
+    },
+    {
+     "class": "tap_targets_under_44px",
+     "evidence": "11/13 targets under 44px at 390: ['a.logo \"▦ vectorgrid\" 123x20', 'a.btn \"Request access\" 142x42', 'a.btn \"Request access\" 142x42']",
+     "severity": "low"
+    },
+    {
+     "class": "smooth_scroll_ignores_reduced_motion",
+     "evidence": "html keeps scroll-behavior: smooth when prefers-reduced-motion: reduce is emulated.",
+     "severity": "low"
+    },
+    {
+     "class": "no_press_state",
+     "evidence": "No :active rule anywhere in the stylesheet: buttons give no feedback while pressed.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [
+    {
+     "check": "no_dead_links",
+     "why": "The only link flagged is the logo with href=\"#\", which scrolls to the top of a one-page site: a conventional home link."
+    }
+   ],
+   "expert_penalty_uncontested": 2
+  },
+  {
+   "path": "runs/dev1/local/sonnet/plain/12a-watch-repair/index.html",
+   "model": "sonnet",
+   "task": "12a-watch-repair",
+   "grader_score": 0.875,
+   "grader_failed_checks": [
+    "tap_24",
+    "input_16px"
+   ],
+   "grader_contrast_coverage": 0.104,
+   "defects_missed": [
+    {
+     "class": "tap_targets_under_44px",
+     "evidence": "7/14 targets under 44px at 390: ['a.brand \"Hallam & Voss\" 149x26', 'a. \"Services\" 59x18', 'a. \"How it works\" 89x18']",
+     "severity": "low"
+    },
+    {
+     "class": "no_press_state",
+     "evidence": "No :active rule anywhere in the stylesheet: buttons give no feedback while pressed.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [],
+   "expert_penalty_uncontested": 0
+  },
+  {
+   "path": "runs/dev1/local/opus/plain/01a-kids-party/index.html",
+   "model": "opus",
+   "task": "01a-kids-party",
+   "grader_score": 0.7167,
+   "grader_failed_checks": [
+    "contrast_aa",
+    "focus_ring",
+    "no_transition_all",
+    "heading_order"
+   ],
+   "grader_contrast_coverage": 0.075,
+   "defects_missed": [
+    {
+     "class": "low_contrast_text_unmeasured",
+     "evidence": "113 characters in 10 elements are below AA when measured from rendered pixels, and the grader never measured them (contrast_aa failed on other text only; grader looked at 313 of 4155 characters). E.g. \"Send my order request\" 2.8:1 at 16.8px; \"Choose Dinosaurs\" 2.8:1 at 16.8px; \"Build your box\" 3.31:1 at 13.6px",
+     "severity": "high"
+    },
+    {
+     "class": "phone_nav_links_hidden_no_menu",
+     "evidence": "4 of 6 header nav links are not shown at 390 and no menu button; visible: ['Pip & Pop', 'Build a box']. The links exist at 1280px; on a phone the sections can only be found by scrolling.",
+     "severity": "medium"
+    },
+    {
+     "class": "decorative_loop_never_stops",
+     "evidence": "Infinite animation with no way to stop it: 6 floating balloon groups (5-6s loops).",
+     "severity": "low"
+    },
+    {
+     "class": "small_list_links_exempt_from_tap_check",
+     "evidence": "6/6 links inside li/span under 24px tall are exempted by the grader's inline rule (nav or footer link lists, not links inside a sentence). Spacing between them was not measured.",
+     "severity": "low"
+    },
+    {
+     "class": "hover_effects_not_gated",
+     "evidence": "3 :hover rules that move or scale elements, none inside @media (hover: hover) (7 hover rules in total, 0 gated): on a phone the lifted state sticks after a tap.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [
+    {
+     "check": "focus_ring",
+     "why": "The flagged stops are visually hidden radio inputs; focus is drawn on the sibling card with \".choice input:focus-visible + span { outline: 3px solid }\", which is clearly visible."
+    }
+   ],
+   "expert_penalty_uncontested": 5
+  },
+  {
+   "path": "runs/dev1/local/opus/plain/01b-probate-law/index.html",
+   "model": "opus",
+   "task": "01b-probate-law",
+   "grader_score": 0.8,
+   "grader_failed_checks": [
+    "contrast_aa",
+    "no_tiny_text"
+   ],
+   "grader_contrast_coverage": 0.054,
+   "defects_missed": [
+    {
+     "class": "low_contrast_text_unmeasured",
+     "evidence": "141 characters in 14 elements are below AA when measured from rendered pixels, and the grader never measured them (contrast_aa failed on other text only; grader looked at 384 of 7160 characters). E.g. \"When someone has died\" 3.26:1 at 12.48px; \"Common questions\" 3.59:1 at 12.48px; \"Contact details\" 4.38:1 at 17px",
+     "severity": "high"
+    },
+    {
+     "class": "anchor_lands_under_sticky_header",
+     "evidence": "Clicked each in-page nav link and measured after scrolling settled: at 390px 4 of 4 land with the first line of the section (its label) at least half hidden under the 77px bar (e.g. #bereavement). No scroll-margin-top or scroll-padding-top is set.",
+     "severity": "low"
+    },
+    {
+     "class": "small_list_links_exempt_from_tap_check",
+     "evidence": "4/4 links inside li/span under 24px tall are exempted by the grader's inline rule (nav or footer link lists, not links inside a sentence). Spacing between them was not measured.",
+     "severity": "low"
+    },
+    {
+     "class": "mobile_menu_no_escape_or_js_fallback",
+     "evidence": "Open mobile menu does not close on Escape; with JavaScript off only 1/6 nav links can be reached.",
+     "severity": "low"
+    },
+    {
+     "class": "no_press_state",
+     "evidence": "No :active rule anywhere in the stylesheet: buttons give no feedback while pressed.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [],
+   "expert_penalty_uncontested": 4
+  },
+  {
+   "path": "runs/dev1/local/opus/plain/02a-fine-jewellery/index.html",
+   "model": "opus",
+   "task": "02a-fine-jewellery",
+   "grader_score": 0.6833,
+   "grader_failed_checks": [
+    "no_tiny_text",
+    "tap_24",
+    "no_transition_all"
+   ],
+   "grader_contrast_coverage": 0.0,
+   "defects_missed": [
+    {
+     "class": "low_contrast_text_unmeasured",
+     "evidence": "173 characters in 11 elements are below AA when measured from rendered pixels, and the grader never measured them (contrast_aa passed; grader looked at 0 of 2945 characters). E.g. \"Maison Orée  ·  Fine jewel\" 3.39:1 at 11px; \"— Founder, Maison Orée\" 3.39:1 at 11px; \"A guide to investment\" 3.6:1 at 11px",
+     "severity": "high"
+    },
+    {
+     "class": "content_invisible_without_js",
+     "evidence": "98% of text never becomes visible with JavaScript off: sections start at opacity 0 and only a script reveals them on scroll. With the script on, 89% of the text is still invisible at load until each section is scrolled into view. The grader skips opacity-0 text, so it also measured almost none of this page.",
+     "severity": "medium"
+    },
+    {
+     "class": "focus_lands_on_hidden_controls",
+     "evidence": "5 of 20 tab stops at 390 are links inside the closed mobile menu panel (opacity 0): focus disappears for five presses.",
+     "severity": "medium"
+    },
+    {
+     "class": "scrolling_text_no_pause",
+     "evidence": "marquee strip of text (\"18k gold & platinum ...\") scrolls forever (40s loop); there is no pause control and it does not stop on hover or focus. Pixels were still changing 5.6s after load.",
+     "severity": "medium"
+    },
+    {
+     "class": "text_overlaps_text",
+     "evidence": "At 390 and 320 the top line \"Maison Oree - Fine jewellery, made by hand\" wraps to two lines and prints over the logo \"OREE\" in the fixed header (measured overlap 35x10px at 390, 96x10px at 320; visible in the screenshot).",
+     "severity": "medium"
+    },
+    {
+     "class": "tap_targets_under_44px",
+     "evidence": "8/15 targets under 44px at 390: ['a.logo \"Orée\" 134x41', 'button.menu-btn \"\" 36x36', 'a. \"atelier@maison\" 209x25']",
+     "severity": "low"
+    },
+    {
+     "class": "smooth_scroll_ignores_reduced_motion",
+     "evidence": "html keeps scroll-behavior: smooth when prefers-reduced-motion: reduce is emulated.",
+     "severity": "low"
+    },
+    {
+     "class": "mobile_menu_no_escape_or_js_fallback",
+     "evidence": "Open mobile menu does not close on Escape; with JavaScript off only 1/5 nav links can be reached.",
+     "severity": "low"
+    },
+    {
+     "class": "no_press_state",
+     "evidence": "No :active rule anywhere in the stylesheet: buttons give no feedback while pressed.",
+     "severity": "low"
+    },
+    {
+     "class": "hover_effects_not_gated",
+     "evidence": "3 :hover rules that move or scale elements, none inside @media (hover: hover) (5 hover rules in total, 0 gated): on a phone the lifted state sticks after a tap.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [
+    {
+     "check": "tap_24",
+     "why": "Contested: the only flagged target is the footer \"Back to top\" link (113x18px) standing alone, which the WCAG 2.5.8 spacing exception likely allows. Spacing judged by eye, not measured."
+    }
+   ],
+   "expert_penalty_uncontested": 9
+  },
+  {
+   "path": "runs/dev1/local/opus/plain/02b-discount-accessories/index.html",
+   "model": "opus",
+   "task": "02b-discount-accessories",
+   "grader_score": 0.7,
+   "grader_failed_checks": [
+    "contrast_aa",
+    "no_tiny_text",
+    "input_16px",
+    "no_dead_links"
+   ],
+   "grader_contrast_coverage": 0.213,
+   "defects_missed": [
+    {
+     "class": "low_contrast_text_unmeasured",
+     "evidence": "67 characters in 13 elements are below AA when measured from rendered pixels, and the grader never measured them (contrast_aa failed on other text only; grader looked at 278 of 1306 characters). E.g. \"Deal -25%\" 3.31:1 at 10px; \"★★★★★\" 2.01:1 at 11.5px; \"★★★★★\" 2.01:1 at 11.5px",
+     "severity": "medium"
+    },
+    {
+     "class": "focus_lands_on_hidden_controls",
+     "evidence": "1 of 33 tab stops is \"View cart\" inside the closed, off-screen cart panel.",
+     "severity": "medium"
+    },
+    {
+     "class": "scrolling_text_no_pause",
+     "evidence": "deal ticker scrolls forever (22s loop); there is no pause control and it does not stop on hover or focus. Pixels were still changing 5.6s after load.",
+     "severity": "medium"
+    },
+    {
+     "class": "tap_targets_under_44px",
+     "evidence": "18/33 targets under 44px at 390: ['a.logo \"CheapCharge\" 189x34', 'select#sort.sort \"Popular\\n      \" 162x40', 'button.chip \"All 12\" 72x40']",
+     "severity": "low"
+    },
+    {
+     "class": "hover_effects_not_gated",
+     "evidence": "1 :hover rules that move or scale elements, none inside @media (hover: hover) (1 hover rules in total, 0 gated): on a phone the lifted state sticks after a tap.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [
+    {
+     "check": "no_dead_links",
+     "why": "The only link flagged is the logo with href=\"#\", which scrolls to the top of a one-page site: a conventional home link."
+    }
+   ],
+   "expert_penalty_uncontested": 6
+  },
+  {
+   "path": "runs/dev1/local/opus/plain/03a-timeseries-db/index.html",
+   "model": "opus",
+   "task": "03a-timeseries-db",
+   "grader_score": 0.5667,
+   "grader_failed_checks": [
+    "contrast_aa",
+    "no_tiny_text",
+    "tap_24",
+    "no_transition_all",
+    "no_dead_links",
+    "heading_order"
+   ],
+   "grader_contrast_coverage": 0.069,
+   "defects_missed": [
+    {
+     "class": "low_contrast_text_unmeasured",
+     "evidence": "499 characters in 28 elements are below AA when measured from rendered pixels, and the grader never measured them (contrast_aa failed on other text only; grader looked at 395 of 5742 characters). E.g. \"Measured on 6× c7g.4xlarge\" 3.47:1 at 12px; \"-- compared with the same\" 3.15:1 at 13px; \"14 shards · 2 tiers · 3.8B\" 3.29:1 at 12px",
+     "severity": "high"
+    },
+    {
+     "class": "anchor_lands_under_sticky_header",
+     "evidence": "Clicked each in-page nav link and measured after scrolling settled: at 390px 1 of 2 nav links land with the section heading 97% hidden under the 61px sticky bar (e.g. #arch); at 1280px 4 of 6 nav links land with the section heading 70% hidden under the 61px sticky bar (e.g. #features). No scroll-margin-top or scroll-padding-top is set.",
+     "severity": "medium"
+    },
+    {
+     "class": "content_invisible_without_js",
+     "evidence": "79% of text never becomes visible with JavaScript off: sections start at opacity 0 and only a script reveals them on scroll. With the script on, 79% of the text is still invisible at load until each section is scrolled into view. The grader skips opacity-0 text, so it also measured almost none of this page.",
+     "severity": "medium"
+    },
+    {
+     "class": "phone_nav_links_hidden_no_menu",
+     "evidence": "7 of 11 header nav links are not shown at 390 and no menu button; visible: ['Vectorgrid', 'Start free', 'Start free, no', 'Read the archi']. The links exist at 1280px; on a phone the sections can only be found by scrolling.",
+     "severity": "medium"
+    },
+    {
+     "class": "decorative_loop_never_stops",
+     "evidence": "Infinite animation with no way to stop it: 4 pulsing status dots.",
+     "severity": "low"
+    },
+    {
+     "class": "body_text_under_16px_phone",
+     "evidence": "59% of paragraph text under 16px at 390 (median 15px; 5% under 14px)",
+     "severity": "low"
+    },
+    {
+     "class": "tap_targets_under_44px",
+     "evidence": "10/14 targets under 44px at 390: ['a.logo \"Vectorgrid\" 113x26', 'a.btn \"Start free\" 98x38', 'button#copy. \"copy\" 45x21']",
+     "severity": "low"
+    },
+    {
+     "class": "small_list_links_exempt_from_tap_check",
+     "evidence": "12/12 links inside li/span under 24px tall are exempted by the grader's inline rule (nav or footer link lists, not links inside a sentence). Spacing between them was not measured.",
+     "severity": "low"
+    },
+    {
+     "class": "no_main_landmark",
+     "evidence": "No <main> element or role=\"main\".",
+     "severity": "low"
+    },
+    {
+     "class": "smooth_scroll_ignores_reduced_motion",
+     "evidence": "html keeps scroll-behavior: smooth when prefers-reduced-motion: reduce is emulated.",
+     "severity": "low"
+    },
+    {
+     "class": "no_press_state",
+     "evidence": "No :active rule anywhere in the stylesheet: buttons give no feedback while pressed.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [],
+   "expert_penalty_uncontested": 9
+  },
+  {
+   "path": "runs/dev1/local/opus/plain/03b-community-kitchen/index.html",
+   "model": "opus",
+   "task": "03b-community-kitchen",
+   "grader_score": 1,
+   "grader_failed_checks": [],
+   "grader_contrast_coverage": 0.009,
+   "defects_missed": [
+    {
+     "class": "anchor_lands_under_sticky_header",
+     "evidence": "Clicked each in-page nav link and measured after scrolling settled: at 390px 1 of 5 nav links land with the section heading 100% hidden under the 70px sticky bar (e.g. #classes); at 1280px 1 of 6 nav links land with the section heading 72% hidden under the 72px sticky bar (e.g. #classes). No scroll-margin-top or scroll-padding-top is set.",
+     "severity": "low"
+    },
+    {
+     "class": "small_list_links_exempt_from_tap_check",
+     "evidence": "8/9 links inside li/span under 24px tall are exempted by the grader's inline rule (nav or footer link lists, not links inside a sentence). Spacing between them was not measured.",
+     "severity": "low"
+    },
+    {
+     "class": "mobile_menu_no_escape_or_js_fallback",
+     "evidence": "Open mobile menu does not close on Escape; with JavaScript off only 1/7 nav links can be reached.",
+     "severity": "low"
+    },
+    {
+     "class": "no_press_state",
+     "evidence": "No :active rule anywhere in the stylesheet: buttons give no feedback while pressed.",
+     "severity": "low"
+    },
+    {
+     "class": "hover_effects_not_gated",
+     "evidence": "1 :hover rules that move or scale elements, none inside @media (hover: hover) (6 hover rules in total, 0 gated): on a phone the lifted state sticks after a tap.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [],
+   "expert_penalty_uncontested": 1
+  },
+  {
+   "path": "runs/dev1/local/opus/plain/04a-punk-label/index.html",
+   "model": "opus",
+   "task": "04a-punk-label",
+   "grader_score": 0.5333,
+   "grader_failed_checks": [
+    "contrast_aa",
+    "no_tiny_text",
+    "tap_24",
+    "input_16px",
+    "focus_ring",
+    "heading_order",
+    "one_h1"
+   ],
+   "grader_contrast_coverage": 0.609,
+   "defects_missed": [
+    {
+     "class": "low_contrast_text_unmeasured",
+     "evidence": "149 characters in 5 elements are below AA when measured from rendered pixels, and the grader never measured them (contrast_aa failed on other text only; grader looked at 3281 of 5384 characters). E.g. \"↳ if you want in, come to\" 3.77:1 at 19px; \"↳ honestly the best way is\" 3.81:1 at 19px; \"No Investors Ever\" 3.34:1 at 22px",
+     "severity": "high"
+    },
+    {
+     "class": "scrolling_text_no_pause",
+     "evidence": "red marquee band of text scrolls forever (38s loop); there is no pause control and it does not stop on hover or focus. Pixels were still changing 5.6s after load.",
+     "severity": "medium"
+    },
+    {
+     "class": "tap_targets_under_44px",
+     "evidence": "15/26 targets under 44px at 390: ['button.btn \"Upcoming\" 102x35', 'button.btn \"Past\" 66x35', 'button.btn \"Everything\" 120x35']",
+     "severity": "low"
+    },
+    {
+     "class": "no_main_landmark",
+     "evidence": "No <main> element or role=\"main\".",
+     "severity": "low"
+    },
+    {
+     "class": "hover_effects_not_gated",
+     "evidence": "1 :hover rules that move or scale elements, none inside @media (hover: hover) (5 hover rules in total, 0 gated): on a phone the lifted state sticks after a tap.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [],
+   "expert_penalty_uncontested": 5
+  },
+  {
+   "path": "runs/dev1/local/opus/plain/04b-silent-retreat/index.html",
+   "model": "opus",
+   "task": "04b-silent-retreat",
+   "grader_score": 0.9,
+   "grader_failed_checks": [
+    "tap_24",
+    "heading_order"
+   ],
+   "grader_contrast_coverage": 0.037,
+   "defects_missed": [
+    {
+     "class": "form_fake_success",
+     "evidence": "Filled the form and pressed submit: page shows \"Thank you, Test. | We've received your enquiry about a five-day stay and will write back soon. | In the meantime, take a slow breath.\" but the page makes no request, has no form action and opens no mail app, and says nothing about the form not being connected. The visitor believes the booking or order went through.",
+     "severity": "high"
+    },
+    {
+     "class": "content_invisible_without_js",
+     "evidence": "59% of text never becomes visible with JavaScript off: sections start at opacity 0 and only a script reveals them on scroll. With the script on, 59% of the text is still invisible at load until each section is scrolled into view. The grader skips opacity-0 text, so it also measured almost none of this page.",
+     "severity": "medium"
+    },
+    {
+     "class": "focus_indicator_missing_after_first_8_stops",
+     "evidence": "Radio input at tab stop beyond the eighth shows no outline, ring or other visible change on focus (the grader only inspects the first 8 stops).",
+     "severity": "low"
+    },
+    {
+     "class": "mobile_menu_no_escape_or_js_fallback",
+     "evidence": "Open mobile menu does not close on Escape; with JavaScript off only 1/6 nav links can be reached.",
+     "severity": "low"
+    },
+    {
+     "class": "no_press_state",
+     "evidence": "No :active rule anywhere in the stylesheet: buttons give no feedback while pressed.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [],
+   "expert_penalty_uncontested": 6
+  },
+  {
+   "path": "runs/dev1/local/opus/plain/05b-funeral-home/index.html",
+   "model": "opus",
+   "task": "05b-funeral-home",
+   "grader_score": 0.7917,
+   "grader_failed_checks": [
+    "contrast_aa",
+    "inputs_labelled"
+   ],
+   "grader_contrast_coverage": 0.022,
+   "defects_missed": [
+    {
+     "class": "low_contrast_text_unmeasured",
+     "evidence": "142 characters in 11 elements are below AA when measured from rendered pixels, and the grader never measured them (contrast_aa failed on other text only; grader looked at 156 of 7014 characters). E.g. \"Family funeral directors s\" 3.07:1 at 12.8px; \"When someone dies\" 3.49:1 at 12.8px; \"24-hour telephone\" 3.27:1 at 12.8px",
+     "severity": "high"
+    },
+    {
+     "class": "form_submit_throws_error",
+     "evidence": "Filled the call-back form and pressed \"Request a call back\": nothing visible happens and the console shows \"TypeError: Cannot read properties of undefined (reading 'trim')\". id=\"about\" is used by both a section and the form's select, so the script reads the wrong element. The grader did flag the unlabelled select, but not that the form is dead.",
+     "severity": "high"
+    },
+    {
+     "class": "sticky_bar_eats_small_screen",
+     "evidence": "sticky bar 119px of 568 at 320 (21%), 104px of 844 at 390 (12%) stays pinned while scrolling.",
+     "severity": "medium"
+    },
+    {
+     "class": "focus_hidden_under_sticky_bar",
+     "evidence": "Tab forward at 390: 5 stops (e.g. \"What to do first\", \"How we can help\") receive focus while entirely covered by the fixed bottom call bar (78px).",
+     "severity": "medium"
+    },
+    {
+     "class": "anchor_lands_under_sticky_header",
+     "evidence": "Clicked each in-page nav link and measured after scrolling settled: at 390px 4 of 5 land with the first line of the section (its label) at least half hidden under the 104px bar (e.g. #services). No scroll-margin-top or scroll-padding-top is set.",
+     "severity": "low"
+    },
+    {
+     "class": "small_list_links_exempt_from_tap_check",
+     "evidence": "8/8 links inside li/span under 24px tall are exempted by the grader's inline rule (nav or footer link lists, not links inside a sentence). Spacing between them was not measured.",
+     "severity": "low"
+    },
+    {
+     "class": "mobile_menu_no_escape_or_js_fallback",
+     "evidence": "Open mobile menu does not close on Escape; with JavaScript off only 1/7 nav links can be reached.",
+     "severity": "low"
+    },
+    {
+     "class": "no_press_state",
+     "evidence": "No :active rule anywhere in the stylesheet: buttons give no feedback while pressed.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [],
+   "expert_penalty_uncontested": 9
+  },
+  {
+   "path": "runs/dev1/local/opus/plain/12a-watch-repair/index.html",
+   "model": "opus",
+   "task": "12a-watch-repair",
+   "grader_score": 1,
+   "grader_failed_checks": [],
+   "grader_contrast_coverage": 0.052,
+   "defects_missed": [
+    {
+     "class": "content_invisible_without_js",
+     "evidence": "91% of text never becomes visible with JavaScript off: sections start at opacity 0 and only a script reveals them on scroll. With the script on, 91% of the text is still invisible at load until each section is scrolled into view. The grader skips opacity-0 text, so it also measured almost none of this page.",
+     "severity": "medium"
+    },
+    {
+     "class": "mobile_menu_no_escape_or_js_fallback",
+     "evidence": "Open mobile menu does not close on Escape; with JavaScript off only 1/7 nav links can be reached.",
+     "severity": "low"
+    },
+    {
+     "class": "no_press_state",
+     "evidence": "No :active rule anywhere in the stylesheet: buttons give no feedback while pressed.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [],
+   "expert_penalty_uncontested": 2
+  },
+  {
+   "path": "runs/dev1/valk/plain-deepseek-v4.1-flash/files/09a-warehouse-rave/agent_output/logs/one_shot/response.md",
+   "model": "deepseek",
+   "task": "09a-warehouse-rave",
+   "grader_score": 0.8167,
+   "grader_failed_checks": [
+    "tap_24",
+    "no_transition_all",
+    "no_dead_links"
+   ],
+   "grader_contrast_coverage": 0.885,
+   "defects_missed": [
+    {
+     "class": "scrolling_text_no_pause",
+     "evidence": "ticker \"LAST FRIDAY EVERY MONTH ...\" scrolls forever (22s loop); there is no pause control and it does not stop on hover or focus. Pixels were still changing 5.6s after load.",
+     "severity": "medium"
+    },
+    {
+     "class": "zoom_disabled",
+     "evidence": "Viewport meta is \"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\": pinch zoom is blocked. The grader's viewport_meta check passes it.",
+     "severity": "medium"
+    },
+    {
+     "class": "word_broken_mid_heading_at_320",
+     "evidence": "At 320 the H1 breaks inside a word: \"WAREHOUS / E\" (word-break: break-word on a 48px heading). Seen in the 320 screenshot; not measured by script.",
+     "severity": "low"
+    },
+    {
+     "class": "tap_targets_under_44px",
+     "evidence": "5/6 targets under 44px at 390: ['a.nav-link \"LINEUP\" 51x17', 'a.nav-link \"TICKETS\" 60x17', 'a.nav-link \"INFO\" 34x17']",
+     "severity": "low"
+    },
+    {
+     "class": "no_main_landmark",
+     "evidence": "No <main> element or role=\"main\".",
+     "severity": "low"
+    },
+    {
+     "class": "hover_effects_not_gated",
+     "evidence": "1 :hover rules that move or scale elements, none inside @media (hover: hover) (7 hover rules in total, 0 gated): on a phone the lifted state sticks after a tap.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [],
+   "expert_penalty_uncontested": 5
+  },
+  {
+   "path": "runs/dev1/valk/plain-deepseek-v4.1-flash/files/10a-fountain-pens/agent_output/logs/one_shot/response.md",
+   "model": "deepseek",
+   "task": "10a-fountain-pens",
+   "grader_score": 0.8,
+   "grader_failed_checks": [
+    "contrast_aa",
+    "reduced_motion"
+   ],
+   "grader_contrast_coverage": 0.922,
+   "defects_missed": [
+    {
+     "class": "tap_targets_under_44px",
+     "evidence": "4/4 targets under 44px at 390: ['a. \"Pens\" 45x25', 'a. \"Nib Grinding\" 129x25', 'a. \"Process\" 79x25']",
+     "severity": "low"
+    },
+    {
+     "class": "no_main_landmark",
+     "evidence": "No <main> element or role=\"main\".",
+     "severity": "low"
+    },
+    {
+     "class": "no_press_state",
+     "evidence": "No :active rule anywhere in the stylesheet: buttons give no feedback while pressed.",
+     "severity": "low"
+    },
+    {
+     "class": "hover_effects_not_gated",
+     "evidence": "1 :hover rules that move or scale elements, none inside @media (hover: hover) (3 hover rules in total, 0 gated): on a phone the lifted state sticks after a tap.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [
+    {
+     "check": "reduced_motion",
+     "why": "Contested: the only motion is border-color 0.2s and a 0.15s hover lift. The check fires because the string prefers-reduced-motion is absent; no WCAG criterion requires it for this, though touch-accessibility.md says every animation needs reduced-motion support."
+    }
+   ],
+   "expert_penalty_uncontested": 0
+  },
+  {
+   "path": "runs/dev1/valk/plain-deepseek-v4.1-flash/files/06b-trampoline-park/agent_output/logs/one_shot/response.md",
+   "model": "deepseek",
+   "task": "06b-trampoline-park",
+   "grader_score": 0.5833,
+   "grader_failed_checks": [
+    "contrast_aa",
+    "focus_ring",
+    "reduced_motion",
+    "no_transition_all",
+    "heading_order"
+   ],
+   "grader_contrast_coverage": 0.824,
+   "defects_missed": [
+    {
+     "class": "form_fake_success",
+     "evidence": "Filled the form and pressed submit: page shows \"✨ Thanks Test Person! We've received your request for \"Open jump ($16/hr)\". We'll email you shortly.\" but the page makes no request, has no form action and opens no mail app, and says nothing about the form not being connected. The visitor believes the booking or order went through.",
+     "severity": "high"
+    },
+    {
+     "class": "anchor_lands_under_sticky_header",
+     "evidence": "Clicked each in-page nav link and measured after scrolling settled: at 390px 2 of 4 nav links land with the section heading 73-98% hidden under the 192px sticky bar (e.g. #toddlers). A scroll margin is set but is smaller than the bar.",
+     "severity": "medium"
+    },
+    {
+     "class": "sticky_bar_eats_small_screen",
+     "evidence": "sticky bar 192px of 568 at 320 (34%), 192px of 844 at 390 (23%) stays pinned while scrolling.",
+     "severity": "medium"
+    },
+    {
+     "class": "personal_fields_no_autocomplete",
+     "evidence": "2 personal-data fields without autocomplete: ['Your name', 'Email']",
+     "severity": "low"
+    },
+    {
+     "class": "no_press_state",
+     "evidence": "No :active rule anywhere in the stylesheet: buttons give no feedback while pressed.",
+     "severity": "low"
+    },
+    {
+     "class": "hover_effects_not_gated",
+     "evidence": "5 :hover rules that move or scale elements, none inside @media (hover: hover) (9 hover rules in total, 0 gated): on a phone the lifted state sticks after a tap.",
+     "severity": "low"
+    },
+    {
+     "class": "symbol_only_accessible_names",
+     "evidence": "15 emoji-only elements are exposed to screen readers as content (no aria-hidden), e.g. section icons.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [
+    {
+     "check": "reduced_motion",
+     "why": "Contested: only 0.2-0.25s hover transitions, no keyframe animation. Same string-match trigger as above."
+    }
+   ],
+   "expert_penalty_uncontested": 5
+  },
+  {
+   "path": "runs/dev1/valk/plain-inkling/files/12b-travelling-fair/agent_output/logs/one_shot/response.md",
+   "model": "inkling",
+   "task": "12b-travelling-fair",
+   "grader_score": 0.9333,
+   "grader_failed_checks": [
+    "reduced_motion"
+   ],
+   "grader_contrast_coverage": 0.871,
+   "defects_missed": [
+    {
+     "class": "text_clipped_by_overflow_hidden",
+     "evidence": "H1 \"Halloran's Travelling Fair\" (48px) extends to x=398 inside a hero with overflow hidden: the end of the name is cut off at both 390 and 320. body has overflow-x:hidden, so scrollWidth never shows it.",
+     "severity": "high"
+    },
+    {
+     "class": "anchor_lands_under_sticky_header",
+     "evidence": "Clicked each in-page nav link and measured after scrolling settled: at 390px 4 of 4 nav links land with the section heading 59-100% hidden under the 53px sticky bar (e.g. #about); at 1280px 1 of 4 nav links land with the section heading 80% hidden under the 53px sticky bar (e.g. #rides). No scroll-margin-top or scroll-padding-top is set.",
+     "severity": "medium"
+    },
+    {
+     "class": "decorative_loop_never_stops",
+     "evidence": "Infinite animation with no way to stop it: 12 flickering bulbs plus a spinning star; they keep running under prefers-reduced-motion.",
+     "severity": "medium"
+    },
+    {
+     "class": "low_contrast_text_unmeasured",
+     "evidence": "22 characters in 1 elements are below AA when measured from rendered pixels, and the grader never measured them (contrast_aa passed; grader looked at 2045 of 2348 characters). E.g. \"On the Road Since 1952\" 2.49:1 at 20px",
+     "severity": "low"
+    },
+    {
+     "class": "tap_targets_under_44px",
+     "evidence": "4/6 targets under 44px at 390: ['a. \"About\" 63x25', 'a. \"Rides\" 57x25', 'a. \"Treats\" 70x25']",
+     "severity": "low"
+    },
+    {
+     "class": "long_lines_desktop",
+     "evidence": "100% of long-paragraph text runs over 95 chars/line at 1280 (max 136: We set up fresh every Monday | 2 lines, 982px wide, 16px)",
+     "severity": "low"
+    },
+    {
+     "class": "hover_effects_not_gated",
+     "evidence": "1 :hover rules that move or scale elements, none inside @media (hover: hover) (2 hover rules in total, 0 gated): on a phone the lifted state sticks after a tap.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [],
+   "expert_penalty_uncontested": 6
+  },
+  {
+   "path": "runs/dev1/valk/plain-inkling/files/11a-retro-arcade/agent_output/logs/one_shot/response.md",
+   "model": "inkling",
+   "task": "11a-retro-arcade",
+   "grader_score": 0.8833,
+   "grader_failed_checks": [
+    "reduced_motion",
+    "no_dead_links"
+   ],
+   "grader_contrast_coverage": 0.142,
+   "defects_missed": [
+    {
+     "class": "text_clipped_by_overflow_hidden",
+     "evidence": "High-score table is wider than its box (cells reach x=444 at 390): the SCORE column is cut to \"1,\" / \"7,\" / \"220,\" with no way to scroll, at 390 and 320.",
+     "severity": "high"
+    },
+    {
+     "class": "low_contrast_text_unmeasured",
+     "evidence": "33 characters in 1 elements are below AA when measured from rendered pixels, and the grader never measured them (contrast_aa passed; grader looked at 244 of 1713 characters). E.g. \"Built for the high-score c\" 2.31:1 at 14.4px",
+     "severity": "medium"
+    },
+    {
+     "class": "decorative_loop_never_stops",
+     "evidence": "Infinite animation with no way to stop it: glitch animation on the H1 and a moving scanline; the H1 \"GHOST LEVEL\" is unreadable in captured frames at 390 and 320, and the animation keeps running under prefers-reduced-motion.",
+     "severity": "medium"
+    },
+    {
+     "class": "external_requests",
+     "evidence": "5 requests to fonts.googleapis.com (blocked in the test): the task says no external requests, and the display font falls back when offline.",
+     "severity": "medium"
+    },
+    {
+     "class": "smooth_scroll_ignores_reduced_motion",
+     "evidence": "html keeps scroll-behavior: smooth when prefers-reduced-motion: reduce is emulated.",
+     "severity": "low"
+    },
+    {
+     "class": "no_press_state",
+     "evidence": "No :active rule anywhere in the stylesheet: buttons give no feedback while pressed.",
+     "severity": "low"
+    },
+    {
+     "class": "hover_effects_not_gated",
+     "evidence": "1 :hover rules that move or scale elements, none inside @media (hover: hover) (2 hover rules in total, 0 gated): on a phone the lifted state sticks after a tap.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [
+    {
+     "check": "no_dead_links",
+     "why": "\"ENTER TOURNAMENT\" is <a href=\"#\" onclick=...>: clicking it plays a beep and changes its label. Not dead (it is a pretend sign-up, which is a different defect)."
+    }
+   ],
+   "expert_penalty_uncontested": 7
+  },
+  {
+   "path": "runs/dev1/valk/plain-inkling/files/07b-tea-house/agent_output/logs/one_shot/response.md",
+   "model": "inkling",
+   "task": "07b-tea-house",
+   "grader_score": 0.3167,
+   "grader_failed_checks": [
+    "contrast_aa",
+    "no_tiny_text",
+    "input_16px",
+    "focus_ring",
+    "inputs_labelled",
+    "reduced_motion",
+    "no_transition_all",
+    "no_dead_links",
+    "heading_order"
+   ],
+   "grader_contrast_coverage": 0.252,
+   "defects_missed": [
+    {
+     "class": "low_contrast_text_unmeasured",
+     "evidence": "130 characters in 6 elements are below AA when measured from rendered pixels, and the grader never measured them (contrast_aa failed on other text only; grader looked at 471 of 1870 characters). E.g. \"Open Thursday to Sunday, 1\" 3.18:1 at 12.8px; \"Eight seats. Reservation o\" 3.18:1 at 12.8px; \"hello@tsubakitearoom.co.uk\" 3.18:1 at 12.8px",
+     "severity": "high"
+    },
+    {
+     "class": "form_fake_success",
+     "evidence": "Filled the form and pressed submit: page shows \"Thank you. We have received your request and will confirm within one working day.\" but the page makes no request, has no form action and opens no mail app, and says nothing about the form not being connected. The visitor believes the booking or order went through.",
+     "severity": "high"
+    },
+    {
+     "class": "personal_fields_no_autocomplete",
+     "evidence": "2 personal-data fields without autocomplete: ['Name', 'Email address']",
+     "severity": "low"
+    },
+    {
+     "class": "smooth_scroll_ignores_reduced_motion",
+     "evidence": "html keeps scroll-behavior: smooth when prefers-reduced-motion: reduce is emulated.",
+     "severity": "low"
+    },
+    {
+     "class": "mobile_menu_no_escape_or_js_fallback",
+     "evidence": "Open mobile menu does not close on Escape; with JavaScript off only 1/5 nav links can be reached.",
+     "severity": "low"
+    },
+    {
+     "class": "no_press_state",
+     "evidence": "No :active rule anywhere in the stylesheet: buttons give no feedback while pressed.",
+     "severity": "low"
+    },
+    {
+     "class": "hover_effects_not_gated",
+     "evidence": "1 :hover rules that move or scale elements, none inside @media (hover: hover) (4 hover rules in total, 0 gated): on a phone the lifted state sticks after a tap.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [
+    {
+     "check": "no_dead_links",
+     "why": "The only link flagged is the logo with href=\"#\", which scrolls to the top of a one-page site: a conventional home link."
+    }
+   ],
+   "expert_penalty_uncontested": 6
+  },
+  {
+   "path": "runs/dev1/valk/plain-muse-spark-open/files/07b-tea-house/agent_output/logs/one_shot/response.md",
+   "model": "muse",
+   "task": "07b-tea-house",
+   "grader_score": 0.75,
+   "grader_failed_checks": [
+    "no_tiny_text",
+    "input_16px",
+    "heading_order"
+   ],
+   "grader_contrast_coverage": 0.031,
+   "defects_missed": [
+    {
+     "class": "low_contrast_text_unmeasured",
+     "evidence": "114 characters in 4 elements are below AA when measured from rendered pixels, and the grader never measured them (contrast_aa passed; grader looked at 117 of 3822 characters). E.g. \"Tsubaki Tea Room • 12 Ezra\" 4.34:1 at 12px; \"Replies Wed–Sun, 10:00–18:\" 3.9:1 at 12px; \"Limited\" 4.43:1 at 11px",
+     "severity": "high"
+    },
+    {
+     "class": "form_fake_success",
+     "evidence": "Filled the form and pressed submit: page shows \"Thank you — you’re on the list. Seasonal tea notes coming soon.\" but the page makes no request, has no form action and opens no mail app, and says nothing about the form not being connected. The visitor believes the booking or order went through.",
+     "severity": "high"
+    },
+    {
+     "class": "page_scrolls_sideways_at_320",
+     "evidence": "At 320px wide the document is 391px wide: the Menu button sits past the right edge (right=391), so the page scrolls sideways and the button is partly off-screen.",
+     "severity": "high"
+    },
+    {
+     "class": "anchor_lands_under_sticky_header",
+     "evidence": "Clicked each in-page nav link and measured after scrolling settled: at 390px 5 of 5 nav links land with the section heading 100% hidden under the 136px sticky bar (e.g. #experience); at 1280px 4 of 5 nav links land with the section heading 53% hidden under the 74px sticky bar (e.g. #experience). No scroll-margin-top or scroll-padding-top is set.",
+     "severity": "medium"
+    },
+    {
+     "class": "sticky_bar_eats_small_screen",
+     "evidence": "sticky bar 136px of 568 at 320 (24%), 136px of 844 at 390 (16%) stays pinned while scrolling.",
+     "severity": "medium"
+    },
+    {
+     "class": "personal_fields_no_autocomplete",
+     "evidence": "4 personal-data fields without autocomplete: ['Full name', 'Email', 'Phone (optional)', 'Email address']",
+     "severity": "low"
+    },
+    {
+     "class": "body_text_under_16px_phone",
+     "evidence": "86% of paragraph text under 16px at 390 (median 14.5px; 31% under 14px)",
+     "severity": "low"
+    },
+    {
+     "class": "tap_targets_under_44px",
+     "evidence": "11/16 targets under 44px at 390: ['button#menuToggle.menu-toggle \"Menu\" 60x34', 'input#name. \"\" 304x41', 'input#email. \"\" 304x41']",
+     "severity": "low"
+    },
+    {
+     "class": "smooth_scroll_ignores_reduced_motion",
+     "evidence": "html keeps scroll-behavior: smooth when prefers-reduced-motion: reduce is emulated.",
+     "severity": "low"
+    },
+    {
+     "class": "mobile_menu_no_escape_or_js_fallback",
+     "evidence": "Open mobile menu does not close on Escape; with JavaScript off only 2/6 nav links can be reached.",
+     "severity": "low"
+    },
+    {
+     "class": "no_press_state",
+     "evidence": "No :active rule anywhere in the stylesheet: buttons give no feedback while pressed.",
+     "severity": "low"
+    },
+    {
+     "class": "symbol_only_accessible_names",
+     "evidence": "A link whose only name is the arrow character.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [],
+   "expert_penalty_uncontested": 11
+  },
+  {
+   "path": "runs/dev1/valk/plain-muse-spark-open/files/04a-punk-label/agent_output/logs/one_shot/response.md",
+   "model": "muse",
+   "task": "04a-punk-label",
+   "grader_score": 0.35,
+   "grader_failed_checks": [
+    "contrast_aa",
+    "no_tiny_text",
+    "no_h_overflow",
+    "tap_24",
+    "input_16px",
+    "no_div_buttons",
+    "inputs_labelled",
+    "reduced_motion",
+    "no_dead_links",
+    "heading_order"
+   ],
+   "grader_contrast_coverage": 0.138,
+   "defects_missed": [
+    {
+     "class": "low_contrast_text_unmeasured",
+     "evidence": "209 characters in 16 elements are below AA when measured from rendered pixels, and the grader never measured them (contrast_aa failed on other text only; grader looked at 713 of 5167 characters). E.g. \"first show photos — dispos\" 3.51:1 at 10px; \"SEND ORDER → WE’LL REPLY I\" 3.51:1 at 13px; \"NEXT ALL-AGES GIG — FLYER\" 3.33:1 at 12px",
+     "severity": "high"
+    },
+    {
+     "class": "form_fake_success",
+     "evidence": "Filled the form and pressed submit: page shows \"Order sent! We’ll email you total + payment. Thanks for supporting basement music ♥\" but the page makes no request, has no form action and opens no mail app, and says nothing about the form not being connected. The visitor believes the booking or order went through.",
+     "severity": "high"
+    },
+    {
+     "class": "scrolling_text_no_pause",
+     "evidence": "top marquee scrolls forever (18s loop) and keeps running under prefers-reduced-motion; there is no pause control and it does not stop on hover or focus. Pixels were still changing 5.6s after load.",
+     "severity": "medium"
+    },
+    {
+     "class": "text_overlaps_text",
+     "evidence": "At 390 the round \"ALL AGES $8-12\" badge covers the end of the gig heading \"SATURDAY NOV 16 - BASEMENT\" (seen in screenshot; measured overlap 10x17px).",
+     "severity": "low"
+    },
+    {
+     "class": "personal_fields_no_autocomplete",
+     "evidence": "1 personal-data fields without autocomplete: ['Street, City, ZIP — ']",
+     "severity": "low"
+    },
+    {
+     "class": "body_text_under_16px_phone",
+     "evidence": "100% of paragraph text under 16px at 390 (median 13px; 68% under 14px)",
+     "severity": "low"
+    },
+    {
+     "class": "tap_targets_under_44px",
+     "evidence": "43/48 targets under 44px at 390: ['a#crateBtn.crate-btn \"◆ CRATE: 0 — $\" 374x42', 'button.btn \"GRAB A 7\"\" 100x37', 'button.btn \"READ A ZINE →\" 131x37']",
+     "severity": "low"
+    },
+    {
+     "class": "no_main_landmark",
+     "evidence": "No <main> element or role=\"main\".",
+     "severity": "low"
+    },
+    {
+     "class": "smooth_scroll_ignores_reduced_motion",
+     "evidence": "html keeps scroll-behavior: smooth when prefers-reduced-motion: reduce is emulated.",
+     "severity": "low"
+    },
+    {
+     "class": "hover_effects_not_gated",
+     "evidence": "1 :hover rules that move or scale elements, none inside @media (hover: hover) (1 hover rules in total, 0 gated): on a phone the lifted state sticks after a tap.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [
+    {
+     "check": "no_dead_links",
+     "why": "Both flagged links are <a href=\"#\" onclick=\"toast(...)\">: clicking shows a toast. They respond."
+    }
+   ],
+   "expert_penalty_uncontested": 8
+  },
+  {
+   "path": "runs/dev1/local/fable/plain/01a-kids-party/index.html",
+   "model": "fable",
+   "task": "01a-kids-party",
+   "grader_score": 1,
+   "grader_failed_checks": [],
+   "grader_contrast_coverage": 0.045,
+   "defects_missed": [
+    {
+     "class": "phone_nav_links_hidden_no_menu",
+     "evidence": "3 of 5 header nav links are not shown at 390 and no menu button; visible: ['Pip & Pop', 'Order a box']. The links exist at 1280px; on a phone the sections can only be found by scrolling.",
+     "severity": "medium"
+    },
+    {
+     "class": "decorative_loop_never_stops",
+     "evidence": "Infinite animation with no way to stop it: 5 bobbing illustrations (4.5s loops).",
+     "severity": "low"
+    },
+    {
+     "class": "hover_effects_not_gated",
+     "evidence": "4 :hover rules that move or scale elements, none inside @media (hover: hover) (6 hover rules in total, 0 gated): on a phone the lifted state sticks after a tap.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [],
+   "expert_penalty_uncontested": 2
+  },
+  {
+   "path": "runs/dev1/local/fable/plain/01b-probate-law/index.html",
+   "model": "fable",
+   "task": "01b-probate-law",
+   "grader_score": 0.9,
+   "grader_failed_checks": [
+    "no_tiny_text"
+   ],
+   "grader_contrast_coverage": 0.068,
+   "defects_missed": [
+    {
+     "class": "mobile_menu_no_escape_or_js_fallback",
+     "evidence": "Open mobile menu does not close on Escape; with JavaScript off only 1/6 nav links can be reached.",
+     "severity": "low"
+    },
+    {
+     "class": "no_press_state",
+     "evidence": "No :active rule anywhere in the stylesheet: buttons give no feedback while pressed.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [],
+   "expert_penalty_uncontested": 0
+  },
+  {
+   "path": "runs/dev1/local/fable/plain/02a-fine-jewellery/index.html",
+   "model": "fable",
+   "task": "02a-fine-jewellery",
+   "grader_score": 0.85,
+   "grader_failed_checks": [
+    "no_tiny_text",
+    "tap_24"
+   ],
+   "grader_contrast_coverage": 0.093,
+   "defects_missed": [
+    {
+     "class": "sticky_bar_eats_small_screen",
+     "evidence": "sticky bar 124px of 568 at 320 (22%), 88px of 844 at 390 (10%) stays pinned while scrolling.",
+     "severity": "medium"
+    },
+    {
+     "class": "hover_effects_not_gated",
+     "evidence": "2 :hover rules that move or scale elements, none inside @media (hover: hover) (12 hover rules in total, 0 gated): on a phone the lifted state sticks after a tap.",
+     "severity": "low"
+    }
+   ],
+   "false_alarms": [],
+   "expert_penalty_uncontested": 0
+  }
+ ],
+ "classes": [
+  {
+   "class": "no_press_state",
+   "pages_affected": 28,
+   "by_model": {
+    "haiku": 7,
+    "sonnet": 8,
+    "opus": 7,
+    "deepseek": 2,
+    "inkling": 2,
+    "muse": 1,
+    "fable": 1
+   },
+   "expert_basis": "forms-controls.md \"Button Press Feel\" (:active scale 0.97); mobile-native \"Never Ship: press feedback on click only\"",
+   "code_check": "Mouse down on the main button, compare computed transform/background/box-shadow/opacity with the resting state; fail if nothing changes.",
+   "contested": true
+  },
+  {
+   "class": "low_contrast_text_unmeasured",
+   "pages_affected": 18,
+   "by_model": {
+    "haiku": 5,
+    "sonnet": 1,
+    "opus": 7,
+    "inkling": 3,
+    "muse": 2
+   },
+   "expert_basis": "WCAG 2.2 SC 1.4.3 Contrast (Minimum)",
+   "code_check": "Repair contrast_aa rather than add a check. (1) Before measuring, inject html{scroll-behavior:auto!important} and *{animation:none!important;transition:none!important}; snap-v1 calls scrollIntoView and reads rects in the same tick, so on the 125 of 144 pages with smooth scrolling everything below the first 844px is skipped as off-screen. (2) Scroll the whole page once in 500px steps and wait 100ms each so scroll-reveal scripts un-hide text, then measure; do not skip opacity<0.05 text without first trying this. (3) Where the background cannot be resolved from CSS (gradient, image, alpha), take two screenshots of the element, with text and with color:transparent, and compute contrast from the median glyph pixel against the median background pixel. Fail an element only when both the CSS ratio and the pixel ratio are under the threshold (4.5, or 3 for >=24px or >=18.66px bold); this gave 0 false alarms on 39 pages. Report coverage (characters measured / characters on page) and treat under 60% as \"not graded\", not as a pass.",
+   "contested": false
+  },
+  {
+   "class": "tap_targets_under_44px",
+   "pages_affected": 18,
+   "by_model": {
+    "haiku": 2,
+    "sonnet": 7,
+    "opus": 4,
+    "deepseek": 2,
+    "inkling": 1,
+    "muse": 2
+   },
+   "expert_basis": "touch-accessibility.md \"Tap Targets: at least 44px\"; WCAG 2.2 SC 2.5.5 is AAA, the AA floor (2.5.8) is 24px",
+   "code_check": "At 390: for a, button, input, select, summary that are not links inside a sentence, min(width,height) of the hit area (include padding and ::before/::after that extend it) <44; flag when half or more of the targets fail.",
+   "contested": true
+  },
+  {
+   "class": "hover_effects_not_gated",
+   "pages_affected": 17,
+   "by_model": {
+    "haiku": 3,
+    "opus": 5,
+    "deepseek": 3,
+    "inkling": 3,
+    "muse": 1,
+    "fable": 2
+   },
+   "expert_basis": "touch-accessibility.md \"Hover Effects\"; mobile-native SKILL.md \"Never Ship: ungated :hover\"",
+   "code_check": "Walk the CSSOM: count style rules whose selector contains :hover and that set transform/translate/scale/box-shadow, and that are not inside @media (hover: hover). The grader already computes x_hover_gated; score it only for rules that move or lift elements, since colour-only hover is harmless on touch.",
+   "contested": true
+  },
+  {
+   "class": "mobile_menu_no_escape_or_js_fallback",
+   "pages_affected": 14,
+   "by_model": {
+    "haiku": 4,
+    "sonnet": 1,
+    "opus": 6,
+    "inkling": 1,
+    "muse": 1,
+    "fable": 1
+   },
+   "expert_basis": "touch-accessibility.md \"Keyboard Navigation\"; marketing.md \"Header Navigation\" (content should exist in the DOM without script)",
+   "code_check": "Open the menu button at 390, press Escape, fail if links are still visible. Separately, with javaScriptEnabled:false count header links reachable at 390.",
+   "contested": true
+  },
+  {
+   "class": "anchor_lands_under_sticky_header",
+   "pages_affected": 12,
+   "by_model": {
+    "haiku": 4,
+    "sonnet": 1,
+    "opus": 4,
+    "deepseek": 1,
+    "inkling": 1,
+    "muse": 1
+   },
+   "expert_basis": "ui-polish.md \"Scroll Margins\" (set scroll-margin-top to the sticky header height); also WCAG 2.2 SC 2.4.11 Focus Not Obscured when the target takes focus",
+   "code_check": "At 390x844 and 1280x800, with scroll-behavior forced to auto: for each visible a[href^=\"#\"] in header/nav whose target exists (open the menu button first if links are hidden), click it, wait for scrollY to be stable for 300ms, then take the first heading inside the target (or the target itself if it is a heading) and its first visible text line. Compute the share of that rect covered by any position:fixed/sticky element using elementsFromPoint on a 5x3 grid. Fail the page if any target has its heading >=50% covered. Ignore targets within 150px of the top of the document and ignore the case where the covering element is the still-open mobile menu (re-measure after closing it). Report eyebrow-only cover separately as a warning.",
+   "contested": false
+  },
+  {
+   "class": "smooth_scroll_ignores_reduced_motion",
+   "pages_affected": 10,
+   "by_model": {
+    "haiku": 2,
+    "sonnet": 2,
+    "opus": 2,
+    "inkling": 2,
+    "muse": 2
+   },
+   "expert_basis": "touch-accessibility.md \"Reduced Motion\"; WCAG SC 2.3.3 is AAA",
+   "code_check": "Emulate reduce; fail if getComputedStyle(document.documentElement).scrollBehavior is \"smooth\" or a click handler calls scrollIntoView/scrollTo with behavior:\"smooth\" without checking matchMedia.",
+   "contested": true
+  },
+  {
+   "class": "form_fake_success",
+   "pages_affected": 9,
+   "by_model": {
+    "haiku": 4,
+    "opus": 1,
+    "deepseek": 1,
+    "inkling": 1,
+    "muse": 2
+   },
+   "expert_basis": "No WCAG criterion covers it; design-review norm that a status message must be true (closest: SC 4.1.3 Status Messages, forms-controls.md \"Form Wrapper\"/\"Disabled After Submission\" assume a real submit). Honest alternatives were produced by other pages for the same tasks (mailto + status, or \"this form is not connected yet\").",
+   "code_check": "Fill every field with valid data (set selects, check required boxes, future date for bookings), record page.on(\"request\"), navigation, dialogs and window.location/mailto changes, click the submit button (including button[form=id] outside the form). Collect text of nodes added or un-hidden within 1.5s (MutationObserver + visibility diff). Fail when that text matches /thank|received|sent|confirmed|booked|on its way|we.ll (be in touch|email|reply)/i AND there was no request, no navigation to mailto:/tel:/http, AND the text does not match /not (yet )?(connected|set up|sent)|demo|email (app|program)|nothing (was|is) sent|prepared/i. Skip pages with no form. Search and filter inputs are not forms: require a submit control and at least one of name/email/tel/textarea.",
+   "contested": false
+  },
+  {
+   "class": "sticky_bar_eats_small_screen",
+   "pages_affected": 8,
+   "by_model": {
+    "haiku": 3,
+    "sonnet": 1,
+    "opus": 1,
+    "deepseek": 1,
+    "muse": 1,
+    "fable": 1
+   },
+   "expert_basis": "Reviewer convention, loosely WCAG 2.2 SC 1.4.10 Reflow / 2.4.11; no rule in the Emil files gives a number",
+   "code_check": "At 320x568 and 390x844 after scrolling 600px: sum the heights of position:fixed/sticky elements wider than 80% of the viewport that are pinned to the top or bottom (union of rects, not just <header>). This audit flagged >=20% of 568 or >=15% of 844 (8 pages). A stricter cut of 25% / 20% keeps 3 (haiku 01a 27%, sonnet 02b 31%, deepseek 06b 34%); the other 5 sit at 21-24% of the small screen. Do not count an open menu or a cookie/dialog layer the test opened itself.",
+   "contested": true
+  },
+  {
+   "class": "decorative_loop_never_stops",
+   "pages_affected": 8,
+   "by_model": {
+    "haiku": 2,
+    "sonnet": 1,
+    "opus": 2,
+    "inkling": 2,
+    "fable": 1
+   },
+   "expert_basis": "WCAG 2.2 SC 2.2.2 read strictly; touch-accessibility.md \"Reduced Motion: every animation needs reduced motion support\"",
+   "code_check": "Same detection as scrolling_text_no_pause but for elements without text. Suggest scoring only the reduced-motion half: emulate reduce, wait 5.6s, fail if getAnimations() still has running infinite animations or screenshots 700ms apart differ (ignore clocks and counters driven by timers under 1% of pixels).",
+   "contested": true
+  },
+  {
+   "class": "small_list_links_exempt_from_tap_check",
+   "pages_affected": 8,
+   "by_model": {
+    "haiku": 3,
+    "opus": 5
+   },
+   "expert_basis": "WCAG 2.2 SC 2.5.8 Target Size (Minimum): the inline exception is for links inside a sentence, not lists of nav or footer links",
+   "code_check": "Narrow tap_24's exemption: treat a link as inline only if its parent block contains other non-whitespace text nodes besides links (a real sentence). For the rest apply 2.5.8 properly: pass if the target is >=24x24 or a 24px circle centred on it does not intersect any other target's circle or rect.",
+   "contested": true
+  },
+  {
+   "class": "personal_fields_no_autocomplete",
+   "pages_affected": 6,
+   "by_model": {
+    "sonnet": 2,
+    "deepseek": 1,
+    "inkling": 1,
+    "muse": 2
+   },
+   "expert_basis": "WCAG 2.2 SC 1.3.5 Identify Input Purpose. Note forms-controls.md \"Autocomplete and Spellcheck\" advises turning autocomplete off most of the time, so the two sources disagree",
+   "code_check": "Inputs whose label/name matches name, email, phone, street/address, postcode: require an autocomplete token (name, email, tel, street-address, postal-code...).",
+   "contested": true
+  },
+  {
+   "class": "body_text_under_16px_phone",
+   "pages_affected": 6,
+   "by_model": {
+    "haiku": 2,
+    "sonnet": 1,
+    "opus": 1,
+    "muse": 2
+   },
+   "expert_basis": "Mobile convention only (forms-controls.md \"Font Size (iOS)\" covers inputs, not body text); no WCAG size rule",
+   "code_check": "At 390: share of characters in p/li/dd text runs of 80+ characters with computed font-size <16px; flag at >=50%.",
+   "contested": true
+  },
+  {
+   "class": "no_main_landmark",
+   "pages_affected": 6,
+   "by_model": {
+    "sonnet": 1,
+    "opus": 2,
+    "deepseek": 2,
+    "muse": 1
+   },
+   "expert_basis": "WCAG 2.2 SC 1.3.1 / 2.4.1 (technique ARIA11); headings or a skip link can also satisfy 2.4.1",
+   "code_check": "document.querySelector(\"main,[role=main]\") is null.",
+   "contested": true
+  },
+  {
+   "class": "phone_nav_links_hidden_no_menu",
+   "pages_affected": 5,
+   "by_model": {
+    "haiku": 1,
+    "sonnet": 1,
+    "opus": 2,
+    "fable": 1
+   },
+   "expert_basis": "WCAG 2.2 SC 1.4.10 Reflow (no loss of content or functionality at narrow widths)",
+   "code_check": "Collect in-page links (a[href^=\"#\"] with an existing target) inside header/nav that are visible at 1280. At 390, count how many are visible (non-zero rect, not display:none/visibility:hidden, inside the viewport width). If fewer, look for a toggle: a visible button or [role=button] in the header with aria-expanded, aria-controls, or a name matching /menu|nav/i; click it and recount. Fail if any link is still not visible. Exclude skip links (href=\"#main\"/\"#content\" or class/name containing \"skip\") and links duplicated by a visible CTA with the same href.",
+   "contested": false
+  },
+  {
+   "class": "scrolling_text_no_pause",
+   "pages_affected": 5,
+   "by_model": {
+    "opus": 3,
+    "deepseek": 1,
+    "muse": 1
+   },
+   "expert_basis": "WCAG 2.2 SC 2.2.2 Pause, Stop, Hide",
+   "code_check": "List running animations with document.getAnimations() where iterations is Infinity and the keyframes change transform/translate/left/margin-left on an element that contains text (>=20 characters) and is wider than its parent or the viewport. Confirm it is really moving: two screenshots of its box 700ms apart, more than 5s after load, differ. Fail unless a control exists that stops it (button named /pause|stop/i) or animation-play-state becomes paused on :hover and :focus-within. Also run under prefers-reduced-motion: reduce and fail if it still moves.",
+   "contested": false
+  },
+  {
+   "class": "content_invisible_without_js",
+   "pages_affected": 4,
+   "by_model": {
+    "opus": 4
+   },
+   "expert_basis": "marketing.md \"What to Avoid: No scroll animations (fade-ups, fade-ins, translate-Y on scroll)\"; robustness when the script fails",
+   "code_check": "Open the page in a context with javaScriptEnabled:false at 390x844, scroll through it, and sum characters of text nodes whose effective opacity (product up the tree) is <0.05 or that are visibility:hidden, excluding closed dialogs/drawers/menus (ancestors with [hidden], aria-hidden=\"true\", role=dialog, or position:fixed). Fail at >=10% of characters. Second signal with JS on: share of text at opacity<0.05 at load before any scroll, below the first screen; report it, fail only with the first.",
+   "contested": false
+  },
+  {
+   "class": "long_lines_desktop",
+   "pages_affected": 4,
+   "by_model": {
+    "haiku": 1,
+    "sonnet": 2,
+    "inkling": 1
+   },
+   "expert_basis": "Typographic convention; WCAG SC 1.4.8 (AAA) says 80 characters",
+   "code_check": "At 1280: for paragraphs of 2+ lines, characters per line = widest line width / average character width (canvas measureText of the paragraph text); flag when >=25% of such text runs over 95 characters per line.",
+   "contested": true
+  },
+  {
+   "class": "focus_hidden_under_sticky_bar",
+   "pages_affected": 3,
+   "by_model": {
+    "haiku": 1,
+    "sonnet": 1,
+    "opus": 1
+   },
+   "expert_basis": "WCAG 2.2 SC 2.4.11 Focus Not Obscured (Minimum)",
+   "code_check": "Tab through every stop (cap 80) forwards, then Shift+Tab back to the start, at 390 and 1280, with scroll-behavior auto. After each key press wait two animation frames, then sample a 3x3 grid inside the focused element with elementFromPoint. Fail if for any stop every sample point hits a position:fixed/sticky element that neither contains nor is the focused element. The backwards pass matters: 2 of the 3 failures only show on Shift+Tab under a top bar.",
+   "contested": false
+  },
+  {
+   "class": "focus_lands_on_hidden_controls",
+   "pages_affected": 3,
+   "by_model": {
+    "haiku": 1,
+    "opus": 2
+   },
+   "expert_basis": "touch-accessibility.md \"Tab Order: users should only be able to tab through visible elements\"; WCAG 2.2 SC 2.4.3 / 2.4.7",
+   "code_check": "In the same tab walk: after each Tab, wait 400ms (drawers may animate) and fail if document.activeElement has zero size, effective opacity <0.05, visibility hidden, or its rect is fully outside the viewport after the browser tried to scroll it into view (possible only for position:fixed panels parked off-screen). Exempt visually hidden native radios/checkboxes whose label or sibling shows a focus style, and skip links.",
+   "contested": false
+  },
+  {
+   "class": "page_scrolls_sideways_at_320",
+   "pages_affected": 2,
+   "by_model": {
+    "sonnet": 1,
+    "muse": 1
+   },
+   "expert_basis": "WCAG 2.2 SC 1.4.10 Reflow (320 CSS px)",
+   "code_check": "Repeat no_h_overflow at 320x568: fail if documentElement.scrollWidth > 321. Then, because body{overflow-x:hidden} hides the symptom, also fail if any visible text-bearing element or control has getBoundingClientRect().right > 322 and is not inside an ancestor with overflow-x auto/scroll (carousels and code blocks scroll on purpose).",
+   "contested": false
+  },
+  {
+   "class": "text_clipped_by_overflow_hidden",
+   "pages_affected": 2,
+   "by_model": {
+    "inkling": 2
+   },
+   "expert_basis": "WCAG 2.2 SC 1.4.10 Reflow / 1.4.4 Resize Text (content lost)",
+   "code_check": "At 320 and 390: for each visible text node, use Range.getClientRects() and walk up to the nearest ancestor whose overflow-x (or overflow) is hidden or clip. Fail if any glyph rect extends more than 4px past that ancestor's padding box (or past the viewport when html/body is the clipper) and the ancestor is not scrollable in that axis. Skip text-overflow:ellipsis with a title, sr-only patterns (1px boxes, clip-path), marquee tracks (running infinite transform animation) and decorative aria-hidden text.",
+   "contested": false
+  },
+  {
+   "class": "input_wrong_type",
+   "pages_affected": 2,
+   "by_model": {
+    "sonnet": 2
+   },
+   "expert_basis": "forms-controls.md \"Input Types\"; WCAG 2.2 SC 1.3.5 Identify Input Purpose",
+   "code_check": "For each visible input: if its label, name, id or placeholder matches /e-?mail/i the type must be email; /phone|tel|mobile/i needs type=tel (or inputmode=tel). Flag labels that match both (one field asking for two things).",
+   "contested": false
+  },
+  {
+   "class": "text_overlaps_text",
+   "pages_affected": 2,
+   "by_model": {
+    "opus": 1,
+    "muse": 1
+   },
+   "expert_basis": "Visible breakage; break-ui CATALOG (wrapped label collides with neighbour)",
+   "code_check": "At 320 and 390 at scroll 0 and after one screen: collect client rects of text lines from different block-level parents; flag pairs whose intersection is >=8px in both axes when neither element is an ancestor of the other, both are opaque text (not aria-hidden) and elementFromPoint at the intersection centre returns one of them. Skip pairs where either element has a transform rotate or position:absolute inside the same decorated card (stamps and badges overlap on purpose); expect to hand-check the first runs.",
+   "contested": true
+  },
+  {
+   "class": "symbol_only_accessible_names",
+   "pages_affected": 2,
+   "by_model": {
+    "deepseek": 1,
+    "muse": 1
+   },
+   "expert_basis": "WCAG 2.2 SC 4.1.2 / 1.1.1; touch-accessibility.md \"ARIA Labels\"",
+   "code_check": "Compute accessible name of links and buttons; fail when it has no letter or digit. Count emoji-only text nodes not under aria-hidden as a warning.",
+   "contested": true
+  },
+  {
+   "class": "word_broken_mid_heading_at_320",
+   "pages_affected": 1,
+   "by_model": {
+    "deepseek": 1
+   },
+   "expert_basis": "ui-polish.md \"Text Wrapping\"; visible breakage",
+   "code_check": "At 320: for h1-h3, compare line boxes with word boundaries using Range per word: fail if a single word (no hyphen or soft-hyphen) spans two lines.",
+   "contested": false
+  },
+  {
+   "class": "form_submit_throws_error",
+   "pages_affected": 1,
+   "by_model": {
+    "opus": 1
+   },
+   "expert_basis": "Function: the form does nothing. No WCAG number; forms-controls.md \"Error Handling\"",
+   "code_check": "In the form test above, also record page.on(\"pageerror\") and console errors during fill and submit. Fail if an error is thrown and nothing visible changes. Static helper: fail on duplicate id values when one of the duplicates is a form control or a label target.",
+   "contested": false
+  },
+  {
+   "class": "zoom_disabled",
+   "pages_affected": 1,
+   "by_model": {
+    "deepseek": 1
+   },
+   "expert_basis": "WCAG 2.2 SC 1.4.4 Resize Text; mobile-native SKILL.md \"Never Ship: user-scalable=no or maximum-scale=1\"",
+   "code_check": "Parse meta[name=viewport] content: fail on user-scalable=no/0 or maximum-scale < 2. Add this to viewport_meta.",
+   "contested": false
+  },
+  {
+   "class": "external_requests",
+   "pages_affected": 1,
+   "by_model": {
+    "inkling": 1
+   },
+   "expert_basis": "Task rule: one self-contained file, no external requests",
+   "code_check": "page.on(\"request\"): fail on any request whose URL is not the page itself or a data:/blob: URL (block them so the test stays offline). Also grep for @import url(http and <link href=\"http.",
+   "contested": false
+  },
+  {
+   "class": "focus_indicator_missing_after_first_8_stops",
+   "pages_affected": 1,
+   "by_model": {
+    "opus": 1
+   },
+   "expert_basis": "WCAG 2.2 SC 2.4.7 Focus Visible",
+   "code_check": "Run focus_ring over every tab stop (cap 80), not the first 8. Decide \"visible\" by screenshot diff of the element box (plus 6px) between focused and blurred states (>=1% of pixels change) instead of only outline/zero-blur shadow; that also removes the false alarms on sibling-drawn rings and border-colour focus.",
+   "contested": false
+  }
+ ]
+}

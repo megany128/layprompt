@@ -15,7 +15,7 @@ def html_from(md):
     if m: return max(m, key=len)
     i = md.lower().find("<!doctype"); return md[i:] if i >= 0 else (md if "<html" in md.lower() else "")
 pages = []
-SRC = os.environ.get("PLAIN_ASK_SRC", "runs/dev1:runs").split(":")   # run folders to read, each holding local/ and/or valk/
+SRC = os.environ.get("PLAIN_ASK_SRC", "runs").split(":")   # run folders to read, each holding local/ and/or valk/
 loc = [f for s in SRC for f in sorted(ROOT.glob(s + "/local/*/*/*/index.html"))]; hosted = [f for s in SRC for f in sorted(ROOT.glob(s + "/valk/*/files/*/agent_output/logs/one_shot/response.md"))]
 for f in loc: pages.append((f.parts[-3], f.parts[-4], f.parts[-2], f.read_text(errors="replace")))
 for f in hosted:
@@ -23,13 +23,18 @@ for f in hosted:
     if "smoke" in label: continue
     arm, _, model = label.partition("-"); h = html_from(f.read_text(errors="replace"))
     if h.strip(): pages.append((arm, model, f.parts[-5], h))
-for arm, model, task, h in pages:
-    if only and only not in f"{arm}/{model}/{task}": continue
+def one(item):
+    arm, model, task, h = item
+    if only and only not in f"{arm}/{model}/{task}": return
     d = OUT / arm / model / task; d.mkdir(parents=True, exist_ok=True)
-    if (d / "reward.json").exists() and (d / "index.html").exists() and (d / "index.html").read_text(errors="replace") == h: continue
+    if (d / "reward.json").exists() and (d / "index.html").exists() and (d / "index.html").read_text(errors="replace") == h: return
     (d / "index.html").write_text(h)
-    r = subprocess.run(["node", f".pa-{tag}.mjs", str(d), str(d / "reward.json")] + ([os.environ["PLAIN_ASK_NEEDS"]] if os.environ.get("PLAIN_ASK_NEEDS") else []), cwd=NODE, capture_output=True, text=True, timeout=240)
-    (d / "grade.out").write_text(r.stdout + r.stderr)
+    try:
+        r = subprocess.run(["node", f".pa-{tag}.mjs", str(d), str(d / "reward.json")] + ([os.environ["PLAIN_ASK_NEEDS"]] if os.environ.get("PLAIN_ASK_NEEDS") else []), cwd=NODE, capture_output=True, text=True, timeout=300)
+        (d / "grade.out").write_text(r.stdout + r.stderr)
+    except subprocess.TimeoutExpired: (d / "grade.out").write_text("timeout")
+import concurrent.futures
+with concurrent.futures.ThreadPoolExecutor(int(os.environ.get("PLAIN_ASK_JOBS", "1"))) as ex: list(ex.map(one, pages))   # PLAIN_ASK_JOBS = browsers at once
 # table
 by = collections.defaultdict(list)
 for f in sorted(OUT.glob("*/*/*/reward.json")):
