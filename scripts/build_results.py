@@ -80,5 +80,5 @@ out = head.strip() + "\n\n" + out
 rd = ROOT / "README.md"; s = rd.read_text(); a, b = "<!-- RESULTS:START -->", "<!-- RESULTS:END -->"
 if a in s and b in s:
     extra = (ROOT / "results/findings.md").read_text() if (ROOT / "results/findings.md").exists() else ""
-    rd.write_text(s[:s.index(a) + len(a)] + "\n## Results\n\n" + extra + out + "\nEvery number opens to its page and its reasons in the explorer: `docs/index.html`.\n\n" + s[s.index(b):])
+    rd.write_text(s[:s.index(a) + len(a)] + "\n## Results\n\n" + extra + out + "\nEvery number opens to its page and its reasons in the [explorer](https://megany128.github.io/layprompt/) (`docs/index.html`).\n\n" + s[s.index(b):])
 print(out)
