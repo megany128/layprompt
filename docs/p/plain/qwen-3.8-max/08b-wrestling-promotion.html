@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knuckle Valley Wrestling — First Saturday. Every Month. Dutton Armory.</title>
+<meta name="description" content="Indie pro wrestling live from the Dutton Armory. Tag teams, cage matches and title fights, first Saturday of every month. $15 GA, $30 ringside. All ages.">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ink:#0f0c0a;
+  --ink2:#171209;
+  --ink3:#1e1812;
+  --paper:#f4ecda;
+  --paper2:#fbf5e6;
+  --dim:rgba(244,236,218,.62);
+  --faint:rgba(244,236,218,.14);
+  --red:#e33b2e;
+  --red-deep:#9c1f14;
+  --gold:#f0b32c;
+  --gold-deep:#b97f10;
+  --display:'Impact','Haettenschweiler','Franklin Gothic Medium','Arial Narrow',sans-serif;
+  --mono:'Courier New',ui-monospace,Menlo,monospace;
+  --body:Georgia,'Times New Roman',serif;
+  --shadow-hard:6px 6px 0 rgba(0,0,0,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-padding-top:96px}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+body{
+  background:var(--ink);
+  color:var(--paper);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+::selection{background:var(--gold);color:var(--ink)}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+
+/* film grain over everything */
+body::after{
+  content:"";position:fixed;inset:0;z-index:120;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.7'/></svg>");
+}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.halftone{background-image:radial-gradient(var(--faint) 1px,transparent 1.4px);background-size:16px 16px}
+
+/* ============ TICKERS ============ */
+.ticker{overflow:hidden;border-block:2px solid var(--ink);position:relative;z-index:5}
+.ticker-red{background:var(--red);color:#150c08}
+.ticker-gold{background:var(--gold);color:#181008}
+.ticker-track{display:flex;width:max-content;gap:0;animation:tick 26s linear infinite}
+.ticker span{
+  font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;
+  font-size:1.02rem;padding:.5rem 1.4rem;white-space:nowrap;display:flex;align-items:center;gap:1.4rem;
+}
+.ticker i{font-style:normal;font-size:.8em}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ============ HEADER ============ */
+header{
+  position:sticky;top:0;z-index:100;background:rgba(15,12,10,.94);
+  border-bottom:2px solid var(--red);transition:box-shadow .3s;
+}
+header.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.nav-row{display:flex;align-items:center;gap:20px;padding:12px 24px;max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-badge{
+  font-family:var(--display);font-size:1.5rem;background:var(--red);color:var(--paper);
+  padding:6px 10px;transform:rotate(-3deg);box-shadow:3px 3px 0 var(--gold);letter-spacing:.03em;
+}
+.brand-name{font-family:var(--display);text-transform:uppercase;line-height:.95;font-size:.95rem;letter-spacing:.14em}
+.brand-name small{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.28em;color:var(--gold)}
+nav{margin-left:auto;display:flex;gap:26px}
+nav a{
+  text-decoration:none;font-family:var(--mono);text-transform:uppercase;font-size:.8rem;letter-spacing:.14em;
+  color:var(--dim);position:relative;padding:4px 0;
+}
+nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold);transition:width .3s}
+nav a:hover{color:var(--paper)}
+nav a:hover::after{width:100%}
+.btn{
+  display:inline-block;text-decoration:none;font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;
+  padding:.7rem 1.5rem;border:2px solid var(--ink);transition:transform .18s,box-shadow .18s;font-size:1rem;
+}
+.btn-red{background:var(--red);color:var(--paper);box-shadow:4px 4px 0 var(--gold)}
+.btn-red:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--gold)}
+.btn-ghost{background:transparent;color:var(--gold);border-color:var(--gold);box-shadow:4px 4px 0 rgba(240,179,44,.25)}
+.btn-ghost:hover{background:var(--gold);color:var(--ink);transform:translate(-2px,-2px)}
+.burger{display:none;background:none;border:2px solid var(--gold);padding:8px 10px}
+.burger b{display:block;width:20px;height:2px;background:var(--gold);margin:4px 0;transition:.3s}
+@media(max-width:820px){
+  nav{
+    position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--ink2);
+    border-bottom:2px solid var(--red);max-height:0;overflow:hidden;transition:max-height .35s ease;margin:0;
+  }
+  header.nav-open nav{max-height:340px}
+  nav a{padding:14px 24px;border-top:1px solid var(--faint)}
+  .burger{display:block;margin-left:auto}
+  .nav-row .btn{display:none}
+}
+
+/* ============ POSTER ============ */
+.poster{
+  position:relative;padding:70px 0 0;overflow:hidden;
+  background:
+    radial-gradient(700px 420px at 12% 8%,rgba(227,59,46,.16),transparent 70%),
+    radial-gradient(600px 400px at 92% 85%,rgba(240,179,44,.09),transparent 70%),
+    radial-gradient(var(--faint) 1px,transparent 1.4px);
+  background-size:auto,auto,15px 15px;
+}
+.poster::before{
+  content:"";position:absolute;top:20%;left:-12%;width:130%;height:120px;
+  background:repeating-linear-gradient(90deg,rgba(227,59,46,.14) 0 34px,transparent 34px 68px);
+  transform:rotate(-5deg);pointer-events:none;
+}
+.poster-grid{display:grid;grid-template-columns:1.35fr .8fr;gap:40px;align-items:start;position:relative}
+.eyebrow{font-family:var(--mono);text-transform:uppercase;letter-spacing:.3em;font-size:.78rem;color:var(--gold);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--gold)}
+.megatitle{margin:18px 0 8px;text-transform:uppercase;line-height:.84}
+.megatitle .word{display:block;font-family:var(--display);font-size:clamp(3.4rem,11.5vw,9rem);letter-spacing:.01em}
+.w1{color:var(--paper);text-shadow:5px 5px 0 var(--red),10px 10px 0 rgba(240,179,44,.22)}
+.w2{color:transparent;-webkit-text-stroke:2px var(--gold);text-shadow:6px 6px 0 rgba(227,59,46,.28)}
+.w3{color:var(--red);text-shadow:5px 5px 0 rgba(244,236,218,.14)}
+.poster-copy{max-width:52ch;color:var(--dim);font-size:1.06rem;margin:22px 0 26px}
+.poster-copy strong{color:var(--paper)}
+.chip-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.chip{
+  font-family:var(--mono);text-transform:uppercase;font-size:.75rem;letter-spacing:.14em;
+  border:1.5px dashed var(--gold);color:var(--gold);padding:7px 12px;transform:rotate(-1deg);
+}
+.chip.solid{border-style:solid;background:rgba(240,179,44,.08)}
+.cta-row{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:56px}
+
+/* rotating round stamp */
+.stampwrap{position:absolute;top:-8px;right:-6px;width:150px;z-index:3;opacity:.95}
+.stampwrap svg{animation:spin 28s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stampwrap text{font-family:var(--mono);font-size:10.6px;letter-spacing:1.5px;fill:var(--gold)}
+.stampwrap .mid{font-family:var(--display);font-size:30px;fill:var(--red);letter-spacing:1px}
+
+/* taped next-show note */
+.nextnote{
+  position:relative;background:var(--paper2);color:var(--ink);padding:26px 24px 22px;transform:rotate(2deg);
+  box-shadow:10px 12px 0 rgba(0,0,0,.45);margin-top:26px;
+}
+.nextnote .tape{position:absolute;top:-13px;left:50%;width:120px;height:26px;background:rgba(240,179,44,.75);transform:translateX(-50%) rotate(-3deg)}
+.nextnote h3{font-family:var(--display);text-transform:uppercase;font-size:1.5rem;letter-spacing:.04em}
+.nextnote .big-date{font-family:var(--display);text-transform:uppercase;font-size:clamp(1.9rem,4vw,2.6rem);color:var(--red);line-height:1;margin:6px 0 10px}
+.nextnote p{font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;line-height:1.9}
+.nextnote .stamp{
+  position:absolute;right:-14px;bottom:-16px;border:3px solid var(--red);color:var(--red);
+  font-family:var(--display);text-transform:uppercase;padding:5px 10px;transform:rotate(-7deg);
+  background:var(--paper2);letter-spacing:.06em;font-size:.95rem;
+}
+
+/* countdown band */
+.countband{border-top:2px solid var(--red);border-bottom:2px solid var(--red);background:var(--ink2);position:relative}
+.countband .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:26px;padding:26px 24px}
+.count-label{font-family:var(--mono);text-transform:uppercase;letter-spacing:.24em;font-size:.78rem;color:var(--gold)}
+.count{display:flex;gap:14px;flex-wrap:wrap}
+.cbox{min-width:86px;text-align:center;border:2px solid var(--faint);background:var(--ink);padding:10px 8px 8px}
+.cnum{font-family:var(--display);font-size:2.8rem;line-height:1;color:var(--paper);display:block}
+.cnum.tick{animation:pop .35s ease}
+@keyframes pop{40%{transform:scale(1.16);color:var(--gold)}}
+.clab{font-family:var(--mono);font-size:.66rem;letter-spacing:.26em;color:var(--dim);text-transform:uppercase}
+.count-note{margin-left:auto;font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.count-note b{color:var(--paper)}
+
+/* ring-rope divider */
+.ropes{position:relative;height:48px;border-top:1px solid var(--faint);border-bottom:1px solid var(--faint)}
+.ropes i{position:absolute;left:5%;right:5%;height:2px;background:linear-gradient(90deg,var(--red),rgba(227,59,46,.25) 30%,rgba(227,59,46,.25) 70%,var(--red))}
+.ropes i:nth-child(1){top:11px}.ropes i:nth-child(2){top:23px}.ropes i:nth-child(3){top:35px}
+.ropes::before,.ropes::after{content:"";position:absolute;top:5px;bottom:5px;width:14px;background:var(--gold);border:2px solid var(--ink);border-radius:4px}
+.ropes::before{left:calc(5% - 18px)}.ropes::after{right:calc(5% - 18px)}
+
+/* ============ SECTION HEADS ============ */
+section{position:relative}
+.sec-head{margin-bottom:44px}
+.sec-head h2{
+  font-family:var(--display);text-transform:uppercase;font-size:clamp(2.4rem,6vw,4.2rem);line-height:.95;margin-top:12px;
+}
+.sec-head h2 .accent{color:var(--red)}
+.lm{overflow:hidden;display:block}
+.lm>span{display:block;transform:translateY(115%);transition:transform .85s cubic-bezier(.2,.75,.2,1)}
+.in .lm>span,.lm.in>span{transform:none}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ FIGHT CARD ============ */
+#card{padding:90px 0;background:var(--ink)}
+.card-grid{display:grid;grid-template-columns:.85fr 1.3fr;gap:56px;align-items:start}
+.card-side{position:sticky;top:110px}
+.card-side .showdate{font-family:var(--display);text-transform:uppercase;font-size:clamp(2rem,4vw,3rem);color:var(--gold);line-height:1;margin:8px 0 18px}
+.card-side p{color:var(--dim);max-width:34ch}
+.card-side .stamp{
+  display:inline-block;margin-top:26px;border:3px solid var(--gold);color:var(--gold);
+  font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;padding:8px 14px;transform:rotate(-4deg);opacity:.9;
+}
+.match{
+  border:2px solid var(--faint);background:var(--ink3);padding:22px 24px;margin-bottom:18px;position:relative;
+  transition:transform .25s,border-color .25s,background .25s;
+}
+.match:hover{transform:translateX(8px);border-color:var(--gold);background:#221a11}
+.m-top{display:flex;align-items:center;gap:14px;margin-bottom:10px;flex-wrap:wrap}
+.m-no{font-family:var(--mono);color:var(--dim);font-size:.8rem;letter-spacing:.2em}
+.m-tag{font-family:var(--display);text-transform:uppercase;font-size:.82rem;letter-spacing:.1em;padding:3px 10px}
+.tag-title{background:var(--gold);color:var(--ink)}
+.tag-cage{background:var(--red);color:var(--paper)}
+.tag-team{border:1.5px solid var(--paper);color:var(--paper)}
+.tag-open{border:1.5px dashed var(--dim);color:var(--dim)}
+.m-names{font-family:var(--display);text-transform:uppercase;font-size:clamp(1.3rem,2.6vw,1.9rem);line-height:1.1;font-weight:400}
+.m-names em{font-style:normal;color:var(--gold);font-size:.7em}
+.m-names .vs{color:var(--red);font-size:.75em;margin:0 10px;font-family:var(--mono);letter-spacing:.1em}
+.m-note{color:var(--dim);font-size:.95rem;margin-top:8px;font-style:italic}
+.match.main{border-color:var(--gold);background:linear-gradient(100deg,#241a0c,#1a1409)}
+.match.main::before{
+  content:"★ MAIN EVENT ★";position:absolute;top:-14px;left:20px;background:var(--red);color:var(--paper);
+  font-family:var(--display);font-size:.85rem;letter-spacing:.16em;padding:4px 12px;transform:rotate(-2deg);
+}
+@media(max-width:900px){.card-grid{grid-template-columns:1fr}.card-side{position:static}}
+
+/* ============ TITLES ============ */
+#titles{background:var(--paper);color:var(--ink);padding:90px 0;
+  background-image:radial-gradient(rgba(15,12,10,.09) 1px,transparent 1.4px);background-size:15px 15px}
+#titles .eyebrow{color:var(--red-deep)}
+#titles .eyebrow::before{background:var(--red-deep)}
+#titles .sec-head p{color:#4c4131;max-width:56ch}
+.titles-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:center}
+.belt-box{animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-1deg)}}
+.title-row{border-bottom:2px solid rgba(15,12,10,.25);padding:22px 6px;display:flex;gap:18px;align-items:baseline;transition:background .25s,padding-left .25s}
+.title-row:hover{background:rgba(227,59,46,.07);padding-left:16px}
+.title-row:first-child{border-top:2px solid rgba(15,12,10,.25)}
+.t-rank{font-family:var(--mono);font-size:.75rem;letter-spacing:.2em;color:var(--red-deep)}
+.title-row h3{font-family:var(--display);text-transform:uppercase;font-size:1.45rem;line-height:1}
+.t-holder{font-style:italic;color:#4c4131;margin-top:4px}
+.t-stats{font-family:var(--mono);text-transform:uppercase;font-size:.72rem;letter-spacing:.12em;color:var(--red-deep);margin-top:6px}
+@media(max-width:900px){.titles-grid{grid-template-columns:1fr}}
+
+/* ============ ROSTER ============ */
+#roster{padding:90px 0;background:var(--ink);
+  background-image:repeating-linear-gradient(-45deg,rgba(244,236,218,.025) 0 2px,transparent 2px 26px)}
+.roster-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:20px}
+.rcard{
+  border:2px solid var(--faint);background:var(--ink3);padding:20px;position:relative;overflow:hidden;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+.rcard:nth-child(even){transform:rotate(.7deg)}
+.rcard:nth-child(odd){transform:rotate(-.5deg)}
+.rcard:hover{transform:rotate(0) translateY(-8px);border-color:var(--red);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.rcard::after{content:"KVW";position:absolute;right:-8px;bottom:-22px;font-family:var(--display);font-size:5rem;color:rgba(244,236,218,.05);letter-spacing:.05em}
+.r-meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border-bottom:1px dashed var(--faint);padding-bottom:8px;margin-bottom:12px}
+.rcard h3{font-family:var(--display);text-transform:uppercase;font-size:1.5rem;line-height:1}
+.r-nick{font-style:italic;color:var(--red);margin:4px 0 12px;font-size:.95rem}
+.r-line{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);padding:3px 0}
+.r-line b{color:var(--paper)}
+.r-quote{margin-top:12px;font-size:.9rem;color:var(--dim);border-left:3px solid var(--red);padding-left:10px;font-style:italic}
+
+/* ============ FANS ============ */
+#fans{background:var(--red);color:var(--paper2);padding:90px 0;position:relative;overflow:hidden;
+  background-image:radial-gradient(rgba(0,0,0,.14) 1px,transparent 1.4px);background-size:13px 13px}
+#fans .eyebrow{color:#ffd98a}#fans .eyebrow::before{background:#ffd98a}
+#fans h2 .accent{color:#2b120c}
+.fans-copy{max-width:60ch;font-size:1.08rem;color:#ffe9d2}
+.fan-chips{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 8px}
+.fan-chips .chip{border-color:rgba(255,233,210,.7);color:#fff3dd;background:rgba(0,0,0,.14)}
+.postcards{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:54px}
+.postcard{
+  background:var(--paper2);color:var(--ink);width:min(340px,90%);padding:30px 26px 22px;position:relative;
+  box-shadow:8px 10px 0 rgba(0,0,0,.3);transition:transform .35s ease;
+}
+.postcard:nth-child(1){transform:rotate(-3.5deg) translateY(10px)}
+.postcard:nth-child(2){transform:rotate(1.8deg) translateY(-8px);z-index:2}
+.postcard:nth-child(3){transform:rotate(-1.5deg) translateY(14px)}
+.postcard:hover{transform:rotate(0) translateY(-6px) scale(1.03);z-index:5}
+.postcard .tape{position:absolute;top:-12px;left:30px;width:92px;height:24px;background:rgba(240,179,44,.8);transform:rotate(-6deg)}
+.postcard q{quotes:"\201C" "\201D";font-size:1.05rem;line-height:1.55}
+.postcard .who{margin-top:14px;font-family:var(--mono);text-transform:uppercase;font-size:.72rem;letter-spacing:.16em;color:var(--red-deep)}
+
+/* ============ TICKETS ============ */
+#tickets{background:var(--paper);color:var(--ink);padding:90px 0;
+  background-image:radial-gradient(rgba(15,12,10,.08) 1px,transparent 1.4px);background-size:15px 15px}
+#tickets .eyebrow{color:var(--red-deep)}#tickets .eyebrow::before{background:var(--red-deep)}
+.tix-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:34px;margin-top:14px}
+.ticket{
+  display:grid;grid-template-columns:1fr 74px;background:var(--paper2);border:2.5px solid var(--ink);
+  box-shadow:8px 8px 0 var(--ink);position:relative;transition:transform .3s,box-shadow .3s;
+}
+.ticket:nth-child(1){transform:rotate(-1.2deg)}
+.ticket:nth-child(2){transform:rotate(1deg)}
+.ticket:hover{transform:rotate(0) translateY(-6px);box-shadow:12px 14px 0 var(--red)}
+.ticket.ringside{border-color:var(--red-deep)}
+.t-main{padding:28px 26px}
+.t-kind{font-family:var(--mono);text-transform:uppercase;letter-spacing:.3em;font-size:.72rem;color:var(--red-deep)}
+.t-price{font-family:var(--display);font-size:4.4rem;line-height:.95;margin:8px 0 4px}
+.t-price sup{font-size:.4em;vertical-align:super}
+.t-per{font-style:italic;color:#5a4c38;font-size:.95rem}
+.t-feats{list-style:none;margin:18px 0 22px}
+.t-feats li{padding:6px 0;border-bottom:1px dashed rgba(15,12,10,.25);font-size:.94rem}
+.t-feats li::before{content:"★ ";color:var(--red)}
+.t-stub{border-left:2.5px dashed rgba(15,12,10,.5);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px 0;position:relative}
+.t-stub .admit{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--display);text-transform:uppercase;letter-spacing:.3em;font-size:.9rem}
+.t-stub .barcode{width:40px;height:66px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 10px)}
+.notch{position:absolute;width:22px;height:22px;background:var(--paper);border-radius:50%;left:-13px}
+.notch.n-top{top:-13px}.notch.n-bot{bottom:-13px}
+.tix-note{margin-top:40px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;color:#4c4131;display:flex;flex-wrap:wrap;gap:10px 26px}
+.tix-note span::before{content:"▮ ";color:var(--red)}
+
+/* ============ BELL CLUB / SIGNUP ============ */
+#signup{padding:96px 0;background:var(--ink2);
+  background-image:radial-gradient(rgba(240,179,44,.1) 1px,transparent 1.4px);background-size:15px 15px}
+.signup-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+#signup h2{font-family:var(--display);text-transform:uppercase;font-size:clamp(2.4rem,5.5vw,4rem);line-height:.95}
+#signup h2 .accent{color:var(--gold)}
+#signup .lede{color:var(--dim);margin-top:18px;max-width:50ch}
+.list-count{font-family:var(--mono);letter-spacing:.16em;text-transform:uppercase;font-size:.76rem;color:var(--gold);margin-top:20px;display:block}
+.form-card{border:2px solid var(--gold);background:var(--ink);padding:34px 30px;position:relative;box-shadow:10px 10px 0 rgba(240,179,44,.16)}
+.form-card .corner{position:absolute;font-family:var(--display);color:var(--red);font-size:1.2rem}
+.corner.c1{top:6px;left:10px}.corner.c2{bottom:4px;right:10px}
+.f-label{display:block;font-family:var(--mono);text-transform:uppercase;letter-spacing:.22em;font-size:.68rem;color:var(--gold);margin:18px 0 6px}
+.f-input{
+  width:100%;background:var(--ink3);border:2px solid var(--faint);color:var(--paper);padding:12px 14px;
+  font-family:var(--body);font-size:1rem;transition:border-color .25s;
+}
+.f-input:focus{outline:none;border-color:var(--gold)}
+.f-input::placeholder{color:rgba(244,236,218,.3)}
+.form-card.error{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.f-err{color:var(--red);font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;margin-top:8px;min-height:1.2em;display:block}
+.f-check{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:.9rem;color:var(--dim)}
+.f-check input{accent-color:var(--red);margin-top:4px}
+.form-card .btn{margin-top:24px;width:100%;text-align:center}
+.success{display:none;text-align:center;padding:20px 6px}
+.success.show{display:block;animation:pop .5s ease}
+.success .stampbig{
+  display:inline-block;border:4px solid var(--gold);color:var(--gold);font-family:var(--display);text-transform:uppercase;
+  font-size:1.7rem;letter-spacing:.1em;padding:10px 22px;transform:rotate(-5deg);margin-bottom:20px;
+}
+.success p{color:var(--dim)}
+.success p b{color:var(--paper)}
+.success .reset{background:none;border:none;color:var(--gold);font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:underline;margin-top:18px}
+@media(max-width:900px){.signup-grid{grid-template-columns:1fr}}
+
+/* ============ FAQ ============ */
+#info{padding:90px 0;background:var(--ink)}
+.acc{border-top:2px solid var(--faint)}
+.acc-item{border-bottom:2px solid var(--faint)}
+.acc-btn{
+  width:100%;background:none;border:none;color:var(--paper);display:flex;justify-content:space-between;align-items:center;
+  gap:20px;padding:22px 8px;text-align:left;font-family:var(--display);text-transform:uppercase;font-size:1.25rem;letter-spacing:.05em;
+  transition:color .25s,padding-left .25s;
+}
+.acc-btn:hover{color:var(--gold);padding-left:18px}
+.acc-btn .pm{font-family:var(--mono);color:var(--red);font-size:1.4rem;transition:transform .3s}
+.acc-item.open .pm{transform:rotate(45deg)}
+.acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}
+.acc-item.open .acc-panel{grid-template-rows:1fr}
+.acc-inner{overflow:hidden}
+.acc-inner p{color:var(--dim);padding:0 8px 24px;max-width:70ch}
+.venue-line{margin-top:40px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.2em;font-size:.76rem;color:var(--gold);display:flex;flex-wrap:wrap;gap:8px 30px}
+
+/* ============ FOOTER ============ */
+footer{background:#0a0806;border-top:3px solid var(--red);padding:70px 0 30px}
+.foot-big{font-family:var(--display);text-transform:uppercase;font-size:clamp(2rem,6vw,4.4rem);line-height:.95;color:var(--paper);margin-bottom:44px}
+.foot-big span{color:var(--red)}
+.foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px;padding-bottom:44px;border-bottom:1px solid var(--faint)}
+.foot-grid h4{font-family:var(--mono);text-transform:uppercase;letter-spacing:.26em;font-size:.7rem;color:var(--gold);margin-bottom:14px}
+.foot-grid p,.foot-grid a{color:var(--dim);font-size:.95rem;text-decoration:none;display:block;padding:3px 0}
+.foot-grid a:hover{color:var(--paper)}
+.foot-bottom{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-top:24px;font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,236,218,.4)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .ticker-track{animation:none;flex-wrap:wrap}
+  .reveal,.lm>span{opacity:1 !important;transform:none !important}
+}
+</style>
+</head>
+<body>
+
+<!-- top ticker -->
+<div class="ticker ticker-red" aria-hidden="true">
+  <div class="ticker-track">
+    <span>First Saturday of Every Month <i>★</i> Dutton Armory <i>★</i> Doors 6 · Bell 7 <i>★</i> $15 General · $30 Ringside <i>★</i> 600 Seats — Most Nights Sold Out <i>★</i> Tag Teams · Cage Matches · Title Fights <i>★</i></span>
+    <span>First Saturday of Every Month <i>★</i> Dutton Armory <i>★</i> Doors 6 · Bell 7 <i>★</i> $15 General · $30 Ringside <i>★</i> 600 Seats — Most Nights Sold Out <i>★</i> Tag Teams · Cage Matches · Title Fights <i>★</i></span>
+  </div>
+</div>
+
+<header id="siteHeader">
+  <div class="nav-row">
+    <a class="brand" href="#top">
+      <span class="brand-badge">KVW</span>
+      <span class="brand-name">Knuckle Valley Wrestling<small>Dutton Armory · Est. 2021</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><b></b><b></b><b></b></button>
+    <nav id="mainNav">
+      <a href="#card">The Card</a>
+      <a href="#titles">Gold</a>
+      <a href="#roster">Roster</a>
+      <a href="#fans">The Fans</a>
+      <a href="#tickets">Tickets</a>
+      <a href="#info">Info</a>
+    </nav>
+    <a class="btn btn-red" href="#signup">Bell Club</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ============ POSTER ============ -->
+  <section class="poster">
+    <div class="wrap poster-grid">
+      <div>
+        <p class="eyebrow">Live Pro Wrestling · Dutton Armory</p>
+        <h1 class="megatitle" aria-label="Knuckle Valley Wrestling">
+          <span class="word w1 scr" data-text="KNUCKLE">KNUCKLE</span>
+          <span class="word w2 scr" data-text="VALLEY">VALLEY</span>
+          <span class="word w3 scr" data-text="WRESTLING">WRESTLING</span>
+        </h1>
+        <p class="poster-copy">
+          Six hundred chairs. One ring that's seen it all. <strong>Tag teams, cage matches and title fights</strong> —
+          every first Saturday, rain or shine, since 2021. Families in the corners, die-hards at the barricade,
+          and somebody's getting thrown into both.
+        </p>
+        <div class="chip-row">
+          <span class="chip solid">Next: <span class="js-date-short">Sat</span></span>
+          <span class="chip">Show No. <span class="js-shownum">—</span></span>
+          <span class="chip">Doors 6 · Bell 7</span>
+          <span class="chip">All Ages</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-red" href="#card">See This Month's Card</a>
+          <a class="btn btn-ghost" href="#signup">Join the Bell Club</a>
+        </div>
+      </div>
+
+      <div style="position:relative">
+        <div class="stampwrap" aria-hidden="true">
+          <svg viewBox="0 0 150 150">
+            <defs><path id="circ" d="M75,75 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"/></defs>
+            <circle cx="75" cy="75" r="72" fill="none" stroke="var(--gold)" stroke-width="2" stroke-dasharray="4 6"/>
+            <text><textPath href="#circ">FIRST SATURDAY ★ EVERY MONTH ★ 600 SEATS ★ </textPath></text>
+            <text class="mid" x="75" y="88" text-anchor="middle">KVW</text>
+          </svg>
+        </div>
+        <div class="nextnote reveal" style="--d:.2s">
+          <span class="tape" aria-hidden="true"></span>
+          <h3>Next Live Show</h3>
+          <div class="big-date js-date-long">Saturday</div>
+          <p>Doors 6:00 PM · First Bell 7:00 PM<br>Dutton Armory · 48 Armory Row, Dutton<br>$15 General Admission · $30 Ringside</p>
+          <span class="stamp">Sells Out Fast</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="countband">
+      <div class="wrap">
+        <span class="count-label">Next Bell<br>In</span>
+        <div class="count" role="timer" aria-label="Countdown to next show">
+          <div class="cbox"><span class="cnum" id="cd-d">--</span><span class="clab">Days</span></div>
+          <div class="cbox"><span class="cnum" id="cd-h">--</span><span class="clab">Hours</span></div>
+          <div class="cbox"><span class="cnum" id="cd-m">--</span><span class="clab">Mins</span></div>
+          <div class="cbox"><span class="cnum" id="cd-s">--</span><span class="clab">Secs</span></div>
+        </div>
+        <p class="count-note"><b class="js-date-short">—</b> · Dutton Armory · Be there when the bell hits.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="ropes" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <!-- ============ FIGHT CARD ============ -->
+  <section id="card">
+    <div class="wrap card-grid">
+      <div class="card-side reveal">
+        <p class="eyebrow">Show No. <span class="js-shownum">—</span></p>
+        <h2 class="sec-head" style="margin:0"><span class="lm"><span>The Card</span></span></h2>
+        <div class="showdate js-date-long">Saturday</div>
+        <p>Six matches, one intermission, zero mercy. Cards get finalised Friday night — Bell Club members see it first. Subject to change when grudges flare up. They always flare up.</p>
+        <span class="stamp">Live &amp; Unsanctioned-Feeling</span>
+      </div>
+
+      <div>
+        <article class="match main reveal">
+          <div class="m-top"><span class="m-no">06</span><span class="m-tag tag-title">Valley Title · 2-of-3 Falls</span></div>
+          <h3 class="m-names"><span>"Iron" Ray Callahan <em>(c)</em></span><b class="vs">VS</b><span>Mateo Cruz</span></h3>
+          <p class="m-note">Callahan hasn't lost a third fall all year. Cruz swears that streak ends under the Armory lights.</p>
+        </article>
+        <article class="match reveal" style="--d:.06s">
+          <div class="m-top"><span class="m-no">05</span><span class="m-tag tag-cage">Knuckle Valley Cage</span></div>
+          <h3 class="m-names"><span>Dottie Vandal</span><b class="vs">VS</b><span>"Handsome" Hank Stryker</span></h3>
+          <p class="m-note">Fourteen feet of steel. The only way out is through. Loser buys the first round at Mickey's.</p>
+        </article>
+        <article class="match reveal" style="--d:.1s">
+          <div class="m-top"><span class="m-no">04</span><span class="m-tag tag-title">Tag Team Title</span></div>
+          <h3 class="m-names"><span>The Mill City Maulers <em>(c)</em></span><b class="vs">VS</b><span>Los Hermanos Fierro</span></h3>
+          <p class="m-note">Two brothers who hit like machinery against two brothers who move like quicksilver.</p>
+        </article>
+        <article class="match reveal" style="--d:.14s">
+          <div class="m-top"><span class="m-no">03</span><span class="m-tag tag-open">Grudge Match</span></div>
+          <h3 class="m-names"><span>Big Wade Otis</span><b class="vs">VS</b><span>Sammy "Quickhands" Reyes</span></h3>
+          <p class="m-note">305 pounds of bad news vs. the fastest hands in the Valley. Physics will be tested.</p>
+        </article>
+        <article class="match reveal" style="--d:.18s">
+          <div class="m-top"><span class="m-no">02</span><span class="m-tag tag-team">6-Person Tag · Open Challenge</span></div>
+          <h3 class="m-names"><span>The Armory Rats + ?</span><b class="vs">VS</b><span>The Harvest Hands + ?</span></h3>
+          <p class="m-note">Both teams' third partners revealed at the bell. Somebody in the crowd might get their name called.</p>
+        </article>
+        <article class="match reveal" style="--d:.22s">
+          <div class="m-top"><span class="m-no">01</span><span class="m-tag tag-open">Rookie Showcase</span></div>
+          <h3 class="m-names"><span>Nell Barlow</span><b class="vs">VS</b><span>Kit Moreau</span></h3>
+          <p class="m-note">Two first-year Valley standouts fighting for a spot on next month's card. Start of something — remember you saw it.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker ticker-gold" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Tag Teams <i>★</i> Cage Matches <i>★</i> Title Fights <i>★</i> Rookie Showcases <i>★</i> Open Challenges <i>★</i> No Scripts, All Bumps <i>★</i> Tag Teams <i>★</i> Cage Matches <i>★</i> Title Fights <i>★</i> Rookie Showcases <i>★</i> Open Challenges <i>★</i> No Scripts, All Bumps <i>★</i></span>
+      <span>Tag Teams <i>★</i> Cage Matches <i>★</i> Title Fights <i>★</i> Rookie Showcases <i>★</i> Open Challenges <i>★</i> No Scripts, All Bumps <i>★</i> Tag Teams <i>★</i> Cage Matches <i>★</i> Title Fights <i>★</i> Rookie Showcases <i>★</i> Open Challenges <i>★</i> No Scripts, All Bumps <i>★</i></span>
+    </div>
+  </div>
+
+  <!-- ============ TITLES ============ -->
+  <section id="titles">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Championships &amp; Hardware</p>
+        <h2><span class="lm"><span>Gold in the <span class="accent">Valley</span></span></span></h2>
+        <p>Three prizes. Thousands of elbow drops invested. Every belt has a story and every story ends in a first Saturday.</p>
+      </div>
+      <div class="titles-grid">
+        <div class="belt-box reveal" aria-hidden="true">
+          <svg viewBox="0 0 560 230" role="img" aria-label="Championship belt illustration">
+            <defs>
+              <linearGradient id="gld" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#f0b32c"/><stop offset="1" stop-color="#a86f0c"/>
+              </linearGradient>
+              <linearGradient id="strap" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#7c1710"/><stop offset=".5" stop-color="#a8231a"/><stop offset="1" stop-color="#7c1710"/>
+              </linearGradient>
+            </defs>
+            <path d="M12 115 L104 44 H456 L548 115 L456 186 H104 Z" fill="url(#strap)" stroke="url(#gld)" stroke-width="6"/>
+            <circle cx="150" cy="115" r="38" fill="url(#gld)" stroke="#5c3a05" stroke-width="3"/>
+            <circle cx="150" cy="115" r="26" fill="#8a5a08"/>
+            <text x="150" y="122" text-anchor="middle" font-family="Impact,Arial Narrow,sans-serif" font-size="20" fill="#ffe08a">★</text>
+            <circle cx="410" cy="115" r="38" fill="url(#gld)" stroke="#5c3a05" stroke-width="3"/>
+            <circle cx="410" cy="115" r="26" fill="#8a5a08"/>
+            <text x="410" y="122" text-anchor="middle" font-family="Impact,Arial Narrow,sans-serif" font-size="20" fill="#ffe08a">★</text>
+            <circle cx="280" cy="115" r="72" fill="url(#gld)" stroke="#5c3a05" stroke-width="5"/>
+            <circle cx="280" cy="115" r="56" fill="#171008" stroke="#ffe08a" stroke-width="2"/>
+            <text x="280" y="112" text-anchor="middle" font-family="Impact,Arial Narrow,sans-serif" font-size="34" fill="#f0b32c">KVW</text>
+            <text x="280" y="138" text-anchor="middle" font-family="Courier New,monospace" font-size="11" letter-spacing="2" fill="#f4ecda">VALLEY CHAMP</text>
+            <circle cx="280" cy="64" r="4" fill="#fff1c4"/><circle cx="280" cy="166" r="4" fill="#fff1c4"/>
+            <circle cx="229" cy="115" r="4" fill="#fff1c4"/><circle cx="331" cy="115" r="4" fill="#fff1c4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="title-row reveal">
+            <span class="t-rank">01</span>
+            <div>
+              <h3>KVW Valley Championship</h3>
+              <p class="t-holder">Held by "Iron" Ray Callahan — the 14th champion</p>
+              <p class="t-stats"><span id="reignDays">—</span>-day reign · 6 defenses · Next: this Saturday, 2-of-3 falls vs. Mateo Cruz</p>
+            </div>
+          </div>
+          <div class="title-row reveal" style="--d:.1s">
+            <span class="t-rank">02</span>
+            <div>
+              <h3>KVW Tag Team Championship</h3>
+              <p class="t-holder">Held by The Mill City Maulers — 3rd reign</p>
+              <p class="t-stats">4 defenses · Next: vs. Los Hermanos Fierro</p>
+            </div>
+          </div>
+          <div class="title-row reveal" style="--d:.2s">
+            <span class="t-rank">03</span>
+            <div>
+              <h3>The Knuckles Trophy</h3>
+              <p class="t-holder">Annual open-weight tournament — winner earns a title shot of their choosing</p>
+              <p class="t-stats">Current holder: Dottie Vandal · Field of 16 returns this fall</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ROSTER ============ -->
+  <section id="roster" class="halftone">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">The Locker Room</p>
+        <h2 style="color:var(--paper)"><span class="lm"><span>Meet the <span class="accent">Roster</span></span></span></h2>
+      </div>
+      <div class="roster-grid">
+        <article class="rcard reveal"><div class="r-meta"><span>Heavyweight</span><span>(C)</span></div>
+          <h3>"Iron" Ray Callahan</h3><p class="r-nick">"The Ironclad"</p>
+          <p class="r-line">From: <b>Dutton, born &amp; raised</b></p><p class="r-line">Finisher: <b>The Payroll (lariat)</b></p>
+          <p class="r-quote">"This belt stays in the Valley. It's got my name on it and my zip code."</p></article>
+        <article class="rcard reveal" style="--d:.06s"><div class="r-meta"><span>Openweight</span><span>Fan Favorite</span></div>
+          <h3>Dottie Vandal</h3><p class="r-nick">"The Riot in Row D"</p>
+          <p class="r-line">From: <b>Mill City</b></p><p class="r-line">Finisher: <b>Vandal Splash</b></p>
+          <p class="r-quote">"I fight for every kid in the front row who was told they were too much."</p></article>
+        <article class="rcard reveal" style="--d:.1s"><div class="r-meta"><span>Heavyweight</span><span>Challenger</span></div>
+          <h3>Mateo Cruz</h3><p class="r-nick">"The Promise"</p>
+          <p class="r-line">From: <b>Riverton</b></p><p class="r-line">Finisher: <b>Promise Land (moonsault)</b></p>
+          <p class="r-quote">"Ray's reign ends the way it started: with somebody better."</p></article>
+        <article class="rcard reveal" style="--d:.14s"><div class="r-meta"><span>Heavyweight</span><span>Villain</span></div>
+          <h3>"Handsome" Hank Stryker</h3><p class="r-nick">"The Mirror Match"</p>
+          <p class="r-line">From: <b>Parts Unknown</b></p><p class="r-line">Finisher: <b>The Autograph (DDT)</b></p>
+          <p class="r-quote">"The cage locks me in with Dottie. Shame about the hair."</p></article>
+        <article class="rcard reveal" style="--d:.18s"><div class="r-meta"><span>Tag Team</span><span>(C)</span></div>
+          <h3>The Mill City Maulers</h3><p class="r-nick">Cole &amp; Wren Mauler, brothers</p>
+          <p class="r-line">From: <b>Mill City shift work</b></p><p class="r-line">Finisher: <b>Mill Ticket (double slam)</b></p>
+          <p class="r-quote">"Two of us, four of them — math still works out."</p></article>
+        <article class="rcard reveal" style="--d:.22s"><div class="r-meta"><span>Tag Team</span><span>Challengers</span></div>
+          <h3>Los Hermanos Fierro</h3><p class="r-nick">"Quick as Kerosene"</p>
+          <p class="r-line">From: <b>Southern circuit</b></p><p class="r-line">Finisher: <b>Fierro Flight (top-rope dive)</b></p>
+          <p class="r-quote">"The Maulers hit hard. They can't hit what's in the air."</p></article>
+        <article class="rcard reveal" style="--d:.26s"><div class="r-meta"><span>Super Heavy</span><span>305 lbs</span></div>
+          <h3>Big Wade Otis</h3><p class="r-nick">"The Freight"</p>
+          <p class="r-line">From: <b>Route 9 truck stop</b></p><p class="r-line">Finisher: <b>The Freight (powerslam)</b></p>
+          <p class="r-quote">"Fast hands don't matter when the whole hand is this big."</p></article>
+        <article class="rcard reveal" style="--d:.3s"><div class="r-meta"><span>Rookie</span><span>Year One</span></div>
+          <h3>Nell Barlow</h3><p class="r-nick">"The Rookie Sensation"</p>
+          <p class="r-line">From: <b>KVW training camp</b></p><p class="r-line">Finisher: <b>Barlow Roll (rolling cradle pin)</b></p>
+          <p class="r-quote">"Everyone's somebody's rookie once. Watch what I do with it."</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FANS ============ -->
+  <section id="fans">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Families in the Corners · Die-Hards at the Barricade</p>
+        <h2><span class="lm"><span>The Loudest 600 <span class="accent" style="color:#2b120c">in Wrestling</span></span></span></h2>
+        <p class="fans-copy">Every month the Armory fills with grandparents and group chats, kids with handmade signs and grown-ups who never stopped believing a good lariat can fix a bad week. Everyone's welcome. Everyone gets loud.</p>
+      </div>
+      <div class="fan-chips reveal">
+        <span class="chip">600 Seats, Zero Bad Ones</span>
+        <span class="chip">Sellout Streak: 14 Shows</span>
+        <span class="chip">All Ages, Always</span>
+        <span class="chip">Hearing Protection at Merch</span>
+      </div>
+      <div class="postcards">
+        <div class="postcard reveal"><span class="tape" aria-hidden="true"></span>
+          <q>My kids know every wrestler's name and every entrance song. First Saturday is a holiday in our house.</q>
+          <p class="who">— Priya &amp; family · Section B, monthly since 2022</p>
+        </div>
+        <div class="postcard reveal" style="--d:.12s"><span class="tape" aria-hidden="true"></span>
+          <q>Front row since Show No. 1. I've caught a boot, a streamer, and full-blown championship fever.</q>
+          <p class="who">— Dale · Ringside Die-Hard</p>
+        </div>
+        <div class="postcard reveal" style="--d:.2s"><span class="tape" aria-hidden="true"></span>
+          <q>Best fifteen bucks in this valley. The cage match last month had the whole Armory shaking.</q>
+          <p class="who">— Marcus &amp; Jess · Row D Regulars</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TICKETS ============ -->
+  <section id="tickets">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Gate · Dutton Armory</p>
+        <h2><span class="lm"><span>Get Your <span class="accent">Stub</span></span></span></h2>
+      </div>
+      <div class="tix-grid">
+        <div class="ticket reveal">
+          <div class="t-main">
+            <p class="t-kind">General Admission</p>
+            <p class="t-price"><sup>$</sup>15</p>
+            <p class="t-per">Per fan · per show</p>
+            <ul class="t-feats">
+              <li>Any open seat in the house — 600 of them</li>
+              <li>Family-friendly sections in both corners</li>
+              <li>Full card, intermission, all the chaos</li>
+              <li>Merch table &amp; snack bar in the lobby</li>
+            </ul>
+            <a class="btn btn-red" href="#signup">Get Ticket Alerts</a>
+          </div>
+          <div class="t-stub"><span class="notch n-top"></span><span class="admit">Admit One</span><span class="barcode" aria-hidden="true"></span><span class="notch n-bot"></span></div>
+        </div>
+        <div class="ticket ringside reveal" style="--d:.12s">
+          <div class="t-main">
+            <p class="t-kind">Ringside</p>
+            <p class="t-price"><sup>$</sup>30</p>
+            <p class="t-per">Per fan · per show · first 3 rows</p>
+            <ul class="t-feats">
+              <li>Barricade-close: you will hear the mat hit</li>
+              <li>First shot at title-night &amp; cage-night seating</li>
+              <li>Entrance ramp right past your seat</li>
+              <li>Ringside usually sells through by Thursday</li>
+            </ul>
+            <a class="btn btn-red" href="#signup">Get Ringside Alerts</a>
+          </div>
+          <div class="t-stub"><span class="notch n-top"></span><span class="admit">Admit One</span><span class="barcode" aria-hidden="true"></span><span class="notch n-bot"></span></div>
+        </div>
+      </div>
+      <p class="tix-note reveal">
+        <span>Doors 6:00 PM</span><span>First Bell 7:00 PM</span><span>Tickets at the gate when not sold out</span>
+        <span>Bell Club members get reserve links by email</span><span>Cash &amp; card accepted</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ SIGNUP ============ -->
+  <section id="signup">
+    <div class="wrap signup-grid">
+      <div class="reveal">
+        <p class="eyebrow">Show Announcements by Email</p>
+        <h2>Join the <span class="accent">Bell Club</span></h2>
+        <p class="lede">One email before every first Saturday: the full card, doors time, and first dibs on ringside before it sells out. Plus the occasional "someone just challenged the champion" breaking news. No spam — we're too busy wrestling.</p>
+        <span class="list-count">★ <span id="listCount">2,847</span> Valley fans already on the list</span>
+      </div>
+      <div class="form-card reveal" style="--d:.15s" id="formCard">
+        <span class="corner c1" aria-hidden="true">★</span><span class="corner c2" aria-hidden="true">★</span>
+        <form id="bellForm" novalidate>
+          <label class="f-label" for="fName">First Name</label>
+          <input class="f-input" id="fName" name="name" type="text" placeholder="What do we yell from the ramp?" autocomplete="given-name">
+          <label class="f-label" for="fEmail">Email *</label>
+          <input class="f-input" id="fEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          <label class="f-check"><input type="checkbox" id="fRingside" checked> Also ping me when ringside ($30) goes on sale — it goes fast.</label>
+          <span class="f-err" id="fErr" role="alert"></span>
+          <button class="btn btn-red" type="submit">Ring Me Before the Bell</button>
+        </form>
+        <div class="success" id="formSuccess">
+          <span class="stampbig">You're On the List</span>
+          <p><b>Ding ding ding!</b> Watch your inbox before the next first Saturday — the card drops Friday night.</p>
+          <button class="reset" id="resetBtn" type="button">Not you? Use a different email</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INFO / FAQ ============ -->
+  <section id="info">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Before You Come</p>
+        <h2 style="color:var(--paper)"><span class="lm"><span>The Fine <span class="accent">Print</span></span></span></h2>
+      </div>
+      <div class="acc reveal" id="acc">
+        <div class="acc-item open">
+          <button class="acc-btn" aria-expanded="true">When &amp; where? <span class="pm">+</span></button>
+          <div class="acc-panel"><div class="acc-inner"><p>First Saturday of every month at the Dutton Armory, 48 Armory Row, Dutton. Doors at 6:00 PM, first bell at 7:00 PM, main event usually around 9. No exceptions — it's the one Saturday we never give up.</p></div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false">Is it good for kids? <span class="pm">+</span></button>
+          <div class="acc-panel"><div class="acc-inner"><p>All ages, always. Roughly a third of the house is families, and both corners have family-friendly seating. Kids love the entrance ramp, the signs, and watching grown adults lose their minds over a perfectly timed body slam. Ear protection is free at the merch table.</p></div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false">Do shows sell out? <span class="pm">+</span></button>
+          <div class="acc-panel"><div class="acc-inner"><p>There are exactly 600 seats and the current sellout streak sits at 14 shows. Ringside ($30) typically clears by Thursday. General admission ($15) is usually available at the gate, but Bell Club members get reserve links by email first — that's the safe play.</p></div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false">Where do I park? <span class="pm">+</span></button>
+          <div class="acc-panel"><div class="acc-inner"><p>Free lot behind the Armory off Foundry Street, plus street parking on Armory Row. Rideshare pickup is at the north doors. Come early on title nights — the lot fills fast and so do the snack lines.</p></div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false">Merch? Meet &amp; greets? <span class="pm">+</span></button>
+          <div class="acc-panel"><div class="acc-inner"><p>Merch table in the lobby: tees, programs, and the occasional Dottie Vandal foam finger. After the main event, babyfaces come to the table for photos and autographs — free, and they'll sign whatever you brought.</p></div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false">Accessibility at the Armory? <span class="pm">+</span></button>
+          <div class="acc-panel"><div class="acc-inner"><p>Step-free entry at the north doors, accessible seating on the floor level next to the ramp, and an accessible restroom in the lobby. Email the Bell Club address ahead and we'll have seats marked and waiting.</p></div></div>
+        </div>
+      </div>
+      <p class="venue-line reveal"><span>Dutton Armory</span><span>48 Armory Row</span><span>600 Seats</span><span>First Saturday · Doors 6 · Bell 7</span><span>bellclub@knucklevalleywrestling.example</span></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-big reveal">First Saturday. <span>Every Month.</span><br>See You at the Armory.</p>
+    <div class="foot-grid">
+      <div><h4>The Show</h4><p>Knuckle Valley Wrestling<br>Indie pro wrestling, est. 2021.<br>Tag teams · Cage matches · Title fights.</p></div>
+      <div><h4>The Venue</h4><p>Dutton Armory<br>48 Armory Row, Dutton<br>600 seats · Free parking on Foundry St.</p></div>
+      <div><h4>Navigate</h4>
+        <a href="#card">This Month's Card</a><a href="#titles">Championships</a><a href="#roster">Roster</a><a href="#tickets">Tickets</a><a href="#signup">Bell Club Signup</a>
+      </div>
+      <div><h4>Contact</h4><p>bellclub@knucklevalleywrestling.example<br>Talent tryouts &amp; bookings:<br>office@knucklevalleywrestling.example</p></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr">2025</span> Knuckle Valley Wrestling</span>
+      <span>Next Show: <span class="js-date-long">Saturday</span></span>
+      <span>No Refunds · Plenty of Rematches</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Next first-Saturday math ---------- */
+  function firstSaturdayOf(year, month){
+    var d = new Date(year, month, 1);
+    var offset = (6 - d.getDay() + 7) % 7;
+    var sat = new Date(year, month, 1 + offset, 19, 0, 0, 0);
+    return sat;
+  }
+  function nextShow(from){
+    from = from || new Date();
+    var cand = firstSaturdayOf(from.getFullYear(), from.getMonth());
+    if (cand.getTime() <= from.getTime()){
+      cand = firstSaturdayOf(from.getFullYear(), from.getMonth() + 1);
+    }
+    return cand;
+  }
+  var showDate = nextShow();
+  var longFmt  = showDate.toLocaleDateString("en-US",{weekday:"long", month:"long", day:"numeric"});
+  var shortFmt = showDate.toLocaleDateString("en-US",{weekday:"short", month:"short", day:"numeric"}).toUpperCase();
+
+  document.querySelectorAll(".js-date-long").forEach(function(el){ el.textContent = longFmt; });
+  document.querySelectorAll(".js-date-short").forEach(function(el){ el.textContent = shortFmt; });
+
+  // show number: one card per month since the first show, April 2021
+  var num = 0, y = 2021, m = 3;
+  while (y < showDate.getFullYear() || (y === showDate.getFullYear() && m <= showDate.getMonth())){
+    num++; m++; if (m > 11){ m = 0; y++; }
+  }
+  document.querySelectorAll(".js-shownum").forEach(function(el){ el.textContent = num; });
+
+  // champion's live reign counter (won at a past show)
+  var reign = Math.max(1, Math.floor((new Date() - new Date(2023,5,3)) / 864e5));
+  var rd = document.getElementById("reignDays"); if (rd) rd.textContent = reign;
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  /* ---------- Countdown ---------- */
+  var cd = { d: document.getElementById("cd-d"), h: document.getElementById("cd-h"),
+             m: document.getElementById("cd-m"), s: document.getElementById("cd-s") };
+  var prev = {};
+  function setNum(el, key, val){
+    val = String(val).padStart(2,"0");
+    if (prev[key] !== val){
+      el.textContent = val;
+      if (!REDUCED){ el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick"); }
+      prev[key] = val;
+    }
+  }
+  function tick(){
+    var diff = showDate.getTime() - Date.now();
+    if (diff <= 0){ showDate = nextShow(); diff = showDate.getTime() - Date.now();
+      document.querySelectorAll(".js-date-long").forEach(function(el){ el.textContent = longFmt = showDate.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"}); });
+    }
+    setNum(cd.d,"d", Math.floor(diff/864e5));
+    setNum(cd.h,"h", Math.floor(diff/36e5)%24);
+    setNum(cd.m,"m", Math.floor(diff/6e4)%60);
+    setNum(cd.s,"s", Math.floor(diff/1e3)%60);
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---------- Scramble-decode title ---------- */
+  var GLYPHS = "KVWX★#%$10!?";
+  function scramble(el, delay){
+    var target = el.dataset.text || el.textContent;
+    if (REDUCED){ el.textContent = target; return; }
+    setTimeout(function(){
+      var frame = 0, locked = 0;
+      var iv = setInterval(function(){
+        frame++;
+        if (frame % 3 === 0) locked++;
+        var out = "";
+        for (var i=0;i<target.length;i++){
+          out += i < locked ? target[i] : GLYPHS[Math.floor(Math.random()*GLYPHS.length)];
+        }
+        el.textContent = out;
+        if (locked >= target.length){ clearInterval(iv); el.textContent = target; }
+      }, 34);
+    }, delay);
+  }
+  document.querySelectorAll(".scr").forEach(function(el,i){ scramble(el, 300 + i*380); });
+
+  /* ---------- Scroll reveals ---------- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { threshold: .12, rootMargin: "0px 0px -40px 0px" });
+  document.querySelectorAll(".reveal, .lm, .sec-head").forEach(function(el){ io.observe(el); });
+
+  /* ---------- Header state + burger ---------- */
+  var header = document.getElementById("siteHeader");
+  window.addEventListener("scroll", function(){
+    header.classList.toggle("scrolled", window.scrollY > 8);
+  }, { passive:true });
+  var burger = document.getElementById("burger");
+  burger.addEventListener("click", function(){
+    var open = header.classList.toggle("nav-open");
+    burger.setAttribute("aria-expanded", open);
+  });
+  document.querySelectorAll("#mainNav a").forEach(function(a){
+    a.addEventListener("click", function(){ header.classList.remove("nav-open"); burger.setAttribute("aria-expanded","false"); });
+  });
+
+  /* ---------- Accordion ---------- */
+  document.querySelectorAll("#acc .acc-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var item = btn.parentElement, open = item.classList.contains("open");
+      document.querySelectorAll("#acc .acc-item.open").forEach(function(o){
+        o.classList.remove("open"); o.querySelector(".acc-btn").setAttribute("aria-expanded","false");
+      });
+      if (!open){ item.classList.add("open"); btn.setAttribute("aria-expanded","true"); }
+    });
+  });
+
+  /* ---------- Bell Club signup ---------- */
+  var form = document.getElementById("bellForm"),
+      card = document.getElementById("formCard"),
+      success = document.getElementById("formSuccess"),
+      err = document.getElementById("fErr"),
+      count = document.getElementById("listCount");
+  var KEY = "kvw-bellclub";
+
+  function ringTheBell(){
+    try{
+      var Ctx = window.AudioContext || window.webkitAudioContext; if(!Ctx) return;
+      var ctx = new Ctx(), t = ctx.currentTime;
+      for (var i=0;i<3;i++){
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "triangle"; o.frequency.value = 1318.5;
+        var st = t + i*0.27;
+        g.gain.setValueAtTime(0.0001, st);
+        g.gain.exponentialRampToValueAtTime(0.28, st+0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, st+0.5);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(st); o.stop(st+0.55);
+      }
+    }catch(e){}
+  }
+  function showSuccess(saved){
+    form.style.display = "none";
+    success.classList.add("show");
+    if (saved){
+      var base = 2848;
+      count.textContent = base.toLocaleString("en-US");
+    }
+  }
+  var stored = null;
+  try{ stored = JSON.parse(localStorage.getItem(KEY)); }catch(e){}
+  if (stored && stored.email){ showSuccess(true); }
+
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var email = document.getElementById("fEmail").value.trim();
+    var name  = document.getElementById("fName").value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+      err.textContent = "That email looks off — give it another go.";
+      card.classList.remove("error"); void card.offsetWidth; card.classList.add("error");
+      document.getElementById("fEmail").focus();
+      return;
+    }
+    err.textContent = "";
+    try{
+      localStorage.setItem(KEY, JSON.stringify({ name:name, email:email,
+        ringside: document.getElementById("fRingside").checked, at: Date.now() }));
+    }catch(e){}
+    ringTheBell();
+    showSuccess(true);
+  });
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    success.classList.remove("show");
+    form.style.display = "";
+    form.reset();
+    count.textContent = "2,847";
+    document.getElementById("fEmail").focus();
+  });
+})();
+</script>
+</body>
+</html>

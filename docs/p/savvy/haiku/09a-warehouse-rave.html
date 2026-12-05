@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="SUBSTRATA: a warehouse club night on the last Friday of every month. Techno and drum &amp; bass across three rooms. 18+ only.">
+<title>SUBSTRATA | Warehouse club night</title>
+<style>
+:root {
+  --bg: #0b0b0d;
+  --panel: #16161b;
+  --text: #f2f2f4;
+  --muted: #b8b8c2;
+  --accent: #c6ff3d;
+  --accent-ink: #0b0b0d;
+  --danger: #ff9b9b;
+  --border: #4a4a55;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+a { color: var(--accent); }
+h1, h2, h3 { line-height: 1.1; margin: 0 0 .75rem; }
+h2 { font-size: clamp(1.6rem, 5vw, 2.4rem); }
+p { margin: 0 0 1rem; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 1rem; }
+section { padding: 2.5rem 0; border-top: 1px solid var(--border); }
+
+.skip-link {
+  position: absolute; left: -10000px; top: 0; z-index: 10;
+  background: var(--accent); color: var(--accent-ink); padding: .6rem 1rem; font-weight: 700;
+}
+.skip-link:focus { left: 1rem; top: 1rem; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.site-header { padding: 1rem 0; }
+.site-header .wrap { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; justify-content: space-between; }
+.logo { font-weight: 800; letter-spacing: .2em; margin: 0; font-size: 1rem; }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.site-nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 .4rem;
+  color: var(--text); text-decoration: none;
+}
+.site-nav a:hover, .site-nav a:focus-visible { text-decoration: underline; }
+
+.hero { padding: 3rem 0 2.5rem; }
+.hero h1 {
+  font-size: clamp(2.6rem, 14vw, 7rem);
+  font-weight: 900;
+  letter-spacing: .04em;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+.tagline { font-size: clamp(1.1rem, 3.5vw, 1.4rem); color: var(--muted); max-width: 40ch; }
+.next { font-size: 1.15rem; font-weight: 600; margin-top: 1.5rem; }
+.next-note { color: var(--accent); font-weight: 700; margin-top: .25rem; }
+.age-badge {
+  display: inline-block; margin-top: 1.25rem; padding: .25rem .75rem;
+  border: 2px solid var(--text); border-radius: 999px; font-weight: 800;
+}
+
+.facts {
+  display: grid; grid-template-columns: 1fr; gap: 1.25rem; margin: 0;
+}
+@media (min-width: 640px) { .facts { grid-template-columns: repeat(2, 1fr); } }
+.facts dt {
+  color: var(--accent); font-weight: 700; text-transform: uppercase;
+  letter-spacing: .08em; font-size: .85rem;
+}
+.facts dd { margin: .2rem 0 0; font-size: 1.1rem; }
+
+.lineup-list { list-style: none; padding: 0; margin: 1rem 0 0; }
+.lineup-list li {
+  padding: .75rem 0; border-bottom: 1px solid var(--border); font-size: 1.2rem; font-weight: 700;
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: .7rem 1.4rem;
+  background: var(--accent); color: var(--accent-ink);
+  font-family: inherit; font-weight: 700; font-size: 1rem; line-height: 1.2;
+  border: 0; border-radius: 4px; text-decoration: none; cursor: pointer;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+
+.panel {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 6px;
+  padding: 1.25rem; max-width: 36rem;
+}
+
+.signup-form { max-width: 36rem; margin-top: 1rem; }
+.field-label { display: block; font-weight: 700; margin-bottom: .4rem; }
+input[type="email"] {
+  display: block; width: 100%; min-height: 44px; padding: .6rem .8rem;
+  font-family: inherit; font-size: 1rem; /* 16px avoids iOS zoom */
+  color: var(--text); background: var(--bg);
+  border: 2px solid var(--border); border-radius: 4px;
+}
+input[aria-invalid="true"] { border-color: var(--danger); }
+.hint { color: var(--muted); font-size: .9rem; margin: .4rem 0 0; }
+.error { color: var(--danger); font-weight: 700; margin: .4rem 0 0; }
+.check { display: flex; gap: .75rem; align-items: flex-start; margin-top: 1.25rem; }
+.check input { width: 24px; height: 24px; margin: .15rem 0 0; flex: none; accent-color: var(--accent); }
+.check label { cursor: pointer; }
+.honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.signup-form .btn { margin-top: 1.25rem; width: 100%; }
+@media (min-width: 600px) { .signup-form .btn { width: auto; } }
+.status { font-weight: 700; margin-top: 1rem; min-height: 1.6em; }
+.status.ok { color: var(--accent); }
+.status.bad { color: var(--danger); }
+
+.site-footer { border-top: 1px solid var(--border); padding: 2rem 0 3rem; color: var(--muted); font-size: .9rem; }
+.noscript-msg { color: var(--danger); font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="logo">SUBSTRATA</p>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#details">Details</a></li>
+        <li><a href="#lineup">Lineup</a></li>
+        <li><a href="#tickets">Tickets</a></li>
+        <li><a href="#signup">Get the lineup</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title" style="border-top:0">
+    <div class="wrap">
+      <h1 id="hero-title">SUBSTRATA</h1>
+      <p class="tagline">Warehouse club night. Techno and drum &amp; bass across three rooms.</p>
+      <p class="next">Next night: <time id="next-time">last Friday of the month</time>, 11pm to 6am.</p>
+      <p id="next-note" class="next-note" aria-live="polite"></p>
+      <p class="age-badge">18+ only</p>
+    </div>
+  </section>
+
+  <section id="details" aria-labelledby="details-title">
+    <div class="wrap">
+      <h2 id="details-title">The night</h2>
+      <dl class="facts">
+        <div>
+          <dt>When</dt>
+          <dd>Last Friday of every month, 11pm to 6am</dd>
+        </div>
+        <div>
+          <dt>Music</dt>
+          <dd>Techno and drum &amp; bass</dd>
+        </div>
+        <div>
+          <dt>Rooms</dt>
+          <dd>Three rooms</dd>
+        </div>
+        <div>
+          <dt>Capacity</dt>
+          <dd>800</dd>
+        </div>
+        <div>
+          <dt>Tickets</dt>
+          <dd>£12 advance</dd>
+        </div>
+        <div>
+          <dt>Age</dt>
+          <dd>Over 18s only. Please bring photo ID.</dd>
+        </div>
+        <div>
+          <dt>Venue</dt>
+          <dd>A warehouse. The full address is sent with your ticket.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="lineup" aria-labelledby="lineup-title">
+    <div class="wrap">
+      <h2 id="lineup-title">Lineup</h2>
+      <p id="lineup-status" role="status">Loading lineup…</p>
+      <ul id="lineup-list" class="lineup-list" hidden></ul>
+    </div>
+  </section>
+
+  <section id="tickets" aria-labelledby="tickets-title">
+    <div class="wrap">
+      <h2 id="tickets-title">Tickets</h2>
+      <div class="panel">
+        <p><strong>£12 advance tickets.</strong> Over 18s only.</p>
+        <div id="ticket-action">
+          <p>Ticket sales open soon. Sign up below and we'll let you know.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="signup" aria-labelledby="signup-title">
+    <div class="wrap">
+      <h2 id="signup-title">Get the lineup by email</h2>
+      <p>We'll email the lineup a week before each night. Nothing else.</p>
+
+      <form id="signup-form" class="signup-form" novalidate>
+        <label class="field-label" for="email">Email address</label>
+        <input type="email" id="email" name="email" autocomplete="email" inputmode="email"
+               spellcheck="false" autocapitalize="none" required
+               aria-describedby="email-hint email-error">
+        <p id="email-hint" class="hint">For SUBSTRATA lineup emails only.</p>
+        <p id="email-error" class="error" hidden></p>
+
+        <div class="check">
+          <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error">
+          <label for="consent">I am 18 or over and happy to get SUBSTRATA lineup emails.</label>
+        </div>
+        <p id="consent-error" class="error" hidden></p>
+
+        <!-- Honeypot: real visitors never see or fill this. -->
+        <div class="honeypot" aria-hidden="true">
+          <label for="website">Leave this empty</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button type="submit" class="btn" id="signup-btn">Sign me up</button>
+        <p id="signup-status" class="status" role="status"></p>
+        <noscript><p class="noscript-msg">Turn on JavaScript to sign up for the lineup.</p></noscript>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>SUBSTRATA. Over 18s only. Please drink responsibly.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---- Settings to update each month / when going live ----
+  var CONFIG = {
+    ticketUrl: '',   // https:// link to ticket sales. Leave empty until tickets are live.
+    signupUrl: '',   // https:// endpoint for the mailing list. Leave empty to keep sign-ups in this browser only.
+    lineup: []       // e.g. [{ name: 'Artist', room: 'Room 1' }]. Update before each reveal.
+  };
+
+  var EMAIL_MAX = 254;
+  var STORE_KEY = 'substrata-lineup-signups';
+  var DAY_MS = 86400000;
+
+  var fmtDate = new Intl.DateTimeFormat('en-GB', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+  });
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  // Last Friday of a month (month is 0-11). Event starts 11pm that Friday.
+  function lastFridayStart(year, month) {
+    var lastDay = new Date(year, month + 1, 0);          // day 0 of next month = last day of this month
+    var back = (lastDay.getDay() - 5 + 7) % 7;           // days back to the most recent Friday
+    return new Date(year, month, lastDay.getDate() - back, 23, 0, 0, 0);
+  }
+
+  // Find the next night that has not finished yet (ends 6am Saturday).
+  // Starts at the previous month so a night running past midnight on the 1st is still found.
+  function nextEvent(now) {
+    for (var i = -1; i <= 2; i++) {
+      var base = new Date(now.getFullYear(), now.getMonth() + i, 1);
+      var start = lastFridayStart(base.getFullYear(), base.getMonth());
+      var end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 1, 6, 0, 0, 0);
+      if (end > now) {
+        return {
+          start: start,
+          end: end,
+          reveal: new Date(start.getFullYear(), start.getMonth(), start.getDate() - 7, 12, 0, 0, 0)
+        };
+      }
+    }
+    return null; // not reachable, but handled
+  }
+
+  function isoLocal(d) {
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T23:00';
+  }
+
+  function cleanLineup(list) {
+    if (!Array.isArray(list)) return [];
+    var out = [];
+    list.forEach(function (a) {
+      if (!a || typeof a.name !== 'string') return;
+      var name = a.name.trim().slice(0, 100);
+      var room = typeof a.room === 'string' ? a.room.trim().slice(0, 60) : '';
+      if (name) out.push({ name: name, room: room });
+    });
+    return out;
+  }
+
+  function renderEvent(now) {
+    var ev = nextEvent(now);
+    if (!ev) return;
+
+    var timeEl = document.getElementById('next-time');
+    var noteEl = document.getElementById('next-note');
+    timeEl.textContent = fmtDate.format(ev.start);
+    timeEl.setAttribute('datetime', isoLocal(ev.start));
+
+    if (now >= ev.start && now < ev.end) {
+      noteEl.textContent = 'On now, until 6am Saturday.';
+    } else {
+      noteEl.textContent = '';
+    }
+
+    renderLineup(now, ev);
+  }
+
+  function renderLineup(now, ev) {
+    var statusEl = document.getElementById('lineup-status');
+    var listEl = document.getElementById('lineup-list');
+    var lineup = cleanLineup(CONFIG.lineup);
+
+    listEl.textContent = '';
+
+    if (now < ev.reveal) {
+      statusEl.textContent = 'The lineup is announced on ' + fmtDate.format(ev.reveal) +
+        ' at 12pm, a week before the night.';
+      listEl.hidden = true;
+      return;
+    }
+
+    if (!lineup.length) {
+      statusEl.textContent = 'Lineup to be confirmed. Check back soon, or sign up below to get it by email.';
+      listEl.hidden = true;
+      return;
+    }
+
+    statusEl.textContent = 'Lineup for ' + fmtDate.format(ev.start) + ':';
+    lineup.forEach(function (a) {
+      var li = document.createElement('li');
+      li.textContent = a.room ? a.name + ' (' + a.room + ')' : a.name;
+      listEl.appendChild(li);
+    });
+    listEl.hidden = false;
+  }
+
+  function renderTickets() {
+    var box = document.getElementById('ticket-action');
+    var url = (CONFIG.ticketUrl || '').trim();
+    if (!/^https:\/\/\S+$/i.test(url)) return; // only show a link when it is a proper https URL
+
+    box.textContent = '';
+    var a = document.createElement('a');
+    a.className = 'btn';
+    a.href = url;
+    a.rel = 'noopener';
+    a.textContent = 'Buy advance tickets, £12';
+    box.appendChild(a);
+  }
+
+  // ---- Sign-up form ----
+
+  function validEmail(v) {
+    if (v.length < 3 || v.length > EMAIL_MAX) return false;
+    var parts = v.split('@');
+    if (parts.length !== 2) return false;
+    var local = parts[0];
+    var domain = parts[1];
+    if (!local || local.length > 64) return false;
+    if (!/^[a-z0-9!#$%&'*+\/=?^_`{|}~-]+(\.[a-z0-9!#$%&'*+\/=?^_`{|}~-]+)*$/.test(local)) return false;
+    return /^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(domain);
+  }
+
+  function readList() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function writeList(arr) {
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(arr));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function setFieldError(input, errEl, msg) {
+    input.setAttribute('aria-invalid', 'true');
+    errEl.textContent = msg;
+    errEl.hidden = false;
+  }
+
+  function clearFieldError(input, errEl) {
+    input.setAttribute('aria-invalid', 'false');
+    errEl.textContent = '';
+    errEl.hidden = true;
+  }
+
+  function setStatus(msg, kind) {
+    var el = document.getElementById('signup-status');
+    el.textContent = msg;
+    el.className = 'status' + (kind ? ' ' + kind : '');
+  }
+
+  function initForm() {
+    var form = document.getElementById('signup-form');
+    var emailInput = document.getElementById('email');
+    var emailErr = document.getElementById('email-error');
+    var consentInput = document.getElementById('consent');
+    var consentErr = document.getElementById('consent-error');
+    var honeypot = document.getElementById('website');
+    var btn = document.getElementById('signup-btn');
+
+    emailInput.addEventListener('input', function () {
+      if (emailInput.getAttribute('aria-invalid') === 'true') clearFieldError(emailInput, emailErr);
+    });
+    consentInput.addEventListener('change', function () {
+      if (consentInput.getAttribute('aria-invalid') === 'true') clearFieldError(consentInput, consentErr);
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      setStatus('', '');
+
+      // Bots tend to fill every field. Pretend success without storing anything.
+      if (honeypot.value) {
+        form.reset();
+        setStatus("Thanks, you're on the list.", 'ok');
+        return;
+      }
+
+      var email = emailInput.value.trim().toLowerCase();
+      var problems = [];
+
+      if (!email) {
+        setFieldError(emailInput, emailErr, 'Enter your email address.');
+        problems.push(emailInput);
+      } else if (!validEmail(email)) {
+        setFieldError(emailInput, emailErr, 'Check your email address. It should look like name@example.com.');
+        problems.push(emailInput);
+      } else {
+        clearFieldError(emailInput, emailErr);
+      }
+
+      if (!consentInput.checked) {
+        setFieldError(consentInput, consentErr, 'Tick the box to confirm you are 18 or over and want the emails.');
+        problems.push(consentInput);
+      } else {
+        clearFieldError(consentInput, consentErr);
+      }
+
+      if (problems.length) {
+        problems[0].focus();
+        setStatus('Please fix the highlighted fields.', 'bad');
+        return;
+      }
+
+      var list = readList();
+      var already = list.some(function (item) { return item && item.email === email; });
+      if (already) {
+        setStatus("You're already on the list.", 'ok');
+        return;
+      }
+
+      if (CONFIG.signupUrl && /^https:\/\/\S+$/i.test(CONFIG.signupUrl)) {
+        btn.disabled = true;
+        btn.textContent = 'Signing you up…';
+        fetch(CONFIG.signupUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email, source: 'substrata-site' })
+        }).then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          form.reset();
+          setStatus("Thanks, you're on the list. We'll email the lineup a week before each night.", 'ok');
+        }).catch(function () {
+          setStatus("We couldn't sign you up just now. Please try again.", 'bad');
+        }).then(function () {
+          btn.disabled = false;
+          btn.textContent = 'Sign me up';
+        });
+        return;
+      }
+
+      list.push({ email: email, added: new Date().toISOString() });
+      if (!writeList(list)) {
+        setStatus("Your browser blocked saving. Please try again later.", 'bad');
+        return;
+      }
+      form.reset();
+      setStatus("Thanks, you're on the list. We'll email the lineup a week before each night.", 'ok');
+    });
+  }
+
+  // ---- Start ----
+  function refresh() { renderEvent(new Date()); }
+
+  renderTickets();
+  initForm();
+  refresh();
+  setInterval(refresh, 60000);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) refresh();
+  });
+})();
+</script>
+</body>
+</html>

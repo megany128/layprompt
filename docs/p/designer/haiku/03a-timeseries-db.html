@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vectorgrid — Time-series database for infrastructure metrics</title>
+<meta name="description" content="Vectorgrid ingests millions of metrics per second and answers queries in milliseconds. A time-series database for infrastructure teams.">
+<style>
+  :root {
+    --bg: #0c0f12;
+    --bg-2: #12161b;
+    --panel: #161b22;
+    --line: #242b35;
+    --line-2: #2e3742;
+    --text: #e6e9ee;
+    --muted: #8b95a3;
+    --accent: #3ddc97;
+    --accent-ink: #04140d;
+    --warn: #f0b429;
+    --err: #ff6b6b;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --max: 1120px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  code, .mono { font-family: var(--mono); font-size: 0.92em; }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header.site {
+    border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(12, 15, 18, 0.92);
+    backdrop-filter: blur(6px);
+  }
+  .site .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .brand {
+    font-family: var(--mono); font-weight: 600; font-size: 16px;
+    color: var(--text); letter-spacing: 0.02em;
+  }
+  .brand span { color: var(--accent); }
+  nav.primary { display: flex; gap: 24px; align-items: center; font-size: 14px; }
+  nav.primary a { color: var(--muted); }
+  nav.primary a:hover { color: var(--text); text-decoration: none; }
+  @media (max-width: 640px) { nav.primary .hide-sm { display: none; } }
+
+  /* Buttons */
+  .btn {
+    display: inline-block;
+    font: 600 15px/1 var(--sans);
+    padding: 12px 18px;
+    border-radius: 4px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .btn:hover { text-decoration: none; background: #5ff0b0; }
+  .btn:disabled { opacity: 0.6; cursor: progress; }
+  .btn.ghost {
+    background: transparent; color: var(--text); border-color: var(--line-2);
+  }
+  .btn.ghost:hover { background: var(--panel); }
+  .btn.small { padding: 8px 14px; font-size: 14px; }
+
+  /* Hero */
+  .hero { padding: 96px 0 72px; border-bottom: 1px solid var(--line); }
+  .eyebrow {
+    font-family: var(--mono); font-size: 13px; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 0.12em; margin: 0 0 16px;
+  }
+  h1 {
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.1; letter-spacing: -0.02em;
+    margin: 0 0 20px; font-weight: 700; max-width: 16ch;
+  }
+  .lede { font-size: 19px; color: var(--muted); max-width: 60ch; margin: 0 0 32px; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    margin-top: 64px; border: 1px solid var(--line); border-radius: 6px;
+    background: var(--bg-2);
+  }
+  .stat { padding: 22px 24px; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: 0; }
+  .stat .v { font-family: var(--mono); font-size: 26px; font-weight: 600; color: var(--text); }
+  .stat .k { font-size: 14px; color: var(--muted); margin-top: 4px; }
+  @media (max-width: 640px) {
+    .stats { grid-template-columns: 1fr; }
+    .stat { border-right: 0; border-bottom: 1px solid var(--line); }
+    .stat:last-child { border-bottom: 0; }
+  }
+
+  /* Sections */
+  section { padding: 80px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: 0; }
+  h2 { font-size: 30px; letter-spacing: -0.01em; margin: 0 0 12px; font-weight: 700; }
+  .section-lede { color: var(--muted); max-width: 64ch; margin: 0 0 40px; }
+
+  .grid-3 {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+  }
+  .card { background: var(--bg); padding: 28px; }
+  .card h3 { font-size: 17px; margin: 0 0 8px; font-weight: 600; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  @media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } }
+
+  /* Code panel */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  @media (max-width: 860px) { .split { grid-template-columns: 1fr; gap: 28px; } }
+  .codeblock {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+    overflow-x: auto; margin: 0;
+  }
+  .codeblock .bar {
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    padding: 8px 14px; border-bottom: 1px solid var(--line);
+  }
+  .codeblock pre {
+    margin: 0; padding: 16px 18px; font: 13.5px/1.7 var(--mono); color: var(--text);
+  }
+  .tok-c { color: var(--muted); }
+  .tok-k { color: #7aa2f7; }
+  .tok-n { color: var(--accent); }
+  .tok-s { color: var(--warn); }
+
+  .bullets { list-style: none; padding: 0; margin: 0; }
+  .bullets li {
+    padding: 14px 0; border-bottom: 1px solid var(--line);
+    display: grid; grid-template-columns: 160px 1fr; gap: 16px; font-size: 15px;
+  }
+  .bullets li:first-child { padding-top: 0; }
+  .bullets b { font-family: var(--mono); font-weight: 500; color: var(--text); font-size: 14px; }
+  .bullets span { color: var(--muted); }
+  @media (max-width: 560px) { .bullets li { grid-template-columns: 1fr; gap: 4px; } }
+
+  /* Demo form */
+  .form-section { background: var(--bg-2); }
+  .form-wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 56px; align-items: start; }
+  @media (max-width: 860px) { .form-wrap { grid-template-columns: 1fr; gap: 32px; } }
+  .form-wrap .note { color: var(--muted); font-size: 15px; }
+  .form-wrap ul { padding-left: 18px; color: var(--muted); font-size: 15px; }
+  .form-wrap li { margin-bottom: 6px; }
+
+  form#demo-form {
+    background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 28px;
+  }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  .field { margin-bottom: 18px; }
+  .field label {
+    display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px;
+  }
+  .field label .req { color: var(--muted); font-weight: 400; }
+  .field input, .field select, .field textarea {
+    width: 100%; font: 15px var(--sans); color: var(--text);
+    background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 4px;
+    padding: 10px 12px;
+  }
+  .field textarea { min-height: 96px; resize: vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(61, 220, 151, 0.18);
+  }
+  .field input[aria-invalid="true"], .field select[aria-invalid="true"] {
+    border-color: var(--err);
+  }
+  .err { color: var(--err); font-size: 13px; margin-top: 6px; min-height: 0; }
+  .err:empty { display: none; }
+  .form-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+  .fine { font-size: 13px; color: var(--muted); margin: 0; }
+  .status {
+    display: none; margin-top: 18px; padding: 14px 16px; border-radius: 4px;
+    border: 1px solid var(--line-2); font-size: 14px; background: var(--bg-2);
+  }
+  .status.show { display: block; }
+  .status.ok { border-color: var(--accent); }
+  .status.bad { border-color: var(--err); color: var(--err); }
+  .status code { color: var(--text); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  /* Footer */
+  footer { padding: 36px 0; font-size: 14px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">vector<span>grid</span></a>
+    <nav class="primary" aria-label="Primary">
+      <a class="hide-sm" href="#architecture">Architecture</a>
+      <a class="hide-sm" href="#query">Query</a>
+      <a class="hide-sm" href="#operations">Operations</a>
+      <a href="#demo" class="btn small">Request a demo</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Time-series database</p>
+      <h1>Ingest millions of metrics per second. Query them in milliseconds.</h1>
+      <p class="lede">Vectorgrid is a time-series database for infrastructure teams who run production systems and need their metrics to be complete, fast, and predictable under load.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#demo">Request a demo</a>
+        <a class="btn ghost" href="#architecture">How it works</a>
+      </div>
+
+      <div class="stats" role="list">
+        <div class="stat" role="listitem">
+          <div class="v">millions/s</div>
+          <div class="k">sustained metric ingestion per cluster</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="v">&lt; 10 ms</div>
+          <div class="k">typical query latency on recent data</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="v">0 lost</div>
+          <div class="k">writes acknowledged before they are durable</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="architecture">
+    <div class="wrap">
+      <h2>Built for the write path first</h2>
+      <p class="section-lede">Infrastructure metrics arrive continuously, in bursts, and rarely in order. Vectorgrid is designed around that workload rather than adapted to it.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Columnar storage per series</h3>
+          <p>Samples are stored by series in compressed blocks. Recent blocks stay in memory; older blocks are flushed to disk and remain queryable.</p>
+        </div>
+        <div class="card">
+          <h3>Write-ahead log with fsync policy</h3>
+          <p>Every write passes through a WAL. You choose the durability mode per cluster: batched fsync for throughput, or per-batch fsync when loss is unacceptable.</p>
+        </div>
+        <div class="card">
+          <h3>Horizontal sharding by label set</h3>
+          <p>Series are hashed across shards on their label set. Adding a node rebalances a bounded fraction of series, not the whole dataset.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="query">
+    <div class="wrap split">
+      <div>
+        <h2>Queries that stay cheap</h2>
+        <p class="section-lede">Dashboards and alerts re-run the same shapes of query all day. Vectorgrid keeps per-block summaries so range aggregations read less data as the window grows.</p>
+        <ul class="bullets">
+          <li><b>Block summaries</b><span>min, max, sum, count and first/last values are stored per block, so aggregations over wide windows skip raw samples.</span></li>
+          <li><b>Label index</b><span>Inverted index on label pairs. Selectors resolve to series IDs before any sample is touched.</span></li>
+          <li><b>Bounded memory</b><span>Per-query memory limits and a hard cap on series returned. A runaway query fails with an error instead of taking the node down.</span></li>
+        </ul>
+      </div>
+      <figure class="codeblock" style="margin:0">
+        <div class="bar">query.example</div>
+<pre><span class="tok-c"># p99 request latency per service, 5m windows, last 6h</span>
+<span class="tok-k">quantile_over_time</span>(<span class="tok-n">0.99</span>,
+  <span class="tok-s">http_request_duration_seconds</span>{env=<span class="tok-s">"prod"</span>}[<span class="tok-n">5m</span>]
+) <span class="tok-k">by</span> (service)
+
+<span class="tok-c"># result: 14 series, 6h range, 1,412 blocks scanned, 9.8 ms</span></pre>
+      </figure>
+    </div>
+  </section>
+
+  <section id="operations">
+    <div class="wrap">
+      <h2>Operated like the rest of your stack</h2>
+      <p class="section-lede">Vectorgrid runs as a set of stateless and stateful components with explicit resource limits. Nothing is hidden behind a managed black box you cannot inspect.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Metrics about itself</h3>
+          <p>Ingest lag, WAL size, compaction backlog, and per-tenant series cardinality are exported on a standard scrape endpoint.</p>
+        </div>
+        <div class="card">
+          <h3>Retention and downsampling</h3>
+          <p>Define retention per metric family. Downsampled rollups are computed at write time from the same data, not from a separate pipeline.</p>
+        </div>
+        <div class="card">
+          <h3>Cardinality controls</h3>
+          <p>Limits on series per tenant and per metric name, enforced at ingest. Rejected series are counted and reported, never silently dropped.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" class="form-section">
+    <div class="wrap form-wrap">
+      <div>
+        <h2>Request a demo</h2>
+        <p class="note">A 30-minute session with an engineer, not a sales script. Bring a sample of your metric volume and a query you care about, and we will run it against a Vectorgrid cluster during the call.</p>
+        <ul>
+          <li>Walk through the write path and durability settings</li>
+          <li>Run your queries against your cardinality profile</li>
+          <li>Review sizing for your ingest rate</li>
+        </ul>
+        <p class="note">We reply within one business day. We do not add you to a marketing list without asking.</p>
+      </div>
+
+      <div>
+        <form id="demo-form" novalidate>
+          <!-- Honeypot: hidden from people, often filled by bots -->
+          <div class="hp" aria-hidden="true">
+            <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="f-name">Full name <span class="req">(required)</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+              <div class="err" id="e-name" role="alert"></div>
+            </div>
+            <div class="field">
+              <label for="f-email">Work email <span class="req">(required)</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+              <div class="err" id="e-email" role="alert"></div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="f-company">Company <span class="req">(required)</span></label>
+              <input id="f-company" name="company" type="text" autocomplete="organization" required aria-describedby="e-company">
+              <div class="err" id="e-company" role="alert"></div>
+            </div>
+            <div class="field">
+              <label for="f-role">Role</label>
+              <input id="f-role" name="role" type="text" autocomplete="organization-title" placeholder="e.g. Staff SRE">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-volume">Peak ingest volume <span class="req">(required)</span></label>
+            <select id="f-volume" name="volume" required aria-describedby="e-volume">
+              <option value="">Select a range</option>
+              <option value="lt100k">Under 100k samples/s</option>
+              <option value="100k-1m">100k – 1M samples/s</option>
+              <option value="1m-10m">1M – 10M samples/s</option>
+              <option value="gt10m">Over 10M samples/s</option>
+              <option value="unsure">Not sure yet</option>
+            </select>
+            <div class="err" id="e-volume" role="alert"></div>
+          </div>
+
+          <div class="field">
+            <label for="f-message">What do you want to validate? <span class="req">(optional)</span></label>
+            <textarea id="f-message" name="message" rows="4" maxlength="2000" placeholder="Current stack, retention needs, query patterns, or problems you want to solve."></textarea>
+          </div>
+
+          <div class="form-foot">
+            <p class="fine">Your details are used only to schedule this demo.</p>
+            <button class="btn" type="submit" id="submit-btn">Request demo</button>
+          </div>
+
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">vectorgrid</span>
+    <span>Time-series database for infrastructure metrics.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  // Set to an HTTPS endpoint that accepts JSON POST to deliver submissions.
+  // Left empty: the form validates and confirms locally and sends nothing.
+  var ENDPOINT = '';
+
+  var form = document.getElementById('demo-form');
+  var submitBtn = document.getElementById('submit-btn');
+  var status = document.getElementById('status');
+
+  var fields = {
+    name:    { el: document.getElementById('f-name'),    err: document.getElementById('e-name'),    label: 'Full name' },
+    email:   { el: document.getElementById('f-email'),   err: document.getElementById('e-email'),   label: 'Work email' },
+    company: { el: document.getElementById('f-company'), err: document.getElementById('e-company'), label: 'Company' },
+    volume:  { el: document.getElementById('f-volume'),  err: document.getElementById('e-volume'),  label: 'Peak ingest volume' }
+  };
+
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var FREE_MAIL = /@(gmail|yahoo|hotmail|outlook|icloud|aol|proton)\./i;
+
+  function validateField(key) {
+    var f = fields[key];
+    var v = f.el.value.trim();
+    var msg = '';
+    if (!v) {
+      msg = f.label + ' is required.';
+    } else if (key === 'email' && !EMAIL_RE.test(v)) {
+      msg = 'Enter a valid email address.';
+    } else if (key === 'email' && FREE_MAIL.test(v)) {
+      msg = 'Use your work email address so we can verify the request.';
+    } else if (key === 'name' && v.length < 2) {
+      msg = 'Enter your full name.';
+    }
+    f.err.textContent = msg;
+    f.el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    return !msg;
+  }
+
+  function validateAll() {
+    var ok = true, firstBad = null;
+    Object.keys(fields).forEach(function (k) {
+      if (!validateField(k)) {
+        ok = false;
+        if (!firstBad) firstBad = fields[k].el;
+      }
+    });
+    if (firstBad) firstBad.focus();
+    return ok;
+  }
+
+  Object.keys(fields).forEach(function (k) {
+    var el = fields[k].el;
+    el.addEventListener('blur', function () {
+      if (el.value.trim() || el.getAttribute('aria-invalid') === 'true') validateField(k);
+    });
+    el.addEventListener('input', function () {
+      if (el.getAttribute('aria-invalid') === 'true') validateField(k);
+    });
+  });
+
+  function showStatus(kind, html) {
+    status.className = 'status show ' + kind;
+    status.innerHTML = html;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function referenceId() {
+    var a = new Uint8Array(4);
+    (window.crypto || window.msCrypto).getRandomValues(a);
+    return 'VG-' + Array.prototype.map.call(a, function (b) {
+      return ('0' + b.toString(16)).slice(-2);
+    }).join('').toUpperCase();
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.className = 'status';
+    status.innerHTML = '';
+
+    // Honeypot filled: pretend success, send nothing.
+    var hp = form.elements['website'];
+    if (hp && hp.value) {
+      showStatus('ok', 'Request received. Reference <code>' + referenceId() + '</code>.');
+      form.reset();
+      return;
+    }
+
+    if (!validateAll()) {
+      showStatus('bad', 'Fix the highlighted fields and submit again.');
+      return;
+    }
+
+    var payload = {
+      name: fields.name.el.value.trim(),
+      email: fields.email.el.value.trim(),
+      company: fields.company.el.value.trim(),
+      role: form.elements['role'].value.trim(),
+      volume: fields.volume.el.value,
+      message: form.elements['message'].value.trim(),
+      submittedAt: new Date().toISOString(),
+      source: location.pathname
+    };
+
+    var ref = referenceId();
+    submitBtn.disabled = true;
+    var originalLabel = submitBtn.textContent;
+    submitBtn.textContent = 'Sending…';
+
+    var done = function (ok, detail) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalLabel;
+      if (ok) {
+        form.reset();
+        Object.keys(fields).forEach(function (k) {
+          fields[k].err.textContent = '';
+          fields[k].el.removeAttribute('aria-invalid');
+        });
+        showStatus('ok', 'Request received. Reference <code>' + escapeHtml(ref) + '</code>. We reply within one business day.');
+      } else {
+        showStatus('bad', 'Could not send your request: ' + escapeHtml(detail) + '. Your input is still here; try again.');
+      }
+    };
+
+    if (!ENDPOINT) {
+      // No endpoint configured: keep the request in this browser (localStorage)
+      // so the form is fully usable offline. Nothing leaves the page.
+      setTimeout(function () {
+        try {
+          var key = 'vg-demo-requests';
+          var list = JSON.parse(localStorage.getItem(key) || '[]');
+          list.push(Object.assign({ reference: ref }, payload));
+          localStorage.setItem(key, JSON.stringify(list));
+          done(true);
+        } catch (err) {
+          done(false, 'local storage is unavailable in this browser');
+        }
+      }, 400);
+      return;
+    }
+
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.assign({ reference: ref }, payload))
+    }).then(function (res) {
+      if (!res.ok) throw new Error('server responded ' + res.status);
+      done(true);
+    }).catch(function (err) {
+      done(false, err.message || 'network error');
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

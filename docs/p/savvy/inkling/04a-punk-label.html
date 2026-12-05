@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RATFINK — DIY PUNK LABEL + ZINE</title>
+<style>
+  /* Reset and base */
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #080808;
+    color: #f2f0eb;
+    font-family: "Courier New", Courier, "Lucida Sans Typewriter", monospace;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Focus visibility for accessibility */
+  a:focus,
+  button:focus,
+  input:focus,
+  [tabindex]:focus {
+    outline: 4px solid #ccff00;
+    outline-offset: 3px;
+  }
+
+  /* Layout */
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  /* Header */
+  header {
+    border-bottom: 6px double #f2f0eb;
+    padding-bottom: 2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  h1 {
+    font-size: clamp(3rem, 12vw, 7rem);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 6px 6px 0 #e61a1a;
+    word-break: break-word;
+  }
+
+  .tag {
+    display: inline-block;
+    background: #e61a1a;
+    color: #fff;
+    padding: 0.25rem 0.6rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 1rem;
+    border: 3px solid #fff;
+  }
+
+  /* Sections */
+  section {
+    margin-bottom: 3.5rem;
+    border-top: 3px dashed #e61a1a;
+    padding-top: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+    color: #fff;
+    border-left: 8px solid #ccff00;
+    padding-left: 0.75rem;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    margin: 1.25rem 0 0.25rem;
+    color: #ccff00;
+  }
+
+  p {
+    margin-bottom: 1rem;
+    max-width: 65ch;
+  }
+
+  /* Lists */
+  ul {
+    list-style: square inside;
+    margin-left: 0.5rem;
+  }
+
+  li {
+    margin-bottom: 0.75rem;
+    padding-left: 0.25rem;
+  }
+
+  /* Shows list */
+  .show-item {
+    border: 3px solid #f2f0eb;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background: #0f0f0f;
+  }
+
+  .show-date {
+    font-weight: bold;
+    color: #e61a1a;
+    text-transform: uppercase;
+  }
+
+  /* Zine / release cards */
+  .card {
+    border: 3px solid #f2f0eb;
+    padding: 1rem;
+    margin-bottom: 1.25rem;
+    background: linear-gradient(180deg, #0f0f0f 0%, #080808 100%);
+  }
+
+  .status {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.15rem 0.4rem;
+    font-size: 0.85rem;
+    font-weight: bold;
+    border: 2px solid;
+  }
+
+  /* Form */
+  form {
+    margin-top: 1rem;
+  }
+
+  label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  input[type="email"] {
+    width: 100%;
+    max-width: 100%;
+    padding: 0.85rem 1rem;
+    font-family: inherit;
+    font-size: 1rem;
+    background: #fff;
+    color: #080808;
+    border: 4px solid #080808;
+    border-radius: 0;
+    appearance: none;
+  }
+
+  button {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 1rem 1.5rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #fff;
+    background: #e61a1a;
+    border: 4px solid #fff;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+
+  button:hover {
+    background: #fff;
+    color: #e61a1a;
+    border-color: #e61a1a;
+  }
+
+  button:active {
+    transform: translateY(2px);
+    box-shadow: none;
+  }
+
+  /* Message region */
+  #msg {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    font-weight: bold;
+    border: 3px solid;
+    min-height: 3.5rem;
+    display: flex;
+    align-items: center;
+    word-break: break-word;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 4rem;
+    border-top: 6px double #f2f0eb;
+    padding-top: 1.5rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #888;
+  }
+
+  a {
+    color: #ccff00;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover {
+    color: #fff;
+    background: #e61a1a;
+  }
+
+  /* Small tweaks */
+  ::selection {
+    background: #ccff00;
+    color: #080808;
+  }
+
+  @media (max-width: 480px) {
+    body {
+      font-size: 15px;
+    }
+    .wrap {
+      padding: 1.5rem 1rem 3rem;
+    }
+    h1 {
+      text-shadow: 3px 3px 0 #e61a1a;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <h1>RATFINK</h1>
+    <p class="tag">DIY PUNK LABEL + ZINE / BASEMENT HEADQUARTERS</p>
+  </header>
+
+  <main>
+    <section aria-label="About">
+      <h2>WHAT WE DO</h2>
+      <p>We run a label out of a basement. We press 7 inch singles on whatever vinyl we can scrape together. We photocopy zines on stolen copy-machine time. We book all-ages shows with no sponsors, no algorithms, and no corporate garbage.</p>
+      <p>If you need a polished brand experience, this is not it. If you need loud noise, cheap records, and a mailing list that actually tells you when the basement doors open, stick around.</p>
+    </section>
+
+    <section aria-label="Releases">
+      <h2>7 INCH SINGLES</h2>
+
+      <article class="card">
+        <h3>RATFINK 001 — THE BASEMENT</h3>
+        <ul>
+          <li><strong>Side A:</strong> NO EXIT</li>
+          <li><strong>Side B:</strong> LEAKY PIPES</li>
+        </ul>
+        <span class="status" style="color:#e61a1a;border-color:#e61a1a;">SOLD OUT</span>
+      </article>
+
+      <article class="card">
+        <h3>RATFINK 002 — COPY MACHINE BLUES</h3>
+        <ul>
+          <li><strong>Side A:</strong> TONER BLACKOUT</li>
+          <li><strong>Side B:</strong> STAPLE WOUND</li>
+        </ul>
+        <span class="status" style="color:#ccff00;border-color:#ccff00;">IN STOCK</span>
+      </article>
+
+      <article class="card">
+        <h3>RATFINK 003 — BASEMENT ETHICS</h3>
+        <ul>
+          <li><strong>Side A:</strong> ALL AGES ONLY</li>
+          <li><strong>Side B:</strong> NO SPONSORS</li>
+        </ul>
+        <span class="status" style="color:#ccff00;border-color:#ccff00;">IN STOCK</span>
+      </article>
+    </section>
+
+    <section aria-label="Zines">
+      <h2>PHOTOCOPIED ZINES</h2>
+
+      <article class="card">
+        <h3>ISSUE 001 — HOW TO RUN A SHOW WITHOUT GETTING BUSTED</h3>
+        <p>Practical advice from people who have been kicked out of three basements. Includes floor-plan diagrams drawn in ballpoint pen.</p>
+      </article>
+
+      <article class="card">
+        <h3>ISSUE 002 — PHOTOCOPIER MAINTENANCE AS RESISTANCE</h3>
+        <p>A manifesto about toner levels, paper jams, and why every zine should smell like hot plastic.</p>
+      </article>
+
+      <article class="card">
+        <h3>ISSUE 003 — WHY YOUR BAND NEEDS A BASEMENT</h3>
+        <p>Not every band needs a brand strategy. Some just need a concrete floor and a power outlet.</p>
+      </article>
+    </section>
+
+    <section aria-label="Shows">
+      <h2>ALL AGES SHOWS</h2>
+
+      <div class="show-item">
+        <span class="show-date">OCT 24 — 8PM — $5 SUGGESTED</span>
+        <p><strong>THE BASEMENT</strong> — RATFINK 003 RELEASE PARTY. NO BANDS NAMED AFTER CORPORATIONS. NO DRINK MINIMUMS.</p>
+      </div>
+
+      <div class="show-item">
+        <span class="show-date">NOV 07 — 7PM — DONATION</span>
+        <p><strong>CELLAR FLOOR</strong> — ZINE SWAP + ACOUSTIC SET. BRING PHOTOCOPIES. TAKE PHOTOCOPIES.</p>
+      </div>
+    </section>
+
+    <section aria-label="Mailing list">
+      <h2>GET ON THE LIST FOR SHOWS</h2>
+      <p>No spam. No startups. Just basement doors opening and 7 inch drops. Put your email in the box.</p>
+
+      <form id="signup-form" onsubmit="handleSignup(event)" novalidate>
+        <label for="email-input">EMAIL ADDRESS</label>
+        <input
+          type="email"
+          id="email-input"
+          name="email"
+          placeholder="YOU@SOMEDOMAIN.COM"
+          aria-required="true"
+          aria-describedby="msg"
+          autocomplete="email"
+          required
+        >
+        <button type="submit">JOIN THE LIST</button>
+        <div id="msg" aria-live="polite" role="status"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>RATFINK — BASEMENT OPERATION / NO SPONSORS / PRINT MORE ZINES</p>
+  </footer>
+
+</div>
+
+<script>
+  function handleSignup(e) {
+    e.preventDefault();
+    var input = document.getElementById('email-input');
+    var msg = document.getElementById('msg');
+    var val = input.value.trim();
+
+    // Edge case: empty input
+    if (val === '') {
+      msg.textContent = 'YOU FORGOT THE EMAIL.';
+      msg.style.color = '#e61a1a';
+      msg.style.borderColor = '#e61a1a';
+      input.focus();
+      return;
+    }
+
+    // Edge case: rough format validation without being too strict
+    var atIndex = val.indexOf('@');
+    if (atIndex === -1 || val.indexOf('.', atIndex) === -1 || val.length < 5) {
+      msg.textContent = 'THAT EMAIL LOOKS BROKEN. TRY AGAIN.';
+      msg.style.color = '#e61a1a';
+      msg.style.borderColor = '#e61a1a';
+      input.focus();
+      input.select();
+      return;
+    }
+
+    // Success
+    msg.textContent = "YOU'RE IN. CHECK YOUR BASEMENT FOR SHOW DATES.";
+    msg.style.color = '#ccff00';
+    msg.style.borderColor = '#ccff00';
+    input.value = '';
+  }
+</script>
+
+</body>
+</html>

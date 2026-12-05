@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Wren & Aldous — Handmade Ebonite Fountain Pens</title>
+  <style>
+    /* ---------- Reset & tokens ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --ink: #1c1a18;
+      --ink-soft: #4a443d;
+      --paper: #f5f1ea;
+      --paper-warm: #ebe4d8;
+      --card: #fffdf9;
+      --rule: #c9c0b2;
+      --accent: #7a3b2e;
+      --accent-ink: #5a2a20;
+      --focus: #0b5cff;
+      --radius: 10px;
+      --shadow: 0 1px 2px rgba(28,26,24,.06), 0 8px 24px rgba(28,26,24,.07);
+      --maxw: 72rem;
+      --gutter: clamp(1rem, 4vw, 2.5rem);
+      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; max-width: 100%; height: auto; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    a { color: var(--accent-ink); text-underline-offset: 3px; }
+    a:hover { color: var(--accent); }
+
+    /* ---------- Focus visibility ---------- */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+    .skip-link {
+      position: absolute;
+      left: 0.75rem;
+      top: 0.75rem;
+      transform: translateY(-200%);
+      background: var(--ink);
+      color: #fff;
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      z-index: 999;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    /* ---------- Header ---------- */
+    header.site {
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: saturate(1.1) blur(3px);
+    }
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 64px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--ink);
+      padding: 0.35rem 0;
+    }
+    .brand .mark { font-family: var(--font-serif); }
+    .brand .name {
+      font-family: var(--font-serif);
+      font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+      letter-spacing: 0.01em;
+      font-weight: 600;
+    }
+    .brand .amp { color: var(--accent); }
+    nav.primary { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; align-items: center; }
+    nav.primary a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+      padding: 0.4rem 0.25rem;
+      border-bottom: 2px solid transparent;
+    }
+    nav.primary a:hover { color: var(--ink); border-bottom-color: var(--rule); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      padding: clamp(2rem, 6vw, 4.5rem) 0 clamp(1.5rem, 4vw, 3rem);
+      border-bottom: 1px solid var(--rule);
+      background: linear-gradient(180deg, var(--paper) 0%, var(--paper-warm) 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    @media (min-width: 800px) {
+      .hero-grid { grid-template-columns: 1.3fr 1fr; gap: 3rem; }
+    }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(1.9rem, 5vw, 3.1rem);
+      line-height: 1.1;
+      margin: 0 0 1rem;
+      letter-spacing: -0.01em;
+    }
+    .lede {
+      font-size: clamp(1.02rem, 2.2vw, 1.18rem);
+      color: var(--ink-soft);
+      max-width: 40ch;
+      margin: 0 0 1.4rem;
+    }
+    .hero-facts {
+      list-style: none;
+      margin: 0 0 1.6rem;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.75rem 1.25rem;
+    }
+    .hero-facts li {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      border-left: 2px solid var(--rule);
+      padding-left: 0.75rem;
+    }
+    .hero-facts strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .pen-art {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--ink);
+      color: #fff;
+      border: 1px solid var(--ink);
+      padding: 0.8rem 1.3rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color .15s ease, transform .05s ease;
+      min-height: 44px;
+    }
+    .btn:hover { background: var(--accent-ink); border-color: var(--accent-ink); color: #fff; }
+    .btn:active { transform: translateY(1px); }
+    .btn.secondary {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--rule);
+    }
+    .btn.secondary:hover { background: var(--paper-warm); color: var(--ink); border-color: var(--ink-soft); }
+    .btn[aria-disabled="true"], .btn:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ---------- Sections ---------- */
+    section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+    section + section { border-top: 1px solid var(--rule); }
+    h2 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(1.4rem, 3.2vw, 2rem);
+      margin: 0 0 0.6rem;
+      letter-spacing: -0.005em;
+    }
+    .sub {
+      color: var(--ink-soft);
+      max-width: 62ch;
+      margin: 0 0 2rem;
+      font-size: 1.02rem;
+    }
+
+    /* ---------- Lattice / cards ---------- */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    @media (min-width: 640px) { .grid-3 { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 960px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.3rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      margin: 0 0 0.4rem;
+      font-weight: 600;
+    }
+    .card p { margin: 0 0 0.8rem; color: var(--ink-soft); font-size: 0.96rem; }
+    .card .meta {
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      border-top: 1px dashed var(--rule);
+      padding-top: 0.75rem;
+    }
+
+    /* ---------- Process list ---------- */
+    .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; counter-reset: step; }
+    .steps li {
+      position: relative;
+      padding-left: 3rem;
+      color: var(--ink-soft);
+      counter-increment: step;
+    }
+    .steps li::before {
+      content: counter(step, decimal-leading-zero);
+      position: absolute;
+      left: 0;
+      top: 0.05em;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent);
+      border: 1px solid var(--rule);
+      border-radius: 50%;
+      width: 2rem;
+      height: 2rem;
+      display: grid;
+      place-items: center;
+      background: var(--card);
+    }
+    .steps li strong { color: var(--ink); display: block; font-weight: 600; margin-bottom: 0.15rem; }
+
+    /* ---------- Waiting list form ---------- */
+    .form-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    @media (min-width: 880px) {
+      .form-wrap { grid-template-columns: 1fr 1.15fr; gap: 3.5rem; align-items: start; }
+    }
+    form.waitlist {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: clamp(1.25rem, 3vw, 2rem);
+      box-shadow: var(--shadow);
+    }
+    .field { margin-bottom: 1.1rem; }
+    .field label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+    }
+    .field .hint {
+      display: block;
+      font-weight: 400;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      margin-bottom: 0.4rem;
+    }
+    .req { color: var(--accent); }
+    input[type="text"], input[type="email"], select, textarea {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 1rem;
+      min-height: 44px;
+    }
+    textarea { resize: vertical; min-height: 7rem; }
+    input:focus-visible, select:focus-visible, textarea:focus-visible {
+      border-color: var(--focus);
+      outline: 3px solid var(--focus);
+      outline-offset: 0;
+    }
+    .error {
+      display: block;
+      color: #a0271a;
+      font-size: 0.85rem;
+      margin-top: 0.35rem;
+      font-weight: 500;
+    }
+    .error[hidden] { display: none; }
+    .field.invalid input, .field.invalid select, .field.invalid textarea { border-color: #a0271a; }
+    .field.invalid label { color: #a0271a; }
+    .checkbox-row {
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+      margin: 1.1rem 0;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 1.15rem;
+      height: 1.15rem;
+      margin-top: 0.15rem;
+      flex: 0 0 auto;
+      min-height: 0;
+      accent-color: var(--accent);
+    }
+    .checkbox-row.invalid { color: #a0271a; }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-top: 0.4rem; }
+    .form-status {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+    }
+    .form-status:empty { display: none; }
+    .form-status.success {
+      background: #eaf4ec;
+      border-color: #4c8a5b;
+      color: #1f4a2a;
+    }
+    .form-status.error {
+      background: #fbeae8;
+      border-color: #a0271a;
+      color: #7a1c12;
+    }
+    .form-status.info {
+      background: var(--paper-warm);
+      border-color: var(--rule);
+      color: var(--ink-soft);
+    }
+
+    .side-note {
+      border-left: 3px solid var(--accent);
+      padding: 0.25rem 0 0.25rem 1.1rem;
+      color: var(--ink-soft);
+    }
+    .side-note p { margin: 0 0 0.9rem; }
+    .side-note p:last-child { margin-bottom: 0; }
+
+    /* ---------- FAQ ---------- */
+    details.faq {
+      border-bottom: 1px solid var(--rule);
+      padding: 0.9rem 0;
+    }
+    details.faq summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      padding: 0.35rem 0;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: baseline;
+    }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after {
+      content: "+";
+      font-family: var(--font-sans);
+      color: var(--accent);
+      font-size: 1.3rem;
+      line-height: 1;
+      flex: 0 0 auto;
+    }
+    details.faq[open] summary::after { content: "–"; }
+    details.faq p { margin: 0.4rem 0 0.6rem; color: var(--ink-soft); max-width: 68ch; }
+
+    /* ---------- Footer ---------- */
+    footer.site {
+      border-top: 1px solid var(--rule);
+      padding: 2rem 0 2.5rem;
+      background: var(--paper-warm);
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+    }
+    footer.site .foot-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    @media (min-width: 700px) { footer.site .foot-grid { grid-template-columns: 1.4fr 1fr; } }
+    footer.site a { color: var(--accent-ink); }
+
+    /* ---------- Reduced motion ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+    }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    /* ---------- Utility ---------- */
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Wren and Aldous — home">
+        <span class="mark" aria-hidden="true">✒</span>
+        <span class="name">Wren <span class="amp">&amp;</span> Aldous</span>
+      </a>
+      <nav class="primary" aria-label="Primary">
+        <a href="#pens">Pens</a>
+        <a href="#process">Process</a>
+        <a href="#waitlist">Waiting list</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Handmade in small numbers</p>
+          <h1 id="hero-title">Fountain pens turned by hand, from ebonite.</h1>
+          <p class="lede">
+            Three hundred pens a year. Each one numbered. Each nib ground to the
+            slope, pressure and flourish of one writer’s hand.
+          </p>
+          <ul class="hero-facts">
+            <li><strong>300 / year</strong>Made on the lathe, not in a factory.</li>
+            <li><strong>£480 – £2,200</strong>Depending on material and fittings.</li>
+            <li><strong>14 weeks</strong>From order to posting.</li>
+            <li><strong>Numbered</strong>With its own record in the workshop book.</li>
+          </ul>
+          <p>
+            <a class="btn" href="#waitlist">Join the waiting list</a>
+          </p>
+        </div>
+
+        <div aria-hidden="true">
+          <!-- Inline SVG: a stylised ebonite fountain pen. No network requests. -->
+          <svg class="pen-art" viewBox="0 0 320 320" role="img" aria-label="Illustration of a hand-turned ebonite fountain pen">
+            <defs>
+              <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#2b2723"/>
+                <stop offset="0.45" stop-color="#4a423b"/>
+                <stop offset="0.62" stop-color="#6a5f55"/>
+                <stop offset="1" stop-color="#211e1b"/>
+              </linearGradient>
+              <linearGradient id="capGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#1d1a17"/>
+                <stop offset="0.5" stop-color="#443c35"/>
+                <stop offset="1" stop-color="#161311"/>
+              </linearGradient>
+              <linearGradient id="nibGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#e8d8a8"/>
+                <stop offset="0.55" stop-color="#c9a84e"/>
+                <stop offset="1" stop-color="#8a6f2c"/>
+              </linearGradient>
+            </defs>
+
+            <rect x="0" y="0" width="320" height="320" fill="none"/>
+            <!-- soft background disc -->
+            <circle cx="160" cy="160" r="140" fill="#f0e9de"/>
+            <circle cx="160" cy="160" r="140" fill="none" stroke="#d6ccbc"/>
+
+            <!-- pen body, tilted -->
+            <g transform="translate(160 160) rotate(-38) translate(-160 -160)">
+              <!-- barrel -->
+              <rect x="60" y="146" width="150" height="28" rx="14" fill="url(#bodyGrad)"/>
+              <!-- cap -->
+              <rect x="150" y="142" width="118" height="36" rx="18" fill="url(#capGrad)"/>
+              <!-- cap band -->
+              <rect x="150" y="142" width="10" height="36" fill="#c9a84e" opacity="0.85"/>
+              <!-- clip -->
+              <rect x="196" y="132" width="52" height="8" rx="4" fill="#c9a84e" opacity="0.75"/>
+              <!-- nib section -->
+              <rect x="46" y="150" width="26" height="20" rx="6" fill="#2b2723"/>
+              <!-- nib -->
+              <path d="M46 152 L18 160 L46 168 Z" fill="url(#nibGrad)"/>
+              <!-- tine slit -->
+              <line x1="46" y1="160" x2="26" y2="160" stroke="#4a3a12" stroke-width="1.5"/>
+              <!-- breather hole -->
+              <circle cx="40" cy="160" r="2.2" fill="#4a3a12"/>
+              <!-- polished highlight -->
+              <rect x="70" y="149" width="120" height="3" rx="1.5" fill="#ffffff" opacity="0.18"/>
+            </g>
+
+            <!-- little sparkles -->
+            <g fill="#7a3b2e" opacity="0.55">
+              <circle cx="248" cy="72" r="2.5"/>
+              <circle cx="66" cy="248" r="2"/>
+              <circle cx="72" cy="82" r="1.6"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pens / collection -->
+    <section id="pens" aria-labelledby="pens-title">
+      <div class="wrap">
+        <h2 id="pens-title">The pens</h2>
+        <p class="sub">
+          Every pen is turned from a solid ebonite rod, hand-polished, and fitted
+          with a gold or steel nib that we grind to your writing. Numbers are
+          assigned in the order the pens leave the bench.
+        </p>
+        <div class="grid-3">
+          <article class="card">
+            <h3>The Sparrow</h3>
+            <p>
+              A slim, light pen for long sessions of writing. Ebonite in near-black
+              with a subtle ripple, and a number engraved on the barrel.
+            </p>
+            <p class="meta">From £480 · Steel or 14k nib · 300 made a year</p>
+          </article>
+          <article class="card">
+            <h3>The Wren</h3>
+            <p>
+              Our house profile: a little thicker at the grip, with a cap that
+              posts deeply. Available in mottled and woodgrain ebonite.
+            </p>
+            <p class="meta">From £980 · 14k or 18k nib · Made to order</p>
+          </article>
+          <article class="card">
+            <h3>The Aldous</h3>
+            <p>
+              The largest pen we make, turned from a single length of vintage
+              stock. Fully bespoke nib work included as standard.
+            </p>
+            <p class="meta">Up to £2,200 · 18k nib · Limited by material</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <h2 id="process-title">How a pen is made</h2>
+        <p class="sub">
+          We work in a small workshop, one pen at a time. The wait is fourteen
+          weeks because the work is slow, and the nib fitting is done last, once
+          we know how you write.
+        </p>
+        <ol class="steps">
+          <li>
+            <strong>Choosing the ebonite</strong>
+            We select a rod for grain, colour and hardness. Ebonite is a natural
+            material, so no two pens are ever identical.
+          </li>
+          <li>
+            <strong>Turning on the lathe</strong>
+            The barrel and cap are turned by hand, then sanded through
+            progressively finer grits until the surface is glass-smooth.
+          </li>
+          <li>
+            <strong>Polishing and numbering</strong>
+            Each pen is polished on the bench wheel and given its number, cut
+            into the barrel by hand.
+          </li>
+          <li>
+            <strong>Grinding the nib</strong>
+            You send us a writing sample. We grind and smooth the nib until it
+            matches the line, angle and pressure of your hand.
+          </li>
+          <li>
+            <strong>Inking and testing</strong>
+            The finished pen is filled, written with, checked and adjusted
+            before it is posted to you in a cloth sleeve.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Waiting list -->
+    <section id="waitlist" aria-labelledby="waitlist-title">
+      <div class="wrap form-wrap">
+        <div>
+          <h2 id="waitlist-title">Join the waiting list</h2>
+          <p class="sub">
+            Leave your details and tell us a little about how you write. We will
+            reply within a few days with a place on the list and an estimate of
+            when your pen will be started.
+          </p>
+          <div class="side-note">
+            <p>
+              The list is capped so that we can keep making every pen ourselves.
+              When it is full we close the form and reopen it once space frees up.
+            </p>
+            <p>
+              We only use your details to discuss your pen. We never pass them on.
+            </p>
+          </div>
+        </div>
+
+        <form class="waitlist" id="waitlist-form" novalidate>
+          <h3 class="visually-hidden">Waiting list details</h3>
+
+          <div class="field" id="field-name">
+            <label for="name">Your name <span class="req" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              autocomplete="name"
+              required
+              aria-required="true"
+              aria-describedby="name-error"
+              maxlength="120"
+            >
+            <span class="error" id="name-error" role="alert" hidden></span>
+          </div>
+
+          <div class="field" id="field-email">
+            <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              required
+              aria-required="true"
+              aria-describedby="email-error"
+              maxlength="200"
+              inputmode="email"
+            >
+            <span class="error" id="email-error" role="alert" hidden></span>
+          </div>
+
+          <div class="field" id="field-pen">
+            <label for="pen">Which pen interests you?</label>
+            <select id="pen" name="pen" aria-describedby="pen-hint">
+              <option value="">No preference</option>
+              <option value="sparrow">The Sparrow (£480+)</option>
+              <option value="wren">The Wren (£980+)</option>
+              <option value="aldous">The Aldous (up to £2,200)</option>
+              <option value="bespoke">A fully bespoke pen</option>
+            </select>
+            <span class="hint" id="pen-hint">You can change this later.</span>
+          </div>
+
+          <div class="field" id="field-notes">
+            <label for="notes">How do you write?</label>
+            <span class="hint" id="notes-hint">
+              Optional. Tell us about the line you like, the pens you already
+              enjoy, or anything you would like the nib to do.
+            </span>
+            <textarea
+              id="notes"
+              name="notes"
+              rows="4"
+              maxlength="1200"
+              aria-describedby="notes-hint notes-count"
+            ></textarea>
+            <span class="hint" id="notes-count" aria-live="polite">0 / 1200 characters</span>
+          </div>
+
+          <div class="checkbox-row" id="field-consent">
+            <input type="checkbox" id="consent" name="consent" required aria-required="true" aria-describedby="consent-error">
+            <label for="consent">
+              I agree to be contacted about my place on the waiting list.
+              <span class="req" aria-hidden="true">*</span>
+            </label>
+          </div>
+          <span class="error" id="consent-error" role="alert" hidden></span>
+
+          <div class="form-actions">
+            <button type="submit" class="btn" id="submit-btn">Request a place</button>
+            <button type="reset" class="btn secondary" id="reset-btn">Clear form</button>
+          </div>
+
+          <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 id="faq-title">Questions</h2>
+        <p class="sub">A few things people ask before joining the list.</p>
+
+        <details class="faq">
+          <summary>How long is the wait?</summary>
+          <p>
+            About fourteen weeks from the time we start your pen. Because we
+            only make three hundred a year, the list itself can be longer — we
+            will tell you where you are when we reply.
+          </p>
+        </details>
+
+        <details class="faq">
+          <summary>Can I choose the ebonite?</summary>
+          <p>
+            Yes. We keep a small stock of mottled, woodgrain and solid ebonite
+            rods. When your place comes up we will send photographs of what is
+            on the shelf and you can choose.
+          </p>
+        </details>
+
+        <details class="faq">
+          <summary>What does nib grinding involve?</summary>
+          <p>
+            Send us a page of your handwriting with a pen you like. We shape the
+            tipping material and polish it so the pen suits your natural angle
+            and pressure. It is included in the price.
+          </p>
+        </details>
+
+        <details class="faq">
+          <summary>Do you ship internationally?</summary>
+          <p>
+            Yes, by tracked and insured post. Postage is quoted when your pen is
+            ready, so you know the exact cost before paying.
+          </p>
+        </details>
+
+        <details class="faq">
+          <summary>Is there a deposit?</summary>
+          <p>
+            A small deposit reserves your place on the list and is taken off the
+            final price. It is refundable until we begin turning your pen.
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap foot-grid">
+      <div>
+        <p style="margin-top:0;">
+          <strong style="font-family:var(--font-serif); color:var(--ink);">Wren &amp; Aldous</strong><br>
+          Fountain pens turned by hand from ebonite.<br>
+          Three hundred a year, each one numbered.
+        </p>
+        <p style="margin-bottom:0;">
+          <a href="#waitlist">Join the waiting list</a>
+        </p>
+      </div>
+      <div>
+        <p style="margin-top:0;">
+          We are a two-person workshop. Email is the best way to reach us, and
+          we answer every message ourselves.
+        </p>
+        <p style="margin-bottom:0;">
+          &copy; <span id="year">2025</span> Wren &amp; Aldous.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ---------- Year ---------- */
+      var yearEl = document.getElementById("year");
+      if (yearEl) {
+        try {
+          yearEl.textContent = String(new Date().getFullYear());
+        } catch (e) {
+          yearEl.textContent = "2025";
+        }
+      }
+
+      /* ---------- Character count ---------- */
+      var notes = document.getElementById("notes");
+      var notesCount = document.getElementById("notes-count");
+      var NOTES_MAX = 1200;
+
+      function updateCount() {
+        if (!notes || !notesCount) return;
+        var len = notes.value.length;
+        notesCount.textContent = len + " / " + NOTES_MAX + " characters";
+      }
+      if (notes) {
+        notes.addEventListener("input", updateCount);
+        updateCount();
+      }
+
+      /* ---------- Form validation ---------- */
+      var form = document.getElementById("waitlist-form");
+      var statusEl = document.getElementById("form-status");
+      var submitBtn = document.getElementById("submit-btn");
+
+      if (!form) return;
+
+      var fields = {
+        name: {
+          input: document.getElementById("name"),
+          wrap: document.getElementById("field-name"),
+          error: document.getElementById("name-error")
+        },
+        email: {
+          input: document.getElementById("email"),
+          wrap: document.getElementById("field-email"),
+          error: document.getElementById("email-error")
+        },
+        consent: {
+          input: document.getElementById("consent"),
+          wrap: document.getElementById("field-consent"),
+          error: document.getElementById("consent-error")
+        }
+      };
+
+      // Basic email pattern. Deliberately conservative; we do not need to be
+      // exhaustive, only to catch obvious mistakes before submission.
+      var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      function setError(field, message) {
+        if (!field) return;
+        field.wrap.classList.add("invalid");
+        field.wrap.classList.remove("valid");
+        if (field.error) {
+          field.error.textContent = message;
+          field.error.hidden = false;
+        }
+        field.input.setAttribute("aria-invalid", "true");
+      }
+
+      function clearError(field) {
+        if (!field) return;
+        field.wrap.classList.remove("invalid");
+        if (field.error) {
+          field.error.textContent = "";
+          field.error.hidden = true;
+        }
+        field.input.removeAttribute("aria-invalid");
+      }
+
+      function validateName() {
+        var f = fields.name;
+        if (!f || !f.input) return true;
+        var value = f.input.value.trim();
+        if (value === "") {
+          setError(f, "Please tell us your name.");
+          return false;
+        }
+        if (value.length < 2) {
+          setError(f, "Please enter at least two characters.");
+          return false;
+        }
+        clearError(f);
+        return true;
+      }
+
+      function validateEmail() {
+        var f = fields.email;
+        if (!f || !f.input) return true;
+        var value = f.input.value.trim();
+        if (value === "") {
+          setError(f, "Please enter your email address.");
+          return false;
+        }
+        if (!EMAIL_RE.test(value)) {
+          setError(f, "Please check that email address.");
+          return false;
+        }
+        clearError(f);
+        return true;
+      }
+
+      function validateConsent() {
+        var f = fields.consent;
+        if (!f || !f.input) return true;
+        if (!f.input.checked) {
+          f.wrap.classList.add("invalid");
+          if (f.error) {
+            f.error.textContent = "Please confirm we may contact you.";
+            f.error.hidden = false;
+          }
+          f.input.setAttribute("aria-invalid", "true");
+          return false;
+        }
+        f.wrap.classList.remove("invalid");
+        if (f.error) {
+          f.error.textContent = "";
+          f.error.hidden = true;
+        }
+        f.input.removeAttribute("aria-invalid");
+        return true;
+      }
+
+      // Live validation once a field has been touched
+      if (fields.name && fields.name.input) {
+        fields.name.input.addEventListener("blur", validateName);
+        fields.name.input.addEventListener("input", function () {
+          if (fields.name.wrap.classList.contains("invalid")) validateName();
+        });
+      }
+      if (fields.email && fields.email.input) {
+        fields.email.input.addEventListener("blur", validateEmail);
+        fields.email.input.addEventListener("input", function () {
+          if (fields.email.wrap.classList.contains("invalid")) validateEmail();
+        });
+      }
+      if (fields.consent && fields.consent.input) {
+        fields.consent.input.addEventListener("change", validateConsent);
+      }
+
+      function showStatus(message, kind) {
+        if (!statusEl) return;
+        statusEl.className = "form-status" + (kind ? " " + kind : "");
+        statusEl.textContent = message;
+      }
+
+      function clearStatus() {
+        if (!statusEl) return;
+        statusEl.className = "form-status";
+        statusEl.textContent = "";
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        var okName = validateName();
+        var okEmail = validateEmail();
+        var okConsent = validateConsent();
+        var ok = okName && okEmail && okConsent;
+
+        if (!ok) {
+          showStatus("Please correct the highlighted fields and try again.", "error");
+          // Move focus to the first invalid control for keyboard users.
+          var firstInvalid =
+            (!okName && fields.name.input) ||
+            (!okEmail && fields.email.input) ||
+            (!okConsent && fields.consent.input);
+          if (firstInvalid && typeof firstInvalid.focus === "function") {
+            firstInvalid.focus();
+          }
+          return;
+        }
+
+        // No network request: store the entry locally so the page remains
+        // fully self-contained. A real deployment would replace this with a
+        // fetch() call to a server endpoint.
+        var entry = {
+          name: fields.name.input.value.trim(),
+          email: fields.email.input.value.trim(),
+          pen: (document.getElementById("pen") || {}).value || "",
+          notes: (notes ? notes.value.trim() : ""),
+          submittedAt: new Date().toISOString()
+        };
+
+        try {
+          var key = "wren-and-aldous-waitlist";
+          var existing = [];
+          var raw = null;
+          try { raw = window.localStorage.getItem(key); } catch (e) { raw = null; }
+          if (raw) {
+            try {
+              var parsed = JSON.parse(raw);
+              if (Array.isArray(parsed)) existing = parsed;
+            } catch (e) {
+              existing = [];
+            }
+          }
+          existing.push(entry);
+          try {
+            window.localStorage.setItem(key, JSON.stringify(existing));
+          } catch (e) {
+            // Storage may be unavailable (private mode, quota). The form
+            // still succeeds from the user's point of view.
+          }
+        } catch (e) {
+          // Ignore storage errors entirely.
+        }
+
+        showStatus(
+          "Thank you — your request has been noted. We will reply to " +
+            entry.email +
+            " within a few days with your place on the list.",
+          "success"
+        );
+
+        form.reset();
+        updateCount();
+        clearError(fields.name);
+        clearError(fields.email);
+        if (fields.consent) {
+          fields.consent.wrap.classList.remove("invalid");
+          if (fields.consent.error) {
+            fields.consent.error.textContent = "";
+            fields.consent.error.hidden = true;
+          }
+        }
+
+        // Return focus to the status message so screen-reader users hear it.
+        if (statusEl && typeof statusEl.focus === "function") {
+          statusEl.setAttribute("tabindex", "-1");
+          statusEl.focus();
+        }
+      });
+
+      form.addEventListener("reset", function () {
+        // Defer so the browser has finished resetting the controls.
+        window.setTimeout(function () {
+          clearError(fields.name);
+          clearError(fields.email);
+          if (fields.consent) {
+            fields.consent.wrap.classList.remove("invalid");
+            if (fields.consent.error) {
+              fields.consent.error.textContent = "";
+              fields.consent.error.hidden = true;
+            }
+          }
+          clearStatus();
+          updateCount();
+        }, 0);
+      });
+
+      /* ---------- Guard against double submit keypresses ---------- */
+      form.addEventListener("keydown", function (event) {
+        if (
+          event.key === "Enter" &&
+          event.target &&
+          event.target.tagName === "INPUT" &&
+          event.target.type !== "checkbox" &&
+          event.target.type !== "submit"
+        ) {
+          // Allow normal behaviour; the submit handler is idempotent enough.
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

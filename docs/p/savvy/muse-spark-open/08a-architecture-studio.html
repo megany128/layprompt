@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lindqvist Field is an architecture studio of nine based in Norway and Scotland, designing houses, small museums and school buildings for private homeowners and cultural institutions.">
+<meta name="color-scheme" content="light">
+<title>Lindqvist Field — Architecture Studio</title>
+<style>
+  :root{
+    --bg:#fafaf8;
+    --surface:#ffffff;
+    --text:#1a1a1a;
+    --muted:#5a5a5a;
+    --line:#e6e2da;
+    --accent:#1d3a2e;
+    --accent-2:#2f5d4a;
+    --focus:#c96a2b;
+    --error:#9d1c1c;
+    --radius:14px;
+    --max:1120px;
+    --space:clamp(16px,3vw,32px);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family: ui-sans-system, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji";
+    line-height:1.6;
+    color:var(--text);
+    background:var(--bg);
+    -webkit-text-size-adjust:100%;
+  }
+  a{color:var(--accent); text-underline-offset:3px}
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{
+    outline:3px solid var(--focus);
+    outline-offset:2px;
+    border-radius:4px;
+  }
+  .skip{
+    position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;
+  }
+  .skip:focus{
+    left:12px; top:12px; width:auto; height:auto; background:var(--surface);
+    padding:10px 14px; border:1px solid var(--line); border-radius:8px; z-index:1000;
+  }
+  header{
+    background:var(--surface);
+    border-bottom:1px solid var(--line);
+    position:sticky; top:0; z-index:20;
+  }
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 var(--space)}
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:16px; padding:14px 0;
+  }
+  .brand{
+    display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit;
+  }
+  .mark{
+    width:36px; height:36px; background:var(--accent); color:white;
+    display:grid; place-items:center; font-weight:700; letter-spacing:0.06em; border-radius:8px; flex:0 0 auto;
+  }
+  .brand-text{line-height:1.1}
+  .brand-text strong{display:block; font-size:1.05rem; letter-spacing:0.02em}
+  .brand-text span{color:var(--muted); font-size:0.85rem}
+  nav ul{list-style:none; margin:0; padding:0; display:flex; gap:8px; flex-wrap:wrap}
+  nav a{
+    text-decoration:none; color:var(--text); padding:8px 12px; border-radius:999px; display:inline-block;
+  }
+  nav a:hover, nav a:active{background:#f0ede8}
+  main{display:block}
+  .hero{
+    padding:56px 0 32px;
+    display:grid; gap:28px;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.2fr 0.8fr; gap:32px; align-items:start;
+  }
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr}
+    nav ul{gap:2px}
+  }
+  h1{
+    font-size:clamp(2rem, 5vw, 3.2rem); line-height:1.05; margin:0; letter-spacing:-0.02em;
+  }
+  .lede{font-size:1.15rem; color:var(--muted); max-width:62ch; margin:12px 0 0}
+  .cta-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:22px}
+  .btn{
+    appearance:none; border:1px solid var(--accent); background:var(--accent); color:white;
+    padding:12px 18px; border-radius:999px; font:inherit; font-weight:600; cursor:pointer; text-decoration:none; display:inline-block; text-align:center;
+  }
+  .btn:hover{background:var(--accent-2); border-color:var(--accent-2)}
+  .btn-secondary{background:var(--surface); color:var(--accent)}
+  .btn-secondary:hover{background:#f0ede8}
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px;
+  }
+  .facts{list-style:none; padding:0; margin:0; display:grid; gap:14px}
+  .facts li{display:flex; gap:12px}
+  .facts strong{flex:0 0 auto}
+  .kicker{font-size:0.82rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); font-weight:700; margin:0}
+  h2{font-size:clamp(1.4rem,3vw,1.9rem); line-height:1.15; margin:8px 0 0; letter-spacing:-0.01em}
+  section{padding:36px 0; scroll-margin-top:80px}
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  @media (max-width:900px){.grid-3{grid-template-columns:1fr}}
+  .project{overflow:hidden; display:flex; flex-direction:column}
+  .thumb{
+    height:180px; background:linear-gradient(135deg,#d9ddd6,#ece8df); border-bottom:1px solid var(--line);
+    display:grid; place-items:center; color:var(--muted);
+  }
+  .thumb svg{width:100%; height:100%; display:block}
+  .project h3{margin:14px 0 6px; font-size:1.05rem}
+  .project p{margin:0; color:var(--muted); font-size:0.95rem}
+  .meta{margin-top:10px; font-size:0.85rem; color:var(--muted)}
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px}
+  @media (max-width:860px){.about-grid{grid-template-columns:1fr}}
+  .award-list{list-style:none; padding:0; margin:12px 0 0; display:grid; gap:10px}
+  .award-list li{padding:12px 14px; background:var(--surface); border:1px solid var(--line); border-radius:12px}
+  /* Form */
+  .contact-wrap{display:grid; grid-template-columns:1.1fr 0.9fr; gap:24px; align-items:start}
+  @media (max-width:900px){.contact-wrap{grid-template-columns:1fr}}
+  form{display:grid; gap:16px}
+  .field{display:grid; gap:6px}
+  label{font-weight:600; font-size:0.95rem}
+  .hint{font-size:0.85rem; color:var(--muted)}
+  input, textarea, select{
+    width:100%; font:inherit; padding:11px 12px; border:1px solid #c9c5bb; border-radius:10px; background:white; color:var(--text);
+  }
+  textarea{min-height:140px; resize:vertical}
+  input[aria-invalid="true"], textarea[aria-invalid="true"], select[aria-invalid="true"]{border-color:var(--error); background:#fff7f7}
+  .error{color:var(--error); font-size:0.88rem; min-height:1.2em}
+  .form-footer{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+  .status{
+    padding:14px 16px; border-radius:12px; border:1px solid var(--line); background:#f1f6f2; display:none;
+  }
+  .status[hidden]{display:none !important}
+  .status.visible{display:block}
+  .status.error-status{background:#fdf0f0; border-color:#e8c0c0}
+  footer{border-top:1px solid var(--line); background:var(--surface); padding:28px 0; margin-top:20px}
+  .footer-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px}
+  @media (max-width:800px){.footer-grid{grid-template-columns:1fr}}
+  .small{font-size:0.88rem; color:var(--muted)}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <div class="nav">
+      <a class="brand" href="#top" aria-label="Lindqvist Field - home">
+        <span class="mark" aria-hidden="true">LF</span>
+        <span class="brand-text">
+          <strong>Lindqvist Field</strong>
+          <span>Oslo · Inverness</span>
+        </span>
+      </a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#studio">Studio</a></li>
+          <li><a href="#awards">Awards</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">Architecture studio of nine — est. 2014</p>
+        <h1>Houses, small museums and school buildings that belong to their landscape.</h1>
+        <p class="lede">We are Lindqvist Field, an architecture studio working between Norway and Scotland for private homeowners and cultural institutions. We design quietly enduring buildings — timber, stone and light — rooted in place and built to last.</p>
+        <div class="cta-row">
+          <a class="btn" href="#contact">Start a project</a>
+          <a class="btn btn-secondary" href="#work">See selected work</a>
+        </div>
+        <p class="small" style="margin-top:16px">Private homeowners and cultural institutions welcome. We take on new projects quarterly — next intake: Spring 2026.</p>
+      </div>
+      <aside class="card" aria-labelledby="ataglance">
+        <h2 id="ataglance" style="font-size:1.1rem; margin:0 0 12px">At a glance</h2>
+        <ul class="facts">
+          <li><strong aria-hidden="true">→</strong> <span><strong>9 people</strong> — architects, designers and makers based between Oslo and Inverness. We work as one team across both studios.</span></li>
+          <li><strong aria-hidden="true">→</strong> <span><strong>Norway &amp; Scotland</strong> — houses on coast and hillside, small museums, and school buildings for local communities.</span></li>
+          <li><strong aria-hidden="true">→</strong> <span><strong>For homeowners &amp; institutions</strong> — from a single home to a public room for a village.</span></li>
+          <li><strong aria-hidden="true">→</strong> <span><strong>Two national awards</strong> — recognised for sensitive reuse and low-energy new builds.</span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+  <section id="work" aria-labelledby="work-heading">
+    <div class="wrap">
+      <p class="kicker">Selected work</p>
+      <h2 id="work-heading">Recent houses, museums and schools</h2>
+      <p class="small" style="max-width:65ch">All projects designed for long life, natural materials and low energy use. We publish drawings and material studies when clients allow.</p>
+
+      <div class="grid-3" style="margin-top:18px">
+        <article class="card project">
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 400 180" role="img" aria-label="Abstract elevation of a house"><rect width="400" height="180" fill="#e8e6e1"/><path d="M40 120 L120 60 L200 120 L200 150 L40 150 Z" fill="none" stroke="#1d3a2e" stroke-width="3"/><rect x="80" y="110" width="24" height="24" fill="#1d3a2e"/><rect x="140" y="100" width="18" height="30" fill="none" stroke="#1d3a2e" stroke-width="2"/></svg>
+          </div>
+          <h3>Hearth House, Trøndelag</h3>
+          <p>Compact timber house for a family of four on a windy lakeshore. Cross-laminated timber and reclaimed slate.</p>
+          <p class="meta">Private home · 2023 · 145 m²</p>
+        </article>
+
+        <article class="card project">
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 400 180" role="img" aria-label="Abstract elevation of a museum"><rect width="400" height="180" fill="#e8e6e1"/><rect x="40" y="70" width="120" height="70" fill="none" stroke="#1d3a2e" stroke-width="3"/><rect x="180" y="50" width="160" height="90" fill="none" stroke="#1d3a2e" stroke-width="3"/><line x1="40" y1="95" x2="340" y2="95" stroke="#1d3a2e" stroke-width="1.5" stroke-dasharray="6 6"/></svg>
+          </div>
+          <h3>Northlight Museum Annex, Ullapool</h3>
+          <p>Small extension to a coastal heritage centre. Limewashed stone, daylight modelling for sensitive collections.</p>
+          <p class="meta">Cultural institution · 2022 · 210 m²</p>
+        </article>
+
+        <article class="card project">
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 400 180" role="img" aria-label="Abstract elevation of a school"><rect width="400" height="180" fill="#e8e6e1"/><path d="M40 130 L100 50 L160 130 Z" fill="none" stroke="#1d3a2e" stroke-width="3"/><rect x="170" y="70" width="170" height="60" fill="none" stroke="#1d3a2e" stroke-width="3"/><rect x="190" y="90" width="24" height="24" fill="#1d3a2e"/><rect x="230" y="90" width="24" height="24" fill="#1d3a2e"/></svg>
+          </div>
+          <h3>Glenhaven Primary — Learning Wing, Skye</h3>
+          <p>Two classrooms and a library around a sheltered courtyard garden. Natural ventilation and acoustic timber ceilings.</p>
+          <p class="meta">School building · 2024 · 380 m²</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="studio" aria-labelledby="studio-heading">
+    <div class="wrap">
+      <p class="kicker">Studio</p>
+      <h2 id="studio-heading">Nine architects who draw, build models and visit sites in winter</h2>
+      <div class="about-grid" style="margin-top:16px">
+        <div class="card">
+          <h3 style="margin-top:0">How we work</h3>
+          <p style="margin-top:6px">We begin with careful listening — how you live, teach or gather. We visit often, draw by hand, test in models at 1:20, and stay close through construction. Every project has a partner in charge and a day-to-day architect.</p>
+          <p>We design for private homeowners and for cultural institutions — museums, galleries and schools — where budgets are tight and buildings must work hard for decades.</p>
+          <p class="small">Studios: Grünerløkka, Oslo and Merkinch, Inverness. Site visits throughout Norway and Scotland. We speak Norwegian, English and Scots Gaelic.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">What we’re good at</h3>
+          <ul>
+            <li>Houses that are warm without waste — timber, stone, careful orientation</li>
+            <li>Small museums that respect existing fabric and light</li>
+            <li>School buildings loved by children, teachers and caretakers</li>
+            <li>Planning, listed-building consents and low-energy detailing</li>
+          </ul>
+          <p class="small">Fees are fixed by stage. We explain every step before we begin. No hidden extras.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="awards" aria-labelledby="awards-heading">
+    <div class="wrap">
+      <p class="kicker">Recognition</p>
+      <h2 id="awards-heading">Two national awards</h2>
+      <ul class="award-list">
+        <li><strong>Norwegian Architecture Award 2021</strong> — Hearth House, Trøndelag. Jury citation: “An exemplary low-energy home showing how a modest house can strengthen landscape and community.”</li>
+        <li><strong>Scottish Civic Trust Award 2023</strong> — Northlight Museum Annex. Jury citation: “A sensitive, deft intervention that gives an existing cultural institution new life.”</li>
+      </ul>
+      <p class="small">We don’t enter many awards. Our clients’ quiet satisfaction matters more.</p>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-heading">
+    <div class="wrap">
+      <p class="kicker">Contact</p>
+      <h2 id="contact-heading">Tell us about your project</h2>
+      <p class="small" style="max-width:65ch; margin-top:6px">We read every message ourselves. Whether you’re a homeowner or a cultural institution, we’d love to hear what you’re hoping to make. We reply within two working days.</p>
+
+      <div class="contact-wrap" style="margin-top:18px">
+        <div class="card">
+          <form id="contactForm" novalidate aria-describedby="formHelp">
+            <p id="formHelp" class="small" style="margin:0">Fields marked with <span aria-hidden="true">*</span> are required. Your message stays on your device until you press Send — we don’t auto-save.</p>
+
+            <div class="field">
+              <label for="name">Your name <span aria-hidden="true">*</span></label>
+              <input id="name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="nameError" placeholder="Ada Lindqvist">
+              <span id="nameError" class="error" role="alert" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="email">Email <span aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" inputmode="email" aria-describedby="emailError emailHint" placeholder="ada@example.com">
+              <span id="emailHint" class="hint">We’ll only use it to reply.</span>
+              <span id="emailError" class="error" role="alert" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="type">Project type</label>
+              <select id="type" name="type" aria-describedby="typeHint">
+                <option value="">Please select — optional</option>
+                <option value="house">House / private home</option>
+                <option value="museum">Small museum / cultural building</option>
+                <option value="school">School building</option>
+                <option value="other">Other</option>
+              </select>
+              <span id="typeHint" class="hint">Houses, small museums and school buildings are our focus, but we’re happy to advise.</span>
+            </div>
+
+            <div class="field">
+              <label for="message">Your project <span aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" required maxlength="5000" aria-describedby="messageError messageHint" placeholder="Where is the site? What’s the hope for the building? Rough timeline and budget, if known?"></textarea>
+              <span id="messageHint" class="hint"><span id="count">0</span> / 5000 characters</span>
+              <span id="messageError" class="error" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- Honeypot for bots - hidden from assistive tech -->
+            <div aria-hidden="true" style="position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;">
+              <label for="website">Website</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="btn" id="submitBtn">Send message</button>
+              <span class="small" id="formNote" role="status" aria-live="polite"></span>
+            </div>
+
+            <div id="successBox" class="status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+            <div id="errorBox" class="status error-status" role="alert" aria-live="assertive" tabindex="-1" hidden></div>
+          </form>
+        </div>
+
+        <aside class="card" aria-labelledby="visit">
+          <h3 id="visit" style="margin-top:0">Other ways to reach us</h3>
+          <p style="margin:6px 0 0"><strong>Oslo</strong><br>Markveien 34, 0554 Oslo<br><a href="mailto:hello@lindqvistfield.example">hello@lindqvistfield.example</a></p>
+          <p><strong>Inverness</strong><br>Glenurquhart Road, IV3 5PB<br><a href="tel:+4712345678">+47 12 34 56 78</a> (Oslo) · <a href="tel:+441463123456">+44 1463 123456</a> (Inverness)</p>
+          <p class="small">We meet in person, by video, or on site. If you prefer phone, call Tuesday–Thursday 10–15. If you need accessibility adjustments for meetings, tell us in your message — we’ll make it work.</p>
+          <hr style="border:none; border-top:1px solid var(--line); margin:16px 0">
+          <p class="small" style="margin:0"><strong>Privacy:</strong> This is a demo contact form — messages are not sent over the network. No data leaves your device. In production we store enquiries securely and never share them. Read a plain-English privacy note on request.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer role="contentinfo">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <strong>Lindqvist Field</strong>
+        <p class="small" style="margin:6px 0 0">Architecture studio of nine. Houses, small museums and school buildings in Norway and Scotland for private homeowners and cultural institutions.</p>
+        <p class="small">© 2026 Lindqvist Field AS. Org. no. 123 456 789.</p>
+      </div>
+      <div>
+        <p class="small" style="margin:0"><strong>Office hours</strong><br>Mon–Fri 09:00–16:00 CET / GMT<br>By appointment only.</p>
+      </div>
+      <div>
+        <p class="small" style="margin:0"><strong>Accessibility</strong><br>We aim for WCAG 2.2 AA. Text is resizable to 200%, works with keyboard and screen readers, and this page uses no moving content. If you find a barrier, email us — we’ll fix it promptly.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const form = document.getElementById('contactForm');
+  const nameEl = document.getElementById('name');
+  const emailEl = document.getElementById('email');
+  const typeEl = document.getElementById('type');
+  const messageEl = document.getElementById('message');
+  const countEl = document.getElementById('count');
+  const submitBtn = document.getElementById('submitBtn');
+  const successBox = document.getElementById('successBox');
+  const errorBox = document.getElementById('errorBox');
+  const websiteEl = document.getElementById('website');
+  const nameError = document.getElementById('nameError');
+  const emailError = document.getElementById('emailError');
+  const messageError = document.getElementById('messageError');
+  const formNote = document.getElementById('formNote');
+
+  function updateCount(){
+    // handles unicode correctly and truncates safely if over limit (pasted)
+    let v = messageEl.value;
+    if(v.length > 5000){
+      messageEl.value = v.slice(0,5000);
+      v = messageEl.value;
+    }
+    countEl.textContent = String(v.length);
+  }
+  messageEl.addEventListener('input', updateCount);
+  updateCount();
+
+  function setError(input, errorEl, msg){
+    errorEl.textContent = msg || '';
+    if(msg){
+      input.setAttribute('aria-invalid','true');
+    } else {
+      input.removeAttribute('aria-invalid');
+    }
+  }
+  function clearStatus(){
+    successBox.hidden = true;
+    successBox.classList.remove('visible');
+    successBox.textContent='';
+    errorBox.hidden = true;
+    errorBox.classList.remove('visible');
+    errorBox.textContent='';
+    formNote.textContent='';
+  }
+
+  function isValidEmail(s){
+    // Practical, not RFC-perfect; allows unicode domains? keep simple for accessibility.
+    // Must have one @, non-empty local and domain, domain with dot, no spaces.
+    if(!s) return false;
+    if(s.length > 254) return false;
+    if(s.includes(' ')) return false;
+    const parts = s.split('@');
+    if(parts.length !== 2) return false;
+    const [local, domain] = parts;
+    if(!local || !domain) return false;
+    if(local.length > 64) return false;
+    if(domain.length > 253) return false;
+    if(domain.indexOf('.') === -1) return false;
+    if(domain.startsWith('.') || domain.endsWith('.')) return false;
+    if(domain.includes('..') || local.includes('..')) return false;
+    // allow common characters
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(s);
+  }
+
+  function escapeHtml(str){
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  function validate(showAll){
+    let ok = true;
+    let firstInvalid = null;
+    clearStatus();
+
+    // Honeypot: silently ignore bot
+    if(websiteEl.value.trim() !== ''){
+      // pretend success to not tip off bot
+      return {ok:false, bot:true};
+    }
+
+    const name = nameEl.value.trim().replace(/\s+/g,' ');
+    const email = emailEl.value.trim();
+    const message = messageEl.value.trim();
+
+    // Name: required, min 2 chars, max 100, letters etc.
+    if(!name){
+      setError(nameEl, nameError, 'Please enter your name.');
+      ok = false; firstInvalid = firstInvalid || nameEl;
+    } else if(name.length < 2){
+      setError(nameEl, nameError, 'Name is too short — at least 2 characters.');
+      ok = false; firstInvalid = firstInvalid || nameEl;
+    } else if(name.length > 100){
+      setError(nameEl, nameError, 'Name is too long — maximum 100 characters.');
+      ok = false; firstInvalid = firstInvalid || nameEl;
+    } else {
+      setError(nameEl, nameError, '');
+    }
+
+    // Email
+    if(!email){
+      setError(emailEl, emailError, 'Please enter your email address.');
+      ok = false; firstInvalid = firstInvalid || emailEl;
+    } else if(!isValidEmail(email)){
+      setError(emailEl, emailError, 'That email doesn’t look right. Example: name@example.com');
+      ok = false; firstInvalid = firstInvalid || emailEl;
+    } else {
+      setError(emailEl, emailError, '');
+    }
+
+    // Message
+    if(!message){
+      setError(messageEl, messageError, 'Please tell us a little about your project.');
+      ok = false; firstInvalid = firstInvalid || messageEl;
+    } else if(message.length < 10){
+      setError(messageEl, messageError, 'Please add a bit more detail — at least 10 characters.');
+      ok = false; firstInvalid = firstInvalid || messageEl;
+    } else if(message.length > 5000){
+      setError(messageEl, messageError, 'Message is too long — maximum 5000 characters.');
+      ok = false; firstInvalid = firstInvalid || messageEl;
+    } else {
+      setError(messageEl, messageError, '');
+    }
+
+    // live feedback: only focus if showAll
+    if(!ok && showAll && firstInvalid){
+      firstInvalid.focus();
+    }
+    return {ok, firstInvalid, values:{name,email,message, type: typeEl.value}};
+  }
+
+  // Validate on blur for helpful feedback, but don't overwhelm
+  nameEl.addEventListener('blur', function(){ validate(false); });
+  emailEl.addEventListener('blur', function(){ validate(false); });
+  messageEl.addEventListener('blur', function(){ validate(false); });
+
+  // Clear errors on input
+  [nameEl, emailEl, messageEl].forEach(function(el){
+    el.addEventListener('input', function(){
+      if(el.getAttribute('aria-invalid')==='true'){
+        // re-validate just this field softly
+        validate(false);
+      }
+      clearStatus();
+    });
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const result = validate(true);
+    if(result.bot){
+      successBox.hidden = false;
+      successBox.classList.add('visible');
+      successBox.textContent = 'Thank you — your message has been received.';
+      successBox.focus();
+      form.reset();
+      updateCount();
+      return;
+    }
+    if(!result.ok){
+      errorBox.hidden = false;
+      errorBox.classList.add('visible');
+      errorBox.textContent = 'Please fix the highlighted fields and try again.';
+      errorBox.focus();
+      return;
+    }
+
+    // Success - no network request, store locally optionally
+    const v = result.values;
+    const typeLabel = typeEl.options[typeEl.selectedIndex].text;
+
+    // Disable to prevent double submit
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sent ✓';
+    formNote.textContent = 'Message prepared — no network request was made (demo).';
+
+    const safeName = escapeHtml(v.name);
+    const safeType = escapeHtml(v.type ? typeLabel : 'Not specified');
+    const safeEmail = escapeHtml(v.email);
+    const safeMsg = escapeHtml(v.message).replace(/\n/g,'<br>');
+
+    successBox.hidden = false;
+    successBox.classList.add('visible');
+    successBox.innerHTML = '<strong>Thank you, ' + safeName + ' — we’ve got your message.</strong><br>' +
+      '<span class="small">In this demo the message doesn’t leave your device. If this were live, we’d email you at ' + safeEmail + ' within two working days.</span><br>' +
+      '<div style="margin-top:12px; text-align:left; background:white; border:1px solid var(--line); border-radius:10px; padding:12px">' +
+      '<div><strong>Project type:</strong> ' + safeType + '</div>' +
+      '<div style="margin-top:6px"><strong>Your message:</strong><br>' + safeMsg + '</div></div>' +
+      '<p class="small" style="margin:10px 0 0">You can send another message below — the form has been cleared.</p>';
+
+    successBox.focus({preventScroll:false});
+
+    try{
+      // Optional local persistence for user convenience, wrapped in try/catch for private mode / storage disabled edge case
+      const payload = {name: v.name, email: v.email, type: v.type, message: v.message, at: new Date().toISOString()};
+      const existing = JSON.parse(localStorage.getItem('lf_messages') || '[]');
+      if(Array.isArray(existing)){
+        existing.push(payload);
+        // cap at 20 to avoid quota issues
+        while(existing.length > 20) existing.shift();
+        localStorage.setItem('lf_messages', JSON.stringify(existing));
+      }
+    } catch(err){ /* ignore storage errors - form still works */ }
+
+    form.reset();
+    updateCount();
+    // clear aria-invalid
+    [nameEl,emailEl,messageEl].forEach(function(el){ el.removeAttribute('aria-invalid'); });
+    [nameError,emailError,messageError].forEach(function(el){ el.textContent=''; });
+
+    // re-enable after short delay
+    setTimeout(function(){
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send message';
+    }, 1800);
+  });
+
+  // Edge case: handle Enter on select not submitting unexpectedly handled by browser
+  // Edge case: ensure form works without JS? With JS disabled, form will try to submit and reload - prevent via novalidate only when JS active - acceptable.
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vectorgrid: the time-series database for infrastructure teams</title>
+<meta name="description" content="Vectorgrid is a time-series database for infra teams. Millions of metrics per second in, millisecond queries out. Request a demo.">
+<style>
+  :root {
+    --bg: #0a0d10;
+    --panel: #10151a;
+    --panel-2: #151b21;
+    --line: #212a33;
+    --line-soft: #182028;
+    --text: #e7edf2;
+    --muted: #93a1ae;
+    --accent: #b4f04e;
+    --accent-ink: #10180a;
+    --cyan: #56c8f2;
+    --amber: #f5b84a;
+    --danger: #ff8a7a;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --wrap: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 16px; top: 16px; background: var(--accent); color: var(--accent-ink); padding: 8px 12px; z-index: 100; border-radius: 6px; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(10, 13, 16, .86);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 650; letter-spacing: -.01em; font-size: 18px; }
+  .brand svg { display: block; }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 14.5px; }
+  .nav-links a:hover { color: var(--text); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--accent); color: var(--accent-ink);
+    font: 600 15px/1 var(--sans);
+    padding: 13px 20px; border-radius: 8px; border: 1px solid var(--accent);
+    text-decoration: none; cursor: pointer;
+    transition: transform .12s ease, filter .12s ease;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:active { transform: translateY(1px); }
+  .btn.small { padding: 10px 14px; font-size: 14px; }
+  .btn.ghost { background: transparent; color: var(--text); border-color: var(--line); }
+  .btn.ghost:hover { border-color: var(--muted); filter: none; }
+  .btn[disabled] { opacity: .6; cursor: progress; }
+
+  /* Hero */
+  .hero {
+    position: relative; overflow: hidden;
+    border-bottom: 1px solid var(--line-soft);
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: center top;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 80% 70% at 30% 20%, transparent 0%, var(--bg) 85%);
+  }
+  .hero .wrap {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px;
+    align-items: center; padding-top: 88px; padding-bottom: 88px;
+  }
+  .eyebrow {
+    font: 500 12.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 20px;
+  }
+  h1 {
+    font-size: clamp(38px, 5.2vw, 62px); line-height: 1.04; letter-spacing: -.035em;
+    margin: 0 0 22px; font-weight: 680; text-wrap: balance;
+  }
+  h1 span { color: var(--muted); }
+  .lede { font-size: 18.5px; color: var(--muted); max-width: 33em; margin: 0 0 32px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .cta-note { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+
+  /* Live panel */
+  .live {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    overflow: hidden; box-shadow: 0 30px 80px -30px rgba(0,0,0,.8);
+  }
+  .live-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 12px 16px; border-bottom: 1px solid var(--line);
+    font: 12.5px/1 var(--mono); color: var(--muted);
+  }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 8px; box-shadow: 0 0 0 0 rgba(180,240,78,.6); animation: pulse 2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 7px rgba(180,240,78,0); } 100% { box-shadow: 0 0 0 0 rgba(180,240,78,0); } }
+  .live canvas { display: block; width: 100%; height: 230px; }
+  .live-foot { display: grid; grid-template-columns: 1.5fr 1fr; border-top: 1px solid var(--line); }
+  .live-foot > div { padding: 16px; }
+  .live-foot > div + div { border-left: 1px solid var(--line); }
+  .k { font: 11.5px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .v { font: 600 24px/1.1 var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -.02em; white-space: nowrap; }
+  .v small { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 4px; }
+  .sim { padding: 9px 16px; border-top: 1px solid var(--line); font: 11.5px/1.4 var(--mono); color: var(--muted); }
+
+  /* Sections */
+  section { padding: 96px 0; border-bottom: 1px solid var(--line-soft); }
+  h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.12; letter-spacing: -.028em; margin: 0 0 16px; font-weight: 660; text-wrap: balance; }
+  .section-lede { color: var(--muted); font-size: 17.5px; max-width: 38em; margin: 0 0 48px; }
+
+  .grid4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .card { background: var(--panel); padding: 32px; }
+  .card .num { font: 12.5px/1 var(--mono); color: var(--accent); margin-bottom: 18px; }
+  .card h3 { margin: 0 0 10px; font-size: 20px; letter-spacing: -.015em; font-weight: 620; }
+  .card p { margin: 0; color: var(--muted); }
+
+  /* Query */
+  .split { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 56px; align-items: start; }
+  .checks { list-style: none; padding: 0; margin: 28px 0 0; }
+  .checks li { position: relative; padding: 14px 0 14px 30px; border-top: 1px solid var(--line-soft); color: var(--muted); }
+  .checks li strong { color: var(--text); font-weight: 600; }
+  .checks li::before { content: ""; position: absolute; left: 4px; top: 22px; width: 10px; height: 10px; border: 2px solid var(--accent); border-radius: 2px; }
+  .term { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-family: var(--mono); font-size: 13.5px; }
+  .term-head { padding: 11px 16px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12.5px; display: flex; justify-content: space-between; gap: 12px; }
+  .term pre { margin: 0; padding: 20px 16px; overflow-x: auto; line-height: 1.7; color: var(--text); }
+  .kw { color: var(--cyan); } .fn { color: var(--amber); } .str { color: var(--accent); } .cm { color: #66737f; }
+  .res { border-top: 1px solid var(--line); overflow-x: auto; }
+  .res table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .res th, .res td { text-align: left; padding: 9px 16px; white-space: nowrap; }
+  .res th { color: var(--muted); font-weight: 400; font-size: 12px; border-bottom: 1px solid var(--line-soft); }
+  .res td:last-child, .res th:last-child { text-align: right; }
+  .res tr + tr td { border-top: 1px solid var(--line-soft); }
+  .term-foot { border-top: 1px solid var(--line); padding: 11px 16px; font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .term-foot b { color: var(--accent); font-weight: 500; }
+
+  /* Pipeline */
+  .pipe { display: grid; grid-template-columns: 1fr auto 1.1fr auto 1fr; gap: 20px; align-items: stretch; }
+  .pipe-col { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+  .pipe-col.core { border-color: var(--accent); background: linear-gradient(180deg, rgba(180,240,78,.07), var(--panel) 60%); }
+  .pipe-col h3 { margin: 0 0 14px; font: 500 12.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .pipe-col.core h3 { color: var(--accent); }
+  .pipe-col ul { list-style: none; margin: 0; padding: 0; }
+  .pipe-col li { padding: 9px 0; border-top: 1px solid var(--line-soft); font-size: 15px; }
+  .arrow { align-self: center; color: var(--muted); font: 20px/1 var(--mono); }
+
+  /* Demo form */
+  #demo { background: linear-gradient(180deg, var(--bg), #0c1114); }
+  .demo-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 64px; align-items: start; }
+  .steps { list-style: none; counter-reset: s; padding: 0; margin: 32px 0 0; }
+  .steps li { counter-increment: s; position: relative; padding: 0 0 22px 44px; color: var(--muted); }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; font: 12.5px/1 var(--mono); color: var(--accent); }
+  .steps strong { display: block; color: var(--text); font-weight: 600; }
+  form, .done { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 32px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field { margin-bottom: 18px; min-width: 0; }
+  label { display: block; font-size: 14px; font-weight: 550; margin-bottom: 7px; }
+  label .opt { color: var(--muted); font-weight: 400; }
+  input, select, textarea {
+    width: 100%; background: var(--bg); color: var(--text);
+    border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px 13px; font: 15.5px/1.4 var(--sans);
+  }
+  select { appearance: none; -webkit-appearance: none; padding-right: 36px;
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 19px) 50%, calc(100% - 14px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+  textarea { resize: vertical; min-height: 92px; }
+  input::placeholder, textarea::placeholder { color: #5d6a76; }
+  input:hover, select:hover, textarea:hover { border-color: #33404c; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(180,240,78,.18); }
+  [aria-invalid="true"] { border-color: var(--danger); }
+  .err { color: var(--danger); font-size: 13.5px; margin-top: 6px; min-height: 0; }
+  .err:empty { display: none; }
+  form .btn { width: 100%; padding: 15px 20px; font-size: 16px; }
+  .fine { font-size: 13.5px; color: var(--muted); margin: 14px 0 0; text-align: center; }
+  .form-err { color: var(--danger); font-size: 14px; margin: 0 0 14px; }
+  .form-err:empty { display: none; }
+  .done h3 { margin: 0 0 10px; font-size: 24px; letter-spacing: -.02em; }
+  .done p { color: var(--muted); margin: 0 0 12px; }
+  .done .tick { width: 44px; height: 44px; border-radius: 50%; background: rgba(180,240,78,.12); border: 1px solid var(--accent); display: grid; place-items: center; margin-bottom: 20px; }
+  .done strong { color: var(--text); }
+
+  footer { padding: 40px 0; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+
+  @media (max-width: 900px) {
+    .hero .wrap, .split, .demo-grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+    .hero .wrap { padding-top: 56px; padding-bottom: 64px; }
+    section { padding: 68px 0; }
+    .pipe { grid-template-columns: 1fr; }
+    .arrow { transform: rotate(90deg); justify-self: center; }
+    .nav-links a:not(.btn) { display: none; }
+  }
+  @media (max-width: 620px) {
+    .grid4, .row { grid-template-columns: 1fr; }
+    .row { gap: 0; }
+    .card, form, .done { padding: 24px; }
+    .v { font-size: 20px; }
+    .wrap { padding: 0 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .dot { animation: none; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Vectorgrid home">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <g fill="#33404c">
+          <rect x="1" y="1" width="4" height="4" rx="1"/><rect x="11" y="1" width="4" height="4" rx="1"/>
+          <rect x="1" y="11" width="4" height="4" rx="1"/><rect x="21" y="11" width="4" height="4" rx="1"/>
+          <rect x="11" y="21" width="4" height="4" rx="1"/><rect x="21" y="21" width="4" height="4" rx="1"/>
+        </g>
+        <path d="M3 23 L13 13 L23 3" stroke="#b4f04e" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <g fill="#b4f04e">
+          <rect x="1" y="21" width="4" height="4" rx="1"/><rect x="11" y="11" width="4" height="4" rx="1"/><rect x="21" y="1" width="4" height="4" rx="1"/>
+        </g>
+      </svg>
+      Vectorgrid
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#why">Why Vectorgrid</a>
+      <a href="#query">Querying</a>
+      <a href="#stack">Your stack</a>
+      <a class="btn small" href="#demo">Request a demo</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Time-series database for infrastructure teams</p>
+        <h1>Millions of metrics a second in. <span>Answers in milliseconds.</span></h1>
+        <p class="lede">Vectorgrid stores every point your fleet emits at full resolution, and stays fast on the dashboard everyone opens at once during an incident.</p>
+        <div class="cta-row">
+          <a class="btn" href="#demo">Request a demo</a>
+          <a class="btn ghost" href="#query">See a query</a>
+        </div>
+        <p class="cta-note">A 30-minute session with an engineer, built around your own workload.</p>
+      </div>
+
+      <div class="live" role="img" aria-label="Animated illustration of metrics streaming into Vectorgrid, with a counter of points written since the page loaded.">
+        <div class="live-head">
+          <span><span class="dot"></span>ingest · cluster-wide</span>
+          <span>last 60s</span>
+        </div>
+        <canvas id="chart" height="230"></canvas>
+        <div class="live-foot">
+          <div>
+            <div class="k">Points written since you arrived</div>
+            <div class="v" id="counter">0</div>
+          </div>
+          <div>
+            <div class="k">Rate</div>
+            <div class="v">3.0M<small>pts/s</small></div>
+          </div>
+        </div>
+        <div class="sim">Simulated in your browser at 3,000,000 points per second.</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="why">
+    <div class="wrap">
+      <h2>Built for the two moments that matter</h2>
+      <p class="section-lede">The steady state, when ingest never lets up. And the incident, when every engineer on call runs the same expensive query at the same time.</p>
+      <div class="grid4">
+        <div class="card">
+          <div class="num">01 / ingest</div>
+          <h3>Write paths that keep up</h3>
+          <p>Sustained ingest of millions of points per second. When a deploy doubles your series count, writes keep landing instead of queueing behind compaction.</p>
+        </div>
+        <div class="card">
+          <div class="num">02 / query</div>
+          <h3>Millisecond reads, old data included</h3>
+          <p>Columnar storage and vectorized execution return aggregations over billions of points fast enough to explore interactively, not just to render a saved panel.</p>
+        </div>
+        <div class="card">
+          <div class="num">03 / cardinality</div>
+          <h3>Label by pod, not by hope</h3>
+          <p>Keep per-pod, per-container and per-tenant labels. High-cardinality series are a normal workload here, not something to drop at the collector.</p>
+        </div>
+        <div class="card">
+          <div class="num">04 / retention</div>
+          <h3>Keep the detail, control the cost</h3>
+          <p>Set retention and rollups per metric. Raw resolution for the weeks you debug in, compact aggregates for the years you plan capacity with.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="query">
+    <div class="wrap split">
+      <div>
+        <h2>Ask the question you actually have</h2>
+        <p class="section-lede" style="margin-bottom:0">Slice by any label, over any window, without pre-aggregating first. If you can write it, you can run it during the incident rather than after.</p>
+        <ul class="checks">
+          <li><strong>SQL and PromQL.</strong> Use the language your dashboards and alerts already speak.</li>
+          <li><strong>Percentiles over raw points.</strong> No averaged-away tail latency.</li>
+          <li><strong>Ad hoc group-bys.</strong> Any label is a dimension, with no schema change needed.</li>
+        </ul>
+      </div>
+      <div class="term">
+        <div class="term-head"><span>vectorgrid › query</span><span>SQL</span></div>
+<pre><code><span class="cm">-- Which services blew their p99 in the last 15 minutes?</span>
+<span class="kw">SELECT</span> service,
+       <span class="fn">quantile</span>(0.99, duration_ms) <span class="kw">AS</span> p99_ms
+<span class="kw">FROM</span>   http_requests
+<span class="kw">WHERE</span>  region = <span class="str">'us-east-1'</span>
+  <span class="kw">AND</span>  time &gt; <span class="fn">now</span>() - <span class="kw">INTERVAL</span> <span class="str">'15 minutes'</span>
+<span class="kw">GROUP BY</span> service
+<span class="kw">ORDER BY</span> p99_ms <span class="kw">DESC</span>
+<span class="kw">LIMIT</span>  4;</code></pre>
+        <div class="res">
+          <table>
+            <thead><tr><th>service</th><th>p99_ms</th></tr></thead>
+            <tbody>
+              <tr><td>checkout-api</td><td>812.4</td></tr>
+              <tr><td>inventory</td><td>301.9</td></tr>
+              <tr><td>auth-gateway</td><td>96.2</td></tr>
+              <tr><td>search</td><td>71.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="term-foot"><span>4 rows · <b>3.8 ms</b></span><span>Example output</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="wrap">
+      <h2>Drops into the stack you already run</h2>
+      <p class="section-lede">Point your existing collectors at Vectorgrid and keep your dashboards. No agent rewrite, no re-instrumenting services.</p>
+      <div class="pipe">
+        <div class="pipe-col">
+          <h3>Write from</h3>
+          <ul>
+            <li>Prometheus remote write</li>
+            <li>OpenTelemetry (OTLP)</li>
+            <li>HTTP line protocol</li>
+          </ul>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="pipe-col core">
+          <h3>Vectorgrid</h3>
+          <ul>
+            <li>Full-resolution storage</li>
+            <li>Per-metric retention and rollups</li>
+            <li>Millisecond query engine</li>
+          </ul>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="pipe-col">
+          <h3>Read from</h3>
+          <ul>
+            <li>Grafana</li>
+            <li>Alerting rules</li>
+            <li>SQL and PromQL APIs</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="wrap demo-grid">
+      <div>
+        <h2>See it on a workload shaped like yours</h2>
+        <p class="section-lede" style="margin-bottom:0">Tell us roughly what you ingest. We'll show Vectorgrid handling that volume and cardinality, and you can ask the engineer anything.</p>
+        <ol class="steps">
+          <li><strong>You send the form</strong>It takes about a minute.</li>
+          <li><strong>We reply within one business day</strong>An engineer writes back to find a time.</li>
+          <li><strong>30 minutes, live</strong>Ingest, queries and failure behaviour at your scale.</li>
+        </ol>
+      </div>
+
+      <div id="form-slot">
+        <form id="demo-form" novalidate>
+          <div class="row">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err">
+              <div class="err" id="name-err" role="alert"></div>
+            </div>
+            <div class="field">
+              <label for="email">Work email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err" placeholder="you@company.com">
+              <div class="err" id="email-err" role="alert"></div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="company">Company</label>
+              <input id="company" name="company" type="text" autocomplete="organization" required aria-describedby="company-err">
+              <div class="err" id="company-err" role="alert"></div>
+            </div>
+            <div class="field">
+              <label for="volume">Ingest volume <span class="opt">(optional)</span></label>
+              <select id="volume" name="volume">
+                <option value="">Not sure yet</option>
+                <option>Under 100k points/s</option>
+                <option>100k to 1M points/s</option>
+                <option>1M to 10M points/s</option>
+                <option>Over 10M points/s</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="notes">What should we show you? <span class="opt">(optional)</span></label>
+            <textarea id="notes" name="notes" placeholder="Current setup, what's hurting, anything you want covered"></textarea>
+          </div>
+          <p class="form-err" id="form-err" role="alert"></p>
+          <button class="btn" type="submit">Request a demo</button>
+          <p class="fine">We'll only use your details to arrange the demo.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Vectorgrid</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  // Set this to your form-handling URL. While it is empty, submissions are
+  // validated and confirmed in the browser but not sent anywhere.
+  var DEMO_ENDPOINT = '';
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---------- Hero counter + chart ---------- */
+  var RATE = 3000000;
+  var counterEl = document.getElementById('counter');
+  var canvas = document.getElementById('chart');
+  var ctx = canvas.getContext('2d');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var start = performance.now();
+  var N = 90;
+  var series = [
+    { color: '#b4f04e', base: .62, amp: .10, v: [], w: 2 },
+    { color: '#56c8f2', base: .42, amp: .08, v: [], w: 1.5 },
+    { color: '#f5b84a', base: .24, amp: .06, v: [], w: 1.5 }
+  ];
+  series.forEach(function (s, i) {
+    var x = s.base;
+    for (var k = 0; k < N; k++) { x = step(s, x, k + i * 40); s.v.push(x); }
+  });
+  var tick = N;
+
+  function step(s, prev, t) {
+    var target = s.base + Math.sin(t / 9) * s.amp * .6;
+    var next = prev + (target - prev) * .25 + (Math.random() - .5) * s.amp * .7;
+    return Math.max(.06, Math.min(.94, next));
+  }
+
+  var W = 0, H = 0;
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw(0);
+  }
+
+  function draw(frac) {
+    ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = '#182028'; ctx.lineWidth = 1;
+    var gx = W / 8, off = (tick + frac) * (W / (N - 2)) % gx;
+    ctx.beginPath();
+    for (var x = W - off; x > 0; x -= gx) { ctx.moveTo(Math.round(x) + .5, 0); ctx.lineTo(Math.round(x) + .5, H); }
+    for (var y = H / 4; y < H; y += H / 4) { ctx.moveTo(0, Math.round(y) + .5); ctx.lineTo(W, Math.round(y) + .5); }
+    ctx.stroke();
+
+    var dx = W / (N - 2);
+    series.forEach(function (s, idx) {
+      ctx.beginPath();
+      for (var i = 0; i < s.v.length; i++) {
+        var px = (i - frac) * dx, py = H - s.v[i] * H;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = s.color; ctx.lineWidth = s.w; ctx.lineJoin = 'round';
+      ctx.stroke();
+      if (idx === 0) {
+        ctx.lineTo(W + dx, H); ctx.lineTo(-dx, H); ctx.closePath();
+        var g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, 'rgba(180,240,78,.16)'); g.addColorStop(1, 'rgba(180,240,78,0)');
+        ctx.fillStyle = g; ctx.fill();
+      }
+    });
+  }
+
+  var fmt = new Intl.NumberFormat('en-US');
+  function updateCounter(now) {
+    counterEl.textContent = fmt.format(Math.floor((now - start) / 1000 * RATE));
+  }
+
+  var STEP_MS = 650, lastStep = performance.now(), visible = true, raf = null;
+  function frame(now) {
+    raf = null;
+    if (!visible || document.hidden) return;
+    var frac = (now - lastStep) / STEP_MS;
+    while (frac >= 1) {
+      tick++;
+      series.forEach(function (s) { s.v.push(step(s, s.v[s.v.length - 1], tick)); s.v.shift(); });
+      lastStep += STEP_MS; frac -= 1;
+      if (frac > 5) { lastStep = now; frac = 0; }
+    }
+    draw(frac);
+    updateCounter(now);
+    raf = requestAnimationFrame(frame);
+  }
+  function kick() { if (!raf && !reduced) { lastStep = performance.now(); raf = requestAnimationFrame(frame); } }
+
+  window.addEventListener('resize', resize);
+  resize();
+  if (reduced) {
+    updateCounter(performance.now());
+    setInterval(function () { if (!document.hidden) updateCounter(performance.now()); }, 1000);
+  } else {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) kick(); }).observe(canvas);
+    }
+    document.addEventListener('visibilitychange', kick);
+    kick();
+  }
+
+  /* ---------- Demo form ---------- */
+  var form = document.getElementById('demo-form');
+  var formErr = document.getElementById('form-err');
+  var rules = {
+    name: function (v) { return v ? '' : 'Enter your name.'; },
+    email: function (v) {
+      if (!v) return 'Enter your work email.';
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'That email doesn’t look right. Check for typos.';
+    },
+    company: function (v) { return v ? '' : 'Enter your company.'; }
+  };
+
+  function check(id) {
+    var el = form.elements[id], msg = rules[id](el.value.trim());
+    document.getElementById(id + '-err').textContent = msg;
+    if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    return !msg;
+  }
+  Object.keys(rules).forEach(function (id) {
+    var el = form.elements[id];
+    el.addEventListener('blur', function () { if (el.value.trim() || el.hasAttribute('aria-invalid')) check(id); });
+    el.addEventListener('input', function () { if (el.hasAttribute('aria-invalid')) check(id); });
+  });
+
+  function send(data) {
+    if (!DEMO_ENDPOINT) return new Promise(function (r) { setTimeout(r, 400); });
+    return fetch(DEMO_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    formErr.textContent = '';
+    var firstBad = null;
+    Object.keys(rules).forEach(function (id) { if (!check(id) && !firstBad) firstBad = form.elements[id]; });
+    if (firstBad) { firstBad.focus(); return; }
+
+    var data = {};
+    ['name', 'email', 'company', 'volume', 'notes'].forEach(function (k) { data[k] = form.elements[k].value.trim(); });
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true; btn.textContent = 'Sending…';
+
+    send(data).then(function () {
+      var done = document.createElement('div');
+      done.className = 'done'; done.tabIndex = -1; done.setAttribute('role', 'status');
+      done.innerHTML =
+        '<div class="tick" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#b4f04e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
+        '<h3>Request received</h3>' +
+        '<p>Thanks, <strong class="n"></strong>. An engineer will write to <strong class="e"></strong> within one business day to set up a time.</p>' +
+        '<p>If there’s a dashboard or query that hurts today, bring it along.</p>';
+      done.querySelector('.n').textContent = data.name.split(/\s+/)[0];
+      done.querySelector('.e').textContent = data.email;
+      document.getElementById('form-slot').replaceChild(done, form);
+      done.focus();
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = 'Request a demo';
+      formErr.textContent = 'That didn’t go through. Your details are still here, so please try again.';
+    });
+  });
+})();
+</script>
+</body>
+</html>

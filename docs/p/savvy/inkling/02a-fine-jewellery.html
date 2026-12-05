@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Orée — Handmade Jewellery</title>
+<style>
+  :root {
+    --ink: #12100e;
+    --ivory: #f6f3ec;
+    --parchment: #ece8d6;
+    --gold: #a8976a;
+    --gold-deep: #8a7750;
+    --rose-dark: #2a1a14;
+    --terracotta: #a05a40;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    background-color: var(--ivory);
+    color: var(--ink);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* Skip link */
+  .skip-link {
+    position: absolute;
+    top: -3rem;
+    left: 1rem;
+    z-index: 10000;
+    background: var(--ink);
+    color: var(--ivory);
+    padding: 0.75rem 1rem;
+    text-decoration: none;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.875rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-radius: 0;
+  }
+  .skip-link:focus {
+    top: 1rem;
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  /* Focus indicator */
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--gold-deep);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 4px rgba(168,151,106,0.15);
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    background: rgba(246,243,236,0.92);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(18,16,14,0.06);
+  }
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    line-height: 1;
+  }
+  .logo span {
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--gold-deep);
+    margin-top: 0.15rem;
+    text-transform: uppercase;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  /* Navigation toggle */
+  .menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    color: var(--ink);
+  }
+  .menu-btn svg {
+    width: 28px;
+    height: 28px;
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-family: system-ui, -apple-system, sans-serif;
+    position: relative;
+    padding-bottom: 0.15rem;
+  }
+  nav a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 1px;
+    background: var(--gold-deep);
+    transition: width 0.3s ease;
+  }
+  nav a:hover::after,
+  nav a:focus-visible::after {
+    width: 100%;
+  }
+
+  /* Mobile menu overlay */
+  @media (max-width: 860px) {
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    nav {
+      position: fixed;
+      inset: 0 0 0 0;
+      background: rgba(18,16,14,0.97);
+      z-index: 850;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    nav.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    nav ul {
+      flex-direction: column;
+      gap: 3rem;
+    }
+    nav a {
+      color: var(--ivory);
+      font-size: 1.25rem;
+    }
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 6rem 1.5rem;
+    position: relative;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: 12%;
+    left: 50%;
+    width: 1px;
+    height: 22vh;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    opacity: 0.5;
+  }
+  .hero h1 {
+    font-size: clamp(3.2rem, 9vw, 7.5rem);
+    font-weight: 400;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    max-width: 14ch;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--rose-dark);
+  }
+  .hero-sub {
+    margin-top: 2.5rem;
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    max-width: 42ch;
+    color: var(--rose-dark);
+  }
+  .hero-sub strong {
+    color: var(--ink);
+    font-weight: 400;
+  }
+  .hero-cta {
+    margin-top: 3.5rem;
+  }
+  .btn-primary {
+    display: inline-block;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    padding: 1.1rem 2.8rem;
+    text-decoration: none;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+  .btn-primary:hover,
+  .btn-primary:focus-visible {
+    background: var(--ink);
+    color: var(--ivory);
+  }
+
+  /* Sections */
+  section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 8rem 1.5rem;
+  }
+  .section-label {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 1rem;
+  }
+  h2 {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+  }
+
+  /* Works */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 3rem 2rem;
+  }
+  .work-card {
+    background: #fff;
+    border: 1px solid rgba(18,16,14,0.04);
+    padding: 2rem;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  .work-card:hover {
+    box-shadow: 0 20px 40px rgba(18,16,14,0.05);
+    transform: translateY(-2px);
+  }
+  .work-art {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #f0ead8, #ece8d6);
+  }
+  .work-art svg {
+    width: 70%;
+    height: auto;
+    max-height: 160px;
+  }
+  .work-card h3 {
+    font-size: 1.15rem;
+    font-weight: 400;
+    margin-bottom: 0.25rem;
+  }
+  .work-card .meta {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 0.75rem;
+  }
+  .work-card p {
+    font-size: 0.95rem;
+    color: var(--rose-dark);
+  }
+
+  /* Process */
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 3rem;
+    margin-top: 3rem;
+  }
+  .process-step {
+    border-top: 1px solid var(--parchment);
+    padding-top: 1.5rem;
+  }
+  .process-step .num {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--gold-deep);
+    margin-bottom: 0.5rem;
+  }
+  .process-step h3 {
+    font-size: 1.15rem;
+    font-weight: 400;
+    margin-bottom: 0.75rem;
+  }
+  .process-step p {
+    font-size: 0.95rem;
+    color: var(--rose-dark);
+  }
+
+  /* Commission form */
+  .commission-wrapper {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .commission-wrapper form {
+    margin-top: 3rem;
+  }
+  .form-row {
+    margin-bottom: 2.25rem;
+  }
+  label {
+    display: block;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 0.5rem;
+  }
+  input, select, textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(18,16,14,0.15);
+    padding: 0.75rem 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1rem;
+    color: var(--ink);
+    transition: border-color 0.2s ease;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-bottom-color: var(--gold-deep);
+    outline: none;
+  }
+  textarea {
+    min-height: 8rem;
+    resize: vertical;
+  }
+  .error-msg {
+    display: block;
+    color: var(--terracotta);
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+    min-height: 1.2em;
+  }
+  input[aria-invalid="true"], textarea[aria-invalid="true"], select[aria-invalid="true"] {
+    border-bottom-color: var(--terracotta);
+  }
+  button[type="submit"] {
+    margin-top: 0.5rem;
+    border: none;
+    background: var(--ink);
+    color: var(--ivory);
+    padding: 1.1rem 2.8rem;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.25s ease;
+  }
+  button[type="submit"]:hover,
+  button[type="submit"]:focus-visible {
+    background: var(--rose-dark);
+  }
+
+  /* Status message */
+  #form-status {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    font-size: 0.95rem;
+    border-left: 2px solid transparent;
+  }
+  #form-status.success {
+    border-left-color: var(--gold-deep);
+    background: rgba(168,151,106,0.06);
+    color: var(--ink);
+  }
+  #form-status.error {
+    border-left-color: var(--terracotta);
+    background: rgba(160,90,64,0.06);
+    color: var(--terracotta);
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid rgba(18,16,14,0.06);
+    padding: 4rem 1.5rem 3rem;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2rem;
+    align-items: flex-start;
+  }
+  footer .logo {
+    font-size: 1.25rem;
+  }
+  footer p {
+    font-size: 0.85rem;
+    color: var(--rose-dark);
+  }
+  footer a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    text-decoration-color: var(--gold);
+  }
+
+  /* Responsive tweaks */
+  @media (max-width: 640px) {
+    .header-inner {
+      padding: 1rem 1.25rem;
+    }
+    section {
+      padding: 5rem 1.25rem;
+    }
+    .hero {
+      min-height: 80vh;
+      padding: 4rem 1.25rem;
+    }
+    .gallery {
+      gap: 2rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo" aria-label="Maison Orée home">
+        Maison Orée
+        <span>Atelier de joaillerie</span>
+      </a>
+
+      <button type="button" class="menu-btn" id="menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="main-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <nav id="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="#works">Works</a></li>
+          <li><a href="#atelier">Atelier</a></li>
+          <li><a href="#commission">Commission</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="hero" aria-label="Introduction">
+      <h1>Handmade in <em>Paris</em>, worn everywhere.</h1>
+      <p class="hero-sub">
+        Rings, necklaces and singular commissions shaped by hand in my atelier. Each piece is a private conversation in gold and stone — priced between <strong>2,000 €</strong> and <strong>40,000 €</strong>.
+      </p>
+      <div class="hero-cta">
+        <a href="#commission" class="btn-primary">Begin a commission</a>
+      </div>
+    </section>
+
+    <section id="works" aria-label="Selected works">
+      <p class="section-label">Selected Works</p>
+      <h2>Pieces shaped for a single wearer</h2>
+
+      <div class="gallery">
+        <article class="work-card">
+          <div class="work-art">
+            <svg viewBox="0 0 120 100" aria-labelledby="w-ring" role="img">
+              <title id="w-ring">Gold band with emerald-cut green stone</title>
+              <circle cx="60" cy="55" r="30" fill="none" stroke="#a8976a" stroke-width="3"/>
+              <ellipse cx="60" cy="42" rx="10" ry="16" fill="#1a3a2a" stroke="#8a7750" stroke-width="2"/>
+              <circle cx="60" cy="42" r="3" fill="#ece8d6"/>
+            </svg>
+          </div>
+          <h3>Bague Émeraude</h3>
+          <p class="meta">Ring &mdash; 18k Yellow Gold</p>
+          <p>28,000 €</p>
+        </article>
+
+        <article class="work-card">
+          <div class="work-art">
+            <svg viewBox="0 0 140 100" aria-labelledby="w-collier" role="img">
+              <title id="w-collier">Fine chain necklace with pearl pendant</title>
+              <path d="M20 30 Q70 80 120 30" fill="none" stroke="#a8976a" stroke-width="2"/>
+              <circle cx="70" cy="62" r="9" fill="#f6f3ec" stroke="#8a7750" stroke-width="2"/>
+              <circle cx="70" cy="62" r="3" fill="#ece8d6"/>
+            </svg>
+          </div>
+          <h3>Collier Lune</h3>
+          <p class="meta">Necklace &mdash; Pearl &amp; Gold</p>
+          <p>12,500 €</p>
+        </article>
+
+        <article class="work-card">
+          <div class="work-art">
+            <svg viewBox="0 0 120 100" aria-labelledby="w-onyx" role="img">
+              <title id="w-onyx">Dark onyx ring in a smooth gold setting</title>
+              <rect x="40" y="35" width="40" height="30" rx="4" fill="#2a1a14" stroke="#8a7750" stroke-width="2"/>
+              <circle cx="60" cy="50" r="8" fill="#12100e"/>
+            </svg>
+          </div>
+          <h3>Bague Onyx</h3>
+          <p class="meta">Ring &mdash; Black Onyx</p>
+          <p>8,200 €</p>
+        </article>
+
+        <article class="work-card">
+          <div class="work-art">
+            <svg viewBox="0 0 120 100" aria-labelledby="w-ear" role="img">
+              <title id="w-ear">Drop earrings with sapphire centers</title>
+              <line x1="35" y1="15" x2="35" y2="55" stroke="#a8976a" stroke-width="2"/>
+              <circle cx="35" cy="60" r="10" fill="#1a3a5a" stroke="#8a7750" stroke-width="2"/>
+              <line x1="85" y1="15" x2="85" y2="55" stroke="#a8976a" stroke-width="2"/>
+              <circle cx="85" cy="60" r="10" fill="#1a3a5a" stroke="#8a7750" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3>Boucles Saphir</h3>
+          <p class="meta">Earrings &mdash; Sapphire &amp; Gold</p>
+          <p>18,000 €</p>
+        </article>
+
+        <article class="work-card">
+          <div class="work-art">
+            <svg viewBox="0 0 140 100" aria-labelledby="w-cascade" role="img">
+              <title id="w-cascade">Layered gold necklace with diamond points</title>
+              <path d="M10 20 Q35 60 70 20 T130 20" fill="none" stroke="#a8976a" stroke-width="2"/>
+              <circle cx="70" cy="45" r="3" fill="#ece8d6" stroke="#8a7750" stroke-width="1"/>
+            </svg>
+          </div>
+          <h3>Collier Cascade</h3>
+          <p class="meta">Necklace &mdash; Diamond Accents</p>
+          <p>35,000 €</p>
+        </article>
+
+        <article class="work-card">
+          <div class="work-art">
+            <svg viewBox="0 0 120 100" aria-labelledby="w-sol" role="img">
+              <title id="w-sol">Solitaire ring with an oval diamond</title>
+              <circle cx="60" cy="50" r="28" fill="none" stroke="#a8976a" stroke-width="3"/>
+              <ellipse cx="60" cy="42" rx="12" ry="20" fill="none" stroke="#8a7750" stroke-width="2"/>
+              <path d="M60 25 L60 75 M45 42 L75 42" stroke="#ece8d6" stroke-width="0.5"/>
+            </svg>
+          </div>
+          <h3>Bague Solitaire</h3>
+          <p class="meta">Ring &mdash; Oval Diamond</p>
+          <p>40,000 €</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="atelier" aria-label="Atelier philosophy">
+      <p class="section-label">The Atelier</p>
+      <h2>Every curve begins with a conversation</h2>
+      <div class="process-grid">
+        <article class="process-step">
+          <p class="num">01 / Listening</p>
+          <h3>The first sketch</h3>
+          <p>We begin with your story — a shape remembered, a stone inherited, a mood you want to wear. No templates, only intention.</p>
+        </article>
+        <article class="process-step">
+          <p class="num">02 / Making</p>
+          <h3>Hand and eye</h3>
+          <p>I work directly in metal, shaping settings and surfaces over days, sometimes weeks. Each joint is soldered by hand.</p>
+        </article>
+        <article class="process-step">
+          <p class="num">03 / Setting</p>
+          <h3>Stone and light</h3>
+          <p>Diamonds, sapphires, onyx, or a gem you bring yourself — I set them to catch light in a way that feels private and true.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="commission" aria-label="Commission">
+      <div class="commission-wrapper">
+        <p class="section-label">Commission</p>
+        <h2>Write to me</h2>
+        <p style="color: var(--rose-dark); max-width: 50ch; margin-bottom: 1rem;">
+          Tell me what you are imagining. I read every message personally and reply within two business days.
+        </p>
+
+        <form id="commission-form" novalidate action="#" onsubmit="return false;">
+          <div class="form-row">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" required aria-required="true" aria-describedby="name-error">
+            <span id="name-error" class="error-msg" aria-live="polite"></span>
+          </div>
+
+          <div class="form-row">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" required aria-required="true" aria-describedby="email-error">
+            <span id="email-error" class="error-msg" aria-live="polite"></span>
+          </div>
+
+          <div class="form-row">
+            <label for="project">Project type</label>
+            <select id="project" name="project" required aria-required="true" aria-describedby="project-error">
+              <option value="" disabled selected>Select one</option>
+              <option value="ring">Ring</option>
+              <option value="necklace">Necklace</option>
+              <option value="commission">One-off Commission</option>
+              <option value="other">Restoration / Other</option>
+            </select>
+            <span id="project-error" class="error-msg" aria-live="polite"></span>
+          </div>
+
+          <div class="form-row">
+            <label for="message">Your message</label>
+            <textarea id="message" name="message" required aria-required="true" aria-describedby="message-error"></textarea>
+            <span id="message-error" class="error-msg" aria-live="polite"></span>
+          </div>
+
+          <button type="submit">Send message</button>
+        </form>
+
+        <div id="form-status" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="contact">
+    <div class="footer-inner">
+      <div>
+        <a href="#" class="logo" aria-label="Maison Orée home">
+          Maison Orée
+          <span>Atelier de joaillerie</span>
+        </a>
+        <p style="margin-top: 0.75rem;">Handmade pieces from 2,000 € to 40,000 €.</p>
+      </div>
+      <div>
+        <p>
+          <a href="mailto:hello@maisonoree.com">hello@maisonoree.com</a><br>
+          Atelier — Paris, France
+        </p>
+      </div>
+    </div>
+    <div style="max-width:1200px; margin: 3rem auto 0; padding: 1rem 1.5rem; border-top: 1px solid rgba(18,16,14,0.06); font-family: system-ui, sans-serif; font-size: 0.75rem; color: var(--gold-deep); letter-spacing: 0.05em;">
+      © Maison Orée. All works are unique and protected.
+    </div>
+  </footer>
+
+<script>
+(function() {
+  "use strict";
+
+  // Mobile menu
+  const btn = document.getElementById('menu-btn');
+  const nav = document.getElementById('main-nav');
+  if (btn && nav) {
+    btn.addEventListener('click', function() {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      nav.classList.toggle('open');
+    });
+
+    // Close on Escape
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+        btn.setAttribute('aria-expanded', 'false');
+        nav.classList.remove('open');
+      }
+    });
+
+    // Close when a link is clicked
+    nav.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        btn.setAttribute('aria-expanded', 'false');
+        nav.classList.remove('open');
+      });
+    });
+  }
+
+  // Form validation and submission
+  const form = document.getElementById('commission-form');
+  const statusBox = document.getElementById('form-status');
+  if (form && statusBox) {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      let valid = true;
+
+      // Helper to set error
+      function setError(input, msg) {
+        input.setAttribute('aria-invalid', 'true');
+        const err = document.getElementById(input.getAttribute('aria-describedby'));
+        if (err) err.textContent = msg;
+        valid = false;
+      }
+
+      // Helper to clear error
+      function clearError(input) {
+        input.setAttribute('aria-invalid', 'false');
+        const err = document.getElementById(input.getAttribute('aria-describedby'));
+        if (err) err.textContent = '';
+      }
+
+      // Name
+      const name = form.querySelector('#name');
+      const email = form.querySelector('#email');
+      const project = form.querySelector('#project');
+      const message = form.querySelector('#message');
+
+      // Reset previous
+      [name, email, project, message].forEach(function(field) {
+        clearError(field);
+      });
+
+      if (!name.value.trim()) {
+        setError(name, 'Please enter your name.');
+      }
+
+      if (!email.value.trim()) {
+        setError(email, 'Please enter your email.');
+      } else if (!email.value.includes('@') || !email.value.includes('.')) {
+        setError(email, 'Please enter a valid email address.');
+      }
+
+      if (!project.value) {
+        setError(project, 'Please select a project type.');
+      }
+
+      if (!message.value.trim()) {
+        setError(message, 'Please share a few details about your project.');
+      }
+
+      if (valid) {
+        statusBox.textContent = 'Thank you. I will respond within two business days to discuss your commission.';
+        statusBox.className = 'success';
+        form.reset();
+      } else {
+        statusBox.textContent = 'Please correct the issues above and try again.';
+        statusBox.className = 'error';
+      }
+    });
+  }
+
+  // Ensure no external dependencies are needed
+  if (document.querySelector('img[src^="http"]')) {
+    // intentionally empty: no external images used
+  }
+})();
+</script>
+
+</body>
+</html>

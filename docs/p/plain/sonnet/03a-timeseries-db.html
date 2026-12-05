@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vectorgrid: time-series database for infrastructure metrics</title>
+<meta name="description" content="Vectorgrid is a time-series database for infra teams: millions of metrics per second in, millisecond queries out.">
+<style>
+:root{--bg:#f6f7f4;--panel:#fff;--ink:#14201b;--mute:#52605a;--line:#d5dbd6;--accent:#0b6b4f;--code:#101915;--codeink:#d9e7e0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+a{color:var(--accent)}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font:700 18px ui-monospace,Menlo,monospace}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:4px;padding:10px 18px;font:600 15px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+:focus-visible{outline:3px solid #d97a00;outline-offset:2px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.08;letter-spacing:-.025em;margin:0 0 20px;max-width:17ch}
+h2{font-size:28px;line-height:1.2;margin:0 0 12px}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 16px}
+.lead{font-size:19px;color:var(--mute);max-width:58ch}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px}
+.card p{color:var(--mute);margin:0}
+pre{background:var(--code);color:var(--codeink);border-radius:6px;padding:20px;overflow-x:auto;font:13.5px/1.7 ui-monospace,Menlo,monospace;margin:32px 0 8px}
+.note{font-size:13px;color:var(--mute)}
+dl{margin:24px 0 0}
+dl div{display:grid;grid-template-columns:minmax(140px,1fr) 2fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+dt{font-weight:600}
+dd{margin:0;color:var(--mute)}
+form{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:24px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:14px}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid #8b9791;border-radius:4px;font:16px system-ui,sans-serif;background:#fff;color:var(--ink)}
+#status{margin:14px 0 0;font-weight:600}
+footer{padding:28px 0;font-size:14px;color:var(--mute)}
+@media(max-width:520px){dl div{grid-template-columns:1fr;gap:2px}section{padding:44px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="logo">vectorgrid</span><a class="btn" href="#demo">Request a demo</a></div></header>
+<main>
+<section>
+  <div class="wrap">
+    <h1>Millions of metrics per second in. Millisecond queries out.</h1>
+    <p class="lead">Vectorgrid is a time-series database for infrastructure teams who need to keep ingesting at full rate and still get an answer while the incident is happening.</p>
+    <p><a class="btn" href="#demo">Request a demo</a></p>
+<pre aria-label="Example query"><code>-- p99 request latency by service, last 15 minutes
+SELECT service,
+       time_bucket('10s', ts)  AS t,
+       quantile(0.99, latency_ms) AS p99
+FROM   http_requests
+WHERE  region = 'us-east-1'
+  AND  ts > now() - INTERVAL '15 minutes'
+GROUP  BY service, t
+ORDER  BY t;</code></pre>
+    <p class="note">Illustrative query. Ask us in the demo to show the exact query language against your own metric shapes.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Built for the bad day</h2>
+    <p class="lead">Dashboards are easy when nothing is wrong. The load that matters arrives all at once.</p>
+    <div class="grid">
+      <div class="card"><h3>Ingest at high volume</h3><p>Designed to take millions of metrics per second, so a deploy or a failover that multiplies your series is something you plan for.</p></div>
+      <div class="card"><h3>Query in milliseconds</h3><p>Fast enough to iterate: narrow by region, then host, then container, without losing your train of thought between queries.</p></div>
+      <div class="card"><h3>Made for infra data</h3><p>A database for time-stamped measurements from the systems you run, and for the engineers who are on call for them.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Bring your hard questions</h2>
+    <p class="lead">A headline number says little without the conditions behind it. These are worth pinning down in a demo, for us or any other vendor.</p>
+    <dl>
+      <div><dt>Cardinality</dt><dd>What happens to ingest and query latency as active series grow and churn with your pod names and request labels?</dd></div>
+      <div><dt>Latency under load</dt><dd>What are p50 and p99 query times while writes are running at peak, over both recent and old data?</dd></div>
+      <div><dt>Durability</dt><dd>When is a write acknowledged, and what is lost if a node dies right after?</dd></div>
+      <div><dt>Retention and cost</dt><dd>How much disk does a point take after compression, and what do downsampling and long retention cost?</dd></div>
+      <div><dt>Migration</dt><dd>How do your current collectors, dashboards and alert rules connect, and what has to be rewritten?</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap grid">
+    <div>
+      <h2>Request a demo</h2>
+      <p class="lead">Tell us roughly what you're running. It helps us make the session about your workload instead of a generic tour.</p>
+    </div>
+    <form id="form">
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Work email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Company<input name="company" autocomplete="organization" required></label>
+      <label>Peak ingest (metrics per second)
+        <select name="ingest"><option>Not sure</option><option>Under 100k</option><option>100k to 1M</option><option>1M to 10M</option><option>Over 10M</option></select>
+      </label>
+      <label>What hurts today? (optional)<textarea name="notes" rows="3"></textarea></label>
+      <button class="btn" type="submit">Request a demo</button>
+      <p id="status" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Vectorgrid · Time-series database for infrastructure teams</div></footer>
+<script>
+// Set to your form handler URL (same origin) before launch.
+const DEMO_ENDPOINT = "";
+const form = document.getElementById("form");
+const status = document.getElementById("status");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!DEMO_ENDPOINT) {
+    status.textContent = "This form isn't connected yet, so your request was not sent.";
+    return;
+  }
+  const button = form.querySelector("button");
+  button.disabled = true;
+  status.textContent = "Sending…";
+  try {
+    const res = await fetch(DEMO_ENDPOINT, { method: "POST", body: new FormData(form) });
+    if (!res.ok) throw new Error(res.status);
+    form.reset();
+    status.textContent = "Request received. We'll be in touch by email.";
+  } catch {
+    status.textContent = "Your request didn't go through. Please try again.";
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

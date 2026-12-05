@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hallam &amp; Voss — Mechanical watch servicing and repair</title>
+<meta name="description" content="Hallam & Voss is a workshop of three watchmakers servicing and repairing Swiss mechanical watches. Full overhauls from £350, 6 to 8 weeks, two-year guarantee.">
+<style>
+  :root {
+    --ink: #1d1b18;
+    --ink-soft: #4a463f;
+    --paper: #f8f5ef;
+    --panel: #ffffff;
+    --line: #d9d2c4;
+    --brass: #8a5a14;      /* 6.1:1 on --paper */
+    --brass-dark: #6b450e;
+    --error: #a3191f;      /* 6.9:1 on white */
+    --ok: #1e6236;
+    --focus: #1a4fbf;
+    --radius: 6px;
+    --wrap: 68rem;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+  body {
+    margin: 0;
+    font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--paper);
+    overflow-wrap: break-word;
+  }
+  h1, h2, h3 { line-height: 1.2; font-weight: normal; margin: 0 0 .6em; }
+  h1 { font-size: clamp(2rem, 6vw, 3.2rem); }
+  h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+  h3 { font-size: 1.25rem; }
+  p { margin: 0 0 1em; }
+  a { color: var(--brass-dark); text-underline-offset: .15em; }
+  a:hover { color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+  .sans, button, input, select, textarea, label, legend, .nav, .eyebrow, .btn {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.25rem; }
+
+  .skip {
+    position: absolute; left: .5rem; top: -4rem; z-index: 10;
+    background: var(--ink); color: #fff; padding: .75rem 1rem; border-radius: var(--radius);
+  }
+  .skip:focus { top: .5rem; color: #fff; }
+
+  header.site { border-bottom: 1px solid var(--line); background: var(--paper); }
+  header.site .wrap {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: .5rem 1.5rem; padding-top: .9rem; padding-bottom: .9rem;
+  }
+  .brand { font-size: 1.4rem; text-decoration: none; color: var(--ink); letter-spacing: .02em; }
+  .brand span { color: var(--brass); }
+  .nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem .25rem; }
+  .nav a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 .7rem;
+    text-decoration: none; color: var(--ink); font-size: .95rem; border-radius: var(--radius);
+  }
+  .nav a:hover { background: #ece6da; }
+  .nav a.cta { background: var(--ink); color: #fff; }
+  .nav a.cta:hover { background: var(--brass-dark); }
+
+  .hero { padding: clamp(2.5rem, 8vw, 5.5rem) 0 clamp(2rem, 6vw, 4rem); }
+  .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; color: var(--brass); margin-bottom: .75rem; font-weight: 600; }
+  .hero p.lead { font-size: clamp(1.1rem, 2.4vw, 1.3rem); max-width: 40rem; color: var(--ink-soft); }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; margin: 2rem 0; padding: 0; list-style: none; }
+  .facts li { border-top: 2px solid var(--brass); padding-top: .75rem; }
+  .facts strong { display: block; font-size: 1.5rem; font-weight: normal; }
+  .facts span { color: var(--ink-soft); font-size: .95rem; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    min-height: 48px; padding: .7rem 1.4rem; border-radius: var(--radius);
+    font-size: 1rem; font-weight: 600; text-decoration: none; cursor: pointer;
+    background: var(--ink); color: #fff; border: 2px solid var(--ink);
+  }
+  .btn:hover { background: var(--brass-dark); border-color: var(--brass-dark); color: #fff; }
+  .btn[disabled] { opacity: .65; cursor: progress; }
+  .btn.secondary { background: transparent; color: var(--ink); }
+  .btn.secondary:hover { background: #ece6da; color: var(--ink); }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+  section { padding: clamp(2.5rem, 7vw, 4.5rem) 0; border-top: 1px solid var(--line); }
+  .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem; }
+  .card p:last-child { margin-bottom: 0; }
+  .muted { color: var(--ink-soft); }
+
+  ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  ol.steps li { counter-increment: step; padding-left: 3rem; position: relative; }
+  ol.steps li::before {
+    content: counter(step); position: absolute; left: 0; top: 0;
+    width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 2px solid var(--brass);
+    display: grid; place-items: center; color: var(--brass-dark); font-family: system-ui, sans-serif; font-weight: 700;
+  }
+
+  details { border-bottom: 1px solid var(--line); }
+  details:first-of-type { border-top: 1px solid var(--line); }
+  summary {
+    cursor: pointer; padding: 1rem 2rem 1rem 0; min-height: 44px; position: relative;
+    font-size: 1.1rem; list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: .25rem; top: .85rem; font-size: 1.4rem; color: var(--brass); font-family: system-ui, sans-serif; }
+  details[open] summary::after { content: "\2212"; }
+  details > div { padding: 0 0 1rem; color: var(--ink-soft); }
+
+  /* Form */
+  .form-wrap { max-width: 44rem; }
+  form { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.1rem, 4vw, 2rem); }
+  .field { margin-bottom: 1.35rem; }
+  label, legend { display: block; font-weight: 600; font-size: 1rem; margin-bottom: .35rem; color: var(--ink); }
+  .opt { font-weight: normal; color: var(--ink-soft); }
+  .hint { display: block; font-size: .9rem; color: var(--ink-soft); margin: -.15rem 0 .45rem; font-family: system-ui, sans-serif; }
+  input[type=text], input[type=email], input[type=tel], select, textarea {
+    width: 100%; max-width: 100%; font-size: 1rem; /* >=16px stops iOS zoom */
+    padding: .7rem .8rem; min-height: 48px; color: var(--ink); background: #fff;
+    border: 2px solid #8c8475; border-radius: var(--radius);
+  }
+  textarea { min-height: 9rem; resize: vertical; line-height: 1.5; }
+  input:focus, select:focus, textarea:focus { border-color: var(--focus); outline: 3px solid rgba(26,79,191,.3); outline-offset: 0; }
+  [aria-invalid="true"] { border-color: var(--error) !important; }
+  fieldset { border: 0; padding: 0; margin: 0 0 1.35rem; min-width: 0; }
+  .checks { display: grid; gap: .4rem; }
+  .check { display: flex; align-items: flex-start; gap: .65rem; font-weight: normal; min-height: 44px; padding: .5rem .25rem; margin: 0; cursor: pointer; border-radius: var(--radius); }
+  .check:hover { background: #f4efe5; }
+  .check input { width: 1.3rem; height: 1.3rem; margin: .15rem 0 0; flex: 0 0 auto; accent-color: var(--brass-dark); }
+  .row { display: grid; gap: 0 1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .error-msg { display: block; color: var(--error); font-size: .95rem; font-weight: 600; margin-top: .35rem; font-family: system-ui, sans-serif; }
+  .error-msg:empty { display: none; }
+  .error-msg:not(:empty)::before { content: "\26A0\FE0E  "; }
+  .counter { display: block; text-align: right; font-size: .85rem; color: var(--ink-soft); font-family: system-ui, sans-serif; margin-top: .25rem; }
+  .counter.over { color: var(--error); font-weight: 600; }
+  input[type=file] { font-size: 1rem; max-width: 100%; padding: .5rem 0; }
+  input[type=file]::file-selector-button { min-height: 44px; padding: 0 1rem; margin-right: .75rem; border: 2px solid var(--ink); background: #fff; border-radius: var(--radius); font: inherit; font-weight: 600; cursor: pointer; }
+  .file-list { list-style: none; margin: .25rem 0 0; padding: 0; font-size: .92rem; font-family: system-ui, sans-serif; color: var(--ink-soft); }
+  .file-list li { padding: .15rem 0; }
+
+  .summary-box { border: 2px solid var(--error); background: #fdf3f3; border-radius: var(--radius); padding: 1rem 1.2rem; margin-bottom: 1.5rem; }
+  .summary-box h3 { font-family: system-ui, sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--error); margin-bottom: .4rem; }
+  .summary-box ul { margin: 0; padding-left: 1.2rem; font-family: system-ui, sans-serif; }
+  .summary-box a { color: var(--error); font-weight: 600; }
+  .status { border-radius: var(--radius); padding: 1.2rem; margin-top: 1rem; font-family: system-ui, sans-serif; }
+  .status:empty { display: none; }
+  .status.ok { border: 2px solid var(--ok); background: #eef6f0; }
+  .status.warn { border: 2px solid var(--brass); background: #fbf5ea; }
+  .status h3 { font-weight: 700; font-size: 1.1rem; margin-bottom: .4rem; }
+  .status p:last-child { margin-bottom: 0; }
+  .hp { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .visually-hidden { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--ink-soft); font-size: .95rem; }
+
+  @media (max-width: 30rem) {
+    header.site .wrap { flex-direction: column; align-items: flex-start; }
+    .nav a { padding: 0 .55rem; }
+    .actions .btn { width: 100%; }
+    form .btn[type=submit] { width: 100%; }
+  }
+  @media (forced-colors: active) {
+    .btn, .nav a.cta { border: 2px solid ButtonText; }
+    ol.steps li::before { border-color: CanvasText; }
+  }
+  @media print {
+    .nav, .skip, #estimate form { display: none; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top" id="top">Hallam <span>&amp;</span> Voss</a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">How it works</a></li>
+        <li><a href="#guarantee">Guarantee</a></li>
+        <li><a href="#faq">Questions</a></li>
+        <li><a class="cta" href="#estimate">Ask for an estimate</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Mechanical watch servicing &amp; repair</p>
+      <h1>Your watch, looked after by watchmakers.</h1>
+      <p class="lead">Hallam &amp; Voss is a workshop of three watchmakers. We service and repair Swiss mechanical watches — many of them inherited — so they keep good time for the next generation.</p>
+      <ul class="facts sans">
+        <li><strong>From £350</strong><span>Full service, with a written estimate first</span></li>
+        <li><strong>6 to 8 weeks</strong><span>Typical time in the workshop</span></li>
+        <li><strong>Two years</strong><span>Guarantee on every service</span></li>
+      </ul>
+      <div class="actions">
+        <a class="btn" href="#estimate">Ask for a repair estimate</a>
+        <a class="btn secondary" href="#services">What a service includes</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <h2 id="services-h">What we do</h2>
+      <p class="muted" style="max-width:40rem">A full service covers the movement and the case, so your watch comes back running well and sealed properly.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Full movement overhaul</h3>
+          <p>We take the movement completely apart, clean and inspect every part, replace anything worn, then reassemble, oil and regulate it.</p>
+        </div>
+        <div class="card">
+          <h3>Case refinishing</h3>
+          <p>We refinish the case and bracelet to bring back their original brushed and polished surfaces, taking care to keep their shape.</p>
+        </div>
+        <div class="card">
+          <h3>Pressure testing</h3>
+          <p>We replace the seals where needed and pressure test the case, so you know how well it resists water and dust.</p>
+        </div>
+      </div>
+      <p class="sans" style="margin-top:1.5rem"><strong>Prices start at £350.</strong> The final cost depends on the watch and what it needs. We always give you an estimate before any work begins.</p>
+    </div>
+  </section>
+
+  <section id="process" aria-labelledby="process-h">
+    <div class="wrap">
+      <h2 id="process-h">How it works</h2>
+      <ol class="steps">
+        <li><h3>Tell us about your watch</h3><p>Use the <a href="#estimate">estimate form</a> below. A few photos help us a lot.</p></li>
+        <li><h3>Get your estimate</h3><p>We reply with what we think the watch needs and what it is likely to cost.</p></li>
+        <li><h3>We service it</h3><p>Once you agree, your watch spends about 6 to 8 weeks at the workshop.</p></li>
+        <li><h3>It comes back guaranteed</h3><p>Your watch is returned with a two-year guarantee on our work.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="guarantee" aria-labelledby="guarantee-h">
+    <div class="wrap">
+      <h2 id="guarantee-h">Two-year guarantee</h2>
+      <p style="max-width:40rem">Every service comes with a two-year guarantee. If something we worked on goes wrong in that time, tell us and we will put it right.</p>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-h">
+    <div class="wrap" style="max-width:48rem">
+      <h2 id="faq-h">Common questions</h2>
+      <details>
+        <summary>How much will my repair cost?</summary>
+        <div><p>A full service starts at £350. The final price depends on the watch and any parts it needs. Ask for an estimate and we will tell you before any work starts.</p></div>
+      </details>
+      <details>
+        <summary>How long will it take?</summary>
+        <div><p>Usually 6 to 8 weeks.</p></div>
+      </details>
+      <details>
+        <summary>I inherited the watch and don't know much about it. Can you still help?</summary>
+        <div><p>Yes. Many of the watches we see were inherited. Tell us what you can, add a few photos, and choose "Not sure" in the form where you need to. We'll work out the rest.</p></div>
+      </details>
+      <details>
+        <summary>What kinds of watches do you work on?</summary>
+        <div><p>Swiss mechanical watches — both hand-wound and automatic.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section id="estimate" aria-labelledby="estimate-h">
+    <div class="wrap form-wrap">
+      <h2 id="estimate-h">Ask for a repair estimate</h2>
+      <p>Tell us about your watch and we'll reply with an estimate. There's no charge and no obligation.</p>
+      <p class="sans muted">Fields marked <span class="opt">(optional)</span> can be left blank. Everything else is needed.</p>
+
+      <noscript><p class="sans"><strong>This form needs JavaScript turned on to check your answers.</strong></p></noscript>
+
+      <form id="estimate-form" action="#" method="post" enctype="multipart/form-data" aria-labelledby="estimate-h">
+        <div id="error-summary" class="summary-box" role="alert" tabindex="-1" hidden>
+          <h3>Please fix the following:</h3>
+          <ul id="error-list"></ul>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required maxlength="100" aria-describedby="name-err">
+            <span class="error-msg" id="name-err"></span>
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <span class="hint" id="email-hint">We'll send your estimate here.</span>
+            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required maxlength="254" spellcheck="false" autocapitalize="off" aria-describedby="email-hint email-err">
+            <span class="error-msg" id="email-err"></span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone number <span class="opt">(optional)</span></label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="30" aria-describedby="phone-err">
+          <span class="error-msg" id="phone-err"></span>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="brand">Watch brand</label>
+            <span class="hint" id="brand-hint">Usually on the dial. Write "Not sure" if you don't know.</span>
+            <input type="text" id="brand" name="brand" required maxlength="80" autocomplete="off" list="brands" aria-describedby="brand-hint brand-err">
+            <datalist id="brands">
+              <option value="Not sure"></option>
+              <option value="Omega"></option>
+              <option value="Rolex"></option>
+              <option value="Longines"></option>
+              <option value="Tudor"></option>
+              <option value="IWC"></option>
+              <option value="Jaeger-LeCoultre"></option>
+              <option value="Tissot"></option>
+              <option value="Zenith"></option>
+              <option value="Breitling"></option>
+              <option value="Heuer / TAG Heuer"></option>
+              <option value="Cartier"></option>
+              <option value="Patek Philippe"></option>
+            </datalist>
+            <span class="error-msg" id="brand-err"></span>
+          </div>
+          <div class="field">
+            <label for="model">Model or reference <span class="opt">(optional)</span></label>
+            <span class="hint" id="model-hint">Sometimes engraved on the case back.</span>
+            <input type="text" id="model" name="model" maxlength="80" autocomplete="off" aria-describedby="model-hint">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="winding">How does it wind?</label>
+          <select id="winding" name="winding" required aria-describedby="winding-err">
+            <option value="">Choose one</option>
+            <option value="manual">By hand (I turn the crown)</option>
+            <option value="automatic">Automatic (it winds as I wear it)</option>
+            <option value="unsure">Not sure</option>
+          </select>
+          <span class="error-msg" id="winding-err"></span>
+        </div>
+
+        <fieldset aria-describedby="condition-err">
+          <legend>Is it running at the moment?</legend>
+          <div class="checks">
+            <label class="check"><input type="radio" name="condition" value="running"> Yes, it keeps reasonable time</label>
+            <label class="check"><input type="radio" name="condition" value="poor"> It runs, but gains, loses or stops</label>
+            <label class="check"><input type="radio" name="condition" value="stopped"> No, it doesn't run</label>
+            <label class="check"><input type="radio" name="condition" value="unsure"> Not sure</label>
+          </div>
+          <span class="error-msg" id="condition-err"></span>
+        </fieldset>
+
+        <fieldset aria-describedby="services-hint services-err">
+          <legend>What would you like us to do?</legend>
+          <span class="hint" id="services-hint">Choose all that apply.</span>
+          <div class="checks">
+            <label class="check"><input type="checkbox" name="services" value="overhaul"> Full movement overhaul</label>
+            <label class="check"><input type="checkbox" name="services" value="case"> Case refinishing</label>
+            <label class="check"><input type="checkbox" name="services" value="pressure"> Pressure testing</label>
+            <label class="check"><input type="checkbox" name="services" value="unsure" id="svc-unsure"> Not sure — please advise</label>
+          </div>
+          <span class="error-msg" id="services-err"></span>
+        </fieldset>
+
+        <div class="field">
+          <label for="details">Tell us about the watch</label>
+          <span class="hint" id="details-hint">What's wrong, when it was last serviced (if you know), any damage, and anything else we should know. At least 10 characters.</span>
+          <textarea id="details" name="details" required maxlength="2000" aria-describedby="details-hint details-count details-err"></textarea>
+          <span class="counter" id="details-count" aria-live="polite">0 of 2000 characters</span>
+          <span class="error-msg" id="details-err"></span>
+        </div>
+
+        <div class="field">
+          <label for="photos">Photos <span class="opt">(optional)</span></label>
+          <span class="hint" id="photos-hint">Up to 5 images (JPEG, PNG, HEIC or WebP), each under 10 MB. The dial, the case back and any damage are most useful.</span>
+          <input type="file" id="photos" name="photos" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" multiple aria-describedby="photos-hint photos-err">
+          <ul class="file-list" id="file-list" aria-live="polite"></ul>
+          <span class="error-msg" id="photos-err"></span>
+        </div>
+
+        <div class="hp" aria-hidden="true">
+          <label for="website">Leave this empty</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label class="check" style="font-weight:normal"><input type="checkbox" id="consent" name="consent" aria-describedby="consent-err"> I'm happy for Hallam &amp; Voss to use these details to reply to my enquiry.</label>
+          <span class="error-msg" id="consent-err"></span>
+        </div>
+
+        <button class="btn" type="submit" id="submit-btn">Send my request</button>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Hallam &amp; Voss</strong> — servicing and repair of Swiss mechanical watches.</p>
+    <p>Full services from £350 · 6 to 8 weeks · Two-year guarantee</p>
+    <p><a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // Set this to your form-handling URL (it must accept multipart POST)
+  // to make the form actually send. While empty, nothing is sent.
+  var ENDPOINT = "";
+
+  var form = document.getElementById("estimate-form");
+  if (!form) return;
+  form.setAttribute("novalidate", "");
+
+  var $ = function (id) { return document.getElementById(id); };
+  var summary = $("error-summary"), errorList = $("error-list");
+  var statusBox = $("status"), submitBtn = $("submit-btn");
+  var details = $("details"), counter = $("details-count");
+  var photos = $("photos"), fileList = $("file-list");
+  var MAX_FILES = 5, MAX_BYTES = 10 * 1024 * 1024, DETAILS_MAX = 2000, DETAILS_MIN = 10;
+  var OK_EXT = /\.(jpe?g|png|webp|heic|heif)$/i;
+  var submitting = false, attempted = false;
+
+  function clean(s) { return (s || "").replace(/\s+/g, " ").trim(); }
+
+  // Practical email check: one @, no spaces, a dot in the domain, sane parts.
+  function validEmail(v) {
+    if (v.length > 254) return false;
+    var m = /^([^\s@]+)@([^\s@]+)$/.exec(v);
+    if (!m) return false;
+    var local = m[1], domain = m[2];
+    if (local.length > 64 || /^\.|\.$|\.\./.test(local)) return false;
+    var labels = domain.split(".");
+    if (labels.length < 2) return false;
+    for (var i = 0; i < labels.length; i++) {
+      if (!/^[A-Za-z0-9À-￿](?:[A-Za-z0-9À-￿-]{0,61}[A-Za-z0-9À-￿])?$/.test(labels[i])) return false;
+    }
+    return /^[A-Za-zÀ-￿]{2,}$/.test(labels[labels.length - 1]);
+  }
+  function validPhone(v) {
+    if (!/^[+()\d\s.\-]+$/.test(v)) return false;
+    var digits = v.replace(/\D/g, "");
+    return digits.length >= 7 && digits.length <= 15;
+  }
+  function humanSize(b) {
+    return b < 1024 * 1024 ? Math.max(1, Math.round(b / 1024)) + " KB" : (b / 1048576).toFixed(1) + " MB";
+  }
+
+  function radioValue(name) {
+    var r = form.querySelector('input[name="' + name + '"]:checked');
+    return r ? r.value : "";
+  }
+  function checkedValues(name) {
+    return Array.prototype.map.call(form.querySelectorAll('input[name="' + name + '"]:checked'), function (c) { return c.value; });
+  }
+
+  // Each check returns an error message or "".
+  var checks = [
+    { id: "name", focus: "name", label: "Your name", run: function () {
+        var v = clean($("name").value);
+        if (!v) return "Enter your name.";
+        if (v.length < 2) return "Your name must be at least 2 characters.";
+        if (!/[A-Za-zÀ-￿]/.test(v)) return "Your name must contain letters.";
+        return "";
+    }},
+    { id: "email", focus: "email", run: function () {
+        var v = $("email").value.trim();
+        if (!v) return "Enter your email address.";
+        if (!validEmail(v)) return "Enter an email address in the right format, like name@example.com.";
+        return "";
+    }},
+    { id: "phone", focus: "phone", run: function () {
+        var v = $("phone").value.trim();
+        if (v && !validPhone(v)) return "Enter a phone number using digits, spaces and + only, like 07700 900123 — or leave it blank.";
+        return "";
+    }},
+    { id: "brand", focus: "brand", run: function () {
+        var v = clean($("brand").value);
+        if (!v) return 'Enter the watch brand, or write "Not sure".';
+        return "";
+    }},
+    { id: "winding", focus: "winding", run: function () {
+        return $("winding").value ? "" : 'Choose how the watch winds, or "Not sure".';
+    }},
+    { id: "condition", focus: function () { return form.querySelector('input[name="condition"]'); }, group: "condition", run: function () {
+        return radioValue("condition") ? "" : 'Choose whether the watch is running, or "Not sure".';
+    }},
+    { id: "services", focus: function () { return form.querySelector('input[name="services"]'); }, group: "services", run: function () {
+        return checkedValues("services").length ? "" : 'Choose at least one service, or "Not sure — please advise".';
+    }},
+    { id: "details", focus: "details", run: function () {
+        var v = details.value.trim();
+        if (!v) return "Tell us about the watch.";
+        if (v.length < DETAILS_MIN) return "Tell us a little more about the watch (at least " + DETAILS_MIN + " characters).";
+        if (details.value.length > DETAILS_MAX) return "Your description is too long. Please keep it to " + DETAILS_MAX + " characters.";
+        return "";
+    }},
+    { id: "photos", focus: "photos", run: function () {
+        var files = photos.files || [];
+        if (files.length > MAX_FILES) return "Choose up to " + MAX_FILES + " photos. You chose " + files.length + ".";
+        for (var i = 0; i < files.length; i++) {
+          var f = files[i];
+          var typeOk = /^image\/(jpeg|png|webp|heic|heif)$/i.test(f.type) || OK_EXT.test(f.name);
+          if (!typeOk) return '"' + f.name + '" isn’t a supported image. Use JPEG, PNG, HEIC or WebP.';
+          if (f.size === 0) return '"' + f.name + '" is empty. Choose a different file.';
+          if (f.size > MAX_BYTES) return '"' + f.name + '" is ' + humanSize(f.size) + ". Each photo must be under 10 MB.";
+        }
+        return "";
+    }},
+    { id: "consent", focus: "consent", run: function () {
+        return $("consent").checked ? "" : "Tick the box so we can reply to you.";
+    }}
+  ];
+
+  function setError(check, msg) {
+    var errEl = $(check.id + "-err");
+    if (errEl) errEl.textContent = msg;
+    if (check.group) {
+      form.querySelectorAll('input[name="' + check.group + '"]').forEach(function (i) {
+        if (msg) i.setAttribute("aria-invalid", "true"); else i.removeAttribute("aria-invalid");
+      });
+    } else {
+      var el = $(check.id);
+      if (el) { if (msg) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid"); }
+    }
+  }
+  function focusTarget(check) {
+    return typeof check.focus === "function" ? check.focus() : $(check.focus);
+  }
+
+  function validateAll() {
+    var errors = [];
+    checks.forEach(function (c) {
+      var msg = c.run();
+      setError(c, msg);
+      if (msg) errors.push({ check: c, msg: msg });
+    });
+    return errors;
+  }
+
+  function showSummary(errors) {
+    errorList.innerHTML = "";
+    if (!errors.length) { summary.hidden = true; return; }
+    errors.forEach(function (e) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      var target = focusTarget(e.check);
+      a.href = "#" + (target && target.id ? target.id : e.check.id);
+      a.textContent = e.msg;
+      a.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        var t = focusTarget(e.check);
+        if (t) { t.focus(); t.scrollIntoView({ block: "center" }); }
+      });
+      li.appendChild(a);
+      errorList.appendChild(li);
+    });
+    summary.hidden = false;
+  }
+
+  // Re-check a single field after the first submit attempt, so errors
+  // clear as people fix them (but we don't nag before they've tried).
+  function recheck(id) {
+    if (!attempted) return;
+    checks.forEach(function (c) { if (c.id === id) setError(c, c.run()); });
+    var remaining = checks.filter(function (c) { return c.run(); });
+    if (!remaining.length) summary.hidden = true;
+  }
+
+  ["name", "email", "phone", "brand", "details"].forEach(function (id) {
+    $(id).addEventListener("blur", function () { recheck(id); });
+    $(id).addEventListener("input", function () {
+      if ($(id).getAttribute("aria-invalid") === "true") recheck(id);
+    });
+  });
+  $("winding").addEventListener("change", function () { recheck("winding"); });
+  $("consent").addEventListener("change", function () { recheck("consent"); });
+  form.querySelectorAll('input[name="condition"]').forEach(function (r) {
+    r.addEventListener("change", function () { recheck("condition"); });
+  });
+
+  // "Not sure" and specific services are mutually exclusive.
+  var svcBoxes = form.querySelectorAll('input[name="services"]');
+  svcBoxes.forEach(function (box) {
+    box.addEventListener("change", function () {
+      if (box.checked) {
+        svcBoxes.forEach(function (other) {
+          if (other !== box && (box.value === "unsure" || other.value === "unsure")) other.checked = false;
+        });
+      }
+      recheck("services");
+    });
+  });
+
+  function updateCounter() {
+    var n = details.value.length;
+    counter.textContent = n + " of " + DETAILS_MAX + " characters";
+    counter.classList.toggle("over", n > DETAILS_MAX);
+  }
+  details.addEventListener("input", updateCounter);
+  updateCounter();
+
+  photos.addEventListener("change", function () {
+    fileList.innerHTML = "";
+    var files = photos.files || [];
+    for (var i = 0; i < files.length; i++) {
+      var li = document.createElement("li");
+      li.textContent = files[i].name + " (" + humanSize(files[i].size) + ")";
+      fileList.appendChild(li);
+    }
+    // Always check files immediately — an oversized photo is worth flagging straight away.
+    var c = checks.filter(function (x) { return x.id === "photos"; })[0];
+    setError(c, c.run());
+  });
+
+  function showStatus(kind, title, body) {
+    statusBox.className = "status " + kind;
+    statusBox.innerHTML = "";
+    var h = document.createElement("h3"); h.textContent = title;
+    var p = document.createElement("p"); p.textContent = body;
+    statusBox.appendChild(h); statusBox.appendChild(p);
+  }
+  function setBusy(busy) {
+    submitting = busy;
+    submitBtn.disabled = busy;
+    submitBtn.textContent = busy ? "Sending…" : "Send my request";
+    form.setAttribute("aria-busy", busy ? "true" : "false");
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (submitting) return; // stop double submits
+    attempted = true;
+    statusBox.innerHTML = ""; statusBox.className = "status";
+
+    var errors = validateAll();
+    showSummary(errors);
+    if (errors.length) {
+      summary.focus();
+      summary.scrollIntoView({ block: "start" });
+      return;
+    }
+
+    // Bots fill the hidden field; quietly pretend success.
+    if ($("website").value) {
+      showStatus("ok", "Thank you", "Your request has been sent.");
+      return;
+    }
+
+    var data = new FormData(form);
+    // Send tidied text values.
+    ["name", "brand", "model"].forEach(function (k) { data.set(k, clean($(k).value)); });
+    ["email", "phone"].forEach(function (k) { data.set(k, $(k).value.trim()); });
+    data.set("details", details.value.trim());
+    data.delete("website");
+
+    if (!ENDPOINT) {
+      showStatus("warn", "This form isn't connected yet",
+        "Your answers look complete, but this website hasn't been set up to send requests yet, so nothing has been sent. Please contact the workshop directly.");
+      statusBox.setAttribute("tabindex", "-1");
+      statusBox.focus();
+      return;
+    }
+
+    setBusy(true);
+    var done = false;
+    var timer = setTimeout(function () {
+      if (done) return;
+      done = true; setBusy(false);
+      showStatus("warn", "This is taking too long", "We couldn't confirm your request was sent. Please check your connection and try again. Your answers are still here.");
+    }, 30000);
+
+    fetch(ENDPOINT, { method: "POST", body: data, headers: { "Accept": "application/json" } })
+      .then(function (res) {
+        if (done) return;
+        done = true; clearTimeout(timer); setBusy(false);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        var email = $("email").value.trim();
+        form.reset();
+        fileList.innerHTML = ""; updateCounter(); attempted = false;
+        checks.forEach(function (c) { setError(c, ""); });
+        showStatus("ok", "Thank you — we've received your request",
+          "We'll reply to " + email + " with an estimate. If you don't see it, please check your spam folder.");
+        statusBox.setAttribute("tabindex", "-1");
+        statusBox.focus();
+      })
+      .catch(function () {
+        if (!done) { done = true; clearTimeout(timer); }
+        setBusy(false);
+        showStatus("warn", "Your request wasn't sent",
+          "Something went wrong on our side or with the connection. Your answers are still here — please try again in a moment.");
+        statusBox.setAttribute("tabindex", "-1");
+        statusBox.focus();
+      });
+  });
+})();
+</script>
+</body>
+</html>

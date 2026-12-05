@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="CheapCharge — cables, cases and chargers, everything under $10, with a new deal every midnight.">
+<title>CheapCharge — Everything Under $10</title>
+<style>
+  /* ============ Tokens ============ */
+  :root{
+    --paper:#F4EFE2;
+    --card:#FFFDF6;
+    --ink:#17130C;
+    --ink-soft:#5B544A;
+    --red:#C9330F;        /* large text / graphics only, high contrast on paper */
+    --red-deep:#A32608;
+    --yellow:#F5B819;
+    --sage:#CFE3D2;
+    --peach:#F6C9B4;
+    --mustard:#F6C445;
+    --line:2px solid var(--ink);
+    --shadow:5px 5px 0 var(--ink);
+    --shadow-sm:3px 3px 0 var(--ink);
+    --font-display:'Archivo Black','Arial Black','Franklin Gothic Heavy',sans-serif;
+    --font-body:'Avenir Next','Segoe UI',system-ui,sans-serif;
+    --font-mono:ui-monospace,'SF Mono','Cascadia Mono','Roboto Mono',Menlo,Consolas,monospace;
+    --header-h:3.75rem;
+  }
+
+  /* ============ Base ============ */
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-padding-top:calc(var(--header-h) + 1.5rem)}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:1rem;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    touch-action:manipulation;
+  }
+  body.locked{overflow:hidden}
+  img,svg{display:block}
+  button{font:inherit;color:inherit;cursor:pointer;background:none;border:none;padding:0}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--font-display);text-transform:uppercase;letter-spacing:-.02em;line-height:1.05;margin:0}
+  section{scroll-margin-top:calc(var(--header-h) + 1rem)}
+  :focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:2px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .skip{position:absolute;left:.75rem;top:-4rem;z-index:200;background:var(--ink);color:var(--paper);padding:.7rem 1.1rem;font-weight:700;transition:top .15s}
+  .skip:focus{top:.75rem}
+  .wrap{width:min(1080px,100% - 2rem);margin-inline:auto}
+  .mono{font-family:var(--font-mono)}
+  [hidden]{display:none !important}
+
+  /* ============ Buttons ============ */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    min-height:2.75rem;padding:.65rem 1.25rem;
+    background:var(--ink);color:var(--paper);
+    border:var(--line);border-radius:.6rem;
+    font-family:var(--font-display);text-transform:uppercase;letter-spacing:.04em;font-size:.92rem;
+    box-shadow:var(--shadow-sm);
+    transition:transform .12s ease,box-shadow .12s ease;
+    user-select:none;
+  }
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+  .btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+  .btn.red{background:var(--red-deep);border-color:var(--ink);color:var(--paper)}
+  .btn.yellow{background:var(--yellow);color:var(--ink)}
+  .btn.ghost{background:var(--card);color:var(--ink);box-shadow:none}
+  .btn.ghost:hover{box-shadow:var(--shadow-sm)}
+  .btn[disabled]{opacity:.55;cursor:not-allowed;transform:none;box-shadow:var(--shadow-sm)}
+
+  /* ============ Ticker ============ */
+  .ticker{background:var(--ink);color:var(--paper);overflow:hidden;border-bottom:var(--line)}
+  .ticker-track{display:flex;width:max-content;animation:tick 26s linear infinite}
+  .ticker:hover .ticker-track,.ticker:focus-within .ticker-track{animation-play-state:paused}
+  .ticker-track span{
+    white-space:nowrap;padding:.45rem 0;font-family:var(--font-mono);
+    font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  }
+  .ticker-track b{color:var(--yellow);font-weight:700}
+  @keyframes tick{to{transform:translateX(-50%)}}
+
+  /* ============ Header ============ */
+  header.site{
+    position:sticky;top:0;z-index:60;
+    background:var(--paper);border-bottom:var(--line);
+    min-height:var(--header-h);
+    padding-top:env(safe-area-inset-top);
+  }
+  .site-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:var(--header-h)}
+  .logo{display:flex;align-items:center;gap:.55rem;text-decoration:none}
+  .logo-badge{width:2.1rem;height:2.1rem;border-radius:.45rem;background:var(--red);border:var(--line);display:grid;place-items:center;color:var(--paper)}
+  .logo-badge svg{width:1.15rem;height:1.15rem}
+  .logo strong{font-family:var(--font-display);font-size:1.15rem;letter-spacing:-.02em}
+  .logo em{font-style:normal;color:var(--red)}
+  nav.main{display:flex;gap:1.25rem}
+  nav.main a{
+    text-decoration:none;font-family:var(--font-mono);font-size:.78rem;
+    text-transform:uppercase;letter-spacing:.1em;font-weight:700;
+    border-bottom:2px solid transparent;padding:.25rem 0;
+  }
+  nav.main a:hover{border-bottom-color:var(--red)}
+  .cart-btn{
+    position:relative;display:flex;align-items:center;gap:.5rem;
+    min-height:2.75rem;padding:.5rem .9rem;
+    background:var(--card);border:var(--line);border-radius:.6rem;
+    font-family:var(--font-mono);font-weight:700;font-size:.85rem;
+    box-shadow:var(--shadow-sm);
+  }
+  .cart-btn:active{transform:translate(2px,2px);box-shadow:none}
+  .cart-btn svg{width:1.2rem;height:1.2rem}
+  .cart-count{
+    position:absolute;top:-.55rem;right:-.55rem;
+    min-width:1.45rem;height:1.45rem;padding:0 .3rem;border-radius:1rem;
+    background:var(--red);color:var(--paper);border:2px solid var(--ink);
+    font-family:var(--font-mono);font-size:.75rem;font-weight:700;
+    display:grid;place-items:center;
+    transform:scale(1);transition:transform .15s ease;
+  }
+  .cart-count.pop{transform:scale(1.35)}
+  @media (max-width:600px){nav.main{display:none}}
+
+  /* ============ Hero ============ */
+  .hero{padding:2.5rem 0 3rem}
+  .kicker{
+    display:inline-flex;align-items:center;gap:.6rem;
+    font-family:var(--font-mono);font-size:.75rem;font-weight:700;
+    text-transform:uppercase;letter-spacing:.18em;color:var(--red-deep);
+    margin-bottom:1rem;
+  }
+  .kicker::before{content:"";width:2.25rem;height:2px;background:var(--red-deep)}
+  .hero h1{font-size:clamp(2.5rem,9vw,4.75rem);max-width:14ch}
+  .hero h1 .ten{color:var(--red);white-space:nowrap}
+  .hero p.lede{max-width:46ch;font-size:1.05rem;color:var(--ink-soft);margin:1.1rem 0 0}
+  .hero p.lede b{color:var(--ink)}
+
+  /* ============ Deal ticket ============ */
+  .deal-zone{margin-top:2rem}
+  .ticket{
+    display:grid;grid-template-columns:1fr auto;
+    background:var(--card);border:3px solid var(--ink);border-radius:1rem;
+    box-shadow:7px 7px 0 var(--ink);
+    position:relative;overflow:hidden;
+  }
+  .ticket-body{padding:1.5rem 1.6rem 1.6rem;display:grid;gap:1.1rem;align-content:start}
+  .deal-tag{
+    justify-self:start;background:var(--yellow);border:var(--line);border-radius:.4rem;
+    font-family:var(--font-mono);font-weight:700;font-size:.72rem;letter-spacing:.16em;
+    text-transform:uppercase;padding:.35rem .7rem;transform:rotate(-1.5deg);
+  }
+  .ticket h2{font-size:clamp(1.5rem,4.5vw,2.4rem);max-width:20ch}
+  .price-line{display:flex;align-items:baseline;gap:.9rem;flex-wrap:wrap}
+  .price-now{font-family:var(--font-mono);font-weight:800;font-size:clamp(2.2rem,7vw,3.2rem);color:var(--red);letter-spacing:-.04em}
+  .price-old{font-family:var(--font-mono);font-size:1.1rem;color:var(--ink-soft);text-decoration:line-through;text-decoration-thickness:2px}
+  .price-save{font-family:var(--font-mono);font-size:.8rem;font-weight:700;background:var(--ink);color:var(--paper);padding:.2rem .55rem;border-radius:.35rem}
+  .count-label{font-family:var(--font-mono);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-soft);margin-bottom:.5rem}
+  .count{display:flex;gap:.5rem;align-items:flex-start}
+  .count .cell{
+    background:var(--paper);border:var(--line);border-radius:.5rem;
+    min-width:3.6rem;padding:.45rem .5rem .35rem;text-align:center;
+  }
+  .count .num{font-family:var(--font-mono);font-weight:800;font-size:1.7rem;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .count .lab{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+  .count .colon{font-family:var(--font-mono);font-weight:800;font-size:1.4rem;padding-top:.6rem}
+  .ticket-cta{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center}
+  .ticket-cta .fine{font-family:var(--font-mono);font-size:.72rem;color:var(--ink-soft)}
+  .stub{
+    border-left:3px dashed var(--ink);
+    padding:1.4rem 1.2rem;display:flex;flex-direction:column;justify-content:space-between;
+    align-items:center;gap:1rem;min-width:9.5rem;text-align:center;
+    background:var(--paper);
+    transition:transform .5s ease,opacity .5s ease;
+  }
+  .stub .stamp{
+    border:3px solid var(--red);color:var(--red-deep);border-radius:.5rem;
+    font-family:var(--font-display);font-size:.85rem;text-transform:uppercase;
+    padding:.55rem .6rem;transform:rotate(-8deg);letter-spacing:.03em;line-height:1.2;
+  }
+  .stub .barcode{width:5.5rem}
+  .stub .stub-no{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.2em;color:var(--ink-soft)}
+  .ticket.punched::before,.ticket.punched::after{
+    content:"";position:absolute;width:1.6rem;height:1.6rem;border-radius:50%;
+    background:var(--paper);border:3px solid var(--ink);z-index:2;
+  }
+  .ticket.punched::before{top:-.9rem;right:9.5rem;margin-right:-.8rem;display:none}
+  .ticket.torn .stub{transform:rotate(6deg) translateY(1.2rem);opacity:.35}
+  @media (max-width:640px){
+    .ticket{grid-template-columns:1fr}
+    .stub{border-left:none;border-top:3px dashed var(--ink);flex-direction:row;justify-content:center}
+    .ticket.torn .stub{transform:rotate(2deg)}
+  }
+
+  /* ============ Aisles ============ */
+  .section-head{
+    display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
+    margin:3.5rem 0 1.25rem;flex-wrap:wrap;
+  }
+  .section-head h2{font-size:clamp(1.4rem,4vw,2rem)}
+  .section-head .hint{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+  .aisle-title{
+    display:flex;align-items:center;gap:.75rem;margin:2.25rem 0 .85rem;
+  }
+  .aisle-title .no{
+    background:var(--ink);color:var(--paper);font-family:var(--font-mono);
+    font-size:.72rem;font-weight:700;letter-spacing:.14em;padding:.3rem .6rem;border-radius:.35rem;
+  }
+  .aisle-title h3{font-size:1.05rem;letter-spacing:.02em}
+  .shelf{
+    display:flex;gap:1rem;overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    padding:.35rem .25rem 1.25rem;
+    scrollbar-width:thin;scrollbar-color:var(--ink) transparent;
+    -webkit-overflow-scrolling:touch;
+  }
+  .shelf::-webkit-scrollbar{height:.5rem}
+  .shelf::-webkit-scrollbar-thumb{background:var(--ink);border-radius:1rem}
+  .pcard{
+    flex:0 0 clamp(14rem,62vw,16.5rem);scroll-snap-align:start;
+    background:var(--card);border:var(--line);border-radius:.85rem;
+    box-shadow:var(--shadow-sm);display:flex;flex-direction:column;overflow:hidden;
+    transition:transform .15s ease,box-shadow .15s ease;
+  }
+  .pcard:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+  .pcard.featured{flex-basis:clamp(15.5rem,68vw,18.5rem)}
+  .pcard.flash{outline:4px solid var(--yellow);outline-offset:3px}
+  .plate{
+    margin:.6rem;border:var(--line);border-radius:.6rem;min-height:7.5rem;
+    display:grid;place-items:center;position:relative;
+  }
+  .plate svg{width:4.6rem;height:4.6rem}
+  .plate .flag{
+    position:absolute;top:-.4rem;left:.6rem;background:var(--red);color:var(--paper);
+    border:2px solid var(--ink);border-radius:.35rem;
+    font-family:var(--font-mono);font-size:.6rem;font-weight:700;
+    letter-spacing:.12em;text-transform:uppercase;padding:.15rem .45rem;
+  }
+  .pcard .info{padding:.35rem .9rem .9rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+  .pcard .name{font-weight:700;font-size:.95rem;line-height:1.3}
+  .pcard .price-row{display:flex;align-items:baseline;gap:.55rem;margin-top:auto}
+  .pcard .p{font-family:var(--font-mono);font-weight:800;font-size:1.25rem}
+  .pcard .was{font-family:var(--font-mono);font-size:.78rem;color:var(--ink-soft);text-decoration:line-through}
+  .pcard .add{
+    width:100%;min-height:2.6rem;border:var(--line);border-radius:.55rem;
+    background:var(--ink);color:var(--paper);
+    font-family:var(--font-display);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;
+    transition:transform .1s ease;
+  }
+  .pcard .add:active{transform:scale(.97)}
+  .pcard .add[aria-pressed="true"]{background:var(--sage);color:var(--ink)}
+
+  /* ============ Price board ============ */
+  .board{
+    background:var(--card);border:3px solid var(--ink);border-radius:1rem;
+    box-shadow:7px 7px 0 var(--ink);padding:1.75rem;max-width:46rem;
+  }
+  .board h2{font-size:clamp(1.3rem,4vw,1.8rem);margin-bottom:.4rem}
+  .board .sub{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 1.25rem}
+  .board ul{list-style:none;margin:0;padding:0}
+  .board li{border-bottom:none}
+  .board .row{
+    display:flex;align-items:baseline;gap:.75rem;width:100%;
+    padding:.7rem .5rem;border-radius:.45rem;text-align:left;
+    font-size:.98rem;font-weight:600;
+  }
+  .board .row:hover{background:var(--paper)}
+  .board .dots{flex:1;border-bottom:2px dotted var(--ink-soft);transform:translateY(-.25rem)}
+  .board .amt{font-family:var(--font-mono);font-weight:800;font-size:1.05rem}
+  .board .cat-tag{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;background:var(--paper);border:1.5px solid var(--ink);border-radius:.3rem;padding:.05rem .35rem}
+  .board .foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.5rem;flex-wrap:wrap}
+  .board .foot .note{font-family:var(--font-mono);font-size:.72rem;color:var(--ink-soft)}
+  #barcode{height:2.1rem}
+
+  /* ============ Signup ============ */
+  .club{background:var(--red-deep);border-block:var(--line);color:var(--paper);margin-top:4rem}
+  .club-inner{padding:3.25rem 0;display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center}
+  .club h2{font-size:clamp(1.8rem,5.5vw,2.8rem);max-width:14ch}
+  .club .club-sub{margin:1rem 0 0;max-width:38ch;color:#F3D9CF;font-size:1rem}
+  .club .club-sub b{color:var(--paper)}
+  .postcard{
+    background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:.85rem;
+    box-shadow:7px 7px 0 rgba(0,0,0,.35);padding:1.5rem;position:relative;
+  }
+  .postcard .pc-head{font-family:var(--font-mono);font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;display:flex;justify-content:space-between;gap:1rem;margin-bottom:1.1rem}
+  .postcard .pc-head .stampette{color:var(--red-deep);border:2px solid var(--red);border-radius:.3rem;padding:.05rem .4rem;transform:rotate(3deg)}
+  .field label{display:block;font-family:var(--font-mono);font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.45rem}
+  .field input{
+    width:100%;min-height:3rem;padding:.6rem .85rem;
+    font:1rem var(--font-body);color:var(--ink);
+    background:var(--paper);border:var(--line);border-radius:.55rem;
+  }
+  .field input[aria-invalid="true"]{border-color:var(--red);border-width:3px}
+  .form-row{display:flex;gap:.65rem;flex-wrap:wrap}
+  .form-row input{flex:1 1 12rem}
+  .form-row .btn{flex:0 0 auto}
+  .form-msg{min-height:1.4rem;margin:.6rem 0 0;font-size:.85rem;font-weight:600}
+  .form-msg.err{color:var(--red-deep)}
+  .form-msg.ok{color:#1E5631}
+  .postcard .pc-fine{margin:1rem 0 0;font-family:var(--font-mono);font-size:.68rem;color:var(--ink-soft)}
+  .joined{text-align:left;padding:.25rem 0}
+  .joined .big-stamp{
+    display:inline-block;border:3px solid var(--red);color:var(--red-deep);border-radius:.5rem;
+    font-family:var(--font-display);font-size:1.25rem;text-transform:uppercase;
+    padding:.6rem .9rem;transform:rotate(-4deg);margin-bottom:1rem;
+  }
+  .joined p{margin:.35rem 0;font-size:.95rem}
+  .joined .linkish{font-family:var(--font-mono);font-size:.75rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:.4rem 0;min-height:2.75rem;display:inline-flex;align-items:center}
+  @media (max-width:800px){.club-inner{grid-template-columns:1fr;padding:2.5rem 0}}
+
+  /* ============ Footer ============ */
+  footer.site{background:var(--ink);color:var(--paper);padding:2.25rem 0 calc(2.25rem + env(safe-area-inset-bottom))}
+  .foot-grid{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;align-items:center}
+  footer .fine{font-family:var(--font-mono);font-size:.72rem;color:#B9B2A4;max-width:52ch}
+  footer nav{display:flex;gap:1.25rem;flex-wrap:wrap}
+  footer nav a{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid transparent;padding-bottom:.15rem}
+  footer nav a:hover{border-bottom-color:var(--yellow);color:var(--yellow)}
+
+  /* ============ Drawer / cart ============ */
+  .overlay{
+    position:fixed;inset:0;background:rgba(23,19,12,.55);z-index:90;
+    opacity:0;pointer-events:none;transition:opacity .25s ease;
+  }
+  .overlay.show{opacity:1;pointer-events:auto}
+  .drawer{
+    position:fixed;z-index:100;background:var(--paper);
+    display:flex;flex-direction:column;
+    right:0;top:0;height:100dvh;width:min(26.5rem,100%);
+    border-left:3px solid var(--ink);
+    transform:translateX(102%);
+    transition:transform .3s cubic-bezier(.3,.9,.3,1);
+  }
+  .drawer.open{transform:translateX(0)}
+  .drawer-head{
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding:1rem 1.25rem;border-bottom:var(--line);background:var(--card);
+  }
+  .drawer-head h2{font-size:1.05rem}
+  .icon-btn{
+    width:2.75rem;height:2.75rem;display:grid;place-items:center;
+    border:var(--line);border-radius:.55rem;background:var(--card);
+    box-shadow:var(--shadow-sm);
+  }
+  .icon-btn:active{transform:translate(2px,2px);box-shadow:none}
+  .icon-btn svg{width:1.1rem;height:1.1rem}
+  .ship-meter{padding:.9rem 1.25rem;border-bottom:2px dashed var(--ink);background:var(--card)}
+  .ship-meter p{margin:0 0 .5rem;font-family:var(--font-mono);font-size:.78rem;font-weight:700}
+  .ship-meter p b{color:var(--red-deep)}
+  .meter{height:.85rem;border:var(--line);border-radius:1rem;background:var(--paper);overflow:hidden}
+  .meter i{display:block;height:100%;background:var(--yellow);border-right:2px solid var(--ink);transition:width .35s ease;min-width:0}
+  .meter.full i{background:var(--sage);border-right:none}
+  .cart-list{flex:1;overflow-y:auto;padding:1rem 1.25rem;display:flex;flex-direction:column;gap:.75rem}
+  .cart-item{
+    display:grid;grid-template-columns:auto 1fr auto;gap:.85rem;align-items:center;
+    background:var(--card);border:var(--line);border-radius:.7rem;padding:.6rem .75rem;
+  }
+  .ci-thumb{width:3.1rem;height:3.1rem;border:var(--line);border-radius:.5rem;display:grid;place-items:center}
+  .ci-thumb svg{width:1.9rem;height:1.9rem}
+  .ci-name{font-weight:700;font-size:.9rem;line-height:1.25}
+  .ci-tag{display:inline-block;background:var(--red);color:var(--paper);border:1.5px solid var(--ink);border-radius:.3rem;font-family:var(--font-mono);font-size:.55rem;font-weight:700;letter-spacing:.1em;padding:.02rem .3rem;vertical-align:middle;margin-left:.35rem}
+  .ci-price{font-family:var(--font-mono);font-weight:800;font-size:.95rem;margin-top:.15rem}
+  .ci-price small{font-weight:400;color:var(--ink-soft)}
+  .qty{display:flex;align-items:center;border:var(--line);border-radius:.55rem;overflow:hidden;background:var(--paper)}
+  .qty button{width:2.4rem;height:2.4rem;display:grid;place-items:center;font-family:var(--font-mono);font-weight:800;font-size:1.1rem}
+  .qty button:hover{background:var(--yellow)}
+  .qty output{min-width:2.1rem;text-align:center;font-family:var(--font-mono);font-weight:800;font-size:.95rem}
+  .ci-remove{grid-column:1 / -1;justify-self:start;font-family:var(--font-mono);font-size:.7rem;font-weight:700;letter-spacing:.06em;text-decoration:underline;text-underline-offset:3px;color:var(--red-deep);padding:.25rem .1rem;min-height:2rem}
+  .cart-empty{margin:auto;text-align:center;padding:2rem 1rem;display:flex;flex-direction:column;gap:1rem;align-items:center}
+  .cart-empty svg{width:4rem;height:4rem;color:var(--ink-soft)}
+  .cart-empty p{margin:0;font-weight:700;max-width:20ch}
+  .drawer-foot{border-top:var(--line);background:var(--card);padding:1rem 1.25rem calc(1rem + env(safe-area-inset-bottom))}
+  .totals{display:flex;flex-direction:column;gap:.35rem;margin-bottom:.85rem}
+  .totals div{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.88rem}
+  .totals .grand{font-weight:800;font-size:1.05rem;border-top:2px dashed var(--ink);padding-top:.45rem}
+  .drawer-foot .btn{width:100%}
+  .confirm-view,.done-view{padding:1.5rem 1.25rem;overflow-y:auto}
+  .confirm-view h3,.done-view h3{font-size:1.1rem;margin-bottom:1rem}
+  .confirm-view .totals{margin:1.25rem 0}
+  .done-view{text-align:center;display:flex;flex-direction:column;align-items:center;gap:.75rem;padding-top:3rem}
+  .done-view .big-stamp{border:3px solid #1E5631;color:#1E5631;border-radius:.5rem;font-family:var(--font-display);font-size:1.3rem;text-transform:uppercase;padding:.6rem .9rem;transform:rotate(-5deg)}
+  .done-view .order-no{font-family:var(--font-mono);font-weight:800;font-size:1.05rem;background:var(--paper);border:var(--line);border-radius:.45rem;padding:.45rem .8rem}
+  .done-view p{margin:0;max-width:26ch}
+  @media (max-width:640px){
+    .drawer{
+      top:auto;bottom:0;right:0;left:0;width:100%;height:auto;max-height:88dvh;
+      border-left:none;border-top:3px solid var(--ink);
+      border-radius:1.1rem 1.1rem 0 0;
+      transform:translateY(105%);
+    }
+    .drawer.open{transform:translateY(0)}
+    .drawer::before{content:"";width:3.25rem;height:.4rem;border-radius:1rem;background:var(--ink-soft);margin:.55rem auto 0}
+    .drawer-head{border-top-left-radius:1rem;border-top-right-radius:1rem}
+  }
+
+  /* ============ Toasts ============ */
+  .toasts{
+    position:fixed;z-index:120;left:50%;bottom:calc(1.25rem + env(safe-area-inset-bottom));
+    transform:translateX(-50%);display:flex;flex-direction:column;gap:.6rem;
+    width:min(22rem,calc(100% - 2rem));pointer-events:none;
+  }
+  .toast{
+    background:var(--ink);color:var(--paper);border:2px solid var(--paper);
+    border-radius:.6rem;padding:.75rem 1rem;
+    font-family:var(--font-mono);font-size:.8rem;font-weight:700;
+    box-shadow:var(--shadow-sm);
+    display:flex;gap:.6rem;align-items:center;
+    animation:toast-in .25s ease;
+  }
+  .toast.warn{background:var(--red-deep)}
+  .toast.ok{background:#1E5631}
+  @keyframes toast-in{from{opacity:0;transform:translateY(.75rem)}to{opacity:1;transform:none}}
+  .toast.bye{opacity:0;transform:translateY(.5rem);transition:opacity .3s,transform .3s}
+
+  /* ============ Motion & print ============ */
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}
+    .ticker-track{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#deal">Skip to today's deal</a>
+
+<!-- Shared inline icon set (no network requests) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.2 2 5 14h5.4l-1.6 8L19 9.5h-6.2L13.2 2z" fill="currentColor"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5.5 8.5h13l1 11a1.7 1.7 0 0 1-1.7 1.9H6.2a1.7 1.7 0 0 1-1.7-1.9l1-11z"/><path d="M9 10.5V6a3 3 0 0 1 6 0v4.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 10 18 20 6"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h16m-6-6 6 6-6 6"/></symbol>
+
+    <!-- Product art, drawn by hand: ink lines, one flat accent each -->
+    <symbol id="a-cable" viewBox="0 0 64 64" fill="none" stroke="#17130C" stroke-width="3" stroke-linecap="round">
+      <rect x="4" y="25" width="11" height="14" rx="2" fill="#F5B819"/>
+      <rect x="49" y="25" width="11" height="14" rx="2" fill="#F5B819"/>
+      <path d="M15 32c7 0 8-13 17-13s10 26 17 26"/>
+    </symbol>
+    <symbol id="a-angle" viewBox="0 0 64 64" fill="none" stroke="#17130C" stroke-width="3" stroke-linecap="round">
+      <rect x="6" y="36" width="13" height="12" rx="2" fill="#F6C9B4"/>
+      <rect x="42" y="10" width="12" height="13" rx="2" fill="#F5B819"/>
+      <path d="M19 42h9a8 8 0 0 0 8-8v-11"/>
+    </symbol>
+    <symbol id="a-retract" viewBox="0 0 64 64" fill="none" stroke="#17130C" stroke-width="3" stroke-linecap="round">
+      <circle cx="30" cy="34" r="13" fill="#F5B819"/>
+      <circle cx="30" cy="34" r="4" fill="#17130C"/>
+      <path d="M43 34h6l5-7"/><rect x="50" y="16" width="8" height="7" rx="1.5" fill="#F6C9B4"/>
+    </symbol>
+    <symbol id="a-shorty" viewBox="0 0 64 64" fill="none" stroke="#17130C" stroke-width="3" stroke-linecap="round">
+      <path d="M10 16h44M10 32h44M10 48h44"/>
+      <rect x="6" y="12" width="9" height="8" rx="2" fill="#F5B819"/><rect x="49" y="12" width="9" height="8" rx="2" fill="#F5B819"/>
+      <rect x="6" y="28" width="9" height="8" rx="2" fill="#F6C9B4"/><rect x="49" y="28" width="9" height="8" rx="2" fill="#F6C9B4"/>
+      <rect x="6" y="44" width="9" height="8" rx="2" fill="#F5B819"/><rect x="49" y="44" width="9" height="8" rx="2" fill="#F5B819"/>
+    </symbol>
+    <symbol id="a-case" viewBox="0 0 64 64" fill="none" stroke="#17130C" stroke-width="3" stroke-linecap="round">
+      <rect x="18" y="8" width="28" height="48" rx="7" fill="#CFE3D2"/>
+      <circle cx="26" cy="16" r="3.2" fill="#17130C"/>
+      <path d="M18 25h28"/>
+    </symbol>
+    <symbol id="a-clear" viewBox="0 0 64 64" fill="none" stroke="#17130C" stroke-width="3" stroke-linecap="round">
+      <rect x="18" y="8" width="28" height="48" rx="7"/>
+      <rect x="22.5" y="12.5" width="19" height="39" rx="4" stroke-dasharray="4 5"/>
+      <circle cx="26" cy="17" r="2.6" fill="#17130C"/>
+    </symbol>
+    <symbol id="a-wallet" viewBox="0 0 64 64" fill="none" stroke="#17130C" stroke-width="3" stroke-linecap="round">
+      <rect x="18" y="8" width="28" height="48" rx="7" fill="#CFE3D2"/>
+      <rect x="23" y="34" width="18" height="11" rx="2" fill="#F5B819"/>
+      <path d="M23 38.5h18"/><circle cx="26" cy="16" r="2.6" fill="#17130C"/>
+    </symbol>
+    <symbol id="a-ring" viewBox="0 0 64 64" fill="none" stroke="#17130C" stroke-width="3" stroke-linecap="round">
+      <rect x="18" y="8" width="28" height="48" rx="7" fill="#CFE3D2"/>
+      <circle cx="32" cy="38" r="8" fill="#F5B819"/>
+      <circle cx="32" cy="38" r="3.5" fill="#F4EFE2"/>
+      <circle cx="26" cy="16" r="2.6" fill="#17130C"/>
+    </symbol>
+    <symbol id="a-prot" viewBox="0 0 64 64" fill="none" stroke="#17130C" stroke-width="3" stroke-linecap="round">
+      <rect x="21" y="9" width="22" height="46" rx="5" fill="#CFE3D2"/>
+      <path d="M14 14l4 4M12 22l3 1.5" stroke="#F5B819" stroke-width="3.4"/>
+      <circle cx="32" cy="15" r="1.8" fill="#17130C"/>
+    </symbol>
+    <symbol id="a-plug" viewBox="0 0 64 64" fill="none" stroke="#17130C" stroke-width="3" stroke-linecap="round">
+      <rect x="21" y="9" width="5.5" height="12" rx="2" fill="#17130C"/>
+      <rect x="37.5" y="9" width="5.5" height="12" rx="2" fill="#17130C"/>
+      <rect x="14" y="21" width="36" height="32" rx="7" fill="#F6C9B4"/>
+      <rect x="26" y="33" width="12" height="7" rx="3.5" fill="#F4EFE2"/>
+    </symbol>
+    <symbol id="a-travel" viewBox="0 0 64 64" fill="none" stroke="#17130C" stroke-width="3" stroke-linecap="round">
+      <rect x="14" y="14" width="36" height="36" rx="9" fill="#F6C9B4"/>
+      <circle cx="26" cy="26" r="3.5" fill="#17130C"/>
+      <circle cx="38" cy="26" r="3.5" fill="#F5B819"/>
+      <circle cx="26" cy="38" r="3.5" fill="#F5B819"/>
+      <circle cx="38" cy="38" r="3.5" fill="#17130C"/>
+    </symbol>
+    <symbol id="a-bank" viewBox="0 0 64 64" fill="none" stroke="#17130C" stroke-width="3" stroke-linecap="round">
+      <rect x="12" y="18" width="40" height="30" rx="7" fill="#F6C9B4"/>
+      <path d="M34 23 26 34h6l-2.5 8L38 30h-6l2-7z" fill="#F5B819" stroke-width="2.4" stroke-linejoin="round"/>
+      <circle cx="17" cy="44" r="1.6" fill="#17130C"/><circle cx="22" cy="44" r="1.6" fill="#17130C"/>
+    </symbol>
+    <symbol id="a-pad" viewBox="0 0 64 64" fill="none" stroke="#17130C" stroke-width="3" stroke-linecap="round">
+      <ellipse cx="32" cy="38" rx="24" ry="11" fill="#F6C9B4"/>
+      <ellipse cx="32" cy="34" rx="13" ry="6" fill="#F4EFE2"/>
+      <path d="M33.5 26 28 32.5h4.5L30 38l6.5-7h-4.5l1.5-5z" fill="#F5B819" stroke-width="2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="a-car" viewBox="0 0 64 64" fill="none" stroke="#17130C" stroke-width="3" stroke-linecap="round">
+      <rect x="25" y="8" width="14" height="12" rx="3" fill="#17130C"/>
+      <rect x="16" y="20" width="32" height="36" rx="8" fill="#F6C9B4"/>
+      <rect x="23" y="30" width="7" height="5" rx="2.5" fill="#F4EFE2"/>
+      <rect x="34" y="30" width="7" height="5" rx="2.5" fill="#F4EFE2"/>
+      <circle cx="32" cy="45" r="3" fill="#F5B819"/>
+    </symbol>
+    <symbol id="a-gan" viewBox="0 0 64 64" fill="none" stroke="#17130C" stroke-width="3" stroke-linecap="round">
+      <rect x="22" y="6" width="5.5" height="10" rx="2" fill="#17130C"/>
+      <rect x="36.5" y="6" width="5.5" height="10" rx="2" fill="#17130C"/>
+      <rect x="12" y="16" width="40" height="40" rx="8" fill="#F6C9B4"/>
+      <path d="M35 24 26 36h6l-2.5 9L40 32h-6l1-8z" fill="#F5B819" stroke-width="2.4" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Deal ticker (decorative repeat; the same facts are announced in the hero) -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<header class="site">
+  <div class="wrap site-inner">
+    <a class="logo" href="#top" aria-label="CheapCharge home">
+      <span class="logo-badge"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span>
+      <span><strong>CHEAP<em>CHARGE</em></strong></span>
+    </a>
+    <nav class="main" aria-label="Site sections">
+      <a href="#deal">Today's deal</a>
+      <a href="#aisles">Aisles</a>
+      <a href="#prices">Price list</a>
+      <a href="#club">Email club</a>
+    </nav>
+    <button class="cart-btn" id="cartOpen" type="button" aria-haspopup="dialog" aria-controls="cartDrawer">
+      <svg aria-hidden="true"><use href="#i-bag"/></svg>
+      <span>Cart</span>
+      <span class="cart-count" id="cartCount" hidden aria-hidden="true">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ Hero + daily deal ============ -->
+  <section class="hero wrap" id="deal" aria-labelledby="heroTitle">
+    <p class="kicker">Cables · Cases · Chargers</p>
+    <h1 id="heroTitle">Every single thing under <span class="ten">$10.</span></h1>
+    <p class="lede">No catch, no membership math. A <b>new deal drops at midnight</b>, every night — and the email club gets it first at 7:00&nbsp;AM.</p>
+
+    <div class="deal-zone">
+      <article class="ticket" id="ticket" aria-labelledby="dealName">
+        <div class="ticket-body">
+          <span class="deal-tag">Deal of the day</span>
+          <h2 id="dealName">—</h2>
+          <div class="price-line">
+            <span class="price-now mono" id="dealPrice">$0.00</span>
+            <span class="price-old" id="dealOld">$0.00</span>
+            <span class="price-save" id="dealSave">save $0</span>
+          </div>
+          <div>
+            <p class="count-label" id="countLabel">This deal dies in</p>
+            <div class="count" role="timer" aria-live="off" aria-describedby="countSr">
+              <div class="cell"><div class="num" id="cdH" aria-hidden="true">00</div><div class="lab">hrs</div></div>
+              <div class="colon" aria-hidden="true">:</div>
+              <div class="cell"><div class="num" id="cdM" aria-hidden="true">00</div><div class="lab">min</div></div>
+              <div class="colon" aria-hidden="true">:</div>
+              <div class="cell"><div class="num" id="cdS" aria-hidden="true">00</div><div class="lab">sec</div></div>
+            </div>
+            <span class="sr-only" id="countSr">Today's deal ends at midnight, then a new deal starts.</span>
+          </div>
+          <div class="ticket-cta">
+            <button class="btn red" type="button" id="dealAdd">Grab the deal</button>
+            <span class="fine">Limit 3 per person · today only</span>
+          </div>
+        </div>
+        <div class="stub" aria-hidden="true">
+          <span class="stamp">Under<br>$10<br>guaranteed</span>
+          <svg class="barcode" id="stubBarcode" viewBox="0 0 100 34" preserveAspectRatio="none"></svg>
+          <span class="stub-no">NO. 000010</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ Aisles ============ -->
+  <section id="aisles" aria-labelledby="aislesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="aislesTitle">Shop the aisles</h2>
+        <span class="hint">Swipe each shelf →</span>
+      </div>
+      <div class="aisle-title"><span class="no">Aisle 01</span><h3>Cables</h3></div>
+      <ul class="shelf" id="shelf-cables" style="list-style:none;margin:0;padding-inline:0"></ul>
+
+      <div class="aisle-title"><span class="no">Aisle 02</span><h3>Cases</h3></div>
+      <ul class="shelf" id="shelf-cases" style="list-style:none;margin:0;padding-inline:0"></ul>
+
+      <div class="aisle-title"><span class="no">Aisle 03</span><h3>Chargers</h3></div>
+      <ul class="shelf" id="shelf-chargers" style="list-style:none;margin:0;padding-inline:0"></ul>
+    </div>
+  </section>
+
+  <!-- ============ Price board ============ -->
+  <section id="prices" aria-labelledby="boardTitle">
+    <div class="wrap">
+      <div class="board">
+        <h2 id="boardTitle">The whole store, on one receipt</h2>
+        <p class="sub">Tap a line to jump straight to it</p>
+        <ul id="boardList"></ul>
+        <div class="foot">
+          <span class="note">15 items · highest price $9.99 · lowest $3.49</span>
+          <svg id="barcode" viewBox="0 0 220 34" preserveAspectRatio="none" role="img" aria-label="Decorative barcode"></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Email club ============ -->
+  <section class="club" id="club" aria-labelledby="clubTitle">
+    <div class="wrap club-inner">
+      <div>
+        <h2 id="clubTitle">Never sleep through a deal.</h2>
+        <p class="club-sub">One email a day at <b>7:00 AM sharp</b>. Tomorrow's deal, the price, and nothing else. Unsubscribe whenever — no hard feelings.</p>
+      </div>
+      <div class="postcard">
+        <div class="pc-head"><span>Daily deal dispatch</span><span class="stampette">7:00 AM daily</span></div>
+        <div id="clubFormWrap">
+          <form id="clubForm" novalidate>
+            <div class="field">
+              <label for="emailInput">Email address</label>
+              <div class="form-row">
+                <input type="email" id="emailInput" name="email" autocomplete="email" inputmode="email"
+                       placeholder="you@example.com" aria-describedby="formMsg" required>
+                <button class="btn yellow" type="submit" id="clubSubmit">Sign me up</button>
+              </div>
+            </div>
+            <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+          </form>
+          <p class="pc-fine">No spam, no reselling your address. Roughly 4 seconds of reading per day.</p>
+        </div>
+        <div id="clubJoined" class="joined" hidden>
+          <span class="big-stamp">You're in</span>
+          <p id="joinedLine">Tomorrow's deal lands at 7:00 AM.</p>
+          <button class="linkish" type="button" id="clubReset">Wrong address? Update it</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot-grid">
+    <p class="fine">CheapCharge — dime-store tech, honest prices. Everything in the store is under $10, and a new deal drops every midnight. If it breaks within 90 days, we replace it, no receipt archaeology required.</p>
+    <nav aria-label="Footer">
+      <a href="#deal">Deal</a>
+      <a href="#aisles">Aisles</a>
+      <a href="#prices">Prices</a>
+      <a href="#club">Email club</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- ============ Cart drawer ============ -->
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <h2 id="drawerTitle">Your cart</h2>
+    <button class="icon-btn" type="button" id="cartClose" aria-label="Close cart">
+      <svg aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+  </div>
+
+  <div id="viewCart" class="view">
+    <div class="ship-meter">
+      <p id="shipMsg">Spend $15 for free shipping</p>
+      <div class="meter" id="meter" role="presentation"><i id="meterFill" style="width:0%"></i></div>
+    </div>
+    <div class="cart-list" id="cartList"></div>
+    <div class="drawer-foot">
+      <div class="totals">
+        <div><span>Subtotal</span><span id="subTotal">$0.00</span></div>
+        <div><span>Shipping</span><span id="shipCost">—</span></div>
+      </div>
+      <button class="btn" type="button" id="checkoutBtn">Checkout</button>
+    </div>
+  </div>
+
+  <div id="viewConfirm" class="view" hidden>
+    <div class="confirm-view">
+      <h3>One last look</h3>
+      <ul class="cart-list" id="confirmList" style="padding:0;flex:none"></ul>
+      <div class="totals">
+        <div><span>Subtotal</span><span id="cSub">$0.00</span></div>
+        <div><span>Shipping</span><span id="cShip">—</span></div>
+        <div class="grand"><span>Total</span><span id="cTotal">$0.00</span></div>
+      </div>
+      <button class="btn red" type="button" id="placeOrder">Place order</button>
+      <p style="margin:1rem 0 0" class="mono" style="font-size:.72rem"><button class="linkish" type="button" id="backToCart" style="color:var(--ink);font-family:var(--font-mono);font-size:.78rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:.5rem 0">Back to cart</button></p>
+    </div>
+  </div>
+
+  <div id="viewDone" class="view" hidden>
+    <div class="done-view">
+      <span class="big-stamp">Order placed</span>
+      <span class="order-no" id="orderNo">CC-000000</span>
+      <p>Confirmation is on its way. A new deal drops at midnight — the email club sees it first.</p>
+      <button class="btn" type="button" id="doneClose">Keep shopping</button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ Toasts + live region ============ -->
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+<div class="sr-only" role="status" aria-live="polite" id="cartLive"></div>
+
+<noscript>
+  <p style="max-width:40ch;margin:2rem auto;padding:0 1rem;font-weight:700">
+    CheapCharge needs JavaScript for the cart and the daily deal — please enable it and refresh.
+  </p>
+</noscript>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- Catalog ---------- */
+  const PRODUCTS = [
+    { id:'c1', cat:'cables',  name:'10ft Braided USB-C Cable', price:4.99, old:8.99, art:'a-cable',  plate:'var(--mustard)' },
+    { id:'c2', cat:'cables',  name:'6ft Fast-Charge Cable',   price:5.49,           art:'a-angle',  plate:'var(--mustard)', featured:true },
+    { id:'c3', cat:'cables',  name:'Retractable 3-in-1 Cable',price:6.99,           art:'a-retract',plate:'var(--mustard)' },
+    { id:'c4', cat:'cables',  name:'Right-Angle Gamer Cable', price:4.49, old:7.99, art:'a-angle',  plate:'var(--mustard)' },
+    { id:'c5', cat:'cables',  name:'1ft Shorty 3-Pack',        price:3.99,           art:'a-shorty', plate:'var(--mustard)' },
+    { id:'s1', cat:'cases',   name:'Cloud Shockproof Case',   price:7.99, old:14.00,art:'a-case',   plate:'var(--sage)', featured:true },
+    { id:'s2', cat:'cases',   name:'Clear Slim Case',         price:5.99,           art:'a-clear',  plate:'var(--sage)' },
+    { id:'s3', cat:'cases',   name:'Card-Slot Wallet Case',   price:8.49,           art:'a-wallet', plate:'var(--sage)' },
+    { id:'s4', cat:'cases',   name:'Ring Grip Case',          price:6.49,           art:'a-ring',   plate:'var(--sage)' },
+    { id:'s5', cat:'cases',   name:'Screen Protector 2-Pack', price:3.49,           art:'a-prot',   plate:'var(--sage)' },
+    { id:'p1', cat:'chargers',name:'20W Mini Fast Plug',      price:6.99, old:12.99,art:'a-plug',   plate:'var(--peach)', featured:true },
+    { id:'p2', cat:'chargers',name:'3-in-1 Travel Wall Plug', price:8.99,           art:'a-travel', plate:'var(--peach)' },
+    { id:'p3', cat:'chargers',name:'10,000mAh Power Bank',    price:9.49, old:19.00,art:'a-bank',   plate:'var(--peach)' },
+    { id:'p4', cat:'chargers',name:'Wireless Charging Pad',   price:8.99, old:15.00,art:'a-pad',    plate:'var(--peach)' },
+    { id:'p5', cat:'chargers',name:'Dual Car Charger',        price:5.99,           art:'a-car',    plate:'var(--peach)' },
+    { id:'p6', cat:'chargers',name:'30W GaN Fast Brick',      price:9.99,           art:'a-gan',    plate:'var(--peach)' }
+  ];
+  const byId = id => PRODUCTS.find(p => p.id === id);
+
+  /* Rotating deal pool — one per calendar day, deterministic */
+  const DEALS = [
+    { id:'p1', price:4.49, old:12.99 },
+    { id:'p3', price:7.49, old:19.99 },
+    { id:'c3', price:3.99, old:9.99  },
+    { id:'s1', price:5.99, old:14.00 },
+    { id:'p4', price:6.49, old:15.00 }
+  ];
+
+  const FREE_SHIP = 15, SHIP_COST = 2.99, MAX_QTY = 10, DEAL_MAX = 3;
+
+  /* ---------- Helpers ---------- */
+  const $ = s => document.querySelector(s);
+  const money = n => '$' + n.toFixed(2);
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const store = {
+    get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
+    set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){ /* private mode: run in-memory */ } },
+    del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  };
+
+  function toast(msg, kind){
+    const box = $('#toasts');
+    while(box.children.length >= 3) box.firstChild.remove();
+    const t = document.createElement('div');
+    t.className = 'toast' + (kind ? ' ' + kind : '');
+    t.textContent = msg;
+    box.appendChild(t);
+    setTimeout(() => { t.classList.add('bye'); setTimeout(() => t.remove(), 350); }, 2800);
+  }
+
+  function barcode(svg, w){
+    // deterministic pseudo-barcode so it never reshuffles
+    let x = 0, i = 0, out = '';
+    while(x < w - 3){
+      const bw = [2,3,2,5,2,3,7,2][i % 8];
+      out += `<rect x="${x}" y="0" width="${bw}" height="34" fill="#17130C"/>`;
+      x += bw + ([3,2,4,2,3,5][i % 6]); i++;
+    }
+    svg.innerHTML = out;
+  }
+
+  /* ---------- State ---------- */
+  let cart = []; // [{id, qty, price}]
+  let currentDeal = null;
+  let drawerOpen = false, lastFocus = null;
+
+  /* ---------- Daily deal ---------- */
+  const dayIndex = () => {
+    const d = new Date();
+    return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000);
+  };
+  function nextMidnight(){
+    const m = new Date(); m.setHours(24, 0, 0, 0); return m;
+  }
+
+  function renderDeal(){
+    currentDeal = DEALS[dayIndex() % DEALS.length];
+    const p = byId(currentDeal.id);
+    $('#dealName').textContent = p.name;
+    $('#dealPrice').textContent = money(currentDeal.price);
+    $('#dealOld').textContent = money(currentDeal.old);
+    $('#dealSave').textContent = 'save ' + money(currentDeal.old - currentDeal.price);
+    renderTicker();
+    syncDealButton();
+  }
+
+  function renderTicker(){
+    const p = byId(currentDeal.id);
+    const line = `TODAY ONLY — ${p.name.toUpperCase()} ${money(currentDeal.price)} — NEW DEAL EVERY MIDNIGHT — EVERYTHING UNDER $10 — NO CATCH — `;
+    $('#tickerTrack').innerHTML = `<span>${line.repeat(3)}</span><span aria-hidden="true">${line.repeat(3)}</span>`;
+  }
+
+  function syncDealButton(){
+    const inCart = cart.find(i => i.id === currentDeal.id && i.price === currentDeal.price);
+    const btn = $('#dealAdd');
+    if(inCart && inCart.qty >= DEAL_MAX){
+      btn.disabled = true;
+      btn.textContent = 'Deal maxed — 3 in cart';
+    } else if(inCart){
+      btn.disabled = false;
+      btn.textContent = 'Add one more — ' + money(currentDeal.price);
+    } else {
+      btn.disabled = false;
+      btn.textContent = 'Grab the deal — ' + money(currentDeal.price);
+    }
+    $('#ticket').classList.toggle('torn', !!inCart);
+  }
+
+  function tickCountdown(){
+    const diff = nextMidnight() - new Date();
+    if(diff <= 0){
+      renderDeal(); // midnight rollover: new deal, no reload needed
+      toast('Midnight. A new deal just dropped.', 'ok');
+      return;
+    }
+    const s = Math.floor(diff / 1000);
+    const pad = n => String(n).padStart(2, '0');
+    $('#cdH').textContent = pad(Math.floor(s / 3600));
+    $('#cdM').textContent = pad(Math.floor(s % 3600 / 60));
+    $('#cdS').textContent = pad(s % 60);
+  }
+  setInterval(tickCountdown, 1000);
+  document.addEventListener('visibilitychange', () => { if(!document.hidden) tickCountdown(); });
+
+  $('#dealAdd').addEventListener('click', () => {
+    addToCart(currentDeal.id, currentDeal.price);
+  });
+
+  /* ---------- Aisles ---------- */
+  function renderShelves(){
+    const cats = { cables:'Cables', cases:'Cases', chargers:'Chargers' };
+    Object.keys(cats).forEach(cat => {
+      const shelf = $('#shelf-' + cat);
+      shelf.innerHTML = '';
+      PRODUCTS.filter(p => p.cat === cat).forEach(p => shelf.appendChild(makeCard(p));
+    });
+  }
+
+  function makeCard(p){
+    const li = document.createElement('li');
+    li.className = 'pcard' + (p.featured ? ' featured' : '');
+    li.id = 'card-' + p.id;
+    const inCart = cart.find(i => i.id === p.id);
+    li.innerHTML = `
+      <div class="plate" style="background:${p.plate}">
+        ${p.featured ? '<span class="flag">Best seller</span>' : ''}
+        <svg role="img" aria-label="Illustration of ${p.name}"><use href="#${p.art}"/></svg>
+      </div>
+      <div class="info">
+        <p class="name">${p.name}</p>
+        <div class="price-row">
+          <span class="p">${money(p.price)}</span>
+          ${p.old ? `<span class="was">${money(p.old)}</span>` : ''}
+        </div>
+        <button class="add" type="button" data-add="${p.id}" aria-pressed="${!!inCart}">
+          ${inCart ? 'In cart — add another' : 'Add to cart'}
+        </button>
+      </div>`;
+    return li;
+  }
+
+  function syncCardButtons(){
+    document.querySelectorAll('[data-add]').forEach(btn => {
+      const inCart = cart.find(i => i.id === btn.dataset.add);
+      btn.setAttribute('aria-pressed', String(!!inCart));
+      btn.textContent = inCart ? 'In cart — add another' : 'Add to cart';
+    });
+  }
+
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-add]');
+    if(btn) addToCart(btn.dataset.add);
+  });
+
+  /* ---------- Price board ---------- */
+  function renderBoard(){
+    const list = $('#boardList');
+    list.innerHTML = '';
+    const order = [...PRODUCTS].sort((a,b) => a.price - b.price);
+    order.forEach(p => {
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <button class="row" type="button" data-jump="${p.id}">
+          <span>${p.name}</span>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="cat-tag">${p.cat}</span>
+          <span class="amt">${money(p.price)}</span>
+        </button>`;
+      list.appendChild(li);
+    });
+  }
+
+  document.addEventListener('click', e => {
+    const row = e.target.closest('[data-jump]');
+    if(!row) return;
+    const card = document.getElementById('card-' + row.dataset.jump);
+    if(!card) return;
+    card.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block:'center' });
+    card.classList.add('flash');
+    setTimeout(() => card.classList.remove('flash'), 1600);
+  });
+
+  /* ---------- Cart ---------- */
+  function cartCount(){ return cart.reduce((n,i) => n + i.qty, 0); }
+  function cartSubtotal(){ return cart.reduce((n,i) => n + i.qty * i.price, 0); }
+  function shipping(){ return cartSubtotal() >= FREE_SHIP ? 0 : SHIP_COST; }
+
+  function addToCart(id, priceOverride){
+    const p = byId(id);
+    if(!p) return; // unknown id: never crash
+    const price = typeof priceOverride === 'number' ? priceOverride : p.price;
+    const cap = (priceOverride !== undefined) ? DEAL_MAX : MAX_QTY;
+    const line = cart.find(i => i.id === id && i.price === price);
+    if(line){
+      if(line.qty >= cap){
+        toast(cap === DEAL_MAX ? 'Deal limit is 3 per person' : 'Ten of those is plenty for one cart', 'warn');
+        return;
+      }
+      line.qty++;
+    } else {
+      cart.push({ id, qty:1, price });
+    }
+    persistCart(); renderCart(); syncCardButtons(); syncDealButton(); bumpBadge();
+    announce(`Added ${p.name}. Cart total ${money(cartSubtotal())}.`);
+    toast(`${p.name} added — ${money(price)}`);
+  }
+
+  function changeQty(id, price, delta){
+    const line = cart.find(i => i.id === id && i.price === price);
+    if(!line) return;
+    line.qty += delta;
+    if(line.qty > MAX_QTY){ line.qty = MAX_QTY; toast('Ten of those is plenty for one cart', 'warn'); }
+    if(line.qty <= 0) cart = cart.filter(i => i !== line);
+    persistCart(); renderCart(); syncCardButtons(); syncDealButton(); bumpBadge();
+  }
+
+  function persistCart(){ store.set('cc-cart', cart); }
+  function restoreCart(){
+    const saved = store.get('cc-cart');
+    if(!Array.isArray(saved)) return;
+    cart = saved
+      .filter(i => i && byId(i.id) && Number.isFinite(i.price) && Number.isInteger(i.qty) && i.qty > 0)
+      .map(i => ({ id:i.id, qty: Math.min(i.qty, MAX_QTY), price: i.price }));
+  }
+
+  function bumpBadge(){
+    const n = cartCount(), badge = $('#cartCount');
+    badge.textContent = n;
+    badge.hidden = n === 0;
+    badge.classList.add('pop');
+    setTimeout(() => badge.classList.remove('pop'), 160);
+  }
+
+  function announce(msg){ $('#cartLive').textContent = msg; }
+
+  function renderCart(){
+    const list = $('#cartList');
+    const empty = cart.length === 0;
+    $('#checkoutBtn').disabled = empty;
+
+    if(empty){
+      list.innerHTML = `
+        <div class="cart-empty">
+          <svg aria-hidden="true"><use href="#i-bag"/></svg>
+          <p>Nothing in here yet. Shelves are full, though.</p>
+          <button class="btn ghost" type="button" data-close-browse>Browse the aisles</button>
+        </div>`;
+    } else {
+      list.innerHTML = '';
+      cart.forEach(i => {
+        const p = byId(i.id);
+        const isDeal = currentDeal && i.id === currentDeal.id && i.price === currentDeal.price;
+        const row = document.createElement('div');
+        row.className = 'cart-item';
+        row.innerHTML = `
+          <div class="ci-thumb" style="background:${p.plate}">
+            <svg aria-hidden="true"><use href="#${p.art}"/></svg>
+          </div>
+          <div>
+            <div class="ci-name">${p.name}${isDeal ? '<span class="ci-tag">Deal</span>' : ''}</div>
+            <div class="ci-price">${money(i.price)} <small>× ${i.qty}</small></div>
+          </div>
+          <div class="qty">
+            <button type="button" data-dec="${i.id}" data-price="${i.price}" aria-label="Decrease quantity of ${p.name}">−</button>
+            <output aria-label="Quantity">${i.qty}</output>
+            <button type="button" data-inc="${i.id}" data-price="${i.price}" aria-label="Increase quantity of ${p.name}">+</button>
+          </div>
+          <button class="ci-remove" type="button" data-rm="${i.id}" data-price="${i.price}">Remove</button>`;
+        list.appendChild(row);
+      });
+    }
+
+    // shipping meter + totals
+    const sub = cartSubtotal(), left = FREE_SHIP - sub;
+    const meter = $('#meter'), fill = $('#meterFill');
+    meter.classList.toggle('full', sub >= FREE_SHIP && sub > 0);
+    fill.style.width = Math.min(100, (sub / FREE_SHIP) * 100) + '%';
+    $('#shipMsg').innerHTML = empty
+      ? `Spend ${money(FREE_SHIP)} for free shipping`
+      : (left > 0 ? `<b>${money(left)}</b> away from free shipping` : 'Free shipping unlocked');
+    $('#subTotal').textContent = money(sub);
+    $('#shipCost').textContent = empty ? '—' : (shipping() === 0 ? 'Free' : money(SHIP_COST));
+  }
+
+  document.addEventListener('click', e => {
+    const t = e.target;
+    const inc = t.closest('[data-inc]'), dec = t.closest('[data-dec]'), rm = t.closest('[data-rm]');
+    if(inc) changeQty(inc.dataset.inc, +inc.dataset.price, 1);
+    if(dec) changeQty(dec.dataset.dec, +dec.dataset.price, -1);
+    if(rm){
+      const p = byId(rm.dataset.rm);
+      cart = cart.filter(i => !(i.id === rm.dataset.rm && i.price === +rm.dataset.price));
+      persistCart(); renderCart(); syncCardButtons(); syncDealButton(); bumpBadge();
+      announce(`${p ? p.name : 'Item'} removed.`);
+    }
+    if(t.closest('[data-close-browse]')) closeDrawer();
+  });
+
+  /* ---------- Drawer (dialog behaviour) ---------- */
+  const drawer = $('#cartDrawer'), overlay = $('#overlay');
+  function setView(name){
+    ['viewCart','viewConfirm','viewDone'].forEach(v => {
+      const el = document.getElementById(v);
+      el.hidden = v !== name;
+    });
+  }
+  function openDrawer(){
+    lastFocus = document.activeElement;
+    setView('viewCart'); renderCart();
+    drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false');
+    overlay.hidden = false;
+    requestAnimationFrame(() => overlay.classList.add('show'));
+    document.body.classList.add('locked');
+    drawer.querySelector('#cartClose').focus();
+  }
+  function closeDrawer(){
+    drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true');
+    overlay.classList.remove('show');
+    setTimeout(() => { overlay.hidden = true; }, 260);
+    document.body.classList.remove('locked');
+    if(lastFocus && document.contains(lastFocus)) lastFocus.focus();
+  }
+  $('#cartOpen').addEventListener('click', openDrawer);
+  $('#cartClose').addEventListener('click', closeDrawer);
+  overlay.addEventListener('click', closeDrawer);
+  $('#doneClose').addEventListener('click', () => { cart = []; persistCart(); renderCart(); syncCardButtons(); syncDealButton(); bumpBadge(); closeDrawer(); });
+
+  // Escape + focus trap while the dialog is open
+  document.addEventListener('keydown', e => {
+    if(!drawer.classList.contains('open')) return;
+    if(e.key === 'Escape'){ closeDrawer(); return; }
+    if(e.key !== 'Tab') return;
+    const focusables = drawer.querySelectorAll('button:not([disabled]), input, [href]');
+    if(!focusables.length) return;
+    const first = focusables[0], last = focusables[focusables.length - 1];
+    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  });
+
+  /* ---------- Checkout ---------- */
+  function renderConfirm(){
+    const list = $('#confirmList');
+    list.innerHTML = '';
+    cart.forEach(i => {
+      const p = byId(i.id);
+      const row = document.createElement('div');
+      row.className = 'cart-item';
+      row.innerHTML = `
+        <div class="ci-thumb" style="background:${p.plate}"><svg aria-hidden="true"><use href="#${p.art}"/></svg></div>
+        <div><div class="ci-name">${p.name}</div><div class="ci-price">${money(i.price)} <small>× ${i.qty}</small></div></div>`;
+      list.appendChild(row);
+    });
+    const sub = cartSubtotal();
+    $('#cSub').textContent = money(sub);
+    $('#cShip').textContent = shipping() === 0 ? 'Free' : money(SHIP_COST);
+    $('#cTotal').textContent = money(sub + shipping());
+    $('#placeOrder').textContent = 'Place order — ' + money(sub + shipping());
+  }
+  $('#checkoutBtn').addEventListener('click', () => {
+    if(!cart.length) return; // guard: empty cart never checks out
+    renderConfirm(); setView('viewConfirm');
+  });
+  $('#backToCart').addEventListener('click', () => setView('viewCart'));
+  $('#placeOrder').addEventListener('click', () => {
+    const no = 'CC-' + Date.now().toString(36).toUpperCase().slice(-6);
+    $('#orderNo').textContent = no;
+    setView('viewDone');
+    announce(`Order ${no} placed. Thank you.`);
+    toast(`Order ${no} placed`, 'ok');
+  });
+
+  /* ---------- Email club ---------- */
+  const form = $('#clubForm'), input = $('#emailInput'), msg = $('#formMsg');
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function showJoined(email){
+    $('#clubFormWrap').hidden = true;
+    $('#clubJoined').hidden = false;
+    $('#joinedLine').textContent = `Tomorrow's deal lands at 7:00 AM, headed to ${email}.`;
+  }
+  function showForm(){
+    $('#clubFormWrap').hidden = false;
+    $('#clubJoined').hidden = true;
+  }
+  function setMsg(text, kind){
+    msg.textContent = text || '';
+    msg.className = 'form-msg' + (kind ? ' ' + kind : '');
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const raw = input.value, email = raw.trim().toLowerCase();
+    if(!email){
+      input.setAttribute('aria-invalid','true');
+      setMsg('Type an email first — the deals have to go somewhere.', 'err');
+      input.focus();
+      return;
+    }
+    if(!EMAIL_RE.test(email)){
+      input.setAttribute('aria-invalid','true');
+      setMsg('That doesn\u2019t look like an email. Check for typos like "gmial.com".', 'err');
+      input.focus();
+      return;
+    }
+    input.removeAttribute('aria-invalid');
+    const existing = store.get('cc-email');
+    if(existing && existing.email === email){
+      setMsg('You\u2019re already on the list — deals are already headed your way.', 'ok');
+      showJoined(email);
+      return;
+    }
+    store.set('cc-email', { email, since: new Date().toISOString() });
+    setMsg('', '');
+    showJoined(email);
+    toast('Signed up — first deal lands at 7:00 AM', 'ok');
+    announce('Signed up for the daily deal email.');
+  });
+  input.addEventListener('input', () => {
+    input.removeAttribute('aria-invalid');
+    setMsg('', '');
+  });
+  $('#clubReset').addEventListener('click', () => {
+    store.del('cc-email');
+    showForm();
+    input.value = '';
+    setMsg('Old address removed. Enter a new one.', '');
+    input.focus();
+  });
+  // Restore prior signup on load (fresh visits shouldn't re-ask)
+  const savedEmail = store.get('cc-email');
+  if(savedEmail && typeof savedEmail.email === 'string' && EMAIL_RE.test(savedEmail.email)){
+    showJoined(savedEmail.email);
+  }
+
+  /* ---------- Boot ---------- */
+  barcode($('#barcode'), 220);
+  barcode($('#stubBarcode'), 100);
+  restoreCart();
+  renderDeal();
+  tickCountdown();
+  renderShelves();
+  syncCardButtons();
+  renderBoard();
+  renderCart();
+  bumpBadge();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lindqvist Field — Architecture in Norway &amp; Scotland</title>
+<meta name="description" content="Lindqvist Field is an architecture studio of nine, designing houses, small museums and schools across Norway and Scotland for private homeowners and cultural institutions.">
+<meta name="theme-color" content="#f8f6f1">
+<style>
+  :root{
+    --paper:#f8f6f1;
+    --card:#fffefa;
+    --ink:#22251f;
+    --muted:#575c52;
+    --line:#ddd5c4;
+    --pine:#2e5947;
+    --pine-dark:#24483a;
+    --pine-tint:#e7efe9;
+    --clay:#a34d27;
+    --error:#8a2b0d;
+    --error-bg:#f9ece5;
+    --focus:#1450a8;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    font-size:1.0625rem;
+    line-height:1.65;
+    color:var(--ink);
+    background:var(--paper);
+    overflow-wrap:break-word;
+  }
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0 0 .6em;color:var(--ink)}
+  h1{font-size:clamp(2.1rem,4.5vw + .8rem,3.6rem);letter-spacing:-.01em}
+  h2{font-size:clamp(1.55rem,2.5vw + .6rem,2.3rem)}
+  h3{font-size:1.2rem}
+  p{margin:0 0 1rem}
+  a{color:var(--pine);text-underline-offset:.18em}
+  a:hover{color:var(--pine-dark)}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:2px}
+  svg{max-width:100%;height:auto}
+  [id]{scroll-margin-top:5.5rem}
+  .container{width:min(70rem,100% - 2.5rem);margin-inline:auto}
+  .visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* Skip link */
+  .skip{position:absolute;left:1rem;top:-4rem;z-index:100;background:var(--ink);color:var(--paper);padding:.7rem 1.1rem;border-radius:0 0 8px 8px;text-decoration:none;transition:top .15s ease}
+  .skip:focus{top:0;color:var(--paper)}
+
+  /* Header */
+  .site-header{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line)}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:.8rem}
+  .wordmark{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink);padding:.4rem .2rem}
+  .wordmark svg{flex:none;color:var(--pine)}
+  .wordmark .wm-text{font-family:var(--serif);font-size:1.22rem;font-weight:600;letter-spacing:.01em}
+  .wordmark .wm-sub{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  nav{display:flex;align-items:center}
+  .nav-list{display:flex;flex-wrap:wrap;gap:.15rem;list-style:none;margin:0;padding:0}
+  .nav-list a{display:inline-block;padding:.7rem .95rem;text-decoration:none;color:var(--ink);border-radius:6px;font-size:1rem}
+  .nav-list a:hover{background:var(--pine-tint);color:var(--pine-dark)}
+  .nav-toggle{display:none;align-items:center;gap:.5rem;background:none;border:1.5px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;font-size:1rem;padding:.55rem .9rem;cursor:pointer;min-height:2.75rem}
+  .nav-toggle:hover{background:var(--pine-tint)}
+  .nav-toggle .icon-close{display:none}
+  .nav-toggle[aria-expanded="true"] .icon-open{display:none}
+  .nav-toggle[aria-expanded="true"] .icon-close{display:inline}
+
+  @media (max-width:47.99rem){
+    .js .nav-toggle{display:inline-flex}
+    .js .nav-list{position:absolute;top:100%;left:0;right:0;flex-direction:column;flex-wrap:nowrap;gap:0;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 14px 28px rgba(34,37,31,.12);padding:.4rem 1.25rem 1rem}
+    .js .nav-list[data-open="false"]{display:none}
+    .js .nav-list li{border-top:1px solid var(--line)}
+    .js .nav-list li:first-child{border-top:0}
+    .js .nav-list a{display:block;padding:.95rem .25rem;font-size:1.08rem;border-radius:0}
+  }
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:var(--pine);color:#fff;padding:.85rem 1.5rem;border-radius:8px;border:2px solid var(--pine);text-decoration:none;font-weight:600;font-size:1.02rem;min-height:2.9rem;cursor:pointer}
+  .btn:hover{background:var(--pine-dark);border-color:var(--pine-dark);color:#fff}
+  .btn-ghost{background:transparent;color:var(--pine-dark);border-color:var(--pine)}
+  .btn-ghost:hover{background:var(--pine-tint);color:var(--pine-dark)}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.6rem 0 1.2rem}
+
+  /* Sections */
+  main section{padding-block:clamp(3.2rem,8vw,6rem)}
+  main section + section{border-top:1px solid var(--line)}
+  .kicker{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem;font-weight:600}
+  .lede{font-size:1.22rem;line-height:1.55;max-width:40ch}
+  .muted{color:var(--muted)}
+  .section-intro{max-width:52ch;margin-bottom:2.4rem}
+
+  /* Hero */
+  .hero{padding-block:clamp(3rem,7vw,5.5rem)}
+  .hero-meta{color:var(--muted);font-size:.95rem;margin:0}
+  .hero-art{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(1rem,3vw,2rem)}
+  .hero-art svg{display:block;width:100%}
+  @media (min-width:56rem){
+    .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(2rem,4vw,3.5rem);align-items:center}
+  }
+  @media (max-width:55.99rem){
+    .hero-art{margin-top:2.2rem}
+  }
+
+  /* Work cards */
+  .cards{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));list-style:none;margin:0;padding:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .card figure{margin:0;display:flex;flex-direction:column;height:100%}
+  .card svg{display:block;width:100%;border-bottom:1px solid var(--line)}
+  .card figcaption{padding:1.05rem 1.2rem 1.25rem}
+  .card h3{margin-bottom:.25rem}
+  .card .meta{margin:0;color:var(--muted);font-size:.95rem}
+  .tag{display:inline-block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--pine-dark);background:var(--pine-tint);border-radius:999px;padding:.28rem .7rem;margin-bottom:.6rem}
+
+  /* Awards band */
+  .band{background:var(--pine-dark);color:var(--paper)}
+  .band h2,.band h3{color:var(--paper)}
+  .band .kicker{color:#cfe0d5}
+  .awards-list{display:grid;gap:2rem;list-style:none;margin:0;padding:0}
+  @media (min-width:48rem){.awards-list{grid-template-columns:1fr 1fr}}
+  .award .year{font-family:var(--serif);font-size:2rem;display:block;color:#f3d9c8}
+  .award p{margin:.3rem 0 0;color:#e9efe9}
+
+  /* Studio */
+  .values{display:grid;gap:1.2rem;list-style:none;margin:1.8rem 0 0;padding:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+  .values li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.2rem}
+  .values h3{font-size:1.05rem;margin-bottom:.3rem}
+  .values p{margin:0;color:var(--muted);font-size:.98rem}
+
+  /* Process */
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:1.2rem;counter-reset:step;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+  .steps li{border-top:3px solid var(--pine);padding-top:1rem;counter-increment:step}
+  .steps li::before{content:"0" counter(step);font-family:var(--serif);color:var(--clay);font-size:1.4rem;display:block;margin-bottom:.3rem}
+  .steps h3{font-size:1.08rem;margin-bottom:.3rem}
+  .steps p{margin:0;color:var(--muted);font-size:.98rem}
+
+  /* Contact */
+  .contact-grid{display:grid;gap:2.5rem}
+  @media (min-width:56rem){.contact-grid{grid-template-columns:.9fr 1.1fr;gap:3.5rem}}
+  address{font-style:normal;margin:1.2rem 0}
+  address strong{display:block;margin-bottom:.2rem}
+  .contact-email{font-size:1.25rem;font-weight:600}
+  .form-note{color:var(--muted);font-size:.92rem;margin:.9rem 0 0}
+  .form-legend{color:var(--muted);font-size:.92rem;margin:0 0 1.2rem}
+  .req{color:var(--error);font-weight:700}
+
+  form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(1.2rem,3vw,1.8rem)}
+  .field{margin-bottom:1.2rem}
+  label{display:block;font-weight:600;margin-bottom:.35rem}
+  .hint{color:var(--muted);font-size:.9rem;margin:.35rem 0 0}
+  input[type="text"],input[type="email"],select,textarea{
+    width:100%;font:inherit;color:var(--ink);background:#fff;
+    border:1.5px solid #c8c1af;border-radius:8px;padding:.75rem .9rem;min-height:2.9rem;
+  }
+  textarea{resize:vertical;min-height:9rem}
+  select{
+    appearance:none;-webkit-appearance:none;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232e5947' stroke-width='2'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right .9rem center;padding-right:2.6rem;
+  }
+  input:focus,select:focus,textarea:focus{border-color:var(--pine);outline:3px solid var(--focus);outline-offset:1px}
+  [aria-invalid="true"]{border-color:var(--error)!important;background:#fdf6f3}
+  .field-error{color:var(--error);font-size:.95rem;margin:.4rem 0 0;font-weight:600}
+  .counter{float:right;font-variant-numeric:tabular-nums}
+  .error-summary{background:var(--error-bg);border:1px solid var(--error);border-left:5px solid var(--error);border-radius:8px;padding:1rem 1.2rem;margin-bottom:1.4rem}
+  .error-summary p{font-weight:700;margin:0 0 .4rem;color:var(--error)}
+  .error-summary ul{margin:0;padding-left:1.2rem}
+  .error-summary a{color:var(--error)}
+  .form-status{margin:1rem 0 0;font-weight:600;color:var(--pine-dark)}
+  .no-js-note{background:var(--error-bg);border:1px solid var(--error);border-radius:8px;padding:.9rem 1.1rem;margin-bottom:1.2rem}
+
+  /* Footer */
+  footer{border-top:1px solid var(--line);padding:2rem 0 2.6rem;color:var(--muted);font-size:.95rem}
+  .footer-inner{display:flex;flex-wrap:wrap;gap:.8rem 2rem;justify-content:space-between;align-items:baseline}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important;animation:none!important}
+  }
+  @media (forced-colors:active){
+    .btn,.nav-toggle{border:2px solid ButtonText}
+    .card,.hero-art,input,select,textarea,form{border:1px solid CanvasText}
+    .nav-toggle svg{forced-color-adjust:auto}
+  }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="wordmark" href="#top" aria-label="Lindqvist Field — back to top">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M5 25 L16 8 L27 25" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M2.5 28.5 H29.5" fill="none" stroke="#a34d27" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <span class="wm-text">Lindqvist Field
+        <span class="wm-sub">Architecture · Bergen · Edinburgh</span>
+      </span>
+    </a>
+    <nav aria-label="Primary">
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <svg class="icon-open" width="18" height="13" viewBox="0 0 18 13" aria-hidden="true" focusable="false">
+          <path d="M1 1.5h16M1 6.5h16M1 11.5h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <svg class="icon-close" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+          <path d="M1.5 1.5l11 11M12.5 1.5l-11 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Menu</span>
+      </button>
+      <ul class="nav-list" id="primary-nav" data-open="false">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#studio">Studio</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div>
+        <p class="kicker">Architecture studio · Norway &amp; Scotland</p>
+        <h1 id="hero-title">Houses, museums and schools that belong to their place.</h1>
+        <p class="lede">Lindqvist Field is a studio of nine designing calm, durable buildings in timber and stone — for private homeowners and cultural institutions, between the fjords and the firths.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="#contact">Start a project</a>
+          <a class="btn btn-ghost" href="#work">See our work</a>
+        </div>
+        <p class="hero-meta">Bergen, Norway · Edinburgh, Scotland · Practising since 2014</p>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 560 400" aria-hidden="true" focusable="false">
+          <circle cx="448" cy="78" r="30" fill="#a34d27"/>
+          <path d="M-10 302 L150 128 L310 302" fill="none" stroke="#2e5947" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M170 302 L330 148 L500 302" fill="none" stroke="#2e5947" stroke-width="3" stroke-linejoin="round" opacity=".55"/>
+          <rect x="245" y="234" width="112" height="68" fill="#fffefa" stroke="#22251f" stroke-width="3"/>
+          <path d="M236 234 L301 186 L366 234" fill="#f1ece0" stroke="#22251f" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="329" y="192" width="13" height="26" fill="#fffefa" stroke="#22251f" stroke-width="3"/>
+          <rect x="291" y="262" width="22" height="40" fill="#a34d27"/>
+          <rect x="258" y="248" width="18" height="18" fill="#2e5947"/>
+          <rect x="326" y="248" width="18" height="18" fill="#2e5947"/>
+          <path d="M96 302 l17 -32 l17 32 z" fill="#2e5947"/>
+          <path d="M140 302 l13 -24 l13 24 z" fill="#2e5947" opacity=".7"/>
+          <path d="M0 302 H560" stroke="#22251f" stroke-width="3" stroke-linecap="round"/>
+          <path d="M48 336 H512 M96 362 H464" stroke="#2e5947" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="work-title">
+    <div class="container">
+      <p class="kicker">Selected work</p>
+      <h2 id="work-title">Six buildings, two coastlines</h2>
+      <p class="section-intro muted">A sample of recent projects — private houses, small museums and schools — each drawn from its ground, weather and community.</p>
+      <ul class="cards">
+        <li class="card">
+          <figure>
+            <svg viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+              <rect width="320" height="200" fill="#f3efe5"/>
+              <path d="M0 152 L320 108" stroke="#22251f" stroke-width="3" stroke-linecap="round"/>
+              <rect x="66" y="72" width="82" height="56" fill="#fffefa" stroke="#22251f" stroke-width="3"/>
+              <path d="M58 72 L107 44 L156 72" fill="none" stroke="#22251f" stroke-width="3" stroke-linejoin="round"/>
+              <rect x="92" y="96" width="18" height="32" fill="#a34d27"/>
+              <path d="M78 128 L72 146 M136 128 L142 138" stroke="#22251f" stroke-width="3" stroke-linecap="round"/>
+              <path d="M190 156 H300 M210 172 H286" stroke="#2e5947" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>
+              <circle cx="262" cy="46" r="16" fill="#a34d27"/>
+            </svg>
+            <figcaption>
+              <span class="tag">Private house</span>
+              <h3>Aksla House</h3>
+              <p class="meta">Ålesund, Norway · 2023</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="card">
+          <figure>
+            <svg viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+              <rect width="320" height="200" fill="#f3efe5"/>
+              <rect x="28" y="90" width="264" height="62" fill="#fffefa" stroke="#22251f" stroke-width="3"/>
+              <path d="M28 90 l27 -24 l27 24 l27 -24 l27 24 l27 -24 l27 24 l27 -24 l27 24 l27 -24 l27 24" fill="none" stroke="#22251f" stroke-width="3" stroke-linejoin="round"/>
+              <rect x="52" y="108" width="22" height="22" fill="#2e5947"/>
+              <rect x="92" y="108" width="22" height="22" fill="#2e5947"/>
+              <rect x="132" y="108" width="22" height="22" fill="#2e5947"/>
+              <path d="M262 66 V34 M262 34 l22 8 l-22 8" stroke="#22251f" stroke-width="3" fill="#a34d27" stroke-linejoin="round"/>
+              <path d="M20 168 H300 M48 182 H272" stroke="#2e5947" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>
+            </svg>
+            <figcaption>
+              <span class="tag">Museum</span>
+              <h3>Vaul Maritime Museum</h3>
+              <p class="meta">Isle of Tiree, Scotland · 2022</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="card">
+          <figure>
+            <svg viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+              <rect width="320" height="200" fill="#f3efe5"/>
+              <rect x="40" y="66" width="84" height="96" fill="#fffefa" stroke="#22251f" stroke-width="3"/>
+              <path d="M32 66 L82 34 L132 66" fill="none" stroke="#22251f" stroke-width="3" stroke-linejoin="round"/>
+              <rect x="66" y="92" width="32" height="44" fill="#2e5947"/>
+              <rect x="124" y="104" width="164" height="58" fill="#fffefa" stroke="#22251f" stroke-width="3"/>
+              <rect x="140" y="120" width="16" height="16" fill="#a34d27"/>
+              <rect x="168" y="120" width="16" height="16" fill="#a34d27"/>
+              <rect x="196" y="120" width="16" height="16" fill="#a34d27"/>
+              <rect x="224" y="120" width="16" height="16" fill="#a34d27"/>
+              <rect x="252" y="120" width="16" height="16" fill="#a34d27"/>
+              <circle cx="272" cy="40" r="14" fill="none" stroke="#a34d27" stroke-width="3"/>
+              <path d="M16 162 H304" stroke="#22251f" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <figcaption>
+              <span class="tag">School</span>
+              <h3>Kyrkjebø School</h3>
+              <p class="meta">Høyanger, Norway · 2023</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="card">
+          <figure>
+            <svg viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+              <rect width="320" height="200" fill="#f3efe5"/>
+              <path d="M-6 96 Q60 40 120 92 T250 88 T340 96" fill="none" stroke="#2e5947" stroke-width="3" opacity=".6"/>
+              <rect x="42" y="104" width="236" height="52" fill="#fffefa" stroke="#22251f" stroke-width="3"/>
+              <rect x="70" y="76" width="12" height="30" fill="#fffefa" stroke="#22251f" stroke-width="3"/>
+              <rect x="232" y="76" width="12" height="30" fill="#fffefa" stroke="#22251f" stroke-width="3"/>
+              <rect x="148" y="122" width="24" height="34" fill="#a34d27"/>
+              <rect x="62" y="118" width="14" height="14" fill="#2e5947"/>
+              <rect x="92" y="118" width="14" height="14" fill="#2e5947"/>
+              <rect x="196" y="118" width="14" height="14" fill="#2e5947"/>
+              <rect x="226" y="118" width="14" height="14" fill="#2e5947"/>
+              <rect x="252" y="118" width="14" height="14" fill="#2e5947"/>
+              <path d="M24 156 H296" stroke="#22251f" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <figcaption>
+              <span class="tag">Private house</span>
+              <h3>Glen Rannoch House</h3>
+              <p class="meta">Perthshire, Scotland · 2021</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="card">
+          <figure>
+            <svg viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+              <rect width="320" height="200" fill="#f3efe5"/>
+              <path d="M60 50 L160 26 L260 50" fill="none" stroke="#22251f" stroke-width="3" stroke-linejoin="round"/>
+              <rect x="74" y="52" width="172" height="112" fill="#fffefa" stroke="#22251f" stroke-width="3"/>
+              <path d="M98 52 V164 M122 52 V164 M146 52 V164 M170 52 V164 M194 52 V164 M218 52 V164" stroke="#2e5947" stroke-width="2" opacity=".8"/>
+              <path d="M74 80 H246 M74 108 H246 M74 136 H246" stroke="#22251f" stroke-width="2" opacity=".7"/>
+              <rect x="146" y="108" width="28" height="28" fill="#a34d27"/>
+              <path d="M40 164 H280" stroke="#22251f" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <figcaption>
+              <span class="tag">Museum</span>
+              <h3>Hardanger Weave Gallery</h3>
+              <p class="meta">Ullensvang, Norway · 2020</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="card">
+          <figure>
+            <svg viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+              <rect width="320" height="200" fill="#f3efe5"/>
+              <circle cx="160" cy="44" r="16" fill="#a34d27"/>
+              <path d="M30 82 H290" stroke="#22251f" stroke-width="3" stroke-linecap="round"/>
+              <rect x="30" y="82" width="260" height="80" fill="#fffefa" stroke="#22251f" stroke-width="3"/>
+              <path d="M52 162 v-42 a16 16 0 0 1 32 0 v42 M104 162 v-42 a16 16 0 0 1 32 0 v42 M156 162 v-42 a16 16 0 0 1 32 0 v42 M208 162 v-42 a16 16 0 0 1 32 0 v42" fill="none" stroke="#2e5947" stroke-width="3"/>
+              <path d="M16 162 H304" stroke="#22251f" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <figcaption>
+              <span class="tag">School</span>
+              <h3>Duncairn Primary School</h3>
+              <p class="meta">Angus, Scotland · 2019</p>
+            </figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="awards-title">
+    <div class="container">
+      <p class="kicker">Recognition</p>
+      <h2 id="awards-title">Two national awards</h2>
+      <ul class="awards-list">
+        <li class="award">
+          <span class="year" aria-hidden="true">2023</span>
+          <h3 class="visually-hidden">National Timber Architecture Prize, Norway, 2023</h3>
+          <p><strong>National Timber Architecture Prize</strong> (Norway) — awarded to Kyrkjebø School, for a schoolhouse built almost entirely from local spruce.</p>
+        </li>
+        <li class="award">
+          <span class="year" aria-hidden="true">2022</span>
+          <h3 class="visually-hidden">National Cultural Buildings Award, Scotland, 2022</h3>
+          <p><strong>National Cultural Buildings Award</strong> (Scotland) — awarded to Vaul Maritime Museum, a small gallery shaped by the Atlantic weather.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="studio" aria-labelledby="studio-title">
+    <div class="container">
+      <p class="kicker">The studio</p>
+      <h2 id="studio-title">Nine people, two offices, one landscape</h2>
+      <p class="section-intro">We are nine architects, technologists and landscape designers working between Bergen and Edinburgh. Founded in 2014, the studio takes on a small number of projects at a time — houses for private clients, and museums and schools for cultural institutions — and stays with each one from the first walk of the site to the last hinge.</p>
+      <ul class="values">
+        <li><h3>Landscape first</h3><p>Every project begins with the ground, the light and the weather it stands in.</p></li>
+        <li><h3>Timber &amp; daylight</h3><p>Renewable materials and rooms shaped around the sun's path through the day.</p></li>
+        <li><h3>Built to last</h3><p>Details that can be maintained, repaired and loved for a hundred years.</p></li>
+        <li><h3>Quietly precise</h3><p>Calm drawings, careful budgets, and no surprises on site.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="process" aria-labelledby="process-title">
+    <div class="container">
+      <p class="kicker">Process</p>
+      <h2 id="process-title">How we work</h2>
+      <ol class="steps">
+        <li>
+          <h3>Listening</h3>
+          <p>A long conversation about how you live, teach or exhibit — and a slow walk of the site, in any weather.</p>
+        </li>
+        <li>
+          <h3>Sketching</h3>
+          <p>Two or three options, drawn and modelled, tested against your brief, budget and the planning rules.</p>
+        </li>
+        <li>
+          <h3>Detailing</h3>
+          <p>Every junction drawn, every material sourced as locally as possible, every cost accounted for.</p>
+        </li>
+        <li>
+          <h3>Building</h3>
+          <p>We stay on site alongside the contractors until the keys are in your hand — and come back after the first winter.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <p class="kicker">Contact</p>
+      <h2 id="contact-title">Write to us about your project</h2>
+      <div class="contact-grid">
+        <div>
+          <p>Tell us about the place and what you hope for — a few sentences is plenty. We reply within two working days. <span lang="no">Vi svarer gjerne på norsk.</span></p>
+          <p class="contact-email"><a href="mailto:studio@lindqvistfield.no">studio@lindqvistfield.no</a></p>
+          <address>
+            <strong>Bergen</strong>
+            Nøstegaten 12, 5010 Bergen, Norway<br>
+            <a href="tel:+4755321840">+47 55 32 18 40</a>
+          </address>
+          <address>
+            <strong>Edinburgh</strong>
+            3 Gloucester Lane, Edinburgh EH3 6ED, Scotland<br>
+            <a href="tel:+441312401187">+44 131 240 1187</a>
+          </address>
+          <p class="muted">We take on around eight projects a year, across Norway and Scotland — and occasionally further afield for the right brief.</p>
+        </div>
+        <div>
+          <noscript>
+            <p class="no-js-note">Our enquiry form needs JavaScript to open your email app. In the meantime, please write to us directly at <a href="mailto:studio@lindqvistfield.no">studio@lindqvistfield.no</a>.</p>
+          </noscript>
+          <form id="project-form" novalidate>
+            <div class="error-summary" id="form-summary" role="alert" tabindex="-1" hidden>
+              <p>Please check the following:</p>
+              <ul id="summary-list"></ul>
+            </div>
+            <p class="form-legend" id="form-legend">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
+
+            <div class="field">
+              <label for="f-name">Your name <span class="req" aria-hidden="true">*</span><span class="visually-hidden">(required)</span></label>
+              <input type="text" id="f-name" name="name" autocomplete="name" required maxlength="100" aria-describedby="f-name-error">
+              <p class="field-error" id="f-name-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="f-email">Your email <span class="req" aria-hidden="true">*</span><span class="visually-hidden">(required)</span></label>
+              <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" spellcheck="false" required maxlength="254" aria-describedby="f-email-hint f-email-error">
+              <p class="hint" id="f-email-hint">We only use this to reply to you.</p>
+              <p class="field-error" id="f-email-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="f-type">What kind of project? <span class="req" aria-hidden="true">*</span><span class="visually-hidden">(required)</span></label>
+              <select id="f-type" name="type" required aria-describedby="f-type-error">
+                <option value="" disabled selected>Choose one…</option>
+                <option value="A house">A house</option>
+                <option value="A museum or gallery">A museum or gallery</option>
+                <option value="A school">A school</option>
+                <option value="Something else">Something else</option>
+              </select>
+              <p class="field-error" id="f-type-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="f-where">Where is the project? <span class="req" aria-hidden="true">*</span><span class="visually-hidden">(required)</span></label>
+              <select id="f-where" name="where" required aria-describedby="f-where-error">
+                <option value="" disabled selected>Choose one…</option>
+                <option value="Norway">Norway</option>
+                <option value="Scotland">Scotland</option>
+                <option value="Somewhere else">Somewhere else</option>
+              </select>
+              <p class="field-error" id="f-where-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="f-message">About the project <span class="req" aria-hidden="true">*</span><span class="visually-hidden">(required)</span></label>
+              <textarea id="f-message" name="message" rows="7" required maxlength="1000" aria-describedby="f-message-hint f-message-error"></textarea>
+              <p class="hint" id="f-message-hint">The site, your hopes, rough timescale — up to 1,000 characters. <span class="counter" id="msg-counter" aria-hidden="true">0 / 1000</span></p>
+              <p class="field-error" id="f-message-error" hidden></p>
+            </div>
+
+            <button class="btn" type="submit">Send via your email app</button>
+            <p class="form-note">This opens your email program with everything filled in — nothing is sent or stored on this website.</p>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span>© <span id="year">2025</span> Lindqvist Field · Bergen &amp; Edinburgh</span>
+    <span><a href="mailto:studio@lindqvistfield.no">studio@lindqvistfield.no</a> · <a href="#top">Back to top</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var EMAIL = "studio@lindqvistfield.no";
+
+  /* Current year in footer */
+  var yearEl = document.getElementById("year");
+  if (yearEl) { yearEl.textContent = String(new Date().getFullYear()); }
+
+  /* Mobile navigation */
+  var toggle = document.getElementById("nav-toggle");
+  var navList = document.getElementById("primary-nav");
+  if (toggle && navList) {
+    var setOpen = function (open) {
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      navList.setAttribute("data-open", open ? "true" : "false");
+    };
+    toggle.addEventListener("click", function () {
+      setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+    navList.addEventListener("click", function (e) {
+      if (e.target && e.target.closest && e.target.closest("a")) { setOpen(false); }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    var mq = window.matchMedia("(min-width: 48rem)");
+    var onMqChange = function () { setOpen(false); };
+    if (mq.addEventListener) { mq.addEventListener("change", onMqChange); }
+    else if (mq.addListener) { mq.addListener(onMqChange); }
+  }
+
+  /* Contact form */
+  var form = document.getElementById("project-form");
+  if (!form) { return; }
+
+  var fields = {
+    name: document.getElementById("f-name"),
+    email: document.getElementById("f-email"),
+    type: document.getElementById("f-type"),
+    where: document.getElementById("f-where"),
+    message: document.getElementById("f-message")
+  };
+  var summary = document.getElementById("form-summary");
+  var summaryList = document.getElementById("summary-list");
+  var status = document.getElementById("form-status");
+  var counter = document.getElementById("msg-counter");
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  var errorEl = function (input) { return document.getElementById(input.id + "-error"); };
+
+  var setError = function (input, msg) {
+    var el = errorEl(input);
+    el.textContent = msg;
+    el.hidden = false;
+    input.setAttribute("aria-invalid", "true");
+  };
+  var clearError = function (input) {
+    var el = errorEl(input);
+    el.textContent = "";
+    el.hidden = true;
+    input.removeAttribute("aria-invalid");
+  };
+
+  var updateCounter = function () {
+    counter.textContent = fields.message.value.length + " / " + fields.message.getAttribute("maxlength");
+  };
+  updateCounter();
+
+  Object.keys(fields).forEach(function (key) {
+    var f = fields[key];
+    f.addEventListener("input", function () {
+      clearError(f);
+      if (f === fields.message) { updateCounter(); }
+    });
+    f.addEventListener("change", function () { clearError(f); });
+  });
+
+  var validate = function () {
+    var errors = [];
+    var name = fields.name.value.trim();
+    if (name.length === 0) { errors.push([fields.name, "Please tell us your name."]); }
+    else if (name.length < 2) { errors.push([fields.name, "Your name looks a little short — is it complete?"]); }
+
+    var email = fields.email.value.trim();
+    if (email.length === 0) { errors.push([fields.email, "Please give an email address so we can reply."]); }
+    else if (email.length > 254 || !EMAIL_RE.test(email)) { errors.push([fields.email, "That email address does not look complete — check for an @ and a dot."]); }
+
+    if (!fields.type.value) { errors.push([fields.type, "Please choose the kind of project."]); }
+    if (!fields.where.value) { errors.push([fields.where, "Please choose where the project is."]); }
+
+    var msg = fields.message.value.trim();
+    if (msg.length === 0) { errors.push([fields.message, "Tell us a little about the project — a sentence or two is enough."]); }
+    else if (msg.length < 20) { errors.push([fields.message, "Could you add a little more detail? A couple of sentences helps us reply usefully."]); }
+
+    return errors;
+  };
+
+  var buildMailto = function (subject, body) {
+    var base = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=";
+    var href = base + encodeURIComponent(body);
+    var guard = 0;
+    /* Keep the URL within conservative email-client limits, even with non-ASCII characters. */
+    while (href.length > 1900 && body.length > 40 && guard < 80) {
+      body = body.slice(0, Math.max(40, Math.floor(body.length * 0.9)));
+      href = base + encodeURIComponent(body + "\n\n[message shortened to fit your email app]");
+      guard += 1;
+    }
+    return href;
+  };
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    status.textContent = "";
+    summary.hidden = true;
+    summaryList.innerHTML = "";
+
+    var errors = validate();
+    if (errors.length) {
+      errors.forEach(function (pair) {
+        setError(pair[0], pair[1]);
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.href = "#" + pair[0].id;
+        a.textContent = pair[1];
+        li.appendChild(a);
+        summaryList.appendChild(li);
+      });
+      summary.hidden = false;
+      summary.focus();
+      return;
+    }
+
+    var name = fields.name.value.trim();
+    var subject = ("Project enquiry — " + fields.type.value + " in " + fields.where.value + " — " + name).slice(0, 140);
+    var body = [
+      "Name: " + name,
+      "Email: " + fields.email.value.trim(),
+      "Project location: " + fields.where.value,
+      "Project type: " + fields.type.value,
+      "",
+      "Message:",
+      fields.message.value.trim(),
+      "",
+      "— Sent from the Lindqvist Field website"
+    ].join("\n");
+
+    var href = buildMailto(subject, body);
+    window.location.href = href;
+
+    status.appendChild(document.createTextNode("Your email app should open with your message ready to send. If nothing happens, "));
+    var retry = document.createElement("a");
+    retry.href = href;
+    retry.textContent = "open the email again";
+    status.appendChild(retry);
+    status.appendChild(document.createTextNode(" or write to us directly at " + EMAIL + "."));
+  });
+})();
+</script>
+</body>
+</html>

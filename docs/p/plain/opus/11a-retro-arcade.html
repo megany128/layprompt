@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghost Level · Arcade and Pinball</title>
+<meta name="description" content="Ghost Level arcade: 85 classic cabinets from 1978 to 1996 and 22 pinball tables. Pay $14 at the door, then everything is free play. Tournament every Friday night.">
+<style>
+  :root {
+    --bg: #0b0a14;
+    --panel: #15132a;
+    --line: #2c2850;
+    --text: #f1eefc;
+    --muted: #b9b3d6;
+    --pink: #ff4fa3;
+    --cyan: #3ee6ff;
+    --yellow: #ffd23f;
+    --green: #5dff9b;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  body::before { /* faint scanlines */
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+    background: repeating-linear-gradient(to bottom, rgba(255,255,255,.025) 0 1px, transparent 1px 3px);
+  }
+  a { color: var(--cyan); }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 3px solid var(--yellow); outline-offset: 2px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--yellow); color: #000; padding: 8px 12px; border-radius: 6px; z-index: 100; }
+  .skip:focus { left: 8px; }
+
+  /* header */
+  header.top { position: sticky; top: 0; z-index: 40; background: rgba(11,10,20,.92); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
+  .logo { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-weight: 800; letter-spacing: .08em; font-size: 1.15rem; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .logo svg { width: 28px; height: 28px; }
+  nav ul { list-style: none; display: flex; gap: 6px; margin: 0; padding: 0; flex-wrap: wrap; }
+  nav a { color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 8px; font-size: .95rem; }
+  nav a:hover { color: var(--text); background: var(--panel); }
+  nav a.cta { color: #000; background: var(--yellow); font-weight: 700; }
+  nav a.cta:hover { background: #ffe07a; color: #000; }
+
+  /* hero */
+  .hero { padding: 72px 0 56px; text-align: center; position: relative; overflow: hidden; }
+  .hero h1 {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: clamp(2.6rem, 9vw, 5.5rem); line-height: 1; margin: 0 0 18px; letter-spacing: .04em;
+    color: var(--text);
+    text-shadow: 0 0 12px rgba(255,79,163,.7), 0 0 34px rgba(255,79,163,.45);
+  }
+  .hero h1 span { color: var(--cyan); text-shadow: 0 0 12px rgba(62,230,255,.7), 0 0 34px rgba(62,230,255,.4); }
+  .hero p.lead { font-size: clamp(1.15rem, 2.6vw, 1.45rem); max-width: 680px; margin: 0 auto 28px; color: var(--text); }
+  .hero .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 14px 22px; border-radius: 10px; font-weight: 700; text-decoration: none; border: 2px solid transparent; font-size: 1rem; cursor: pointer; }
+  .btn.primary { background: var(--pink); color: #000; }
+  .btn.primary:hover { background: #ff7dbb; }
+  .btn.ghost { border-color: var(--cyan); color: var(--cyan); background: transparent; }
+  .btn.ghost:hover { background: rgba(62,230,255,.1); }
+  .ghosts { display: flex; justify-content: center; gap: 14px; margin-bottom: 26px; }
+  .ghosts svg { width: 38px; height: 38px; animation: bob 2.4s ease-in-out infinite; }
+  .ghosts svg:nth-child(2) { animation-delay: .3s; }
+  .ghosts svg:nth-child(3) { animation-delay: .6s; }
+  .ghosts svg:nth-child(4) { animation-delay: .9s; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  /* quick facts */
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 8px; }
+  .fact { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .fact .big { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 2.2rem; font-weight: 800; line-height: 1.1; }
+  .fact .big.p { color: var(--pink); } .fact .big.c { color: var(--cyan); } .fact .big.y { color: var(--yellow); } .fact .big.g { color: var(--green); }
+  .fact p { margin: 6px 0 0; color: var(--muted); }
+
+  section { padding: 64px 0; }
+  section + section { border-top: 1px solid var(--line); }
+  h2 { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: clamp(1.7rem, 4vw, 2.3rem); margin: 0 0 10px; letter-spacing: .03em; }
+  h2 .tag { color: var(--yellow); }
+  .intro { color: var(--muted); max-width: 680px; margin: 0 0 28px; }
+  h3 { margin: 0 0 6px; font-size: 1.2rem; }
+
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .card p { margin: 0; color: var(--muted); }
+  .card ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
+  .card li { margin: 4px 0; }
+
+  /* how it works steps */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; counter-reset: s; list-style: none; padding: 0; margin: 0; }
+  .steps li { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 22px 70px; position: relative; counter-increment: s; }
+  .steps li::before { content: counter(s); position: absolute; left: 20px; top: 20px; width: 34px; height: 34px; border-radius: 50%; background: var(--cyan); color: #000; font-weight: 800; display: grid; place-items: center; font-family: ui-monospace, Menlo, monospace; }
+  .steps strong { display: block; font-size: 1.1rem; }
+  .steps span { color: var(--muted); }
+
+  /* age rule */
+  .rule { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+  .rule div { padding: 26px; }
+  .rule .day { background: #17213a; }
+  .rule .night { background: #2a1430; }
+  .rule .when { font-family: ui-monospace, Menlo, monospace; font-weight: 800; font-size: 1.05rem; letter-spacing: .05em; }
+  .rule .day .when { color: var(--cyan); } .rule .night .when { color: var(--pink); }
+  .rule .who { font-size: 1.6rem; font-weight: 800; margin: 4px 0; }
+  .rule p { margin: 0; color: var(--muted); }
+  @media (max-width: 620px) { .rule { grid-template-columns: 1fr; } }
+
+  /* tournament */
+  .tourney { display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px; align-items: start; }
+  @media (max-width: 860px) { .tourney { grid-template-columns: 1fr; } }
+  form { background: var(--panel); border: 2px solid var(--yellow); border-radius: var(--radius); padding: 26px; box-shadow: 0 0 30px rgba(255,210,63,.12); }
+  form h3 { color: var(--yellow); font-family: ui-monospace, Menlo, monospace; letter-spacing: .04em; margin-bottom: 16px; }
+  .field { margin-bottom: 16px; }
+  label { display: block; font-weight: 600; margin-bottom: 6px; }
+  .hint { display: block; font-weight: 400; color: var(--muted); font-size: .92rem; }
+  input[type=text], input[type=email], input[type=tel], select {
+    width: 100%; padding: 12px 14px; border-radius: 9px; border: 1px solid #4a4480; background: #0e0c1d; color: var(--text); font-size: 1rem; font-family: inherit;
+  }
+  input#initials { text-transform: uppercase; font-family: ui-monospace, Menlo, monospace; letter-spacing: .3em; font-size: 1.3rem; max-width: 140px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+  .check input { width: 20px; height: 20px; margin-top: 3px; flex: none; accent-color: var(--yellow); }
+  .error { color: #ff8a8a; font-size: .92rem; margin-top: 4px; display: none; }
+  .field.invalid .error { display: block; }
+  .field.invalid input, .field.invalid select { border-color: #ff8a8a; }
+  form .btn { width: 100%; background: var(--yellow); color: #000; font-size: 1.1rem; margin-top: 4px; }
+  form .btn:hover { background: #ffe07a; }
+  .done { display: none; text-align: center; padding: 10px 0; }
+  .done .big { font-family: ui-monospace, Menlo, monospace; font-size: 2rem; color: var(--green); font-weight: 800; margin-bottom: 8px; }
+  .done p { color: var(--muted); margin: 0 0 14px; }
+  .done .initials-show { font-family: ui-monospace, Menlo, monospace; font-size: 2.6rem; letter-spacing: .3em; color: var(--yellow); }
+
+  /* scoreboard teaser */
+  .board { background: #000; border: 2px solid var(--line); border-radius: var(--radius); padding: 26px; font-family: ui-monospace, Menlo, Consolas, monospace; text-align: center; }
+  .board .title { color: var(--pink); font-size: 1.4rem; font-weight: 800; letter-spacing: .15em; margin-bottom: 14px; }
+  .board .slot { color: var(--yellow); font-size: 1.6rem; letter-spacing: .25em; }
+  .board p { color: var(--muted); font-family: system-ui, sans-serif; margin: 14px 0 0; }
+  .blink { animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* faq */
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 0 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; padding: 16px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--cyan); font-family: ui-monospace, monospace; font-size: 1.3rem; line-height: 1; }
+  details[open] summary::after { content: "−"; }
+  details p { margin: 0 0 16px; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0 48px; color: var(--muted); font-size: .95rem; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .todo { color: var(--yellow); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Ghost Level home">
+      <svg viewBox="0 0 14 14" aria-hidden="true" shape-rendering="crispEdges"><path fill="#ff4fa3" d="M4 1h6v1h2v2h1v9h-1v-1h-1v1H9v-1H8v1H6v-1H5v1H3v-1H2v1H1V4h1V2h2z"/><path fill="#fff" d="M3 5h3v3H3zM8 5h3v3H8z"/><path fill="#1b1bff" d="M4 6h2v2H4zM9 6h2v2H9z"/></svg>
+      GHOST LEVEL
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#games">Games</a></li>
+        <li><a href="#ages">Kids &amp; 21+</a></li>
+        <li><a href="#food">Food &amp; drink</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a class="cta" href="#tournament">Friday tournament</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div class="ghosts" aria-hidden="true">
+        <svg viewBox="0 0 14 14" shape-rendering="crispEdges"><path fill="#ff4fa3" d="M4 1h6v1h2v2h1v9h-1v-1h-1v1H9v-1H8v1H6v-1H5v1H3v-1H2v1H1V4h1V2h2z"/><path fill="#fff" d="M3 5h3v3H3zM8 5h3v3H8z"/><path fill="#1b1bff" d="M4 6h2v2H4zM9 6h2v2H9z"/></svg>
+        <svg viewBox="0 0 14 14" shape-rendering="crispEdges"><path fill="#3ee6ff" d="M4 1h6v1h2v2h1v9h-1v-1h-1v1H9v-1H8v1H6v-1H5v1H3v-1H2v1H1V4h1V2h2z"/><path fill="#fff" d="M3 5h3v3H3zM8 5h3v3H8z"/><path fill="#1b1bff" d="M4 6h2v2H4zM9 6h2v2H9z"/></svg>
+        <svg viewBox="0 0 14 14" shape-rendering="crispEdges"><path fill="#ffd23f" d="M4 1h6v1h2v2h1v9h-1v-1h-1v1H9v-1H8v1H6v-1H5v1H3v-1H2v1H1V4h1V2h2z"/><path fill="#fff" d="M3 5h3v3H3zM8 5h3v3H8z"/><path fill="#1b1bff" d="M4 6h2v2H4zM9 6h2v2H9z"/></svg>
+        <svg viewBox="0 0 14 14" shape-rendering="crispEdges"><path fill="#5dff9b" d="M4 1h6v1h2v2h1v9h-1v-1h-1v1H9v-1H8v1H6v-1H5v1H3v-1H2v1H1V4h1V2h2z"/><path fill="#fff" d="M3 5h3v3H3zM8 5h3v3H8z"/><path fill="#1b1bff" d="M4 6h2v2H4zM9 6h2v2H9z"/></svg>
+      </div>
+      <h1>GHOST<span>LEVEL</span></h1>
+      <p class="lead">Pay $14 at the door. Then play every game as much as you want. No quarters, no tokens.</p>
+      <div class="btns">
+        <a class="btn primary" href="#tournament">Sign up for Friday’s tournament</a>
+        <a class="btn ghost" href="#how">How it works</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="facts">
+      <div class="fact"><div class="big p">$14</div><p>One price to get in. Every game is free play after that.</p></div>
+      <div class="fact"><div class="big c">85</div><p>Arcade cabinets, made between 1978 and 1996.</p></div>
+      <div class="fact"><div class="big y">22</div><p>Pinball tables.</p></div>
+      <div class="fact"><div class="big g">FRI</div><p>Tournament every Friday night. Sign up below.</p></div>
+    </div>
+  </div>
+
+  <section id="how">
+    <div class="wrap">
+      <h2><span class="tag">&gt;</span> How it works</h2>
+      <p class="intro">It’s simple. You pay once and play all you want.</p>
+      <ol class="steps">
+        <li><strong>Pay $14 at the door</strong><span>That’s your entry. It covers every game in the building.</span></li>
+        <li><strong>Play anything</strong><span>All 85 cabinets and 22 pinball tables are set to free play. Just press start.</span></li>
+        <li><strong>Get on the board</strong><span>Beat a high score and your initials go up on our high score board.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="games">
+    <div class="wrap">
+      <h2><span class="tag">&gt;</span> The games</h2>
+      <p class="intro">The games you grew up with, kept running and ready to play. Bring your kids and show them how it’s done.</p>
+      <div class="grid2">
+        <div class="card">
+          <h3>85 arcade cabinets</h3>
+          <p>Classics from 1978 to 1996. That covers the early days of arcades through the golden age and into the fighting-game era.</p>
+        </div>
+        <div class="card">
+          <h3>22 pinball tables</h3>
+          <p>Flippers, bumpers and multiball. Every table is free play, same as the cabinets.</p>
+        </div>
+        <div class="card">
+          <h3>High score board</h3>
+          <p>We keep a high score board in the arcade. Set a record and you get your initials up there for everyone to see until somebody beats you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ages">
+    <div class="wrap">
+      <h2><span class="tag">&gt;</span> Kids and 21+</h2>
+      <p class="intro">Families are welcome. At night, it’s adults only.</p>
+      <div class="rule">
+        <div class="day">
+          <div class="when">BEFORE 8 PM</div>
+          <div class="who">All ages</div>
+          <p>Bring the kids. Teach them the games you played growing up.</p>
+        </div>
+        <div class="night">
+          <div class="when">AFTER 8 PM</div>
+          <div class="who">21+ only</div>
+          <p>Bring a photo ID. Anyone under 21 needs to leave by 8 pm.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="food">
+    <div class="wrap">
+      <h2><span class="tag">&gt;</span> Food and drink</h2>
+      <p class="intro">Grab a slice between games.</p>
+      <div class="grid2">
+        <div class="card">
+          <h3>🍕 Pizza by the slice</h3>
+          <p>Buy one slice or a few. Quick to grab so you can get back to playing.</p>
+        </div>
+        <div class="card">
+          <h3>🍺 Beer</h3>
+          <p>For guests 21 and older. We check ID.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tournament">
+    <div class="wrap">
+      <h2><span class="tag">&gt;</span> Friday night tournament</h2>
+      <p class="intro">We run a tournament every Friday night. Sign up here to save your spot.</p>
+      <div class="tourney">
+        <div>
+          <div class="board" aria-hidden="true">
+            <div class="title">HIGH SCORE</div>
+            <div class="slot">ENTER INITIALS</div>
+            <div class="slot"><span id="boardInitials">_ _ _</span><span class="blink">▌</span></div>
+          </div>
+          <div class="card" style="margin-top:18px">
+            <h3>Good to know</h3>
+            <ul>
+              <li>It happens every Friday night.</li>
+              <li>You still pay the $14 entry at the door.</li>
+              <li>Ghost Level is 21+ after 8 pm, so bring your ID.</li>
+              <li>Pick which Friday you want in the form.</li>
+            </ul>
+          </div>
+        </div>
+
+        <form id="signup" novalidate>
+          <h3>SIGN UP</h3>
+          <div id="formFields">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+              <div class="error">Please enter your name.</div>
+            </div>
+            <div class="field">
+              <label for="email">Email <span class="hint">So we can reach you about the tournament.</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+              <div class="error">Please enter a valid email, like you@example.com.</div>
+            </div>
+            <div class="field">
+              <label for="phone">Phone <span class="hint">Optional.</span></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="initials">Your initials <span class="hint">3 letters, just like on the high score screen.</span></label>
+              <input type="text" id="initials" name="initials" maxlength="3" autocomplete="off" required>
+              <div class="error">Please enter 3 letters.</div>
+            </div>
+            <div class="field">
+              <label for="date">Which Friday?</label>
+              <select id="date" name="date" required></select>
+              <div class="error">Please pick a Friday.</div>
+            </div>
+            <div class="field">
+              <label class="check"><input type="checkbox" id="age" name="age" required> I am 21 or older and will bring a photo ID.</label>
+              <div class="error">The Friday night tournament is for players 21 and older.</div>
+            </div>
+            <button type="submit" class="btn">Save my spot</button>
+          </div>
+          <div class="done" id="done" role="status" aria-live="polite">
+            <div class="big">YOU’RE IN!</div>
+            <div class="initials-show" id="doneInitials"></div>
+            <p id="doneText"></p>
+            <button type="button" class="btn ghost" id="another" style="width:auto;background:transparent;color:var(--cyan)">Sign up someone else</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2><span class="tag">&gt;</span> Questions</h2>
+      <details>
+        <summary>Do I need quarters or tokens?</summary>
+        <p>No. You pay $14 at the door and every game is free play.</p>
+      </details>
+      <details>
+        <summary>Can I bring my kids?</summary>
+        <p>Yes, before 8 pm. After 8 pm Ghost Level is 21+ only.</p>
+      </details>
+      <details>
+        <summary>Is pinball included?</summary>
+        <p>Yes. All 22 pinball tables are free play with your entry, same as the 85 arcade cabinets.</p>
+      </details>
+      <details>
+        <summary>Can I leave and come back?</summary>
+        <p>Ask at the front desk when you pay.</p>
+      </details>
+      <details>
+        <summary>How do I get on the high score board?</summary>
+        <p>Beat the top score on a game and let a staff member know. Your initials go up on the board.</p>
+      </details>
+      <details>
+        <summary>Do I have to sign up for the tournament online?</summary>
+        <p>Signing up here saves your spot. Use the form above.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <strong style="color:var(--text)">Ghost Level</strong><br>
+      Arcade &amp; pinball · $14 entry, all free play<br>
+      All ages before 8 pm · 21+ after 8 pm
+    </div>
+    <div>
+      <!-- TODO: replace with real address, hours and contact info -->
+      <span class="todo">[Address]</span><br>
+      <span class="todo">[Opening hours]</span><br>
+      <span class="todo">[Phone or email]</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Where signups get sent. Leave empty until a form backend is set up;
+  // until then, signups are only kept in this browser (localStorage).
+  var SIGNUP_ENDPOINT = "";
+
+  var form = document.getElementById("signup");
+  var fields = document.getElementById("formFields");
+  var done = document.getElementById("done");
+  var select = document.getElementById("date");
+  var initials = document.getElementById("initials");
+  var boardInitials = document.getElementById("boardInitials");
+
+  // Fill in the next 6 Fridays
+  var d = new Date();
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() + ((5 - d.getDay() + 7) % 7));
+  var opts = '<option value="">Choose a Friday</option>';
+  for (var i = 0; i < 6; i++) {
+    var label = d.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+    if (i === 0) label += " (this Friday)";
+    var iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    opts += '<option value="' + iso + '">' + label + "</option>";
+    d.setDate(d.getDate() + 7);
+  }
+  select.innerHTML = opts;
+
+  initials.addEventListener("input", function () {
+    var v = initials.value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 3);
+    initials.value = v;
+    var shown = (v + "___").slice(0, 3).split("").join(" ");
+    boardInitials.textContent = shown;
+  });
+
+  function check(id, ok) {
+    var el = document.getElementById(id).closest(".field");
+    el.classList.toggle("invalid", !ok);
+    return ok;
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = form.name.value.trim();
+    var email = form.email.value.trim();
+    var ok = [
+      check("name", name.length > 0),
+      check("email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)),
+      check("initials", /^[A-Z]{3}$/.test(initials.value)),
+      check("date", select.value !== ""),
+      check("age", form.age.checked)
+    ];
+    if (ok.indexOf(false) !== -1) {
+      var first = form.querySelector(".field.invalid input, .field.invalid select");
+      if (first) first.focus();
+      return;
+    }
+
+    var entry = {
+      name: name,
+      email: email,
+      phone: form.phone.value.trim(),
+      initials: initials.value,
+      date: select.value,
+      signedUpAt: new Date().toISOString()
+    };
+
+    function showDone() {
+      var dateLabel = select.options[select.selectedIndex].text.replace(" (this Friday)", "");
+      document.getElementById("doneInitials").textContent = entry.initials;
+      document.getElementById("doneText").textContent =
+        "Thanks, " + entry.name + ". You’re signed up for the tournament on " + dateLabel +
+        ". Bring your photo ID and the $14 entry.";
+      fields.style.display = "none";
+      done.style.display = "block";
+      done.focus && done.setAttribute("tabindex", "-1"), done.focus();
+    }
+
+    try {
+      var list = JSON.parse(localStorage.getItem("ghostLevelSignups") || "[]");
+      list.push(entry);
+      localStorage.setItem("ghostLevelSignups", JSON.stringify(list));
+    } catch (err) { /* storage unavailable; ignore */ }
+
+    if (SIGNUP_ENDPOINT) {
+      fetch(SIGNUP_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(entry)
+      }).then(function (r) {
+        if (!r.ok) throw new Error("bad response");
+        showDone();
+      }).catch(function () {
+        alert("Sorry, we couldn’t save your signup. Please try again, or sign up at the front desk.");
+      });
+    } else {
+      showDone();
+    }
+  });
+
+  document.getElementById("another").addEventListener("click", function () {
+    form.reset();
+    boardInitials.textContent = "_ _ _";
+    done.style.display = "none";
+    fields.style.display = "block";
+    form.name.focus();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Maison Orée — Handmade jewellery atelier</title>
+  <style>
+    /* ---------- RESET & GLOBAL ---------- */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+      font-size: 100%;
+    }
+    body {
+      margin: 0;
+      background-color: #faf7f2;
+      color: #2a241e;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.2s;
+    }
+    /* ---------- TYPOGRAPHY ---------- */
+    h1, h2, h3 {
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      margin-top: 0;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 8vw, 3.8rem);
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+      font-style: italic;
+    }
+    h2 {
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      border-bottom: 1px solid #d9cfc0;
+      padding-bottom: 0.35rem;
+      margin-bottom: 1.5rem;
+    }
+    h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+    p {
+      margin: 0 0 1.2rem;
+      max-width: 68ch;
+    }
+    a {
+      color: #7a5c3e;
+      text-decoration: underline 1px;
+      text-underline-offset: 3px;
+      transition: color 0.15s;
+    }
+    a:hover,
+    a:focus {
+      color: #4f3a28;
+      text-decoration-thickness: 2px;
+    }
+    /* ---------- LAYOUT ---------- */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    header {
+      background: #f2ebe2;
+      border-bottom: 1px solid #d9cfc0;
+      padding: 1.2rem 0 0.8rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(4px);
+      background-color: rgba(242, 235, 226, 0.92);
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      font-style: normal;
+      margin: 0;
+      white-space: nowrap;
+    }
+    .logo a {
+      text-decoration: none;
+      color: #2a241e;
+    }
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.8rem;
+    }
+    nav a {
+      text-decoration: none;
+      font-size: 0.98rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #5e4b3a;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    nav a:hover,
+    nav a:focus {
+      border-bottom-color: #7a5c3e;
+      color: #2a241e;
+      outline: none;
+    }
+    nav a:focus-visible {
+      outline: 2px solid #7a5c3e;
+      outline-offset: 4px;
+      border-bottom-color: transparent;
+    }
+    main {
+      flex: 1;
+      padding: 2.5rem 0 3rem;
+    }
+    section {
+      margin-bottom: 3.5rem;
+    }
+    /* ---------- HERO ---------- */
+    .hero {
+      padding: 1rem 0 2rem;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 55ch;
+      color: #4c3f34;
+    }
+    .hero .subhead {
+      font-style: italic;
+      font-size: 1.1rem;
+      color: #6f5d4c;
+      margin-top: -0.2rem;
+    }
+    /* ---------- CARDS / PIECES ---------- */
+    .pieces-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .piece {
+      background: #fffcf8;
+      border: 1px solid #e3d8cb;
+      border-radius: 2px;
+      padding: 1.4rem 1.2rem 1.2rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      transition: box-shadow 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .piece:hover {
+      border-color: #cbb9a6;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+    .piece h3 {
+      margin-bottom: 0.2rem;
+      font-style: italic;
+      font-size: 1.25rem;
+    }
+    .piece .price {
+      font-size: 0.9rem;
+      color: #6f5d4c;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.75rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .piece p {
+      font-size: 0.98rem;
+      margin-bottom: 0;
+      color: #3e352d;
+    }
+    /* ---------- FORM ---------- */
+    .form-wrapper {
+      background: #f5efe8;
+      border: 1px solid #ddd2c4;
+      border-radius: 4px;
+      padding: 2rem 1.8rem 2.2rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .form-wrapper h2 {
+      border-bottom: none;
+      margin-bottom: 0.5rem;
+    }
+    .form-intro {
+      margin-bottom: 1.8rem;
+      color: #4c3f34;
+      font-size: 1.05rem;
+    }
+    .form-group {
+      margin-bottom: 1.4rem;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.4rem;
+      color: #2a241e;
+    }
+    .required {
+      font-weight: 400;
+      color: #9b7e63;
+      font-size: 0.85rem;
+      margin-left: 0.25rem;
+    }
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      font-family: inherit;
+      font-size: 1rem;
+      line-height: 1.4;
+      background: #ffffff;
+      border: 1px solid #cbb9a6;
+      border-radius: 2px;
+      color: #2a241e;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%237a5c3e' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 10px;
+      padding-right: 2.5rem;
+    }
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid #7a5c3e;
+      outline-offset: 2px;
+      border-color: #7a5c3e;
+    }
+    input:invalid:not(:placeholder-shown),
+    textarea:invalid:not(:placeholder-shown) {
+      border-color: #b3564b;
+    }
+    .error-message {
+      display: block;
+      font-size: 0.88rem;
+      color: #b3564b;
+      margin-top: 0.35rem;
+      min-height: 1.3em;
+    }
+    button {
+      font-family: inherit;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      padding: 0.9rem 2.2rem;
+      background: #3e352d;
+      color: #faf7f2;
+      border: 1px solid #3e352d;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      min-width: 180px;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    button:hover,
+    button:focus-visible {
+      background: #7a5c3e;
+      border-color: #7a5c3e;
+      color: #ffffff;
+    }
+    button:focus-visible {
+      outline: 2px solid #3e352d;
+      outline-offset: 3px;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .form-status {
+      margin-top: 1.5rem;
+      padding: 1rem 1.2rem;
+      border-radius: 2px;
+      font-size: 1rem;
+      display: none;
+    }
+    .form-status.success {
+      display: block;
+      background: #e3ede3;
+      border: 1px solid #9bb89b;
+      color: #2c4a2c;
+    }
+    .form-status.error {
+      display: block;
+      background: #f5e6e4;
+      border: 1px solid #c99b94;
+      color: #6e2e26;
+    }
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: #f2ebe2;
+      border-top: 1px solid #d9cfc0;
+      padding: 2rem 0;
+      font-size: 0.95rem;
+      color: #5e4b3a;
+    }
+    footer p {
+      margin-bottom: 0.25rem;
+    }
+    /* ---------- ACCESSIBILITY ---------- */
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    :focus-visible {
+      outline: 2px solid #7a5c3e;
+      outline-offset: 3px;
+    }
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 600px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav ul {
+        gap: 0.6rem 1.2rem;
+        margin-top: 0.4rem;
+      }
+      .logo {
+        font-size: 1.6rem;
+      }
+      main {
+        padding: 1.8rem 0 2.5rem;
+      }
+      section {
+        margin-bottom: 2.5rem;
+      }
+      .form-wrapper {
+        padding: 1.5rem 1.2rem 1.8rem;
+      }
+      button {
+        width: 100%;
+        min-width: unset;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    /* ---------- UTILS ---------- */
+    .mt-2 {
+      margin-top: 1rem;
+    }
+    .text-center {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <p class="logo"><a href="#top">MAISON ORÉE</a></p>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#pieces">Pieces</a></li>
+          <li><a href="#atelier">Atelier</a></li>
+          <li><a href="#commission">Commission</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <h1>Handmade jewellery, made for you</h1>
+      <p class="subhead">Rings, necklaces, and one‑off commissions — from 2,000 € to 40,000 €.</p>
+      <p>Each piece is formed by hand in my atelier, guided by your story. I work with recycled gold, platinum, and responsibly sourced stones. Every commission is unique, and I am here to guide you from first sketch to finished jewel.</p>
+    </section>
+
+    <!-- PIECES -->
+    <section id="pieces" aria-labelledby="pieces-heading">
+      <h2 id="pieces-heading">Selected pieces</h2>
+      <div class="pieces-grid">
+        <article class="piece">
+          <h3>Ligne d’Or ring</h3>
+          <p class="price">from 2,400 €</p>
+          <p>A single band of 18k recycled gold, hand‑forged and softly faceted. Comfortable for daily wear.</p>
+        </article>
+        <article class="piece">
+          <h3>Perle du Soir necklace</h3>
+          <p class="price">from 5,800 €</p>
+          <p>Baroque freshwater pearl set in brushed silver with a discreet gold clasp. One of a kind.</p>
+        </article>
+        <article class="piece">
+          <h3>Feuille ring</h3>
+          <p class="price">from 3,200 €</p>
+          <p>Organic leaf motif in 18k gold, with a brilliant‑cut lab‑grown diamond. Made to your ring size.</p>
+        </article>
+        <article class="piece">
+          <h3>Constellation pendant</h3>
+          <p class="price">from 4,100 €</p>
+          <p>Scattered diamonds on a fine chain, mapping a moment that matters to you. Custom layout available.</p>
+        </article>
+        <article class="piece">
+          <h3>Bague de Famille</h3>
+          <p class="price">from 8,000 €</p>
+          <p>A bespoke ring incorporating heirloom stones. I work closely with you to redesign what you already carry.</p>
+        </article>
+        <article class="piece">
+          <h3>Heure Bleue earrings</h3>
+          <p class="price">from 12,000 €</p>
+          <p>Montana sapphires and recycled platinum. Fully handmade, each stone set by hand.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ATELIER -->
+    <section id="atelier" aria-labelledby="atelier-heading">
+      <h2 id="atelier-heading">The atelier</h2>
+      <p>Maison Orée is the studio of a single goldsmith. I do not outsource; every ring, necklace, and commission is made by my hands — from wax carving to final polish. This means a slower pace, and a closer relationship with each client.</p>
+      <p>Commissions begin with a conversation. We talk about the occasion, the materials you are drawn to, and your budget. Then I sketch, you respond, and I begin to make. Most pieces take six to twelve weeks.</p>
+    </section>
+
+    <!-- COMMISSION FORM -->
+    <section id="commission" aria-labelledby="commission-heading">
+      <div class="form-wrapper">
+        <h2 id="commission-heading">Write to me about a commission</h2>
+        <p class="form-intro">Tell me what you have in mind. I read every message myself and reply within two working days.</p>
+        <form id="commission-form" novalidate>
+          <div class="form-group">
+            <label for="name">Your name <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="name" name="name" autocomplete="name" required aria-required="true" aria-describedby="name-error" placeholder="e.g. Camille Dupont">
+            <span class="error-message" id="name-error" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email <span class="required" aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-required="true" aria-describedby="email-error" placeholder="you@example.com">
+            <span class="error-message" id="email-error" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="type">Type of piece</label>
+            <select id="type" name="type" aria-describedby="type-help">
+              <option value="">— Please choose —</option>
+              <option value="ring">Ring</option>
+              <option value="necklace">Necklace</option>
+              <option value="earrings">Earrings</option>
+              <option value="bracelet">Bracelet</option>
+              <option value="other">Other / not sure yet</option>
+            </select>
+            <span id="type-help" class="visually-hidden">Select the kind of jewellery you are interested in</span>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Your message <span class="required" aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" required aria-required="true" aria-describedby="message-error" placeholder="Tell me about the occasion, your style, stones or metals you like, and any budget range."></textarea>
+            <span class="error-message" id="message-error" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <button type="submit" id="submit-btn">Send message</button>
+          </div>
+        </form>
+        <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Maison Orée — handmade jewellery atelier</p>
+      <p>Paris · commissions worldwide · <a href="mailto:atelier@maisonoree.example">atelier@maisonoree.example</a></p>
+      <p>© 2025 Maison Orée. All pieces made by hand.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      'use strict';
+
+      const form = document.getElementById('commission-form');
+      const statusDiv = document.getElementById('form-status');
+      const submitBtn = document.getElementById('submit-btn');
+
+      const nameInput = document.getElementById('name');
+      const emailInput = document.getElementById('email');
+      const typeSelect = document.getElementById('type');
+      const messageInput = document.getElementById('message');
+
+      const nameError = document.getElementById('name-error');
+      const emailError = document.getElementById('email-error');
+      const messageError = document.getElementById('message-error');
+
+      // Helper: simple email validation (pragmatic, not RFC-complete)
+      function isValidEmail(email) {
+        if (!email || typeof email !== 'string') return false;
+        const trimmed = email.trim();
+        if (trimmed.length === 0) return false;
+        // Basic shape: something@something.something — no spaces, at least one dot after @
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(trimmed);
+      }
+
+      // Clear all error messages
+      function clearErrors() {
+        nameError.textContent = '';
+        emailError.textContent = '';
+        messageError.textContent = '';
+        statusDiv.textContent = '';
+        statusDiv.className = 'form-status';
+      }
+
+      // Validate all fields, show errors, return true if valid
+      function validateForm() {
+        let valid = true;
+        clearErrors();
+
+        // Name
+        const nameVal = nameInput.value.trim();
+        if (!nameVal) {
+          nameError.textContent = 'Please enter your name.';
+          valid = false;
+        } else if (nameVal.length < 2) {
+          nameError.textContent = 'Name must be at least 2 characters.';
+          valid = false;
+        }
+
+        // Email
+        const emailVal = emailInput.value.trim();
+        if (!emailVal) {
+          emailError.textContent = 'Please enter your email address.';
+          valid = false;
+        } else if (!isValidEmail(emailVal)) {
+          emailError.textContent = 'Please enter a valid email address (e.g. name@example.com).';
+          valid = false;
+        }
+
+        // Message
+        const messageVal = messageInput.value.trim();
+        if (!messageVal) {
+          messageError.textContent = 'Please write a message about your commission.';
+          valid = false;
+        } else if (messageVal.length < 10) {
+          messageError.textContent = 'Message should be at least 10 characters.';
+          valid = false;
+        }
+
+        return valid;
+      }
+
+      // Handle form submission
+      form.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        // Clear any previous success/error status
+        statusDiv.textContent = '';
+        statusDiv.className = 'form-status';
+
+        if (!validateForm()) {
+          // Focus first field with error for better accessibility
+          if (nameError.textContent) {
+            nameInput.focus();
+          } else if (emailError.textContent) {
+            emailInput.focus();
+          } else if (messageError.textContent) {
+            messageInput.focus();
+          }
+          // Announce error summary to screen readers via status div
+          statusDiv.textContent = 'Please correct the errors above and try again.';
+          statusDiv.className = 'form-status error';
+          return;
+        }
+
+        // Simulate successful submission (no network request)
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending…';
+
+        // Build a summary of the message (optional — for local display / no backend)
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim();
+        const type = typeSelect.value || 'not specified';
+        const message = messageInput.value.trim();
+
+        // Simulate async delay (like network), but no external request
+        setTimeout(function() {
+          // Show success message
+          statusDiv.className = 'form-status success';
+          statusDiv.textContent = 'Thank you, ' + name + '. Your message has been sent. I will reply to ' + email + ' within two working days.';
+
+          // Reset form fields
+          form.reset();
+
+          // Re-enable button
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send message';
+
+          // Clear any leftover error messages (reset doesn't clear our custom spans)
+          nameError.textContent = '';
+          emailError.textContent = '';
+          messageError.textContent = '';
+
+          // Move focus to status for screen reader announcement
+          statusDiv.focus({ preventScroll: false });
+
+          // Optional: log for debugging (no PII in production, but here it simulates server)
+          // console.log('Commission inquiry (simulated):', { name, email, type, message });
+        }, 600);
+      });
+
+      // Live validation clearing / feedback (optional, improves UX)
+      nameInput.addEventListener('blur', function() {
+        const val = nameInput.value.trim();
+        if (nameError.textContent && val.length >= 2) {
+          nameError.textContent = '';
+        }
+      });
+
+      emailInput.addEventListener('blur', function() {
+        const val = emailInput.value.trim();
+        if (emailError.textContent && isValidEmail(val)) {
+          emailError.textContent = '';
+        }
+      });
+
+      messageInput.addEventListener('blur', function() {
+        const val = messageInput.value.trim();
+        if (messageError.textContent && val.length >= 10) {
+          messageError.textContent = '';
+        }
+      });
+
+      // Make the status div focusable for screen reader announcements
+      statusDiv.setAttribute('tabindex', '-1');
+    })();
+  </script>
+</body>
+</html>

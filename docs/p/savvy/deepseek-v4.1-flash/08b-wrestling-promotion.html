@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Knuckle Valley Wrestling — Live Indie Pro Wrestling</title>
+  <style>
+    /* ---------- RESET & BASE ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-dark: #0b0b0e;
+      --bg-card: #15151e;
+      --bg-card-alt: #1c1c28;
+      --accent: #e63946;
+      --accent-alt: #ffb703;
+      --text: #f1f1f1;
+      --text-muted: #b0b0c0;
+      --border: #2a2a3a;
+      --focus-ring: #ffb703;
+      --radius: 12px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- FOCUS STYLES (accessibility) ---------- */
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* ---------- SKIP LINK ---------- */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      z-index: 1000;
+      border-radius: 0 0 var(--radius) var(--radius);
+      font-weight: 700;
+      text-decoration: none;
+      transition: top 0.2s;
+    }
+    .skip-link:focus {
+      top: 0;
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+      background: linear-gradient(180deg, #13131c 0%, #0b0b0e 100%);
+      border-bottom: 2px solid var(--accent);
+      padding: 1.25rem 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 20px,
+        rgba(230, 57, 70, 0.04) 20px,
+        rgba(230, 57, 70, 0.04) 40px
+      );
+      pointer-events: none;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo-mark {
+      font-size: 2.2rem;
+      line-height: 1;
+      filter: drop-shadow(0 0 8px rgba(230, 57, 70, 0.6));
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-title {
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    .logo-sub {
+      font-size: 0.75rem;
+      color: var(--accent-alt);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .header-cta {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 0.7rem 1.4rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: background 0.2s, transform 0.15s;
+      border: 2px solid transparent;
+    }
+
+    .header-cta:hover,
+    .header-cta:focus-visible {
+      background: #c1121f;
+      transform: translateY(-2px);
+    }
+
+    /* ---------- MAIN ---------- */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1rem 2rem;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      text-align: center;
+      padding: 2.5rem 0.5rem 2rem;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      line-height: 1.05;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+      text-shadow: 0 0 20px rgba(230, 57, 70, 0.5);
+    }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto 1.75rem;
+    }
+
+    .hero-details {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .hero-detail {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .hero-detail .icon {
+      font-size: 1.2rem;
+    }
+
+    /* ---------- SECTIONS ---------- */
+    section {
+      margin-top: 3rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 1.2em;
+      background: var(--accent);
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+    }
+
+    /* ---------- MATCH CARDS GRID ---------- */
+    .matches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .match-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      transition: transform 0.2s, border-color 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .match-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--accent);
+    }
+
+    .match-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .match-badge {
+      align-self: flex-start;
+      background: var(--accent-alt);
+      color: #111;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 0.25rem 0.6rem;
+      border-radius: 50px;
+    }
+
+    .match-badge.cage {
+      background: #8b0000;
+      color: #fff;
+    }
+
+    .match-badge.title {
+      background: gold;
+      color: #111;
+    }
+
+    .match-badge.tag {
+      background: #3a86ff;
+      color: #fff;
+    }
+
+    .match-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .match-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    /* ---------- PRICING ---------- */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .price-card {
+      background: var(--bg-card-alt);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .price-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .price-card.featured {
+      border-color: var(--accent-alt);
+      background: linear-gradient(180deg, #1f1a10 0%, var(--bg-card-alt) 100%);
+    }
+
+    .price-name {
+      font-size: 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent-alt);
+      margin-bottom: 0.5rem;
+    }
+
+    .price-amount {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .price-amount sup {
+      font-size: 1.2rem;
+      top: -0.8em;
+    }
+
+    .price-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ---------- NEWSLETTER FORM ---------- */
+    .newsletter {
+      background: linear-gradient(135deg, #1a1a28 0%, #12121c 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    .newsletter h3 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.4rem;
+    }
+
+    .newsletter p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .signup-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      flex: 1 1 220px;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    input[type="email"] {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: #0b0b12;
+      color: #fff;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+
+    input[type="email"]:focus {
+      border-color: var(--accent-alt);
+      outline: none;
+    }
+
+    input[type="email"].invalid {
+      border-color: var(--accent);
+    }
+
+    .btn-submit {
+      flex: 1 1 100%;
+      padding: 0.9rem 1.5rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s, transform 0.15s;
+      margin-top: 0.25rem;
+    }
+
+    .btn-submit:hover,
+    .btn-submit:focus-visible {
+      background: #c1121f;
+      transform: translateY(-2px);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .form-message {
+      flex: 1 1 100%;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+      min-height: 1.3em;
+    }
+
+    .form-message.error {
+      color: #ff6b6b;
+    }
+
+    .form-message.success {
+      color: #6bff9e;
+    }
+
+    /* ---------- FAQ ---------- */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    details {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0;
+      overflow: hidden;
+    }
+
+    summary {
+      padding: 1rem 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      transition: background 0.2s;
+    }
+
+    summary:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--accent-alt);
+      flex-shrink: 0;
+      transition: transform 0.2s;
+    }
+
+    details[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    details[open] summary {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-answer {
+      padding: 1rem 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: #08080c;
+      border-top: 1px solid var(--border);
+      padding: 2rem 1rem 1.5rem;
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .footer-inner strong {
+      color: var(--accent-alt);
+    }
+
+    .footer-inner p {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      max-width: 600px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      list-style: none;
+      margin-top: 0.5rem;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover,
+    .footer-links a:focus-visible {
+      color: var(--accent-alt);
+      text-decoration: underline;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 600px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .header-cta {
+        align-self: stretch;
+        text-align: center;
+      }
+      .hero-detail {
+        font-size: 0.9rem;
+      }
+      .newsletter {
+        padding: 1.5rem 1rem;
+      }
+      .matches-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ---------- REDUCED MOTION ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* ---------- VISUALLY HIDDEN (screen reader) ---------- */
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo" aria-label="Knuckle Valley Wrestling home">
+        <span class="logo-mark" aria-hidden="true">🤼</span>
+        <span class="logo-text">
+          <span class="logo-title">Knuckle Valley</span>
+          <span class="logo-sub">Wrestling</span>
+        </span>
+      </a>
+      <a href="#tickets" class="header-cta">Get Tickets</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <h1 id="hero-heading">Live Pro Wrestling <span>Every Month</span></h1>
+      <p class="hero-tagline">
+        Tag teams. Cage matches. Title fights. Real indie wrestling at the Dutton Armory — 600 seats of pure adrenaline.
+      </p>
+      <div class="hero-details">
+        <div class="hero-detail">
+          <span class="icon" aria-hidden="true">📅</span>
+          <span>First Saturday of every month</span>
+        </div>
+        <div class="hero-detail">
+          <span class="icon" aria-hidden="true">📍</span>
+          <span>Dutton Armory</span>
+        </div>
+        <div class="hero-detail">
+          <span class="icon" aria-hidden="true">🪑</span>
+          <span>600 seats</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATCHES -->
+    <section aria-labelledby="matches-heading">
+      <h2 class="section-title" id="matches-heading">This Month's Card</h2>
+      <p class="section-sub">Every show is stacked. Here's what you can expect inside the ropes.</p>
+      <div class="matches-grid">
+        <article class="match-card">
+          <span class="match-badge tag">Tag Team</span>
+          <h3 class="match-title">The Valley Kings vs. The Iron Saints</h3>
+          <p class="match-desc">Two of the baddest tag teams in the territory collide for bragging rights — and a shot at the gold.</p>
+        </article>
+
+        <article class="match-card">
+          <span class="match-badge cage">Cage Match</span>
+          <h3 class="match-title">Grudge Match Inside a Steel Cage</h3>
+          <p class="match-desc">No escape. No interference. Two rivals settle the score once and for all inside the cage.</p>
+        </article>
+
+        <article class="match-card">
+          <span class="match-badge title">Title Fight</span>
+          <h3 class="match-title">KVW Heavyweight Championship</h3>
+          <p class="match-desc">The champ defends the belt against the number one contender in the main event of the evening.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TICKETS -->
+    <section id="tickets" aria-labelledby="tickets-heading">
+      <h2 class="section-title" id="tickets-heading">Tickets</h2>
+      <p class="section-sub">All ages welcome. Kids love the action, die-hards love the stories.</p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-name">General Admission</div>
+          <div class="price-amount"><sup>$</sup>15</div>
+          <div class="price-desc">First come, first seated. Great view of the ring from the floor and bleachers.</div>
+        </div>
+        <div class="price-card featured">
+          <div class="price-name">Ringside</div>
+          <div class="price-amount"><sup>$</sup>30</div>
+          <div class="price-desc">Up close to the action. Feel the ropes shake and hear every collision. Limited availability.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section aria-labelledby="newsletter-heading">
+      <div class="newsletter">
+        <h3 id="newsletter-heading">Get Show Announcements</h3>
+        <p>Sign up for email updates about upcoming shows, match announcements, and ticket drops.</p>
+        <form class="signup-form" id="signup-form" novalidate>
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              inputmode="email"
+              aria-describedby="form-message"
+              required
+            >
+          </div>
+          <button type="submit" class="btn-submit" id="submit-btn">Notify Me</button>
+          <div class="form-message" id="form-message" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section aria-labelledby="faq-heading">
+      <h2 class="section-title" id="faq-heading">Frequently Asked</h2>
+      <p class="section-sub">Everything you need to know before you head to the Armory.</p>
+      <div class="faq-list">
+        <details>
+          <summary>Are shows family-friendly?</summary>
+          <div class="faq-answer">
+            Absolutely. Knuckle Valley Wrestling is a great night out for families. The action is exciting and the atmosphere is welcoming for fans of all ages.
+          </div>
+        </details>
+        <details>
+          <summary>When do doors open?</summary>
+          <div class="faq-answer">
+            Doors open at 6:30 PM, with bell time at 7:30 PM. We recommend arriving early to grab good seats and check out the merch table.
+          </div>
+        </details>
+        <details>
+          <summary>Can I buy tickets at the door?</summary>
+          <div class="faq-answer">
+            Yes, tickets are available at the Dutton Armory box office on show night while supplies last. Ringside seats often sell out in advance, so buying early is recommended.
+          </div>
+        </details>
+        <details>
+          <summary>Is the venue accessible?</summary>
+          <div class="faq-answer">
+            The Dutton Armory is fully accessible, with ramp access, accessible seating areas, and accessible restrooms. Contact us ahead of the show if you need specific accommodations.
+          </div>
+        </details>
+        <details>
+          <summary>How do I get show announcements?</summary>
+          <div class="faq-answer">
+            Sign up for our email list above. We send out announcements for upcoming shows, match cards, and ticket sale dates — no spam, just wrestling.
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p><strong>Knuckle Valley Wrestling</strong> — Live at the Dutton Armory, first Saturday of every month.</p>
+      <p>Family-friendly indie pro wrestling featuring tag teams, cage matches, and title fights.</p>
+      <ul class="footer-links">
+        <li><a href="#tickets">Tickets</a></li>
+        <li><a href="#newsletter-heading">Announcements</a></li>
+        <li><a href="#faq-heading">FAQ</a></li>
+      </ul>
+      <p style="font-size:0.75rem;margin-top:0.5rem;">&copy; <span id="year"></span> Knuckle Valley Wrestling. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- DYNAMIC YEAR ----------
+      var yearEl = document.getElementById('year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // ---------- NEWSLETTER FORM ----------
+      var form = document.getElementById('signup-form');
+      var emailInput = document.getElementById('email');
+      var formMessage = document.getElementById('form-message');
+      var submitBtn = document.getElementById('submit-btn');
+
+      // Simple, robust email regex (covers common valid formats, rejects obvious invalids)
+      var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      function setMessage(text, type) {
+        formMessage.textContent = text;
+        formMessage.className = 'form-message' + (type ? ' ' + type : '');
+      }
+
+      function clearMessage() {
+        formMessage.textContent = '';
+        formMessage.className = 'form-message';
+      }
+
+      function validateEmail(value) {
+        var trimmed = value.trim();
+        if (trimmed === '') {
+          return { valid: false, message: 'Please enter your email address.' };
+        }
+        if (trimmed.length > 254) {
+          return { valid: false, message: 'That email address is too long.' };
+        }
+        if (!EMAIL_RE.test(trimmed)) {
+          return { valid: false, message: 'Please enter a valid email address (e.g. name@example.com).' };
+        }
+        return { valid: true, message: '' };
+      }
+
+      // Live validation on blur
+      emailInput.addEventListener('blur', function () {
+        var result = validateEmail(emailInput.value);
+        if (!result.valid && emailInput.value.trim() !== '') {
+          emailInput.classList.add('invalid');
+          setMessage(result.message, 'error');
+        } else {
+          emailInput.classList.remove('invalid');
+          if (result.valid) {
+            clearMessage();
+          }
+        }
+      });
+
+      // Clear error styling while typing
+      emailInput.addEventListener('input', function () {
+        emailInput.classList.remove('invalid');
+        if (formMessage.classList.contains('error')) {
+          clearMessage();
+        }
+      });
+
+      // Submit handler (prevents actual network request — no external calls)
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        var result = validateEmail(emailInput.value);
+
+        if (!result.valid) {
+          emailInput.classList.add('invalid');
+          setMessage(result.message, 'error');
+          emailInput.focus();
+          return false;
+        }
+
+        // Simulate a successful signup without any network request
+        emailInput.classList.remove('invalid');
+        setMessage('Thanks! You\u2019re on the list. Watch your inbox for show announcements.', 'success');
+
+        // Disable the form briefly to prevent double-submit
+        submitBtn.disabled = true;
+        emailInput.disabled = true;
+        var originalBtnText = submitBtn.textContent;
+        submitBtn.textContent = 'Signed Up \u2713';
+
+        // Reset after a few seconds so the user can sign up another address if they want
+        setTimeout(function () {
+          submitBtn.disabled = false;
+          emailInput.disabled = false;
+          submitBtn.textContent = originalBtnText;
+          form.reset();
+          clearMessage();
+        }, 4000);
+
+        return false;
+      });
+
+      // ---------- KEYBOARD SUPPORT FOR SUMMARY (details/summary) ----------
+      // Native <details> already handles Enter/Space, but we ensure the focus ring
+      // is visible and that nothing breaks in edge cases.
+      var summaries = document.querySelectorAll('summary');
+      summaries.forEach(function (summary) {
+        summary.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            // Let the browser handle native toggle; prevent scroll on space
+            if (e.key === ' ') {
+              e.preventDefault();
+              summary.click();
+            }
+          }
+        });
+      });
+
+      // ---------- SMOOTH SCROLL FOR ANCHOR LINKS (with reduced-motion respect) ----------
+      var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReducedMotion) {
+        document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+          anchor.addEventListener('click', function (e) {
+            var targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            var target = document.querySelector(targetId);
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              // Move focus for accessibility
+              target.setAttribute('tabindex', '-1');
+              target.focus({ preventScroll: true });
+            }
+          });
+        });
+      }
+
+      // ---------- HANDLE PAGESHOW (bfcache) ----------
+      // Ensure form isn't left disabled if user navigates back to the page
+      window.addEventListener('pageshow', function (event) {
+        if (event.persisted) {
+          // Page restored from bfcache — reset form state
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Notify Me';
+          }
+          if (emailInput) {
+            emailInput.disabled = false;
+          }
+          clearMessage();
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>

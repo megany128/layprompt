@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tsubaki Tea Room — Reservation Only</title>
+<style>
+  :root {
+    --paper: #fdfcfb;
+    --ink: #1a1816;
+    --stone: #8c7b6c;
+    --line: #e5e2da;
+    --mist: #f0eeea;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--line);
+    color: var(--ink);
+  }
+
+  /* Layout */
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+  }
+
+  /* Subtle header */
+  header.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    pointer-events: none;
+  }
+
+  .header-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2.5rem 2.5rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .brand {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--stone);
+    pointer-events: auto;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 10rem 2rem 6rem;
+  }
+
+  .hero-label {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 2.5rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(3.2rem, 9vw, 6.5rem);
+    font-weight: 300;
+    letter-spacing: -0.04em;
+    line-height: 0.92;
+    color: var(--ink);
+  }
+
+  .hero h1 em {
+    display: block;
+    font-style: normal;
+    font-weight: 300;
+    color: var(--stone);
+  }
+
+  .hero-desc {
+    margin-top: 3rem;
+    max-width: 480px;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: #3a3532;
+  }
+
+  .hero-desc span {
+    display: block;
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--stone);
+    letter-spacing: 0.05em;
+  }
+
+  /* Sections */
+  section {
+    padding: 8rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  section:first-of-type {
+    border-top: none;
+  }
+
+  .section-label {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 1.25rem;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4.5vw, 2.8rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 2.5rem;
+    color: var(--ink);
+  }
+
+  p {
+    color: #3a3532;
+    max-width: 560px;
+  }
+
+  p + p {
+    margin-top: 1.25rem;
+  }
+
+  /* Small decorative rule */
+  .rule {
+    width: 48px;
+    height: 1px;
+    background: var(--line);
+    margin: 3rem 0;
+  }
+
+  /* Reservation form */
+  .reserve-section {
+    padding-top: 6rem;
+  }
+
+  form {
+    margin-top: 3rem;
+  }
+
+  .field {
+    margin-bottom: 2.75rem;
+    position: relative;
+  }
+
+  label {
+    display: block;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 0.75rem;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    padding: 0.85rem 0;
+    font-family: inherit;
+    font-size: 1.05rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.35s ease;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    border-bottom-color: var(--ink);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #b0aaa4;
+    font-size: 0.95rem;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.6;
+  }
+
+  .error {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.75rem;
+    color: #8a6e5e;
+    margin-top: 0.5rem;
+    letter-spacing: 0.02em;
+    min-height: 1.25rem;
+  }
+
+  /* Submit */
+  .submit-wrap {
+    margin-top: 1rem;
+  }
+
+  button {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 1.15rem 3.25rem;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.3s ease, transform 0.2s ease;
+  }
+
+  button:hover {
+    opacity: 0.82;
+  }
+
+  button:active {
+    transform: translateY(1px);
+  }
+
+  /* Confirmation state */
+  .confirmation {
+    display: none;
+    margin-top: 3rem;
+    padding: 3.5rem 2rem;
+    background: var(--mist);
+    border: 1px solid var(--line);
+    text-align: center;
+  }
+
+  .confirmation h3 {
+    font-weight: 300;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .confirmation p {
+    max-width: 480px;
+    margin: 0 auto 1.75rem;
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .mail-link {
+    display: inline-block;
+    border-bottom: 1px solid var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+    padding-bottom: 0.15rem;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: opacity 0.25s ease;
+  }
+
+  .mail-link:hover {
+    opacity: 0.6;
+  }
+
+  /* Footer */
+  footer {
+    padding: 6rem 0 4rem;
+    text-align: center;
+  }
+
+  footer p {
+    font-size: 0.8rem;
+    color: var(--stone);
+    letter-spacing: 0.08em;
+    line-height: 1.6;
+  }
+
+  /* Entrance animation */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header" aria-label="Site header">
+  <div class="header-inner">
+    <a href="#" class="brand" aria-label="Tsubaki Tea Room home">Tsubaki</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-label="Introduction">
+    <p class="hero-label fade-up">Reservation Only — Eight Seats</p>
+    <h1 class="fade-up">
+      Tsubaki<br>
+      <em>Tea Room</em>
+    </h1>
+    <div class="hero-desc fade-up">
+      <p>A quiet sanctuary for single-origin teas from Japan and Taiwan. Ninety minutes of stillness, served slowly.</p>
+      <span>£45 per person · By reservation</span>
+    </div>
+  </section>
+
+  <section aria-label="The Ceremony">
+    <div class="wrap">
+      <p class="section-label">The Ceremony</p>
+      <h2 class="fade-up">A seated ritual for eight</h2>
+      <div class="fade-up">
+        <p>Each session lasts ninety minutes. We brew one origin at a time, in silence, allowing every leaf its full expression. There are no menus — only the tea in your cup, the vessel in your hands, and the slow passage of the afternoon.</p>
+        <p>Reservations are essential. We ask for at least seven days’ notice, and confirm each request personally.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Teas and Objects">
+    <div class="wrap">
+      <p class="section-label">Origins</p>
+      <h2 class="fade-up">Japan & Taiwan</h2>
+      <div class="fade-up">
+        <p>Our loose-leaf selection changes with the season: shaded gyokuro from Uji, high-mountain oolong from Alishan, aged white from Fuding. Alongside the ceremony, we offer small quantities to take home, together with handmade cups shaped by ceramicists we know by name.</p>
+        <div class="rule" aria-hidden="true"></div>
+        <p style="font-size: 0.85rem; color: var(--stone); letter-spacing: 0.08em;">Every element should have room to breathe.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reserve-section" id="reserve" aria-label="Reservation">
+    <div class="wrap">
+      <p class="section-label">Reserve</p>
+      <h2 class="fade-up">Request a Seat</h2>
+      <p class="fade-up">Please share a few details. We will reply within a day to confirm your time.</p>
+
+      <form id="reservationForm" novalidate aria-label="Reservation request form">
+        <div class="field fade-up">
+          <label for="rName">Full Name</label>
+          <input type="text" id="rName" name="name" placeholder="Your name" required />
+          <div class="error" id="errName" aria-live="polite"></div>
+        </div>
+
+        <div class="field fade-up">
+          <label for="rEmail">Email Address</label>
+          <input type="email" id="rEmail" name="email" placeholder="you@example.com" required />
+          <div class="error" id="errEmail" aria-live="polite"></div>
+        </div>
+
+        <div class="field fade-up">
+          <label for="rGuests">Guests (1 — 8)</label>
+          <input type="number" id="rGuests" name="guests" min="1" max="8" placeholder="2" required />
+          <div class="error" id="errGuests" aria-live="polite"></div>
+        </div>
+
+        <div class="field fade-up">
+          <label for="rDate">Preferred Date</label>
+          <input type="date" id="rDate" name="date" required />
+          <div class="error" id="errDate" aria-live="polite"></div>
+        </div>
+
+        <div class="field fade-up">
+          <label for="rTime">Time Preference</label>
+          <select id="rTime" name="time" required>
+            <option value="" disabled selected>Choose a session</option>
+            <option value="Morning — 10:00">Morning — 10:00</option>
+            <option value="Afternoon — 14:00">Afternoon — 14:00</option>
+            <option value="Evening — 17:00">Evening — 17:00</option>
+          </select>
+          <div class="error" id="errTime" aria-live="polite"></div>
+        </div>
+
+        <div class="field fade-up">
+          <label for="rNotes">Notes</label>
+          <textarea id="rNotes" name="notes" placeholder="Allergies, occasions, or questions"></textarea>
+        </div>
+
+        <div class="submit-wrap fade-up">
+          <button type="submit" aria-label="Send reservation request">Send Request</button>
+        </div>
+      </form>
+
+      <div id="confirmation" class="confirmation" aria-live="polite">
+        <h3>Request Received</h3>
+        <p>We are composing your reservation. To confirm, please send the details below from your email client.</p>
+        <a href="#" id="mailLink" class="mail-link">Open Email Client</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Tsubaki Tea Room<br>Reservation Only · Single-Origin Teas from Japan & Taiwan</p>
+    <p style="margin-top: 0.75rem;">hello@tsubaki-tea.com</p>
+  </div>
+</footer>
+
+<script>
+  // Entrance observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Form handling
+  const form = document.getElementById('reservationForm');
+  const confirmation = document.getElementById('confirmation');
+  const mailLink = document.getElementById('mailLink');
+
+  function setError(id, msg) {
+    document.getElementById(id).textContent = msg;
+  }
+
+  function clearErrors() {
+    ['errName','errEmail','errGuests','errDate','errTime'].forEach(id => {
+      document.getElementById(id).textContent = '';
+    });
+  }
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    clearErrors();
+
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const guests = form.guests.value.trim();
+    const date = form.date.value;
+    const time = form.time.value;
+    const notes = form.notes.value.trim();
+
+    let valid = true;
+
+    if (!name) {
+      setError('errName', 'Please enter your name.');
+      valid = false;
+    }
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setError('errEmail', 'Please provide a valid email address.');
+      valid = false;
+    }
+
+    if (!guests) {
+      setError('errGuests', 'Please indicate the number of guests.');
+      valid = false;
+    } else {
+      const n = parseInt(guests, 10);
+      if (isNaN(n) || n < 1 || n > 8) {
+        setError('errGuests', 'We serve groups of 1 to 8.');
+        valid = false;
+      }
+    }
+
+    if (!date) {
+      setError('errDate', 'Please choose a preferred date.');
+      valid = false;
+    }
+
+    if (!time) {
+      setError('errTime', 'Please select a session time.');
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    // Build mailto
+    const subject = encodeURIComponent('Reservation Request — Tsubaki Tea Room');
+    const body = encodeURIComponent(
+      'Name: ' + name +
+      '\nEmail: ' + email +
+      '\nGuests: ' + guests +
+      '\nPreferred Date: ' + date +
+      '\nTime Preference: ' + time +
+      '\nNotes: ' + (notes || 'None') +
+      '\n\nPlease reply to confirm.'
+    );
+
+    const mailtoUrl = 'mailto:hello@tsubaki-tea.com?subject=' + subject + '&body=' + body;
+
+    // Show confirmation and provide working mail link
+    form.style.display = 'none';
+    confirmation.style.display = 'block';
+    mailLink.href = mailtoUrl;
+
+    // Automatically open mail client after brief delay for accessibility
+    setTimeout(() => {
+      window.location.href = mailtoUrl;
+    }, 300);
+  });
+</script>
+
+</body>
+</html>

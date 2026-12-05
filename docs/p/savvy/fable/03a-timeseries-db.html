@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vectorgrid: the time-series database for infrastructure teams</title>
+<meta name="description" content="Vectorgrid is a time-series database for infra teams. Millions of metrics per second in, millisecond queries out. Request a demo.">
+<meta name="color-scheme" content="dark light">
+<script>document.documentElement.className = 'js';</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0a0e13;
+    --bg-alt: #0f151c;
+    --surface: #141b24;
+    --line: #253142;
+    --text: #e8eef4;
+    --muted: #a7b4c4;
+    --accent: #3ddc97;
+    --accent-hover: #63e8ae;
+    --on-accent: #04140c;
+    --link: #6ee7b0;
+    --field: #0d131a;
+    --field-border: #71829a;
+    --error: #ff9d94;
+    --focus: #ffd166;
+    --grid: #1f2a38;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      color-scheme: light;
+      --bg: #f6f7f9;
+      --bg-alt: #eceff3;
+      --surface: #ffffff;
+      --line: #d3d9e1;
+      --text: #10171f;
+      --muted: #465362;
+      --accent: #0a6847;
+      --accent-hover: #075237;
+      --on-accent: #ffffff;
+      --link: #0a6847;
+      --field: #ffffff;
+      --field-border: #66727f;
+      --error: #b3261e;
+      --focus: #0b3fb8;
+      --grid: #e3e7ec;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html {
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+  h1, h2, h3 { line-height: 1.15; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+  p { margin: 0; }
+  a { color: var(--link); text-underline-offset: 0.2em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 70rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .skip {
+    position: absolute;
+    left: 0.75rem; top: -6rem;
+    z-index: 100;
+    background: var(--accent);
+    color: var(--on-accent);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .skip:focus { top: 0.75rem; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.7rem 1.35rem;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 650;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--accent); color: var(--on-accent); }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-ghost { background: transparent; color: var(--text); border-color: var(--field-border); }
+  .btn-ghost:hover { border-color: var(--text); }
+  .btn[aria-disabled="true"] { opacity: 0.7; cursor: progress; }
+
+  /* Header */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4rem;
+    flex-wrap: wrap;
+  }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+  .logo svg { flex: none; color: var(--accent); }
+  .nav-toggle {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.9rem;
+    background: transparent;
+    color: var(--text);
+    border: 2px solid var(--field-border);
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .nav-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nav-list a:not(.btn) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .nav-list a:not(.btn):hover { text-decoration: underline; }
+  .nav-list .btn { min-height: 2.75rem; padding-block: 0.4rem; margin-left: 0.5rem; }
+
+  @media (max-width: 47.99rem) {
+    .js .nav-toggle { display: inline-flex; }
+    .js .site-nav { flex-basis: 100%; display: none; }
+    .js .site-nav.open { display: block; }
+    .js .nav-list {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding-bottom: 1rem;
+    }
+    .js .nav-list a:not(.btn) {
+      display: flex;
+      min-height: 3rem;
+      padding-inline: 0.25rem;
+      border-top: 1px solid var(--line);
+    }
+    .js .nav-list .btn { display: flex; margin: 0.75rem 0 0; min-height: 3rem; }
+    html:not(.js) .header-row { padding-block: 0.5rem; }
+  }
+
+  /* Sections */
+  section { padding-block: clamp(3.5rem, 9vw, 6.5rem); }
+  .alt { background: var(--bg-alt); border-block: 1px solid var(--line); }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--link);
+    margin-bottom: 1rem;
+  }
+  .section-head { max-width: 44rem; margin-bottom: clamp(2rem, 5vw, 3.25rem); }
+  .section-head h2 { font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.6rem); }
+  .section-head p:not(.eyebrow) { margin-top: 1rem; color: var(--muted); font-size: 1.125rem; }
+
+  /* Hero */
+  .hero { padding-block: clamp(3rem, 8vw, 6rem); }
+  .hero-grid {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .hero-grid > * { min-width: 0; }
+  @media (min-width: 60rem) {
+    .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+  }
+  .hero h1 {
+    font-size: clamp(2.1rem, 1.2rem + 4.6vw, 4rem);
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+  }
+  .hero h1 span { display: block; }
+  .hero h1 .out { color: var(--link); }
+  .lede {
+    margin-top: 1.5rem;
+    max-width: 36rem;
+    font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+    color: var(--muted);
+  }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  @media (max-width: 26rem) { .cta-row .btn { width: 100%; } }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .panel-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    padding: 0.6rem 0.75rem 0.6rem 1rem;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .panel-bar .live { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); flex: none; }
+  .panel-btn {
+    min-height: 2.75rem;
+    min-width: 4.5rem;
+    padding: 0.3rem 0.8rem;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--field-border);
+    border-radius: 6px;
+    font: inherit;
+    cursor: pointer;
+  }
+  .panel-btn:hover { border-color: var(--text); }
+  .chart { display: block; width: 100%; height: clamp(9rem, 28vw, 13rem); }
+  .chart .gridline { stroke: var(--grid); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .chart .area { fill: var(--accent); opacity: 0.14; }
+  .chart .line {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .readout { padding: 1rem 1rem 1.15rem; border-top: 1px solid var(--line); }
+  .readout-num {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(1.4rem, 1rem + 2.6vw, 2.1rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .readout-cap { margin-top: 0.25rem; color: var(--muted); font-size: 0.9375rem; }
+  .panel-note { margin-top: 0.75rem; color: var(--muted); font-size: 0.875rem; }
+
+  /* Cards */
+  .cards {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    margin: 0; padding: 0; list-style: none;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    min-width: 0;
+  }
+  .card .tag {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--link);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .card h3 { font-size: 1.3rem; margin-top: 0.75rem; }
+  .card p:last-child { margin-top: 0.75rem; color: var(--muted); }
+
+  /* Topics */
+  .topics {
+    display: grid;
+    gap: 0 3rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    margin: 0;
+  }
+  .topic {
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--line);
+    min-width: 0;
+  }
+  .topic dt { font-weight: 650; font-size: 1.125rem; }
+  .topic dd { margin: 0.35rem 0 0; color: var(--muted); }
+
+  /* Steps */
+  .steps {
+    display: grid;
+    gap: 1.5rem 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    margin: 0; padding: 0; list-style: none;
+    counter-reset: step;
+  }
+  .steps li { counter-increment: step; min-width: 0; }
+  .steps li::before {
+    content: "0" counter(step);
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    color: var(--link);
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--accent);
+  }
+  .steps h3 { font-size: 1.2rem; }
+  .steps p { margin-top: 0.5rem; color: var(--muted); }
+
+  /* Demo form */
+  .demo-grid { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .demo-grid > * { min-width: 0; }
+  @media (min-width: 60rem) {
+    .demo-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+    .demo-intro { position: sticky; top: 6rem; }
+  }
+  .demo-intro h2 { font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.6rem); }
+  .demo-intro > p:not(.eyebrow) { margin-top: 1rem; color: var(--muted); font-size: 1.125rem; }
+  .form-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+  }
+  .form-note { color: var(--muted); font-size: 0.9375rem; margin-bottom: 1.5rem; }
+  .field { margin-bottom: 1.35rem; }
+  .field-row { display: grid; gap: 0 1rem; }
+  .field-row > * { min-width: 0; }
+  @media (min-width: 36rem) { .field-row { grid-template-columns: 1fr 1fr; } }
+  label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+  .opt { font-weight: 400; color: var(--muted); }
+  input, select, textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.85rem;
+    background: var(--field);
+    color: var(--text);
+    border: 1px solid var(--field-border);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 1rem; /* 16px or more keeps iOS from zooming on focus */
+    line-height: 1.4;
+  }
+  textarea { min-height: 7.5rem; resize: vertical; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offset: 1px; border-radius: 8px; }
+  [aria-invalid="true"] { border-color: var(--error); box-shadow: 0 0 0 1px var(--error); }
+  .hint { color: var(--muted); font-size: 0.9375rem; margin-top: 0.4rem; }
+  .hint-row { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .count { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .error { color: var(--error); font-size: 0.9375rem; font-weight: 600; margin-top: 0.4rem; }
+  .error:empty, .form-status:empty { display: none; }
+  .error::before { content: "\26A0\FE0E\00A0"; }
+  .form-status {
+    margin-bottom: 1rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--error);
+    border-left-width: 4px;
+    border-radius: 8px;
+    color: var(--error);
+    font-weight: 600;
+  }
+  .form-card .btn-primary { width: 100%; }
+  .fineprint { margin-top: 1rem; color: var(--muted); font-size: 0.875rem; }
+  .success h3 { font-size: 1.6rem; }
+  .success h3:focus { outline: none; }
+  .success p { margin-top: 0.85rem; color: var(--muted); overflow-wrap: anywhere; }
+  .success strong { color: var(--text); }
+  .success .btn { margin-top: 1.5rem; }
+  .check { color: var(--accent); margin-bottom: 1rem; display: block; }
+
+  /* Footer */
+  .site-footer { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--muted); font-size: 0.9375rem; }
+  .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1.5rem; }
+  .footer-row a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+  @media (forced-colors: active) {
+    .btn, .panel, .card, .form-card { border: 2px solid CanvasText; }
+    .dot { background: CanvasText; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="logo" href="#top" aria-label="Vectorgrid, back to top">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+        <rect x="1" y="1" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M6 18l5-7 4 4 7-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Vectorgrid</span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Menu
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul class="nav-list">
+        <li><a href="#why">Why Vectorgrid</a></li>
+        <li><a href="#questions">Hard questions</a></li>
+        <li><a href="#how">How the demo works</a></li>
+        <li><a class="btn btn-primary" href="#demo">Request a demo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Time-series database for infra teams</p>
+        <h1 id="hero-title">
+          <span>Millions of metrics per second in.</span>
+          <span class="out">Millisecond queries out.</span>
+        </h1>
+        <p class="lede">Vectorgrid is the time-series database for the engineers who run infrastructure. It takes everything your fleet emits and answers before the dashboard finishes loading.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#demo">Request a demo</a>
+          <a class="btn btn-ghost" href="#how">How the demo works</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <div class="panel-bar">
+            <span class="live"><span class="dot" aria-hidden="true"></span>ingest stream · illustration</span>
+            <button class="panel-btn" id="anim-toggle" type="button" hidden>Pause</button>
+          </div>
+          <svg class="chart" id="chart" viewBox="0 0 600 200" preserveAspectRatio="none" role="img" aria-label="Illustrative line chart of a metric stream arriving over time.">
+            <line class="gridline" x1="0" y1="50" x2="600" y2="50"/>
+            <line class="gridline" x1="0" y1="100" x2="600" y2="100"/>
+            <line class="gridline" x1="0" y1="150" x2="600" y2="150"/>
+            <polygon class="area" id="chart-area" points="0,200 0,120 40,110 80,126 120,96 160,104 200,78 240,92 280,70 320,98 360,84 400,58 440,88 480,74 520,96 560,66 600,80 600,200"/>
+            <polyline class="line" id="chart-line" points="0,120 40,110 80,126 120,96 160,104 200,78 240,92 280,70 320,98 360,84 400,58 440,88 480,74 520,96 560,66 600,80"/>
+          </svg>
+          <div class="readout">
+            <p class="readout-num" id="counter">60,000,000</p>
+            <p class="readout-cap" id="counter-cap">points written every minute at an ingest rate of 1 million points per second</p>
+          </div>
+        </div>
+        <p class="panel-note">The chart is an illustration, not live data. The count is plain arithmetic at 1 million points per second.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="why" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Why Vectorgrid</p>
+        <h2 id="why-title">Your metrics outgrew the database. The incidents didn't wait.</h2>
+        <p>Fleets grow, labels multiply, and the system that stores it all is the one you need most when everything else is on fire. Vectorgrid is built for both halves of that problem.</p>
+      </div>
+      <ul class="cards">
+        <li class="card">
+          <p class="tag">Write path</p>
+          <h3>Ingest that keeps pace with the fleet</h3>
+          <p>Vectorgrid takes in millions of metrics per second, so adding hosts, services and labels is a capacity question, not a debate about which data to drop.</p>
+        </li>
+        <li class="card">
+          <p class="tag">Read path</p>
+          <h3>Answers in milliseconds</h3>
+          <p>Queries come back in milliseconds. Dashboards load while the incident is still happening, and you can keep asking the next question instead of waiting on the last one.</p>
+        </li>
+        <li class="card">
+          <p class="tag">Audience</p>
+          <h3>Made for the people on call</h3>
+          <p>Vectorgrid is for staff engineers and SREs. We'd rather show you how it behaves under your workload than tell you how it behaves under ours.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="questions" aria-labelledby="questions-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Hard questions</p>
+        <h2 id="questions-title">Bring the questions a datasheet can't answer</h2>
+        <p>You've been burned by benchmarks before. These are the things we expect you to press on in a demo, so come ready to press.</p>
+      </div>
+      <dl class="topics">
+        <div class="topic">
+          <dt>Cardinality</dt>
+          <dd>What happens when a deploy adds one label and your series count jumps tenfold overnight.</dd>
+        </div>
+        <div class="topic">
+          <dt>Ingest headroom</dt>
+          <dd>How write throughput behaves at your peak, not your average, and what backpressure looks like.</dd>
+        </div>
+        <div class="topic">
+          <dt>Query latency</dt>
+          <dd>The dashboards and alert rules you really run, over the time ranges you really use.</dd>
+        </div>
+        <div class="topic">
+          <dt>Retention and cost</dt>
+          <dd>How long you can keep full-resolution data, and what that does to the bill.</dd>
+        </div>
+        <div class="topic">
+          <dt>Migration</dt>
+          <dd>What moving off your current system involves, and what can run side by side while you do.</dd>
+        </div>
+        <div class="topic">
+          <dt>Operations</dt>
+          <dd>Upgrades, node failures, and who gets paged when one of them goes badly.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="alt" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How the demo works</p>
+        <h2 id="how-title">A working session, not a slide deck</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Tell us about your workload</h3>
+          <p>Send the form below with a rough idea of your ingest rate and what you want to see. Rough is fine.</p>
+        </li>
+        <li>
+          <h3>See it against your numbers</h3>
+          <p>We walk through ingest, queries and operations with an engineer, shaped around the workload you described.</p>
+        </li>
+        <li>
+          <h3>Decide with real information</h3>
+          <p>You leave knowing whether Vectorgrid fits, and what a trial on your own data would take.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="demo" aria-labelledby="demo-title">
+    <div class="wrap demo-grid">
+      <div class="demo-intro">
+        <p class="eyebrow">Request a demo</p>
+        <h2 id="demo-title">See Vectorgrid on a workload like yours</h2>
+        <p>Three required fields. Tell us more if you'd like the session tailored to your setup.</p>
+      </div>
+
+      <div class="form-card">
+        <noscript><p class="form-status">This form needs JavaScript turned on to send your request.</p></noscript>
+
+        <form id="demo-form" method="post" action="#demo">
+          <p class="form-note">Fields are required unless marked optional.</p>
+          <p class="form-status" id="form-status" role="alert"></p>
+
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="name-error">
+            <p class="error" id="name-error"></p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="email">Work email</label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required maxlength="254" aria-describedby="email-error">
+              <p class="error" id="email-error"></p>
+            </div>
+            <div class="field">
+              <label for="company">Company</label>
+              <input id="company" name="company" type="text" autocomplete="organization" required maxlength="120" aria-describedby="company-error">
+              <p class="error" id="company-error"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="rate">Peak ingest rate <span class="opt">(optional)</span></label>
+            <select id="rate" name="rate">
+              <option value="">Choose a range</option>
+              <option value="unsure">Not sure yet</option>
+              <option value="lt-100k">Under 100,000 points per second</option>
+              <option value="100k-1m">100,000 to 1 million points per second</option>
+              <option value="1m-10m">1 million to 10 million points per second</option>
+              <option value="gt-10m">Over 10 million points per second</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="notes">What do you want to see? <span class="opt">(optional)</span></label>
+            <textarea id="notes" name="notes" rows="4" maxlength="1000" aria-describedby="notes-hint"></textarea>
+            <div class="hint hint-row">
+              <span id="notes-hint">Current system, pain points, anything. Up to 1,000 characters.</span>
+              <span class="count" id="notes-count" aria-hidden="true">0 / 1000</span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="submit-btn" type="submit">Request a demo</button>
+          <p class="fineprint">We'll use these details only to reply about your demo.</p>
+        </form>
+
+        <div class="success" id="success" hidden>
+          <svg class="check" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+            <circle cx="22" cy="22" r="20" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M13 22.5l6.5 6.5L31 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3 id="success-title" tabindex="-1">Request received</h3>
+          <p>Thanks, <strong id="success-name"></strong>. We'll reply to <strong id="success-email"></strong> to set up a time.</p>
+          <button class="btn btn-ghost" id="again-btn" type="button">Send another request</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>© 2026 Vectorgrid</p>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     CONFIG: where demo requests are sent.
+     Set this to your form endpoint (it receives a JSON POST).
+     While it is empty, NOTHING IS SENT ANYWHERE: the form validates and
+     shows the confirmation so the page can be reviewed offline.
+     ------------------------------------------------------------------ */
+  var DEMO_ENDPOINT = '';
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------- Mobile navigation ---------- */
+  var navToggle = $('nav-toggle');
+  var nav = $('site-nav');
+  var mqDesktop = window.matchMedia('(min-width: 48rem)');
+
+  function setNav(open) {
+    nav.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  navToggle.addEventListener('click', function () {
+    setNav(navToggle.getAttribute('aria-expanded') !== 'true');
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a')) setNav(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
+      setNav(false);
+      navToggle.focus();
+    }
+  });
+  document.addEventListener('click', function (e) {
+    if (navToggle.getAttribute('aria-expanded') === 'true' &&
+        !nav.contains(e.target) && !navToggle.contains(e.target)) {
+      setNav(false);
+    }
+  });
+  var onMq = function () { if (mqDesktop.matches) setNav(false); };
+  if (mqDesktop.addEventListener) mqDesktop.addEventListener('change', onMq);
+  else if (mqDesktop.addListener) mqDesktop.addListener(onMq);
+
+  /* ---------- Hero illustration ---------- */
+  (function () {
+    var line = $('chart-line');
+    var area = $('chart-area');
+    var counter = $('counter');
+    var cap = $('counter-cap');
+    var btn = $('anim-toggle');
+    if (!line || !area || !window.requestAnimationFrame) return;
+
+    var N = 70, W = 600, H = 200;
+    var data = [];
+    var v = 0.5;
+    var t0 = Date.now();
+    var running = false, started = false, raf = 0, lastTick = 0;
+
+    function step() {
+      v += (0.5 - v) * 0.08 + (Math.random() - 0.5) * 0.18;
+      if (Math.random() < 0.04) v += 0.22;
+      v = Math.max(0.08, Math.min(0.95, v));
+      return v;
+    }
+    for (var i = 0; i < N; i++) data.push(step());
+
+    function draw() {
+      var pts = '';
+      for (var i = 0; i < N; i++) {
+        pts += (i * W / (N - 1)).toFixed(1) + ',' + (H - 15 - data[i] * 165).toFixed(1) + ' ';
+      }
+      line.setAttribute('points', pts);
+      area.setAttribute('points', '0,' + H + ' ' + pts + W + ',' + H);
+    }
+    function updateCounter() {
+      var n = Math.max(0, Math.floor((Date.now() - t0) / 1000 * 1e6));
+      counter.textContent = n.toLocaleString('en-US');
+    }
+    function frame(t) {
+      if (!running) return;
+      if (t - lastTick > 140) {
+        data.push(step());
+        data.shift();
+        draw();
+        lastTick = t;
+      }
+      updateCounter();
+      raf = requestAnimationFrame(frame);
+    }
+    function setRunning(on) {
+      running = on;
+      btn.textContent = on ? 'Pause' : 'Play';
+      btn.setAttribute('aria-label', on ? 'Pause animation' : 'Play animation');
+      cancelAnimationFrame(raf);
+      if (on) {
+        if (!started) {
+          started = true;
+          cap.textContent = 'points written since you opened this page, at 1 million points per second';
+        }
+        raf = requestAnimationFrame(frame);
+      }
+    }
+
+    btn.hidden = false;
+    btn.addEventListener('click', function () { setRunning(!running); });
+
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setRunning(!reduce); /* with reduced motion the static version stays until Play is pressed */
+  })();
+
+  /* ---------- Demo form ---------- */
+  var form = $('demo-form');
+  var statusEl = $('form-status');
+  var submitBtn = $('submit-btn');
+  var success = $('success');
+  var notes = $('notes');
+  var notesCount = $('notes-count');
+  var submitting = false;
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  var rules = {
+    name: function (val) {
+      return val ? '' : 'Enter your name.';
+    },
+    email: function (val) {
+      if (!val) return 'Enter your work email.';
+      if (val.length > 254 || !EMAIL_RE.test(val)) return 'Enter an email address in the format name@company.com.';
+      return '';
+    },
+    company: function (val) {
+      return val ? '' : 'Enter your company name.';
+    }
+  };
+  var fieldIds = Object.keys(rules);
+
+  form.setAttribute('novalidate', ''); /* our own messages replace the browser's bubbles */
+
+  function validate(id) {
+    var el = $(id);
+    var msg = rules[id](el.value.trim());
+    $(id + '-error').textContent = msg;
+    if (msg) el.setAttribute('aria-invalid', 'true');
+    else el.removeAttribute('aria-invalid');
+    return msg;
+  }
+  function clearErrors() {
+    fieldIds.forEach(function (id) {
+      $(id + '-error').textContent = '';
+      $(id).removeAttribute('aria-invalid');
+    });
+    statusEl.textContent = '';
+  }
+  function setBusy(busy) {
+    submitting = busy;
+    submitBtn.setAttribute('aria-disabled', busy ? 'true' : 'false');
+    submitBtn.textContent = busy ? 'Sending…' : 'Request a demo';
+  }
+  function updateCount() {
+    notesCount.textContent = notes.value.length + ' / 1000';
+  }
+
+  fieldIds.forEach(function (id) {
+    var el = $(id);
+    el.addEventListener('blur', function () {
+      /* don't nag about a field the person merely tabbed through */
+      if (el.value.trim() || el.getAttribute('aria-invalid') === 'true') validate(id);
+    });
+    el.addEventListener('input', function () {
+      if (el.getAttribute('aria-invalid') === 'true') {
+        validate(id);
+        if (!form.querySelector('[aria-invalid="true"]')) statusEl.textContent = '';
+      }
+    });
+  });
+  notes.addEventListener('input', updateCount);
+  form.addEventListener('reset', function () { setTimeout(updateCount, 0); });
+  updateCount(); /* browsers can restore field values on reload */
+
+  function showSuccess(data) {
+    $('success-name').textContent = data.name;
+    $('success-email').textContent = data.email;
+    form.hidden = true;
+    success.hidden = false;
+    $('success-title').focus();
+  }
+
+  function send(data) {
+    if (!DEMO_ENDPOINT) return Promise.resolve();
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    return fetch(DEMO_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (res) {
+      clearTimeout(timer);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+    }, function (err) {
+      clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (submitting) return;
+
+    var invalid = fieldIds.filter(function (id) { return validate(id); });
+    if (invalid.length) {
+      statusEl.textContent = invalid.length === 1
+        ? 'One field needs fixing before we can send this.'
+        : invalid.length + ' fields need fixing before we can send this.';
+      $(invalid[0]).focus();
+      return;
+    }
+    statusEl.textContent = '';
+
+    var data = {
+      name: $('name').value.trim(),
+      email: $('email').value.trim(),
+      company: $('company').value.trim(),
+      rate: $('rate').value,
+      notes: notes.value.trim()
+    };
+
+    setBusy(true);
+    send(data).then(function () {
+      setBusy(false);
+      showSuccess(data);
+    }).catch(function () {
+      setBusy(false);
+      statusEl.textContent = navigator.onLine === false
+        ? 'You appear to be offline. Your details are still here; reconnect and try again.'
+        : 'We couldn\'t send your request. Your details are still here; please try again.';
+      submitBtn.focus();
+    });
+  });
+
+  $('again-btn').addEventListener('click', function () {
+    form.reset();
+    clearErrors();
+    success.hidden = true;
+    form.hidden = false;
+    $('name').focus();
+  });
+})();
+</script>
+</body>
+</html>

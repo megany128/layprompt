@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vectorgrid — Time-Series Database for Infra Teams</title>
+<style>
+  :root{
+    --bg:#060b14;
+    --surface:#0b1220;
+    --surface-2:#0f1a2e;
+    --border:#1a2a45;
+    --text:#e8eef5;
+    --text-muted:#8fa3bf;
+    --accent:#00d4aa;
+    --accent-2:#00a3ff;
+    --font-sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, "Cascadia Code", "Fira Code", monospace;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Subtle grid background */
+  .bg-grid{
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+    -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+  }
+
+  /* Header */
+  header{
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px) saturate(140%);
+    background: rgba(6,11,20,0.72);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nav-inner{
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo{
+    font-family: var(--font-mono);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-size: 1.1rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .logo span{color: var(--accent)}
+  nav a{
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-left: 1.25rem;
+    transition: color .2s;
+  }
+  nav a:hover{color: var(--text)}
+  .btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.1rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: transform .1s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn-primary{
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #020b18;
+    box-shadow: 0 0 0 rgba(0,212,170,0);
+  }
+  .btn-primary:hover{
+    box-shadow: 0 0 20px rgba(0,212,170,0.25);
+    transform: translateY(-1px);
+  }
+
+  /* Hero */
+  .hero{
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10rem 1.5rem 8rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  @media (max-width: 900px){
+    .hero{grid-template-columns: 1fr; padding-top: 6rem;}
+  }
+  .hero h1{
+    font-family: var(--font-mono);
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 .line-2{color: var(--text-muted)}
+  .hero p.lead{
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    max-width: 90%;
+    margin-bottom: 2rem;
+  }
+  .metrics-row{
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+  }
+  .metric{
+    font-family: var(--font-mono);
+  }
+  .metric-value{
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .metric-label{
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 0.15rem;
+  }
+
+  /* Visual panel */
+  .visual-panel{
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+  .visual-panel header{
+    position: static;
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1rem;
+  }
+  .visual-panel .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+  .visual-body{padding:1.25rem}
+  .chart-bar{
+    display:flex;align-items:flex-end;gap:0.25rem;height:160px;margin-top:1rem;
+  }
+  .bar{
+    flex:1;
+    background: linear-gradient(180deg, var(--accent-2), var(--accent));
+    border-radius: 3px 3px 0 0;
+    opacity: 0.9;
+    animation: grow 1.2s ease-out both;
+  }
+  @keyframes grow{from{height:0}}
+  .bar:nth-child(1){animation-delay:0.05s;height:40%}
+  .bar:nth-child(2){animation-delay:0.1s;height:70%}
+  .bar:nth-child(3){animation-delay:0.15s;height:50%}
+  .bar:nth-child(4){animation-delay:0.2s;height:85%}
+  .bar:nth-child(5){animation-delay:0.25s;height:30%}
+  .bar:nth-child(6){animation-delay:0.3s;height:95%}
+  .bar:nth-child(7){animation-delay:0.35s;height:55%}
+  .bar:nth-child(8){animation-delay:0.4s;height:75%}
+  .bar:nth-child(9){animation-delay:0.45s;height:45%}
+  .bar:nth-child(10){animation-delay:0.5s;height:100%}
+
+  /* Sections */
+  section{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:6rem 1.5rem;}
+  section h2{
+    font-family: var(--font-mono);
+    font-size: 1.75rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+  }
+  section h2 span{color: var(--accent)}
+  .cards{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+  .card{
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--surface);
+    padding: 1.5rem;
+    transition: border-color .2s, transform .2s;
+  }
+  .card:hover{border-color: rgba(0,212,170,0.3); transform: translateY(-2px)}
+  .card h3{font-family: var(--font-mono); font-size: 1.05rem; margin-bottom: 0.5rem;}
+  .card p{color: var(--text-muted); font-size: 0.95rem;}
+  .tag{
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 0.25rem;
+    border: 1px solid var(--border);
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  /* Form / Demo */
+  .demo-section{
+    border-top: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(0,212,170,0.03) 0%, transparent 60%);
+  }
+  .form-wrap{
+    max-width: 520px;
+    margin: 0 auto;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--surface);
+    padding: 2rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .form-wrap h3{
+    font-family: var(--font-mono);
+    margin-bottom: 1.25rem;
+    font-size: 1.25rem;
+  }
+  .form-wrap label{
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    color: var(--text-muted);
+  }
+  .form-wrap input,
+  .form-wrap textarea{
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .form-wrap input:focus,
+  .form-wrap textarea:focus{
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0,212,170,0.15);
+  }
+  .form-wrap textarea{resize: vertical; min-height: 100px;}
+  .form-wrap button{
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    border: none;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #020b18;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: box-shadow .2s, transform .1s;
+  }
+  .form-wrap button:hover{
+    box-shadow: 0 0 20px rgba(0,212,170,0.3);
+    transform: translateY(-1px);
+  }
+
+  /* Footer */
+  footer{
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+  @media (max-width: 700px){
+    footer{flex-direction: column; gap: 0.5rem; text-align: center;}
+  }
+
+  /* Modal */
+  .modal{
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none;
+    place-items: center;
+    background: rgba(6,11,20,0.85);
+    backdrop-filter: blur(8px);
+    padding: 1.5rem;
+  }
+  .modal.active{display: grid;}
+  .modal-card{
+    max-width: 480px;
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--surface-2);
+    padding: 2rem;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+  }
+  .modal-card h3{font-family: var(--font-mono); margin-bottom: 0.25rem;}
+  .modal-card p{color: var(--text-muted); margin-bottom: 1.25rem;}
+  .modal-actions{display:flex; gap: 0.75rem;}
+  .modal-actions button{flex:1; padding: 0.6rem; border-radius: 0.5rem; border: none; font-family: var(--font-mono); font-weight: 700; cursor: pointer;}
+  .modal-actions .btn-cancel{background: transparent; border: 1px solid var(--border); color: var(--text);}
+
+  /* Small decorative code block in hero */
+  code-block{
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: #8fa3bf;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    overflow-x: auto;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+
+<header>
+  <div class="nav-inner">
+    <a href="#" class="logo">Vector<span>grid</span></a>
+    <nav>
+      <a href="#specs">Specs</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#demo">Request demo</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-label="Hero">
+    <div>
+      <h1>Millions of metrics.<br><span class="line-2">Millisecond queries.</span></h1>
+      <p class="lead">A time-series database built for staff engineers and SREs who run modern infrastructure. Ingest at scale. Query at the speed of thought.</p>
+      <div class="metrics-row">
+        <div class="metric">
+          <div class="metric-value">2.4M</div>
+          <div class="metric-label">metrics/sec</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">&lt;12ms</div>
+          <div class="metric-label">p99 query</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">99.99%</div>
+          <div class="metric-label">uptime</div>
+        </div>
+      </div>
+      <a href="#demo" class="btn btn-primary">Request a demo</a>
+    </div>
+    <div class="visual-panel" aria-label="Live metrics visualization">
+      <header>
+        <span class="dot" aria-hidden="true"></span>
+        <span style="font-family:var(--font-mono);font-size:0.85rem;color:var(--text-muted);">vectorgrid query — live</span>
+      </header>
+      <div class="visual-body">
+        <p style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);margin-bottom:0.5rem;">cpu_seconds_total{cluster="prod-us"}</p>
+        <div class="chart-bar" aria-label="Sample time-series bars">
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="specs" aria-label="Specifications">
+    <h2>Built for <span>production load</span></h2>
+    <div class="cards">
+      <article class="card">
+        <div class="tag">INGEST</div>
+        <h3>2.4M metrics / sec</h3>
+        <p>Write-optimized storage with adaptive compression. Scale ingestion across a cluster without rebalancing downtime.</p>
+      </article>
+      <article class="card">
+        <div class="tag">QUERY</div>
+        <h3>&lt;12ms p99 latency</h3>
+        <p>Columnar indexes and vectorized execution paths. Complex aggregates over millions of series return in milliseconds.</p>
+      </article>
+      <article class="card">
+        <div class="tag">STORAGE</div>
+        <h3>10x compression</h3>
+        <p>Differential encoding and temporal delta compression shrink footprint without sacrificing query speed.</p>
+      </article>
+      <article class="card">
+        <div class="tag">RELIABILITY</div>
+        <h3>Multi-region replication</h3>
+        <p>Active-active replication with conflict-free replicated data types. Fail over in sub-second time.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="how-it-works" aria-label="How it works">
+    <h2>How it <span>works</span></h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;">
+      <div>
+        <p style="color:var(--text-muted);margin-bottom:1rem;">Vectorgrid separates ingestion, storage, and query execution into independent, horizontally scalable layers. Staff engineers configure clusters as code; the system handles sharding, compaction, and replication automatically.</p>
+        <ul style="list-style:none;color:var(--text-muted);">
+          <li style="margin-bottom:0.5rem;display:flex;gap:0.5rem;align-items:center;">
+            <span style="color:var(--accent);font-family:var(--font-mono);font-weight:700;">01</span>
+            <span>Write directly to hot buffers.</span>
+          </li>
+          <li style="margin-bottom:0.5rem;display:flex;gap:0.5rem;align-items:center;">
+            <span style="color:var(--accent);font-family:var(--font-mono);font-weight:700;">02</span>
+            <span>Compact to columnar blocks.</span>
+          </li>
+          <li style="margin-bottom:0.5rem;display:flex;gap:0.5rem;align-items:center;">
+            <span style="color:var(--accent);font-family:var(--font-mono);font-weight:700;">03</span>
+            <span>Query via vectorized engine.</span>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <code-block>
+<span style="color:#8fa3bf;">SELECT</span> <span style="color:#00d4aa;">avg</span>(cpu_usage)<br>
+<span style="color:#8fa3bf;">FROM</span> metrics<br>
+<span style="color:#8fa3bf;">WHERE</span> cluster = <span style="color:#f0a855;">'prod-us'</span><br>
+  <span style="color:#8fa3bf;">AND</span> time > now() - 5m<br>
+<span style="color:#8fa3bf;">GROUP BY</span> node;
+        </code-block>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" class="demo-section" aria-label="Request a demo">
+    <h2>See it in <span>action</span></h2>
+    <p style="color:var(--text-muted);margin-bottom:2rem;">Talk to our engineers. We'll run Vectorgrid against your workload and show you millisecond queries at your scale.</p>
+    <div class="form-wrap">
+      <h3>Request a demo</h3>
+      <form id="demoForm" onsubmit="event.preventDefault(); showModal();">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Jordan Lee" required />
+        <label for="email">Work email</label>
+        <input type="email" id="email" name="email" placeholder="jordan@company.com" required />
+        <label for="company">Company</label>
+        <input type="text" id="company" name="company" placeholder="Acme Infra" required />
+        <label for="message">What are you monitoring?</label>
+        <textarea id="message" name="message" placeholder="Millions of Kubernetes metrics per second..."></textarea>
+        <button type="submit">Request demo</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div><strong>Vectorgrid</strong> — Time-series database for infra teams.</div>
+  <div>Built for staff engineers & SREs.</div>
+</footer>
+
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <h3 id="modalTitle">Request received</h3>
+    <p>We'll reach out within one business day to schedule a live session with your data.</p>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Close</button>
+      <button onclick="closeModal()" style="background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#020b18;font-family:var(--font-mono);font-weight:700;">Done</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showModal(){
+    document.getElementById('modal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){
+    document.getElementById('modal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('modal').addEventListener('click', function(e){
+    if (e.target === this) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+
+</body>
+</html>

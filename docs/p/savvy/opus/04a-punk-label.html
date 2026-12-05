@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RATFINK — DIY records, zines &amp; all ages shows</title>
+<meta name="description" content="RATFINK is a DIY punk label and zine run out of a basement. 7 inch singles, photocopied zines, all ages shows.">
+<meta name="theme-color" content="#111111">
+<style>
+  :root{
+    --paper:#f4f1ea;
+    --ink:#111;
+    --red:#c41e17;
+    --grey:#555;
+    --head:Impact,"Haettenschweiler","Arial Narrow Bold","Arial Black",sans-serif;
+    --type:"Courier New",Courier,"Nimbus Mono PS",monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    /* photocopy grit, drawn with CSS only */
+    background-image:
+      radial-gradient(rgba(0,0,0,.07) 1px, transparent 1.2px),
+      radial-gradient(rgba(0,0,0,.05) 1px, transparent 1.2px);
+    background-size:7px 7px, 11px 11px;
+    background-position:0 0, 3px 5px;
+    color:var(--ink);
+    font-family:var(--type);
+    font-size:1.05rem;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  img,svg{max-width:100%;display:block}
+  a{color:var(--ink);text-decoration-thickness:2px;text-underline-offset:3px}
+  a:hover{background:var(--ink);color:var(--paper)}
+  :focus-visible{outline:3px solid var(--red);outline-offset:3px}
+  .skip{
+    position:absolute;left:.5rem;top:-4rem;z-index:10;
+    background:var(--ink);color:var(--paper);padding:.75rem 1rem;font-weight:bold;
+  }
+  .skip:focus{top:.5rem}
+  .wrap{max-width:62rem;margin:0 auto;padding:0 1rem}
+  h1,h2,h3{font-family:var(--head);font-weight:normal;text-transform:uppercase;line-height:1;letter-spacing:.01em;margin:0}
+  h2{font-size:clamp(2.2rem,8vw,3.6rem);margin-bottom:1rem}
+  h2 span{background:var(--ink);color:var(--paper);padding:0 .3em;display:inline-block;transform:rotate(-1.5deg)}
+  h3{font-size:1.6rem}
+  p{margin:0 0 1rem}
+
+  /* ---------- header ---------- */
+  .top{border-bottom:4px solid var(--ink);background:var(--paper)}
+  .top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;padding-top:.6rem;padding-bottom:.6rem}
+  .logo{font-family:var(--head);font-size:1.8rem;text-decoration:none;letter-spacing:.04em}
+  .logo:hover{background:var(--red);color:#fff}
+  nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem}
+  nav a{display:inline-block;padding:.55rem .6rem;min-height:44px;line-height:1.7;text-transform:uppercase;font-weight:bold;text-decoration:none}
+  nav a.cta{background:var(--red);color:#fff}
+  nav a.cta:hover{background:var(--ink)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:2.5rem 0 3rem;border-bottom:4px solid var(--ink)}
+  .hero h1{
+    font-size:clamp(4.2rem,22vw,11rem);
+    line-height:.85;
+    word-break:break-word;
+  }
+  .hero h1 .r{color:var(--red)}
+  .tag{
+    display:inline-block;margin:1.2rem 0 1.5rem;
+    background:var(--ink);color:var(--paper);
+    padding:.3rem .7rem;font-weight:bold;text-transform:uppercase;
+    transform:rotate(1deg);
+  }
+  .hero-grid{display:grid;gap:2rem;align-items:start}
+  .hero p{max-width:34rem;font-size:1.1rem}
+  .stamp{
+    border:4px solid var(--red);color:var(--red);
+    font-family:var(--head);text-transform:uppercase;text-align:center;
+    font-size:1.9rem;line-height:1.05;padding:.8rem 1rem;
+    transform:rotate(-4deg);max-width:15rem;justify-self:center;
+  }
+  .stamp small{display:block;font-family:var(--type);font-weight:bold;font-size:.85rem;margin-top:.4rem;letter-spacing:.05em}
+  @media (min-width:44rem){
+    .hero-grid{grid-template-columns:1fr auto}
+    .stamp{margin-top:1rem}
+  }
+
+  section{padding:3rem 0;border-bottom:4px solid var(--ink)}
+  section:nth-of-type(even){background:rgba(0,0,0,.035)}
+
+  /* ---------- releases ---------- */
+  .grid{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr));list-style:none;padding:0;margin:0}
+  .record{background:var(--paper);border:3px solid var(--ink);padding:1rem;box-shadow:5px 5px 0 var(--ink)}
+  .record:nth-child(odd){transform:rotate(-.6deg)}
+  .record:nth-child(even){transform:rotate(.5deg)}
+  .sleeve{
+    aspect-ratio:1/1;border:3px solid var(--ink);margin-bottom:.9rem;position:relative;overflow:hidden;
+    display:flex;align-items:flex-end;padding:.6rem;
+    font-family:var(--head);text-transform:uppercase;font-size:1.7rem;line-height:.95;
+  }
+  .sleeve::after{ /* the record peeking out */
+    content:"";position:absolute;width:70%;aspect-ratio:1/1;border-radius:50%;
+    right:-30%;top:12%;
+    background:radial-gradient(circle,var(--red) 0 14%,#111 15% 100%);
+    box-shadow:inset 0 0 0 6px #222, inset 0 0 0 12px #111, inset 0 0 0 16px #2a2a2a;
+  }
+  .s1{background:repeating-linear-gradient(45deg,#111 0 8px,var(--paper) 8px 16px)}
+  .s1 b{background:var(--paper);padding:0 .2em}
+  .s2{background:var(--red);color:#fff}
+  .s3{background:radial-gradient(#111 1.6px,transparent 2px) 0 0/9px 9px,var(--paper)}
+  .s3 b{background:var(--paper);padding:0 .2em}
+  .s4{background:#111;color:var(--paper)}
+  .sleeve b{position:relative;z-index:1;font-weight:normal;max-width:70%}
+  .cat{font-weight:bold;font-size:.85rem;letter-spacing:.08em;color:var(--grey)}
+  .record h3{margin:.15rem 0 .35rem}
+  .record p{margin:.2rem 0;font-size:.95rem}
+  .status{display:inline-block;margin-top:.5rem;padding:.1rem .5rem;font-weight:bold;text-transform:uppercase;font-size:.85rem;border:2px solid var(--ink)}
+  .status.out{background:var(--ink);color:var(--paper);text-decoration:line-through}
+  .how{margin-top:2rem;border:3px dashed var(--ink);padding:1rem 1.2rem;max-width:40rem}
+
+  /* ---------- zine ---------- */
+  .zine-grid{display:grid;gap:2rem;align-items:start}
+  @media (min-width:44rem){.zine-grid{grid-template-columns:1.1fr 1fr}}
+  .cutout{
+    background:#fff;border:2px solid var(--ink);padding:1.2rem;position:relative;
+    transform:rotate(1.2deg);box-shadow:4px 4px 0 rgba(0,0,0,.8);
+  }
+  .cutout::before{ /* tape */
+    content:"";position:absolute;top:-12px;left:50%;width:6rem;height:24px;margin-left:-3rem;
+    background:rgba(230,220,170,.85);transform:rotate(-3deg);
+  }
+  .cutout ol{margin:0;padding-left:1.5rem}
+  .cutout li{margin-bottom:.4rem}
+  .ransom{font-family:var(--head);text-transform:uppercase;font-size:1.4rem;line-height:1.5}
+  .ransom span{display:inline-block;padding:0 .2em;margin:.1em .05em;border:1px solid var(--ink)}
+  .ransom span:nth-child(3n){background:var(--ink);color:var(--paper);transform:rotate(-3deg)}
+  .ransom span:nth-child(3n+1){background:#fff;transform:rotate(2deg);font-family:var(--type);font-weight:bold}
+  .ransom span:nth-child(3n+2){background:var(--red);color:#fff;transform:rotate(-1deg)}
+
+  /* ---------- shows ---------- */
+  .shows{list-style:none;margin:0;padding:0;border-top:3px solid var(--ink)}
+  .show{display:grid;grid-template-columns:5.2rem 1fr;gap:.25rem 1rem;padding:1rem 0;border-bottom:3px solid var(--ink)}
+  .date{font-family:var(--head);text-transform:uppercase;text-align:center;background:var(--ink);color:var(--paper);padding:.35rem .2rem;line-height:1;align-self:start}
+  .date .d{display:block;font-size:2.3rem}
+  .date .m{display:block;font-size:1.05rem;letter-spacing:.06em}
+  .show h3{font-size:1.5rem;margin-bottom:.25rem;overflow-wrap:anywhere}
+  .show p{margin:0;font-size:.95rem}
+  .pill{display:inline-block;font-weight:bold;font-size:.8rem;text-transform:uppercase;padding:0 .4rem;margin-right:.3rem;border:2px solid var(--ink)}
+  .pill.aa{background:var(--red);color:#fff;border-color:var(--red)}
+  .noshows{padding:1rem;border:3px dashed var(--ink);margin-top:1rem}
+  .rules{margin-top:2rem;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));list-style:none;padding:0}
+  .rules li{border-left:6px solid var(--red);padding:.3rem 0 .3rem .8rem;font-weight:bold}
+
+  /* ---------- mailing list ---------- */
+  #list{background:var(--ink);color:var(--paper)}
+  #list h2 span{background:var(--red);color:#fff}
+  #list a{color:var(--paper)}
+  #list a:hover{background:var(--paper);color:var(--ink)}
+  #list :focus-visible{outline-color:#fff}
+  .list-grid{display:grid;gap:2rem}
+  @media (min-width:44rem){.list-grid{grid-template-columns:1fr 1fr}}
+  form{background:var(--paper);color:var(--ink);padding:1.25rem;border:3px solid var(--paper);box-shadow:6px 6px 0 var(--red)}
+  .field{margin-bottom:1rem}
+  label{display:block;font-weight:bold;text-transform:uppercase;margin-bottom:.3rem}
+  .opt{font-weight:normal;text-transform:none;color:var(--grey)}
+  input[type=email],input[type=text]{
+    width:100%;font:inherit;font-size:1.05rem; /* >=16px stops iOS zoom */
+    padding:.7rem .75rem;min-height:48px;border:3px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);
+  }
+  input:focus-visible{outline:3px solid var(--red);outline-offset:0}
+  input[aria-invalid=true]{border-color:var(--red);background:#fff4f3}
+  .err{color:var(--red);font-weight:bold;margin:.35rem 0 0;min-height:0}
+  .err:empty{display:none}
+  fieldset{border:0;margin:0 0 1rem;padding:0}
+  legend{font-weight:bold;text-transform:uppercase;margin-bottom:.3rem;padding:0}
+  .check{display:flex;gap:.6rem;align-items:center;font-weight:normal;text-transform:none;min-height:44px;margin:0}
+  .check input{width:1.4rem;height:1.4rem;accent-color:var(--red);flex:none;margin:0}
+  button{
+    font-family:var(--head);text-transform:uppercase;font-size:1.5rem;letter-spacing:.03em;
+    background:var(--red);color:#fff;border:3px solid var(--ink);padding:.6rem 1.2rem;min-height:48px;width:100%;cursor:pointer;
+  }
+  button:hover{background:var(--ink)}
+  button:disabled{opacity:.6;cursor:wait}
+  .fine{font-size:.85rem;color:var(--grey);margin:.8rem 0 0}
+  .result{margin-top:1rem;padding:.8rem 1rem;border:3px solid var(--ink);background:#fff;font-weight:bold}
+  .result:empty{display:none}
+  .result a{color:var(--ink) !important}
+
+  footer{padding:2rem 0 3rem;font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between}
+  footer p{margin:0}
+
+  .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  @media (forced-colors:active){
+    .date,.status.out,h2 span,.tag{border:2px solid CanvasText}
+    .sleeve::after{display:none}
+  }
+  @media print{
+    body{background:#fff}
+    nav,form,.skip{display:none}
+    section{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="RATFINK, back to top">RATFINK</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#records">Records</a></li>
+        <li><a href="#zine">Zine</a></li>
+        <li><a href="#shows">Shows</a></li>
+        <li><a class="cta" href="#list">Get on the list</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <h1>Rat<span class="r">fink</span></h1>
+          <p class="tag">Records · Zine · Basement shows</p>
+          <p>We're a DIY punk label and zine running out of a basement. We press 7&Prime; singles by bands we love, photocopy a zine whenever we've got enough to say, and put on all ages shows under the house.</p>
+          <p>Nobody here is getting rich. Everything we make pays for the next thing.</p>
+        </div>
+        <p class="stamp" aria-hidden="true">All ages<br>Always<small>no jerks · no exceptions</small></p>
+      </div>
+    </div>
+  </div>
+
+  <section id="records" aria-labelledby="records-h">
+    <div class="wrap">
+      <h2 id="records-h"><span>7&Prime; singles</span></h2>
+      <p>Small runs, hand-folded sleeves. When they're gone they're gone (and sometimes we press more).</p>
+      <ul class="grid">
+        <li class="record">
+          <div class="sleeve s1" aria-hidden="true"><b>Dog Tooth</b></div>
+          <span class="cat">RF-004</span>
+          <h3>Dog Tooth</h3>
+          <p>&ldquo;Landlord Song&rdquo; b/w &ldquo;Bus Fare&rdquo;</p>
+          <p>Black vinyl, 300 copies</p>
+          <span class="status">In stock · $6</span>
+        </li>
+        <li class="record">
+          <div class="sleeve s2" aria-hidden="true"><b>The Static Kids</b></div>
+          <span class="cat">RF-003</span>
+          <h3>The Static Kids</h3>
+          <p>&ldquo;Copy Machine&rdquo; b/w &ldquo;Night Shift&rdquo;</p>
+          <p>Red vinyl, 250 copies</p>
+          <span class="status">In stock · $6</span>
+        </li>
+        <li class="record">
+          <div class="sleeve s3" aria-hidden="true"><b>Wet Paint</b></div>
+          <span class="cat">RF-002</span>
+          <h3>Wet Paint</h3>
+          <p>&ldquo;No Future Plans&rdquo; b/w &ldquo;Laundromat&rdquo;</p>
+          <p>Black vinyl, 200 copies</p>
+          <span class="status">Last few · $6</span>
+        </li>
+        <li class="record">
+          <div class="sleeve s4" aria-hidden="true"><b>Gutterball</b></div>
+          <span class="cat">RF-001</span>
+          <h3>Gutterball</h3>
+          <p>&ldquo;Basement&rdquo; b/w &ldquo;Basement Pt. 2&rdquo;</p>
+          <p>Black vinyl, 150 copies</p>
+          <span class="status out">Sold out</span>
+          <span class="visually-hidden">(this record is sold out)</span>
+        </li>
+      </ul>
+      <div class="how">
+        <h3>How to get one</h3>
+        <p>Cash at any show is easiest. For mail order, email <a href="mailto:ratfinkrecords@example.com?subject=Mail%20order">ratfinkrecords@example.com</a> with what you want and we'll sort out postage. Broke? Ask. We'll work something out.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="zine" aria-labelledby="zine-h">
+    <div class="wrap">
+      <h2 id="zine-h"><span>The zine</span></h2>
+      <div class="zine-grid">
+        <div>
+          <p class="ransom" aria-label="Cut, paste, copy, staple, repeat.">
+            <span>Cut</span><span>paste</span><span>copy</span><span>staple</span><span>repeat</span>
+          </p>
+          <p><strong>RATFINK</strong> the zine comes out whenever it comes out. Photocopied at night, stapled by hand at the kitchen table. It's got show reviews, band interviews, scene reports, recipes, comics, rants, and whatever you send us.</p>
+          <p>$1 at shows, or free if you don't have a dollar. <strong>Send us stuff.</strong> Writing, drawings, photos, a letter yelling at us. Email or drop it in the box by the basement stairs.</p>
+        </div>
+        <div class="cutout">
+          <h3>Issue #7 (out now)</h3>
+          <ol>
+            <li>Interview: Dog Tooth on their van dying twice</li>
+            <li>How to book a show without a venue</li>
+            <li>Scene report from three towns over</li>
+            <li>Cheap food for tour: rice, beans, more beans</li>
+            <li>Letters page (you all have opinions)</li>
+          </ol>
+          <p class="fine" style="color:var(--ink)">28 pages · half-letter · 200 copies</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shows" aria-labelledby="shows-h">
+    <div class="wrap">
+      <h2 id="shows-h"><span>Shows</span></h2>
+      <p>All ages, every time. Doors at 7, done by 10:30 so the neighbors stay cool with us. <strong>The address goes out on the mailing list</strong>, or ask someone at a show.</p>
+
+      <!-- Edit shows here. Keep data-date as YYYY-MM-DD; past shows hide themselves automatically. -->
+      <ul class="shows" id="show-list">
+        <li class="show" data-date="2026-12-13">
+          <p class="date"><time datetime="2026-12-13"><span class="m">Dec</span><span class="d">13</span></time></p>
+          <div>
+            <h3>Dog Tooth · Wet Paint · Lice Capades</h3>
+            <p><span class="pill aa">All ages</span><span class="pill">$5–10 sliding</span></p>
+            <p>Sat · the basement · doors 7pm</p>
+          </div>
+        </li>
+        <li class="show" data-date="2027-01-09">
+          <p class="date"><time datetime="2027-01-09"><span class="m">Jan</span><span class="d">9</span></time></p>
+          <div>
+            <h3>Zine fest + swap</h3>
+            <p><span class="pill aa">All ages</span><span class="pill">Free</span></p>
+            <p>Sat · the basement · 2pm–6pm · bring zines, trade zines, make zines</p>
+          </div>
+        </li>
+        <li class="show" data-date="2027-01-23">
+          <p class="date"><time datetime="2027-01-23"><span class="m">Jan</span><span class="d">23</span></time></p>
+          <div>
+            <h3>The Static Kids record release · Gutterball (reunion?!) · TBA</h3>
+            <p><span class="pill aa">All ages</span><span class="pill">$5–10 sliding</span></p>
+            <p>Sat · the basement · doors 7pm</p>
+          </div>
+        </li>
+      </ul>
+      <p class="noshows" id="no-shows" hidden>Nothing booked right now. Get on the list and you'll hear first.</p>
+
+      <h3 style="margin-top:2.5rem">House rules</h3>
+      <ul class="rules">
+        <li>No racism, sexism, homophobia, transphobia. You'll be asked to leave.</li>
+        <li>No booze or drugs in the basement. It's all ages, act like it.</li>
+        <li>Nobody turned away for lack of funds.</li>
+        <li>Look out for each other. Tell a person in a RATFINK shirt if something's wrong.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="list" aria-labelledby="list-h">
+    <div class="wrap">
+      <h2 id="list-h"><span>Get on the list</span></h2>
+      <div class="list-grid">
+        <div>
+          <p>One email a show, maybe two. You get the date, the bands and the address. No spam, we don't sell your info, we don't even know how.</p>
+          <p>Want off? Reply &ldquo;unsubscribe&rdquo; and you're off.</p>
+        </div>
+
+        <form id="signup" action="mailto:ratfinkrecords@example.com?subject=Add%20me%20to%20the%20show%20list" method="post" enctype="text/plain" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" required aria-describedby="email-err">
+            <p class="err" id="email-err" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="name">Name <span class="opt">(optional, whatever you go by)</span></label>
+            <input id="name" name="name" type="text" autocomplete="nickname" maxlength="80">
+          </div>
+          <fieldset>
+            <legend>Tell me about</legend>
+            <label class="check"><input type="checkbox" name="wants" value="shows" checked> Shows</label>
+            <label class="check"><input type="checkbox" name="wants" value="records"> New records &amp; zines</label>
+          </fieldset>
+          <button type="submit" id="submit-btn">Sign me up</button>
+          <div class="result" id="result" role="status" aria-live="polite"></div>
+          <p class="fine">This opens your email app with a message ready to go. Hit send and you're in. No email app? Just write to <a href="mailto:ratfinkrecords@example.com?subject=Add%20me%20to%20the%20show%20list">ratfinkrecords@example.com</a>.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>RATFINK</strong> · records, zine, basement · est. in a basement</p>
+    <p><a href="mailto:ratfinkrecords@example.com">ratfinkrecords@example.com</a></p>
+    <p>Made with a photocopier and spite. Copy anything here, just don't sell it.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var LIST_ADDRESS = "ratfinkrecords@example.com";
+
+  /* ---- hide shows that already happened ---- */
+  try {
+    var now = new Date();
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    // Compare plain YYYY-MM-DD strings in local time, so a show stays up all day on the day of the show.
+    var today = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+    var shows = document.querySelectorAll("#show-list .show");
+    var upcoming = 0;
+    for (var i = 0; i < shows.length; i++) {
+      var d = shows[i].getAttribute("data-date") || "";
+      if (/^\d{4}-\d{2}-\d{2}$/.test(d) && d < today) {
+        shows[i].hidden = true;
+      } else {
+        upcoming++;
+      }
+    }
+    if (upcoming === 0) {
+      document.getElementById("show-list").hidden = true;
+      document.getElementById("no-shows").hidden = false;
+    }
+  } catch (e) { /* if anything goes wrong, every show just stays visible */ }
+
+  /* ---- mailing list form ---- */
+  var form = document.getElementById("signup");
+  if (!form) return;
+  var email = document.getElementById("email");
+  var name = document.getElementById("name");
+  var err = document.getElementById("email-err");
+  var result = document.getElementById("result");
+  var btn = document.getElementById("submit-btn");
+  var EMAIL_RE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+
+  function setError(msg) {
+    err.textContent = msg;
+    if (msg) {
+      email.setAttribute("aria-invalid", "true");
+    } else {
+      email.removeAttribute("aria-invalid");
+    }
+  }
+
+  function validate() {
+    var v = email.value.replace(/^\s+|\s+$/g, "");
+    if (!v) return "Put your email in so we can tell you about shows.";
+    if (v.length > 254) return "That email is too long.";
+    if (!EMAIL_RE.test(v)) return "That doesn't look like an email. Check for typos (like a missing @ or .com).";
+    return "";
+  }
+
+  // Clear the error as soon as it's fixed, but don't nag while someone is still typing.
+  email.addEventListener("input", function () {
+    if (email.getAttribute("aria-invalid") === "true" && !validate()) setError("");
+  });
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (btn.disabled) return; // ignore double taps
+    result.textContent = "";
+
+    var problem = validate();
+    if (problem) {
+      setError(problem);
+      email.focus();
+      return;
+    }
+    setError("");
+
+    var addr = email.value.replace(/^\s+|\s+$/g, "");
+    email.value = addr;
+    var who = name.value.replace(/^\s+|\s+$/g, "").slice(0, 80);
+    var wants = [];
+    var boxes = form.querySelectorAll('input[name="wants"]:checked');
+    for (var i = 0; i < boxes.length; i++) wants.push(boxes[i].value === "shows" ? "shows" : "new records & zines");
+    if (!wants.length) wants.push("shows");
+
+    var body =
+      "Add me to the RATFINK list.\n\n" +
+      "Email: " + addr + "\n" +
+      (who ? "Name: " + who + "\n" : "") +
+      "Tell me about: " + wants.join(", ") + "\n";
+
+    var href = "mailto:" + LIST_ADDRESS +
+      "?subject=" + encodeURIComponent("Add me to the show list") +
+      "&body=" + encodeURIComponent(body);
+
+    btn.disabled = true;
+    btn.textContent = "Opening email…";
+    window.location.href = href;
+
+    // We can't know if the email actually got sent, so say exactly what should happen next.
+    setTimeout(function () {
+      result.innerHTML = "";
+      result.appendChild(document.createTextNode("Your email app should have opened with a message ready. Hit send and you're on the list. Didn't open? Email "));
+      var a = document.createElement("a");
+      a.href = href;
+      a.textContent = LIST_ADDRESS;
+      result.appendChild(a);
+      result.appendChild(document.createTextNode(" from " + addr + " and say “add me.”"));
+      btn.disabled = false;
+      btn.textContent = "Sign me up";
+    }, 600);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gutpunch | Small batch hot sauce</title>
+<meta name="description" content="Gutpunch small batch hot sauce. Five heat levels, $9 a bottle, and a monthly wing challenge.">
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#140c0a;--card:#221512;--text:#fbf1e8;--muted:#d8c3b5;--hot:#ff7a45;--line:#8a6a5c;--err:#ffb4a8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:1.0625rem/1.55 system-ui,sans-serif;overflow-wrap:break-word}
+a{color:var(--hot)}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:8px;top:8px;background:var(--bg);padding:8px;z-index:2}
+header,main,footer{max-width:60rem;margin:auto;padding:0 1rem}
+nav{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;padding:.75rem 0}
+nav a{padding:.5rem 0}
+h1{font-size:clamp(2.5rem,13vw,6rem);line-height:1;margin:2rem 0 .5rem;text-transform:uppercase;color:var(--hot)}
+h2{font-size:1.75rem;margin:3rem 0 .75rem}
+.btn,button{display:inline-block;font:inherit;font-weight:700;background:var(--hot);color:#1a0800;border:0;border-radius:6px;padding:.75rem 1.25rem;min-height:44px;cursor:pointer;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;padding:0;list-style:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem}
+.card h3{margin:0}
+.heat{color:var(--hot);letter-spacing:.2em}
+label{display:block;font-weight:600;margin:.75rem 0 .25rem}
+input,select,textarea{font:inherit;width:100%;max-width:28rem;min-height:44px;padding:.5rem;background:#fff;color:#111;border:2px solid var(--line);border-radius:6px}
+input[type=checkbox]{width:1.4rem;height:1.4rem;min-height:0;flex:none;margin:.1rem 0 0}
+.check{display:flex;gap:.75rem;align-items:flex-start;font-weight:400}
+[aria-invalid=true]{border-color:#d00;outline:2px solid var(--err)}
+.error{color:var(--err);margin:.25rem 0}
+.error:empty{display:none}
+.waiver{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem}
+.result{background:var(--card);border:2px solid #ffd23f;border-radius:8px;padding:1rem;margin-top:1rem}
+.result textarea{max-width:100%;min-height:14rem}
+.muted{color:var(--muted)}
+footer{padding-top:3rem;padding-bottom:2rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<nav aria-label="Main">
+<a href="#sauces">Sauces</a><a href="#order">Order</a><a href="#challenge">Wing challenge</a><a href="#festivals">Festivals</a>
+</nav>
+</header>
+<main id="main" tabindex="-1">
+<h1>Gutpunch</h1>
+<p>Small batch hot sauce. Five heat levels. $9 a bottle, online and at chili festivals.</p>
+<p><a class="btn" href="#order">Order sauce</a> &nbsp; <a href="#challenge">Take the wing challenge</a></p>
+
+<section aria-labelledby="sauces">
+<h2 id="sauces">Pick your punch</h2>
+<ul class="grid">
+<li class="card"><h3>Level 1</h3><p class="heat" aria-hidden="true">●○○○○</p><p>The opening jab. Our mildest. $9</p></li>
+<li class="card"><h3>Level 2</h3><p class="heat" aria-hidden="true">●●○○○</p><p>A step up. $9</p></li>
+<li class="card"><h3>Level 3</h3><p class="heat" aria-hidden="true">●●●○○</p><p>The middle of the card. $9</p></li>
+<li class="card"><h3>Level 4</h3><p class="heat" aria-hidden="true">●●●●○</p><p>Serious heat. $9</p></li>
+<li class="card"><h3>Level 5</h3><p class="heat" aria-hidden="true">●●●●●</p><p>Our hottest, made with Carolina Reapers at 1.2 million Scoville. Use a drop, not a pour. $9</p></li>
+</ul>
+</section>
+
+<section aria-labelledby="order">
+<h2 id="order">Order online</h2>
+<form id="orderForm" novalidate>
+<p class="muted">Enter 0 to 99 bottles of each. Shipping and tax are not included in the total.</p>
+<div id="qtys"></div>
+<p class="error" id="qty-error"></p>
+<p aria-live="polite"><strong id="total">Total: 0 bottles, $0</strong></p>
+<label for="o-name">Name</label><input id="o-name" autocomplete="name" required maxlength="100" data-label="Name">
+<label for="o-email">Email</label><input id="o-email" type="email" autocomplete="email" required maxlength="200" data-label="Email">
+<label for="o-address">Shipping address</label><textarea id="o-address" rows="3" autocomplete="street-address" required maxlength="500" data-label="Shipping address"></textarea>
+<p><button type="submit">Review order</button></p>
+<div class="result" hidden tabindex="-1"></div>
+</form>
+</section>
+
+<section aria-labelledby="challenge">
+<h2 id="challenge">Monthly wing challenge</h2>
+<p>Once a month, chili-heads take on our wings. Film your attempt if you like. Sign up below. You must be 18 or older.</p>
+<div class="waiver" role="group" aria-labelledby="waiver-title">
+<h3 id="waiver-title">Waiver and release (draft)</h3>
+<p><em>Draft wording. The final waiver must be reviewed and provided by Gutpunch before the event.</em></p>
+<ol>
+<li>I understand the wings are extremely hot and may include Carolina Reaper peppers.</li>
+<li>Possible effects include burning of the mouth, skin and eyes, sweating, stomach pain, nausea, vomiting and trouble breathing. Severe reactions can need emergency medical care.</li>
+<li>I should not take part if I am pregnant, or have a heart condition, high blood pressure, asthma, a stomach or digestive condition, or an allergy to peppers or any wing ingredient. If unsure, I will ask a doctor first.</li>
+<li>I can stop at any time, for any reason.</li>
+<li>I take part voluntarily, accept these risks, and to the extent the law allows, release Gutpunch from claims arising from my participation.</li>
+</ol>
+</div>
+<form id="waiverForm" novalidate>
+<label for="w-name">Full legal name</label><input id="w-name" autocomplete="name" required maxlength="100" data-label="Full legal name">
+<label for="w-email">Email</label><input id="w-email" type="email" autocomplete="email" required maxlength="200" data-label="Email">
+<label for="w-dob">Date of birth</label><input id="w-dob" type="date" autocomplete="bday" required data-label="Date of birth">
+<label for="w-month">Which month?</label><select id="w-month" required data-label="Month"><option value="">Choose a month</option></select>
+<label for="w-ec">Emergency contact name and phone</label><input id="w-ec" required maxlength="200" data-label="Emergency contact">
+<label class="check" for="w-health"><input type="checkbox" id="w-health" required data-label="Health confirmation"><span>None of the conditions in item 3 apply to me, or a doctor has cleared me.</span></label>
+<label class="check" for="w-agree"><input type="checkbox" id="w-agree" required data-label="Waiver agreement"><span>I have read and agree to the waiver above.</span></label>
+<label class="check" for="w-film"><input type="checkbox" id="w-film"><span>Optional: Gutpunch may share video or photos of my attempt.</span></label>
+<label for="w-sign">Signature (type your full legal name)</label><input id="w-sign" required maxlength="100" autocomplete="off" data-label="Signature">
+<p><button type="submit">Review sign-up</button></p>
+<div class="result" hidden tabindex="-1"></div>
+</form>
+</section>
+
+<section aria-labelledby="festivals">
+<h2 id="festivals">Find us at chili festivals</h2>
+<p>We sell bottles at chili festivals for $9 each. Dates and locations are to be announced.</p>
+</section>
+<noscript><p><strong>Turn on JavaScript to use the order and sign-up forms.</strong></p></noscript>
+</main>
+<footer class="muted"><p>Gutpunch small batch hot sauce. Keep hot sauce away from children and eyes.</p></footer>
+
+<script>
+// Set this to the address that should receive orders and sign-ups.
+const CONTACT_EMAIL = "";
+const PRICE = 9;
+const $ = s => document.querySelector(s);
+
+for (let i = 1; i <= 5; i++) {
+  $("#qtys").insertAdjacentHTML("beforeend",
+    `<label for="q${i}">Level ${i} bottles</label><input class="qty" id="q${i}" type="number" inputmode="numeric" min="0" max="99" step="1" value="0" aria-describedby="qty-error">`);
+}
+const qtys = [...document.querySelectorAll(".qty")];
+// badInput covers text the browser cannot parse, which reads back as "".
+const validQty = el => !el.validity.badInput && /^\d*$/.test(el.value) && Number(el.value) <= 99;
+const bottles = () => qtys.reduce((n, el) => n + (validQty(el) ? Number(el.value) : 0), 0);
+function updateTotal() {
+  const n = bottles();
+  $("#total").textContent = qtys.every(validQty)
+    ? `Total: ${n} bottle${n === 1 ? "" : "s"}, $${n * PRICE}`
+    : "Total: fix the quantities above";
+}
+
+const now = new Date();
+for (let i = 0; i < 6; i++) {
+  const label = new Date(now.getFullYear(), now.getMonth() + i, 1).toLocaleDateString("en-US", {month: "long", year: "numeric"});
+  $("#w-month").add(new Option(label, label));
+}
+const pad = n => String(n).padStart(2, "0");
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+$("#w-dob").max = iso(now);
+
+function setError(el, msg) {
+  let p = document.getElementById(el.id + "-error");
+  if (!p) {
+    p = document.createElement("p");
+    p.className = "error";
+    p.id = el.id + "-error";
+    (el.closest(".check") || el).after(p);
+    el.setAttribute("aria-describedby", p.id);
+  }
+  p.textContent = msg;
+  el.setAttribute("aria-invalid", msg ? "true" : "false");
+}
+
+const norm = s => s.trim().replace(/\s+/g, " ").toLowerCase();
+function check(el) {
+  const v = el.value.trim(), name = el.dataset.label;
+  if (el.type === "checkbox") return el.checked ? "" : `${name} is required.`;
+  if (el.validity.badInput) return `Enter a valid ${name.toLowerCase()}.`;
+  if (!v) return `${name} is required.`;
+  if (el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return "Enter an email like name@example.com.";
+  if (el.id === "w-dob") {
+    const [y, m, d] = v.split("-").map(Number);
+    const today = new Date();
+    if (y < 1900 || v > iso(today)) return "Enter a real date of birth.";
+    if (new Date(y + 18, m - 1, d) > today) return "You must be 18 or older to sign up.";
+  }
+  if (el.id === "w-sign" && norm(v) !== norm($("#w-name").value)) return "Signature must match your full legal name.";
+  return "";
+}
+
+function showResult(form, title, text) {
+  const box = form.querySelector(".result");
+  box.innerHTML = "<h3></h3><p></p><label></label><textarea readonly></textarea><p><button type='button'>Copy</button> <span role='status'></span></p>";
+  box.querySelector("h3").textContent = title;
+  box.querySelector("p").textContent = "This has NOT been sent yet. " + (CONTACT_EMAIL
+    ? "Open the email below and press send. Gutpunch will need to confirm it."
+    : "Online submission is not set up yet. Copy these details and give them to Gutpunch.");
+  const area = box.querySelector("textarea");
+  area.value = text;
+  area.id = form.id + "-summary";
+  box.querySelector("label").htmlFor = area.id;
+  box.querySelector("label").textContent = "Your details";
+  const status = box.querySelector("[role=status]");
+  box.querySelector("button").onclick = async () => {
+    try { await navigator.clipboard.writeText(text); status.textContent = "Copied."; }
+    catch { area.select(); status.textContent = "Text selected. Copy it from your device menu."; }
+  };
+  if (CONTACT_EMAIL) {
+    const a = document.createElement("a");
+    a.className = "btn";
+    a.textContent = "Open email";
+    a.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(text)}`;
+    box.append(a);
+  }
+  box.hidden = false;
+  box.focus();
+}
+
+function wire(form, extra, build, title) {
+  const fields = [...form.querySelectorAll("[required]")];
+  const changed = e => {
+    form.querySelector(".result").hidden = true; // never leave an outdated summary on screen
+    const el = e.target;
+    if (el.getAttribute("aria-invalid") === "true" && fields.includes(el)) setError(el, check(el));
+    updateTotal();
+  };
+  form.addEventListener("input", e => { if (!e.target.closest(".result")) changed(e); });
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    let first = extra();
+    for (const el of fields) {
+      const msg = check(el);
+      setError(el, msg);
+      if (msg && !first) first = el;
+    }
+    if (first) { form.querySelector(".result").hidden = true; first.focus(); return; }
+    showResult(form, title, build());
+  });
+}
+
+const val = id => $(id).value.trim();
+wire($("#orderForm"), () => {
+  const bad = qtys.find(el => !validQty(el));
+  qtys.forEach(el => el.setAttribute("aria-invalid", String(!validQty(el))));
+  const empty = !bad && bottles() === 0;
+  $("#qty-error").textContent = bad ? "Use whole numbers from 0 to 99." : empty ? "Add at least one bottle." : "";
+  return bad || (empty ? qtys[0] : null);
+}, () => [
+  "GUTPUNCH ORDER",
+  ...qtys.map((el, i) => Number(el.value) ? `Level ${i + 1}: ${Number(el.value)} x $${PRICE}` : "").filter(Boolean),
+  `Total before shipping and tax: $${bottles() * PRICE}`,
+  `Name: ${val("#o-name")}`, `Email: ${val("#o-email")}`, `Ship to: ${val("#o-address")}`
+].join("\n"), "Your order summary");
+
+wire($("#waiverForm"), () => null, () => [
+  "GUTPUNCH WING CHALLENGE SIGN-UP",
+  `Name: ${val("#w-name")}`, `Email: ${val("#w-email")}`, `Date of birth: ${val("#w-dob")}`,
+  `Month: ${val("#w-month")}`, `Emergency contact: ${val("#w-ec")}`,
+  "Health confirmation: yes", "Agreed to draft waiver: yes",
+  `OK to share video/photos: ${$("#w-film").checked ? "yes" : "no"}`,
+  `Typed signature: ${val("#w-sign")}`, `Date: ${iso(new Date())}`
+].join("\n"), "Your wing challenge sign-up");
+
+// Browsers may restore typed values on reload or back navigation.
+addEventListener("pageshow", updateTotal);
+</script>
+</body>
+</html>

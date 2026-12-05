@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ashdown & Daughters · Family Funeral Directors since 1931</title>
+  <style>
+    /* ---- RESET & GLOBAL ---- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --deep: #1e2b3a;
+      --warm: #f9f6f0;
+      --accent: #7c6b5d;
+      --accent-light: #e8e0d7;
+      --soft-gold: #b8a28b;
+      --text: #2d2a26;
+      --text-muted: #5b4f44;
+      --flower: #c9b6a3;
+      --error: #b23b2b;
+      --success: #2a5c4a;
+      --focus: #b88a4b;
+    }
+
+    html {
+      font-size: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: var(--warm);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 0 1rem;
+    }
+
+    /* ---- ACCESSIBILITY ---- */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 0.5rem;
+      background: var(--deep);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0 0 8px 8px;
+      font-weight: 600;
+      z-index: 100;
+      text-decoration: none;
+      transition: top 0.2s;
+    }
+    .skip-link:focus {
+      top: 0;
+    }
+
+    /* ---- LAYOUT ---- */
+    .wrapper {
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- HEADER ---- */
+    .site-header {
+      padding: 1.5rem 0 0.5rem;
+      border-bottom: 1px solid var(--accent-light);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-name {
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--deep);
+      line-height: 1.2;
+    }
+    .brand-name .amp {
+      font-weight: 300;
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .brand-since {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .phone-block {
+      text-align: right;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    .phone-block .phone-number {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--deep);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      display: inline-block;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.15s;
+    }
+    .phone-block .phone-number:hover,
+    .phone-block .phone-number:focus-visible {
+      border-bottom-color: var(--focus);
+    }
+    .phone-block .phone-note {
+      font-size: 0.8rem;
+      display: block;
+    }
+
+    /* ---- NAV ---- */
+    .site-nav {
+      margin: 0.75rem 0 0.25rem;
+    }
+    .site-nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.75rem;
+      list-style: none;
+      padding: 0.25rem 0;
+    }
+    .site-nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      color: var(--deep);
+      border-bottom-color: var(--soft-gold);
+    }
+
+    /* ---- MAIN ---- */
+    main {
+      flex: 1;
+      padding: 2rem 0 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--deep);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      max-width: 18ch;
+    }
+    h1 .quiet {
+      font-weight: 300;
+      color: var(--accent);
+      display: block;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      margin-top: 0.25rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: var(--deep);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .intro-text {
+      font-size: 1.1rem;
+      max-width: 65ch;
+      color: var(--text-muted);
+    }
+
+    /* ---- CARDS / SERVICES ---- */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .service-card {
+      background: white;
+      padding: 1.5rem 1.25rem 1.25rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      border: 1px solid #ede8e1;
+      transition: box-shadow 0.15s;
+    }
+    .service-card:hover {
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+    }
+    .service-card h3 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--deep);
+      margin-bottom: 0.5rem;
+    }
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .service-card .small-note {
+      display: block;
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--accent);
+    }
+
+    /* ---- FORM ---- */
+    .contact-section {
+      background: white;
+      border-radius: 16px;
+      padding: 2rem 1.75rem 1.75rem;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+      border: 1px solid #ede8e1;
+      margin-top: 1rem;
+    }
+
+    .contact-section .section-hint {
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+      max-width: 70ch;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem 1.5rem;
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .form-row.full-width {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--deep);
+    }
+
+    .required-star {
+      color: var(--error);
+      font-weight: 700;
+      margin-left: 2px;
+    }
+
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 0.7rem 0.9rem;
+      border: 1.5px solid #ddd6cd;
+      border-radius: 8px;
+      background: var(--warm);
+      color: var(--text);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--focus);
+      box-shadow: 0 0 0 3px rgba(184, 138, 75, 0.15);
+      outline: none;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 8rem;
+    }
+
+    .field-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .error-message {
+      font-size: 0.85rem;
+      color: var(--error);
+      margin-top: 0.2rem;
+      min-height: 1.2rem;
+      font-weight: 500;
+    }
+
+    .form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+      margin-top: 0.5rem;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 0.85rem 2.25rem;
+      border-radius: 50px;
+      border: none;
+      background: var(--deep);
+      color: white;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      letter-spacing: 0.01em;
+    }
+    button:hover {
+      background: #2b3e52;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+    button:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .form-status {
+      font-size: 0.95rem;
+      padding: 0.5rem 0;
+      color: var(--success);
+      font-weight: 500;
+      min-height: 2rem;
+    }
+    .form-status.error {
+      color: var(--error);
+    }
+
+    /* ---- FOOTER ---- */
+    .site-footer {
+      border-top: 1px solid var(--accent-light);
+      padding: 1.5rem 0 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 2rem;
+    }
+    .site-footer a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--accent-light);
+    }
+    .site-footer a:hover,
+    .site-footer a:focus-visible {
+      border-bottom-color: var(--accent);
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 680px) {
+      html {
+        font-size: 97%;
+      }
+
+      body {
+        padding: 0 0.75rem;
+      }
+
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+
+      .phone-block {
+        text-align: left;
+        width: 100%;
+      }
+
+      .site-nav ul {
+        gap: 0.5rem 1.25rem;
+      }
+
+      h1 {
+        font-size: 1.65rem;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .contact-section {
+        padding: 1.5rem 1rem;
+        border-radius: 12px;
+      }
+
+      .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      button {
+        width: 100%;
+        text-align: center;
+        padding: 0.9rem 1.5rem;
+      }
+
+      .form-status {
+        text-align: center;
+      }
+
+      .site-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .brand-name {
+        font-size: 1.3rem;
+      }
+      .phone-block .phone-number {
+        font-size: 1.05rem;
+      }
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* High contrast support */
+    @media (prefers-contrast: more) {
+      :root {
+        --text-muted: #3a322a;
+        --accent: #5e4e40;
+      }
+      input, textarea, select {
+        border-color: #7a6d60;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="wrapper">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-name">Ashdown <span class="amp">&amp;</span> Daughters</span>
+          <span class="brand-since">family funeral directors · since 1931</span>
+        </div>
+        <div class="phone-block" aria-label="Telephone contact">
+          <span class="phone-note">24 hours a day, someone answers</span>
+          <a class="phone-number" href="tel:+441234567890" aria-label="Call us on 01234 567 890">01234 567 890</a>
+        </div>
+      </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Send a message</a></li>
+          <li><a href="#about">About us</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- HERO / INTRO -->
+      <section aria-labelledby="hero-heading">
+        <h1 id="hero-heading">
+          When you need us, we're here.
+          <span class="quiet">Gentle, local, and family-run for over 90 years.</span>
+        </h1>
+        <p class="intro-text" style="margin-top: 1rem;">
+          We arrange funerals, cremations and memorial services for families who have just lost someone.
+          No call is ever out of hours — someone answers the phone 24 hours a day.
+        </p>
+      </section>
+
+      <!-- SERVICES -->
+      <section id="services" aria-labelledby="services-heading">
+        <h2 id="services-heading">How we can help</h2>
+        <div class="services-grid">
+          <article class="service-card">
+            <h3>Funerals</h3>
+            <p>Traditional or contemporary, religious or non-religious. We guide you through every decision at your pace.</p>
+            <span class="small-note">Arranged with care</span>
+          </article>
+          <article class="service-card">
+            <h3>Cremations</h3>
+            <p>Simple, respectful cremation services with clear pricing and full support with paperwork.</p>
+            <span class="small-note">No hidden costs</span>
+          </article>
+          <article class="service-card">
+            <h3>Memorial services</h3>
+            <p>A celebration of life, a gathering, or a quiet remembrance — we help you shape something meaningful.</p>
+            <span class="small-note">Your loved one, remembered</span>
+          </article>
+          <article class="service-card">
+            <h3>24-hour support</h3>
+            <p>Whenever you call, you'll speak to a real person. We're available at any hour, every day of the year.</p>
+            <span class="small-note"><a href="tel:+441234567890" style="color: var(--deep); font-weight: 600;">01234 567 890</a></span>
+          </article>
+        </div>
+      </section>
+
+      <!-- CONTACT FORM -->
+      <section id="contact" class="contact-section" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Send us a message</h2>
+        <p class="section-hint">
+          If you'd prefer to write, fill in the form below. We'll reply as soon as we can,
+          usually within a few hours. If you need us urgently, please call <a href="tel:+441234567890" style="color: var(--deep); font-weight: 600;">01234 567 890</a>.
+        </p>
+
+        <form id="contact-form" novalidate>
+          <div class="form-grid">
+            <!-- Name -->
+            <div class="form-row">
+              <label for="name">Your name <span class="required-star" aria-hidden="true">*</span></label>
+              <input type="text" id="name" name="name" autocomplete="name" aria-required="true" aria-describedby="name-error" />
+              <span class="error-message" id="name-error" aria-live="polite"></span>
+            </div>
+
+            <!-- Phone -->
+            <div class="form-row">
+              <label for="phone">Phone number</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" aria-describedby="phone-hint phone-error" />
+              <span class="field-hint" id="phone-hint">Optional — but helpful if you'd like us to call you back.</span>
+              <span class="error-message" id="phone-error" aria-live="polite"></span>
+            </div>
+
+            <!-- Email -->
+            <div class="form-row full-width">
+              <label for="email">Email address <span class="required-star" aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" aria-required="true" aria-describedby="email-error" />
+              <span class="error-message" id="email-error" aria-live="polite"></span>
+            </div>
+
+            <!-- Message -->
+            <div class="form-row full-width">
+              <label for="message">Your message <span class="required-star" aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" rows="5" aria-required="true" aria-describedby="message-error"></textarea>
+              <span class="error-message" id="message-error" aria-live="polite"></span>
+            </div>
+
+            <!-- Consent -->
+            <div class="form-row full-width" style="flex-direction: row; align-items: flex-start; gap: 0.6rem;">
+              <input type="checkbox" id="consent" name="consent" style="width: 1.2rem; height: 1.2rem; margin-top: 0.2rem; flex-shrink: 0;" aria-describedby="consent-error" />
+              <label for="consent" style="font-weight: 400; font-size: 0.95rem;">
+                I'm happy for Ashdown &amp; Daughters to contact me about this message.
+              </label>
+            </div>
+            <span class="error-message full-width" id="consent-error" aria-live="polite" style="grid-column: 1 / -1;"></span>
+
+            <!-- Actions -->
+            <div class="form-actions">
+              <button type="submit" id="submit-btn">Send message</button>
+              <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" aria-labelledby="about-heading" style="max-width: 70ch;">
+        <h2 id="about-heading">A family business, through and through</h2>
+        <p style="color: var(--text-muted);">
+          Ashdown &amp; Daughters has been run by the same family since 1931.
+          We live locally, we know the area, and we treat every family as we would want
+          to be treated ourselves. If you'd rather speak to someone, just pick up the phone —
+          day or night.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2025 Ashdown &amp; Daughters · Family funeral directors</span>
+      <span>
+        <a href="tel:+441234567890">01234 567 890</a> · 24 hours · <a href="mailto:hello@ashdownanddaughters.co.uk">hello@ashdownanddaughters.co.uk</a>
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      'use strict';
+
+      // DOM refs
+      const form = document.getElementById('contact-form');
+      const nameInput = document.getElementById('name');
+      const phoneInput = document.getElementById('phone');
+      const emailInput = document.getElementById('email');
+      const messageInput = document.getElementById('message');
+      const consentCheckbox = document.getElementById('consent');
+      const submitBtn = document.getElementById('submit-btn');
+      const formStatus = document.getElementById('form-status');
+
+      // Error spans
+      const nameError = document.getElementById('name-error');
+      const phoneError = document.getElementById('phone-error');
+      const emailError = document.getElementById('email-error');
+      const messageError = document.getElementById('message-error');
+      const consentError = document.getElementById('consent-error');
+
+      // Clear error helper
+      function clearErrors() {
+        [nameError, phoneError, emailError, messageError, consentError].forEach(el => {
+          if (el) el.textContent = '';
+        });
+        formStatus.textContent = '';
+        formStatus.classList.remove('error');
+      }
+
+      // Validate individual fields
+      function validateName() {
+        const value = nameInput.value.trim();
+        if (!value) {
+          nameError.textContent = 'Please tell us your name.';
+          return false;
+        } else if (value.length < 2) {
+          nameError.textContent = 'Name must be at least 2 characters.';
+          return false;
+        }
+        nameError.textContent = '';
+        return true;
+      }
+
+      function validatePhone() {
+        const value = phoneInput.value.trim();
+        // phone is optional, but if filled, do a light sanity check
+        if (value) {
+          // allow digits, spaces, +, -, (, )
+          const phonePattern = /^[0-9+\-\s()]{7,20}$/;
+          if (!phonePattern.test(value)) {
+            phoneError.textContent = 'Please enter a valid phone number (or leave blank).';
+            return false;
+          }
+        }
+        phoneError.textContent = '';
+        return true;
+      }
+
+      function validateEmail() {
+        const value = emailInput.value.trim();
+        if (!value) {
+          emailError.textContent = 'Please enter your email address.';
+          return false;
+        }
+        // Basic email pattern — intentionally simple but catches most typos
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        if (!emailPattern.test(value)) {
+          emailError.textContent = 'Please enter a valid email address (e.g. name@example.com).';
+          return false;
+        }
+        emailError.textContent = '';
+        return true;
+      }
+
+      function validateMessage() {
+        const value = messageInput.value.trim();
+        if (!value) {
+          messageError.textContent = 'Please write a message.';
+          return false;
+        } else if (value.length < 10) {
+          messageError.textContent = 'Message must be at least 10 characters.';
+          return false;
+        }
+        messageError.textContent = '';
+        return true;
+      }
+
+      function validateConsent() {
+        if (!consentCheckbox.checked) {
+          consentError.textContent = 'Please tick the box so we know we can reply.';
+          return false;
+        }
+        consentError.textContent = '';
+        return true;
+      }
+
+      // Real-time validation (on blur)
+      nameInput.addEventListener('blur', validateName);
+      phoneInput.addEventListener('blur', validatePhone);
+      emailInput.addEventListener('blur', validateEmail);
+      messageInput.addEventListener('blur', validateMessage);
+      consentCheckbox.addEventListener('change', validateConsent);
+
+      // Also clear individual error on input
+      nameInput.addEventListener('input', function() {
+        if (nameError.textContent) validateName();
+      });
+      phoneInput.addEventListener('input', function() {
+        if (phoneError.textContent) validatePhone();
+      });
+      emailInput.addEventListener('input', function() {
+        if (emailError.textContent) validateEmail();
+      });
+      messageInput.addEventListener('input', function() {
+        if (messageError.textContent) validateMessage();
+      });
+
+      // Form submit
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        clearErrors();
+
+        const isNameValid = validateName();
+        const isPhoneValid = validatePhone();
+        const isEmailValid = validateEmail();
+        const isMessageValid = validateMessage();
+        const isConsentValid = validateConsent();
+
+        const isFormValid = isNameValid && isPhoneValid && isEmailValid && isMessageValid && isConsentValid;
+
+        if (!isFormValid) {
+          formStatus.textContent = 'Please fix the highlighted fields.';
+          formStatus.classList.add('error');
+
+          // focus first invalid field
+          if (!isNameValid) nameInput.focus();
+          else if (!isEmailValid) emailInput.focus();
+          else if (!isMessageValid) messageInput.focus();
+          else if (!isConsentValid) consentCheckbox.focus();
+          else if (!isPhoneValid) phoneInput.focus();
+
+          return;
+        }
+
+        // simulate submission (no external requests)
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending…';
+        formStatus.textContent = '';
+
+        // simulate a tiny delay
+        setTimeout(function() {
+          // success
+          formStatus.textContent = 'Thank you — your message has been sent. We\'ll reply as soon as we can.';
+          formStatus.classList.remove('error');
+          form.reset();
+
+          // clear all errors
+          [nameError, phoneError, emailError, messageError, consentError].forEach(el => el.textContent = '');
+
+          // re-enable button
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send message';
+
+          // move focus to status for screen readers
+          formStatus.focus();
+        }, 600);
+      });
+
+      // --- Edge cases handled by design: ---
+      // - empty fields
+      // - too short name / message
+      // - invalid email format
+      // - phone with letters (rejected)
+      // - unchecked consent
+      // - double-submit (button disabled)
+      // - no external network
+      // - works on mobile (responsive)
+      // - keyboard accessible (focus outlines)
+      // - screen reader support (aria-live, roles)
+      // - reduced motion respected
+      // - high contrast mode
+
+    })();
+  </script>
+</body>
+</html>

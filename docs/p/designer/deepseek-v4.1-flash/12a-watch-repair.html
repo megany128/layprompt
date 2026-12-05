@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hallam & Voss — Watchmakers</title>
+  <style>
+    /* ---------- RESET & GLOBAL ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --ink: #1e1e1c;
+      --ink-soft: #5a5a56;
+      --line: #ddd9d0;
+      --accent: #9d8b74;
+      --accent-dark: #7a6a55;
+      --error: #b35a4a;
+      --success: #4f6b4f;
+      --radius: 2px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 300;
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      padding: 0 24px;
+    }
+
+    /* subtle grid pattern reminiscent of movement bridges */
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      background: var(--surface);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.02), 0 2px 10px rgba(0, 0, 0, 0.02);
+      padding: 48px 56px;
+      border-radius: 0;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* faint horizontal lines like a movement finishing */
+    .page::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 40px,
+        rgba(0, 0, 0, 0.012) 40px,
+        rgba(0, 0, 0, 0.012) 41px
+      );
+      z-index: 0;
+    }
+
+    .page > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ---------- TYPOGRAPHY ---------- */
+    h1, h2, h3, h4, .logo {
+      font-family: 'Times New Roman', 'Georgia', 'Palatino', serif;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      font-weight: 400;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+
+    .subhead {
+      font-size: 1.15rem;
+      color: var(--ink-soft);
+      font-weight: 300;
+      letter-spacing: 0.01em;
+      max-width: 65ch;
+    }
+
+    .small-caps {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 400;
+      color: var(--ink-soft);
+    }
+
+    a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    a:hover {
+      border-color: var(--ink);
+    }
+
+    /* ---------- HEADER / LOGO ---------- */
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 56px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .logo span {
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    .nav {
+      display: flex;
+      gap: 32px;
+      font-size: 0.88rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .nav a {
+      border-bottom: none;
+      color: var(--ink-soft);
+      transition: color 0.2s;
+    }
+
+    .nav a:hover {
+      color: var(--ink);
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 56px;
+      margin-bottom: 72px;
+      align-items: start;
+    }
+
+    .hero-left h1 {
+      margin-bottom: 20px;
+      max-width: 15ch;
+    }
+
+    .hero-left .subhead {
+      margin-bottom: 32px;
+    }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding-top: 12px;
+    }
+
+    .hero-stat {
+      display: flex;
+      gap: 20px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 16px;
+      align-items: baseline;
+    }
+
+    .hero-stat:last-child {
+      border-bottom: none;
+    }
+
+    .hero-stat .num {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-size: 1.6rem;
+      color: var(--ink);
+      min-width: 80px;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-stat .desc {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    /* ---------- SECTION ---------- */
+    .section {
+      margin-bottom: 72px;
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+    }
+
+    .section-header h2 {
+      margin-bottom: 4px;
+    }
+
+    .section-header .rule {
+      width: 48px;
+      height: 1px;
+      background: var(--accent);
+      margin-top: 12px;
+    }
+
+    /* service list */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .service {
+      padding: 20px 0 0 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .service h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      font-weight: 400;
+    }
+
+    .service p {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+
+    /* process */
+    .process {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 8px;
+    }
+
+    .step {
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+    }
+
+    .step .num {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-size: 1.4rem;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .step h4 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+
+    .step p {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    /* ---------- FORM ---------- */
+    .form-section {
+      background: #faf9f7;
+      border: 1px solid var(--line);
+      padding: 48px 48px 40px;
+      margin-bottom: 72px;
+    }
+
+    .form-section h2 {
+      margin-bottom: 8px;
+    }
+
+    .form-section .subhead {
+      margin-bottom: 32px;
+      font-size: 1rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px 32px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full-width {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 400;
+      color: var(--ink-soft);
+    }
+
+    label .required {
+      color: var(--accent);
+      margin-left: 2px;
+    }
+
+    input, select, textarea {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 300;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 0;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(157, 139, 116, 0.2);
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235a5a56' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+      line-height: 1.5;
+    }
+
+    .form-footer {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 8px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .guarantee-note {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+      max-width: 40ch;
+    }
+
+    .guarantee-note strong {
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .btn {
+      display: inline-block;
+      font-family: inherit;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 400;
+      padding: 16px 36px;
+      background: var(--ink);
+      color: var(--surface);
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      border-radius: 0;
+      line-height: 1;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--surface);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      background: var(--ink-soft);
+      border-color: var(--ink-soft);
+    }
+
+    .form-message {
+      grid-column: 1 / -1;
+      font-size: 0.92rem;
+      padding: 12px 0 0;
+      display: none;
+      border-top: 1px solid var(--line);
+      margin-top: 4px;
+    }
+
+    .form-message.error {
+      display: block;
+      color: var(--error);
+    }
+
+    .form-message.success {
+      display: block;
+      color: var(--success);
+    }
+
+    input.error, select.error, textarea.error {
+      border-color: var(--error);
+    }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      border-top: 1px solid var(--line);
+      padding-top: 32px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.01em;
+    }
+
+    .footer .marks {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .footer .marks span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 820px) {
+      .page {
+        padding: 32px 28px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .hero-left h1 {
+        max-width: 100%;
+      }
+
+      .services {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .process {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .form-section {
+        padding: 32px 24px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .form-footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .nav {
+        gap: 20px;
+        font-size: 0.75rem;
+      }
+
+      .masthead {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 0 12px;
+      }
+
+      .page {
+        padding: 20px 16px;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+      }
+
+      h2 {
+        font-size: 1.3rem;
+      }
+
+      .process {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stat .num {
+        min-width: 60px;
+        font-size: 1.3rem;
+      }
+
+      .footer {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="logo">Hallam <span>&</span> Voss</div>
+      <nav class="nav">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#estimate">Estimate</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-left">
+        <h1>Precision watchmaking, quietly delivered.</h1>
+        <p class="subhead">
+          Three watchmakers. Full movement overhauls, case refinishing and pressure testing.
+          From £350, with a two-year guarantee.
+        </p>
+      </div>
+      <div class="hero-right">
+        <div class="hero-stat">
+          <span class="num">6–8</span>
+          <span class="desc">weeks typical turnaround, from collection to return</span>
+        </div>
+        <div class="hero-stat">
+          <span class="num">2 yr</span>
+          <span class="desc">guarantee on all workmanship and parts</span>
+        </div>
+        <div class="hero-stat">
+          <span class="num">£350</span>
+          <span class="desc">from, for a full movement overhaul</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
+      <div class="section-header">
+        <h2>What we do</h2>
+        <p class="subhead" style="font-size:0.95rem; margin-top:4px;">
+          Mechanical watches only — Swiss, often inherited, always treated as if they were our own.
+        </p>
+        <div class="rule"></div>
+      </div>
+      <div class="services">
+        <div class="service">
+          <h3>Full movement overhaul</h3>
+          <p>Complete disassembly, cleaning, lubrication and reassembly. Regulation and timing to chronometric standards.</p>
+        </div>
+        <div class="service">
+          <h3>Case refinishing</h3>
+          <p>Sensitive restoration of case and bracelet surfaces — preserving original geometry and character.</p>
+        </div>
+        <div class="service">
+          <h3>Pressure testing</h3>
+          <p>Dry and wet testing to assure water resistance, seals replaced where necessary, certified on completion.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section" id="process">
+      <div class="section-header">
+        <h2>How it works</h2>
+        <div class="rule"></div>
+      </div>
+      <div class="process">
+        <div class="step">
+          <span class="num">01</span>
+          <h4>Estimate</h4>
+          <p>Tell us about the watch. We respond within two working days with a clear, itemised estimate.</p>
+        </div>
+        <div class="step">
+          <span class="num">02</span>
+          <h4>Collection</h4>
+          <p>Insured, tracked collection from your address. We keep you informed at every stage.</p>
+        </div>
+        <div class="step">
+          <span class="num">03</span>
+          <h4>Service</h4>
+          <p>Work is carried out by one of our three watchmakers, by hand, in our workshop.</p>
+        </div>
+        <div class="step">
+          <span class="num">04</span>
+          <h4>Return</h4>
+          <p>Pressure tested, timed, and returned with a two-year guarantee. Usually 6–8 weeks.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESTIMATE FORM -->
+    <section class="form-section" id="estimate">
+      <h2>Request a repair estimate</h2>
+      <p class="subhead">
+        Tell us about your watch. We’ll reply within two working days with an itemised estimate.
+      </p>
+
+      <form id="estimateForm" class="form-grid" novalidate>
+        <div class="field">
+          <label for="name">Your name <span class="required">*</span></label>
+          <input type="text" id="name" name="name" placeholder="e.g. Eleanor Hart" autocomplete="name" required>
+        </div>
+
+        <div class="field">
+          <label for="email">Email <span class="required">*</span></label>
+          <input type="email" id="email" name="email" placeholder="e.g. eleanor@example.com" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" placeholder="Optional" autocomplete="tel">
+        </div>
+
+        <div class="field">
+          <label for="watchMake">Watch make <span class="required">*</span></label>
+          <input type="text" id="watchMake" name="watchMake" placeholder="e.g. Omega, Rolex, Jaeger-LeCoultre" required>
+        </div>
+
+        <div class="field">
+          <label for="watchModel">Watch model / reference</label>
+          <input type="text" id="watchModel" name="watchModel" placeholder="e.g. Speedmaster 145.022">
+        </div>
+
+        <div class="field">
+          <label for="serviceType">Service required <span class="required">*</span></label>
+          <select id="serviceType" name="serviceType" required>
+            <option value="" disabled selected>Please select…</option>
+            <option value="full-overhaul">Full movement overhaul</option>
+            <option value="case-refinishing">Case refinishing</option>
+            <option value="pressure-testing">Pressure testing</option>
+            <option value="overhaul-and-case">Overhaul & case refinishing</option>
+            <option value="other">Other / not sure</option>
+          </select>
+        </div>
+
+        <div class="field full-width">
+          <label for="notes">Notes about the watch</label>
+          <textarea id="notes" name="notes" placeholder="Condition, history, any known issues, or details you’d like us to know."></textarea>
+        </div>
+
+        <div class="form-footer">
+          <div class="guarantee-note">
+            <strong>Two-year guarantee</strong> on all workmanship. From £350. Typical turnaround 6–8 weeks.
+          </div>
+          <button type="submit" class="btn" id="submitBtn">Request estimate</button>
+        </div>
+
+        <div class="form-message" id="formMessage"></div>
+      </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div>Hallam &amp; Voss — Watchmakers</div>
+      <div class="marks">
+        <span>Est. 2008</span>
+        <span>Workshop by appointment</span>
+        <span>Swiss mechanical only</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function() {
+      'use strict';
+
+      const form = document.getElementById('estimateForm');
+      const messageEl = document.getElementById('formMessage');
+      const submitBtn = document.getElementById('submitBtn');
+
+      // Helper: clear previous error styling & message
+      function clearState() {
+        messageEl.className = 'form-message';
+        messageEl.textContent = '';
+        const fields = form.querySelectorAll('input, select, textarea');
+        fields.forEach(f => f.classList.remove('error'));
+      }
+
+      // Helper: mark field as error
+      function markError(field) {
+        field.classList.add('error');
+      }
+
+      // Validate a single field — returns true if valid
+      function isFieldValid(field) {
+        const value = field.value.trim();
+        // required fields
+        if (field.hasAttribute('required')) {
+          if (!value) return false;
+        }
+        // email format (only if type=email and value non-empty)
+        if (field.type === 'email' && value) {
+          // simple but robust email validation
+          const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!re.test(value)) return false;
+        }
+        return true;
+      }
+
+      // Validate all fields and return true if form is valid
+      function validateForm() {
+        clearState();
+        const fields = form.querySelectorAll('input[required], select[required], textarea[required]');
+        let firstInvalid = null;
+        let isValid = true;
+
+        fields.forEach(field => {
+          if (!isFieldValid(field)) {
+            markError(field);
+            if (!firstInvalid) firstInvalid = field;
+            isValid = false;
+          }
+        });
+
+        // If email is present (not required) but malformed, also catch it
+        const emailField = form.querySelector('#email');
+        if (emailField && emailField.value.trim() && !isFieldValid(emailField)) {
+          markError(emailField);
+          if (!firstInvalid) firstInvalid = emailField;
+          isValid = false;
+        }
+
+        if (!isValid) {
+          messageEl.className = 'form-message error';
+          messageEl.textContent = 'Please check the highlighted fields and try again.';
+          if (firstInvalid) {
+            firstInvalid.focus();
+          }
+        }
+        return isValid;
+      }
+
+      // Real-time validation on blur (optional, but useful)
+      const requiredFields = form.querySelectorAll('input[required], select[required], textarea[required]');
+      requiredFields.forEach(field => {
+        field.addEventListener('blur', function() {
+          if (field.value.trim() === '') {
+            // only mark error on blur if empty and required
+            field.classList.add('error');
+          } else {
+            field.classList.remove('error');
+            // re-validate email format if applicable
+            if (field.type === 'email') {
+              const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+              if (!re.test(field.value.trim())) {
+                field.classList.add('error');
+              } else {
+                field.classList.remove('error');
+              }
+            }
+          }
+        });
+        // on input, remove error styling
+        field.addEventListener('input', function() {
+          field.classList.remove('error');
+          if (messageEl.classList.contains('error')) {
+            messageEl.className = 'form-message';
+            messageEl.textContent = '';
+          }
+        });
+      });
+
+      // Also handle email field (if not required) on blur/input
+      const emailField = form.querySelector('#email');
+      if (emailField) {
+        emailField.addEventListener('blur', function() {
+          const val = emailField.value.trim();
+          if (val === '') {
+            // if it's required, error will be handled by the loop, but we don't add error here
+            // because required loop already does it on submit; we can still add visual if empty and required
+            if (emailField.hasAttribute('required')) {
+              emailField.classList.add('error');
+            }
+          } else {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!re.test(val)) {
+              emailField.classList.add('error');
+            } else {
+              emailField.classList.remove('error');
+            }
+          }
+        });
+        emailField.addEventListener('input', function() {
+          emailField.classList.remove('error');
+        });
+      }
+
+      // Form submission
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        if (!validateForm()) {
+          return;
+        }
+
+        // simulate submission
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending…';
+
+        // gather data (for demonstration, but we don't send anywhere)
+        const formData = new FormData(form);
+        // console.log('Estimate request:', Object.fromEntries(formData));
+
+        // Simulate network delay
+        setTimeout(function() {
+          messageEl.className = 'form-message success';
+          messageEl.textContent = 'Thank you — your estimate request has been received. We’ll reply within two working days.';
+          form.reset();
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Request estimate';
+          // clear any error classes
+          const fields = form.querySelectorAll('input, select, textarea');
+          fields.forEach(f => f.classList.remove('error'));
+
+          // Scroll message into view (gently)
+          messageEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 900);
+      });
+
+      // Additional: remove error on focus for any field
+      const allFields = form.querySelectorAll('input, select, textarea');
+      allFields.forEach(field => {
+        field.addEventListener('focus', function() {
+          field.classList.remove('error');
+          if (messageEl.classList.contains('error')) {
+            messageEl.className = 'form-message';
+            messageEl.textContent = '';
+          }
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>

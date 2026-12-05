@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>CheapCharge · Daily deals on phone cables, cases & chargers</title>
+  <style>
+    /* ---------- RESET & GLOBAL ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --brand: #0f172a;        /* deep navy – high contrast */
+      --accent: #f59e0b;       /* amber for energy / deals */
+      --accent-dark: #b45309;
+      --light-bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0b1b2f;
+      --text-soft: #1e293b;
+      --border-light: #e2e8f0;
+      --shadow-sm: 0 4px 10px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.03);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+      --radius: 16px;
+      --radius-sm: 12px;
+      --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      font-family: var(--font);
+      background-color: var(--light-bg);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding: 0 0 2rem;
+    }
+
+    /* ---------- ACCESSIBILITY & FOCUS ---------- */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ---------- LAYOUT CONTAINERS ---------- */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* ---------- HEADER / HERO ---------- */
+    .hero {
+      background: linear-gradient(145deg, #0b1b2f 0%, #1e2b3c 100%);
+      color: #fff;
+      padding: 1.75rem 1rem 2.5rem;
+      border-radius: 0 0 32px 32px;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .brand span {
+      background: var(--accent);
+      color: #0b1b2f;
+      padding: 0.2rem 0.7rem;
+      border-radius: 40px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-left: 0.3rem;
+    }
+
+    .hero__title {
+      font-size: clamp(2rem, 8vw, 3rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      max-width: 800px;
+    }
+
+    .hero__title em {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    .hero__sub {
+      font-size: 1.2rem;
+      color: #cbd5e1;
+      max-width: 600px;
+      margin-top: -0.5rem;
+    }
+
+    /* ---------- DAILY DEAL CARD ---------- */
+    .daily-deal {
+      background: var(--accent);
+      color: #0b1b2f;
+      border-radius: 28px;
+      padding: 1.5rem 1.5rem 1.8rem;
+      box-shadow: 0 15px 30px -8px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .daily-deal__label {
+      display: inline-block;
+      background: #0b1b2f;
+      color: #f8fafc;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      margin-bottom: 1rem;
+    }
+
+    .daily-deal__product {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .daily-deal__name {
+      font-size: 1.7rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.25rem;
+    }
+
+    .daily-deal__price {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .daily-deal__price .now {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #0b1b2f;
+    }
+
+    .daily-deal__price .was {
+      font-size: 1.2rem;
+      text-decoration: line-through;
+      opacity: 0.7;
+    }
+
+    .daily-deal__cta {
+      background: #0b1b2f;
+      color: #fff;
+      border: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 0.9rem 2rem;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 8px 14px -6px rgba(0, 0, 0, 0.3);
+      white-space: nowrap;
+    }
+
+    .daily-deal__cta:hover {
+      background: #1e2b3c;
+    }
+
+    .daily-deal__cta:active {
+      transform: scale(0.97);
+    }
+
+    /* ---------- SIGNUP FORM ---------- */
+    .signup-box {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 1.75rem 1.5rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-light);
+      margin-top: 1rem;
+    }
+
+    .signup-box__title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .signup-box__desc {
+      color: var(--text-soft);
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .signup-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      font-size: 1rem;
+      border: 2px solid var(--border-light);
+      border-radius: 60px;
+      background: #fff;
+      transition: border 0.2s;
+      font-family: inherit;
+    }
+
+    .form-group input:hover {
+      border-color: #cbd5e1;
+    }
+
+    .form-group input:focus {
+      border-color: var(--accent);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+    }
+
+    .form-group input[aria-invalid="true"] {
+      border-color: #dc2626;
+      background-color: #fff5f5;
+    }
+
+    .error-msg {
+      color: #b91c1c;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-top: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .signup-btn {
+      background: var(--accent);
+      color: #0b1b2f;
+      font-weight: 800;
+      font-size: 1.1rem;
+      padding: 1rem 1.5rem;
+      border: none;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 8px 14px -6px rgba(245, 158, 11, 0.3);
+      margin-top: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .signup-btn:hover {
+      background: #e68a00;
+    }
+
+    .signup-btn:active {
+      transform: scale(0.98);
+    }
+
+    .signup-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .success-message {
+      background: #dcfce7;
+      color: #14532d;
+      border-radius: 60px;
+      padding: 0.9rem 1.25rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+      border: 1px solid #86efac;
+    }
+
+    /* ---------- PRODUCT GRID ---------- */
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin: 2.5rem 0 1.5rem;
+      color: var(--text-main);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 1.5rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-light);
+      transition: transform 0.15s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+
+    .product-card__icon {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      line-height: 1;
+    }
+
+    .product-card__name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      color: var(--text-main);
+    }
+
+    .product-card__desc {
+      color: #475569;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+
+    .product-card__price {
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--accent-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .product-card__price small {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #64748b;
+      text-decoration: line-through;
+    }
+
+    .badge {
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.7rem;
+      border-radius: 40px;
+      align-self: flex-start;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      margin-top: 3rem;
+      padding: 2rem 1rem;
+      text-align: center;
+      color: #64748b;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.95rem;
+    }
+
+    .footer a {
+      color: var(--text-main);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ---------- RESPONSIVE TWEAKS ---------- */
+    @media (min-width: 640px) {
+      .hero {
+        padding: 2.5rem 2rem 3rem;
+      }
+
+      .hero__title {
+        font-size: 3.2rem;
+      }
+
+      .daily-deal {
+        padding: 2rem 2.5rem;
+      }
+
+      .daily-deal__name {
+        font-size: 2.2rem;
+      }
+
+      .signup-box {
+        padding: 2.5rem 2.5rem;
+      }
+
+      .signup-form {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: flex-end;
+      }
+
+      .form-group {
+        flex: 1 1 200px;
+      }
+
+      .signup-btn {
+        flex: 0 0 auto;
+        width: auto;
+        padding: 1rem 2.5rem;
+        margin-top: 0;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .product-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* ---------- REDUCED MOTION ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO / HEADER -->
+  <header class="hero">
+    <div class="hero__inner">
+      <a href="#" class="brand" aria-label="CheapCharge home">
+        ⚡ CheapCharge <span>under $10</span>
+      </a>
+      <h1 class="hero__title">
+        Phone cables, cases & chargers — <em>everything under $10</em>.
+      </h1>
+      <p class="hero__sub">
+        New deal every single day. Most people order from their phone — it's quick and easy.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- DAILY DEAL CARD -->
+    <section aria-labelledby="daily-deal-heading">
+      <div class="daily-deal" id="dailyDealCard">
+        <span class="daily-deal__label">🔥 Today's deal</span>
+        <div class="daily-deal__product">
+          <div>
+            <h2 class="daily-deal__name" id="daily-deal-heading">
+              USB-C Braided Cable · 6ft
+            </h2>
+            <div class="daily-deal__price">
+              <span class="now" id="dealPrice">$3.99</span>
+              <span class="was" id="dealWas">$9.99</span>
+            </div>
+          </div>
+          <button class="daily-deal__cta" id="grabDealBtn" aria-label="Add today's deal to cart">
+            Grab it →
+          </button>
+        </div>
+        <p style="margin-top: 1rem; font-size: 0.95rem; font-weight: 500; color: #1e293b;" id="dealStockMsg">
+          ⏳ Only 14 left at this price
+        </p>
+      </div>
+    </section>
+
+    <!-- SIGNUP FORM -->
+    <section aria-labelledby="signup-heading">
+      <div class="signup-box">
+        <h2 class="signup-box__title" id="signup-heading">
+          📬 Get the daily deal in your inbox
+        </h2>
+        <p class="signup-box__desc">
+          One email a day. No spam. Just the cheapest phone gear.
+        </p>
+
+        <!-- Success message (hidden by default) -->
+        <div id="successMessage" class="success-message" style="display: none;" role="status" aria-live="polite">
+          ✅ You're in! Check your inbox for today's deal.
+        </div>
+
+        <form class="signup-form" id="signupForm" novalidate>
+          <div class="form-group">
+            <label for="emailInput">Email address</label>
+            <input 
+              type="email" 
+              id="emailInput" 
+              name="email" 
+              placeholder="you@example.com" 
+              autocomplete="email" 
+              aria-required="true"
+              aria-describedby="emailError"
+            />
+            <span id="emailError" class="error-msg" style="display: none;"></span>
+          </div>
+          <button type="submit" class="signup-btn" id="signupBtn">
+            Sign me up
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PRODUCT GRID -->
+    <section aria-labelledby="products-heading">
+      <h2 class="section-title" id="products-heading">Top picks under $10</h2>
+      <div class="product-grid">
+        <!-- Product 1 -->
+        <article class="product-card">
+          <div class="product-card__icon" aria-hidden="true">🔌</div>
+          <span class="badge">Best seller</span>
+          <h3 class="product-card__name">20W Fast Charger</h3>
+          <p class="product-card__desc">Compact USB-C wall block. Charges full speed.</p>
+          <div class="product-card__price">$7.99 <small>$16.99</small></div>
+        </article>
+        <!-- Product 2 -->
+        <article class="product-card">
+          <div class="product-card__icon" aria-hidden="true">📱</div>
+          <span class="badge">New</span>
+          <h3 class="product-card__name">Slim Clear Case</h3>
+          <p class="product-card__desc">Shockproof, yellow‑resistant. Fits many phones.</p>
+          <div class="product-card__price">$4.49 <small>$12.99</small></div>
+        </article>
+        <!-- Product 3 -->
+        <article class="product-card">
+          <div class="product-card__icon" aria-hidden="true">🔋</div>
+          <h3 class="product-card__name">Power Bank 5000mAh</h3>
+          <p class="product-card__desc">Pocket‑size, dual USB. Never run out.</p>
+          <div class="product-card__price">$9.99 <small>$22.99</small></div>
+        </article>
+        <!-- Product 4 -->
+        <article class="product-card">
+          <div class="product-card__icon" aria-hidden="true">🎧</div>
+          <span class="badge">Trending</span>
+          <h3 class="product-card__name">Wired Earbuds</h3>
+          <p class="product-card__desc">Crisp sound, in‑line mic and volume control.</p>
+          <div class="product-card__price">$5.99 <small>$14.99</small></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>© 2025 CheapCharge — all prices under $10, always.</p>
+      <p style="margin-top: 0.5rem;">
+        <a href="#" aria-label="Privacy policy">Privacy</a> · 
+        <a href="#" aria-label="Terms of service">Terms</a> · 
+        <a href="#" aria-label="Contact support">Support</a>
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    (function() {
+      'use strict';
+
+      // ---------- DOM refs ----------
+      const form = document.getElementById('signupForm');
+      const emailInput = document.getElementById('emailInput');
+      const emailError = document.getElementById('emailError');
+      const successMessage = document.getElementById('successMessage');
+      const signupBtn = document.getElementById('signupBtn');
+
+      // Daily deal refs (for edge‑case testing / dynamic content)
+      const dealPrice = document.getElementById('dealPrice');
+      const dealWas = document.getElementById('dealWas');
+      const dealStockMsg = document.getElementById('dealStockMsg');
+      const grabDealBtn = document.getElementById('grabDealBtn');
+
+      // ---------- EMAIL VALIDATION ----------
+      // Simple robust regex — covers common valid formats, rejects obvious invalids
+      // (not RFC 5322 perfect but practical for user input)
+      function isValidEmail(email) {
+        if (!email || typeof email !== 'string') return false;
+        const trimmed = email.trim();
+        if (trimmed.length === 0) return false;
+        // Basic pattern: local@domain.tld (allows +, ., - in local; domain with dots)
+        const emailRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
+        return emailRegex.test(trimmed);
+      }
+
+      // ---------- SHOW / HIDE ERROR ----------
+      function showError(message) {
+        emailError.textContent = '⚠️ ' + message;
+        emailError.style.display = 'flex';
+        emailInput.setAttribute('aria-invalid', 'true');
+      }
+
+      function clearError() {
+        emailError.textContent = '';
+        emailError.style.display = 'none';
+        emailInput.removeAttribute('aria-invalid');
+      }
+
+      // ---------- RESET FORM STATE ----------
+      function resetFormState() {
+        clearError();
+        // don't hide success here; it's hidden on new input if needed
+      }
+
+      // ---------- FORM SUBMIT ----------
+      form.addEventListener('submit', function(event) {
+        event.preventDefault();   // always prevent page reload
+
+        // Hide any previous success message
+        successMessage.style.display = 'none';
+
+        const rawEmail = emailInput.value;
+        const trimmedEmail = rawEmail.trim();
+
+        // Edge case: empty or whitespace only
+        if (trimmedEmail === '') {
+          showError('Please enter your email address.');
+          emailInput.focus();
+          return;
+        }
+
+        // Edge case: too long (e.g., extremely long email > 254 chars)
+        if (trimmedEmail.length > 254) {
+          showError('Email address is too long.');
+          emailInput.focus();
+          return;
+        }
+
+        // Edge case: multiple @ or missing parts — rely on regex
+        if (!isValidEmail(trimmedEmail)) {
+          showError('Please enter a valid email address (e.g., name@example.com).');
+          emailInput.focus();
+          return;
+        }
+
+        // ---------- SUCCESS ----------
+        clearError();
+
+        // Simulate async signup (UI feedback)
+        signupBtn.disabled = true;
+        signupBtn.textContent = 'Signing up…';
+
+        // Simulate a tiny delay for realism & to prevent double‑click
+        setTimeout(function() {
+          // Show success message
+          successMessage.style.display = 'flex';
+          // Disable button permanently? No, we reset.
+          signupBtn.disabled = false;
+          signupBtn.textContent = 'Sign me up';
+
+          // Clear input (so it's ready for another signup, though unlikely)
+          emailInput.value = '';
+
+          // Optional: scroll success message into view on mobile
+          if (window.innerWidth < 640) {
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }, 400);
+      });
+
+      // ---------- REAL-TIME ERROR CLEARING ----------
+      emailInput.addEventListener('input', function() {
+        // If there's an active error and user starts typing, clear it
+        if (emailError.style.display === 'flex') {
+          clearError();
+        }
+        // Also hide success message when user starts typing again (they may want to sign up again)
+        if (successMessage.style.display === 'flex') {
+          successMessage.style.display = 'none';
+        }
+      });
+
+      // ---------- EDGE CASE: BLUR VALIDATION ----------
+      // Only validate on blur if field is not empty (avoid annoying premature errors)
+      emailInput.addEventListener('blur', function() {
+        const val = emailInput.value.trim();
+        if (val !== '' && !isValidEmail(val)) {
+          // Only show error if not already showing
+          if (emailError.style.display !== 'flex') {
+            showError('Please enter a valid email address.');
+          }
+        } else if (val !== '' && isValidEmail(val)) {
+          // If valid, remove any existing error
+          if (emailError.style.display === 'flex') {
+            clearError();
+          }
+        }
+      });
+
+      // ---------- DAILY DEAL BUTTON ----------
+      // Simple feedback without breaking anything.
+      if (grabDealBtn) {
+        grabDealBtn.addEventListener('click', function() {
+          // Just visual feedback; no cart logic to keep it simple and robust.
+          const originalText = grabDealBtn.textContent;
+          grabDealBtn.textContent = '✔ Added!';
+          grabDealBtn.disabled = true;
+          setTimeout(function() {
+            grabDealBtn.textContent = originalText;
+            grabDealBtn.disabled = false;
+          }, 1800);
+        });
+      }
+
+      // ---------- EDGE CASE PROTECTION: ENSURE FORM DOESN'T SUBMIT ----------
+      // Already using preventDefault, but also guard against unexpected double submissions.
+      // Also protect against rapid double-clicks on signup button (already handled via disabled state)
+
+      // ---------- OPTIONAL: Simulate dynamic daily deal text (for robustness) ----------
+      // For demonstration, we could rotate deals, but it's not required.
+      // We ensure that even if deal elements are missing, no errors occur.
+      // Wrap in try/catch just in case:
+      try {
+        // Just a placeholder for any dynamic logic — but everything is static here.
+        // This ensures no accidental breakage if someone modifies the DOM.
+      } catch (e) {
+        // Silent catch — we don't want the site to break
+        console.warn('Minor non-critical error:', e);
+      }
+
+      // ---------- Ensure initial state is clean ----------
+      resetFormState();
+      successMessage.style.display = 'none';
+
+      // ---------- Handle very old browsers / missing features ----------
+      // (Already using standard ES5-ish syntax, no arrow functions or const in production? 
+      //  Actually we used const/let — but all modern mobile browsers support it.
+      //  For extra safety, let's make sure nothing throws if addEventListener missing? 
+      //  Not needed; all target browsers have it.)
+    })();
+  </script>
+</body>
+</html>

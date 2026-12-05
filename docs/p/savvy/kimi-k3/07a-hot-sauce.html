@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171110">
+<title>Gutpunch Hot Sauce — Small-batch heat in five levels</title>
+<meta name="description" content="Gutpunch is a small-batch hot sauce in five heat levels, topping out at 1.2 million Scoville with Carolina Reapers. $9 a bottle, sold online and at chili festivals. Sign up for the monthly wing challenge — waiver required.">
+<style>
+  /* ---------- Tokens & reset ---------- */
+  :root{
+    --bg:#171110;
+    --bg-2:#241a15;
+    --bg-3:#30211a;
+    --line:#4a342a;
+    --text:#f6efe3;
+    --muted:#d9c9b4;
+    --red:#ff4b2b;
+    --red-deep:#c62f14;
+    --amber:#ffb03a;
+    --err:#ff8a70;
+    --radius:14px;
+    --wrap:1120px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font:400 1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+  }
+  [hidden]{display:none !important}
+  img,svg{max-width:100%}
+  h1,h2,h3{line-height:1.1;margin:0 0 .5em;font-weight:900;letter-spacing:.01em;text-transform:uppercase}
+  h1{font-size:clamp(2.2rem,7vw,4.4rem)}
+  h2{font-size:clamp(1.6rem,4.5vw,2.6rem)}
+  h3{font-size:1.2rem}
+  p{margin:0 0 1em}
+  a{color:var(--amber)}
+  a:hover{color:#ffd88a}
+  :focus-visible{outline:3px solid #ffd166;outline-offset:2px;border-radius:4px}
+  @media (prefers-reduced-motion: no-preference){
+    html{scroll-behavior:smooth}
+  }
+  .wrap{max-width:var(--wrap);margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+  }
+  .skip{
+    position:absolute;left:12px;top:-60px;z-index:200;background:var(--red);color:#1c0f0b;
+    font-weight:800;padding:.6rem 1rem;border-radius:8px;transition:top .15s ease;text-decoration:none;
+  }
+  .skip:focus{top:12px;color:#1c0f0b}
+  section[id]{scroll-margin-top:84px}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-block;background:var(--red);color:#1c0f0b;font-weight:800;
+    padding:.75rem 1.4rem;border:0;border-radius:999px;text-decoration:none;cursor:pointer;
+    font-size:1rem;text-transform:uppercase;letter-spacing:.04em;line-height:1.2;
+  }
+  .btn:hover{background:#ff6a4a;color:#1c0f0b}
+  .btn:active{transform:translateY(1px)}
+  .btn[disabled]{opacity:.6;cursor:not-allowed}
+  .btn-ghost{
+    background:transparent;color:var(--text);border:2px solid var(--line);
+  }
+  .btn-ghost:hover{border-color:var(--red);color:var(--red)}
+  .btn-big{width:100%;padding:1rem;font-size:1.05rem}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:50;background:rgba(23,17,16,.96);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}
+  .brand{
+    font-weight:900;font-size:1.35rem;letter-spacing:.05em;color:var(--text);text-decoration:none;
+    display:flex;align-items:baseline;gap:.15em;
+  }
+  .brand span{color:var(--red)}
+  .brand-sub{font-size:.6rem;letter-spacing:.3em;color:var(--muted);margin-left:.6em;font-weight:700}
+  .nav-toggle{
+    display:none;background:transparent;border:2px solid var(--line);border-radius:10px;
+    padding:.55rem .6rem;cursor:pointer;
+  }
+  .js .nav-toggle{display:inline-flex}
+  .bars{display:flex;flex-direction:column;gap:5px}
+  .bars span{display:block;width:22px;height:2px;background:var(--text)}
+  nav .nav-list{
+    list-style:none;margin:0;padding:.75rem 0;display:flex;flex-direction:column;gap:.25rem;
+  }
+  .nav-list a{
+    display:block;color:var(--text);text-decoration:none;font-weight:700;
+    padding:.55rem .4rem;border-radius:8px;
+  }
+  .nav-list a:hover{color:var(--red)}
+  .cart-open{
+    font:inherit;font-weight:800;color:var(--text);background:var(--bg-3);
+    border:2px solid var(--line);border-radius:999px;padding:.5rem 1rem;cursor:pointer;
+  }
+  .cart-open:hover{border-color:var(--red)}
+  .count{
+    display:inline-block;min-width:1.6em;text-align:center;background:var(--red);color:#1c0f0b;
+    border-radius:999px;font-weight:900;padding:.05em .45em;margin-left:.35em;
+  }
+  @media (max-width:760px){
+    .js .nav-list{
+      display:none;position:absolute;top:100%;left:0;right:0;
+      background:var(--bg-2);border-bottom:1px solid var(--line);
+      padding:.75rem clamp(16px,4vw,40px) 1rem;
+    }
+    .js .nav-list.open{display:flex}
+  }
+  @media (min-width:761px){
+    .nav-toggle{display:none !important}
+    nav .nav-list{flex-direction:row;align-items:center;gap:1.2rem;padding:0;display:flex !important;position:static}
+    .nav-list a{padding:.3rem .1rem}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(60% 80% at 75% 5%, rgba(255,75,43,.20), transparent 60%),
+      radial-gradient(40% 50% at 10% 90%, rgba(255,176,58,.10), transparent 60%),
+      var(--bg);
+    padding:clamp(3rem,9vw,6.5rem) 0 clamp(2.5rem,6vw,4rem);
+  }
+  .kicker{color:var(--amber);font-weight:800;letter-spacing:.25em;text-transform:uppercase;font-size:.8rem}
+  .hero h1 span{color:var(--red)}
+  .lede{max-width:56ch;font-size:clamp(1.05rem,2.4vw,1.25rem);color:var(--muted)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.5rem 0 2rem}
+  .stats{list-style:none;display:flex;flex-wrap:wrap;gap:1.5rem 2.5rem;margin:0;padding:1.25rem 0 0;border-top:1px solid var(--line)}
+  .stats strong{display:block;font-size:1.4rem;color:var(--red)}
+  .stats span{color:var(--muted);font-size:.9rem}
+
+  /* ---------- Marquee ---------- */
+  .marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--bg-2)}
+  .marquee-track{display:flex;width:max-content}
+  .marquee-track span{
+    white-space:nowrap;padding:.6rem 0;font-weight:900;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--red);font-size:.85rem;
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .marquee-track{animation:scroll 26s linear infinite}
+    @keyframes scroll{to{transform:translateX(-50%)}}
+  }
+
+  /* ---------- Sections ---------- */
+  .section{padding:clamp(3rem,8vw,5.5rem) 0}
+  .section.alt{background:var(--bg-2)}
+  .section-intro{max-width:60ch;color:var(--muted);margin-bottom:2.25rem}
+  .section-intro strong{color:var(--text)}
+
+  /* ---------- Sauce cards ---------- */
+  .sauces-grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+  .sauce{
+    --c:var(--red);
+    background:var(--bg-3);border:1px solid var(--line);border-top:5px solid var(--c);
+    border-radius:var(--radius);padding:1.25rem;display:flex;flex-direction:column;gap:.7rem;
+  }
+  .l1{--c:#f4c542}.l2{--c:#f4912e}.l3{--c:#ec5a1e}.l4{--c:#e03318}.l5{--c:#ff2438}
+  @media (prefers-reduced-motion: no-preference){
+    .l5{animation:glow 2.6s ease-in-out infinite}
+    @keyframes glow{
+      0%,100%{box-shadow:0 0 0 0 rgba(255,36,56,0)}
+      50%{box-shadow:0 12px 42px -14px rgba(255,36,56,.55)}
+    }
+  }
+  .lvl-tag{
+    display:inline-block;font-size:.72rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase;
+    color:#1c0f0b;background:var(--c);border-radius:999px;padding:.2rem .7rem;
+  }
+  .sauce h3{margin:.35rem 0 0}
+  .pepper{color:var(--muted);font-size:.9rem;margin:0}
+  .flames{font-size:1rem;letter-spacing:.15em}
+  .desc{margin:0;color:var(--text)}
+  .badge-warn{
+    margin:0;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    color:#1c0f0b;background:var(--c);border-radius:8px;padding:.3rem .6rem;align-self:flex-start;
+  }
+  .meter{
+    height:10px;background:#171110;border-radius:999px;overflow:hidden;border:1px solid var(--line);
+  }
+  .meter-fill{display:block;height:100%;width:var(--w,10%);background:linear-gradient(90deg,var(--amber),var(--c))}
+  .shu{margin:.35rem 0 0;font-size:.88rem;font-weight:700;color:var(--muted)}
+  .shu strong{color:var(--text)}
+  .buy-row{margin-top:auto;display:flex;align-items:flex-end;gap:.7rem;flex-wrap:wrap;padding-top:.5rem;border-top:1px dashed var(--line)}
+  .price{font-size:1.35rem;font-weight:900;margin:0}
+  .price small{font-size:.7rem;color:var(--muted);font-weight:600}
+  .qty-label{font-size:.8rem;font-weight:700;color:var(--muted);display:flex;flex-direction:column;gap:.2rem}
+  .qty-label input{
+    width:4.2rem;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--text);
+    padding:.45rem .5rem;font:inherit;text-align:center;
+  }
+  .add-btn{
+    margin-left:auto;background:var(--c);color:#1c0f0b;border:0;border-radius:999px;
+    font-weight:800;padding:.6rem 1.1rem;cursor:pointer;font-size:.92rem;text-transform:uppercase;letter-spacing:.04em;
+  }
+  .add-btn:hover{filter:brightness(1.12)}
+  .flat-note{margin-top:1.5rem;color:var(--muted);font-size:.95rem}
+
+  /* ---------- Buy ---------- */
+  .buy-grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));margin-bottom:2.5rem}
+  .buy-card{background:var(--bg-3);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
+  .buy-card h3{margin-top:0}
+  .buy-card ul{margin:.5rem 0 1.25rem;padding-left:1.2rem;color:var(--muted)}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius)}
+  table{width:100%;border-collapse:collapse;min-width:520px;background:var(--bg-3)}
+  caption{
+    text-align:left;font-weight:900;text-transform:uppercase;letter-spacing:.08em;
+    padding:1rem 1.25rem .25rem;background:var(--bg-3);
+  }
+  th,td{padding:.8rem 1.25rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+  tr:last-child td{border-bottom:0}
+  td .muted{display:block;font-size:.85rem}
+  .muted{color:var(--muted)}
+
+  /* ---------- Wing challenge ---------- */
+  .challenge-grid{display:grid;gap:2.5rem;grid-template-columns:1fr}
+  @media (min-width:900px){.challenge-grid{grid-template-columns:1fr 1fr}}
+  .rules{padding-left:1.3rem;margin:0 0 1.5rem}
+  .rules li{margin-bottom:.6rem}
+  .rules strong{color:var(--red)}
+  .waiver{border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-3);margin-bottom:1.5rem}
+  .waiver summary{
+    cursor:pointer;font-weight:800;padding:1rem 1.25rem;list-style:none;
+  }
+  .waiver summary::before{content:"▸ ";color:var(--red)}
+  .waiver[open] summary::before{content:"▾ "}
+  .waiver summary:hover{color:var(--red)}
+  .waiver-scroll{
+    max-height:13rem;overflow:auto;border-top:1px solid var(--line);
+    padding:1rem 1.25rem;font-size:.9rem;color:var(--muted);
+  }
+  .waiver-scroll ol{padding-left:1.2rem;margin:0}
+  .waiver-scroll li{margin-bottom:.6rem}
+
+  /* ---------- Form ---------- */
+  form{background:var(--bg-3);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
+  .field{margin-bottom:1.1rem}
+  .field-row{display:grid;gap:0 1rem;grid-template-columns:1fr}
+  @media (min-width:560px){.field-row{grid-template-columns:1fr 1.4fr}}
+  label{display:block;font-weight:700;margin-bottom:.3rem}
+  .req{color:var(--red)}
+  input[type=text],input[type=email],input[type=number],select{
+    width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;
+    color:var(--text);padding:.7rem .8rem;font:inherit;
+  }
+  input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--err)}
+  .hint{font-size:.82rem;color:var(--muted);margin:.3rem 0 0}
+  .error{color:var(--err);font-size:.88rem;font-weight:700;margin:.35rem 0 0}
+  .check{display:flex;align-items:flex-start;gap:.6rem;margin-bottom:.35rem}
+  .check input{width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--red);flex:none}
+  .check label{font-weight:600;margin:0}
+  .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .form-status{
+    background:rgba(255,138,112,.12);border:1px solid var(--err);border-radius:10px;
+    padding:.8rem 1rem;margin:0 0 1rem;font-weight:700;
+  }
+  .success{
+    background:var(--bg-3);border:1px solid var(--c, #3fae6a);border-left:6px solid #3fae6a;
+    border-radius:var(--radius);padding:1.5rem;
+  }
+  .success h3{color:#7bdca0;margin-top:0}
+
+  /* ---------- Wall of Flame ---------- */
+  .quotes{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+  blockquote{
+    margin:0;background:var(--bg-3);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.4rem;display:flex;flex-direction:column;gap:.8rem;
+  }
+  blockquote p{margin:0;font-size:1.02rem}
+  blockquote footer{color:var(--amber);font-weight:800;font-size:.9rem}
+  .tagline{
+    margin-top:2rem;text-align:center;font-weight:900;text-transform:uppercase;
+    letter-spacing:.1em;font-size:clamp(1.1rem,3vw,1.5rem);
+  }
+  .tagline span{color:var(--red)}
+
+  /* ---------- Cart panel ---------- */
+  .cart-backdrop{
+    position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:90;
+  }
+  .cart-panel{
+    position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);z-index:100;
+    background:var(--bg-2);border-left:1px solid var(--line);
+    display:flex;flex-direction:column;padding:1.25rem;overflow-y:auto;
+  }
+  .cart-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .cart-head h2{margin:0;font-size:1.3rem}
+  .cart-close{
+    background:transparent;border:2px solid var(--line);border-radius:10px;color:var(--text);
+    font-size:1.4rem;line-height:1;width:2.4rem;height:2.4rem;cursor:pointer;
+  }
+  .cart-close:hover{border-color:var(--red);color:var(--red)}
+  .cart-note-top{font-size:.85rem;margin:.4rem 0 1rem}
+  .cart-items{list-style:none;margin:0;padding:0;flex:1}
+  .cart-item{
+    display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;
+    padding:.8rem 0;border-bottom:1px solid var(--line);
+  }
+  .cart-item .name{flex:1;min-width:8rem}
+  .cart-item .name small{display:block;color:var(--muted)}
+  .qty-ctl{display:flex;align-items:center;gap:.35rem}
+  .qty-ctl button{
+    width:2rem;height:2rem;border-radius:8px;border:1px solid var(--line);background:var(--bg);
+    color:var(--text);font-size:1.05rem;cursor:pointer;line-height:1;
+  }
+  .qty-ctl button:hover{border-color:var(--red);color:var(--red)}
+  .qty-ctl .q{min-width:2ch;text-align:center;font-weight:800}
+  .remove-btn{background:none;border:0;color:var(--err);font:inherit;font-size:.85rem;cursor:pointer;text-decoration:underline}
+  .line-total{font-weight:900;min-width:4.2rem;text-align:right}
+  .cart-empty{color:var(--muted);padding:1.5rem 0;flex:1}
+  .cart-foot{border-top:1px solid var(--line);padding-top:1rem;margin-top:1rem}
+  .cart-total{font-size:1.15rem;margin-bottom:.25rem}
+  .ship{font-size:.85rem;margin-bottom:1rem}
+  .cart-status{margin:.8rem 0 0;font-weight:700;color:var(--amber)}
+
+  /* ---------- Footer ---------- */
+  footer.site-footer{border-top:1px solid var(--line);background:var(--bg-2);padding:2.5rem 0}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:1.5rem 3rem;align-items:flex-start;justify-content:space-between}
+  .foot-grid p{margin:0 0 .4rem}
+  .fine{font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body id="top">
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Gutpunch hot sauce — back to top">
+      GUT<span>PUNCH</span><span class="brand-sub" aria-hidden="true">hot sauce co.</span>
+    </a>
+    <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <nav aria-label="Primary">
+      <ul class="nav-list" id="primary-nav">
+        <li><a href="#sauces">Sauces</a></li>
+        <li><a href="#buy">Where to buy</a></li>
+        <li><a href="#challenge">Wing challenge</a></li>
+        <li><a href="#wall">Wall of Flame</a></li>
+        <li><button class="cart-open" type="button" id="cart-open" aria-haspopup="dialog">Cart <span class="count" id="cart-count">0</span></button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="kicker">Small-batch hot sauce · bottled monthly · five levels of heat</p>
+      <h1 id="hero-title">Punch first.<br><span>Regret later.</span></h1>
+      <p class="lede">
+        Gutpunch is a small-batch hot sauce built like a fight card: five levels, climbing from a
+        friendly jalapeño jab all the way to <strong>Level 5 — Carolina Reapers at 1,200,000
+        Scoville Heat Units</strong>. Every bottle is nine bucks. Every bottle fights back.
+      </p>
+      <div class="hero-cta">
+        <a class="btn" href="#sauces">Meet the sauces</a>
+        <a class="btn btn-ghost" href="#challenge">Sign the waiver</a>
+      </div>
+      <ul class="stats">
+        <li><strong>1.2M</strong><span>Scoville at Level 5</span></li>
+        <li><strong>5</strong><span>heat levels</span></li>
+        <li><strong>$9</strong><span>flat, every bottle</span></li>
+        <li><strong>Monthly</strong><span>wing challenge</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>&nbsp;1,200,000 Scoville · $9 a bottle · Carolina Reaper Level 5 · Sign the waiver · Film your meltdown ·&nbsp;</span>
+      <span>&nbsp;1,200,000 Scoville · $9 a bottle · Carolina Reaper Level 5 · Sign the waiver · Film your meltdown ·&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- Sauces -->
+  <section class="section" id="sauces" aria-labelledby="sauces-title">
+    <div class="wrap">
+      <h2 id="sauces-title">The fight card</h2>
+      <p class="section-intro">
+        Five levels, one price: <strong>$9 a bottle, every level, no heat tax.</strong>
+        Each batch is cooked, bottled, and numbered by hand. The meter bars are illustrative —
+        the Scoville numbers underneath are the honest ones.
+      </p>
+
+      <div class="sauces-grid">
+
+        <article class="sauce l1">
+          <span class="lvl-tag">Level 1 · Mild</span>
+          <h3>The Jab</h3>
+          <p class="pepper">Jalapeño · Roasted garlic · Lime</p>
+          <span class="flames" aria-hidden="true">🌶️</span>
+          <span class="sr-only">Heat level 1 of 5</span>
+          <p class="desc">A friendly tap on the chin. Bright, garlicky, and safe for grandma — probably.</p>
+          <div class="meter" role="meter" aria-label="Heat level" aria-valuemin="0" aria-valuemax="1200000" aria-valuenow="2500" aria-valuetext="2,500 Scoville Heat Units, mild">
+            <span class="meter-fill" style="--w:8%"></span>
+          </div>
+          <p class="shu"><strong>2,500 SHU</strong> · Mild</p>
+          <div class="buy-row">
+            <p class="price">$9<small>.00</small></p>
+            <label class="qty-label">Qty
+              <input type="number" min="1" max="99" value="1" inputmode="numeric" data-qty-for="jab" aria-label="Quantity of The Jab">
+            </label>
+            <button type="button" class="add-btn" data-add data-id="jab" data-name="The Jab">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="sauce l2">
+          <span class="lvl-tag">Level 2 · Warm</span>
+          <h3>The Hook</h3>
+          <p class="pepper">Habanero · Mango · Honey</p>
+          <span class="flames" aria-hidden="true">🌶️🌶️</span>
+          <span class="sr-only">Heat level 2 of 5</span>
+          <p class="desc">Sweet up front, then it comes around the side. You never see the hook coming.</p>
+          <div class="meter" role="meter" aria-label="Heat level" aria-valuemin="0" aria-valuemax="1200000" aria-valuenow="35000" aria-valuetext="35,000 Scoville Heat Units, warm">
+            <span class="meter-fill" style="--w:22%"></span>
+          </div>
+          <p class="shu"><strong>35,000 SHU</strong> · Warm</p>
+          <div class="buy-row">
+            <p class="price">$9<small>.00</small></p>
+            <label class="qty-label">Qty
+              <input type="number" min="1" max="99" value="1" inputmode="numeric" data-qty-for="hook" aria-label="Quantity of The Hook">
+            </label>
+            <button type="button" class="add-btn" data-add data-id="hook" data-name="The Hook">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="sauce l3">
+          <span class="lvl-tag">Level 3 · Hot</span>
+          <h3>The Uppercut</h3>
+          <p class="pepper">Scotch bonnet · Charred pineapple</p>
+          <span class="flames" aria-hidden="true">🌶️🌶️🌶️</span>
+          <span class="sr-only">Heat level 3 of 5</span>
+          <p class="desc">Our best-seller and daily driver for serious chili-heads. Fruity, then vertical.</p>
+          <div class="meter" role="meter" aria-label="Heat level" aria-valuemin="0" aria-valuemax="1200000" aria-valuenow="120000" aria-valuetext="120,000 Scoville Heat Units, hot">
+            <span class="meter-fill" style="--w:42%"></span>
+          </div>
+          <p class="shu"><strong>120,000 SHU</strong> · Hot</p>
+          <div class="buy-row">
+            <p class="price">$9<small>.00</small></p>
+            <label class="qty-label">Qty
+              <input type="number" min="1" max="99" value="1" inputmode="numeric" data-qty-for="uppercut" aria-label="Quantity of The Uppercut">
+            </label>
+            <button type="button" class="add-btn" data-add data-id="uppercut" data-name="The Uppercut">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="sauce l4">
+          <span class="lvl-tag">Level 4 · Brutal</span>
+          <h3>Body Blow</h3>
+          <p class="pepper">Ghost pepper · Smoked chipotle</p>
+          <span class="flames" aria-hidden="true">🌶️🌶️🌶️🌶️</span>
+          <span class="sr-only">Heat level 4 of 5</span>
+          <p class="desc">Slow, deep, and cumulative. You'll feel fine for about twenty seconds. Then you won't.</p>
+          <div class="meter" role="meter" aria-label="Heat level" aria-valuemin="0" aria-valuemax="1200000" aria-valuenow="500000" aria-valuetext="500,000 Scoville Heat Units, brutal">
+            <span class="meter-fill" style="--w:66%"></span>
+          </div>
+          <p class="shu"><strong>500,000 SHU</strong> · Brutal</p>
+          <div class="buy-row">
+            <p class="price">$9<small>.00</small></p>
+            <label class="qty-label">Qty
+              <input type="number" min="1" max="99" value="1" inputmode="numeric" data-qty-for="bodyblow" aria-label="Quantity of Body Blow">
+            </label>
+            <button type="button" class="add-btn" data-add data-id="bodyblow" data-name="Body Blow">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="sauce l5">
+          <span class="lvl-tag">Level 5 · Knockout</span>
+          <h3>The Gutpunch</h3>
+          <p class="pepper">Carolina Reaper · Nothing else matters</p>
+          <span class="flames" aria-hidden="true">🌶️🌶️🌶️🌶️🌶️</span>
+          <span class="sr-only">Heat level 5 of 5</span>
+          <p class="desc">Our namesake. Carolina Reapers at full send. This is the one they film. This is the one with the waiver.</p>
+          <p class="badge-warn">Waiver required at festival tastings</p>
+          <div class="meter" role="meter" aria-label="Heat level" aria-valuemin="0" aria-valuemax="1200000" aria-valuenow="1200000" aria-valuetext="1,200,000 Scoville Heat Units, knockout">
+            <span class="meter-fill" style="--w:100%"></span>
+          </div>
+          <p class="shu"><strong>1,200,000 SHU</strong> · Knockout</p>
+          <div class="buy-row">
+            <p class="price">$9<small>.00</small></p>
+            <label class="qty-label">Qty
+              <input type="number" min="1" max="99" value="1" inputmode="numeric" data-qty-for="gutpunch" aria-label="Quantity of The Gutpunch">
+            </label>
+            <button type="button" class="add-btn" data-add data-id="gutpunch" data-name="The Gutpunch">Add to cart</button>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="flat-note">All bottles are 150&nbsp;ml, vegan, gluten-free, and numbered by batch. Level 5 ships with a warning label. The warning label is not a joke.</p>
+    </div>
+  </section>
+
+  <!-- Where to buy -->
+  <section class="section alt" id="buy" aria-labelledby="buy-title">
+    <div class="wrap">
+      <h2 id="buy-title">Where to get punched</h2>
+      <p class="section-intro">Two places: right here, or face-to-face at a chili festival where we can watch your eyes water in person.</p>
+
+      <div class="buy-grid">
+        <div class="buy-card">
+          <h3>Order online</h3>
+          <ul>
+            <li><strong>$9 a bottle</strong>, every level</li>
+            <li>Flat $5 shipping — <strong>free over $45</strong></li>
+            <li>Ships within 48 hours, batch number on every label</li>
+          </ul>
+          <a class="btn" href="#sauces">Build your box</a>
+        </div>
+        <div class="buy-card">
+          <h3>Chili festivals</h3>
+          <ul>
+            <li>Free samples of Levels 1–3, no questions asked</li>
+            <li>Level 4 tastes: one per customer, sips of milk on standby</li>
+            <li>Level 5 tastes: signed mini-waiver, and yes, we film it</li>
+          </ul>
+          <p class="muted" style="margin:0">Follow the smoke. The booth number varies — the crowd of red faces doesn't.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Upcoming festival appearances</caption>
+          <thead>
+            <tr><th scope="col">Dates</th><th scope="col">Festival</th><th scope="col">City</th><th scope="col">At the booth</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Mar 14–15</td><td>Smoke on the Water Chili Fest</td><td>Austin, TX</td><td>Full tasting ladder + wing challenge sign-ups</td></tr>
+            <tr><td>May 2</td><td>Great Lakes Heat Wave</td><td>Cleveland, OH</td><td>Level 5 demos every hour, on the hour</td></tr>
+            <tr><td>Sep 19–20</td><td>Scoville Days</td><td>Albuquerque, NM</td><td>Wall of Flame induction ceremony, Saturday 6&nbsp;PM</td></tr>
+            <tr><td>Nov 7</td><td>Fire Eater's Ball</td><td>Nashville, TN</td><td>Season finale wing challenge — winner takes the golden bottle</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wing challenge -->
+  <section class="section" id="challenge" aria-labelledby="challenge-title">
+    <div class="wrap">
+      <h2 id="challenge-title">The monthly wing challenge</h2>
+      <p class="section-intro">
+        Once a month, first Saturday, we find out who's tough. Ten wings tossed in Level 5.
+        Ten minutes. One signature. Our customers film themselves trying it — the internet does the rest.
+      </p>
+
+      <div class="challenge-grid">
+        <div>
+          <ol class="rules">
+            <li><strong>Ten wings</strong>, tossed in Level 5 — Carolina Reaper, 1.2 million Scoville.</li>
+            <li><strong>Ten minutes.</strong> Eat them clean to the bone.</li>
+            <li><strong>Five-minute afterburn:</strong> no milk, no water, no crying into the ranch.</li>
+            <li><strong>Sign the waiver</strong> before you touch a wing. Non-negotiable.</li>
+            <li><strong>Film it.</strong> If you don't, we will. Tap out any time — there's a sticker for that too.</li>
+            <li><strong>Finish</strong> and you get the "I Survived the Gutpunch" shirt and your name on the Wall of Flame.</li>
+          </ol>
+
+          <details class="waiver">
+            <summary>Waiver &amp; release of liability — tap to read (required)</summary>
+            <div class="waiver-scroll" tabindex="0" role="region" aria-label="Waiver text">
+              <ol>
+                <li>I voluntarily participate in the Gutpunch Wing Challenge and understand it involves consuming extremely hot sauce rated at approximately 1,200,000 Scoville Heat Units.</li>
+                <li>I assume all risks, including but not limited to mouth and stomach pain, sweating, hiccups, nausea, heartburn, and temporary loss of dignity.</li>
+                <li>I confirm I am 18 years of age or older and have no medical condition that makes this a bad idea, including heart conditions, ulcers, gastrointestinal disorders, or pregnancy. If unsure, I have asked a doctor, not a friend.</li>
+                <li>I release Gutpunch Hot Sauce Co., its staff, and the event venue from all liability for injuries or regrets arising from my participation.</li>
+                <li>I may stop at any time. Stopping is smart and staff will say so out loud.</li>
+                <li>I consent to being filmed and photographed, and to Gutpunch sharing the footage. My meltdown may become content.</li>
+                <li>Trained staff and dairy products are present at every event. I will listen to staff instructions.</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+
+        <div>
+          <form id="challenge-form" novalidate>
+            <div class="field">
+              <label for="f-name">Full name <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name">
+              <p class="error" id="err-name" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="err-email">
+              <p class="error" id="err-email" hidden></p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="f-age">Age <span class="req" aria-hidden="true">*</span></label>
+                <input id="f-age" name="age" type="number" min="18" max="120" inputmode="numeric" required aria-describedby="hint-age err-age">
+                <p class="hint" id="hint-age">Must be 18 or older.</p>
+                <p class="error" id="err-age" hidden></p>
+              </div>
+              <div class="field">
+                <label for="f-month">Challenge date <span class="req" aria-hidden="true">*</span></label>
+                <select id="f-month" name="month" required aria-describedby="err-month">
+                  <option value="" selected>Choose a date…</option>
+                </select>
+                <p class="error" id="err-month" hidden></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-exp">Heat experience <span class="muted">(optional)</span></label>
+              <select id="f-exp" name="experience">
+                <option value="" selected>Prefer not to say</option>
+                <option value="survivor">I've survived Level 5 before</option>
+                <option value="regular">Level 3–4 regular</option>
+                <option value="rookie">Total rookie — pray for me</option>
+              </select>
+            </div>
+
+            <div class="check">
+              <input type="checkbox" id="f-adult" required aria-describedby="err-adult">
+              <label for="f-adult">I am 18 years of age or older.</label>
+            </div>
+            <p class="error" id="err-adult" hidden></p>
+
+            <div class="check">
+              <input type="checkbox" id="f-waiver" required aria-describedby="err-waiver">
+              <label for="f-waiver">I have read and agree to the waiver &amp; release of liability above.</label>
+            </div>
+            <p class="error" id="err-waiver" hidden></p>
+
+            <div class="hp" aria-hidden="true">
+              <label for="f-website">Leave this field empty</label>
+              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-status" id="form-status" role="alert" tabindex="-1" hidden></div>
+
+            <button class="btn btn-big" type="submit" id="f-submit">Sign the waiver &amp; register</button>
+          </form>
+
+          <div class="success" id="challenge-success" hidden tabindex="-1" role="status">
+            <h3>You're on the list.</h3>
+            <p id="success-detail"></p>
+            <button class="btn btn-ghost" id="register-another" type="button">Register another challenger</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wall of Flame / community -->
+  <section class="section alt" id="wall" aria-labelledby="wall-title">
+    <div class="wrap">
+      <h2 id="wall-title">Wall of Flame</h2>
+      <p class="section-intro">
+        Our customers are chili-heads with cameras. They film the first bite, the sweat, the hiccups,
+        the bargaining. Here are the legends who lived to post about it.
+      </p>
+
+      <div class="quotes">
+        <blockquote>
+          <p>"I hiccuped for 40 straight minutes on camera. 2.3 million views. Worth it. Would do again. Did do again."</p>
+          <footer>— @ScovilleSteve, 3× survivor</footer>
+        </blockquote>
+        <blockquote>
+          <p>"Level 3 is my daily driver. Level 5 ended my podcast mid-sentence. The clip is our most downloaded episode."</p>
+          <footer>— Dana R., Cleveland</footer>
+        </blockquote>
+        <blockquote>
+          <p>"Brought The Gutpunch to a potluck. I am no longer invited to potlucks. Zero regrets, five stars."</p>
+          <footer>— Marcus T., Austin</footer>
+        </blockquote>
+      </div>
+
+      <p class="tagline">Film it. Tag <span>#GutpunchChallenge</span>. We repost the best meltdowns every Friday.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- Cart -->
+<div class="cart-backdrop" id="cart-backdrop" hidden></div>
+<aside class="cart-panel" id="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+  <div class="cart-head">
+    <h2 id="cart-title">Your cart</h2>
+    <button type="button" class="cart-close" id="cart-close" aria-label="Close cart">×</button>
+  </div>
+  <p class="cart-note-top muted">$9 a bottle. Flat $5 shipping, free over $45.</p>
+  <ul class="cart-items" id="cart-items"></ul>
+  <p class="cart-empty" id="cart-empty">Nothing in here yet. Go grab a bottle — Level 1 won't even hurt.</p>
+  <div class="cart-foot">
+    <p class="cart-total">Subtotal: <strong id="cart-total">$0.00</strong></p>
+    <p class="ship muted" id="cart-ship"></p>
+    <button type="button" class="btn btn-big" id="checkout">Checkout</button>
+    <p class="cart-status" id="cart-status" role="status"></p>
+  </div>
+</aside>
+
+<p class="sr-only" role="status" id="live"></p>
+
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <p><strong>GUTPUNCH <span style="color:var(--red)">HOT SAUCE CO.</span></strong></p>
+      <p class="fine">Small batches. Big mistakes. Bottled monthly.</p>
+    </div>
+    <div>
+      <p>Orders &amp; wholesale: <a href="mailto:orders@gutpunch.co">orders@gutpunch.co</a></p>
+      <p>Waiver questions: <a href="mailto:waiver@gutpunch.co">waiver@gutpunch.co</a></p>
+      <p class="fine">Chili-heads: tag #GutpunchChallenge</p>
+    </div>
+    <div>
+      <p class="fine">© <span id="year">2025</span> Gutpunch Hot Sauce Co.<br>Consume responsibly. Film irresponsibly.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  function safe(fn) {
+    try { fn(); } catch (e) { if (window.console && console.error) console.error('Gutpunch init error:', e); }
+  }
+
+  /* ---------- Helpers (pure, testable) ---------- */
+  function clampQty(v) {
+    var n = parseInt(v, 10);
+    if (isNaN(n) || n < 1) return 1;
+    if (n > 99) return 99;
+    return n;
+  }
+  function validEmail(s) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s).trim());
+  }
+  function formatMoney(n) {
+    return '$' + Number(n).toFixed(2);
+  }
+  function cartTotal(cart) {
+    var t = 0;
+    for (var k in cart) {
+      if (Object.prototype.hasOwnProperty.call(cart, k)) {
+        t += cart[k].price * cart[k].qty;
+      }
+    }
+    return t;
+  }
+  function cartCount(cart) {
+    var t = 0;
+    for (var k in cart) {
+      if (Object.prototype.hasOwnProperty.call(cart, k)) t += cart[k].qty;
+    }
+    return t;
+  }
+  function challengeDates(count) {
+    // First Saturday of each of the next `count` months (always in the future).
+    var out = [], now = new Date(), y = now.getFullYear(), m = now.getMonth();
+    for (var i = 1; out.length < count && i < 24; i++) {
+      var first = new Date(y, m + i, 1);
+      var offset = (6 - first.getDay() + 7) % 7; // days until Saturday
+      out.push(new Date(y, m + i, 1 + offset));
+    }
+    return out;
+  }
+
+  var live = document.getElementById('live');
+  function announce(msg) {
+    if (!live) return;
+    live.textContent = '';
+    window.setTimeout(function () { live.textContent = msg; }, 40);
+  }
+
+  /* ---------- Mobile navigation ---------- */
+  safe(function initNav() {
+    document.documentElement.classList.add('js');
+    var toggle = document.getElementById('nav-toggle');
+    var list = document.getElementById('primary-nav');
+    if (!toggle || !list) return;
+
+    function setNav(open) {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      list.classList.toggle('open', open);
+    }
+    toggle.addEventListener('click', function () {
+      setNav(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+    list.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('a')) setNav(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setNav(false);
+        toggle.focus();
+      }
+    });
+  });
+
+  /* ---------- Cart ---------- */
+  var CART_KEY = 'gutpunch-cart-v1';
+  safe(function initCart() {
+    var panel = document.getElementById('cart-panel');
+    var backdrop = document.getElementById('cart-backdrop');
+    var openBtn = document.getElementById('cart-open');
+    var closeBtn = document.getElementById('cart-close');
+    var itemsEl = document.getElementById('cart-items');
+    var emptyEl = document.getElementById('cart-empty');
+    var totalEl = document.getElementById('cart-total');
+    var shipEl = document.getElementById('cart-ship');
+    var statusEl = document.getElementById('cart-status');
+    var countEl = document.getElementById('cart-count');
+    var checkoutBtn = document.getElementById('checkout');
+    if (!panel || !openBtn) return;
+
+    var cart = loadCart();
+    var lastFocus = null;
+
+    function loadCart() {
+      try {
+        var raw = window.localStorage.getItem(CART_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') return parsed;
+        }
+      } catch (e) { /* private mode / corrupt data — start empty */ }
+      return {};
+    }
+    function saveCart() {
+      try { window.localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
+      catch (e) { /* storage unavailable — cart lives in memory only */ }
+    }
+
+    function renderCart() {
+      if (!itemsEl) return;
+      itemsEl.textContent = '';
+      var ids = Object.keys(cart);
+      emptyEl.hidden = ids.length > 0;
+
+      ids.forEach(function (id) {
+        var item = cart[id];
+        var li = document.createElement('li');
+        li.className = 'cart-item';
+
+        var name = document.createElement('div');
+        name.className = 'name';
+        var strong = document.createElement('strong');
+        strong.textContent = item.name;
+        var small = document.createElement('small');
+        small.textContent = formatMoney(item.price) + ' each';
+        name.appendChild(strong);
+        name.appendChild(small);
+
+        var ctl = document.createElement('div');
+        ctl.className = 'qty-ctl';
+        var dec = document.createElement('button');
+        dec.type = 'button'; dec.textContent = '−';
+        dec.setAttribute('aria-label', 'Decrease quantity of ' + item.name);
+        dec.setAttribute('data-action', 'dec'); dec.setAttribute('data-id', id);
+        var q = document.createElement('span');
+        q.className = 'q'; q.textContent = String(item.qty);
+        var inc = document.createElement('button');
+        inc.type = 'button'; inc.textContent = '+';
+        inc.setAttribute('aria-label', 'Increase quantity of ' + item.name);
+        inc.setAttribute('data-action', 'inc'); inc.setAttribute('data-id', id);
+        ctl.appendChild(dec); ctl.appendChild(q); ctl.appendChild(inc);
+
+        var lineTotal = document.createElement('span');
+        lineTotal.className = 'line-total';
+        lineTotal.textContent = formatMoney(item.price * item.qty);
+
+        var rm = document.createElement('button');
+        rm.type = 'button'; rm.className = 'remove-btn'; rm.textContent = 'Remove';
+        rm.setAttribute('data-action', 'remove'); rm.setAttribute('data-id', id);
+        rm.setAttribute('aria-label', 'Remove ' + item.name + ' from cart');
+
+        li.appendChild(name); li.appendChild(ctl); li.appendChild(lineTotal); li.appendChild(rm);
+        itemsEl.appendChild(li);
+      });
+
+      var total = cartTotal(cart);
+      totalEl.textContent = formatMoney(total);
+      countEl.textContent = String(cartCount(cart));
+
+      if (total === 0) shipEl.textContent = '';
+      else if (total >= 45) shipEl.textContent = 'Free shipping unlocked. Nice.';
+      else shipEl.textContent = 'Add ' + formatMoney(45 - total) + ' more for free shipping.';
+    }
+
+    function openCart() {
+      lastFocus = document.activeElement;
+      panel.hidden = false;
+      backdrop.hidden = false;
+      document.body.style.overflow = 'hidden';
+      statusEl.textContent = '';
+      var h = document.getElementById('cart-title');
+      if (closeBtn) closeBtn.focus();
+      else if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
+    }
+    function closeCart() {
+      panel.hidden = true;
+      backdrop.hidden = true;
+      document.body.style.overflow = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+      else openBtn.focus();
+    }
+
+    openBtn.addEventListener('click', openCart);
+    if (closeBtn) closeBtn.addEventListener('click', closeCart);
+    if (backdrop) backdrop.addEventListener('click', closeCart);
+
+    panel.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); closeCart(); return; }
+      if (e.key !== 'Tab') return;
+      // Minimal focus trap
+      var focusables = panel.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      var visible = [];
+      for (var i = 0; i < focusables.length; i++) {
+        var el = focusables[i];
+        if (!el.disabled && (el.offsetWidth || el.offsetHeight || el.getClientRects().length)) visible.push(el);
+      }
+      if (!visible.length) return;
+      var first = visible[0], last = visible[visible.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    itemsEl.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('button[data-action]') : null;
+      if (!btn) return;
+      var id = btn.getAttribute('data-id');
+      var action = btn.getAttribute('data-action');
+      var item = cart[id];
+      if (!item) return;
+      if (action === 'inc') {
+        if (item.qty >= 99) announce('Maximum 99 bottles per order. That is enough. Honestly.');
+        else { item.qty += 1; announce(item.name + ' quantity: ' + item.qty); }
+      } else if (action === 'dec') {
+        if (item.qty > 1) { item.qty -= 1; announce(item.name + ' quantity: ' + item.qty); }
+      } else if (action === 'remove') {
+        delete cart[id];
+        announce(item.name + ' removed from cart.');
+      }
+      saveCart(); renderCart();
+    });
+
+    // Add-to-cart buttons
+    var addButtons = document.querySelectorAll('[data-add]');
+    Array.prototype.forEach.call(addButtons, function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-id');
+        var name = btn.getAttribute('data-name') || 'Sauce';
+        var qtyInput = document.querySelector('[data-qty-for="' + id + '"]');
+        var qty = clampQty(qtyInput ? qtyInput.value : 1);
+        if (qtyInput) qtyInput.value = qty;
+        if (!cart[id]) cart[id] = { name: name, price: 9, qty: 0 };
+        cart[id].qty = Math.min(99, cart[id].qty + qty);
+        saveCart(); renderCart();
+        announce('Added ' + qty + ' × ' + name + ' to your cart. ' + cartCount(cart) + ' items total.');
+      });
+    });
+
+    // Clamp any qty input when edited
+    var qtyInputs = document.querySelectorAll('[data-qty-for]');
+    Array.prototype.forEach.call(qtyInputs, function (inp) {
+      inp.addEventListener('change', function () { inp.value = clampQty(inp.value); });
+    });
+
+    if (checkoutBtn) {
+      checkoutBtn.addEventListener('click', function () {
+        if (cartCount(cart) === 0) {
+          statusEl.textContent = 'Your cart is empty — go grab a bottle first.';
+          announce('Cart is empty.');
+          return;
+        }
+        var total = formatMoney(cartTotal(cart));
+        cart = {};
+        saveCart(); renderCart();
+        statusEl.textContent = 'Demo checkout — no card charged. To finish a real order of ' + total +
+          ', email orders@gutpunch.co or find us at a festival booth.';
+        announce('Demo checkout complete. No payment was processed.');
+      });
+    }
+
+    renderCart();
+  });
+
+  /* ---------- Wing challenge form ---------- */
+  safe(function initForm() {
+    var form = document.getElementById('challenge-form');
+    if (!form) return;
+
+    var nameEl = document.getElementById('f-name');
+    var emailEl = document.getElementById('f-email');
+    var ageEl = document.getElementById('f-age');
+    var monthEl = document.getElementById('f-month');
+    var adultEl = document.getElementById('f-adult');
+    var waiverEl = document.getElementById('f-waiver');
+    var honeyEl = document.getElementById('f-website');
+    var statusEl = document.getElementById('form-status');
+    var submitBtn = document.getElementById('f-submit');
+    var successBox = document.getElementById('challenge-success');
+    var successDetail = document.getElementById('success-detail');
+    var anotherBtn = document.getElementById('register-another');
+    var submitting = false;
+
+    // Populate next three challenge dates (first Saturdays)
+    try {
+      var dates = challengeDates(3);
+      dates.forEach(function (d) {
+        var label = d.toLocaleDateString(undefined, {
+          weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+        });
+        var opt = document.createElement('option');
+        opt.value = label;
+        opt.textContent = label + ' — first Saturday';
+        monthEl.appendChild(opt);
+      });
+    } catch (e) { /* leave placeholder only */ }
+
+    function setError(field, errId, msg) {
+      var errEl = document.getElementById(errId);
+      if (msg) {
+        field.setAttribute('aria-invalid', 'true');
+        if (errEl) { errEl.textContent = msg; errEl.hidden = false; }
+      } else {
+        field.removeAttribute('aria-invalid');
+        if (errEl) { errEl.textContent = ''; errEl.hidden = true; }
+      }
+    }
+
+    function validateName() {
+      var v = nameEl.value.trim();
+      if (!v) { setError(nameEl, 'err-name', 'Tell us your name, challenger.'); return false; }
+      if (v.length < 2) { setError(nameEl, 'err-name', 'Name looks a little short.'); return false; }
+      setError(nameEl, 'err-name', ''); return true;
+    }
+    function validateEmail() {
+      var v = emailEl.value.trim();
+      if (!v) { setError(emailEl, 'err-email', 'We need an email to confirm your spot.'); return false; }
+      if (!validEmail(v)) { setError(emailEl, 'err-email', 'That email doesn’t look right.'); return false; }
+      setError(emailEl, 'err-email', ''); return true;
+    }
+    function validateAge() {
+      var v = ageEl.value.trim();
+      if (!v) { setError(ageEl, 'err-age', 'Age is required.'); return false; }
+      var n = parseInt(v, 10);
+      if (isNaN(n)) { setError(ageEl, 'err-age', 'Enter a number.'); return false; }
+      if (n < 18) { setError(ageEl, 'err-age', 'You must be 18 or older to take the challenge.'); return false; }
+      if (n > 120) { setError(ageEl, 'err-age', 'Enter a real age, legend.'); return false; }
+      setError(ageEl, 'err-age', ''); return true;
+    }
+    function validateMonth() {
+      if (!monthEl.value) { setError(monthEl, 'err-month', 'Pick your challenge date.'); return false; }
+      setError(monthEl, 'err-month', ''); return true;
+    }
+    function validateAdult() {
+      if (!adultEl.checked) { setError(adultEl, 'err-adult', 'You must confirm you are 18 or older.'); return false; }
+      setError(adultEl, 'err-adult', ''); return true;
+    }
+    function validateWaiver() {
+      if (!waiverEl.checked) { setError(waiverEl, 'err-waiver', 'The waiver is non-negotiable. Read it, check the box.'); return false; }
+      setError(waiverEl, 'err-waiver', ''); return true;
+    }
+
+    // Live re-validation after first submit attempt
+    var attempted = false;
+    function revalidate() { if (!attempted) return; runValidation(false); }
+    [nameEl, emailEl, ageEl].forEach(function (el) { el.addEventListener('input', revalidate); });
+    [monthEl, adultEl, waiverEl].forEach(function (el) { el.addEventListener('change', revalidate); });
+
+    function runValidation(focusFirst) {
+      var checks = [
+        { ok: validateName(), el: nameEl },
+        { ok: validateEmail(), el: emailEl },
+        { ok: validateAge(), el: ageEl },
+        { ok: validateMonth(), el: monthEl },
+        { ok: validateAdult(), el: adultEl },
+        { ok: validateWaiver(), el: waiverEl }
+      ];
+      var bad = checks.filter(function (c) { return !c.ok; });
+      if (!bad.length) { statusEl.hidden = true; statusEl.textContent = ''; return true; }
+      statusEl.hidden = false;
+      statusEl.textContent = bad.length === 1
+        ? 'One thing needs fixing before you can sign.'
+        : bad.length + ' things need fixing before you can sign.';
+      if (focusFirst) {
+        bad[0].el.focus();
+        statusEl.focus({ preventScroll: true });
+      }
+      return false;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (submitting) return; // guard against double-submit
+      attempted = true;
+
+      // Honeypot: silently "succeed" for bots
+      if (honeyEl && honeyEl.value) {
+        showSuccess(nameEl.value.trim() || 'Challenger', monthEl.value || 'the next event');
+        return;
+      }
+
+      if (!runValidation(true)) return;
+
+      submitting = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Stamping your waiver…';
+
+      window.setTimeout(function () {
+        showSuccess(nameEl.value.trim(), monthEl.value);
+      }, 700);
+    });
+
+    function showSuccess(name, date) {
+      successDetail.textContent =
+        name + ', you’re registered for ' + date +
+        '. Bring ID, an empty stomach, and a camera — if you don’t film it, we will. ' +
+        'Show this confirmation at the check-in table.';
+      form.hidden = true;
+      successBox.hidden = false;
+      successBox.focus();
+      announce('Registration confirmed for ' + name + ' on ' + date + '.');
+    }
+
+    if (anotherBtn) {
+      anotherBtn.addEventListener('click', function () {
+        form.reset();
+        attempted = false;
+        submitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Sign the waiver & register';
+        statusEl.hidden = true; statusEl.textContent = '';
+        [nameEl, emailEl, ageEl, monthEl, adultEl, waiverEl].forEach(function (el) {
+          el.removeAttribute('aria-invalid');
+        });
+        ['err-name','err-email','err-age','err-month','err-adult','err-waiver'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) { el.textContent = ''; el.hidden = true; }
+        });
+        successBox.hidden = true;
+        form.hidden = false;
+        nameEl.focus();
+      });
+    }
+  });
+
+  /* ---------- Footer year ---------- */
+  safe(function initYear() {
+    var y = document.getElementById('year');
+    if (y) y.textContent = String(new Date().getFullYear());
+  });
+
+  /* ---------- Self-tests (edge cases) ---------- */
+  safe(function runSelfTests() {
+    var a = window.console && console.assert ? console.assert.bind(console) : function () {};
+    a(clampQty(0) === 1 && clampQty(-4) === 1, 'clampQty: low values clamp to 1');
+    a(clampQty(150) === 99 && clampQty('abc') === 1 && clampQty('') === 1 && clampQty(5) === 5, 'clampQty: high/NaN/empty/normal');
+    a(validEmail('a@b.co') && !validEmail('nope') && !validEmail('a@b') && !validEmail('') && !validEmail('a b@c.co'), 'validEmail edge cases');
+    a(formatMoney(9) === '$9.00' && formatMoney(40.5) === '$40.50' && formatMoney(0) === '$0.00', 'formatMoney edge cases');
+    a(cartTotal({ x: { name: 'x', price: 9, qty: 2 }, y: { name: 'y', price: 9, qty: 1 } }) === 27 && cartTotal({}) === 0, 'cartTotal edge cases');
+    a(cartCount({ x: { name: 'x', price: 9, qty: 3 } }) === 3 && cartCount({}) === 0, 'cartCount edge cases');
+    var ds = challengeDates(3);
+    a(ds.length === 3 && ds.every(function (d) { return d.getDay() === 6; }), 'challengeDates: 3 Saturdays');
+    a(ds[0] > new Date(), 'challengeDates: first date is in the future');
+    if (window.console && console.info) console.info('Gutpunch self-tests complete — any failures are logged above.');
+  });
+})();
+</script>
+</body>
+</html>

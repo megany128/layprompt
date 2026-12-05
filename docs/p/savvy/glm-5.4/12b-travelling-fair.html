@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Halloran's Travelling Fair — thirty rides, candy floss and toffee apples, on the road since 1952. A different town every week, April to October. £1.50 a token, and every sign painted by hand.">
+<meta name="theme-color" content="#f6eed9">
+<title>Halloran's Travelling Fair — On the road since 1952</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23f6eed9'/%3E%3Cpath d='M12 2l2.9 6.2 6.8.6-5.1 4.5 1.5 6.7L12 16.6 5.9 20l1.5-6.7L2.3 8.8l6.8-.6z' fill='%23b02a1f'/%3E%3C/svg%3E">
+<style>
+/* ————— Foundations ————— */
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --paper: #f6eed9;
+  --paper-2: #ece0bf;
+  --cream: #f9f3e3;
+  --ink: #26201a;
+  --red: #b02a1f;
+  --red-deep: #8e1f16;
+  --teal: #175e57;
+  --gold: #d9a326;
+  --dim: #4d4130;
+  --font-display: "Futura", "Century Gothic", "Gill Sans", "Trebuchet MS", Verdana, sans-serif;
+  --font-body: Georgia, "Iowan Old Style", "Times New Roman", serif;
+}
+html { scroll-padding-top: 1.5rem; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+/* faint paper grain — inline SVG, no network */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body > * { position: relative; z-index: 1; }
+::selection { background: var(--gold); color: var(--ink); }
+img, svg { max-width: 100%; }
+h1, h2, h3 { line-height: 1.15; }
+p { margin: 0 0 1rem; }
+p:last-child { margin-bottom: 0; }
+a { color: var(--red-deep); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { background: var(--gold); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 2px; }
+.container { max-width: 74rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px;
+  margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 20;
+  background: var(--ink); color: var(--cream);
+  padding: .8rem 1.2rem; font-family: var(--font-display);
+  text-transform: uppercase; letter-spacing: .08em; text-decoration: none;
+  border: 2px solid var(--cream); transition: top .15s ease;
+}
+.skip-link:focus { top: 1rem; }
+section { padding-block: clamp(3rem, 7vw, 5.5rem); scroll-margin-top: 1rem; }
+/* ————— Reusable pieces ————— */
+.kicker {
+  font-family: var(--font-display); font-weight: 700;
+  text-transform: uppercase; letter-spacing: .22em;
+  font-size: .8rem; color: var(--red-deep); margin-bottom: .8rem;
+}
+h2 {
+  font-family: var(--font-display); font-weight: 700;
+  text-transform: uppercase; letter-spacing: .01em;
+  font-size: clamp(1.65rem, 4vw, 2.6rem);
+  margin: 0 0 1.4rem;
+}
+h2 .hl { box-shadow: inset 0 -0.32em 0 var(--gold); padding-inline: .08em; }
+.band-dark h2 .hl { box-shadow: inset 0 -0.32em 0 var(--red); }
+.plate {
+  background: var(--cream);
+  border: 2.5px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  border-radius: 4px;
+}
+.btn {
+  display: inline-block;
+  font-family: var(--font-display); font-weight: 700;
+  text-transform: uppercase; letter-spacing: .1em; font-size: .92rem;
+  color: var(--cream); background: var(--red);
+  border: 2.5px solid var(--ink); border-radius: 4px;
+  padding: .85rem 1.35rem; min-height: 44px;
+  box-shadow: 4px 4px 0 var(--ink);
+  text-decoration: none; cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover, .btn:focus-visible { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); color: var(--cream); background: var(--red); }
+.btn:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); }
+.btn-ghost { background: var(--paper); color: var(--ink); }
+.btn-ghost:hover, .btn-ghost:focus-visible { background: var(--gold); color: var(--ink); }
+/* ————— Bulb strip ————— */
+.bulb-strip { background: var(--ink); line-height: 0; }
+.bulb-strip svg { width: 100%; height: 22px; display: block; }
+.bulb { stroke: rgba(249, 243, 227, .28); stroke-width: 1; }
+.b1 { fill: var(--gold); animation: blinkA 1.3s infinite; }
+.b2 { fill: var(--dim); animation: blinkB 1.3s infinite; }
+@keyframes blinkA { 0%, 49.9% { fill: var(--gold); } 50%, 100% { fill: var(--dim); } }
+@keyframes blinkB { 0%, 49.9% { fill: var(--dim); } 50%, 100% { fill: var(--gold); } }
+/* ————— Masthead ————— */
+.masthead { text-align: center; padding-block: clamp(1.4rem, 4vw, 2.6rem) clamp(1rem, 3vw, 1.8rem); }
+.est {
+  font-family: var(--font-display); font-weight: 700;
+  text-transform: uppercase; letter-spacing: .3em; font-size: .78rem;
+  color: var(--red-deep); display: flex; align-items: center; justify-content: center; gap: .7rem;
+}
+.brand-main {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(2.5rem, 9vw, 5.4rem);
+  letter-spacing: .04em; text-transform: uppercase;
+  color: var(--ink); text-shadow: 3px 3px 0 var(--red);
+  margin: .2rem 0 .5rem;
+}
+.brand-sub {
+  display: inline-block; background: var(--red); color: var(--cream);
+  font-family: var(--font-display); font-weight: 700;
+  text-transform: uppercase; letter-spacing: .42em; font-size: clamp(.85rem, 2.4vw, 1.15rem);
+  padding: .35rem 1.1rem .3rem 1.4rem;
+  border: 2.5px solid var(--ink); border-radius: 3px;
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: rotate(-1deg);
+}
+.brand-note { margin-top: 1.1rem; font-style: italic; color: var(--dim); font-size: .98rem; }
+nav.main { border-block: 2.5px solid var(--ink); background: var(--paper-2); }
+nav.main ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; }
+nav.main a {
+  display: block; padding: .85rem 1.15rem;
+  font-family: var(--font-display); font-weight: 700;
+  text-transform: uppercase; letter-spacing: .12em; font-size: .88rem;
+  color: var(--ink); text-decoration: none; min-height: 44px;
+}
+nav.main a:hover, nav.main a:focus-visible { background: var(--gold); color: var(--ink); box-shadow: inset 0 -4px 0 var(--red); }
+/* ————— Ticker ————— */
+.ticker { background: var(--red); border-bottom: 2.5px solid var(--ink); overflow: hidden; }
+.ticker-track { display: flex; width: max-content; animation: tick 38s linear infinite; }
+.ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
+.ticker-run {
+  display: flex; align-items: center; gap: 1.5rem; white-space: nowrap;
+  padding: .55rem .75rem; margin: 0;
+  font-family: var(--font-display); font-weight: 700;
+  text-transform: uppercase; letter-spacing: .14em; font-size: .85rem;
+  color: var(--cream);
+}
+.ticker-run .tk-star { flex: 0 0 auto; display: block; }
+@keyframes tick { to { transform: translateX(-50%); } }
+/* ————— Hero ————— */
+.hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.hero h1 {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(2.1rem, 5.6vw, 3.9rem);
+  text-transform: uppercase; letter-spacing: 0;
+  margin: 0 0 1.2rem;
+}
+.hero h1 .accent { color: var(--red); }
+.lede { font-size: clamp(1.05rem, 2.4vw, 1.22rem); }
+.sign {
+  background: var(--red); color: var(--cream);
+  border: 2.5px solid var(--ink); border-radius: 4px;
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 1.1rem 1.4rem 1.2rem;
+  margin: 1.6rem 0;
+  transform: rotate(-1deg);
+  position: relative;
+}
+.sign::before, .sign::after {
+  content: ""; position: absolute; top: .5rem; width: 9px; height: 9px;
+  border-radius: 50%; background: var(--ink);
+}
+.sign::before { left: .5rem; }
+.sign::after { right: .5rem; }
+.sign-kicker { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .3em; font-size: .72rem; color: var(--gold); margin-bottom: .2rem; }
+.sign-town { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .03em; font-size: clamp(1.5rem, 4vw, 2.2rem); margin: 0 0 .3rem; }
+.sign-meta { font-style: italic; font-size: .95rem; margin: 0; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 1.4rem; }
+/* ————— Dodgem arena ————— */
+.arena-fig { margin: 0; }
+.arena-head {
+  background: var(--red); color: var(--cream);
+  border: 2.5px solid var(--ink); border-bottom: 0; border-radius: 4px 4px 0 0;
+  font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
+  letter-spacing: .14em; font-size: .9rem; padding: .55rem 1rem;
+}
+.arena-head span { color: var(--gold); }
+#dodgems { display: block; width: 100%; height: auto; touch-action: none; cursor: grab; border: 2.5px solid var(--ink); border-radius: 0 0 4px 4px; background: #2e2822; }
+#dodgems.dragging { cursor: grabbing; }
+.arena-fig figcaption { font-style: italic; font-size: .95rem; color: var(--dim); margin-top: .7rem; }
+.arena-score { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: .85rem; color: var(--red-deep); margin: .4rem 0 0; }
+.burst-in { animation: pop .6s ease-out both; transform-box: fill-box; transform-origin: center; }
+.burst-txt { font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 12px; fill: var(--ink); letter-spacing: .04em; }
+@keyframes pop {
+  0% { transform: scale(.2); opacity: 0; }
+  30% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+/* ————— Rides ————— */
+.rides-intro { max-width: 46rem; font-size: 1.08rem; }
+.ride {
+  display: grid; grid-template-columns: minmax(0, 1fr) 240px;
+  gap: clamp(1.5rem, 4vw, 3rem); align-items: center;
+  padding-block: clamp(1.8rem, 4vw, 2.6rem);
+  border-top: 2px dashed rgba(38, 32, 26, .35);
+}
+.ride--flip .ride-art { order: -1; }
+.ride-art { justify-self: center; }
+.ride-art svg { display: block; }
+.ride-no {
+  font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
+  letter-spacing: .3em; font-size: .75rem; color: var(--red-deep); margin-bottom: .2rem;
+}
+.ride-body h3 {
+  font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(1.35rem, 3.4vw, 1.9rem); letter-spacing: .02em; margin: 0 0 .6rem;
+}
+.ride-meta {
+  font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
+  letter-spacing: .1em; font-size: .78rem; color: var(--teal); margin-top: .7rem;
+}
+.more-rides { border-top: 2px dashed rgba(38, 32, 26, .35); padding-top: 1.8rem; }
+.more-rides h3 { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 1.1rem; margin-bottom: 1rem; }
+.more-rides ul { list-style: none; margin: 0; padding: 0; columns: 3; column-gap: 2.5rem; }
+.more-rides li {
+  break-inside: avoid; position: relative; padding-left: 1.25rem; margin-bottom: .55rem;
+  font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
+  letter-spacing: .05em; font-size: .88rem;
+}
+.more-rides li::before {
+  content: ""; position: absolute; left: 0; top: .42em; width: .55rem; height: .55rem;
+  background: var(--red);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+/* ————— Tokens (dark band) ————— */
+.band-dark { background: var(--ink); color: var(--cream); border-block: 2.5px solid var(--ink); }
+.band-dark .kicker { color: var(--gold); }
+.band-dark h2 { color: var(--cream); }
+.tokens-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.token-row { display: flex; align-items: center; gap: 1.6rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+.token {
+  width: 108px; height: 108px; padding: 0; border: 0; background: none;
+  perspective: 700px; cursor: pointer; flex: 0 0 auto;
+}
+.token-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .55s ease; }
+.token.flipped .token-inner { transform: rotateY(180deg); }
+.token-face {
+  position: absolute; inset: 0; border-radius: 50%;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border: 3px solid var(--ink); background: var(--gold); color: var(--ink);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, .55);
+}
+.token-face::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; border: 2px dashed rgba(38, 32, 26, .55); }
+.token-value { font-family: var(--font-display); font-weight: 700; font-size: 1.7rem; line-height: 1; }
+.token-label { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .18em; font-size: .55rem; margin-top: .3rem; }
+.token-back { background: var(--red); color: var(--cream); transform: rotateY(180deg); text-align: center; padding: .9rem; }
+.token-back .token-label { color: var(--gold); }
+.token-back p { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: .62rem; line-height: 1.5; margin: 0; }
+.token-facts { list-style: none; margin: 0; padding: 0; }
+.token-facts li { position: relative; padding-left: 1.35rem; margin-bottom: .9rem; }
+.token-facts li::before {
+  content: ""; position: absolute; left: 0; top: .5em; width: .6rem; height: .6rem;
+  background: var(--gold);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+.grub-board { background: var(--red); border: 3px solid var(--cream); outline: 2.5px solid var(--ink); border-radius: 4px; padding: 1.5rem 1.6rem; box-shadow: 6px 6px 0 rgba(0, 0, 0, .55); }
+.grub-board h3 { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .2em; font-size: 1.05rem; color: var(--gold); text-align: center; margin-bottom: 1.2rem; }
+.menu-row { display: flex; align-items: baseline; gap: .6rem; margin-bottom: .8rem; }
+.menu-row dt { font-weight: 700; white-space: nowrap; }
+.menu-row .dots { flex: 1; border-bottom: 2px dotted rgba(249, 243, 227, .5); transform: translateY(-4px); }
+.menu-row dd { margin: 0; font-family: var(--font-display); font-weight: 700; white-space: nowrap; }
+.menu-note { font-style: italic; font-size: .92rem; margin-top: 1.1rem; }
+/* ————— Paint shop ————— */
+.band-paper2 { background: var(--paper-2); border-block: 2.5px solid var(--ink); }
+.paint-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+blockquote { margin: 1.6rem 0 0; padding-left: 1.2rem; border-left: 5px solid var(--red); font-size: 1.22rem; font-style: italic; }
+blockquote footer { font-style: normal; font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; color: var(--red-deep); margin-top: .5rem; }
+.sign-stack { display: flex; flex-direction: column; gap: 1.4rem; align-items: center; }
+.sign-stack svg { display: block; filter: drop-shadow(5px 6px 0 rgba(38, 32, 26, .9)); }
+/* ————— Tour ————— */
+#tour-status { font-size: clamp(1.15rem, 3vw, 1.45rem); font-style: italic; max-width: 44rem; }
+.tour-wrap { overflow-x: auto; margin-top: 1.6rem; }
+.tour-wrap table { border-collapse: collapse; width: 100%; min-width: 32rem; background: var(--cream); border: 2.5px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); }
+.tour-wrap th {
+  font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
+  letter-spacing: .12em; font-size: .78rem; text-align: left;
+  padding: .8rem 1rem; border-bottom: 2.5px solid var(--ink); background: var(--paper-2);
+}
+.tour-wrap td { padding: .65rem 1rem; border-bottom: 1.5px solid rgba(38, 32, 26, .25); }
+.tour-wrap tr:last-child td { border-bottom: 0; }
+.tour-wrap td:first-child { white-space: nowrap; font-weight: 700; }
+tr.now { background: var(--gold); }
+tr.now td { border-bottom-color: rgba(38, 32, 26, .5); }
+.tag {
+  display: inline-block; background: var(--red); color: var(--cream);
+  font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
+  letter-spacing: .12em; font-size: .62rem; padding: .2rem .55rem;
+  border: 1.5px solid var(--ink); border-radius: 999px; margin-left: .5rem; vertical-align: middle;
+}
+.tour-note { margin-top: 1.6rem; max-width: 44rem; }
+/* ————— Contact ————— */
+.contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(1.6rem, 4vw, 3rem); align-items: start; }
+.info-card { padding: 1.6rem 1.6rem 1.4rem; }
+.info-card ul { list-style: none; margin: 0; padding: 0; }
+.info-card li { display: flex; gap: .8rem; margin-bottom: 1rem; align-items: flex-start; }
+.info-card svg { flex: 0 0 auto; margin-top: .25rem; }
+.hours { border-top: 2px dashed rgba(38, 32, 26, .35); padding-top: 1rem; margin-top: 1.2rem; font-size: .98rem; }
+.form-card { padding: 1.6rem; }
+.field { margin-bottom: 1.15rem; }
+.field label { display: block; font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: .82rem; margin-bottom: .35rem; }
+.req { color: var(--red-deep); }
+.field input, .field select, .field textarea {
+  width: 100%; font-family: var(--font-body); font-size: 1rem; color: var(--ink);
+  background: #fffdf4; border: 2.5px solid var(--ink); border-radius: 4px;
+  padding: .7rem .8rem;
+}
+.field textarea { resize: vertical; min-height: 8rem; }
+.field input[aria-invalid="true"], .field textarea[aria-invalid="true"], .field select[aria-invalid="true"] { border-color: var(--red-deep); }
+.field-error { color: var(--red-deep); font-weight: 700; font-size: .92rem; margin: .35rem 0 0; }
+.field-hint { font-size: .88rem; font-style: italic; color: var(--dim); margin: .3rem 0 0; }
+.char-count { font-family: var(--font-display); font-weight: 700; font-size: .75rem; letter-spacing: .08em; color: var(--dim); text-align: right; margin-top: .25rem; }
+.form-status { font-weight: 700; color: var(--red-deep); min-height: 1.4rem; margin: .4rem 0; }
+.form-status.ok { color: var(--teal); }
+.draft-note { font-style: italic; font-size: .9rem; color: var(--teal); margin-bottom: 1rem; }
+.form-done { padding: 1.6rem; }
+.form-done h3 { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: 1.3rem; margin-bottom: .8rem; }
+.copy-pre {
+  background: #fffdf4; border: 2.5px solid var(--ink); border-radius: 4px;
+  padding: 1rem; font-family: var(--font-body); font-size: .95rem;
+  white-space: pre-wrap; overflow-wrap: break-word; user-select: all; margin: 1rem 0;
+}
+.done-actions { display: flex; flex-wrap: wrap; gap: .9rem; align-items: center; margin-bottom: 1.2rem; }
+#copy-note { font-weight: 700; color: var(--teal); }
+/* ————— Footer ————— */
+footer { background: var(--ink); color: var(--cream); border-top: 2.5px solid var(--ink); padding-block: clamp(2.5rem, 6vw, 4rem) 2rem; text-align: center; }
+.footer-big { font-family: Georgia, serif; font-style: italic; font-size: clamp(1.6rem, 5vw, 2.6rem); color: var(--gold); margin-bottom: 1.4rem; }
+footer p { color: rgba(249, 243, 227, .92); }
+footer a { color: var(--gold); }
+footer a:hover { background: var(--gold); color: var(--ink); }
+.footer-small { font-size: .88rem; font-style: italic; color: rgba(249, 243, 227, .7); margin-top: 1.2rem; }
+.to-top { display: inline-block; margin-top: 1.4rem; font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: .82rem; color: var(--cream); text-decoration: none; border: 2px solid var(--cream); padding: .55rem 1.1rem; border-radius: 4px; }
+.to-top:hover { background: var(--cream); color: var(--ink); }
+/* ————— Responsive ————— */
+@media (max-width: 900px) {
+  .hero-grid, .tokens-grid, .paint-grid, .contact-grid { grid-template-columns: 1fr; }
+  .ride { grid-template-columns: 1fr; gap: 1.2rem; }
+  .ride-art { order: -1; }
+  .ride-art svg { max-width: 210px; margin-inline: auto; }
+  .more-rides ul { columns: 2; }
+}
+@media (max-width: 520px) {
+  .more-rides ul { columns: 1; }
+  nav.main a { padding: .8rem .8rem; letter-spacing: .08em; }
+}
+/* ————— Reduced motion ————— */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ticker-track { animation: none; }
+  .ticker { overflow-x: auto; }
+  .b1, .b2 { animation: none; }
+  .token-inner { transition: none; }
+  .btn { transition: none; }
+  .skip-link { transition: none; }
+  .burst-in { animation: pop-fade .3s ease-out both; }
+}
+@keyframes pop-fade { from { opacity: 1; } to { opacity: 0; } }
+/* ————— Print (e.g. the tour sheet) ————— */
+@media print {
+  body::before, .bulb-strip, nav, .ticker, #dodgems, .arena-fig figcaption, .arena-score, .hero-ctas, .btn, .to-top { display: none !important; }
+  body { background: #fff; color: #000; }
+  section { padding-block: 1rem; }
+  .band-dark { background: #fff; color: #000; }
+  .sign, .plate, .tour-wrap table { box-shadow: none; }
+}
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header>
+  <div class="bulb-strip"><svg id="bulb-svg" aria-hidden="true" focusable="false"></svg></div>
+  <div class="masthead container">
+    <p class="est">
+      <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.9 6.2 6.8.6-5.1 4.5 1.5 6.7L12 16.6 5.9 20l1.5-6.7L2.3 8.8l6.8-.6z" fill="#b02a1f"/></svg>
+      On the road since 1952
+      <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.9 6.2 6.8.6-5.1 4.5 1.5 6.7L12 16.6 5.9 20l1.5-6.7L2.3 8.8l6.8-.6z" fill="#b02a1f"/></svg>
+    </p>
+    <p class="brand-main">Halloran&rsquo;s</p>
+    <p><span class="brand-sub">Travelling Fair</span></p>
+    <p class="brand-note">Every sign painted by hand &middot; A different town every week, April to October</p>
+  </div>
+  <nav class="main" aria-label="Main">
+    <ul>
+      <li><a href="#rides">The Rides</a></li>
+      <li><a href="#tokens">Tokens &amp; Grub</a></li>
+      <li><a href="#paint">The Paint Shop</a></li>
+      <li><a href="#tour">Tour Dates</a></li>
+      <li><a href="#contact">Send a Message</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="ticker" aria-label="Fairground announcements">
+  <div class="ticker-track">
+    <p class="ticker-run">
+      <svg class="tk-star" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.9 6.2 6.8.6-5.1 4.5 1.5 6.7L12 16.6 5.9 20l1.5-6.7L2.3 8.8l6.8-.6z" fill="#d9a326"/></svg><span>Tonight and every night</span>
+      <svg class="tk-star" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.9 6.2 6.8.6-5.1 4.5 1.5 6.7L12 16.6 5.9 20l1.5-6.7L2.3 8.8l6.8-.6z" fill="#d9a326"/></svg><span>Candy floss &amp; toffee apples</span>
+      <svg class="tk-star" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.9 6.2 6.8.6-5.1 4.5 1.5 6.7L12 16.6 5.9 20l1.5-6.7L2.3 8.8l6.8-.6z" fill="#d9a326"/></svg><span>Thirty rides</span>
+      <svg class="tk-star" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.9 6.2 6.8.6-5.1 4.5 1.5 6.7L12 16.6 5.9 20l1.5-6.7L2.3 8.8l6.8-.6z" fill="#d9a326"/></svg><span>&pound;1.50 a token</span>
+      <svg class="tk-star" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.9 6.2 6.8.6-5.1 4.5 1.5 6.7L12 16.6 5.9 20l1.5-6.7L2.3 8.8l6.8-.6z" fill="#d9a326"/></svg><span>Every sign painted by hand</span>
+      <svg class="tk-star" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.9 6.2 6.8.6-5.1 4.5 1.5 6.7L12 16.6 5.9 20l1.5-6.7L2.3 8.8l6.8-.6z" fill="#d9a326"/></svg><span>A different town every week</span>
+      <svg class="tk-star" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.9 6.2 6.8.6-5.1 4.5 1.5 6.7L12 16.6 5.9 20l1.5-6.7L2.3 8.8l6.8-.6z" fill="#d9a326"/></svg><span>April to October</span>
+      <svg class="tk-star" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.9 6.2 6.8.6-5.1 4.5 1.5 6.7L12 16.6 5.9 20l1.5-6.7L2.3 8.8l6.8-.6z" fill="#d9a326"/></svg><span>On the road since 1952</span>
+      <svg class="tk-star" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.9 6.2 6.8.6-5.1 4.5 1.5 6.7L12 16.6 5.9 20l1.5-6.7L2.3 8.8l6.8-.6z" fill="#d9a326"/></svg>
+    </p>
+    <p class="ticker-run" aria-hidden="true">
+      <svg class="tk-star" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.9 6.2 6.8.6-5.1 4.5 1.5 6.7L12 16.6 5.9 20l1.5-6.7L2.3 8.8l6.8-.6z" fill="#d9a326"/></svg><span>Tonight and every night</span>
+      <svg class="tk-star" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.9 6.2 6.8.6-5.1 4.5 1.5 6.7L12 16.6 5.9 20l1.5-6.7L2.3 8.8l6.8-.6z" fill="#d9a326"/></svg><span>Candy floss &amp; toffee apples</span>
+      <svg class="tk-star" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.9 6.2 6.8.6-5.1 4.5 1.5 6.7L12 16.6 5.9 20l1.5-6.7L2.3 8.8l6.8-.6z" fill="#d9a326"/></svg><span>Thirty rides</span>
+      <svg class="tk-star" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.9 6.2 6.8.6-5.1 4.5 1.5 6.7L12 16.6 5.9 20l1.5-6.7L2.3 8.8l6.8-.6z" fill="#d9a326"/></svg><span>&pound;1.50 a token</span>
+      <svg class="tk-star" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.9 6.2 6.8.6-5.1 4.5 1.5 6.7L12 16.6 5.9 20l1.5-6.7L2.3 8.8l6.8-.6z" fill="#d9a326"/></svg><span>Every sign painted by hand</span>
+      <svg class="tk-star" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.9 6.2 6.8.6-5.1 4.5 1.5 6.7L12 16.6 5.9 20l1.5-6.7L2.3 8.8l6.8-.6z" fill="#d9a326"/></svg><span>A different town every week</span>
+      <svg class="tk-star" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.9 6.2 6.8.6-5.1 4.5 1.5 6.7L12 16.6 5.9 20l1.5-6.7L2.3 8.8l6.8-.6z" fill="#d9a326"/></svg><span>April to October</span>
+      <svg class="tk-star" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.9 6.2 6.8.6-5.1 4.5 1.5 6.7L12 16.6 5.9 20l1.5-6.7L2.3 8.8l6.8-.6z" fill="#d9a326"/></svg><span>On the road since 1952</span>
+      <svg class="tk-star" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.9 6.2 6.8.6-5.1 4.5 1.5 6.7L12 16.6 5.9 20l1.5-6.7L2.3 8.8l6.8-.6z" fill="#d9a326"/></svg>
+    </p>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ————— Hero ————— -->
+  <section class="hero container" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">Est. 1952 &middot; Family run &middot; Fairground-made</p>
+        <h1 id="hero-title">Roll up! The fair is <span class="accent">in town.</span></h1>
+        <p class="lede">Thirty rides from the dodgems to the helter-skelter, candy floss by the cloudful, toffee apples that crack &mdash; and every last sign painted by hand. Little ones, teenagers and grandparents: the fair has been splitting families up and reuniting them by the chip wagon since 1952.</p>
+        <div class="sign" id="hero-sign">
+          <p class="sign-kicker" id="sign-kicker">This season</p>
+          <p class="sign-town" id="sign-town">April &ndash; October</p>
+          <p class="sign-meta" id="sign-meta">A different town every week, Wednesday to Sunday. See the full route below.</p>
+        </div>
+        <div class="hero-ctas">
+          <a class="btn" href="#tour">Where are we this week?</a>
+          <a class="btn btn-ghost" href="#contact">Send us a message</a>
+        </div>
+      </div>
+      <figure class="arena-fig">
+        <p class="arena-head">The Dodgems <span>&mdash; have a go, it&rsquo;s free in here</span></p>
+        <svg id="dodgems" viewBox="0 0 560 400" role="application" tabindex="0"
+             aria-label="Dodgem bumper game. Drag the red car with your finger or mouse, or press the arrow keys to steer it. Bump the parked cars. This is just for fun.">
+          <defs>
+            <pattern id="floor-check" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="28" height="28" fill="#2e2822"/>
+              <rect width="14" height="14" fill="#3a322a"/>
+              <rect x="14" y="14" width="14" height="14" fill="#3a322a"/>
+            </pattern>
+          </defs>
+          <rect x="0" y="0" width="560" height="400" fill="url(#floor-check)"/>
+          <circle cx="280" cy="200" r="72" fill="none" stroke="#f6eed9" stroke-width="9" opacity="0.14"/>
+          <circle cx="280" cy="200" r="10" fill="#f6eed9" opacity="0.12"/>
+          <rect x="4" y="4" width="552" height="392" rx="26" fill="none" stroke="#26201a" stroke-width="9"/>
+          <circle cx="16" cy="16" r="5" fill="#d9a326" stroke="#26201a" stroke-width="2"/>
+          <circle cx="544" cy="16" r="5" fill="#d9a326" stroke="#26201a" stroke-width="2"/>
+          <circle cx="16" cy="384" r="5" fill="#d9a326" stroke="#26201a" stroke-width="2"/>
+          <circle cx="544" cy="384" r="5" fill="#d9a326" stroke="#26201a" stroke-width="2"/>
+          <g id="cars-g"></g>
+          <g id="bursts-g"></g>
+        </svg>
+        <figcaption>Drag the red car &mdash; or tap the arena and steer with the arrow keys. Bump the others. <span class="arena-score">Bumps: <span id="bump-count">0</span></span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ————— Rides ————— -->
+  <section id="rides" class="container" aria-labelledby="rides-title">
+    <p class="kicker">The Rides</p>
+    <h2 id="rides-title"><span class="hl">Thirty rides</span>, one field of mud</h2>
+    <p class="rides-intro">We travel with the full set &mdash; white-knuckle for the teenagers, gentle ones for the small people, and the three the fair simply wouldn&rsquo;t be the fair without:</p>
+
+    <article class="ride">
+      <div class="ride-body">
+        <p class="ride-no">No. 01</p>
+        <h3>The Dodgems</h3>
+        <p>Sixteen cars, a ceiling full of sparks, and no speed limits worth mentioning. Steer with your elbows, apologise to nobody. Grandad Halloran bought the first twelve in 1961 and we&rsquo;ve been bumping ever since.</p>
+        <p class="ride-meta">2 tokens &middot; anyone tall enough to see over the wheel</p>
+      </div>
+      <div class="ride-art" aria-hidden="true">
+        <svg viewBox="0 0 220 150" width="220" focusable="false">
+          <line x1="4" y1="14" x2="216" y2="14" stroke="#26201a" stroke-width="3"/>
+          <line x1="30" y1="4" x2="30" y2="24" stroke="#26201a" stroke-width="2"/>
+          <line x1="70" y1="4" x2="70" y2="24" stroke="#26201a" stroke-width="2"/>
+          <line x1="110" y1="4" x2="110" y2="24" stroke="#26201a" stroke-width="2"/>
+          <line x1="150" y1="4" x2="150" y2="24" stroke="#26201a" stroke-width="2"/>
+          <line x1="190" y1="4" x2="190" y2="24" stroke="#26201a" stroke-width="2"/>
+          <path d="M110 78 L120 58 106 46 122 30 112 16" fill="none" stroke="#d9a326" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="112" cy="15" r="3.5" fill="#d9a326"/>
+          <rect x="72" y="70" width="76" height="48" rx="22" fill="#cfc6b2" stroke="#26201a" stroke-width="3"/>
+          <rect x="79" y="77" width="62" height="34" rx="15" fill="#b02a1f" stroke="#26201a" stroke-width="2.5"/>
+          <rect x="94" y="85" width="32" height="18" rx="7" fill="#26201a" opacity="0.2"/>
+          <circle cx="110" cy="94" r="6" fill="#26201a"/>
+          <path d="M40 120 q10 6 24 4 M176 122 q-12 6 -24 3" fill="none" stroke="#cfc6b2" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </article>
+
+    <article class="ride ride--flip">
+      <div class="ride-body">
+        <p class="ride-no">No. 02</p>
+        <h3>The Waltzer</h3>
+        <p>Three arms, twelve cars, one sopranist on the speakers. The lads in the booth will spin you flat out if you ask nicely &mdash; or if you don&rsquo;t. The paint on the cars is touched up every Monday, by hand, in whatever town we&rsquo;re in.</p>
+        <p class="ride-meta">3 tokens &middot; hold tight, and mean it</p>
+      </div>
+      <div class="ride-art" aria-hidden="true">
+        <svg viewBox="0 0 220 150" width="220" focusable="false">
+          <circle cx="110" cy="75" r="62" fill="none" stroke="#26201a" stroke-width="3" stroke-dasharray="7 8"/>
+          <line x1="110" y1="75" x2="110" y2="20" stroke="#26201a" stroke-width="4"/>
+          <line x1="110" y1="75" x2="158" y2="103" stroke="#26201a" stroke-width="4"/>
+          <line x1="110" y1="75" x2="62" y2="103" stroke="#26201a" stroke-width="4"/>
+          <circle cx="110" cy="20" r="15" fill="#175e57" stroke="#26201a" stroke-width="3"/>
+          <circle cx="158" cy="103" r="15" fill="#d9a326" stroke="#26201a" stroke-width="3"/>
+          <circle cx="62" cy="103" r="15" fill="#6d3452" stroke="#26201a" stroke-width="3"/>
+          <circle cx="110" cy="75" r="17" fill="#b02a1f" stroke="#26201a" stroke-width="3"/>
+          <circle cx="110" cy="75" r="5" fill="#26201a"/>
+          <path d="M36 52 a56 56 0 0 1 34 -26 M184 98 a56 56 0 0 1 -30 27" fill="none" stroke="#b02a1f" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M66 22 l6 -3 -1 7 z M156 128 l-7 2 3 -7 z" fill="#b02a1f"/>
+        </svg>
+      </div>
+    </article>
+
+    <article class="ride">
+      <div class="ride-body">
+        <p class="ride-no">No. 03</p>
+        <h3>The Helter-Skelter</h3>
+        <p>A hundred feet of painted timber and a spiral you can hear laughing from the back of the queue. The mat is free; the scream is optional. Built in 1958, repainted every spring &mdash; red and cream, the way it&rsquo;s always been.</p>
+        <p class="ride-meta">2 tokens &middot; mind your elbows on the way down</p>
+      </div>
+      <div class="ride-art" aria-hidden="true">
+        <svg viewBox="0 0 220 150" width="220" focusable="false">
+          <defs><clipPath id="hsclip"><path d="M96 16 L124 16 L152 132 L68 132 Z"/></clipPath></defs>
+          <path d="M96 16 L124 16 L152 132 L68 132 Z" fill="#f6eed9" stroke="none"/>
+          <g clip-path="url(#hsclip)" stroke-width="8" fill="none">
+            <path d="M92 30 Q110 36 128 30" stroke="#b02a1f"/>
+            <path d="M88 52 Q110 58 132 52" stroke="#175e57"/>
+            <path d="M84 74 Q110 80 136 74" stroke="#b02a1f"/>
+            <path d="M80 96 Q110 102 140 96" stroke="#175e57"/>
+            <path d="M75 118 Q110 124 145 118" stroke="#b02a1f"/>
+          </g>
+          <path d="M96 16 L124 16 L152 132 L68 132 Z" fill="none" stroke="#26201a" stroke-width="3.5"/>
+          <line x1="110" y1="16" x2="110" y2="2" stroke="#26201a" stroke-width="3"/>
+          <path d="M110 3 L128 7 110 12 Z" fill="#b02a1f" stroke="#26201a" stroke-width="2"/>
+          <rect x="101" y="112" width="18" height="20" fill="#26201a"/>
+          <line x1="40" y1="132" x2="180" y2="132" stroke="#26201a" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </article>
+
+    <div class="more-rides">
+      <h3>&hellip;and twenty-seven more</h3>
+      <ul>
+        <li>The Gallopers</li>
+        <li>The Big Wheel</li>
+        <li>Ghost Train</li>
+        <li>The Twister</li>
+        <li>Chairoplanes</li>
+        <li>Cup &amp; Saucers</li>
+        <li>The Paratrooper</li>
+        <li>Frog Hopper</li>
+        <li>The Cake Walk</li>
+        <li>The Whirlwind</li>
+        <li>The Snowstorm</li>
+        <li>The Comets</li>
+        <li>The Dive Bomber</li>
+        <li>The Sizzler</li>
+        <li>The Tots&rsquo; Gallopers</li>
+        <li>The Swingboats</li>
+        <li>Hook-a-Duck</li>
+        <li>The Coconut Shy</li>
+        <li>Roll-a-Penny</li>
+        <li>Darts &amp; Cuddlies</li>
+        <li>The Hall of Laughs</li>
+        <li>The Pony Paddock</li>
+        <li>Bungee Trampolines</li>
+        <li>The Kiddie Wheel</li>
+        <li>The Skylarks</li>
+        <li>The Grabbers</li>
+        <li>Welly Wanging</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ————— Tokens & Grub ————— -->
+  <section id="tokens" class="band-dark" aria-labelledby="tokens-title">
+    <div class="container">
+      <p class="kicker">Tokens &amp; Grub</p>
+      <h2 id="tokens-title">One token, <span class="hl">one turn.</span> &pound;1.50, honest.</h2>
+      <div class="tokens-grid">
+        <div>
+          <div class="token-row">
+            <button type="button" class="token" id="token-btn" aria-pressed="false" aria-label="A Halloran's fairground token worth one turn, one pound fifty. Press to flip it over.">
+              <span class="token-inner">
+                <span class="token-face">
+                  <span class="token-value">&pound;1.50</span>
+                  <span class="token-label">One token</span>
+                </span>
+                <span class="token-face token-back">
+                  <p>Halloran&rsquo;s<br>Travelling Fair<br>&mdash;<br>Good for<br>one turn<br>&mdash;<br>Est. 1952</p>
+                </span>
+              </span>
+            </button>
+            <p><em>(Give the token a tap &mdash; it flips, like the ones in your pocket.)</em></p>
+          </div>
+          <ul class="token-facts">
+            <li>Tokens are &pound;1.50 each, from the booth by the main gate. Cash or card, no booking, no app, no queue tricks.</li>
+            <li>Big rides take 2&ndash;3 tokens; the little ones take 1. Rides never take coins direct &mdash; tokens only.</li>
+            <li>Entry to the fairground is free. You only pay for tokens, grub, and the odd goldfish you didn&rsquo;t mean to win.</li>
+            <li>Keep hold of your last token &mdash; it&rsquo;s a lucky one. That&rsquo;s what Grandad Halloran said, anyway.</li>
+          </ul>
+        </div>
+        <div class="grub-board">
+          <h3>The Grub Wagon</h3>
+          <dl style="margin:0">
+            <div class="menu-row"><dt>Candy floss, spun while you wait</dt><span class="dots" aria-hidden="true"></span><dd>&pound;2.50</dd></div>
+            <div class="menu-row"><dt>Toffee apple, sharp &amp; crackly</dt><span class="dots" aria-hidden="true"></span><dd>&pound;2.00</dd></div>
+            <div class="menu-row"><dt>Chip butty, vinegar included</dt><span class="dots" aria-hidden="true"></span><dd>&pound;3.50</dd></div>
+            <div class="menu-row"><dt>Hot chocolate, extra marshmallow</dt><span class="dots" aria-hidden="true"></span><dd>&pound;2.00</dd></div>
+          </dl>
+          <p class="menu-note">Allergies or dietary needs? Ask at the wagon &mdash; the fryer knows what&rsquo;s in everything, and she&rsquo;ll tell you straight.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ————— Paint shop ————— -->
+  <section id="paint" class="band-paper2" aria-labelledby="paint-title">
+    <div class="container">
+      <div class="paint-grid">
+        <div>
+          <p class="kicker">The Paint Shop</p>
+          <h2 id="paint-title">Every sign, <span class="hl">painted by hand.</span></h2>
+          <p>No vinyl. No print shops. Since 1952 the fair&rsquo;s signs have been lettered in the yard at Nethermills &mdash; letters built with a rigger, shaded with a badger-hair, varnished against the rain. The gold goes on last, and it goes on slowly.</p>
+          <p>There are three of us painting now, and between us we&rsquo;ve worn out more brushes than we can count. If a sign on the fair looks slightly wonky, that isn&rsquo;t a flaw. That&rsquo;s a Tuesday.</p>
+          <blockquote>
+            <p>A fair with printed signs is just a car park with lights.</p>
+            <footer>&mdash; Maire Halloran, signwriter, third generation</footer>
+          </blockquote>
+        </div>
+        <div class="sign-stack" aria-hidden="true">
+          <svg viewBox="0 0 210 90" width="210" focusable="false">
+            <g transform="rotate(-3 105 45)">
+              <rect x="15" y="14" width="180" height="62" fill="#b02a1f" stroke="#26201a" stroke-width="3.5"/>
+              <rect x="24" y="23" width="162" height="44" fill="none" stroke="#f6eed9" stroke-width="1.5" stroke-dasharray="5 5"/>
+              <text x="105" y="53" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="22" fill="#f6eed9">HOLD TIGHT!</text>
+              <circle cx="23" cy="22" r="2.5" fill="#26201a"/><circle cx="187" cy="22" r="2.5" fill="#26201a"/>
+              <circle cx="23" cy="68" r="2.5" fill="#26201a"/><circle cx="187" cy="68" r="2.5" fill="#26201a"/>
+            </g>
+          </svg>
+          <svg viewBox="0 0 210 90" width="210" focusable="false">
+            <g transform="rotate(2 105 45)">
+              <rect x="15" y="14" width="180" height="62" fill="#175e57" stroke="#26201a" stroke-width="3.5"/>
+              <rect x="24" y="23" width="162" height="44" fill="none" stroke="#f6eed9" stroke-width="1.5" stroke-dasharray="5 5"/>
+              <text x="105" y="53" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="17" fill="#f6eed9">GENTLE ON THE BENDS</text>
+              <circle cx="23" cy="22" r="2.5" fill="#26201a"/><circle cx="187" cy="22" r="2.5" fill="#26201a"/>
+              <circle cx="23" cy="68" r="2.5" fill="#26201a"/><circle cx="187" cy="68" r="2.5" fill="#26201a"/>
+            </g>
+          </svg>
+          <svg viewBox="0 0 210 90" width="210" focusable="false">
+            <g transform="rotate(-1.5 105 45)">
+              <rect x="15" y="14" width="180" height="62" fill="#d9a326" stroke="#26201a" stroke-width="3.5"/>
+              <rect x="24" y="23" width="162" height="44" fill="none" stroke="#26201a" stroke-width="1.5" stroke-dasharray="5 5"/>
+              <text x="105" y="53" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="19" fill="#26201a">TOFFEE APPLES &middot; &pound;2</text>
+              <circle cx="23" cy="22" r="2.5" fill="#26201a"/><circle cx="187" cy="22" r="2.5" fill="#26201a"/>
+              <circle cx="23" cy="68" r="2.5" fill="#26201a"/><circle cx="187" cy="68" r="2.5" fill="#26201a"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ————— Tour ————— -->
+  <section id="tour" class="container" aria-labelledby="tour-title">
+    <p class="kicker">April to October</p>
+    <h2 id="tour-title">A different town <span class="hl">every week.</span></h2>
+    <p id="tour-status">Working out where the wagons are&hellip;</p>
+    <noscript>
+      <p>We post the full route at the start of each season. Ring the office on <a href="tel:+441632960417">01632&nbsp;960&nbsp;417</a> and we&rsquo;ll tell you exactly where we are this week.</p>
+    </noscript>
+    <div class="tour-wrap" id="tour-wrap" hidden>
+      <table>
+        <caption class="visually-hidden">Halloran&rsquo;s Travelling Fair tour schedule: week, town and where we pitch, April to October</caption>
+        <thead>
+          <tr><th scope="col">Week</th><th scope="col">Town</th><th scope="col">Where we pitch</th></tr>
+        </thead>
+        <tbody id="tour-body"></tbody>
+      </table>
+    </div>
+    <p class="tour-note">Gates open Wednesday to Sunday in every town. Off the road November to March &mdash; the rides sleep in the winter yard at Nethermills and get taken apart, greased and painted. Want the fair to come to <em>your</em> town? Fairs, festivals and private bookings &mdash; <a href="#contact">send us a message</a>.</p>
+  </section>
+
+  <!-- ————— Contact ————— -->
+  <section id="contact" class="container" aria-labelledby="contact-title">
+    <p class="kicker">Say Hello</p>
+    <h2 id="contact-title">Send us <span class="hl">a message.</span></h2>
+    <div class="contact-grid">
+      <div class="info-card plate">
+        <ul>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#26201a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3.5h3l1.5 4.5-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4.5 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></svg>
+            <span><a href="tel:+441632960417">01632 960 417</a><br><small>Office hours 9 am &ndash; 6 pm, seven days in season</small></span>
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#26201a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <span><a href="mailto:hello@halloransfair.co.uk">hello@halloransfair.co.uk</a><br><small>We answer everything, eventually &mdash; usually within a day</small></span>
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#26201a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>Winter yard: Mill Lane, Nethermills<br><small>In season, look for the lights &mdash; check the <a href="#tour">tour dates</a></small></span>
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#26201a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+            <span>Wednesday to Sunday, April to October<br><small>Wed&ndash;Fri 5 pm&ndash;10 pm &middot; Sat &amp; Sun 1 pm&ndash;10 pm (11 pm Saturdays)</small></span>
+          </li>
+        </ul>
+        <div class="hours">
+          <p><strong>Free entry</strong> &mdash; you only pay for tokens, at &pound;1.50 each.</p>
+          <p>Lost something on the Waltzer? It&rsquo;s almost certainly in the wagon. Describe it below and we&rsquo;ll have a rummage.</p>
+        </div>
+      </div>
+
+      <form id="contact-form" class="form-card plate" action="mailto:hello@halloransfair.co.uk" method="post" enctype="text/plain" novalidate>
+        <p id="draft-note" class="draft-note" hidden>We kept a draft of your last message &mdash; it&rsquo;s still here.</p>
+        <div class="field">
+          <label for="f-name">Your name <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="e-name">
+          <p class="field-error" id="e-name" hidden>Tell us your name &mdash; even just a first name.</p>
+        </div>
+        <div class="field">
+          <label for="f-email">Your email <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="e-email">
+          <p class="field-error" id="e-email" hidden>That email doesn&rsquo;t look quite right &mdash; check it for typos.</p>
+        </div>
+        <div class="field">
+          <label for="f-phone">Phone <em>(optional)</em></label>
+          <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" aria-describedby="e-phone">
+          <p class="field-error" id="e-phone" hidden>That number looks a bit odd &mdash; mind checking it?</p>
+        </div>
+        <div class="field">
+          <label for="f-reason">What&rsquo;s this about? <em>(optional)</em></label>
+          <select id="f-reason" name="reason">
+            <option value="Just saying hello">Just saying hello</option>
+            <option value="Booking the fair">Booking the fair</option>
+            <option value="Lost property">Lost property</option>
+            <option value="Tokens and prices">Tokens &amp; prices</option>
+            <option value="Something else">Something else</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-message">Your message <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="f-message" name="message" rows="6" required maxlength="2000" aria-describedby="e-message msg-hint"></textarea>
+          <p class="field-hint" id="msg-hint">Up to 2,000 characters.</p>
+          <p class="char-count" id="msg-count" aria-hidden="true">0 / 2000</p>
+          <p class="field-error" id="e-message" hidden>Say a little more &mdash; we need at least a sentence.</p>
+        </div>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        <button type="submit" class="btn">Send the message</button>
+      </form>
+
+      <div id="form-done" class="form-done plate" hidden tabindex="-1">
+        <h3>Message ready to send</h3>
+        <p>Your mail app should have opened with everything filled in. If it didn&rsquo;t &mdash; some phones don&rsquo;t have one set up &mdash; copy your message below and send it to <a href="mailto:hello@halloransfair.co.uk">hello@halloransfair.co.uk</a>, or ring the office on <a href="tel:+441632960417">01632 960 417</a>.</p>
+        <pre id="done-copy" class="copy-pre"></pre>
+        <div class="done-actions">
+          <button type="button" class="btn btn-ghost" id="copy-btn">Copy the message</button>
+          <span id="copy-note" role="status" aria-live="polite"></span>
+        </div>
+        <button type="button" class="btn" id="again-btn">Send another message</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p class="footer-big">See you at the fair.</p>
+    <p>Halloran&rsquo;s Travelling Fair &middot; Est. 1952 &middot; Winter yard: Mill Lane, Nethermills<br>
+    <a href="tel:+441632960417">01632 960 417</a> &middot; <a href="mailto:hello@halloransfair.co.uk">hello@halloransfair.co.uk</a></p>
+    <p class="footer-small">Rides inspected every morning. Signs painted every Monday. Dogs welcome at the fence &mdash; not on the rides. &copy; <span id="yr">1952&ndash;</span> Halloran&rsquo;s Travelling Fair.</p>
+    <a class="to-top" href="#top">Back to the top</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ————— Footer year ————— */
+  try {
+    document.getElementById("yr").textContent = "1952\u2013" + new Date().getFullYear();
+  } catch (e) {}
+
+  /* ————— Bulb strip (decorative) ————— */
+  function buildBulbs() {
+    var svg = document.getElementById("bulb-svg");
+    if (!svg) return;
+    var w = Math.max(320, svg.parentElement.clientWidth || 320);
+    svg.setAttribute("viewBox", "0 0 " + w + " 24");
+    svg.setAttribute("preserveAspectRatio", "none");
+    var gap = 30, count = Math.ceil(w / gap) + 1, html = "";
+    for (var i = 0; i < count; i++) {
+      var cls = i % 2 === 0 ? "b1" : "b2";
+      html += '<circle class="bulb ' + cls + '" cx="' + (i * gap + 15) + '" cy="12" r="6"/>';
+    }
+    svg.innerHTML = html;
+  }
+  try { buildBulbs(); } catch (e) {}
+  var bulbT;
+  window.addEventListener("resize", function () {
+    clearTimeout(bulbT);
+    bulbT = setTimeout(buildBulbs, 200);
+  });
+
+  /* ————— Tour schedule ————— */
+  var TOWNS = [
+    ["Alderbury", "the Water Meadow"],
+    ["Nethermills", "Showfield, off Mill Lane"],
+    ["Bishop's Wold", "the Common"],
+    ["Fenwick Green", "Recreation Ground"],
+    ["Coleford Magna", "Tanners Field"],
+    ["Ostler's Cross", "the Fair Green"],
+    ["Marlow Bank", "Riverside Meadow"],
+    ["Pickworth", "Top Field"],
+    ["Thacker's Bridge", "Canal Field"],
+    ["Gorse Hollow", "Cricket Field"],
+    ["Wrenbury Heath", "Green Lane Field"],
+    ["Applegarth", "Hall Orchard"],
+    ["Dunmere", "Mill Pond Meadow"],
+    ["Harthill Fenn", "Sports Ground"],
+    ["Coppervale", "Market Square"],
+    ["Twin Bridges", "Island Field"],
+    ["Kettlesby", "Hall Park"],
+    ["Bramblewick", "Cliff Top Field"],
+    ["Pickerel Ford", "Riverside Field"],
+    ["Silverthorpe", "Mill Race Meadow"],
+    ["Loomington", "Weavers Field"],
+    ["Grimblethorpe", "Deer Park"],
+    ["Candlesby", "Church Field"],
+    ["Mossdyke", "Bank Field"],
+    ["Winterlow Green", "the Green"],
+    ["Yarrowfield", "Showground"],
+    ["Nettle Bottom", "Commons Field"],
+    ["Pitchcombe", "Quarry Field"],
+    ["Elverton", "Ferry Meadow"],
+    ["Barleymow Green", "Village Green"]
+  ];
+  var MI = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function firstWednesday(year) {
+    var d = new Date(year, 3, 1);
+    while (d.getDay() !== 3) d.setDate(d.getDate() + 1);
+    return d;
+  }
+  function buildSeason(year) {
+    var offset = (year - 1952) % TOWNS.length;
+    var d = firstWednesday(year), weeks = [], i = 0;
+    while (d.getMonth() <= 9) {
+      var end = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 4); // Sunday
+      var t = TOWNS[(i + offset) % TOWNS.length];
+      weeks.push({ start: new Date(d), end: end, town: t[0], venue: t[1] });
+      d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 7);
+      i++;
+    }
+    return weeks;
+  }
+  function fd(d) { return d.getDate() + " " + MI[d.getMonth()]; }
+  function weekLabel(w) { return "Wed " + fd(w.start) + " \u2013 Sun " + fd(w.end); }
+
+  try {
+    var now = new Date(); now.setHours(0, 0, 0, 0);
+    var year = now.getFullYear();
+    var season = buildSeason(year);
+
+    var kEl = document.getElementById("sign-kicker"),
+        tEl = document.getElementById("sign-town"),
+        mEl = document.getElementById("sign-meta"),
+        statusEl = document.getElementById("tour-status");
+
+    var current = -1, gap = -1, past = -1;
+    for (var i = 0; i < season.length; i++) {
+      if (now >= season[i].start && now <= season[i].end) { current = i; break; }
+      if (i < season.length - 1 && now > season[i].end && now < season[i + 1].start) { gap = i; break; }
+    }
+    if (current === -1 && gap === -1 && now > season[season.length - 1].end) past = 1;
+
+    if (current > -1) {
+      var w = season[current];
+      kEl.textContent = "This week";
+      tEl.textContent = w.town;
+      mEl.textContent = weekLabel(w) + " \u00B7 " + w.venue;
+      var nextTxt = current < season.length - 1
+        ? "then the wagons roll on to " + season[current + 1].town + "."
+        : "then that\u2019s a wrap for " + year + ".";
+      statusEl.textContent = "You\u2019ll find us in " + w.town + " until Sunday night \u2014 " + nextTxt;
+    } else if (gap > -1) {
+      var nx = season[gap + 1];
+      kEl.textContent = "Moving day";
+      tEl.textContent = nx.town;
+      mEl.textContent = "Reopens Wed " + fd(nx.start) + " \u00B7 " + nx.venue;
+      statusEl.textContent = "The wagons are rolling \u2014 we reopen Wednesday in " + nx.town + ", " + nx.venue + ".";
+    } else if (past === 1) {
+      var ns = buildSeason(year + 1)[0];
+      kEl.textContent = "Next season";
+      tEl.textContent = ns.town;
+      mEl.textContent = "Opens Wed " + fd(ns.start) + " " + (year + 1) + " \u00B7 " + ns.venue;
+      statusEl.textContent = "That\u2019s a wrap for " + year + " \u2014 " + season.length + " towns, and thank you all. The " + (year + 1) + " season opens Wednesday " + fd(ns.start) + " " + (year + 1) + " in " + ns.town + ".";
+    } else {
+      var fs = season[0];
+      kEl.textContent = "Season opens";
+      tEl.textContent = fs.town;
+      mEl.textContent = "Wed " + fd(fs.start) + " " + year + " \u00B7 " + fs.venue;
+      statusEl.textContent = "The " + year + " season opens Wednesday " + fd(fs.start) + " in " + fs.town + ", " + fs.venue + " \u2014 " + season.length + " weeks, " + season.length + " towns.";
+    }
+
+    // Table
+    var wrap = document.getElementById("tour-wrap"),
+        body = document.getElementById("tour-body");
+    if (wrap && body) {
+      var frag = document.createDocumentFragment();
+      season.forEach(function (wk, idx) {
+        var tr = document.createElement("tr");
+        var isNow = idx === current;
+        if (isNow) tr.className = "now";
+        var td1 = document.createElement("td");
+        td1.textContent = weekLabel(wk);
+        if (isNow) {
+          var tag = document.createElement("span");
+          tag.className = "tag";
+          tag.textContent = "This week";
+          td1.appendChild(document.createTextNode(" "));
+          td1.appendChild(tag);
+        }
+        var td2 = document.createElement("td");
+        td2.textContent = wk.town;
+        var td3 = document.createElement("td");
+        td3.textContent = wk.venue;
+        tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
+        frag.appendChild(tr);
+      });
+      body.appendChild(frag);
+      wrap.hidden = false;
+    }
+  } catch (e) {}
+
+  /* ————— Token flip ————— */
+  try {
+    var token = document.getElementById("token-btn");
+    if (token) {
+      token.addEventListener("click", function () {
+        var flipped = token.classList.toggle("flipped");
+        token.setAttribute("aria-pressed", flipped ? "true" : "false");
+      });
+    }
+  } catch (e) {}
+
+  /* ————— Dodgem game ————— */
+  try {
+    var svg = document.getElementById("dodgems");
+    if (svg) (function () {
+      var NS = "http://www.w3.org/2000/svg";
+      var carsG = svg.querySelector("#cars-g"),
+          burstsG = svg.querySelector("#bursts-g"),
+          countEl = document.getElementById("bump-count");
+      var WORDS = ["CLACK!", "BUMP!", "OI!", "DING!", "HA!"];
+      var bumps = 0, lastBump = 0;
+      var W = 560, H = 400, HW = 40, HH = 28;
+
+      function makeCar(color, x, y, isPlayer) {
+        var g = document.createElementNS(NS, "g");
+        var marker = isPlayer
+          ? '<circle r="40" fill="none" stroke="#f6eed9" stroke-width="2" stroke-dasharray="6 7" opacity="0.55"/>'
+          : "";
+        g.innerHTML = marker +
+          '<rect x="-33" y="-21" width="66" height="42" rx="21" fill="#cfc6b2" stroke="#26201a" stroke-width="2.5"/>' +
+          '<rect x="-26" y="-15" width="52" height="30" rx="13" fill="' + color + '" stroke="#26201a" stroke-width="2"/>' +
+          '<rect x="-10" y="-9" width="20" height="18" rx="6" fill="#26201a" opacity="0.2"/>' +
+          '<circle r="6" fill="#26201a"/>' +
+          '<path d="M6 -7 L17 0 L6 7" fill="none" stroke="#26201a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+        carsG.appendChild(g);
+        return { x: x, y: y, vx: 0, vy: 0, g: g };
+      }
+
+      var player = makeCar("#b02a1f", 280, 330, true);
+      var others = [
+        makeCar("#175e57", 120, 120, false),
+        makeCar("#6d3452", 440, 120, false),
+        makeCar("#f1e4c2", 120, 280, false),
+        makeCar("#d9a326", 440, 280, false)
+      ];
+      var cars = [player].concat(others);
+      var cruiser = others[3];
+
+      var raf = 0, dragging = false, tx = 280, ty = 330;
+      var keys = {};
+      var cruise = { mode: "rest" };
+
+      function clamp(v, max) {
+        var m = Math.sqrt(v.x * v.x + v.y * v.y);
+        if (m > max) { v.x = v.x / m * max; v.y = v.y / m * max; }
+      }
+      function toSvg(e) {
+        try {
+          var pt = svg.createSVGPoint();
+          pt.x = e.clientX; pt.y = e.clientY;
+          var ctm = svg.getScreenCTM();
+          if (!ctm) return null;
+          return pt.matrixTransform(ctm.inverse());
+        } catch (err) { return null; }
+      }
+      function burst(x, y, speed) {
+        var now = Date.now();
+        if (now - lastBump < 260 || !burstsG) return;
+        lastBump = now;
+        bumps++;
+        if (countEl) countEl.textContent = bumps;
+        var g = document.createElementNS(NS, "g");
+        g.setAttribute("transform", "translate(" + x + " " + y + ")");
+        var word = WORDS[Math.floor(Math.random() * WORDS.length)];
+        g.innerHTML = '<g class="burst-in"><circle r="24" fill="#d9a326" stroke="#26201a" stroke-width="2.5"/>' +
+          '<text text-anchor="middle" dy="4" class="burst-txt">' + word + '</text></g>';
+        burstsG.appendChild(g);
+        setTimeout(function () { g.remove(); }, 700);
+      }
+      function step() {
+        // Player control
+        var v = { x: player.vx, y: player.vy };
+        if (dragging) {
+          v.x = (tx - player.x) * 0.22;
+          v.y = (ty - player.y) * 0.22;
+          clamp(v, 15);
+        } else {
+          var ax = 0, ay = 0;
+          if (keys.ArrowLeft) ax -= 1;
+          if (keys.ArrowRight) ax += 1;
+          if (keys.ArrowUp) ay -= 1;
+          if (keys.ArrowDown) ay += 1;
+          if (ax || ay) {
+            v.x += ax * 0.9; v.y += ay * 0.9;
+            clamp(v, 7);
+          } else {
+            v.x *= 0.9; v.y *= 0.9;
+          }
+        }
+        player.vx = v.x; player.vy = v.y;
+
+        // Others
+        others.forEach(function (c) {
+          c.vx *= 0.93; c.vy *= 0.93;
+        });
+        // One car slowly cruising (skipped with reduced motion)
+        if (!reduceMotion) {
+          if (cruise.mode === "go" && cruise.tx != null) {
+            var cv = { x: (cruise.tx - cruiser.x) * 0.012, y: (cruise.ty - cruiser.y) * 0.012 };
+            clamp(cv, 1.6);
+            cruiser.vx += cv.x; cruiser.vy += cv.y;
+          }
+        }
+        // Integrate + walls
+        cars.forEach(function (c) {
+          c.x += c.vx; c.y += c.vy;
+          var xmin = HW + 10, xmax = W - HW - 10, ymin = HH + 10, ymax = H - HH - 10;
+          if (c.x < xmin) { c.x = xmin; c.vx = Math.abs(c.vx) * 0.5; }
+          if (c.x > xmax) { c.x = xmax; c.vx = -Math.abs(c.vx) * 0.5; }
+          if (c.y < ymin) { c.y = ymin; c.vy = Math.abs(c.vy) * 0.5; }
+          if (c.y > ymax) { c.y = ymax; c.vy = -Math.abs(c.vy) * 0.5; }
+        });
+        // Collisions
+        for (var i = 0; i < cars.length; i++) {
+          for (var j = i + 1; j < cars.length; j++) {
+            var a = cars[i], b = cars[j];
+            var dx = a.x - b.x, dy = (a.y - b.y) * 1.3;
+            var d = Math.sqrt(dx * dx + dy * dy);
+            var minD = 56;
+            if (d < minD && d > 0.001) {
+              var nLen = Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y)) || 0.001;
+              var nx = (a.x - b.x) / nLen, ny = (a.y - b.y) / nLen;
+              var ov = (minD - d) / 2;
+              a.x += nx * ov; a.y += ny * ov;
+              b.x -= nx * ov; b.y -= ny * ov;
+              var rv = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
+              if (rv < 0) {
+                var jimp = rv * 0.92;
+                a.vx -= nx * jimp; a.vy -= ny * jimp;
+                b.vx += nx * jimp; b.vy += ny * jimp;
+                if (Math.abs(jimp) > 3.1) burst((a.x + b.x) / 2, (a.y + b.y) / 2);
+              }
+            }
+          }
+        }
+      }
+      function render() {
+        cars.forEach(function (c) {
+          c.setAttribute ? null : null;
+          c.g.setAttribute("transform", "translate(" + c.x.toFixed(1) + " " + c.y.toFixed(1) + ")");
+        });
+      }
+      function active() {
+        if (dragging) return true;
+        for (var k in keys) { if (keys[k]) return true; }
+        if (cruise.mode === "go") return true;
+        return cars.some(function (c) { return Math.abs(c.vx) > 0.05 || Math.abs(c.vy) > 0.05; });
+      }
+      function ensureLoop() { if (!raf) raf = requestAnimationFrame(frame); }
+      function frame() {
+        raf = 0;
+        step(); render();
+        if (active()) ensureLoop();
+      }
+      // Cruise scheduling (ambient life, stopped under reduced motion)
+      function scheduleCruise() {
+        if (reduceMotion) return;
+        cruise.mode = "rest";
+        setTimeout(function () {
+          cruise.tx = 90 + Math.random() * (W - 180);
+          cruise.ty = 70 + Math.random() * (H - 140);
+          cruise.mode = "go";
+          ensureLoop();
+          setTimeout(scheduleCruise, 2200 + Math.random() * 2500);
+        }, 2500 + Math.random() * 4500);
+      }
+      scheduleCruise();
+      ensureLoop();
+
+      // Pointer
+      svg.addEventListener("pointerdown", function (e) {
+        var p = toSvg(e);
+        if (!p) return;
+        e.preventDefault();
+        try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+        dragging = true;
+        tx = p.x; ty = p.y;
+        svg.classList.add("dragging");
+        svg.focus();
+        ensureLoop();
+      });
+      svg.addEventListener("pointermove", function (e) {
+        if (!dragging) return;
+        var p = toSvg(e);
+        if (!p) return;
+        tx = p.x; ty = p.y;
+      });
+      function endDrag() { dragging = false; svg.classList.remove("dragging"); }
+      svg.addEventListener("pointerup", endDrag);
+      svg.addEventListener("pointercancel", endDrag);
+      svg.addEventListener("lostpointercapture", endDrag);
+
+      // Keyboard
+      svg.addEventListener("keydown", function (e) {
+        if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].indexOf(e.key) > -1) {
+          e.preventDefault();
+          keys[e.key] = true;
+          ensureLoop();
+        }
+      });
+      svg.addEventListener("keyup", function (e) { keys[e.key] = false; });
+      svg.addEventListener("blur", function () { keys = {}; endDrag(); });
+    })();
+  } catch (e) {}
+
+  /* ————— Contact form ————— */
+  try {
+    var form = document.getElementById("contact-form");
+    if (form) (function () {
+      var fields = {
+        name: document.getElementById("f-name"),
+        email: document.getElementById("f-email"),
+        phone: document.getElementById("f-phone"),
+        reason: document.getElementById("f-reason"),
+        message: document.getElementById("f-message")
+      };
+      var errors = {
+        name: document.getElementById("e-name"),
+        email: document.getElementById("e-email"),
+        phone: document.getElementById("e-phone"),
+        message: document.getElementById("e-message")
+      };
+      var status = document.getElementById("form-status"),
+          countEl = document.getElementById("msg-count"),
+          done = document.getElementById("form-done"),
+          doneCopy = document.getElementById("done-copy"),
+          copyBtn = document.getElementById("copy-btn"),
+          copyNote = document.getElementById("copy-note"),
+          againBtn = document.getElementById("again-btn"),
+          draftNote = document.getElementById("draft-note"),
+          submitBtn = form.querySelector('button[type="submit"]');
+
+      // Draft persistence (fails silently in private mode / old browsers)
+      var DRAFT = "hallorans-draft";
+      function readDraft() {
+        try { return JSON.parse(localStorage.getItem(DRAFT) || "null"); } catch (e) { return null; }
+      }
+      function writeDraft() {
+        try {
+          localStorage.setItem(DRAFT, JSON.stringify({
+            name: fields.name.value, email: fields.email.value,
+            phone: fields.phone.value, reason: fields.reason.value,
+            message: fields.message.value
+          }));
+        } catch (e) {}
+      }
+      function clearDraft() {
+        try { localStorage.removeItem(DRAFT); } catch (e) {}
+      }
+      var saved = readDraft();
+      if (saved && (saved.message || saved.name || saved.email)) {
+        if (typeof saved.name === "string") fields.name.value = saved.name;
+        if (typeof saved.email === "string") fields.email.value = saved.email;
+        if (typeof saved.phone === "string") fields.phone.value = saved.phone;
+        if (typeof saved.message === "string") fields.message.value = saved.message;
+        if (draftNote) draftNote.hidden = false;
+      }
+      var draftT;
+      form.addEventListener("input", function () {
+        clearTimeout(draftT);
+        draftT = setTimeout(writeDraft, 400);
+      });
+
+      // Character counter
+      function updateCount() {
+        if (countEl) countEl.textContent = fields.message.value.length + " / 2000";
+      }
+      fields.message.addEventListener("input", updateCount);
+      updateCount();
+
+      function setError(key, on) {
+        if (errors[key]) errors[key].hidden = !on;
+        var f = key === "reason" ? null : fields[key];
+        if (f) f.setAttribute("aria-invalid", on ? "true" : "false");
+      }
+      function clearErrors() {
+        ["name", "email", "phone", "message"].forEach(function (k) { setError(k, false); });
+        status.textContent = "";
+        status.classList.remove("ok");
+      }
+      var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      var PHONE_RE = /^[0-9+()\s-]{7,20}$/;
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        clearErrors();
+        var bad = [];
+        if (!fields.name.value.trim()) { setError("name", true); bad.push(fields.name); }
+        var email = fields.email.value.trim();
+        if (!email) { setError("email", true); bad.push(fields.email); }
+        else if (!EMAIL_RE.test(email)) { setError("email", true); bad.push(fields.email); }
+        var phone = fields.phone.value.trim();
+        if (phone && !PHONE_RE.test(phone)) { setError("phone", true); bad.push(fields.phone); }
+        if (fields.message.value.trim().length < 10) { setError("message", true); bad.push(fields.message); }
+
+        if (bad.length) {
+          status.textContent = "Nearly there \u2014 please fix the " + (bad.length === 1 ? "problem" : bad.length + " problems") + " marked below.";
+          bad[0].focus();
+          return;
+        }
+
+        // Compose the message
+        var lines = [
+          "Name: " + fields.name.value.trim(),
+          "Email: " + email
+        ];
+        if (phone) lines.push("Phone: " + phone);
+        lines.push("Regarding: " + fields.reason.value, "", fields.message.value.trim(), "", "--", "Sent from the Halloran's Travelling Fair website");
+        var body = lines.join("\r\n");
+        var subject = "Halloran's Fair - " + fields.reason.value;
+        var url = "mailto:hello@halloransfair.co.uk?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        try {
+          var a = document.createElement("a");
+          a.href = url;
+          a.style.display = "none";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        } catch (err) {}
+
+        if (doneCopy) doneCopy.textContent = body;
+        clearDraft();
+        if (draftNote) draftNote.hidden = true;
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+      });
+
+      // Copy button with clipboard fallback
+      if (copyBtn) copyBtn.addEventListener("click", function () {
+        var text = doneCopy ? doneCopy.textContent : "";
+        function ok() { copyNote.textContent = "Copied - paste it anywhere."; }
+        function fail() {
+          try {
+            var range = document.createRange();
+            range.selectNodeContents(doneCopy);
+            var sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+            var worked = document.execCommand("copy");
+            copyNote.textContent = worked ? "Copied - paste it anywhere." : "Couldn\u2019t copy automatically - the text is selected, so copy it manually.";
+          } catch (err) {
+            copyNote.textContent = "Couldn\u2019t copy automatically - please select the text and copy it manually.";
+          }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(ok, fail);
+        } else fail();
+      });
+
+      if (againBtn) againBtn.addEventListener("click", function () {
+        form.reset();
+        updateCount();
+        clearErrors();
+        copyNote.textContent = "";
+        done.hidden = true;
+        form.hidden = false;
+        fields.name.focus();
+      });
+    })();
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

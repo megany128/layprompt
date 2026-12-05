@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="description" content="Gutpunch hot sauce – small batch, five heat levels, Carolina Reaper at 1.2M Scoville. $9 per bottle. Monthly wing challenge.">
+  <title>Gutpunch · small batch hot sauce</title>
+  <style>
+    /* ---------- RESET / BASE ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-dark: #0b0a0a;
+      --bg-panel: #1a1310;
+      --border-fiery: #b44a1c;
+      --accent-flame: #e65c1e;
+      --accent-glow: #ff7b2b;
+      --text-light: #f2e8df;
+      --text-muted: #bfae9f;
+      --card-bg: #221a16;
+      --focus-ring: 0 0 0 3px rgba(255, 123, 43, 0.7);
+      --radius: 10px;
+      --shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+    }
+
+    body {
+      background: var(--bg-dark);
+      background-image: radial-gradient(circle at 20% 10%, #1f130c 0%, #0b0a0a 90%);
+      color: var(--text-light);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 0 1rem;
+    }
+
+    /* ---------- ACCESSIBILITY / SKIP ---------- */
+    .skip-link {
+      position: absolute;
+      top: 0.5rem;
+      left: 0.5rem;
+      background: var(--accent-flame);
+      color: #0b0a0a;
+      font-weight: 700;
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      transform: translateY(-200%);
+      transition: transform 0.15s ease;
+      z-index: 999;
+      text-decoration: none;
+    }
+    .skip-link:focus-visible {
+      transform: translateY(0);
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent-glow);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* ---------- LAYOUT ---------- */
+    .wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+      flex: 1;
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0 1rem;
+      border-bottom: 2px solid var(--border-fiery);
+      margin-bottom: 2rem;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+      color: var(--text-light);
+      line-height: 1.1;
+    }
+    .logo span {
+      color: var(--accent-flame);
+      display: inline-block;
+      transform: scale(1.1) rotate(5deg);
+      margin-left: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.35rem 0;
+      border-bottom: 3px solid transparent;
+      transition: border-color 0.15s;
+    }
+    .nav-links a:hover {
+      border-bottom-color: var(--accent-flame);
+    }
+
+    /* ---------- BUTTONS / CTA ---------- */
+    .btn {
+      display: inline-block;
+      background: var(--accent-flame);
+      color: #0b0a0a;
+      font-weight: 700;
+      padding: 0.85rem 2rem;
+      border-radius: 60px;
+      text-decoration: none;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      text-align: center;
+      box-shadow: 0 4px 0 #631f00;
+    }
+    .btn:hover {
+      background: var(--accent-glow);
+    }
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #631f00;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--accent-flame);
+      color: var(--accent-flame);
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: var(--accent-flame);
+      color: #0b0a0a;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      text-align: center;
+      padding: 1rem 0 2rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 8vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.2;
+      max-width: 800px;
+      margin: 0 auto 1rem;
+    }
+    .hero h1 .reaper {
+      color: var(--accent-flame);
+      text-shadow: 0 0 8px #ff3c00;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+    }
+
+    /* ---------- SECTIONS ---------- */
+    section {
+      margin-bottom: 3.5rem;
+    }
+    h2 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      border-left: 6px solid var(--accent-flame);
+      padding-left: 1rem;
+      margin-bottom: 1.8rem;
+      letter-spacing: -0.3px;
+    }
+
+    /* ---------- PRODUCT GRID ---------- */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1.25rem;
+    }
+    .heat-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 1.25rem 1rem;
+      border: 1px solid #3b2b22;
+      transition: border 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .heat-card:hover {
+      border-color: var(--accent-flame);
+      box-shadow: 0 0 0 2px rgba(230, 92, 30, 0.3);
+    }
+    .heat-level {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--accent-flame);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .heat-name {
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+    .heat-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+    .heat-scoville {
+      font-size: 0.8rem;
+      background: #2f231d;
+      padding: 0.2rem 0.7rem;
+      border-radius: 30px;
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+    .heat-price {
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--text-light);
+      margin-top: auto;
+    }
+    .heat-price small {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ---------- WING CHALLENGE ---------- */
+    .challenge-box {
+      background: linear-gradient(145deg, #1f1410, #140e0b);
+      border: 2px solid var(--accent-flame);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .challenge-box h3 {
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+    .challenge-box h3 span {
+      background: var(--accent-flame);
+      color: #0b0a0a;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-weight: 800;
+    }
+    .challenge-box p {
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      max-width: 600px;
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+      align-items: flex-end;
+    }
+    .form-group {
+      flex: 1 1 200px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .form-group label {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .form-group input {
+      background: #2b1f19;
+      border: 2px solid #4d3a30;
+      border-radius: 8px;
+      padding: 0.8rem 1rem;
+      font-size: 1rem;
+      color: var(--text-light);
+      width: 100%;
+      transition: border 0.15s;
+    }
+    .form-group input:focus {
+      border-color: var(--accent-flame);
+      outline: none;
+    }
+    .form-group input.error {
+      border-color: #ff3b3b;
+      background: #2c1717;
+    }
+
+    .error-message {
+      color: #ff7b7b;
+      font-size: 0.85rem;
+      min-height: 1.4rem;
+      padding-top: 0.15rem;
+    }
+
+    .waiver-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin: 1.2rem 0 1.8rem;
+      font-size: 0.95rem;
+    }
+    .waiver-check input[type="checkbox"] {
+      width: 1.3rem;
+      height: 1.3rem;
+      accent-color: var(--accent-flame);
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+      cursor: pointer;
+    }
+    .waiver-check label {
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .success-msg {
+      background: #1e3a1e;
+      border-left: 6px solid #4caf50;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      margin-top: 1.5rem;
+      font-weight: 600;
+      color: #b9f0b9;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      margin-top: 2rem;
+      padding: 2rem 0 2.5rem;
+      border-top: 1px solid #2d221d;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      border-bottom: 1px dotted #5a4a40;
+    }
+    .footer-links a:hover {
+      color: var(--accent-flame);
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 600px) {
+      body {
+        padding: 0 0.85rem;
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+      .nav-links {
+        gap: 1rem;
+      }
+      .hero p {
+        font-size: 1.05rem;
+      }
+      .challenge-box {
+        padding: 1.5rem 1rem;
+      }
+      .form-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn {
+        width: 100%;
+      }
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* ---------- UTILITY ---------- */
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="wrapper">
+    <!-- HEADER -->
+    <header>
+      <div class="logo">Gut<span>Punch</span></div>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="#sauces">Sauces</a></li>
+          <li><a href="#challenge">Wing Challenge</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content">
+      <!-- HERO -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <h1 id="hero-heading">
+          Five heat levels. <br>
+          <span class="reaper">Carolina Reaper</span> is our hottest.
+        </h1>
+        <p>
+          Small‑batch hot sauce made for chili‑heads. 
+          <strong>1.2 million Scoville</strong> at the top. 
+          $9 a bottle. Sold online &amp; at chili festivals.
+        </p>
+        <a class="btn" href="#sauces" role="button">Shop sauces →</a>
+      </section>
+
+      <!-- SAUCES -->
+      <section id="sauces" aria-labelledby="sauces-heading">
+        <h2 id="sauces-heading">The lineup</h2>
+        <div class="product-grid">
+          <!-- 1 -->
+          <article class="heat-card" aria-label="Heat level 1 – Mild">
+            <div class="heat-level" aria-hidden="true">1</div>
+            <div class="heat-name">Mild</div>
+            <div class="heat-desc">Smoky pepper &amp; tomato</div>
+            <div class="heat-scoville">1,500 SHU</div>
+            <div class="heat-price">$9 <small>/ bottle</small></div>
+          </article>
+          <!-- 2 -->
+          <article class="heat-card" aria-label="Heat level 2 – Medium">
+            <div class="heat-level" aria-hidden="true">2</div>
+            <div class="heat-name">Medium</div>
+            <div class="heat-desc">Jalapeño &amp; garlic</div>
+            <div class="heat-scoville">8,000 SHU</div>
+            <div class="heat-price">$9 <small>/ bottle</small></div>
+          </article>
+          <!-- 3 -->
+          <article class="heat-card" aria-label="Heat level 3 – Hot">
+            <div class="heat-level" aria-hidden="true">3</div>
+            <div class="heat-name">Hot</div>
+            <div class="heat-desc">Habanero &amp; carrot</div>
+            <div class="heat-scoville">85,000 SHU</div>
+            <div class="heat-price">$9 <small>/ bottle</small></div>
+          </article>
+          <!-- 4 -->
+          <article class="heat-card" aria-label="Heat level 4 – Extra hot">
+            <div class="heat-level" aria-hidden="true">4</div>
+            <div class="heat-name">Extra Hot</div>
+            <div class="heat-desc">Ghost pepper &amp; mango</div>
+            <div class="heat-scoville">500,000 SHU</div>
+            <div class="heat-price">$9 <small>/ bottle</small></div>
+          </article>
+          <!-- 5 -->
+          <article class="heat-card" aria-label="Heat level 5 – Reaper">
+            <div class="heat-level" aria-hidden="true">5</div>
+            <div class="heat-name">Reaper</div>
+            <div class="heat-desc">Carolina Reaper &amp; blood orange</div>
+            <div class="heat-scoville">1,200,000 SHU</div>
+            <div class="heat-price">$9 <small>/ bottle</small></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- WING CHALLENGE -->
+      <section id="challenge" aria-labelledby="challenge-heading">
+        <div class="challenge-box">
+          <h3 id="challenge-heading">
+            🔥 Monthly Wing Challenge
+            <span>WAIVER REQUIRED</span>
+          </h3>
+          <p>
+            Sign the digital waiver, show up, and eat 10 Reaper‑glazed wings in under 10 minutes.
+            We film it. You sign the waiver. No milk, no water – just glory.
+            <br><strong>Next challenge: first Saturday of every month.</strong>
+          </p>
+
+          <form id="challengeForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Full name</label>
+                <input type="text" id="name" name="name" autocomplete="name" aria-describedby="nameError" required>
+                <div id="nameError" class="error-message" aria-live="polite"></div>
+              </div>
+              <div class="form-group">
+                <label for="email">Email address</label>
+                <input type="email" id="email" name="email" autocomplete="email" aria-describedby="emailError" required>
+                <div id="emailError" class="error-message" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <div class="waiver-check">
+              <input type="checkbox" id="waiver" name="waiver" aria-describedby="waiverError">
+              <label for="waiver">
+                I understand the risks and <strong>sign the waiver</strong> – 
+                I will not sue Gutpunch for any capsaicin‑related suffering, 
+                and I confirm I am 18 or older.
+              </label>
+            </div>
+            <div id="waiverError" class="error-message" aria-live="polite"></div>
+
+            <button type="submit" class="btn" id="submitBtn">Sign up &amp; sign waiver</button>
+
+            <div id="formSuccess" class="success-msg" role="status" aria-live="polite" hidden>
+              ✅ You're on the list! Check your email for the waiver &amp; details.
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+      <div>© 2025 Gutpunch · Small batch hot sauce</div>
+      <div class="footer-links">
+        <a href="#sauces">Shop</a>
+        <a href="#challenge">Wing Challenge</a>
+        <a href="#" aria-label="Instagram (placeholder)">Instagram</a>
+        <a href="#" aria-label="Email (placeholder)">hello@gutpunch.example</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- INLINE JAVASCRIPT -->
+  <script>
+    (function() {
+      'use strict';
+
+      // ----- DOM refs -----
+      const form = document.getElementById('challengeForm');
+      const nameInput = document.getElementById('name');
+      const emailInput = document.getElementById('email');
+      const waiverCheck = document.getElementById('waiver');
+      const nameError = document.getElementById('nameError');
+      const emailError = document.getElementById('emailError');
+      const waiverError = document.getElementById('waiverError');
+      const formSuccess = document.getElementById('formSuccess');
+      const submitBtn = document.getElementById('submitBtn');
+
+      // ----- Helpers -----
+      function isValidEmail(email) {
+        // simple, robust enough for demo (not perfect RFC, but fine)
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+      }
+
+      function clearErrors() {
+        nameError.textContent = '';
+        emailError.textContent = '';
+        waiverError.textContent = '';
+        nameInput.classList.remove('error');
+        emailInput.classList.remove('error');
+        // waiver checkbox doesn't use .error class (we use border via custom style if needed, but we clear message)
+      }
+
+      // ----- Real-time clear (when user types / checks) -----
+      nameInput.addEventListener('input', function() {
+        nameError.textContent = '';
+        nameInput.classList.remove('error');
+        formSuccess.hidden = true;
+      });
+      emailInput.addEventListener('input', function() {
+        emailError.textContent = '';
+        emailInput.classList.remove('error');
+        formSuccess.hidden = true;
+      });
+      waiverCheck.addEventListener('change', function() {
+        waiverError.textContent = '';
+        formSuccess.hidden = true;
+      });
+
+      // ----- Submit handler (with full validation) -----
+      form.addEventListener('submit', function(event) {
+        event.preventDefault();   // always prevent default, we handle everything
+
+        // clear previous messages
+        clearErrors();
+        formSuccess.hidden = true;
+
+        let isValid = true;
+
+        // --- Name validation ---
+        const nameValue = nameInput.value.trim();
+        if (nameValue === '') {
+          nameError.textContent = 'Please enter your full name.';
+          nameInput.classList.add('error');
+          isValid = false;
+        } else if (nameValue.length < 2) {
+          nameError.textContent = 'Name must be at least 2 characters.';
+          nameInput.classList.add('error');
+          isValid = false;
+        }
+
+        // --- Email validation ---
+        const emailValue = emailInput.value.trim();
+        if (emailValue === '') {
+          emailError.textContent = 'Email is required.';
+          emailInput.classList.add('error');
+          isValid = false;
+        } else if (!isValidEmail(emailValue)) {
+          emailError.textContent = 'Enter a valid email address (e.g. name@domain.com).';
+          emailInput.classList.add('error');
+          isValid = false;
+        }
+
+        // --- Waiver validation ---
+        if (!waiverCheck.checked) {
+          waiverError.textContent = 'You must sign the waiver to join the challenge.';
+          isValid = false;
+        }
+
+        // --- Edge case: if something is invalid, focus first error field ---
+        if (!isValid) {
+          if (nameInput.classList.contains('error')) {
+            nameInput.focus();
+          } else if (emailInput.classList.contains('error')) {
+            emailInput.focus();
+          } else if (!waiverCheck.checked) {
+            waiverCheck.focus();
+          }
+          return;
+        }
+
+        // --- all good: simulate success ---
+        // (no actual network request; just show success and reset)
+        formSuccess.hidden = false;
+        submitBtn.disabled = false;   // in case we want to disable later, keep enabled
+
+        // Optionally clear form (but keep name/email? we clear for demo)
+        // I'll reset only the check and show success, but keep values for convenience.
+        // But to avoid confusion, let's reset the form and clear errors, then show success.
+        form.reset();
+        clearErrors();
+
+        // Edge: if form.reset() clears checkbox, we also ensure success msg stays visible.
+        // We already show it, so good.
+
+        // Focus the success message for screen readers
+        formSuccess.focus({ preventScroll: false });
+
+        // Small extra: if user tries to re-submit empty after reset -> validation catches.
+        // Also, a real form would send data; we simulate edge-case for multiple submissions.
+        // The success message remains until they start typing again.
+      });
+
+      // ----- Edge: prevent submit on Enter in text fields from doubling? 
+      // (native form submit handles it, already prevented default.)
+
+      // ----- Edge: if user tabs away without entering, no aggressive errors. fine.
+
+      // ----- Edge: very long names / emails (we don't restrict length, but it's fine). 
+      // But we can trim.
+
+      // ----- Additional edge: handle paste and autofill gracefully.
+      // The 'input' events fire for autofill in most browsers.
+
+      // ----- Ensure that if checkbox is required but unchecked, shows error.
+      // Already handled.
+
+      // ----- Edge: double-click submit quickly -> we prevent default, so no duplicate.
+      // Also, we don't disable button (better UX).
+
+      // ----- Edge: If user checks waiver, error clears on change.
+
+      // Final: if form somehow gets submitted with all valid -> success.
+      // No network request is made (per spec, single file, inline).
+      
+      // Small extra: make sure success message doesn't persist if user starts typing again
+      // (already handled by input listeners)
+    })();
+  </script>
+</body>
+</html>

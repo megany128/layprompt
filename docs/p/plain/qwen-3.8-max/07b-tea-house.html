@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Tsubaki Tea Room — Eight seats, by reservation only</title>
+<meta name="description" content="A 90-minute tea ceremony for eight guests in London. Single-origin teas from Japan and Taiwan, brewed before you. £45 per person. Request a seat.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23b03a26'/><circle cx='16' cy='16' r='4' fill='%23f4eddc'/><g fill='%23f4eddc'><circle cx='16' cy='8.5' r='3.4'/><circle cx='23' cy='13.5' r='3.4'/><circle cx='20.5' cy='22' r='3.4'/><circle cx='11.5' cy='22' r='3.4'/><circle cx='9' cy='13.5' r='3.4'/></g></svg>">
+<style>
+/* ============ Tsubaki Tea Room ============ */
+:root{
+  --washi:#f4edda; --washi-2:#ede2c6; --paper:#faf4e4;
+  --ink:#232a20; --ink-2:#4a5240; --pine:#182720; --pine-2:#0f1b15;
+  --shu:#b03a26; --shu-soft:#d9705a;
+  --matcha:#77895a; --matcha-deep:#3c4f33;
+  --gold:#a5802c;
+  --line:rgba(35,42,32,.18); --line-2:rgba(35,42,32,.38);
+  --cream:#f1e8d2; --cream-55:rgba(241,232,210,.55); --cream-25:rgba(241,232,210,.25); --cream-12:rgba(241,232,210,.12);
+  --disp:"Palatino Linotype","Book Antiqua",Palatino,"Iowan Old Style","Yu Mincho","Hiragino Mincho ProN",Georgia,"Times New Roman",serif;
+  --body:"Gill Sans","Gill Sans MT",Seravek,"Trebuchet MS","Hiragino Kyo Gothic",Calibri,"Segoe UI",Verdana,sans-serif;
+  --e:cubic-bezier(.22,.72,.18,1);
+  --wrap:1180px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-padding-top:86px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{
+  background:var(--washi); color:var(--ink);
+  font-family:var(--body); font-size:16px; line-height:1.65;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+img,svg,canvas{display:block;max-width:100%}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+::selection{background:var(--shu);color:var(--cream)}
+:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:fixed;top:-60px;left:16px;z-index:300;background:var(--ink);color:var(--cream);padding:10px 16px;transition:top .3s}
+.skip:focus{top:12px}
+
+/* grain */
+#grain{position:fixed;inset:-40px;z-index:90;pointer-events:none;opacity:.07;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.6'/></svg>");}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--shu);z-index:210}
+
+/* hanko / seal */
+.seal{display:inline-grid;place-items:center;width:.95em;height:.95em;background:var(--shu);color:var(--cream);
+  font-family:var(--disp);font-size:.72em;line-height:1;border-radius:3px;box-shadow:inset 0 0 0 1.5px rgba(241,232,210,.35)}
+.vtext{writing-mode:vertical-rl;text-orientation:upright;font-family:var(--disp);letter-spacing:.42em}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.7em;padding:14px 24px;border:1px solid var(--ink);
+  background:transparent;color:var(--ink);text-decoration:none;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;
+  transition:background .35s var(--e),color .35s var(--e),border-color .35s var(--e)}
+.btn .ar{transition:transform .35s var(--e)}
+.btn:hover .ar{transform:translateX(5px)}
+.btn-solid{background:var(--shu);border-color:var(--shu);color:var(--cream)}
+.btn-solid:hover{background:#962e1c;border-color:#962e1c}
+.btn-ink{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.btn-ink:hover{background:var(--shu);border-color:var(--shu)}
+.dark .btn{border-color:var(--cream);color:var(--cream)}
+.dark .btn:hover{background:var(--cream);color:var(--pine)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+
+/* eyebrow + headings */
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--shu);font-weight:600}
+.eyebrow::after{content:"";height:1px;width:56px;background:var(--line-2)}
+.dark .eyebrow{color:var(--shu-soft)}
+.dark .eyebrow::after{background:var(--cream-25)}
+h2.big{font-family:var(--disp);font-weight:600;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.08;letter-spacing:-.01em;margin:18px 0 0}
+.lede{max-width:56ch;color:var(--ink-2);margin-top:16px;font-size:1.02rem}
+.dark .lede{color:var(--cream-55)}
+
+/* line-mask reveal */
+.lm{overflow:hidden}
+.lm .lm-i{display:block;transform:translateY(114%);transition:transform .95s var(--e)}
+.lm.in .lm-i{transform:none}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .85s var(--e),transform .85s var(--e);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+.reveal[data-fx="left"]{transform:translateX(-30px)}
+.reveal[data-fx="scale"]{transform:scale(.94)}
+.reveal[data-fx="left"].in,.reveal[data-fx="scale"].in{transform:none}
+
+/* ============ header ============ */
+header.site{position:fixed;top:0;left:0;right:0;z-index:200;transition:background .4s var(--e),box-shadow .4s var(--e),border-color .4s}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px;border-bottom:1px solid transparent;max-width:1280px;margin:0 auto;padding:0 24px}
+header.site.scrolled{background:rgba(244,237,218,.94);border-color:var(--line)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand .mark{width:38px;height:38px;flex:none;transition:transform .6s var(--e)}
+.brand:hover .mark{transform:rotate(72deg)}
+.brand .nm{font-family:var(--disp);font-size:1.18rem;letter-spacing:.04em;line-height:1.1}
+.brand .nm small{display:block;font-family:var(--body);font-size:.6rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-2)}
+nav.main{display:flex;gap:26px}
+nav.main a{text-decoration:none;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;position:relative;padding:6px 0;color:var(--ink-2)}
+nav.main a::after{content:"";position:absolute;left:0;bottom:0;height:1.5px;width:0;background:var(--shu);transition:width .35s var(--e)}
+nav.main a:hover{color:var(--ink)}
+nav.main a:hover::after{width:100%}
+.hd-cta{display:flex;align-items:center;gap:16px}
+.hd-note{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2);border-left:1px solid var(--line-2);padding-left:14px;line-height:1.5}
+.burger{display:none;background:none;border:1px solid var(--ink);width:44px;height:44px;position:relative}
+.burger span{position:absolute;left:11px;right:11px;height:2px;background:var(--ink);transition:transform .35s var(--e),top .35s var(--e)}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:27px}
+body.menu-open .burger span:nth-child(1){top:21px;transform:rotate(45deg)}
+body.menu-open .burger span:nth-child(2){opacity:0}
+body.menu-open .burger span:nth-child(3){top:21px;transform:rotate(-45deg)}
+#menu{position:fixed;inset:0;z-index:190;background:var(--pine-2);color:var(--cream);display:grid;place-items:center;
+  opacity:0;pointer-events:none;transition:opacity .45s var(--e)}
+body.menu-open #menu{opacity:1;pointer-events:auto}
+#menu .links{display:grid;gap:8px;text-align:center}
+#menu a.big{font-family:var(--disp);font-size:clamp(1.6rem,6vw,2.6rem);text-decoration:none;padding:8px 20px;transition:color .3s,letter-spacing .3s}
+#menu a.big:hover{color:var(--shu-soft);letter-spacing:.04em}
+#menu .m-meta{margin-top:28px;font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;color:var(--cream-55);text-align:center;line-height:2}
+
+/* ============ opening ============ */
+#opening{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:110px;overflow:hidden}
+#sumi{position:absolute;inset:0;width:100%;height:100%}
+#opening .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(244,237,218,0) 55%,rgba(244,237,218,.9))}
+.open-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:end;padding-bottom:56px}
+.open-kicker{display:flex;align-items:center;gap:14px;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-2)}
+.open-kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--shu);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(176,58,38,.45)}55%{box-shadow:0 0 0 9px rgba(176,58,38,0)}}
+h1.title{font-family:var(--disp);font-weight:600;font-size:clamp(3rem,9.2vw,7.2rem);line-height:.98;letter-spacing:-.015em;margin:22px 0 0}
+h1.title .t-red{color:var(--shu)}
+.open-sub{max-width:52ch;margin-top:22px;color:var(--ink-2);font-size:1.05rem}
+.open-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.open-side{position:relative;display:grid;gap:22px;justify-items:end}
+.side-kanji{font-family:var(--disp);font-size:clamp(1.6rem,3vw,2.3rem);color:var(--ink);opacity:.85;border-right:1px solid var(--line-2);padding-right:16px}
+.side-card{border:1px solid var(--line-2);background:rgba(250,244,228,.7);padding:20px 22px;max-width:320px;width:100%}
+.side-card h3{font-family:var(--disp);font-size:1.05rem;font-weight:600;letter-spacing:.02em;display:flex;gap:10px;align-items:center}
+.side-card dl{margin-top:14px;display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:.86rem}
+.side-card dt{color:var(--ink-2);letter-spacing:.1em;text-transform:uppercase;font-size:.66rem;padding-top:3px}
+.side-card dd{font-weight:600}
+.side-card .next{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line-2);font-size:.84rem;color:var(--ink-2)}
+.side-card .next b{color:var(--shu)}
+.side-card a{display:inline-block;margin-top:12px;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--shu);text-decoration:none;border-bottom:1px solid var(--shu);padding-bottom:2px}
+.stats{position:relative;z-index:2;border-top:1px solid var(--line-2);display:grid;grid-template-columns:repeat(4,1fr);background:rgba(244,237,218,.72)}
+.stat{padding:20px 26px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:none}
+.stat .n{font-family:var(--disp);font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1;color:var(--ink)}
+.stat .n em{font-style:normal;color:var(--shu)}
+.stat .l{margin-top:6px;font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-2)}
+.scrollcue{position:absolute;left:26px;bottom:110px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;color:var(--ink-2)}
+.scrollcue .track{width:1px;height:56px;background:var(--line-2);position:relative;overflow:hidden}
+.scrollcue .track::after{content:"";position:absolute;left:0;top:-100%;width:100%;height:100%;background:var(--shu);animation:drip 2.4s var(--e) infinite}
+@keyframes drip{to{top:110%}}
+
+/* ============ ceremony ============ */
+#ceremony{padding:120px 0 90px;border-top:1px solid var(--line)}
+.cere-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+.cere-sticky{position:sticky;top:110px}
+.kanji-stage{margin-top:34px;position:relative;height:210px;width:210px}
+.kanji-stage .k{position:absolute;inset:0;font-family:var(--disp);font-size:170px;line-height:210px;text-align:center;color:var(--matcha-deep);
+  opacity:0;transform:translateY(18px) scale(.96);transition:opacity .6s var(--e),transform .6s var(--e)}
+.kanji-stage .k.on{opacity:.92;transform:none}
+.kanji-stage .ring{position:absolute;inset:-14px;border:1px solid var(--line-2);border-radius:50%}
+.kanji-stage::after{content:"椿";position:absolute;right:-8px;bottom:-6px;background:var(--shu);color:var(--cream);font-family:var(--disp);font-size:15px;width:30px;height:30px;display:grid;place-items:center;border-radius:3px}
+.c-now{margin-top:26px;border-left:2px solid var(--shu);padding-left:18px;min-height:110px}
+.c-now .c-t{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--shu)}
+.c-now h3{font-family:var(--disp);font-size:1.6rem;margin:6px 0 6px;font-weight:600}
+.c-now p{color:var(--ink-2);font-size:.95rem;max-width:38ch}
+.c-count{margin-top:22px;font-family:var(--disp);font-size:.95rem;color:var(--ink-2);letter-spacing:.2em}
+.steps{position:relative;padding-left:34px}
+.steps::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:1px;background:var(--line-2)}
+#stepFill{position:absolute;left:8px;top:8px;width:1px;height:0;background:var(--shu);transition:height .5s var(--e)}
+.step{position:relative;min-height:52vh;display:flex;flex-direction:column;justify-content:center;padding:34px 0;border-bottom:1px dashed var(--line)}
+.step:last-child{border-bottom:none}
+.step::before{content:"";position:absolute;left:-30px;top:50%;width:9px;height:9px;border-radius:50%;background:var(--washi);border:1.5px solid var(--line-2);transform:translateY(-50%);transition:background .4s,border-color .4s,box-shadow .4s}
+.step.on::before{background:var(--shu);border-color:var(--shu);box-shadow:0 0 0 5px rgba(176,58,38,.15)}
+.step .min{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-2)}
+.step .min b{color:var(--shu)}
+.step h3{font-family:var(--disp);font-size:clamp(1.5rem,3vw,2.1rem);font-weight:600;margin:8px 0 10px;transition:color .4s}
+.step.on h3{color:var(--shu)}
+.step p{color:var(--ink-2);max-width:52ch}
+.step .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line-2);padding:5px 11px;color:var(--ink-2)}
+
+/* ============ teas ============ */
+#teas{background:var(--washi-2);border-top:1px solid var(--line);padding:110px 0}
+.teas-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.fbtn{border:1px solid var(--line-2);background:transparent;padding:9px 16px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);transition:all .3s var(--e)}
+.fbtn:hover{border-color:var(--ink);color:var(--ink)}
+.fbtn.on{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.tea-grid{margin-top:44px;display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:22px}
+.tea-card{background:var(--paper);border:1px solid var(--line);padding:0;transition:transform .45s var(--e),box-shadow .45s var(--e),opacity .35s;position:relative}
+.tea-card:hover{transform:translateY(-6px);box-shadow:0 22px 44px -22px rgba(35,42,32,.4)}
+.tea-card.hide{display:none}
+.tea-card .sw{position:relative;height:150px;overflow:hidden;border-bottom:1px solid var(--line)}
+.tea-card .sw canvas{width:100%;height:100%}
+.tea-card .sw .type{position:absolute;top:12px;left:12px;background:var(--ink);color:var(--cream);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;padding:5px 10px}
+.tea-card .sw .flag{position:absolute;bottom:0;right:0;background:var(--shu);color:var(--cream);font-family:var(--disp);font-size:.8rem;padding:6px 12px;letter-spacing:.1em}
+.tea-card .bd{padding:20px 22px 22px}
+.tea-card h3{font-family:var(--disp);font-size:1.28rem;font-weight:600;line-height:1.2}
+.tea-card .orig{margin-top:4px;font-size:.78rem;color:var(--ink-2);letter-spacing:.06em}
+.tea-card .notes{margin-top:12px;font-size:.92rem;color:var(--ink)}
+.tea-card .notes::before{content:"— "}
+.tea-card .meta{margin-top:14px;display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--line);padding-top:12px;gap:6px}
+.tea-card .meta div{text-align:center}
+.tea-card .meta b{display:block;font-family:var(--disp);font-size:1rem}
+.tea-card .meta span{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.tea-card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.tea-card .price{font-family:var(--disp);font-size:1.15rem}
+.tea-card .price small{font-family:var(--body);font-size:.68rem;color:var(--ink-2);letter-spacing:.08em}
+.addbtn{border:1px solid var(--ink);background:transparent;padding:8px 14px;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;transition:all .3s var(--e)}
+.addbtn:hover{background:var(--matcha-deep);border-color:var(--matcha-deep);color:var(--cream)}
+.addbtn.added{background:var(--matcha-deep);border-color:var(--matcha-deep);color:var(--cream)}
+
+/* ============ the room ============ */
+#room{background:var(--pine);color:var(--cream);padding:110px 0;position:relative;overflow:hidden}
+#room::before{content:"席";position:absolute;font-family:var(--disp);font-size:34vw;line-height:1;right:-6vw;top:-4vw;color:var(--cream);opacity:.04;pointer-events:none}
+.room-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;position:relative}
+.plan-card{border:1px solid var(--cream-25);padding:26px;background:rgba(15,27,21,.4)}
+.plan-card svg{width:100%;height:auto}
+.plan-card .cap{margin-top:14px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream-55);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#plan .seat{fill:none;stroke:var(--cream-25);stroke-width:1.4;transition:fill .5s var(--e),stroke .5s}
+#plan .seat.lit{fill:var(--gold);stroke:var(--gold)}
+#plan .bench{stroke:var(--cream-55);stroke-width:1.4;fill:none;stroke-dasharray:320;stroke-dashoffset:320;transition:stroke-dashoffset 1.6s var(--e)}
+#plan .lbl{fill:var(--cream-55);font-size:8.5px;letter-spacing:2px;font-family:var(--body);text-transform:uppercase}
+#plan .fix{stroke:var(--cream-25);stroke-width:1;fill:none}
+.room-facts{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--cream-25);margin-top:38px}
+.fact{padding:20px 18px 20px 0;border-bottom:1px solid var(--cream-12)}
+.fact:nth-child(odd){border-right:1px solid var(--cream-12);padding-right:22px}
+.fact:nth-child(even){padding-left:22px}
+.fact b{font-family:var(--disp);font-size:1.06rem;font-weight:600;display:block}
+.fact span{font-size:.84rem;color:var(--cream-55)}
+
+/* ============ take home ============ */
+#shop{padding:110px 0;background:var(--washi)}
+.shop-cols{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;margin-top:46px;align-items:start}
+.leaf-list{border-top:1px solid var(--line-2)}
+.leaf-row{display:grid;grid-template-columns:44px 1fr auto auto;gap:18px;align-items:center;padding:18px 6px;border-bottom:1px solid var(--line);transition:background .3s}
+.leaf-row:hover{background:rgba(237,226,198,.6)}
+.leaf-row .dot{width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2);box-shadow:inset 0 4px 8px rgba(0,0,0,.18)}
+.leaf-row h4{font-family:var(--disp);font-size:1.06rem;font-weight:600}
+.leaf-row p{font-size:.8rem;color:var(--ink-2)}
+.leaf-row .pr{font-family:var(--disp);font-size:1rem;white-space:nowrap}
+.cups-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cup-card{border:1px solid var(--line);background:var(--paper);padding:22px;text-align:center;transition:transform .45s var(--e),box-shadow .45s var(--e)}
+.cup-card:hover{transform:translateY(-6px) rotate(-.5deg);box-shadow:0 20px 40px -22px rgba(35,42,32,.45)}
+.cup-card svg{margin:0 auto;transition:transform .6s var(--e)}
+.cup-card:hover svg{transform:translateY(-6px)}
+.cup-card h4{font-family:var(--disp);font-size:1.05rem;margin-top:14px;font-weight:600}
+.cup-card .mt{font-size:.78rem;color:var(--ink-2);margin-top:2px}
+.cup-card .row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.cup-card .pr{font-family:var(--disp)}
+.cup-card .one{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--shu)}
+.shop-note{margin-top:26px;font-size:.86rem;color:var(--ink-2);border-left:2px solid var(--gold);padding-left:14px;max-width:46ch}
+
+/* ============ marquee ============ */
+#marquee{background:var(--ink);color:var(--cream);overflow:hidden;border-block:1px solid var(--ink)}
+.mq-track{display:flex;width:max-content;animation:mq 30s linear infinite;padding:16px 0}
+.mq-track span{font-family:var(--disp);font-size:1.05rem;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap;padding:0 1.4rem;display:flex;align-items:center;gap:2.8rem}
+.mq-track span i{font-style:normal;color:var(--shu-soft)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ============ stories ============ */
+#stories{background:var(--washi-2);padding:120px 0 140px;overflow:hidden}
+.cards-field{position:relative;height:560px;margin-top:40px}
+.postcard{position:absolute;width:min(330px,84vw);background:var(--paper);border:1px solid var(--line);padding:26px 24px 20px;
+  box-shadow:0 18px 36px -18px rgba(35,42,32,.4);transition:transform .5s var(--e),box-shadow .5s var(--e),z-index 0s;transform:rotate(var(--r,0deg))}
+.postcard:hover{transform:rotate(0deg) translateY(-8px);box-shadow:0 30px 50px -20px rgba(35,42,32,.5);z-index:10}
+.postcard::before{content:"";position:absolute;top:-12px;left:50%;width:86px;height:24px;transform:translateX(-50%) rotate(-2deg);
+  background:rgba(165,128,44,.3);border:1px solid rgba(165,128,44,.2)}
+.postcard q{font-family:var(--disp);font-size:1.06rem;line-height:1.5;quotes:"“" "”";display:block}
+.postcard .who{margin-top:16px;display:flex;justify-content:space-between;align-items:center;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.postcard .who .hanko{width:26px;height:26px;background:var(--shu);color:var(--cream);display:grid;place-items:center;font-family:var(--disp);border-radius:3px;font-size:13px}
+.pc1{--r:-4deg;left:2%;top:30px}
+.pc2{--r:3deg;left:30%;top:170px}
+.pc3{--r:-2deg;right:4%;top:10px}
+.pc4{--r:5deg;right:26%;top:260px}
+.pc5{--r:-3deg;left:8%;top:330px}
+
+/* ============ reserve ============ */
+#reserve{padding:120px 0;background:var(--washi);border-top:1px solid var(--line)}
+.res-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;margin-top:48px;align-items:start}
+.res-side{position:sticky;top:100px}
+.res-side ul{margin-top:26px;display:grid;gap:14px}
+.res-side li{list-style:none;display:flex;gap:14px;font-size:.92rem;color:var(--ink-2)}
+.res-side li::before{content:"";flex:none;width:8px;height:8px;background:var(--shu);margin-top:8px}
+.contact-card{margin-top:32px;border:1px solid var(--line-2);background:var(--paper);padding:22px 24px}
+.contact-card h4{font-family:var(--disp);font-size:1.05rem;margin-bottom:10px}
+.contact-card a{color:var(--shu);text-decoration:none;border-bottom:1px solid rgba(176,58,38,.4)}
+.res-panel{border:1px solid var(--ink);background:var(--paper);box-shadow:10px 10px 0 rgba(35,42,32,.12);position:relative}
+.res-panel .ph{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 28px;border-bottom:1px solid var(--line);background:var(--washi-2)}
+.res-panel .ph b{font-family:var(--disp);font-size:1.2rem;font-weight:600}
+.res-panel .ph span{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2)}
+form#resForm{padding:28px;display:grid;gap:22px}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field label{display:block;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2);margin-bottom:8px}
+.field label b{color:var(--shu)}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line-2);background:var(--washi);padding:12px 14px;font-family:var(--body);font-size:.95rem;color:var(--ink);transition:border-color .3s,box-shadow .3s;border-radius:0;-webkit-appearance:none;appearance:none}
+.field select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23232a20' stroke-width='1.6'/></svg>");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--shu);box-shadow:0 0 0 3px rgba(176,58,38,.15)}
+.field .err{display:none;font-size:.76rem;color:var(--shu);margin-top:6px}
+.field.invalid input,.field.invalid select{border-color:var(--shu)}
+.field.invalid .err{display:block}
+.slot-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.slot{border:1px solid var(--line-2);background:var(--washi);padding:12px 8px;text-align:center;transition:all .3s var(--e);position:relative}
+.slot b{display:block;font-family:var(--disp);font-size:1.12rem;font-weight:600}
+.slot span{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.slot:hover:not([disabled]){border-color:var(--ink)}
+.slot.sel{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.slot.sel span{color:var(--cream-55)}
+.slot[disabled]{opacity:.45;cursor:not-allowed;text-decoration:line-through}
+.party{display:flex;align-items:center;gap:18px}
+.party .pm{width:42px;height:42px;border:1px solid var(--ink);background:var(--washi);font-size:1.3rem;line-height:1;transition:all .3s}
+.party .pm:hover{background:var(--ink);color:var(--cream)}
+.party .pn{font-family:var(--disp);font-size:1.7rem;width:2ch;text-align:center}
+.party .seats{display:flex;gap:6px}
+.party .seats i{width:14px;height:14px;border:1px solid var(--line-2);border-radius:50%;transition:background .3s,border-color .3s}
+.party .seats i.on{background:var(--shu);border-color:var(--shu)}
+.slotmsg{font-size:.82rem;color:var(--ink-2);min-height:1.4em}
+.slotmsg b{color:var(--shu)}
+.housecheck{display:flex;gap:12px;align-items:flex-start;font-size:.84rem;color:var(--ink-2)}
+.housecheck input{width:18px;height:18px;margin-top:2px;accent-color:var(--shu)}
+.res-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.res-actions .fine{font-size:.74rem;color:var(--ink-2);max-width:34ch}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#resDone{display:none;padding:44px 32px;text-align:center}
+#resDone.show{display:block;animation:riseIn .7s var(--e)}
+@keyframes riseIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+#resDone .okmark{width:64px;height:64px;margin:0 auto 20px}
+#resDone .okmark circle{stroke:var(--matcha-deep);stroke-width:2;fill:none;stroke-dasharray:190;stroke-dashoffset:190;animation:draw 1s var(--e) forwards}
+#resDone .okmark path{stroke:var(--matcha-deep);stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .6s .5s var(--e) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+#resDone h3{font-family:var(--disp);font-size:1.7rem;font-weight:600}
+#resDone .ref{display:inline-block;margin:16px 0 6px;background:var(--ink);color:var(--cream);font-family:var(--disp);font-size:1.3rem;letter-spacing:.22em;padding:10px 22px}
+#resDone .summ{margin:18px auto 0;max-width:400px;border-top:1px solid var(--line)}
+#resDone .summ div{display:flex;justify-content:space-between;padding:9px 4px;border-bottom:1px dashed var(--line);font-size:.9rem}
+#resDone .summ dt{color:var(--ink-2);letter-spacing:.1em;text-transform:uppercase;font-size:.68rem;padding-top:3px}
+#resDone .note{margin-top:18px;font-size:.86rem;color:var(--ink-2);max-width:44ch;margin-left:auto;margin-right:auto}
+#resDone .done-actions{display:flex;gap:14px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+
+/* ============ faq ============ */
+#visit{padding:110px 0;border-top:1px solid var(--line)}
+.faq-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;margin-top:10px}
+.acc{border-bottom:1px solid var(--line)}
+.acc:first-child{border-top:1px solid var(--line)}
+.acc-btn{width:100%;background:none;border:none;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 4px;text-align:left;font-family:var(--disp);font-size:1.12rem;font-weight:600;color:var(--ink);transition:color .3s}
+.acc-btn:hover{color:var(--shu)}
+.acc-btn .pl{flex:none;width:26px;height:26px;position:relative}
+.acc-btn .pl::before,.acc-btn .pl::after{content:"";position:absolute;background:var(--shu);top:50%;left:50%;transition:transform .4s var(--e)}
+.acc-btn .pl::before{width:14px;height:1.6px;transform:translate(-50%,-50%)}
+.acc-btn .pl::after{width:1.6px;height:14px;transform:translate(-50%,-50%)}
+.acc[data-open] .pl::after{transform:translate(-50%,-50%) rotate(90deg)}
+.acc[data-open] .pl::before{transform:translate(-50%,-50%) rotate(180deg)}
+.acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--e)}
+.acc[data-open] .acc-panel{grid-template-rows:1fr}
+.acc-panel>div{overflow:hidden}
+.acc-panel p{padding:0 4px 22px;color:var(--ink-2);font-size:.94rem;max-width:60ch}
+.visit-card{border:1px solid var(--ink);background:var(--paper);box-shadow:10px 10px 0 rgba(35,42,32,.12)}
+.visit-card .vc-h{background:var(--ink);color:var(--cream);padding:18px 26px;font-family:var(--disp);font-size:1.15rem;display:flex;justify-content:space-between;align-items:center}
+.visit-card .vc-b{padding:26px;display:grid;gap:22px}
+.hours{display:grid;grid-template-columns:1fr auto;gap:6px 20px;font-size:.92rem}
+.hours dt{color:var(--ink-2)}
+.hours dd{text-align:right;font-weight:600}
+.hours .off dd{color:var(--shu)}
+.addr{font-size:.95rem;line-height:1.8}
+.addr b{font-family:var(--disp);font-size:1.1rem}
+.smallprint{font-size:.8rem;color:var(--ink-2);border-top:1px dashed var(--line-2);padding-top:16px;line-height:1.8}
+
+/* ============ footer ============ */
+footer.site{background:var(--pine-2);color:var(--cream);padding:80px 0 0}
+.ft-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:44px}
+.ft-brand .nm{font-family:var(--disp);font-size:1.9rem;display:flex;align-items:center;gap:14px}
+.ft-brand p{margin-top:14px;color:var(--cream-55);font-size:.9rem;max-width:32ch}
+footer h5{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.ft-col ul{list-style:none;display:grid;gap:10px;font-size:.9rem;color:var(--cream-55)}
+.ft-col a{text-decoration:none;transition:color .3s}
+.ft-col a:hover{color:var(--shu-soft)}
+#newsForm{display:flex;border:1px solid var(--cream-25);margin-top:6px}
+#newsForm input{flex:1;background:transparent;border:none;color:var(--cream);padding:12px 14px;font-family:var(--body);font-size:.9rem;min-width:0}
+#newsForm input:focus{outline:none}
+#newsForm button{background:var(--shu);color:var(--cream);border:none;padding:0 18px;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase}
+#newsForm button:hover{background:#962e1c}
+.news-ok{display:none;margin-top:12px;font-size:.84rem;color:var(--matcha)}
+.ft-bottom{margin-top:64px;border-top:1px solid var(--cream-12);padding:22px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-25)}
+
+/* steam */
+.steam{stroke:var(--cream-55);stroke-width:1.6;fill:none;stroke-linecap:round;animation:steam 4s ease-in-out infinite}
+.steam.s2{animation-delay:1.2s}.steam.s3{animation-delay:2.3s}
+@keyframes steam{0%{transform:translateY(6px);opacity:0}30%{opacity:.8}100%{transform:translateY(-16px);opacity:0}}
+
+/* ============ responsive ============ */
+@media (max-width:1020px){
+  nav.main,.hd-note{display:none}
+  .burger{display:block}
+  .open-grid{grid-template-columns:1fr}
+  .open-side{justify-items:start}
+  .side-kanji{display:none}
+  .cere-grid,.room-grid,.shop-cols,.res-grid,.faq-grid{grid-template-columns:1fr;gap:44px}
+  .cere-sticky,.res-side{position:static}
+  .step{min-height:0}
+  .cards-field{height:auto;display:grid;gap:26px;justify-items:center}
+  .postcard{position:static;--r:0deg}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){border-left:none}
+  .stat{border-top:1px solid var(--line)}
+  .scrollcue{display:none}
+  .ft-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .f-grid{grid-template-columns:1fr}
+  .slot-row{grid-template-columns:repeat(2,1fr)}
+  .room-facts{grid-template-columns:1fr}
+  .fact:nth-child(odd){border-right:none;padding-right:0}
+  .fact:nth-child(even){padding-left:0}
+  .cups-grid{grid-template-columns:1fr}
+  .ft-grid{grid-template-columns:1fr}
+  .hd-cta .btn{display:none}
+  .kanji-stage .k{font-size:130px;line-height:210px}
+}
+/* ============ reduced motion ============ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .reveal,.lm .lm-i{opacity:1!important;transform:none!important}
+  .mq-track{animation:none;flex-wrap:wrap}
+  .scrollcue .track::after{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#reserve">Skip to reservations</a>
+<div id="grain" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+
+<!-- ================= HEADER ================= -->
+<header class="site" id="siteHeader">
+  <div class="bar">
+    <a class="brand" href="#opening">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="4" fill="#b03a26"/><g fill="#f1e8d2"><circle cx="20" cy="11" r="4.4"/><circle cx="28.6" cy="17.2" r="4.4"/><circle cx="25.3" cy="27.5" r="4.4"/><circle cx="14.7" cy="27.5" r="4.4"/><circle cx="11.4" cy="17.2" r="4.4"/></g><circle cx="20" cy="20" r="3.4" fill="#f1e8d2"/><circle cx="20" cy="20" r="1.4" fill="#b03a26"/></svg>
+      <span class="nm">Tsubaki Tea Room<small>椿茶室 · London N1</small></span>
+    </a>
+    <nav class="main" aria-label="Primary">
+      <a href="#ceremony">The Ceremony</a>
+      <a href="#teas">Teas</a>
+      <a href="#room">The Room</a>
+      <a href="#shop">Take Home</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="hd-cta">
+      <span class="hd-note">Eight seats<br>Reservation only</span>
+      <a class="btn btn-solid" href="#reserve">Request a seat <span class="ar">→</span></a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div id="menu" aria-hidden="true">
+  <div>
+    <div class="links">
+      <a class="big" href="#ceremony">The Ceremony</a>
+      <a class="big" href="#teas">Teas</a>
+      <a class="big" href="#room">The Room</a>
+      <a class="big" href="#shop">Take Home</a>
+      <a class="big" href="#stories">Guest Notes</a>
+      <a class="big" href="#reserve" style="color:#d9705a">Request a Seat</a>
+    </div>
+    <p class="m-meta">Wed – Sun · Seatings 11:00 / 14:00 / 17:30<br>12 Elder Row, Islington, London N1</p>
+  </div>
+</div>
+
+<main>
+<!-- ================= OPENING ================= -->
+<section id="opening">
+  <canvas id="sumi" aria-hidden="true"></canvas>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="scrollcue" aria-hidden="true"><span class="track"></span>scroll</div>
+
+  <div class="wrap open-grid">
+    <div>
+      <p class="open-kicker reveal"><span class="dot"></span>Reservation only · Islington, London · 一期一会</p>
+      <h1 class="title">
+        <span class="lm"><span class="lm-i">Ninety minutes,</span></span>
+        <span class="lm" style="transition-delay:.12s"><span class="lm-i"><span class="t-red">eight seats,</span></span></span>
+        <span class="lm" style="transition-delay:.24s"><span class="lm-i">one kettle.</span></span>
+      </h1>
+      <p class="open-sub reveal" style="--d:.35s">Tsubaki is a counter tea room. Single-origin leaves from Japan and Taiwan, brewed gongfu-style before you, poured in sequence, finished in quiet. No menu to read — only tea to drink.</p>
+      <div class="open-ctas reveal" style="--d:.45s">
+        <a class="btn btn-solid" href="#reserve">Request a seat <span class="ar">→</span></a>
+        <a class="btn" href="#ceremony">See the ceremony</a>
+      </div>
+    </div>
+
+    <aside class="open-side reveal" style="--d:.5s">
+      <div class="side-kanji vtext" aria-hidden="true">椿茶室の一日</div>
+      <div class="side-card">
+        <h3><span class="seal">椿</span> Today at the counter</h3>
+        <dl>
+          <dt>Seatings</dt><dd id="todaySlots">—</dd>
+          <dt>On the kettle</dt><dd id="todayTea">—</dd>
+          <dt>Price</dt><dd>£45 a person</dd>
+        </dl>
+        <p class="next" id="nextAvail">Checking the counter…</p>
+        <a href="#reserve">Request seats →</a>
+      </div>
+    </aside>
+  </div>
+
+  <div class="stats wrap" style="padding-left:0;padding-right:0">
+    <div class="stat reveal"><div class="n"><em>8</em></div><div class="l">Seats at one hinoki counter</div></div>
+    <div class="stat reveal" style="--d:.1s"><div class="n">90<span style="font-size:.5em"> min</span></div><div class="l">One unhurried sitting</div></div>
+    <div class="stat reveal" style="--d:.2s"><div class="n">£45</div><div class="l">Per guest, tea included</div></div>
+    <div class="stat reveal" style="--d:.3s"><div class="n"><em>2</em></div><div class="l">Origins — Japan &amp; Taiwan</div></div>
+  </div>
+</section>
+
+<!-- ================= CEREMONY ================= -->
+<section id="ceremony">
+  <div class="wrap cere-grid">
+    <div class="cere-sticky">
+      <p class="eyebrow"><span data-scramble>The Ceremony</span></p>
+      <h2 class="big lm"><span class="lm-i">What ninety<br>minutes holds</span></h2>
+      <p class="lede reveal">Every sitting follows the same shape — a first flush, a pause, a second life of the leaf, and a cool farewell pour. Scroll through the arc of it.</p>
+      <div class="kanji-stage reveal" aria-hidden="true">
+        <span class="ring"></span>
+        <span class="k" data-k="迎">迎</span>
+        <span class="k" data-k="温">温</span>
+        <span class="k" data-k="煎">煎</span>
+        <span class="k" data-k="間">間</span>
+        <span class="k" data-k="涼">涼</span>
+        <span class="k" data-k="礼">礼</span>
+      </div>
+      <div class="c-now reveal">
+        <p class="c-t" id="cnowMin">Minute 00</p>
+        <h3 id="cnowTitle">Arrival &amp; the warm cup</h3>
+        <p id="cnowText">Take your seat at the counter. A small warm cup is placed in your hands before a word is spoken.</p>
+      </div>
+      <p class="c-count reveal"><span id="cCount">01</span> / 06</p>
+    </div>
+
+    <div class="steps" id="steps">
+      <div id="stepFill" aria-hidden="true"></div>
+      <article class="step reveal" data-step="0">
+        <p class="min">Minute <b>00–10</b></p>
+        <h3>Arrival &amp; the warm cup</h3>
+        <p>Coats off, phones silenced. You are seated at the hinoki counter and given a small warm cup of kettle water — the same water everything will be brewed with. A seasonal confection, <em>higashi</em>, is set beside you.</p>
+        <div class="chips"><span class="chip">Hinoki counter</span><span class="chip">Seasonal higashi</span><span class="chip">Kettle water</span></div>
+      </article>
+      <article class="step reveal" data-step="1">
+        <p class="min">Minute <b>10–30</b></p>
+        <h3>First infusion — sencha</h3>
+        <p>The first tea of the sitting is a spring sencha, brewed short and cool in a small kyusu. The leaves are shown to you dry, then wet; the first pour is passed down the counter seat by seat.</p>
+        <div class="chips"><span class="chip">~60°C water</span><span class="chip">6 g leaf</span><span class="chip">90-second steep</span></div>
+      </article>
+      <article class="step reveal" data-step="2">
+        <p class="min">Minute <b>30–45</b></p>
+        <h3>The pause &amp; the pairing</h3>
+        <p>Eat the confection before you drink — sweetness first, tea after. We talk about where the leaf grew: the garden, the cultivar, the hand that made it. Questions are welcome; silence is too.</p>
+        <div class="chips"><span class="chip">Wagashi pairing</span><span class="chip">Origin story</span></div>
+      </article>
+      <article class="step reveal" data-step="3">
+        <p class="min">Minute <b>45–65</b></p>
+        <h3>Second life of the leaf</h3>
+        <p>The same leaves return, hotter water, quicker pour. A sencha opens into something rounder; an oolong into something taller. Most guests say this cup is the one they remember.</p>
+        <div class="chips"><span class="chip">Same leaf</span><span class="chip">Shifted flavour</span><span class="chip">Poured in sequence</span></div>
+      </article>
+      <article class="step reveal" data-step="4">
+        <p class="min">Minute <b>65–80</b></p>
+        <h3>A cool, quiet pour</h3>
+        <p>The sitting slows. A roasted or high-mountain tea is brewed lighter and cooler as the room settles. This is the quietest part of the ninety minutes, and it is meant to be.</p>
+        <div class="chips"><span class="chip">Hōjicha or gao shan</span><span class="chip">Longer steeps</span></div>
+      </article>
+      <article class="step reveal" data-step="5">
+        <p class="min">Minute <b>80–90</b></p>
+        <h3>Farewell &amp; tea to carry</h3>
+        <p>Each guest leaves with a 10 g pouch of the day's leaf and steeping notes written for your own kettle at home. Bow out at your pace — the counter will be wiped and warmed for the next eight.</p>
+        <div class="chips"><span class="chip">10 g gift pouch</span><span class="chip">Steeping notes</span><span class="chip">一期一会</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEAS ================= -->
+<section id="teas">
+  <div class="wrap">
+    <div class="teas-head">
+      <div>
+        <p class="eyebrow"><span data-scramble>The Teas</span></p>
+        <h2 class="big lm"><span class="lm-i">Single origin,<br>small harvest</span></h2>
+        <p class="lede reveal">Eight teas on the shelf this season, bought directly from gardens we can name. Each card carries the brew we pour at the counter.</p>
+      </div>
+      <div class="filters reveal" role="group" aria-label="Filter teas">
+        <button class="fbtn on" data-filter="all">All</button>
+        <button class="fbtn" data-filter="japan">Japan</button>
+        <button class="fbtn" data-filter="taiwan">Taiwan</button>
+        <button class="fbtn" data-filter="green">Green</button>
+        <button class="fbtn" data-filter="oolong">Oolong</button>
+        <button class="fbtn" data-filter="black">Black</button>
+      </div>
+    </div>
+    <div class="tea-grid" id="teaGrid"></div>
+  </div>
+</section>
+
+<!-- ================= ROOM ================= -->
+<section id="room" class="dark">
+  <div class="wrap room-grid">
+    <div class="plan-card reveal">
+      <svg id="plan" viewBox="0 0 560 340" role="img" aria-label="Floor plan: eight seats along one counter, tokonoma alcove, tea station, entrance">
+        <rect x="8" y="8" width="544" height="324" fill="none" stroke="rgba(241,232,210,.35)" stroke-width="1.5"/>
+        <!-- tokonoma -->
+        <rect x="8" y="8" width="90" height="120" class="fix"/>
+        <line x1="30" y1="30" x2="76" y2="30" class="fix"/>
+        <circle cx="53" cy="66" r="10" class="fix"/>
+        <line x1="53" y1="76" x2="53" y2="96" class="fix"/>
+        <text x="18" y="118" class="lbl">Tokonoma — scroll &amp; camellia</text>
+        <!-- tea station -->
+        <rect x="420" y="8" width="132" height="92" class="fix"/>
+        <circle cx="448" cy="36" r="11" class="fix"/>
+        <rect x="472" y="24" width="26" height="18" class="fix"/>
+        <rect x="508" y="24" width="26" height="18" class="fix"/>
+        <path d="M430 72 h100" class="fix"/>
+        <text x="430" y="90" class="lbl">Kettle &amp; leaf station</text>
+        <!-- counter -->
+        <path id="counterBench" class="bench" d="M120 160 H 460"/>
+        <rect x="118" y="150" width="344" height="22" fill="none" stroke="rgba(241,232,210,.5)" stroke-width="1.4"/>
+        <text x="120" y="143" class="lbl">Hinoki counter — one board, 4.2 m</text>
+        <!-- seats -->
+        <g id="seatRow">
+          <circle class="seat" cx="140" cy="208" r="15"/><text x="140" y="240" text-anchor="middle" class="lbl">1</text>
+          <circle class="seat" cx="186" cy="208" r="15"/><text x="186" y="240" text-anchor="middle" class="lbl">2</text>
+          <circle class="seat" cx="232" cy="208" r="15"/><text x="232" y="240" text-anchor="middle" class="lbl">3</text>
+          <circle class="seat" cx="278" cy="208" r="15"/><text x="278" y="240" text-anchor="middle" class="lbl">4</text>
+          <circle class="seat" cx="324" cy="208" r="15"/><text x="324" y="240" text-anchor="middle" class="lbl">5</text>
+          <circle class="seat" cx="370" cy="208" r="15"/><text x="370" y="240" text-anchor="middle" class="lbl">6</text>
+          <circle class="seat" cx="416" cy="208" r="15"/><text x="416" y="240" text-anchor="middle" class="lbl">7</text>
+          <circle class="seat" cx="462" cy="208" r="15"/><text x="462" y="240" text-anchor="middle" class="lbl">8</text>
+        </g>
+        <!-- entrance -->
+        <path d="M240 332 A 40 40 0 0 1 280 292" class="fix"/>
+        <line x1="240" y1="332" x2="240" y2="292" class="fix"/>
+        <text x="300" y="322" class="lbl">Entrance — arrive ten minutes early</text>
+        <!-- steam -->
+        <g transform="translate(448,20)">
+          <path class="steam" d="M0 0 C -4 -6 4 -10 0 -16"/>
+          <path class="steam s2" d="M8 0 C 4 -6 12 -10 8 -16"/>
+          <path class="steam s3" d="M-8 2 C -12 -4 -4 -8 -8 -14"/>
+        </g>
+      </svg>
+      <p class="cap"><span>The room, drawn to feeling if not scale</span><span>Seats warm up as you read ↓</span></p>
+    </div>
+
+    <div>
+      <p class="eyebrow"><span data-scramble>The Room</span></p>
+      <h2 class="big lm"><span class="lm-i">Eight stools,<br>one board, no hurry</span></h2>
+      <p class="lede reveal">The whole room is a single counter. Whatever we brew, you watch it happen two arm-lengths away; whatever you ask, the leaves can answer. It seats eight because eight is the number of people one kettle can keep honest.</p>
+      <div class="room-facts">
+        <div class="fact reveal"><b>Brewed in front of you</b><span>Gongfu ware, weighed leaf, timed pours — nothing hidden.</span></div>
+        <div class="fact reveal" style="--d:.08s"><b>Fragrance-free, please</b><span>Perfume blurs the cup. We ask guests to arrive unscented.</span></div>
+        <div class="fact reveal" style="--d:.16s"><b>Phones on silent</b><span>Photography of tea is welcome; flash and calls are not.</span></div>
+        <div class="fact reveal" style="--d:.24s"><b>Doors close at the bow</b><span>Sittings begin on time. Latecomers are seated at the first pause.</span></div>
+        <div class="fact reveal" style="--d:.32s"><b>Guests 12 and up</b><span>The sitting is long and quiet by design.</span></div>
+        <div class="fact reveal" style="--d:.4s"><b>Whole-counter bookings</b><span>Take all eight seats for a private ceremony — ask when you reserve.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TAKE HOME ================= -->
+<section id="shop">
+  <div class="wrap">
+    <p class="eyebrow"><span data-scramble>Take Home</span></p>
+    <h2 class="big lm"><span class="lm-i">Carry the counter home</span></h2>
+    <p class="lede reveal">Loose leaf from the same shelf we brew from, and a small shelf of cups thrown by makers we know by name. Everything below can be set aside with your reservation — mention it in the notes.</p>
+
+    <div class="shop-cols">
+      <div>
+        <h3 class="reveal" style="font-family:var(--disp);font-size:1.25rem;margin-bottom:6px">Loose leaf · 30 g pouches</h3>
+        <div class="leaf-list" id="leafList"></div>
+        <p class="shop-note reveal">Pouches are weighed and sealed the week of harvest arrival. Reserve one with your sitting and it will be waiting at your seat.</p>
+      </div>
+      <div>
+        <h3 class="reveal" style="font-family:var(--disp);font-size:1.25rem;margin-bottom:16px">Handmade cups · one of each</h3>
+        <div class="cups-grid" id="cupsGrid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div id="marquee" aria-hidden="true">
+  <div class="mq-track" id="mqTrack">
+    <span>Single origin <i>·</i> 一期一会 <i>·</i> Gongfu at the counter <i>·</i> Sencha <i>·</i> Gyokuro <i>·</i> Hōjicha <i>·</i> Gao Shan <i>·</i> Dong Ding <i>·</i> Oriental Beauty <i>·</i> 和敬清寂 <i>·</i> Eight seats only <i>·</i></span>
+  </div>
+</div>
+
+<!-- ================= STORIES ================= -->
+<section id="stories">
+  <div class="wrap">
+    <p class="eyebrow"><span data-scramble>Guest Notes</span></p>
+    <h2 class="big lm"><span class="lm-i">Left on the counter</span></h2>
+    <div class="cards-field">
+      <figure class="postcard pc1 reveal">
+        <q>The second infusion of the Dong Ding undid me. I have been to tea shops all over Asia and this is the only one where the host asks what you heard in the cup.</q>
+        <figcaption class="who"><span>Mara T. · February sitting</span><span class="hanko">椿</span></figcaption>
+      </figure>
+      <figure class="postcard pc2 reveal" style="--d:.1s">
+        <q>Booked for my mother's 70th. Eight strangers became a table by minute forty. She still keeps the 10 g pouch they sent her home with, unopened, “too good to end.”</q>
+        <figcaption class="who"><span>Daniel O. · gift sitting</span><span class="hanko">椿</span></figcaption>
+      </figure>
+      <figure class="postcard pc3 reveal" style="--d:.2s">
+        <q>I thought I knew sencha. Tsubaki's is a different animal — sweet, marine, almost brothy. Ninety minutes went like fifteen.</q>
+        <figcaption class="who"><span>Priya S. · tea enthusiast</span><span class="hanko">椿</span></figcaption>
+      </figure>
+      <figure class="postcard pc4 reveal" style="--d:.3s">
+        <q>The quietest hour I've had in London all year. Even the kettle sounds considered.</q>
+        <figcaption class="who"><span>Jonas K. · March</span><span class="hanko">椿</span></figcaption>
+      </figure>
+      <figure class="postcard pc5 reveal" style="--d:.4s">
+        <q>Bought the iron-speckle chawan. Every cup at home since has been slightly ceremonial.</q>
+        <figcaption class="who"><span>Aiko H. · returning guest</span><span class="hanko">椿</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESERVE ================= -->
+<section id="reserve">
+  <div class="wrap">
+    <p class="eyebrow"><span data-scramble>Reservations</span></p>
+    <h2 class="big lm"><span class="lm-i">Request a seat<br>at the counter</span></h2>
+    <p class="lede reveal">We hold eight seats per sitting and confirm every request personally, usually within a day. Choose a date and sitting below — availability shown is live for the room.</p>
+
+    <div class="res-grid">
+      <aside class="res-side">
+        <ul>
+          <li class="reveal">£45 per person · 90 minutes · all teas and the confection included, plus a pouch of the day's leaf to take home.</li>
+          <li class="reveal" style="--d:.08s">Whole-counter bookings for parties of eight — a private ceremony with the same format.</li>
+          <li class="reveal" style="--d:.16s">Tell us allergies and preferences in the notes; the confection and teas adapt.</li>
+          <li class="reveal" style="--d:.24s">A request is not yet a booking — the host replies to confirm seats and take card details.</li>
+        </ul>
+        <div class="contact-card reveal">
+          <h4>Prefer to ask a person?</h4>
+          <p style="font-size:.9rem;color:var(--ink-2);line-height:2">
+            Write: <a href="mailto:hello@tsubakitearoom.co.uk">hello@tsubakitearoom.co.uk</a><br>
+            Call: <a href="tel:+442079460108">020 7946 0108</a> (Wed–Sun, 10:00–18:00)<br>
+            Find us: 12 Elder Row, Islington, London N1
+          </p>
+        </div>
+      </aside>
+
+      <div class="res-panel reveal">
+        <div class="ph"><b>Reservation request</b><span>Wed–Sun · three sittings</span></div>
+        <form id="resForm" novalidate>
+          <div class="f-grid">
+            <div class="field" id="fDate">
+              <label for="date">Date <b>*</b></label>
+              <input type="date" id="date" name="date" autocomplete="off">
+              <p class="err">Choose an open day — we pour Wednesday to Sunday.</p>
+            </div>
+            <div class="field">
+              <label for="occ">Occasion</label>
+              <select id="occ" name="occasion">
+                <option>Just tea, thank you</option>
+                <option>Birthday</option>
+                <option>Anniversary</option>
+                <option>First tea ceremony</option>
+                <option>Business / hosting</option>
+                <option>Whole counter (private)</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" id="fSlot">
+            <label>Sitting <b>*</b> — live seats shown per date</label>
+            <div class="slot-row" id="slotRow">
+              <button type="button" class="slot" data-slot="11:00" disabled><b>11:00</b><span>pick a date</span></button>
+              <button type="button" class="slot" data-slot="14:00" disabled><b>14:00</b><span>pick a date</span></button>
+              <button type="button" class="slot" data-slot="17:30" disabled><b>17:30</b><span>pick a date</span></button>
+              <button type="button" class="slot" data-slot="19:30" disabled style="display:none"><b>19:30</b><span>evening</span></button>
+            </div>
+            <p class="slotmsg" id="slotMsg">Select a date to see seat availability.</p>
+            <p class="err">Please choose a sitting with open seats.</p>
+          </div>
+
+          <div class="field" id="fParty">
+            <label>Guests <b>*</b></label>
+            <div class="party">
+              <button type="button" class="pm" id="pMinus" aria-label="Fewer guests">−</button>
+              <span class="pn" id="pNum">2</span>
+              <button type="button" class="pm" id="pPlus" aria-label="More guests">+</button>
+              <div class="seats" id="pSeats" aria-hidden="true"></div>
+            </div>
+            <p class="err">That party won't fit this sitting — see the note above.</p>
+          </div>
+
+          <div class="f-grid">
+            <div class="field" id="fName">
+              <label for="name">Name <b>*</b></label>
+              <input type="text" id="name" name="name" autocomplete="name" placeholder="Who shall we expect?">
+              <p class="err">Please tell us your name.</p>
+            </div>
+            <div class="field" id="fEmail">
+              <label for="email">Email <b>*</b></label>
+              <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com">
+              <p class="err">We need a valid email to confirm your seats.</p>
+            </div>
+          </div>
+
+          <div class="f-grid">
+            <div class="field">
+              <label for="phone">Phone <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="For day-of changes only">
+            </div>
+            <div class="field">
+              <label for="notes">Notes — allergies, teas you love, a pouch to set aside</label>
+              <input type="text" id="notes" name="notes" placeholder="e.g. no gluten · love charcoal roast · reserve an Ali Shan pouch">
+            </div>
+          </div>
+
+          <label class="housecheck" id="fHouse">
+            <input type="checkbox" id="house">
+            <span>I understand this is a <b>request</b>: the host will confirm by email (usually within a day), and I'll arrive fragrance-free and ten minutes early.</span>
+          </label>
+          <p class="err" id="houseErr" style="display:none;color:var(--shu);font-size:.78rem;margin-top:-14px">Please acknowledge the house notes so we can hold your request.</p>
+
+          <div class="res-actions">
+            <button type="submit" class="btn btn-solid" id="resSubmit">Request these seats <span class="ar">→</span></button>
+            <p class="fine">No payment is taken now. Cancellation is free up to 48 hours before your sitting.</p>
+          </div>
+        </form>
+
+        <div id="resDone" role="status">
+          <svg class="okmark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M20 33 L29 42 L45 24"/></svg>
+          <h3>Request received — ありがとうございます</h3>
+          <span class="ref" id="doneRef">TSB-0000</span>
+          <dl class="summ">
+            <div><dt>Sitting</dt><dd id="doneDate">—</dd></div>
+            <div><dt>Time</dt><dd id="doneTime">—</dd></div>
+            <div><dt>Guests</dt><dd id="doneParty">—</dd></div>
+            <div><dt>Name</dt><dd id="doneName">—</dd></div>
+            <div><dt>Reply to</dt><dd id="doneEmail">—</dd></div>
+          </dl>
+          <p class="note">Your request is with the host. Expect a personal confirmation by email — usually within 24 hours — with card details and house notes for your sitting.</p>
+          <div class="done-actions">
+            <button class="btn btn-ink" id="icsBtn" type="button">Add to calendar (.ics) <span class="ar">↓</span></button>
+            <button class="btn" id="againBtn" type="button">Make another request</button>
+          </div>
+        </div>
+        <noscript><p style="padding:24px;font-size:.9rem">Please enable JavaScript to request seats, or write to hello@tsubakitearoom.co.uk.</p></noscript>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VISIT / FAQ ================= -->
+<section id="visit">
+  <div class="wrap faq-grid">
+    <div>
+      <p class="eyebrow"><span data-scramble>Questions</span></p>
+      <h2 class="big lm"><span class="lm-i">Before you come</span></h2>
+      <div style="margin-top:34px" id="faq">
+        <div class="acc" data-open>
+          <button class="acc-btn" aria-expanded="true">How do reservations work?<span class="pl"></span></button>
+          <div class="acc-panel"><div><p>Request a seat on this page and the host confirms personally, usually within a day. We hold your place until the sitting begins; payment is arranged at confirmation. Cancellation is free up to 48 hours out.</p></div></div>
+        </div>
+        <div class="acc">
+          <button class="acc-btn" aria-expanded="false">I'm new to tea. Will I be lost?<span class="pl"></span></button>
+          <div class="acc-panel"><div><p>No. The ceremony is narrated softly as it happens — what the leaf is, why the water is that temperature — and there is nothing to memorise or perform. Enthusiasts and the merely curious sit at the same counter.</p></div></div>
+        </div>
+        <div class="acc">
+          <button class="acc-btn" aria-expanded="false">Dietary needs and allergies?<span class="pl"></span></button>
+          <div class="acc-panel"><div><p>Tell us in the reservation notes. Confections can be made gluten-free, vegan, or low-sugar, and tea is naturally free of the major allergens. Caffeine sensitivity is worth flagging — we can steer the sitting toward lighter, later-harvest leaves.</p></div></div>
+        </div>
+        <div class="acc">
+          <button class="acc-btn" aria-expanded="false">Can we book the whole counter?<span class="pl"></span></button>
+          <div class="acc-panel"><div><p>Yes — a party of eight takes the room entirely, same format, same price per person. Choose “Whole counter (private)” as your occasion and we'll arrange it with you directly.</p></div></div>
+        </div>
+        <div class="acc">
+          <button class="acc-btn" aria-expanded="false">Photography and phones?<span class="pl"></span></button>
+          <div class="acc-panel"><div><p>Quiet photography of tea and ware is welcome, without flash. We ask phones to stay silenced and laptops to stay home — the counter has no sockets and the sitting has no agenda.</p></div></div>
+        </div>
+        <div class="acc">
+          <button class="acc-btn" aria-expanded="false">Children?<span class="pl"></span></button>
+          <div class="acc-panel"><div><p>We welcome guests from age 12. The sitting is 90 minutes of mostly still attention, and younger tea lovers tend to prefer our take-home pouches.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="visit-card reveal">
+      <div class="vc-h"><span>Finding the room</span><span class="seal">椿</span></div>
+      <div class="vc-b">
+        <div class="addr">
+          <b>Tsubaki Tea Room</b><br>
+          12 Elder Row, Islington<br>
+          London N1 2QW<br>
+          <span style="color:var(--ink-2);font-size:.86rem">Three minutes from Angel station · look for the noren curtain</span>
+        </div>
+        <dl class="hours">
+          <div style="display:contents"><dt>Wednesday</dt><dd>11:00 · 14:00 · 17:30</dd></div>
+          <div style="display:contents"><dt>Thursday</dt><dd>11:00 · 14:00 · 17:30</dd></div>
+          <div style="display:contents"><dt>Friday</dt><dd>11:00 · 14:00 · 17:30</dd></div>
+          <div style="display:contents"><dt>Saturday</dt><dd>11:00 · 14:00 · 17:30 · 19:30</dd></div>
+          <div style="display:contents"><dt>Sunday</dt><dd>11:00 · 14:00 · 17:30</dd></div>
+          <div class="off" style="display:contents"><dt>Mon – Tue</dt><dd>The kettle rests</dd></div>
+        </dl>
+        <p class="smallprint">Doors open ten minutes before each sitting and close at the first pour. Please arrive fragrance-free. The room is step-free; let us know any access needs in your request and we'll set the counter accordingly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site dark">
+  <div class="wrap ft-grid">
+    <div class="ft-brand">
+      <div class="nm"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="4" fill="#b03a26"/><g fill="#f1e8d2"><circle cx="20" cy="11" r="4.4"/><circle cx="28.6" cy="17.2" r="4.4"/><circle cx="25.3" cy="27.5" r="4.4"/><circle cx="14.7" cy="27.5" r="4.4"/><circle cx="11.4" cy="17.2" r="4.4"/></g><circle cx="20" cy="20" r="3.4" fill="#f1e8d2"/></svg>Tsubaki Tea Room</div>
+      <p>A counter for eight, a kettle for everyone. Single-origin teas from Japan and Taiwan, poured with care in Islington.</p>
+    </div>
+    <div class="ft-col">
+      <h5>Visit</h5>
+      <ul>
+        <li>12 Elder Row, Islington</li>
+        <li>London N1 2QW</li>
+        <li>Wed – Sun · seatings 11:00 / 14:00 / 17:30</li>
+        <li>Saturday adds 19:30</li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Words</h5>
+      <ul>
+        <li><a href="mailto:hello@tsubakitearoom.co.uk">hello@tsubakitearoom.co.uk</a></li>
+        <li><a href="tel:+442079460108">020 7946 0108</a></li>
+        <li><a href="#reserve">Request a seat</a></li>
+        <li><a href="#shop">Take-home shelf</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>What's on the kettle</h5>
+      <p style="font-size:.86rem;color:var(--cream-55)">A short letter when new harvests land — four or five a year, never more.</p>
+      <form id="newsForm" novalidate>
+        <input type="email" id="newsEmail" placeholder="your@email.com" aria-label="Email for the tea letter">
+        <button type="submit">Join</button>
+      </form>
+      <p class="news-ok" id="newsOk">Thank you — you're on the list for the next arrival. 茶</p>
+    </div>
+  </div>
+  <div class="wrap ft-bottom">
+    <span>© <span id="yr"></span> Tsubaki Tea Room</span>
+    <span>一期一会 — one meeting, one opportunity</span>
+    <span>Eight seats · Reservation only</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+document.documentElement.classList.add('js');
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var CAP=8;
+
+/* ---------- data ---------- */
+var TEAS=[
+ {n:"Tsuyu Hikari Sencha",en:"First-flush sencha",o:"japan",r:"Kawane, Shizuoka",c:"Tsuyu Hikari",h:"Spring 2025",t:"green",liq:"#b9c06b",price:14,notes:"Dew, snap pea, a long sweet finish",temp:"60°C",leaf:"6 g",time:"90 s"},
+ {n:"Gyokuro ‘Asahi’",en:"Shaded gyokuro",o:"japan",r:"Uji, Kyoto",c:"Asahi",h:"Spring 2025",t:"green",liq:"#93aa5b",price:22,notes:"Nori, umami broth, cool jade",temp:"50°C",leaf:"7 g",time:"2 min"},
+ {n:"Obubu Hōjicha",en:"Charcoal-roasted",o:"japan",r:"Wazuka, Kyoto",c:"Yabukita",h:"Roasted 2025",t:"green",liq:"#b57a3e",price:10,notes:"Roast, cocoa shell, warm wood",temp:"95°C",leaf:"5 g",time:"45 s"},
+ {n:"Ali Shan Jin Xuan",en:"High-mountain oolong",o:"taiwan",r:"Chiayi · 1,200 m",c:"Jin Xuan",h:"Spring 2025",t:"oolong",liq:"#d3aa50",price:18,notes:"Cream, gardenia, mountain air",temp:"90°C",leaf:"7 g",time:"60 s"},
+ {n:"Dong Ding Traditional",en:"Charcoal-roasted oolong",o:"taiwan",r:"Lugu, Nantou",c:"Qing Xin",h:"Winter 2024",t:"oolong",liq:"#a5682a",price:19,notes:"Roast sugar, orchid, dried apricot",temp:"95°C",leaf:"7 g",time:"50 s"},
+ {n:"Oriental Beauty",en:"Bug-bitten bai hao",o:"taiwan",r:"Hsinchu",c:"Qing Xin Da Mao",h:"Summer 2024",t:"oolong",liq:"#c07f36",price:21,notes:"Honey, ripe peach, muscat",temp:"85°C",leaf:"5 g",time:"75 s"},
+ {n:"Sun Moon Lake Black",en:"Assamica black tea",o:"taiwan",r:"Yuchi, Nantou",c:"TTES #18",h:"Summer 2024",t:"black",liq:"#7a3d1d",price:17,notes:"Menthol, cinnamon bark, malt",temp:"95°C",leaf:"5 g",time:"3 min"},
+ {n:"Alishan Four Seasons",en:"Lightly rolled oolong",o:"taiwan",r:"Alishan · 1,400 m",c:"Si Ji Chun",h:"Spring 2025",t:"oolong",liq:"#c8a83f",price:16,notes:"Lilac, fresh cream, green mango",temp:"90°C",leaf:"7 g",time:"55 s"}
+];
+var CUPS=[
+ {n:"Ash-Glaze Yunomi",m:"Wood-ash glaze · stoneware",p:38,g:["#8a8f7a","#4c5244"],flag:"one left"},
+ {n:"Iron-Speckle Chawan",m:"Iron speckle · rough foot",p:64,g:["#5d4a3a","#2e2620"],flag:"one of one"},
+ {n:"Shino Thumbrest Cup",m:"Shino glaze · orange peel",p:42,g:["#d8b98a","#a5622f"],flag:"one of one"},
+ {n:"Indigo Slip Guinomi",m:"Indigo slip · porcelain",p:30,g:["#3f5a7a","#20304a"],flag:"two left"}
+];
+
+/* ---------- utilities ---------- */
+function pad(n){return (n<10?'0':'')+n}
+function today(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function addDays(n){var d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function parseISO(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function fmtLong(s){return parseISO(s).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function fnv(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){var t=seed+0x6D2B79F5;return function(){t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function drawLiquor(cv,color){
+  var s=6;cv.width=300*s;cv.height=160*s;var x=cv.getContext('2d');x.scale(s,s);
+  var g=x.createRadialGradient(150,70,10,150,80,170);
+  g.addColorStop(0,color);g.addColorStop(.55,color);g.addColorStop(1,'rgba(30,22,10,.92)');
+  x.fillStyle='#1c1811';x.fillRect(0,0,300,160);
+  x.fillStyle=g;x.fillRect(0,0,300,160);
+  x.globalAlpha=.12;x.fillStyle='#fff';
+  x.beginPath();x.ellipse(110,52,60,16,-0.5,0,7);x.fill();
+  x.globalAlpha=.08;
+  for(var i=0;i<70;i++){x.fillStyle=i%2?'#fff':'#000';x.fillRect(Math.random()*300,Math.random()*160,1.4,1.4)}
+  x.globalAlpha=1;
+}
+
+/* ---------- header / progress / menu ---------- */
+var header=$('#siteHeader'),bar=$('#progress');
+function onScroll(){
+  header.classList.toggle('scrolled',window.scrollY>10);
+  var h=document.documentElement,max=h.scrollHeight-innerHeight;
+  bar.style.width=(max>0?(window.scrollY/max)*100:0)+'%';
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+var burger=$('#burger');
+function closeMenu(){document.body.classList.remove('menu-open');burger.setAttribute('aria-expanded','false');$('#menu').setAttribute('aria-hidden','true')}
+burger.addEventListener('click',function(){var open=document.body.classList.toggle('menu-open');burger.setAttribute('aria-expanded',open);$('#menu').setAttribute('aria-hidden',!open)});
+$$('#menu a').forEach(function(a){a.addEventListener('click',closeMenu)});
+addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
+
+/* ---------- reveal + line-mask ---------- */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.16,rootMargin:'0px 0px -6% 0px'});
+$$('.reveal,.lm').forEach(function(el){if(reduced){el.classList.add('in')}else io.observe(el)});
+
+/* ---------- scramble decode ---------- */
+var POOL='椿茶湯煎席静香和敬清寂一期会空山水霧';
+function scramble(el){
+  var fin=el.dataset.txt;var t0=null,dur=850;
+  function fr(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/dur);var n=Math.floor(p*fin.length);var out=fin.slice(0,n);
+    for(var i=n;i<fin.length;i++){out+=fin[i]===' '?' ':POOL[Math.floor(Math.random()*POOL.length)]}
+    el.textContent=out;if(p<1)requestAnimationFrame(fr);else el.textContent=fin}
+  requestAnimationFrame(fr);
+}
+$$('[data-scramble]').forEach(function(el){el.dataset.txt=el.textContent});
+if(!reduced){
+  var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){scramble(e.target);sio.unobserve(e.target)}})},{threshold:.6});
+  $$('[data-scramble]').forEach(function(el){sio.observe(el)});
+}
+
+/* ---------- sumi canvas ---------- */
+(function(){
+  var cv=$('#sumi'),open=$('#opening');if(!cv)return;
+  var ctx=cv.getContext('2d'),w,h,dpr,running=false,t=0;
+  var blobs=[
+    {x:.78,y:.24,r:.52,c:'119,137,90',a:.16,sx:.05,sy:.04,p:0},
+    {x:.16,y:.7,r:.55,c:'60,79,51',a:.12,sx:.04,sy:.05,p:2},
+    {x:.5,y:.45,r:.6,c:'165,128,44',a:.07,sx:.03,sy:.03,p:4},
+    {x:.9,y:.8,r:.4,c:'176,58,38',a:.06,sx:.05,sy:.06,p:1}
+  ];
+  function size(){dpr=Math.min(2,devicePixelRatio||1);w=open.clientWidth;h=open.clientHeight;cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+  function paint(){
+    ctx.clearRect(0,0,w,h);
+    blobs.forEach(function(b){
+      var bx=b.x*w+Math.sin(t*b.sx+b.p)*w*.05,by=b.y*h+Math.cos(t*b.sy+b.p)*h*.045,br=b.r*Math.min(w,h)*(.9+.1*Math.sin(t*.07+b.p));
+      var g=ctx.createRadialGradient(bx,by,br*.05,bx,by,br);
+      g.addColorStop(0,'rgba('+b.c+','+b.a+')');g.addColorStop(1,'rgba('+b.c+',0)');
+      ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+    });
+  }
+  size();paint();
+  addEventListener('resize',function(){size();if(reduced)paint()});
+  if(!reduced){
+    var loop=function(){t++;paint();if(running)requestAnimationFrame(loop)};
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting&&!running){running=true;requestAnimationFrame(loop)}
+      else if(!e.isIntersecting)running=false;
+    })}).observe(open);
+  }
+})();
+
+/* ---------- today card ---------- */
+(function(){
+  var t=today(),d=parseISO(t),day=d.getDay();
+  var slots=(day===1||day===2)?null:(day===6?['11:00','14:00','17:30','19:30']:['11:00','14:00','17:30']);
+  $('#todaySlots').textContent=slots?slots.join(' · '):'Closed today';
+  $('#todayTea').textContent=TEAS[fnv(t)%TEAS.length].n;
+  var el=$('#nextAvail');
+  if(slots){el.innerHTML='Today is open — seatings at <b>'+slots.join(', ')+'</b>. Requests confirmed within 24 h.'}
+  else{
+    var nd=new Date(d);for(var i=1;i<=7;i++){nd.setDate(nd.getDate()+1);var g=nd.getDay();if(g>=3&&g<=0){break}}
+    el.innerHTML='Closed today. Next open day: <b>'+nd.toLocaleDateString('en-GB',{weekday:'long'})+'</b>.';
+  }
+})();
+
+/* ---------- tea cards ---------- */
+(function(){
+  var grid=$('#teaGrid');
+  TEAS.forEach(function(tea,i){
+    var card=document.createElement('article');
+    card.className='tea-card reveal';card.dataset.o=tea.o;card.dataset.t=tea.t;card.style.setProperty('--d',(i%4)*0.07+'s');
+    card.innerHTML=
+      '<div class="sw"><canvas aria-hidden="true"></canvas><span class="type">'+tea.t+'</span>'+
+      (tea.o==='japan'?'<span class="flag">日本</span>':'<span class="flag">台湾</span>')+'</div>'+
+      '<div class="bd"><h3>'+tea.n+'</h3><p class="orig">'+tea.en+' · '+tea.r+' · '+tea.c+' · '+tea.h+'</p>'+
+      '<p class="notes">'+tea.notes+'</p>'+
+      '<div class="meta"><div><b>'+tea.temp+'</b><span>water</span></div><div><b>'+tea.leaf+'</b><span>leaf</span></div><div><b>'+tea.time+'</b><span>steep</span></div></div>'+
+      '<div class="ft"><span class="price">£'+tea.price+' <small>/ 30 g</small></span><button type="button" class="addbtn" data-tea="'+tea.n+'">Reserve a pouch</button></div></div>';
+    grid.appendChild(card);
+    drawLiquor(card.querySelector('canvas'),tea.liq);
+    if(!reduced)io.observe(card);else card.classList.add('in');
+  });
+  $$('.fbtn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      $$('.fbtn').forEach(function(b){b.classList.remove('on')});btn.classList.add('on');
+      var f=btn.dataset.filter;
+      $$('.tea-card',grid).forEach(function(c){
+        var show=f==='all'||c.dataset.o===f||c.dataset.t===f;
+        c.classList.toggle('hide',!show);
+        if(show&&!reduced){c.style.opacity=0;c.style.transform='translateY(14px)';requestAnimationFrame(function(){requestAnimationFrame(function(){c.style.opacity='';c.style.transform=''})})}
+      });
+    });
+  });
+})();
+
+/* ---------- take home lists ---------- */
+(function(){
+  var ll=$('#leafList');
+  TEAS.forEach(function(tea){
+    var row=document.createElement('div');row.className='leaf-row';
+    row.innerHTML='<span class="dot" style="background:'+tea.liq+'"></span>'+
+      '<div><h4>'+tea.n+'</h4><p>'+tea.r+' · '+tea.notes+'</p></div>'+
+      '<span class="pr">£'+tea.price+'</span>'+
+      '<button type="button" class="addbtn" data-tea="'+tea.n+'">Set aside</button>';
+    ll.appendChild(row);
+  });
+  var cg=$('#cupsGrid');
+  CUPS.forEach(function(cup,i){
+    var id='cg'+i;
+    var card=document.createElement('div');card.className='cup-card reveal';card.style.setProperty('--d',(i%2)*0.1+'s');
+    card.innerHTML=
+      '<svg viewBox="0 0 120 110" width="120" height="110" aria-hidden="true">'+
+      '<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1">'+
+      '<stop offset="0" stop-color="'+cup.g[0]+'"/><stop offset="1" stop-color="'+cup.g[1]+'"/></linearGradient></defs>'+
+      '<ellipse cx="60" cy="98" rx="30" ry="5" fill="rgba(35,42,32,.14)"/>'+
+      '<path d="M28 32 Q26 82 42 92 L78 92 Q94 82 92 32 Q76 40 60 40 Q44 40 28 32 Z" fill="url(#'+id+')" stroke="rgba(35,42,32,.35)"/>'+
+      '<ellipse cx="60" cy="33" rx="32" ry="8" fill="rgba(20,16,10,.55)"/>'+
+      '<ellipse cx="60" cy="32" rx="32" ry="8" fill="none" stroke="rgba(244,237,218,.5)"/>'+
+      '<path d="M34 46 Q60 56 86 46" fill="none" stroke="rgba(244,237,218,.28)" stroke-width="2"/></svg>'+
+      '<h4>'+cup.n+'</h4><p class="mt">'+cup.m+'</p>'+
+      '<div class="row"><span class="pr">£'+cup.p+'</span><span class="one">'+cup.flag+'</span></div>';
+    cg.appendChild(card);
+    if(!reduced)io.observe(card);else card.classList.add('in');
+  });
+  /* set-aside buttons -> prefill reservation note */
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.addbtn');if(!b||b.classList.contains('added'))return;
+    var tea=b.dataset.tea,notes=$('#notes'),tag='Please set aside a 30 g pouch of '+tea+' with my reservation.';
+    if(notes.value.indexOf(tea)===-1){notes.value=(notes.value?notes.value+' · ':'')+tag}
+    b.classList.add('added');b.textContent='✓ Noted';
+    if(b.closest('#shop')){$('#reserve').scrollIntoView({behavior:reduced?'auto':'smooth'});notes.focus({preventScroll:true})}
+  });
+})();
+
+/* ---------- marquee duplicate ---------- */
+(function(){var t=$('#mqTrack');if(t)t.innerHTML+=t.innerHTML})();
+
+/* ---------- ceremony scroll spy ---------- */
+(function(){
+  var steps=$$('.step'),ks=$$('.kanji-stage .k'),fill=$('#stepFill'),stepsWrap=$('#steps');
+  var mins=['Minute 00','Minute 10','Minute 30','Minute 45','Minute 65','Minute 80'];
+  var titles=['Arrival & the warm cup','First infusion — sencha','The pause & the pairing','Second life of the leaf','A cool, quiet pour','Farewell & tea to carry'];
+  var texts=[
+    'Take your seat at the counter. A small warm cup is placed in your hands before a word is spoken.',
+    'A spring sencha, short and cool steep, passed down the counter seat by seat.',
+    'Sweetness first, tea after. We talk origin — garden, cultivar, maker.',
+    'The same leaves again: hotter water, quicker pour, a changed cup.',
+    'The room slows. A lighter, cooler brew while the kettle murmurs.',
+    'A bow, a 10 g pouch of the day’s leaf, and notes for your own kettle.'
+  ];
+  function setActive(i){
+    steps.forEach(function(s,j){s.classList.toggle('on',j===i)});
+    ks.forEach(function(k,j){k.classList.toggle('on',j===i)});
+    $('#cnowMin').textContent=mins[i];$('#cnowTitle').textContent=titles[i];$('#cnowText').textContent=texts[i];
+    $('#cCount').textContent=pad(i+1);
+    var st=steps[i],top=st.offsetTop-stepsWrap.offsetTop,h=st.offsetHeight;
+    fill.style.height=(top-stepsWrap.offsetTop+h/2)+'px';
+    if(reduced)fill.style.height=(steps[i].offsetTop+steps[i].offsetHeight/2)+'px';
+  }
+  setActive(0);
+  if(!('IntersectionObserver' in window))return;
+  var sp=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting)setActive(+e.target.dataset.step)});
+  },{rootMargin:'-42% 0px -42% 0px'});
+  steps.forEach(function(s){sp.observe(s)});
+})();
+
+/* ---------- room plan seats ---------- */
+(function(){
+  var plan=$('#plan');if(!plan)return;
+  var seats=$$('.seat',plan),bench=$('#counterBench');
+  var pio=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;pio.unobserve(plan);
+      bench.style.strokeDashoffset=0;
+      seats.forEach(function(s,i){setTimeout(function(){s.classList.add('lit')},reduced?0:260+i*180)});
+    });
+  },{threshold:.4});
+  pio.observe(plan);
+})();
+
+/* ---------- faq accordion ---------- */
+$$('.acc-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var acc=btn.parentElement,open=acc.hasAttribute('data-open');
+    $$('.acc').forEach(function(a){a.removeAttribute('data-open');$('.acc-btn',a).setAttribute('aria-expanded','false')});
+    if(!open){acc.setAttribute('data-open','');btn.setAttribute('aria-expanded','true')}
+  });
+});
+
+/* ---------- availability engine ---------- */
+var sessionReq={};
+function openDay(ds){var g=parseISO(ds).getDay();return g>=3||g===0}
+function isSaturday(ds){return parseISO(ds).getDay()===6}
+function bookedFor(ds,slot){var r=rng(fnv(ds+'|'+slot));if(r()<0.22)return CAP;return Math.floor(r()*7)}
+function remainingFor(ds,slot){
+  var req=(sessionReq[ds]&&sessionReq[ds][slot])||0;
+  return Math.max(0,CAP-bookedFor(ds,slot)-req);
+}
+
+/* ---------- reservation form ---------- */
+var state={date:null,slot:null,party:2};
+var dateEl=$('#date'),slotRow=$('#slotRow'),slotMsg=$('#slotMsg'),pNum=$('#pNum'),pSeats=$('#pSeats');
+dateEl.min=today();dateEl.max=addDays(60);
+for(var i=0;i<CAP;i++){var dot=document.createElement('i');pSeats.appendChild(dot)}
+function paintParty(){
+  pNum.textContent=state.party;
+  $$('i',pSeats).forEach(function(d,j){d.classList.toggle('on',j<state.party)});
+}
+paintParty();
+function slotButtons(){return $$('.slot',slotRow)}
+function renderSlots(){
+  var ds=state.date;
+  var hasEvening=ds&&isSaturday(ds);
+  slotButtons().forEach(function(b){
+    var s=b.dataset.slot;
+    if(s==='19:30'){b.style.display=hasEvening?'':'none'}
+    if(!ds||!openDay(ds)){b.disabled=true;b.querySelector('span').textContent='pick a date';b.classList.remove('sel');return}
+    var rem=remainingFor(ds,s);
+    b.disabled=rem<=0;
+    b.querySelector('span').textContent=rem<=0?'full':rem+' of 8 open';
+    b.classList.toggle('sel',state.slot===s);
+  });
+  if(!ds){slotMsg.textContent='Select a date to see seat availability.';return}
+  if(!openDay(ds)){state.slot=null;slotMsg.innerHTML='We rest on Mondays and Tuesdays — the kettle is warm <b>Wednesday to Sunday</b>.';return}
+  var total=slotButtons().reduce(function(a,b){return a+(b.style.display==='none'?0:(remainingFor(ds,b.dataset.slot)||0))},0);
+  if(state.slot){var rem=remainingFor(ds,state.slot);
+    if(state.party>rem){state.party=rem;paintParty()}
+    slotMsg.innerHTML='Sitting '+state.slot+' — <b>'+rem+' seat'+(rem===1?'':'s')+'</b> open at the counter.';
+  }else{
+    slotMsg.innerHTML=total?('Choose a sitting — '+total+' seats open across the day.'):'Every sitting is full this day — try a nearby date.';
+  }
+}
+dateEl.addEventListener('change',function(){
+  state.date=dateEl.value||null;state.slot=null;clearErr('fDate');renderSlots();
+});
+slotRow.addEventListener('click',function(e){
+  var b=e.target.closest('.slot');if(!b||b.disabled)return;
+  state.slot=b.dataset.slot;clearErr('fSlot');
+  var rem=remainingFor(state.date,state.slot);
+  if(state.party>rem){state.party=rem}
+  paintParty();renderSlots();
+});
+$('#pMinus').addEventListener('click',function(){if(state.party>1){state.party--;paintParty();clearErr('fParty')}});
+$('#pPlus').addEventListener('click',function(){
+  var max=state.slot?remainingFor(state.date,state.slot):CAP;
+  if(state.party<max){state.party++;paintParty();clearErr('fParty')}
+  else if(state.slot){slotMsg.innerHTML='Only <b>'+max+'</b> seat'+(max===1?'':'s')+' remain in this sitting — for more, choose another time or book the whole counter on a fresh date.'}
+  else{slotMsg.textContent='Pick a sitting first, then size your party to the open seats.'}
+});
+function markErr(id){var f=document.getElementById(id);if(f){f.classList.add('invalid');if(!reduced){f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}}}
+function clearErr(id){var f=document.getElementById(id);if(f)f.classList.remove('invalid')}
+['name','email'].forEach(function(n){$('#'+n).addEventListener('input',function(){clearErr('f'+n[0].toUpperCase()+n.slice(1))})});
+$('#house').addEventListener('change',function(){$('#houseErr').style.display='none'});
+
+function makeRef(){var A='ABCDEFGHJKMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<4;i++)s+=A[Math.floor(Math.random()*A.length)];return 'TSB-'+s}
+var lastConfirm=null;
+$('#resForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var ok=true;
+  if(!state.date||!openDay(state.date)){markErr('fDate');ok=false}
+  if(!state.slot||remainingFor(state.date,state.slot)<=0){markErr('fSlot');ok=false}
+  var rem=state.slot?remainingFor(state.date,state.slot):0;
+  if(state.party<1||state.party>rem){markErr('fParty');ok=false}
+  if(!$('#name').value.trim()){markErr('fName');ok=false}
+  if(!/.+@.+\..+/.test($('#email').value.trim())){markErr('fEmail');ok=false}
+  if(!$('#house').checked){$('#houseErr').style.display='block';ok=false}
+  if(!ok){slotMsg.innerHTML=ok?'':'Please review the highlighted fields.';return}
+  var btn=$('#resSubmit');btn.disabled=true;btn.innerHTML='Sending request…';
+  setTimeout(function(){
+    var ref=makeRef();
+    sessionReq[state.date]=sessionReq[state.date]||{};
+    sessionReq[state.date][state.slot]=(sessionReq[state.date][state.slot]||0)+state.party;
+    lastConfirm={ref:ref,date:state.date,slot:state.slot,party:state.party,name:$('#name').value.trim(),email:$('#email').value.trim()};
+    $('#doneRef').textContent=ref;
+    $('#doneDate').textContent=fmtLong(state.date);
+    $('#doneTime').textContent=state.slot+' · 90 minutes';
+    $('#doneParty').textContent=state.party+(state.party===1?' guest':' guests')+(state.party===8?' — the whole counter':'');
+    $('#doneName').textContent=lastConfirm.name;
+    $('#doneEmail').textContent=lastConfirm.email;
+    $('#resForm').style.display='none';
+    var done=$('#resDone');done.classList.remove('show');void done.offsetWidth;done.classList.add('show');
+    done.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+    btn.disabled=false;btn.innerHTML='Request these seats <span class="ar">→</span>';
+    renderSlots();
+  },reduced?150:950);
+});
+$('#againBtn').addEventListener('click',function(){
+  $('#resDone').classList.remove('show');
+  var f=$('#resForm');f.style.display='grid';f.reset();
+  state.date=null;state.slot=null;state.party=2;paintParty();renderSlots();
+  $('#reserve').scrollIntoView({behavior:reduced?'auto':'smooth'});
+});
+$('#icsBtn').addEventListener('click',function(){
+  if(!lastConfirm)return;
+  var c=lastConfirm,p=c.date.split('-'),hm=c.slot.split(':');
+  var start=new Date(+p[0],+p[1]-1,+p[2],+hm[0],+hm[1]);
+  var end=new Date(start.getTime()+105*60000);
+  function st(d){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00'}
+  function utc(d){return d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+'T'+pad(d.getUTCHours())+pad(d.getUTCMinutes())+'00Z'}
+  var lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Tsubaki Tea Room//EN','BEGIN:VEVENT',
+    'UID:'+c.ref+'@tsubakitearoom.co.uk','DTSTAMP:'+utc(new Date()),'DTSTART:'+st(start),'DTEND:'+st(end),
+    'SUMMARY:Tsubaki Tea Room — 90-minute tea ceremony',
+    'LOCATION:Tsubaki Tea Room\\, 12 Elder Row\\, Islington\\, London N1 2QW',
+    'DESCRIPTION:Reference '+c.ref+' · '+c.party+' guest(s). This is a request — confirmation follows by email.',
+    'END:VEVENT','END:VCALENDAR'];
+  var blob=new Blob([lines.join('\r\n')],{type:'text/calendar'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tsubaki-tea-ceremony-'+c.date+'.ics';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+});
+renderSlots();
+
+/* ---------- newsletter ---------- */
+$('#newsForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var em=$('#newsEmail');
+  if(!/.+@.+\..+/.test(em.value.trim())){em.style.borderBottom='1px solid #d9705a';em.focus();return}
+  em.style.borderBottom='';$('#newsOk').style.display='block';this.style.display='none';
+});
+
+$('#yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

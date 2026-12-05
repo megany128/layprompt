@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tsubaki Tea Room · 90-minute tea ceremony</title>
+  <style>
+    /* ---------- RESET & GLOBAL ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Iowan Old Style', 'Palatino', 'Georgia', 'Times New Roman', serif;
+      background-color: #fcf9f5;   /* warm off-white, like unbleached paper */
+      color: #2c2a27;              /* deep ink */
+      line-height: 1.6;
+      font-weight: 300;
+      padding: 2.5rem 1.5rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .page {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* ---------- TYPOGRAPHY & ELEMENTS ---------- */
+    h1, h2, h3 {
+      font-weight: 350;
+      letter-spacing: 0.04em;
+      line-height: 1.3;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #3e3a35;
+      margin-bottom: 0.25rem;
+    }
+
+    .subhead {
+      font-size: 1.1rem;
+      color: #7a6e62;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid #dcd2c8;
+      padding-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 1.7rem;
+      color: #4a423b;
+      margin-bottom: 1.2rem;
+      border-bottom: 1px solid #e3dad0;
+      padding-bottom: 0.4rem;
+      letter-spacing: 0.03em;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      color: #5e554c;
+      margin-bottom: 0.6rem;
+      letter-spacing: 0.02em;
+    }
+
+    p, li, label, input, textarea, button {
+      font-size: 1rem;
+      color: #3b3732;
+    }
+
+    a {
+      color: #756b5f;
+      text-decoration: none;
+      border-bottom: 1px solid #cfc4b8;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    a:hover {
+      color: #3d352e;
+      border-bottom-color: #8f8376;
+    }
+
+    /* ---------- LAYOUT & SPACING ---------- */
+    .intro {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .two-col {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .col {
+      flex: 1 1 280px;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(1px);
+    }
+
+    .tea-list {
+      list-style: none;
+    }
+
+    .tea-list li {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed #ddd2c6;
+      padding: 0.75rem 0;
+    }
+
+    .tea-list .origin {
+      font-style: italic;
+      color: #7e7266;
+    }
+
+    .detail-block {
+      background-color: #f6f2ec;
+      padding: 1.8rem 2rem;
+      border-left: 4px solid #cbb9a8;
+      margin: 2rem 0;
+    }
+
+    .price-highlight {
+      font-size: 1.6rem;
+      font-weight: 350;
+      letter-spacing: 0.05em;
+      color: #4f463d;
+    }
+
+    .price-highlight small {
+      font-size: 0.9rem;
+      color: #7d7063;
+      font-weight: 300;
+      margin-left: 0.5rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* ---------- FORM ---------- */
+    .reserve-section {
+      margin-top: 2rem;
+      border-top: 1px solid #dcd2c8;
+      padding-top: 2.2rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.4rem 2rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group.full-width {
+      grid-column: span 2;
+    }
+
+    label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #635a50;
+    }
+
+    input, textarea {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #cbbfb2;
+      padding: 0.6rem 0.2rem 0.5rem 0.1rem;
+      font-family: inherit;
+      font-size: 1rem;
+      color: #2c2a27;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      border-radius: 0;
+    }
+
+    input:focus, textarea:focus {
+      border-bottom-color: #8a7b6b;
+      background: rgba(240, 235, 228, 0.5);
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .number-note {
+      font-size: 0.8rem;
+      color: #8f8376;
+      margin-top: 0.2rem;
+    }
+
+    .btn {
+      background: #4f463d;
+      color: #fcf9f5;
+      border: 1px solid #4f463d;
+      padding: 0.9rem 2.8rem;
+      font-size: 0.95rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+      font-family: inherit;
+      border-radius: 0;
+      margin-top: 1rem;
+      width: fit-content;
+    }
+
+    .btn:hover {
+      background: #2f2a25;
+      border-color: #2f2a25;
+      color: #fff9f0;
+    }
+
+    .btn:active {
+      background: #1f1b17;
+    }
+
+    /* ---------- CONFIRMATION MESSAGE ---------- */
+    .confirmation-message {
+      margin-top: 1.8rem;
+      padding: 1.2rem 1.8rem;
+      background: #eae4dc;
+      border-left: 4px solid #8d7d6b;
+      color: #3b352f;
+      font-style: italic;
+      display: none;
+      border-radius: 0 4px 4px 0;
+      transition: opacity 0.3s;
+    }
+
+    .confirmation-message.show {
+      display: block;
+    }
+
+    .confirmation-message strong {
+      font-style: normal;
+      font-weight: 500;
+    }
+
+    /* ---------- FOOTER / DETAILS ---------- */
+    .quiet-details {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: #7a6e62;
+      letter-spacing: 0.03em;
+      border-top: 1px solid #e3dad0;
+      padding-top: 1.8rem;
+    }
+
+    .quiet-details span {
+      margin-right: 2rem;
+      white-space: nowrap;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 680px) {
+      body {
+        padding: 1.8rem 1.2rem;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+      .form-group.full-width {
+        grid-column: span 1;
+      }
+      .two-col {
+        flex-direction: column;
+        gap: 1.8rem;
+      }
+      .detail-block {
+        padding: 1.4rem;
+      }
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+
+    /* subtle texture */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: radial-gradient(#d9cfc4 0.5px, transparent 0.5px);
+      background-size: 24px 24px;
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- header -->
+    <div class="intro">
+      <h1>Tsubaki Tea Room</h1>
+      <div class="subhead">Eight seats · single‑origin teas · 90 minutes</div>
+    </div>
+
+    <!-- descriptive content -->
+    <div class="two-col">
+      <div class="col">
+        <h2>Tea ceremony</h2>
+        <p style="margin-bottom: 1.4rem;">
+          A quiet, seated tasting of three single‑origin teas — sourced from small 
+          gardens in Japan and Taiwan. Each tea is prepared in handmade porcelain, 
+          with time to notice aroma, texture, and the hush between sips.
+        </p>
+        <p>
+          The room is intentionally spare: eight seats, no music, soft daylight. 
+          Every element has room to breathe.
+        </p>
+      </div>
+      <div class="col">
+        <h2>On the shelf</h2>
+        <ul class="tea-list">
+          <li>
+            <span>Uji Hikari</span>
+            <span class="origin">Kyoto, Japan</span>
+          </li>
+          <li>
+            <span>Shan Lin Xi</span>
+            <span class="origin">Nantou, Taiwan</span>
+          </li>
+          <li>
+            <span>Yamakai Sencha</span>
+            <span class="origin">Shizuoka, Japan</span>
+          </li>
+          <li>
+            <span>Muzha Tieguanyin</span>
+            <span class="origin">Taipei, Taiwan</span>
+          </li>
+        </ul>
+        <p style="margin-top: 1.4rem; font-size: 0.95rem; color: #685e54;">
+          Loose‑leaf tea and handmade cups are also available to take home.
+        </p>
+      </div>
+    </div>
+
+    <!-- reservation highlight -->
+    <div class="detail-block">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem;">
+        <span class="price-highlight">£45 <small>per person</small></span>
+        <span style="color: #6b5f53; letter-spacing: 0.08em;">RESERVATION ONLY · 90 MINUTES</span>
+      </div>
+      <p style="margin-top: 1rem; color: #544d45;">
+        By appointment. Each ceremony is limited to eight guests. Please request 
+        a date below — we will confirm by email within 24 hours.
+      </p>
+    </div>
+
+    <!-- reservation form -->
+    <section class="reserve-section">
+      <h2 style="border-bottom: none; margin-bottom: 1.8rem;">Request a reservation</h2>
+
+      <form id="reservationForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" placeholder="e.g. Aiko Tanaka" autocomplete="name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+          <div class="form-group">
+            <label for="date">Preferred date</label>
+            <input type="date" id="date" name="date" required>
+          </div>
+          <div class="form-group">
+            <label for="guests">Number of guests</label>
+            <input type="number" id="guests" name="guests" min="1" max="8" value="2" required>
+            <span class="number-note">Maximum 8 people</span>
+          </div>
+          <div class="form-group full-width">
+            <label for="notes">Notes or requests <span style="text-transform: none; font-weight: 300;">(optional)</span></label>
+            <textarea id="notes" name="notes" placeholder="Tea preferences, accessibility needs, or anything else we should know."></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="btn" id="submitBtn">Request reservation</button>
+      </form>
+
+      <div id="confirmationMessage" class="confirmation-message" role="status" aria-live="polite">
+        <!-- filled by JS -->
+      </div>
+    </section>
+
+    <!-- quiet details footer -->
+    <div class="quiet-details">
+      <span>12 Tsubaki Lane, London</span>
+      <span>by appointment only</span>
+      <span>hello@tsubaki.room</span>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const form = document.getElementById('reservationForm');
+      const confirmationEl = document.getElementById('confirmationMessage');
+      const submitBtn = document.getElementById('submitBtn');
+
+      // set a sensible default date (next week) for convenience
+      const dateInput = document.getElementById('date');
+      if (dateInput) {
+        const nextWeek = new Date();
+        nextWeek.setDate(nextWeek.getDate() + 7);
+        const yyyy = nextWeek.getFullYear();
+        const mm = String(nextWeek.getMonth() + 1).padStart(2, '0');
+        const dd = String(nextWeek.getDate()).padStart(2, '0');
+        dateInput.value = `${yyyy}-${mm}-${dd}`;
+        // min date = today
+        const today = new Date();
+        const minYyyy = today.getFullYear();
+        const minMm = String(today.getMonth() + 1).padStart(2, '0');
+        const minDd = String(today.getDate()).padStart(2, '0');
+        dateInput.min = `${minYyyy}-${minMm}-${minDd}`;
+      }
+
+      // helper: simple validation & show message
+      function handleSubmit(e) {
+        e.preventDefault();
+
+        // grab values
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const date = document.getElementById('date').value;
+        const guests = document.getElementById('guests').value;
+        const notes = document.getElementById('notes').value.trim();
+
+        // reset previous confirmation & style
+        confirmationEl.classList.remove('show');
+        confirmationEl.innerHTML = '';
+
+        // validation
+        if (!name) {
+          showMessage('Please tell us your name.');
+          return;
+        }
+        if (!email) {
+          showMessage('Please provide an email address so we can confirm.');
+          return;
+        }
+        // very simple email pattern
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showMessage('That email address doesn\'t look quite right. Please check and try again.');
+          return;
+        }
+        if (!date) {
+          showMessage('Please choose a preferred date.');
+          return;
+        }
+        // guests number
+        const guestNum = parseInt(guests, 10);
+        if (isNaN(guestNum) || guestNum < 1 || guestNum > 8) {
+          showMessage('Number of guests must be between 1 and 8.');
+          return;
+        }
+
+        // format date for message (readable)
+        const dateObj = new Date(date + 'T12:00:00'); // avoid timezone shift
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        const formattedDate = dateObj.toLocaleDateString('en-GB', options);
+
+        // build confirmation
+        const guestText = guestNum === 1 ? '1 guest' : `${guestNum} guests`;
+        let noteSummary = '';
+        if (notes.length > 0) {
+          noteSummary = `<br><span style="display: block; margin-top: 0.6rem; font-style: normal; color: #62584d; font-size: 0.95rem;">Your note: “${escapeHtml(notes)}”</span>`;
+        }
+
+        confirmationEl.innerHTML = `
+          <strong>Thank you, ${escapeHtml(name)}.</strong><br>
+          We’ve received your request for <strong>${formattedDate}</strong> · ${guestText}.<br>
+          A confirmation will arrive at <strong>${escapeHtml(email)}</strong> within 24 hours.
+          ${noteSummary}
+        `;
+        confirmationEl.classList.add('show');
+
+        // Optionally reset form? We'll keep values so user can adjust, but maybe not.
+        // But after success, you might want to prevent double submit? we keep it.
+
+        // gentle scroll into view
+        confirmationEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      // helper to show error inside confirmation box
+      function showMessage(msg) {
+        confirmationEl.innerHTML = `<span style="font-style: normal;">⚠️ ${escapeHtml(msg)}</span>`;
+        confirmationEl.classList.add('show');
+        confirmationEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      // simple escape for HTML insertion
+      function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      // attach event
+      form.addEventListener('submit', handleSubmit);
+
+      // enhance UX: clicking on the button also triggers validation
+      // (already handled by submit)
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vectorgrid: time-series database for infrastructure teams</title>
+<meta name="description" content="A time-series database that ingests millions of metrics per second and answers queries in milliseconds.">
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#0d1114;--panel:#141a1f;--line:#2a343c;--text:#e4eaee;--dim:#9aa9b4;--acc:#7ee0a1;--err:#ff9b8f;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--bg);padding:8px;z-index:2}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap}
+.logo{font:700 17px var(--mono);color:var(--text);text-decoration:none}.logo span{color:var(--acc)}
+nav{display:flex;gap:20px;font:14px var(--mono)}nav a{color:var(--dim);text-decoration:none;padding:8px 0}nav a:hover{color:var(--text)}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+h1{font:600 clamp(30px,5vw,50px)/1.15 var(--mono);letter-spacing:-.03em;margin:0 0 20px;max-width:20ch}
+h2{font:600 24px/1.3 var(--mono);margin:0 0 12px}
+h3{font:600 15px var(--mono);margin:0 0 6px}
+p{margin:0 0 16px;max-width:65ch}
+.dim{color:var(--dim)}
+.btn{display:inline-block;background:var(--acc);color:#07150d;border:1px solid var(--acc);font:600 15px var(--mono);padding:12px 20px;border-radius:3px;cursor:pointer;text-decoration:none}
+.btn.alt{background:none;color:var(--text);border-color:var(--line)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 40px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:4px;min-width:0}
+.bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--line);font:12px var(--mono);color:var(--dim)}
+pre{margin:0;padding:14px;overflow-x:auto;font:13px/1.7 var(--mono)}
+svg{display:block;width:100%;height:180px}
+.ranges{display:flex;gap:6px;padding:10px 14px;border-top:1px solid var(--line)}
+.ranges button{font:13px var(--mono);background:none;color:var(--dim);border:1px solid var(--line);padding:6px 12px;border-radius:3px;cursor:pointer}
+.ranges button[aria-pressed=true]{color:var(--acc);border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
+.grid>div{background:var(--bg);padding:22px}.grid p{margin:0;color:var(--dim)}
+dl{margin:24px 0 0}
+dl div{display:grid;grid-template-columns:220px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+dt{font:600 14px var(--mono)}dd{margin:0;color:var(--dim)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:720px;margin-top:28px}
+.full{grid-column:1/-1}
+label{display:block;font:13px var(--mono);margin-bottom:6px}
+input,select,textarea{width:100%;background:var(--panel);color:var(--text);border:1px solid #52626e;border-radius:3px;padding:11px;font:16px var(--sans)}
+textarea{min-height:110px;resize:vertical}
+[aria-invalid=true]{border-color:var(--err)}
+.err{color:var(--err);font-size:14px;min-height:0;margin-top:4px}
+#result{margin-top:28px;max-width:720px}#result pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#result .body{padding:14px}
+[hidden]{display:none!important}
+footer{padding:28px 0;font:13px var(--mono);color:var(--dim)}
+@media(max-width:640px){form{grid-template-columns:1fr}dl div{grid-template-columns:1fr;gap:4px}section{padding:44px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+<a class="logo" href="#main"><span>▚</span> vectorgrid</a>
+<nav aria-label="Main"><a href="#workload">Workload</a><a href="#evaluate">Evaluation</a><a href="#demo">Request demo</a></nav>
+</div></header>
+
+<main id="main">
+<section><div class="wrap">
+<h1>A time-series database for infrastructure metrics.</h1>
+<p class="dim">Vectorgrid ingests millions of metrics per second and answers queries in milliseconds. Don't take our word for it: bring your cardinality, your retention window and your worst query, and test it against them.</p>
+<div class="actions"><a class="btn" href="#demo">Request a demo</a><a class="btn alt" href="#evaluate">What to test</a></div>
+
+<figure class="panel" style="margin:0">
+<figcaption class="bar"><span>p99 request latency, by region</span><span>Illustration with synthetic data. Not a benchmark.</span></figcaption>
+<svg id="chart" viewBox="0 0 600 180" preserveAspectRatio="none" role="img" aria-label="Synthetic line chart of p99 latency for two regions"></svg>
+<div class="bar"><span style="color:var(--acc)">── region-a</span><span style="color:#8fbfff">- - region-b</span><span id="rangeLabel" aria-live="polite">window: last 1h</span></div>
+<div class="ranges" role="group" aria-label="Time window">
+<button type="button" data-r="1h" aria-pressed="true">1h</button><button type="button" data-r="24h" aria-pressed="false">24h</button><button type="button" data-r="7d" aria-pressed="false">7d</button>
+</div>
+</figure>
+</div></section>
+
+<section id="workload"><div class="wrap">
+<h2>Built for the load you get during an incident</h2>
+<p class="dim">Metrics keep arriving while everyone is querying them. Both paths matter at the same time.</p>
+<div class="grid">
+<div><h3>Ingest</h3><p>Millions of metrics per second, for fleets that emit continuously from hosts, containers and services.</p></div>
+<div><h3>Query</h3><p>Answers in milliseconds, so a dashboard or an ad hoc question doesn't stall your debugging.</p></div>
+<div><h3>Audience</h3><p>Made for infrastructure teams: the staff engineers and SREs who own the pager and the capacity plan.</p></div>
+</div>
+</div></section>
+
+<section id="evaluate"><div class="wrap">
+<h2>Questions to put to us</h2>
+<p class="dim">"Fast" means nothing without the conditions. Ask for these, from us and from anyone else you're comparing.</p>
+<dl>
+<div><dt>Sustained ingest</dt><dd>What rate holds for hours, on what hardware, at what replication factor?</dd></div>
+<div><dt>Cardinality</dt><dd>What happens to memory and latency when a deploy multiplies your active series?</dd></div>
+<div><dt>Query latency</dt><dd>p50 and p99, over what time range and series count, with ingest running?</dd></div>
+<div><dt>Failure behaviour</dt><dd>What is lost or delayed when a node dies mid-write? How long is recovery?</dd></div>
+<div><dt>Late data</dt><dd>How are out-of-order and backfilled samples handled?</dd></div>
+<div><dt>Cost and exit</dt><dd>Bytes per sample on your data, and how do you get it all back out?</dd></div>
+</dl>
+</div></section>
+
+<section id="demo"><div class="wrap">
+<h2>Request a demo</h2>
+<p class="dim">Describe your workload so the session can be about it. All fields are required except notes.</p>
+<form id="form" novalidate>
+<div><label for="name">Name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-err"><div class="err" id="name-err"></div></div>
+<div><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err"><div class="err" id="email-err"></div></div>
+<div><label for="company">Company</label><input id="company" name="company" autocomplete="organization" required aria-describedby="company-err"><div class="err" id="company-err"></div></div>
+<div><label for="rate">Peak ingest (metrics/sec)</label><select id="rate" name="rate" required aria-describedby="rate-err"><option value="">Select…</option><option>Under 100k</option><option>100k to 1M</option><option>1M to 10M</option><option>Over 10M</option><option>Not sure</option></select><div class="err" id="rate-err"></div></div>
+<div class="full"><label for="notes">Current stack and worst query (optional)</label><textarea id="notes" name="notes"></textarea></div>
+<div class="full"><button class="btn" type="submit" id="submit">Request demo</button></div>
+</form>
+<div id="result" class="panel" tabindex="-1" role="status" hidden>
+<div class="bar"><span id="resTitle"></span></div>
+<div class="body"><p id="resText"></p></div>
+<pre id="resData"></pre>
+<div class="body actions" style="margin:0"><button type="button" class="btn" id="copy">Copy request</button><button type="button" class="btn alt" id="back">Edit request</button></div>
+</div>
+<noscript><p>This form needs JavaScript.</p></noscript>
+</div></section>
+</main>
+<footer><div class="wrap">Vectorgrid · time-series database for infrastructure teams</div></footer>
+
+<script>
+(function(){
+// Set to your form handler URL (same origin) to deliver requests. Empty = nothing is sent.
+var FORM_ENDPOINT = "";
+
+var $ = function(id){return document.getElementById(id)};
+
+// Synthetic chart: deterministic, for illustration only.
+function draw(range){
+  var seed = {"1h":1,"24h":5,"7d":11}[range], out = "";
+  for(var g=1;g<4;g++) out += '<line x1="0" x2="600" y1="'+g*45+'" y2="'+g*45+'" stroke="#2a343c" vector-effect="non-scaling-stroke"/>';
+  [["#7ee0a1",110,""],["#8fbfff",75,"6 4"]].forEach(function(s,k){
+    var pts=[];
+    for(var i=0;i<=80;i++){
+      var y = s[1] + 16*Math.sin(i/7+seed+k*2) + 9*Math.sin(i*1.7+seed*3+k) - (Math.abs(i-(30+seed*3))<3 && !k ? 45 : 0);
+      pts.push((i*7.5)+","+y.toFixed(1));
+    }
+    out += '<polyline fill="none" stroke="'+s[0]+'" stroke-width="1.5" stroke-dasharray="'+s[2]+'" vector-effect="non-scaling-stroke" points="'+pts.join(" ")+'"/>';
+  });
+  $("chart").innerHTML = out;
+  $("rangeLabel").textContent = "window: last " + range;
+}
+var buttons = document.querySelectorAll("[data-r]");
+buttons.forEach(function(b){b.addEventListener("click",function(){
+  buttons.forEach(function(x){x.setAttribute("aria-pressed", String(x===b))});
+  draw(b.dataset.r);
+})});
+draw("1h");
+
+var form = $("form");
+var fields = ["name","email","company","rate"].map($);
+function check(el){
+  var v = el.value.trim(), msg = "";
+  if(!v) msg = el.id==="rate" ? "Select a range." : "This field is required.";
+  else if(el.id==="email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg = "Enter a valid email, like you@company.com.";
+  el.setAttribute("aria-invalid", String(!!msg));
+  $(el.id+"-err").textContent = msg;
+  return !msg;
+}
+fields.forEach(function(el){el.addEventListener("input",function(){if(el.getAttribute("aria-invalid")==="true")check(el)})});
+
+function show(title,text,data){
+  $("resTitle").textContent = title;
+  $("resText").textContent = text;
+  $("resData").textContent = data;
+  $("copy").textContent = "Copy request";
+  form.hidden = true;
+  $("result").hidden = false;
+  $("result").focus();
+}
+
+form.addEventListener("submit",function(e){
+  e.preventDefault();
+  var bad = fields.filter(function(el){return !check(el)});
+  if(bad.length){bad[0].focus();return}
+  var data = {};
+  new FormData(form).forEach(function(v,k){data[k]=v.trim()});
+  var summary = "Vectorgrid demo request\nName: "+data.name+"\nEmail: "+data.email+"\nCompany: "+data.company+"\nPeak ingest: "+data.rate+"\nNotes: "+(data.notes||"none");
+  if(!FORM_ENDPOINT){
+    show("Request prepared, not sent","Online delivery isn't connected yet, so nothing has left your browser. Copy the details below and send them to your Vectorgrid contact.",summary);
+    return;
+  }
+  var btn = $("submit");
+  btn.disabled = true; btn.textContent = "Sending…";
+  fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})
+    .then(function(r){if(!r.ok)throw new Error();show("Request sent","We received the details below.",summary);})
+    .catch(function(){show("Request not sent","Delivery failed. Your details are below; copy them or edit and try again.",summary)})
+    .then(function(){btn.disabled=false;btn.textContent="Request demo"});
+});
+$("back").addEventListener("click",function(){$("result").hidden=true;form.hidden=false;$("name").focus()});
+$("copy").addEventListener("click",function(){
+  function fallback(){
+    var r=document.createRange();r.selectNodeContents($("resData"));
+    var s=getSelection();s.removeAllRanges();s.addRange(r);
+    $("copy").textContent="Selected: press Ctrl/⌘+C";
+  }
+  if(navigator.clipboard) navigator.clipboard.writeText($("resData").textContent).then(function(){$("copy").textContent="Copied"},fallback);
+  else fallback();
+});
+})();
+</script>
+</body>
+</html>

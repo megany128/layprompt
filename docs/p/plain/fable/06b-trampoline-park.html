@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boing Town | Indoor trampoline park and birthday parties</title>
+<meta name="description" content="Boing Town is an indoor trampoline park for families: 60 trampolines, a foam pit, a dodgeball court, toddler sessions and birthday parties for ages 5 to 12. $16 for an hour of jumping.">
+<style>
+  :root {
+    color-scheme: light;
+    --cream: #fff6e6;
+    --paper: #ffffff;
+    --ink: #1f1147;
+    --ink-soft: #4a3d75;
+    --coral: #ff6b6b;
+    --sun: #ffc93c;
+    --teal: #2ed3c0;
+    --sky: #8fb8ff;
+    --pink: #ffa8d4;
+    --error: #b3001e;
+    --round: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Nunito", "Varela Round", "Trebuchet MS", system-ui, sans-serif;
+    --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --shadow: 6px 6px 0 var(--ink);
+    --shadow-sm: 4px 4px 0 var(--ink);
+    --border: 3px solid var(--ink);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--round);
+    font-weight: 800;
+    line-height: 1.05;
+    margin: 0;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p { margin: 0; }
+
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .wrap {
+    width: min(100% - 2.5rem, 68rem);
+    margin-inline: auto;
+  }
+
+  .skip {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    background: var(--ink);
+    color: #fff;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+  }
+  .skip:focus { top: 1rem; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.5rem;
+    font: 800 1.0625rem/1.2 var(--round);
+    color: var(--ink);
+    background: var(--sun);
+    border: var(--border);
+    border-radius: 999px;
+    box-shadow: var(--shadow-sm);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+  .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+  .btn.ghost { background: var(--paper); }
+  .btn.small { min-height: 2.75rem; padding: 0.5rem 1.125rem; font-size: 1rem; }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--cream);
+    border-bottom: var(--border);
+  }
+  .site-header .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.75rem;
+  }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font: 800 1.375rem/1 var(--round);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .logo-mark {
+    width: 2.25rem;
+    height: 2.25rem;
+    flex: none;
+  }
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .site-nav a:not(.btn) {
+    font: 700 1rem/1 var(--round);
+    text-decoration: none;
+    padding: 0.75rem 0.125rem;
+    border-bottom: 3px solid transparent;
+  }
+  .site-nav a:not(.btn):hover { border-bottom-color: var(--coral); }
+
+  @media (max-width: 46rem) {
+    .site-nav a:not(.btn) { display: none; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { padding-block: clamp(2.5rem, 7vw, 5.5rem); overflow: hidden; }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .eyebrow {
+    display: inline-block;
+    font: 800 0.9375rem/1 var(--round);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--teal);
+    border: var(--border);
+    border-radius: 999px;
+    padding: 0.5rem 0.875rem;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 { font-size: clamp(2.75rem, 7.2vw, 5.25rem); }
+  .hero h1 .bounce {
+    display: inline-block;
+    color: var(--coral);
+    -webkit-text-stroke: 2px var(--ink);
+    paint-order: stroke fill;
+    transform-origin: 50% 100%;
+    animation: hop 2.4s cubic-bezier(0.3, 0, 0.3, 1) infinite;
+  }
+  .hero h1 .bounce:nth-child(2) { animation-delay: 0.1s; }
+  .hero h1 .bounce:nth-child(3) { animation-delay: 0.2s; }
+  .hero h1 .bounce:nth-child(4) { animation-delay: 0.3s; }
+  .hero h1 .bounce:nth-child(5) { animation-delay: 0.4s; }
+  @keyframes hop {
+    0%, 55%, 100% { transform: translateY(0) scale(1, 1); }
+    8%  { transform: translateY(0) scale(1.12, 0.82); }
+    25% { transform: translateY(-0.22em) scale(0.94, 1.08); }
+    42% { transform: translateY(0) scale(1.08, 0.9); }
+  }
+  .lede {
+    font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+    color: var(--ink-soft);
+    max-width: 34rem;
+    margin-top: 1.5rem;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  /* Trampoline floor */
+  .floor {
+    position: relative;
+    background: var(--ink);
+    border-radius: 1.75rem;
+    padding: clamp(0.875rem, 2vw, 1.25rem);
+    box-shadow: 10px 10px 0 var(--coral);
+    transform: rotate(2deg);
+  }
+  .floor-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: clamp(3px, 0.7vw, 7px);
+    touch-action: manipulation;
+  }
+  .tramp {
+    aspect-ratio: 1;
+    border-radius: 22%;
+    background: var(--c, var(--sky));
+    box-shadow: inset 0 0 0 2px rgba(31, 17, 71, 0.25);
+    cursor: pointer;
+  }
+  .tramp.done { box-shadow: inset 0 0 0 3px #fff; }
+  .tramp.boing { animation: squish 0.55s cubic-bezier(0.3, 1.6, 0.5, 1); }
+  @keyframes squish {
+    0%   { transform: scale(1); }
+    25%  { transform: scale(0.62); }
+    60%  { transform: scale(1.18); }
+    100% { transform: scale(1); }
+  }
+  .floor-caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    color: #fff;
+    font: 700 0.9375rem/1.3 var(--round);
+    margin-top: 0.875rem;
+    padding-inline: 0.25rem;
+  }
+  .price-tag {
+    position: absolute;
+    top: -1.75rem;
+    right: -0.75rem;
+    width: 6.5rem;
+    height: 6.5rem;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    background: var(--sun);
+    border: var(--border);
+    border-radius: 50%;
+    font-family: var(--round);
+    font-weight: 800;
+    line-height: 1;
+    transform: rotate(8deg);
+    box-shadow: var(--shadow-sm);
+    pointer-events: none;
+  }
+  .price-tag b { font-size: 2rem; display: block; }
+  .price-tag span { font-size: 0.8125rem; margin-top: 0.2rem; }
+
+  @media (max-width: 54rem) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .floor { transform: rotate(1deg); margin-top: 1.5rem; margin-right: 0.625rem; }
+    .price-tag { right: -0.5rem; width: 5.75rem; height: 5.75rem; }
+    .price-tag b { font-size: 1.75rem; }
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding-block: clamp(3rem, 7vw, 5.5rem); }
+  .section-head { max-width: 40rem; margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+  .section-head h2 { font-size: clamp(2rem, 4.6vw, 3.25rem); }
+  .section-head p { color: var(--ink-soft); margin-top: 1rem; font-size: 1.125rem; }
+
+  /* What's inside */
+  .inside { background: var(--paper); border-block: var(--border); }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .card {
+    background: var(--c);
+    border: var(--border);
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+  }
+  .card:nth-child(odd) { transform: rotate(-1deg); }
+  .card:nth-child(even) { transform: rotate(1deg); }
+  .card svg {
+    width: 4.5rem;
+    height: 4.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .card h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .card p { font-size: 1rem; line-height: 1.5; }
+
+  @media (max-width: 62rem) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 34rem) {
+    .cards { grid-template-columns: 1fr; }
+    .card { flex-direction: row; gap: 1.125rem; align-items: flex-start; }
+    .card svg { width: 3.5rem; height: 3.5rem; flex: none; margin: 0; }
+  }
+
+  /* Price */
+  .price { background: var(--coral); border-bottom: var(--border); }
+  .price .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+  .price-big {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    font-family: var(--round);
+    font-weight: 800;
+    line-height: 0.95;
+  }
+  .price-big b {
+    font-size: clamp(5.5rem, 17vw, 11rem);
+    color: #fff;
+    -webkit-text-stroke: 3px var(--ink);
+    paint-order: stroke fill;
+    text-shadow: 6px 6px 0 var(--ink);
+    letter-spacing: -0.03em;
+  }
+  .price-big span { font-size: clamp(1.75rem, 4.4vw, 3rem); max-width: 9em; }
+  .price-note { max-width: 22rem; font-size: 1.125rem; font-weight: 600; }
+
+  /* Parties */
+  .party-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .party-copy h2 { font-size: clamp(2rem, 4.6vw, 3.25rem); }
+  .party-copy > p { color: var(--ink-soft); font-size: 1.125rem; margin-top: 1rem; }
+  .party-points {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: grid;
+    gap: 0.875rem;
+  }
+  .party-points li {
+    display: flex;
+    gap: 0.875rem;
+    align-items: center;
+    font: 700 1.0625rem/1.35 var(--round);
+  }
+  .dot {
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: grid;
+    place-content: center;
+    border: var(--border);
+    border-radius: 50%;
+    background: var(--c);
+    font-size: 1rem;
+  }
+
+  .form-card {
+    background: var(--paper);
+    border: var(--border);
+    border-radius: 1.75rem;
+    box-shadow: 10px 10px 0 var(--teal);
+    padding: clamp(1.25rem, 3.5vw, 2.25rem);
+  }
+  .form-card h3 { font-size: 1.625rem; }
+  .form-card .hint { color: var(--ink-soft); font-size: 1rem; margin-top: 0.5rem; }
+  form { margin-top: 1.5rem; }
+  .fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.125rem 1rem;
+  }
+  .field { display: flex; flex-direction: column; min-width: 0; }
+  .field.full { grid-column: 1 / -1; }
+  label {
+    font: 700 1rem/1.3 var(--round);
+    margin-bottom: 0.375rem;
+  }
+  label small { font: 400 0.875rem/1 var(--body); color: var(--ink-soft); }
+  input, select, textarea {
+    width: 100%;
+    min-height: 3.125rem;
+    padding: 0.625rem 0.875rem;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--cream);
+    border: 2.5px solid var(--ink);
+    border-radius: 0.875rem;
+  }
+  textarea { min-height: 6.5rem; resize: vertical; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 2px;
+    border-radius: 0.875rem;
+    background: #fff;
+  }
+  [aria-invalid="true"] { border-color: var(--error); background: #fff1f2; }
+  .err {
+    color: var(--error);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    margin-top: 0.375rem;
+  }
+  .err:empty { display: none; }
+  .form-foot {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .form-foot p { font-size: 0.9375rem; color: var(--ink-soft); flex: 1 1 14rem; }
+
+  .sent h3 { font-size: 1.75rem; }
+  .sent p { margin-top: 0.75rem; }
+  .sent pre {
+    margin: 1.25rem 0 0;
+    padding: 1rem;
+    background: var(--cream);
+    border: 2.5px dashed var(--ink);
+    border-radius: 0.875rem;
+    font: 0.9375rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .sent .form-foot { margin-top: 1.25rem; }
+  .sent a { font-weight: 700; overflow-wrap: anywhere; }
+  [hidden] { display: none !important; }
+
+  @media (max-width: 54rem) { .party-layout { grid-template-columns: 1fr; } }
+  @media (max-width: 34rem) {
+    .fields { grid-template-columns: 1fr; }
+    .form-card { box-shadow: 6px 6px 0 var(--teal); }
+    .form-foot .btn { width: 100%; }
+  }
+
+  /* Footer */
+  footer {
+    background: var(--ink);
+    color: #fff;
+    padding-block: 2.5rem;
+  }
+  footer .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+  }
+  footer .logo { color: #fff; }
+  footer p { color: #d6cff0; font-size: 1rem; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  footer nav a {
+    font: 700 1rem/1 var(--round);
+    padding-block: 0.75rem;
+    text-underline-offset: 4px;
+  }
+  footer :focus-visible { outline-color: var(--sun); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero h1 .bounce, .tramp.boing { animation: none; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Boing Town, back to top">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="13" r="9" fill="#ff6b6b" stroke="#1f1147" stroke-width="3"/>
+        <path d="M4 29 Q20 40 36 29" fill="none" stroke="#1f1147" stroke-width="4" stroke-linecap="round"/>
+        <path d="M4 29v7M36 29v7" stroke="#1f1147" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      Boing Town
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#inside">What's inside</a>
+      <a href="#price">Price</a>
+      <a href="#parties">Birthday parties</a>
+      <a class="btn small" href="#party-form">Ask about a party</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Indoor trampoline park</span>
+        <h1>
+          Sixty trampolines. Zero sitting still.
+          <span aria-hidden="true"><span class="bounce">B</span><span class="bounce">o</span><span class="bounce">i</span><span class="bounce">n</span><span class="bounce">g</span></span><span class="bounce" aria-hidden="true" style="animation-delay:.5s">!</span>
+        </h1>
+        <p class="lede">Boing Town is where families come to wear the kids out: wall-to-wall trampolines, a foam pit to leap into, a dodgeball court, and sessions just for toddlers.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#party-form">Ask about a birthday party</a>
+          <a class="btn ghost" href="#inside">See what's inside</a>
+        </div>
+      </div>
+
+      <div class="floor">
+        <div class="price-tag"><b>$16</b><span>an hour</span></div>
+        <div class="floor-grid" id="floor" aria-hidden="true"></div>
+        <div class="floor-caption" aria-hidden="true">
+          <span>All 60 of them. Go on, poke one.</span>
+          <span id="floor-count"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="inside" id="inside">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What's inside</h2>
+        <p>Four ways to burn off a whole lot of energy, all under one roof.</p>
+      </div>
+      <ul class="cards">
+        <li class="card" style="--c: var(--sky)">
+          <svg viewBox="0 0 72 72" aria-hidden="true">
+            <rect x="6" y="6" width="26" height="26" rx="6" fill="#fff" stroke="#1f1147" stroke-width="3"/>
+            <rect x="40" y="6" width="26" height="26" rx="6" fill="#ffc93c" stroke="#1f1147" stroke-width="3"/>
+            <rect x="6" y="40" width="26" height="26" rx="6" fill="#ff6b6b" stroke="#1f1147" stroke-width="3"/>
+            <rect x="40" y="40" width="26" height="26" rx="6" fill="#fff" stroke="#1f1147" stroke-width="3"/>
+          </svg>
+          <div>
+            <h3>60 trampolines</h3>
+            <p>Room for everyone to jump at once, with plenty of bounce to go around.</p>
+          </div>
+        </li>
+        <li class="card" style="--c: var(--sun)">
+          <svg viewBox="0 0 72 72" aria-hidden="true">
+            <rect x="8" y="34" width="24" height="24" rx="4" fill="#2ed3c0" stroke="#1f1147" stroke-width="3" transform="rotate(-12 20 46)"/>
+            <rect x="36" y="36" width="24" height="24" rx="4" fill="#ff6b6b" stroke="#1f1147" stroke-width="3" transform="rotate(10 48 48)"/>
+            <rect x="22" y="12" width="24" height="24" rx="4" fill="#fff" stroke="#1f1147" stroke-width="3" transform="rotate(18 34 24)"/>
+          </svg>
+          <div>
+            <h3>Foam pit</h3>
+            <p>Take a running jump and land in a big, soft pile of foam.</p>
+          </div>
+        </li>
+        <li class="card" style="--c: var(--teal)">
+          <svg viewBox="0 0 72 72" aria-hidden="true">
+            <circle cx="36" cy="36" r="27" fill="#ff6b6b" stroke="#1f1147" stroke-width="3"/>
+            <path d="M12 26 Q36 40 60 26M12 46 Q36 32 60 46" fill="none" stroke="#1f1147" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <h3>Dodgeball court</h3>
+            <p>Duck, dive and throw, all while bouncing. Great for groups of friends.</p>
+          </div>
+        </li>
+        <li class="card" style="--c: var(--pink)">
+          <svg viewBox="0 0 72 72" aria-hidden="true">
+            <path d="M36 6l7.6 16.4 17.9 2.2-13.2 12.3 3.4 17.7L36 45.9l-15.7 8.7 3.4-17.7L10.5 24.6l17.9-2.2z" fill="#ffc93c" stroke="#1f1147" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M12 64 Q36 72 60 64" fill="none" stroke="#1f1147" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <h3>Toddler sessions</h3>
+            <p>Jump time set aside for the littlest bouncers, without the big kids.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="price" id="price">
+    <div class="wrap">
+      <h2 class="price-big"><b>$16</b> <span>for an hour of jumping</span></h2>
+      <p class="price-note">One price, one hour, every trampoline. Planning something bigger? <a href="#parties">Ask us about birthday parties.</a></p>
+    </div>
+  </section>
+
+  <section id="parties">
+    <div class="wrap party-layout">
+      <div class="party-copy">
+        <h2>Birthday parties for ages 5 to 12</h2>
+        <p>Bring the whole crew for a birthday they'll talk about until the next one. Tell us what you have in mind and we'll reply with our party packages and the dates we have open.</p>
+        <ul class="party-points">
+          <li><span class="dot" style="--c: var(--sun)" aria-hidden="true">★</span>Party packages for kids turning 5 to 12</li>
+          <li><span class="dot" style="--c: var(--teal)" aria-hidden="true">★</span>Trampolines, foam pit and dodgeball in one place</li>
+          <li><span class="dot" style="--c: var(--pink)" aria-hidden="true">★</span>Just asking is fine, there's nothing to pay here</li>
+        </ul>
+      </div>
+
+      <div class="form-card" id="party-form">
+        <div id="form-view">
+          <h3>Ask about a party</h3>
+          <p class="hint">Takes about a minute. Only the first three are needed.</p>
+          <form id="party" action="#party-form">
+            <div class="fields">
+              <div class="field">
+                <label for="f-name">Your name</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+                <span class="err" id="e-name" role="alert"></span>
+              </div>
+              <div class="field">
+                <label for="f-email">Your email</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email">
+                <span class="err" id="e-email" role="alert"></span>
+              </div>
+              <div class="field">
+                <label for="f-age">Birthday kid is turning</label>
+                <select id="f-age" name="age" required aria-describedby="e-age">
+                  <option value="">Pick an age</option>
+                  <option>5</option><option>6</option><option>7</option><option>8</option>
+                  <option>9</option><option>10</option><option>11</option><option>12</option>
+                </select>
+                <span class="err" id="e-age" role="alert"></span>
+              </div>
+              <div class="field">
+                <label for="f-phone">Phone <small>(optional)</small></label>
+                <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+              </div>
+              <div class="field">
+                <label for="f-date">Date you'd like <small>(optional)</small></label>
+                <input id="f-date" name="date" type="date">
+              </div>
+              <div class="field">
+                <label for="f-kids">How many kids <small>(optional)</small></label>
+                <input id="f-kids" name="kids" type="number" min="1" max="200" inputmode="numeric" placeholder="A rough guess is fine">
+              </div>
+              <div class="field full">
+                <label for="f-notes">Anything else we should know? <small>(optional)</small></label>
+                <textarea id="f-notes" name="notes" rows="3"></textarea>
+              </div>
+            </div>
+            <div class="form-foot">
+              <button class="btn" type="submit">Send my party question</button>
+              <p>This opens your email app with everything filled in, ready to send to us.</p>
+            </div>
+          </form>
+        </div>
+
+        <div class="sent" id="sent-view" hidden>
+          <h3 id="sent-title" tabindex="-1">One last step: press send</h3>
+          <p>Your email app should have opened with your party details filled in. Send that email and we'll reply with packages and open dates.</p>
+          <p>Nothing opened? Copy the message below and email it to <a id="sent-address" href="#"></a>.</p>
+          <pre id="sent-message"></pre>
+          <div class="form-foot">
+            <button class="btn" type="button" id="copy-btn">Copy message</button>
+            <button class="btn ghost" type="button" id="edit-btn">Change my details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top">Boing Town</a>
+      <p>Indoor trampoline park for families.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#inside">What's inside</a>
+      <a href="#price">Price</a>
+      <a href="#parties">Birthday parties</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // The address party questions are sent to. Change this to the park's real inbox.
+  var PARTY_EMAIL = "parties@boingtown.example";
+
+  /* ---------- 60 pokeable trampolines ---------- */
+  var floor = document.getElementById("floor");
+  var countEl = document.getElementById("floor-count");
+  var colors = ["#8fb8ff", "#ffc93c", "#2ed3c0", "#ffa8d4", "#ffffff", "#ff6b6b"];
+  var bounced = 0;
+  var TOTAL = 60;
+
+  function updateCount() {
+    countEl.textContent = bounced === TOTAL
+      ? "All 60 bounced. You're ready."
+      : bounced + " of " + TOTAL + " bounced";
+  }
+
+  function boing(tile) {
+    if (!tile.classList.contains("done")) {
+      tile.classList.add("done");
+      bounced++;
+      updateCount();
+    }
+    tile.classList.remove("boing");
+    void tile.offsetWidth; // restart the animation
+    tile.classList.add("boing");
+  }
+
+  for (var i = 0; i < TOTAL; i++) {
+    var t = document.createElement("div");
+    t.className = "tramp";
+    t.style.setProperty("--c", colors[(i * 7 + Math.floor(i / 10) * 3) % colors.length]);
+    floor.appendChild(t);
+  }
+  updateCount();
+
+  function onPoke(e) {
+    if (e.target.classList && e.target.classList.contains("tramp")) boing(e.target);
+  }
+  floor.addEventListener("pointerover", onPoke);
+  floor.addEventListener("pointerdown", onPoke);
+  floor.addEventListener("animationend", function (e) {
+    e.target.classList.remove("boing");
+  });
+
+  /* ---------- Party enquiry form ---------- */
+  var form = document.getElementById("party");
+  var formView = document.getElementById("form-view");
+  var sentView = document.getElementById("sent-view");
+  var sentMessage = document.getElementById("sent-message");
+  var sentAddress = document.getElementById("sent-address");
+  var sentTitle = document.getElementById("sent-title");
+  var copyBtn = document.getElementById("copy-btn");
+  var editBtn = document.getElementById("edit-btn");
+  var f = form.elements;
+
+  form.noValidate = true;
+
+  // Party dates can't be in the past.
+  var now = new Date();
+  f.date.min = now.getFullYear() + "-" +
+    String(now.getMonth() + 1).padStart(2, "0") + "-" +
+    String(now.getDate()).padStart(2, "0");
+
+  var rules = {
+    name: function (v) { return v ? "" : "Please tell us your name."; },
+    email: function (v) {
+      if (!v) return "Please add your email so we can reply.";
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "" : "That email doesn't look right. Check for typos?";
+    },
+    age: function (v) { return v ? "" : "Please pick the age they're turning."; }
+  };
+
+  function check(name) {
+    var input = f[name];
+    var msg = rules[name](input.value.trim());
+    document.getElementById("e-" + name).textContent = msg;
+    if (msg) input.setAttribute("aria-invalid", "true");
+    else input.removeAttribute("aria-invalid");
+    return !msg;
+  }
+
+  Object.keys(rules).forEach(function (name) {
+    f[name].addEventListener("blur", function () {
+      if (f[name].value.trim() || f[name].hasAttribute("aria-invalid")) check(name);
+    });
+    f[name].addEventListener("input", function () {
+      if (f[name].hasAttribute("aria-invalid")) check(name);
+    });
+  });
+
+  function prettyDate(value) {
+    var d = new Date(value + "T00:00");
+    if (isNaN(d)) return value;
+    return d.toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+  }
+
+  function buildMessage() {
+    var lines = [
+      "Hi Boing Town,",
+      "",
+      "I'd like to ask about booking a birthday party.",
+      "",
+      "Name: " + f.name.value.trim(),
+      "Email: " + f.email.value.trim()
+    ];
+    if (f.phone.value.trim()) lines.push("Phone: " + f.phone.value.trim());
+    lines.push("Birthday kid is turning: " + f.age.value);
+    if (f.date.value) lines.push("Date we'd like: " + prettyDate(f.date.value));
+    if (f.kids.value) lines.push("Number of kids: about " + f.kids.value);
+    if (f.notes.value.trim()) lines.push("", "Notes: " + f.notes.value.trim());
+    lines.push("", "Thanks!");
+    return lines.join("\n");
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var firstBad = null;
+    Object.keys(rules).forEach(function (name) {
+      if (!check(name) && !firstBad) firstBad = f[name];
+    });
+    if (firstBad) { firstBad.focus(); return; }
+
+    var subject = "Birthday party question (turning " + f.age.value + ")";
+    var message = buildMessage();
+    var mailto = "mailto:" + PARTY_EMAIL +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(message.replace(/\n/g, "\r\n"));
+
+    sentMessage.textContent = message;
+    sentAddress.textContent = PARTY_EMAIL;
+    sentAddress.href = mailto;
+    copyBtn.textContent = "Copy message";
+    formView.hidden = true;
+    sentView.hidden = false;
+    sentTitle.focus();
+
+    window.location.href = mailto;
+  });
+
+  editBtn.addEventListener("click", function () {
+    sentView.hidden = true;
+    formView.hidden = false;
+    f.name.focus();
+  });
+
+  copyBtn.addEventListener("click", function () {
+    var text = sentMessage.textContent;
+    function done() { copyBtn.textContent = "Copied"; }
+    function fallback() {
+      var range = document.createRange();
+      range.selectNodeContents(sentMessage);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      try {
+        if (document.execCommand("copy")) done();
+        else copyBtn.textContent = "Selected. Press copy";
+      } catch (err) {
+        copyBtn.textContent = "Selected. Press copy";
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
+})();
+</script>
+</body>
+</html>

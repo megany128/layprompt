@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CheapCharge — Daily Deals Under $10</title>
+  <style>
+    :root {
+      --bg: #0b0c15;
+      --surface: #11121f;
+      --card: #16182a;
+      --text: #f4f4f8;
+      --muted: #9ca3b8;
+      --accent: #ffb020;
+      --accent-hover: #ff9f1c;
+      --danger: #ff4d6d;
+      --green: #2ecc71;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Noto Sans", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11,12,21,0.85);
+      backdrop-filter: blur(12px) saturate(1.2);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .header-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-weight: 900;
+      font-size: 1.35rem;
+      letter-spacing: -0.04em;
+      color: var(--text);
+    }
+    .logo span { color: var(--accent); }
+    .tagline {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* Main layout */
+    main {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 36px 4px 32px;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 7vw, 3rem);
+      font-weight: 900;
+      letter-spacing: -0.06em;
+      line-height: 1.05;
+      margin-bottom: 8px;
+    }
+    .hero .sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 420px;
+      margin: 0 auto 28px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,176,32,0.12);
+      color: var(--accent);
+      border: 1px solid rgba(255,176,32,0.25);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+    }
+    .badge-dot {
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .6; transform: scale(0.9); }
+    }
+
+    /* Daily deal card */
+    .daily-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #1a1c36 0%, #12132b 60%, #0f1020 100%);
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6), 0 8px 20px rgba(0,0,0,0.35);
+      padding: 28px 24px 32px;
+      margin-bottom: 32px;
+    }
+    .daily-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 70% 20%, rgba(255,176,32,0.18), transparent 60%);
+      pointer-events: none;
+    }
+    .deal-label {
+      display: inline-block;
+      background: var(--accent);
+      color: #1a1400;
+      font-weight: 900;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(255,176,32,0.35);
+    }
+    .deal-title {
+      font-size: 1.6rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+    .deal-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .price-now {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .price-now span { font-size: 1.2rem; font-weight: 700; }
+    .price-was {
+      color: var(--muted);
+      text-decoration: line-through;
+      font-size: 1.05rem;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      color: #1a1400;
+      font-weight: 900;
+      font-size: 1.05rem;
+      border: none;
+      box-shadow: 0 10px 28px rgba(255,176,32,0.35);
+      transition: transform .1s ease, box-shadow .2s ease;
+    }
+    .btn-primary:active { transform: translateY(1px); box-shadow: 0 6px 14px rgba(255,176,32,0.25); }
+    .timer {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      letter-spacing: 0.04em;
+    }
+    .timer strong { color: var(--text); font-weight: 800; }
+
+    /* Product grid */
+    h2 {
+      font-size: 1.1rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+      transition: transform .15s ease, box-shadow .2s ease;
+    }
+    .card:active { transform: scale(0.98); }
+    .icon-wrap {
+      width: 64px; height: 64px;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+    .card h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+    .card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .price {
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+    .price span { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+
+    /* Email box */
+    .signup-box {
+      background: linear-gradient(135deg, #16182a, #0f1122);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      position: relative;
+      overflow: hidden;
+    }
+    .signup-box::after {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 140px; height: 140px;
+      background: radial-gradient(circle, rgba(255,176,32,0.18), transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .signup-box h3 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .signup-box p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+    .email-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .email-form input {
+      flex: 1 1 180px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .email-form input:focus { border-color: var(--accent); }
+    .email-form button {
+      padding: 14px 22px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #1a1400;
+      font-weight: 900;
+      font-size: 1rem;
+      border: none;
+      box-shadow: 0 6px 18px rgba(255,176,32,0.25);
+      cursor: pointer;
+      transition: background .2s, transform .1s;
+    }
+    .email-form button:hover { background: var(--accent-hover); }
+    .email-form button:active { transform: translateY(1px); }
+    .form-msg {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      min-height: 1.4em;
+    }
+    .form-msg.ok { color: var(--green); font-weight: 700; }
+    .form-msg.err { color: var(--danger); font-weight: 700; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      margin-top: 10px;
+    }
+
+    /* Utilities */
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo" aria-label="CheapCharge home">Cheap<span>Charge</span>.</a>
+      <div class="tagline">Everything under $10</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Introduction">
+      <div class="badge" aria-label="Live deal">
+        <span class="badge-dot" aria-hidden="true"></span> Today's deal is live
+      </div>
+      <h1>Phone gear for pocket change.</h1>
+      <p class="sub">Cables, cases, and chargers. All under ten bucks. One killer deal drops every single day.</p>
+    </section>
+
+    <article class="daily-card" aria-label="Today's deal">
+      <div class="deal-label">Today's Deal</div>
+      <h2 class="deal-title">6ft Braided USB-C Cable</h2>
+      <p class="deal-sub">Heavy-duty nylon. Fast charge. Works with every modern phone.</p>
+      <div class="price-row">
+        <div class="price-now">$3<span>.99</span></div>
+        <div class="price-was">$9.99</div>
+      </div>
+      <a href="#" class="btn-primary" aria-label="Buy 6ft Braided USB-C Cable for 3 dollars and 99 cents">Buy now — $3.99</a>
+      <div class="timer" aria-live="polite">
+        <span><strong>04</strong>h</span>
+        <span><strong>12</strong>m</span>
+        <span><strong>33</strong>s</span>
+      </div>
+    </article>
+
+    <section aria-label="Shop categories">
+      <h2>Shop by type</h2>
+      <div class="grid">
+        <a href="#" class="card" aria-label="Cables from 2 dollars and 49 cents">
+          <div class="icon-wrap" aria-hidden="true">🔌</div>
+          <h3>Cables</h3>
+          <p>USB-C, Lightning, Micro</p>
+          <div class="price">$2.49 <span>up</span></div>
+        </a>
+        <a href="#" class="card" aria-label="Cases from 4 dollars and 99 cents">
+          <div class="icon-wrap" aria-hidden="true">📱</div>
+          <h3>Cases</h3>
+          <p>Clear, rugged, slim</p>
+          <div class="price">$4.99 <span>up</span></div>
+        </a>
+        <a href="#" class="card" aria-label="Chargers from 5 dollars and 49 cents">
+          <div class="icon-wrap" aria-hidden="true">⚡</div>
+          <h3>Chargers</h3>
+          <p>20W fast wall plugs</p>
+          <div class="price">$5.49 <span>up</span></div>
+        </a>
+        <a href="#" class="card" aria-label="Bundles from 7 dollars and 99 cents">
+          <div class="icon-wrap" aria-hidden="true">🎁</div>
+          <h3>Bundles</h3>
+          <p>Cable + case combo</p>
+          <div class="price">$7.99 <span>up</span></div>
+        </a>
+      </div>
+    </section>
+
+    <aside class="signup-box" aria-label="Daily deal email signup">
+      <h3>Never miss a deal.</h3>
+      <p>One email every morning. The deal, the price, and when it ends. Unsubscribe anytime.</p>
+      <form class="email-form" onsubmit="event.preventDefault(); handleSignup(this);" novalidate>
+        <label for="email" class="sr-only">Email address</label>
+        <input id="email" type="email" placeholder="you@email.com" required />
+        <button type="submit">Get Daily Deals</button>
+      </form>
+      <div id="msg" class="form-msg" aria-live="polite"></div>
+    </aside>
+  </main>
+
+  <footer>
+    <p>© CheapCharge. All items under $10. New deal every day at 8am ET.</p>
+  </footer>
+
+  <script>
+    function handleSignup(form) {
+      const input = form.querySelector('input');
+      const msg = document.getElementById('msg');
+      const email = input.value.trim();
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+        msg.textContent = "Please enter a valid email address.";
+        msg.className = "form-msg err";
+        input.focus();
+        return;
+      }
+      msg.textContent = "You're in! Check your inbox tomorrow morning.";
+      msg.className = "form-msg ok";
+      form.reset();
+    }
+  </script>
+</body>
+</html>

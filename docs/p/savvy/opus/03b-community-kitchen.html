@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Spoon: community kitchen</title>
+<meta name="description" content="Second Spoon is a community kitchen. Free hot meals three nights a week, cooking classes and a pay-what-you-can cafe. Everyone is welcome.">
+<style>
+  :root {
+    --bg: #fffaf3;
+    --surface: #ffffff;
+    --text: #1f1a17;
+    --muted: #4a413b;
+    --brand: #9a3412;      /* deep terracotta: 7.1:1 on white */
+    --brand-dark: #7c2d12;
+    --accent-bg: #fdecd8;
+    --border: #d6c7b8;
+    --error: #b42318;
+    --error-bg: #fdecea;
+    --success: #166534;
+    --success-bg: #e8f5ec;
+    --focus: #1d4ed8;
+    --radius: 12px;
+    --max: 68rem;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+    overflow-wrap: break-word;
+  }
+  img, svg { max-width: 100%; height: auto; }
+  a { color: var(--brand); text-underline-offset: 0.15em; }
+  a:hover { color: var(--brand-dark); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3 { line-height: 1.25; margin: 0 0 0.5em; }
+  h1 { font-size: clamp(2rem, 6vw, 3.25rem); }
+  h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+  h3 { font-size: 1.25rem; }
+  p { margin: 0 0 1em; }
+
+  .skip-link {
+    position: absolute; left: 1rem; top: -100px;
+    background: var(--text); color: #fff; padding: 0.75rem 1rem;
+    border-radius: 0 0 8px 8px; z-index: 100; font-weight: 600;
+  }
+  .skip-link:focus { top: 0; color: #fff; }
+
+  .visually-hidden {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+
+  /* Header */
+  .site-header { background: var(--surface); border-bottom: 1px solid var(--border); }
+  .header-inner {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 0.5rem 1.5rem; padding-top: 0.75rem; padding-bottom: 0.75rem;
+  }
+  .logo {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-weight: 800; font-size: 1.35rem; color: var(--text); text-decoration: none;
+    min-height: 44px;
+  }
+  .logo svg { width: 32px; height: 32px; flex: none; }
+  .site-nav ul {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-wrap: wrap; gap: 0.25rem;
+  }
+  .site-nav a {
+    display: inline-flex; align-items: center; min-height: 44px;
+    padding: 0.25rem 0.75rem; border-radius: 999px;
+    color: var(--text); text-decoration: none; font-weight: 600;
+  }
+  .site-nav a:hover { background: var(--accent-bg); color: var(--text); }
+  .site-nav a.nav-cta { background: var(--brand); color: #fff; }
+  .site-nav a.nav-cta:hover { background: var(--brand-dark); color: #fff; }
+
+  /* Hero */
+  .hero { background: var(--accent-bg); padding: 3.5rem 0 3rem; }
+  .hero p.lead { font-size: clamp(1.125rem, 2.5vw, 1.35rem); max-width: 40rem; color: var(--muted); }
+  .welcome-badge {
+    display: inline-block; background: var(--surface); border: 2px solid var(--brand);
+    color: var(--brand-dark); font-weight: 700; padding: 0.25rem 0.85rem;
+    border-radius: 999px; margin-bottom: 1rem;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: 0.7rem 1.4rem; border-radius: 999px;
+    font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+    border: 2px solid var(--brand); background: var(--brand); color: #fff;
+  }
+  .btn:hover { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; }
+  .btn-secondary { background: transparent; color: var(--brand-dark); }
+  .btn-secondary:hover { background: var(--surface); color: var(--brand-dark); }
+  .btn[disabled] { opacity: 0.6; cursor: not-allowed; }
+
+  section { padding: 3.5rem 0; }
+  section:nth-of-type(even) { background: var(--surface); }
+  .section-intro { max-width: 42rem; color: var(--muted); }
+
+  /* Cards */
+  .cards {
+    display: grid; gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    margin-top: 1.5rem;
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+  section:nth-of-type(even) .card { background: var(--bg); }
+  .card .icon { font-size: 2rem; line-height: 1; margin-bottom: 0.5rem; }
+  .card p:last-child { margin-bottom: 0; }
+
+  .schedule { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+  .schedule th, .schedule td { text-align: left; padding: 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .schedule th[scope="col"] { background: var(--accent-bg); }
+  .table-wrap { overflow-x: auto; }
+
+  .welcome-list { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  .welcome-list li {
+    background: var(--surface); border-left: 4px solid var(--brand); padding: 0.85rem 1rem;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .placeholder { background: #fff3bf; padding: 0 0.25em; border-radius: 3px; }
+
+  /* Form */
+  .form-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: clamp(1.25rem, 4vw, 2rem); max-width: 44rem; margin-top: 1.5rem;
+  }
+  .field { margin-bottom: 1.5rem; }
+  label, legend { font-weight: 700; display: block; margin-bottom: 0.35rem; }
+  .optional { font-weight: 400; color: var(--muted); }
+  .hint { display: block; color: var(--muted); font-size: 0.95rem; margin: -0.15rem 0 0.5rem; }
+  input[type="text"], input[type="email"], input[type="tel"], textarea {
+    width: 100%; font: inherit; font-size: max(16px, 1rem); /* stops iOS zoom */
+    padding: 0.7rem 0.85rem; min-height: 48px;
+    border: 2px solid #6b5e55; border-radius: 8px; background: #fff; color: var(--text);
+  }
+  textarea { min-height: 7rem; resize: vertical; }
+  input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--error); border-width: 3px; }
+  fieldset { border: 0; padding: 0; margin: 0 0 1.5rem; min-width: 0; }
+  fieldset[aria-invalid="true"] .choices { outline: 3px solid var(--error); outline-offset: 6px; border-radius: 4px; }
+  .choices { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+  .choice {
+    display: flex; align-items: flex-start; gap: 0.65rem;
+    padding: 0.6rem 0.75rem; min-height: 48px;
+    border: 1px solid var(--border); border-radius: 8px; background: #fff;
+    font-weight: 400; margin: 0; cursor: pointer;
+  }
+  .choice input { width: 1.35rem; height: 1.35rem; margin: 0.15rem 0 0; flex: none; accent-color: var(--brand); cursor: pointer; }
+  .choice:has(input:checked) { border-color: var(--brand); background: var(--accent-bg); }
+  .choice:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .error-msg { color: var(--error); font-weight: 700; margin: 0.35rem 0 0; display: flex; gap: 0.35rem; }
+  .error-msg[hidden] { display: none; }
+  .error-msg::before { content: "⚠" / ""; }
+  .char-count { font-size: 0.9rem; color: var(--muted); text-align: right; margin-top: 0.25rem; }
+
+  .error-summary {
+    border: 3px solid var(--error); background: var(--error-bg);
+    border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1.5rem;
+  }
+  .error-summary h3 { color: var(--error); margin-bottom: 0.5rem; }
+  .error-summary ul { margin: 0; padding-left: 1.25rem; }
+  .error-summary a { color: var(--error); font-weight: 700; }
+
+  .success {
+    border: 3px solid var(--success); background: var(--success-bg);
+    border-radius: var(--radius); padding: clamp(1.25rem, 4vw, 2rem); max-width: 44rem; margin-top: 1.5rem;
+  }
+  .success h3 { color: var(--success); }
+  .success h3:focus { outline: none; }
+  .success dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; margin: 1rem 0 1.5rem; }
+  .success dt { font-weight: 700; }
+  .success dd { margin: 0; min-width: 0; }
+  @media (max-width: 30rem) {
+    .success dl { grid-template-columns: 1fr; }
+    .success dd { margin-bottom: 0.5rem; }
+  }
+
+  /* Footer */
+  .site-footer { background: var(--text); color: #f5efe9; padding: 2.5rem 0; }
+  .site-footer a { color: #ffd7b5; }
+  .footer-grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .site-footer h2 { font-size: 1.15rem; }
+  .site-footer address { font-style: normal; }
+  .site-footer .placeholder { color: var(--text); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  @media (forced-colors: active) {
+    .btn, .choice, .card, .error-summary, .success { border: 2px solid CanvasText; }
+  }
+  @media print {
+    .site-nav, .skip-link, #volunteer form, .btn-row { display: none; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="Second Spoon, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="16" r="15" fill="#9a3412"/>
+        <ellipse cx="12" cy="11" rx="3" ry="4.5" fill="#fffaf3"/>
+        <rect x="11" y="14" width="2" height="12" rx="1" fill="#fffaf3"/>
+        <ellipse cx="20" cy="11" rx="3" ry="4.5" fill="#fffaf3"/>
+        <rect x="19" y="14" width="2" height="12" rx="1" fill="#fffaf3"/>
+      </svg>
+      <span>Second Spoon</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#meals">Free meals</a></li>
+        <li><a href="#classes">Classes</a></li>
+        <li><a href="#cafe">Cafe</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a class="nav-cta" href="#volunteer">Volunteer</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="hero" id="top">
+    <div class="wrap">
+      <p class="welcome-badge">Everyone is welcome</p>
+      <h1>Good food, shared with our neighbours</h1>
+      <p class="lead">Second Spoon is a community kitchen. We serve free hot meals three nights a week, run cooking classes and have a pay-what-you-can cafe. You don't need to book, show ID or explain anything. Just come in.</p>
+      <div class="btn-row">
+        <a class="btn" href="#meals">When are the free meals?</a>
+        <a class="btn btn-secondary" href="#volunteer">Sign up to volunteer</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="meals" aria-labelledby="meals-title">
+    <div class="wrap">
+      <h2 id="meals-title">Free hot meals</h2>
+      <p class="section-intro">Three nights a week we cook a hot meal for anyone who wants one. It's free. There are no forms to fill in and no questions asked. Bring your family, a friend, or just yourself.</p>
+      <div class="table-wrap" role="region" aria-labelledby="schedule-caption" tabindex="0">
+        <table class="schedule">
+          <caption id="schedule-caption" class="visually-hidden">Free meal nights and times</caption>
+          <thead>
+            <tr><th scope="col">Night</th><th scope="col">Doors open</th><th scope="col">Meal served</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><span class="placeholder">[Night 1]</span></th><td><span class="placeholder">[time]</span></td><td><span class="placeholder">[time]</span></td></tr>
+            <tr><th scope="row"><span class="placeholder">[Night 2]</span></th><td><span class="placeholder">[time]</span></td><td><span class="placeholder">[time]</span></td></tr>
+            <tr><th scope="row"><span class="placeholder">[Night 3]</span></th><td><span class="placeholder">[time]</span></td><td><span class="placeholder">[time]</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="icon" aria-hidden="true">🍲</div>
+          <h3>What to expect</h3>
+          <p>A warm room, a hot plate of food and a seat at the table. Stay as long as you like, or take your meal and go.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">🥗</div>
+          <h3>Dietary needs</h3>
+          <p>If you have an allergy or need a particular kind of food, please tell a volunteer when you arrive and we'll do our best to help.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">♿</div>
+          <h3>Getting in</h3>
+          <p>If you need help with access, seating or anything else, just ask any volunteer. We're happy to help.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="classes" aria-labelledby="classes-title">
+    <div class="wrap">
+      <h2 id="classes-title">Cooking classes</h2>
+      <p class="section-intro">Learn to cook simple, tasty food on a budget, together with your neighbours. Classes are friendly and relaxed, and no experience is needed.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="icon" aria-hidden="true">🔪</div>
+          <h3>Learn the basics</h3>
+          <p>Kitchen skills, safe food handling and recipes you can make at home.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">🥕</div>
+          <h3>Cook on a budget</h3>
+          <p>Make the most of what's in season and what's in your cupboard.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">👩‍🍳</div>
+          <h3>Find out what's on</h3>
+          <p>Ask us at the kitchen or <a href="#visit">get in touch</a> to hear about upcoming classes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cafe" aria-labelledby="cafe-title">
+    <div class="wrap">
+      <h2 id="cafe-title">Pay-what-you-can cafe</h2>
+      <p class="section-intro">Our cafe has no fixed prices. You pay what you can afford. If you can pay a little more, you help cover a meal for someone else.</p>
+      <ul class="welcome-list">
+        <li><strong>Can't pay right now?</strong> That's fine. Please come in and eat.</li>
+        <li><strong>Can pay the usual amount?</strong> Thank you. You're keeping the cafe running.</li>
+        <li><strong>Can pay a bit extra?</strong> Your extra pays for someone else's meal.</li>
+      </ul>
+      <p style="margin-top:1.25rem">Cafe opening hours: <span class="placeholder">[add days and times]</span></p>
+    </div>
+  </section>
+
+  <section id="welcome" aria-labelledby="welcome-title">
+    <div class="wrap">
+      <h2 id="welcome-title">Everyone is welcome here</h2>
+      <p class="section-intro">Second Spoon is for everyone in our neighbourhood and beyond. Whoever you are, wherever you're from and whatever's going on in your life, there's a seat for you at our table.</p>
+      <ul class="welcome-list">
+        <li>No booking, no ID and no questions asked</li>
+        <li>Families, children and people on their own are all welcome</li>
+        <li>Come to eat, come to help, or come to do both</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="volunteer" aria-labelledby="volunteer-title">
+    <div class="wrap">
+      <h2 id="volunteer-title">Volunteer with us</h2>
+      <p class="section-intro">Second Spoon runs on volunteers. You don't need any experience. Just bring yourself and we'll show you the rest. Fill in the form and we'll be in touch.</p>
+
+      <noscript>
+        <div class="form-card">
+          <p><strong>The sign-up form needs JavaScript turned on.</strong> You can still volunteer: email us at <a href="mailto:volunteer@secondspoon.example">volunteer@secondspoon.example</a> or ask at the kitchen.</p>
+        </div>
+      </noscript>
+
+      <form id="volunteer-form" class="form-card" novalidate hidden>
+        <p style="margin-top:0">All fields are required unless they say <span class="optional">(optional)</span>.</p>
+
+        <div id="error-summary" class="error-summary" role="alert" tabindex="-1" hidden>
+          <h3>Please fix the following:</h3>
+          <ul id="error-list"></ul>
+        </div>
+
+        <div class="field">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" autocomplete="name" maxlength="100" aria-describedby="name-error" required>
+          <p class="error-msg" id="name-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <span class="hint" id="email-hint">We'll only use this to contact you about volunteering.</span>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="254" spellcheck="false" autocapitalize="off" aria-describedby="email-hint email-error" required>
+          <p class="error-msg" id="email-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone number <span class="optional">(optional)</span></label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="25" aria-describedby="phone-error">
+          <p class="error-msg" id="phone-error" hidden></p>
+        </div>
+
+        <fieldset id="roles-group" aria-describedby="roles-hint roles-error">
+          <legend>What would you like to help with?</legend>
+          <span class="hint" id="roles-hint">Choose one or more.</span>
+          <div class="choices">
+            <label class="choice"><input type="checkbox" name="roles" value="Cooking"> Cooking</label>
+            <label class="choice"><input type="checkbox" name="roles" value="Serving meals"> Serving meals</label>
+            <label class="choice"><input type="checkbox" name="roles" value="Washing up and cleaning"> Washing up and cleaning</label>
+            <label class="choice"><input type="checkbox" name="roles" value="Working in the cafe"> Working in the cafe</label>
+            <label class="choice"><input type="checkbox" name="roles" value="Helping with cooking classes"> Helping with cooking classes</label>
+            <label class="choice"><input type="checkbox" name="roles" value="Anything that's needed"> Anything that's needed</label>
+          </div>
+          <p class="error-msg" id="roles-error" hidden></p>
+        </fieldset>
+
+        <fieldset id="times-group" aria-describedby="times-hint times-error">
+          <legend>When are you usually free?</legend>
+          <span class="hint" id="times-hint">Choose one or more. This doesn't commit you to anything.</span>
+          <div class="choices">
+            <label class="choice"><input type="checkbox" name="times" value="Weekday mornings"> Weekday mornings</label>
+            <label class="choice"><input type="checkbox" name="times" value="Weekday afternoons"> Weekday afternoons</label>
+            <label class="choice"><input type="checkbox" name="times" value="Weekday evenings"> Weekday evenings</label>
+            <label class="choice"><input type="checkbox" name="times" value="Weekends"> Weekends</label>
+            <label class="choice"><input type="checkbox" name="times" value="It varies"> It varies</label>
+          </div>
+          <p class="error-msg" id="times-error" hidden></p>
+        </fieldset>
+
+        <div class="field">
+          <label for="notes">Anything else you'd like us to know? <span class="optional">(optional)</span></label>
+          <span class="hint" id="notes-hint">For example, skills, languages you speak, or any access needs.</span>
+          <textarea id="notes" name="notes" maxlength="500" aria-describedby="notes-hint notes-count"></textarea>
+          <div class="char-count" id="notes-count" aria-live="polite">0 of 500 characters</div>
+        </div>
+
+        <button type="submit" class="btn" id="submit-btn">Sign me up</button>
+      </form>
+
+      <div id="success" class="success" hidden>
+        <h3 id="success-title" tabindex="-1">Thank you, <span id="success-name"></span>!</h3>
+        <p><strong>One last step:</strong> press the button below to send your details to us by email. Your sign-up isn't sent until you do.</p>
+        <dl id="success-details"></dl>
+        <div class="btn-row">
+          <a class="btn" id="mailto-link" href="#">Send my sign-up by email</a>
+          <button type="button" class="btn btn-secondary" id="edit-btn">Change my answers</button>
+          <button type="button" class="btn btn-secondary" id="reset-btn">Sign up someone else</button>
+        </div>
+        <p style="margin:1rem 0 0" class="hint">If the button doesn't open your email app, email <a id="plain-email" href="mailto:volunteer@secondspoon.example">volunteer@secondspoon.example</a> with the details above.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="visit">
+  <div class="wrap footer-grid">
+    <div>
+      <h2>Visit us</h2>
+      <address>
+        Second Spoon Community Kitchen<br>
+        <span class="placeholder">[Street address]</span><br>
+        <span class="placeholder">[Town and postcode]</span>
+      </address>
+    </div>
+    <div>
+      <h2>Get in touch</h2>
+      <p>Email: <a href="mailto:hello@secondspoon.example">hello@secondspoon.example</a><br>
+      Phone: <span class="placeholder">[phone number]</span></p>
+    </div>
+    <div>
+      <h2>Everyone is welcome</h2>
+      <p>Free hot meals, cooking classes and a pay-what-you-can cafe for our whole community.</p>
+    </div>
+  </div>
+  <div class="wrap"><p style="margin:1.5rem 0 0">© <span id="year">2026</span> Second Spoon</p></div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // Change this to the address where volunteer sign-ups should go.
+  var VOLUNTEER_EMAIL = "volunteer@secondspoon.example";
+
+  var form = document.getElementById("volunteer-form");
+  var success = document.getElementById("success");
+  var summary = document.getElementById("error-summary");
+  var errorList = document.getElementById("error-list");
+  var notes = document.getElementById("notes");
+  var notesCount = document.getElementById("notes-count");
+  var submitted = false;
+  // Look inputs up by id: the form's .name property would return the form's own name attribute, not the input.
+  var fields = {
+    name: document.getElementById("name"),
+    email: document.getElementById("email"),
+    phone: document.getElementById("phone")
+  };
+
+  document.getElementById("year").textContent = String(new Date().getFullYear());
+
+  // JavaScript is working, so show the form (the <noscript> message covers the other case).
+  form.hidden = false;
+
+  function clean(value) {
+    // Trim, collapse runs of whitespace, and strip control characters.
+    return String(value || "").replace(/[\u0000-\u001F\u007F]/g, " ").replace(/\s+/g, " ").trim();
+  }
+
+  function checkedValues(name) {
+    return Array.prototype.map.call(
+      form.querySelectorAll('input[name="' + name + '"]:checked'),
+      function (el) { return el.value; }
+    );
+  }
+
+  var EMAIL_RE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+
+  var rules = {
+    name: function () {
+      var v = clean(fields.name.value);
+      if (!v) return "Enter your name";
+      if (!/[\p{L}\p{N}]/u.test(v)) return "Enter your name using letters";
+      return "";
+    },
+    email: function () {
+      var v = fields.email.value.trim();
+      if (!v) return "Enter your email address";
+      if (v.length > 254 || !EMAIL_RE.test(v) || /\.\./.test(v)) return "Enter an email address like name@example.com";
+      return "";
+    },
+    phone: function () {
+      var v = fields.phone.value.trim();
+      if (!v) return "";
+      if (!/^[+]?[\d\s().-]+$/.test(v)) return "Phone number can only contain numbers, spaces and + ( ) -";
+      var digits = v.replace(/\D/g, "").length;
+      if (digits < 7 || digits > 15) return "Enter a phone number between 7 and 15 digits, or leave it blank";
+      return "";
+    },
+    roles: function () {
+      return checkedValues("roles").length ? "" : "Choose at least one way you'd like to help";
+    },
+    times: function () {
+      return checkedValues("times").length ? "" : "Choose at least one time you're usually free";
+    }
+  };
+
+  var targets = {
+    name: { el: function () { return fields.name; }, err: "name-error" },
+    email: { el: function () { return fields.email; }, err: "email-error" },
+    phone: { el: function () { return fields.phone; }, err: "phone-error" },
+    roles: { el: function () { return document.getElementById("roles-group"); }, focus: function () { return form.querySelector('input[name="roles"]'); }, err: "roles-error" },
+    times: { el: function () { return document.getElementById("times-group"); }, focus: function () { return form.querySelector('input[name="times"]'); }, err: "times-error" }
+  };
+
+  function showFieldError(key, message) {
+    var t = targets[key];
+    var el = t.el();
+    var errEl = document.getElementById(t.err);
+    if (message) {
+      el.setAttribute("aria-invalid", "true");
+      errEl.textContent = message;
+      errEl.hidden = false;
+    } else {
+      el.removeAttribute("aria-invalid");
+      errEl.textContent = "";
+      errEl.hidden = true;
+    }
+  }
+
+  function validateAll() {
+    var errors = [];
+    Object.keys(rules).forEach(function (key) {
+      var msg = rules[key]();
+      showFieldError(key, msg);
+      if (msg) errors.push({ key: key, msg: msg });
+    });
+    return errors;
+  }
+
+  function renderSummary(errors) {
+    errorList.textContent = "";
+    if (!errors.length) { summary.hidden = true; return; }
+    errors.forEach(function (e) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      var t = targets[e.key];
+      var focusEl = t.focus ? t.focus() : t.el();
+      a.href = "#" + focusEl.id;
+      if (!focusEl.id) { focusEl.id = e.key + "-first"; a.href = "#" + focusEl.id; }
+      a.textContent = e.msg;
+      a.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        focusEl.focus();
+        (t.el()).scrollIntoView({ block: "center" });
+      });
+      li.appendChild(a);
+      errorList.appendChild(li);
+    });
+    summary.hidden = false;
+  }
+
+  // Re-check a field as people fix it, but only after they've tried to submit once,
+  // so we don't shout at them while they're still typing.
+  function liveCheck(key) {
+    if (!submitted) return;
+    showFieldError(key, rules[key]());
+    var remaining = Object.keys(rules).map(function (k) { return { key: k, msg: rules[k]() }; })
+      .filter(function (e) { return e.msg; });
+    if (!remaining.length) summary.hidden = true;
+    else if (!summary.hidden) renderSummary(remaining);
+  }
+
+  ["name", "email", "phone"].forEach(function (key) {
+    fields[key].addEventListener("blur", function () { liveCheck(key); });
+    fields[key].addEventListener("input", function () {
+      if (fields[key].getAttribute("aria-invalid") === "true") liveCheck(key);
+    });
+  });
+  ["roles", "times"].forEach(function (key) {
+    form.querySelectorAll('input[name="' + key + '"]').forEach(function (el) {
+      el.addEventListener("change", function () { liveCheck(key); });
+    });
+  });
+
+  function updateCount() {
+    // maxlength protects typed input; slice handles anything pasted in older browsers.
+    if (notes.value.length > 500) notes.value = notes.value.slice(0, 500);
+    notesCount.textContent = notes.value.length + " of 500 characters";
+  }
+  notes.addEventListener("input", updateCount);
+
+  function addDetail(dl, label, value) {
+    var dt = document.createElement("dt");
+    var dd = document.createElement("dd");
+    dt.textContent = label;
+    dd.textContent = value || "Not given";
+    dl.appendChild(dt);
+    dl.appendChild(dd);
+  }
+
+  function buildMailto(data) {
+    var lines = [
+      "New volunteer sign-up for Second Spoon",
+      "",
+      "Name: " + data.name,
+      "Email: " + data.email,
+      "Phone: " + (data.phone || "Not given"),
+      "Would like to help with: " + data.roles.join(", "),
+      "Usually free: " + data.times.join(", "),
+      "",
+      "Anything else:",
+      data.notes || "Nothing added"
+    ];
+    return "mailto:" + encodeURIComponent(VOLUNTEER_EMAIL) +
+      "?subject=" + encodeURIComponent("Volunteer sign-up: " + data.name) +
+      "&body=" + encodeURIComponent(lines.join("\r\n"));
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    submitted = true;
+    var errors = validateAll();
+    renderSummary(errors);
+    if (errors.length) {
+      summary.focus();
+      return;
+    }
+
+    var btn = document.getElementById("submit-btn");
+    btn.disabled = true; // guard against double taps
+
+    var data = {
+      name: clean(fields.name.value),
+      email: fields.email.value.trim(),
+      phone: clean(fields.phone.value),
+      roles: checkedValues("roles"),
+      times: checkedValues("times"),
+      notes: String(notes.value || "").trim()
+    };
+
+    document.getElementById("success-name").textContent = data.name;
+    var dl = document.getElementById("success-details");
+    dl.textContent = "";
+    addDetail(dl, "Name", data.name);
+    addDetail(dl, "Email", data.email);
+    addDetail(dl, "Phone", data.phone);
+    addDetail(dl, "Helping with", data.roles.join(", "));
+    addDetail(dl, "Usually free", data.times.join(", "));
+    addDetail(dl, "Anything else", data.notes);
+
+    document.getElementById("mailto-link").href = buildMailto(data);
+
+    form.hidden = true;
+    success.hidden = false;
+    btn.disabled = false;
+    document.getElementById("success-title").focus();
+  });
+
+  document.getElementById("edit-btn").addEventListener("click", function () {
+    success.hidden = true;
+    form.hidden = false;
+    fields.name.focus();
+  });
+
+  document.getElementById("reset-btn").addEventListener("click", function () {
+    form.reset();
+    submitted = false;
+    Object.keys(rules).forEach(function (k) { showFieldError(k, ""); });
+    summary.hidden = true;
+    errorList.textContent = "";
+    updateCount();
+    success.hidden = true;
+    form.hidden = false;
+    fields.name.focus();
+  });
+
+  var plain = document.getElementById("plain-email");
+  plain.href = "mailto:" + VOLUNTEER_EMAIL;
+  plain.textContent = VOLUNTEER_EMAIL;
+
+  updateCount();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hallam & Voss — Mechanical Watch Repair</title>
+<style>
+  :root {
+    --bg: #0f0e0c;
+    --surface: #161412;
+    --surface-light: #1e1c18;
+    --text: #f0ead6;
+    --text-muted: #a89e8c;
+    --gold: #c5a065;
+    --gold-dark: #9e7a4b;
+    --border: rgba(197,160,101,0.15);
+    --shadow: rgba(0,0,0,0.6);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Typography */
+  h1, h2, h3, h4 {
+    font-family: "Cormorant Garamond", "Baskerville", Georgia, "Times New Roman", serif;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    color: var(--text);
+  }
+
+  h1 { font-size: clamp(3rem, 8vw, 6.5rem); }
+  h2 { font-size: clamp(1.8rem, 4vw, 3rem); margin-bottom: 0.6em; }
+  h3 { font-size: clamp(1.2rem, 2.5vw, 1.6rem); margin-bottom: 0.4em; color: var(--gold); }
+
+  p { color: var(--text-muted); max-width: 65ch; margin-bottom: 1.2em; }
+
+  /* Layout */
+  header {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 6rem 8vw 4rem;
+    border-bottom: 1px solid var(--border);
+    background: radial-gradient(circle at 70% 30%, rgba(197,160,101,0.06) 0%, transparent 60%),
+                radial-gradient(circle at 30% 80%, rgba(197,160,101,0.04) 0%, transparent 50%);
+  }
+
+  .logo {
+    font-family: "Cormorant Garamond", "Baskerville", Georgia, "Times New Roman", serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 1.8vw, 1.3rem);
+    color: var(--text-muted);
+    margin-top: 2rem;
+    max-width: 45ch;
+  }
+
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 2.5rem 0 2rem;
+    opacity: 0.6;
+  }
+
+  /* Sections */
+  section {
+    padding: 8rem 8vw;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .full-bleed {
+    max-width: 100%;
+    padding-left: 8vw;
+    padding-right: 8vw;
+  }
+
+  /* Cards / Services */
+  .services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2.5rem 2rem;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .card:hover {
+    border-color: rgba(197,160,101,0.35);
+    transform: translateY(-4px);
+  }
+
+  .card h3 {
+    margin-bottom: 0.75rem;
+    font-family: "Cormorant Garamond", "Baskerville", Georgia, "Times New Roman", serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+  }
+
+  .card p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .meta {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+  }
+
+  /* Text columns */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .two-col { grid-template-columns: 1fr; gap: 2rem; }
+    .services { grid-template-columns: 1fr; }
+    header { padding-top: 5rem; min-height: auto; }
+  }
+
+  /* Form */
+  .estimate-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  form {
+    max-width: 640px;
+    margin-top: 2.5rem;
+  }
+
+  .form-row {
+    margin-bottom: 1.5rem;
+  }
+
+  label {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  input, textarea, select {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 0.85rem 1rem;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--gold);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  button {
+    display: inline-block;
+    background: var(--gold);
+    color: #0f0e0c;
+    border: none;
+    border-radius: 3px;
+    padding: 1rem 2.5rem;
+    font-family: inherit;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  button:hover {
+    background: #d6b87a;
+    transform: translateY(-2px);
+  }
+
+  .form-message {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    background: rgba(197,160,101,0.04);
+    display: none;
+  }
+
+  .form-message.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Small decorative line */
+  .ornament {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.4;
+    margin: 2rem 0 1.5rem;
+  }
+
+  /* Footer */
+  footer {
+    padding: 4rem 8vw;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  footer p {
+    margin: 0;
+    font-size: 0.85rem;
+  }
+
+  /* Utility */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  /* Selection */
+  ::selection {
+    background: rgba(197,160,101,0.25);
+    color: var(--text);
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <span class="logo">Hallam & Voss</span>
+  <h1>Mechanical Watch Repair</h1>
+  <div class="divider"></div>
+  <h2 style="font-size: clamp(1.1rem, 2.5vw, 1.6rem); font-weight: 300; color: var(--text-muted); max-width: 55ch; line-height: 1.5;">
+    Full movement overhauls, case refinishing and pressure testing for Swiss mechanical watches.
+  </h2>
+  <p class="hero-sub">
+    From <strong style="color: var(--gold); font-weight: 400;">£350</strong> · 6 to 8 weeks · Two-year guarantee
+  </p>
+</header>
+
+<main>
+  <section aria-label="About our workshop">
+    <div class="two-col">
+      <div>
+        <h2>Three watchmakers.<br>One workshop.</h2>
+        <div class="divider" style="margin-left:0;"></div>
+      </div>
+      <div>
+        <p>
+          We service and repair mechanical watches by hand. Our customers often bring us inherited Swiss pieces—watches that have kept time through generations and now need careful restoration rather than replacement.
+        </p>
+        <p>
+          Each movement is fully disassembled, cleaned, inspected for wear, reassembled with correct lubrication, and regulated over a period of 6 to 8 weeks. Cases are refinished with respect to original geometry, and pressure testing ensures seals are sound.
+        </p>
+        <p>
+          We do not rush the work. The result is a two-year guarantee on every overhaul.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Services">
+    <h2>Services</h2>
+    <div class="divider" style="margin-left:0;"></div>
+    <div class="services">
+      <article class="card">
+        <h3>Full Movement Overhaul</h3>
+        <p>Complete strip-down, ultrasonic cleaning, replacement of worn parts, fresh lubrication, reassembly, and multi-position regulation.</p>
+        <div class="meta">From £350 · 6–8 weeks</div>
+      </article>
+
+      <article class="card">
+        <h3>Case Refinishing</h3>
+        <p>Careful polishing and brushing of cases and bracelets. We preserve original lines and avoid over-polishing that can alter proportions.</p>
+        <div class="meta">Quoted individually</div>
+      </article>
+
+      <article class="card">
+        <h3>Pressure Testing</h3>
+        <p>Water-resistance verification and seal inspection. Replacement of gaskets where required to protect the movement from moisture.</p>
+        <div class="meta">From £85 · 1–2 weeks</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="estimate-section full-bleed" id="estimate" aria-label="Request an estimate">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 6rem 8vw;">
+      <h2>Request a repair estimate</h2>
+      <p>Tell us about your watch and what it needs. We will reply within two working days with a clear, itemised estimate and expected timeline.</p>
+
+      <form id="estimateForm" onsubmit="handleEstimate(event)" novalidate>
+        <div class="form-row">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" placeholder="E.g. Margaret Whitmore" required>
+        </div>
+
+        <div class="form-row">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-row">
+          <label for="watch">Watch details</label>
+          <input type="text" id="watch" name="watch" placeholder="Brand, model, and approximate age (e.g. Omega Speedmaster, 1972)" required>
+        </div>
+
+        <div class="form-row">
+          <label for="service">Service required</label>
+          <select id="service" name="service">
+            <option value="">Please select...</option>
+            <option value="Full overhaul">Full movement overhaul</option>
+            <option value="Case refinishing">Case refinishing</option>
+            <option value="Pressure testing">Pressure testing</option>
+            <option value="Unsure — please advise">Unsure — please advise</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="message">Notes or symptoms</label>
+          <textarea id="message" name="message" placeholder="Stopped running? Running fast? Inherited from a parent? Any other details help us advise accurately."></textarea>
+        </div>
+
+        <button type="submit">Send request</button>
+      </form>
+
+      <div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <p><strong>Hallam & Voss</strong> — Watchmakers & Repairers</p>
+    <p style="margin-top: 0.25rem;">Full movement overhauls · Case refinishing · Pressure testing</p>
+  </div>
+  <div style="text-align: right;">
+    <p>From £350 · 6 to 8 weeks</p>
+    <p style="margin-top: 0.25rem;">Two-year guarantee on every overhaul</p>
+  </div>
+</footer>
+
+<script>
+  function handleEstimate(e) {
+    e.preventDefault();
+    const form = document.getElementById('estimateForm');
+    const msg = document.getElementById('formMessage');
+
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const watch = form.watch.value.trim();
+    const service = form.service.value.trim();
+    const notes = form.message.value.trim();
+
+    if (!name || !email || !watch) {
+      msg.innerHTML = '<p>Please complete your name, email, and watch details so we can prepare an accurate estimate.</p>';
+      msg.classList.add('active');
+      return;
+    }
+
+    // Build a mailto link so the customer can actually send the request
+    const subject = encodeURIComponent('Repair estimate request — ' + (service || 'Not specified'));
+    const body = encodeURIComponent(
+      'Name: ' + name + '\n' +
+      'Email: ' + email + '\n' +
+      'Watch: ' + watch + '\n' +
+      'Service: ' + service + '\n\n' +
+      'Notes:\n' + (notes || 'N/A') + '\n\n' +
+      'Please reply with an estimate and expected timeline.'
+    );
+
+    msg.innerHTML = `
+      <p><strong>Thank you, ${escapeHtml(name)}.</strong> Your request has been prepared.</p>
+      <p style="margin-top: 0.75rem;">To complete it, click below to open your email client with the details pre-filled. We will also reply within two working days.</p>
+      <p style="margin-top: 1rem;"><a href="mailto:hello@hallamvoss.com?subject=${subject}&body=${body}" style="color: var(--gold); text-decoration: underline; font-weight: 500;">Send via email</a></p>
+    `;
+    msg.classList.add('active');
+
+    form.reset();
+  }
+
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+</script>
+
+</body>
+</html>

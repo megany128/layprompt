@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Orée — Fine Jewellery, Made by Hand</title>
+<meta name="description" content="Maison Orée makes hand-crafted fine rings, necklaces and one-off commissions in our atelier.">
+<style>
+  :root {
+    --ink: #1f1b17;
+    --muted: #6d645b;
+    --paper: #faf7f2;
+    --sand: #f0e9de;
+    --line: #d9cfc1;
+    --gold: #a88a5a;
+    --gold-dark: #8a6f42;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img, svg { max-width: 100%; display: block; }
+
+  a { color: var(--gold-dark); }
+  a:focus-visible, button:focus-visible, input:focus-visible,
+  select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--ink);
+    color: #fff;
+    padding: 0.6rem 1rem;
+    z-index: 100;
+  }
+  .skip-link:focus { left: 1rem; top: 1rem; }
+
+  .wrap {
+    width: min(1080px, 92%);
+    margin: 0 auto;
+  }
+
+  /* ---------- Header ---------- */
+  header.site {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(250, 247, 242, 0.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 0;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .wordmark {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .wordmark span { color: var(--gold); }
+  nav.primary ul {
+    list-style: none;
+    display: flex;
+    gap: 1.6rem;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+  }
+  nav.primary a {
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 0.92rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  nav.primary a:hover { color: var(--gold-dark); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: 6rem 0 5rem;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(168, 138, 90, 0.18), transparent 45%),
+      var(--paper);
+  }
+  .eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin: 0 0 1rem;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.4rem, 5.5vw, 4rem);
+    line-height: 1.1;
+    margin: 0 0 1.4rem;
+    max-width: 16ch;
+  }
+  .hero p.lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 52ch;
+    margin: 0 0 2.2rem;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.9rem 1.8rem;
+    background: var(--ink);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid var(--ink);
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn:hover { background: transparent; color: var(--ink); }
+  .btn.ghost {
+    background: transparent;
+    color: var(--ink);
+    margin-left: 0.8rem;
+  }
+  .btn.ghost:hover { background: var(--ink); color: #fff; }
+
+  /* ---------- Sections ---------- */
+  section.block { padding: 5rem 0; }
+  section.block.alt { background: var(--sand); }
+  section.block h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    margin: 0 0 0.6rem;
+  }
+  .intro {
+    color: var(--muted);
+    max-width: 60ch;
+    margin: 0 0 3rem;
+  }
+
+  /* ---------- Collections ---------- */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+  }
+  .card { background: #fff; border: 1px solid var(--line); }
+  .card .art {
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--gold-dark);
+    letter-spacing: 0.08em;
+  }
+  .art.a { background: linear-gradient(135deg, #efe4d2, #d8c3a0); }
+  .art.b { background: linear-gradient(135deg, #e6e0d8, #b9ad9c); }
+  .art.c { background: linear-gradient(135deg, #f4ece1, #c9b08a); }
+  .card .body { padding: 1.5rem 1.6rem 1.8rem; }
+  .card h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.4rem;
+    margin: 0 0 0.4rem;
+  }
+  .card p { margin: 0 0 0.8rem; color: var(--muted); font-size: 0.95rem; }
+  .price {
+    font-size: 0.9rem;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+
+  /* ---------- Process ---------- */
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2.2rem;
+    counter-reset: step;
+  }
+  .steps li {
+    border-top: 1px solid var(--gold);
+    padding-top: 1.2rem;
+  }
+  .steps .num {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+  .steps h3 {
+    font-size: 1rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: 0.02em;
+  }
+  .steps p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+  /* ---------- About ---------- */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .about .art-tall {
+    aspect-ratio: 3 / 4;
+    background: linear-gradient(160deg, #e9dcc7, #b89b6e);
+  }
+  .about p { color: var(--muted); }
+  @media (max-width: 760px) {
+    .about { grid-template-columns: 1fr; gap: 2rem; }
+  }
+
+  /* ---------- Commission form ---------- */
+  .commission-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.3fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .commission-layout aside p { color: var(--muted); }
+  .commission-layout aside h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.3rem;
+    margin: 1.8rem 0 0.4rem;
+  }
+  .commission-layout aside ul {
+    padding-left: 1.1rem;
+    color: var(--muted);
+    margin: 0;
+  }
+  @media (max-width: 860px) {
+    .commission-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+
+  form.commission {
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 2.2rem;
+  }
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+  }
+  @media (max-width: 560px) {
+    .field-row { grid-template-columns: 1fr; }
+    form.commission { padding: 1.4rem; }
+  }
+  .field { margin-bottom: 1.2rem; }
+  .field label {
+    display: block;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+  }
+  .field label .req { color: var(--gold-dark); }
+  .field label .opt { color: var(--muted); font-weight: 400; }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 0.97rem;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 0;
+  }
+  .field textarea { min-height: 150px; resize: vertical; }
+  .field .hint { font-size: 0.8rem; color: var(--muted); margin: 0.35rem 0 0; }
+  .field .error {
+    font-size: 0.82rem;
+    color: #9b2c2c;
+    margin: 0.35rem 0 0;
+    display: none;
+  }
+  .field.invalid input,
+  .field.invalid select,
+  .field.invalid textarea { border-color: #9b2c2c; }
+  .field.invalid .error { display: block; }
+
+  .choice-group { border: 0; padding: 0; margin: 0 0 1.2rem; }
+  .choice-group legend {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.5rem;
+    padding: 0;
+  }
+  .choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .choices input { position: absolute; opacity: 0; pointer-events: none; }
+  .choices label {
+    display: inline-block;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .choices input:checked + label {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .choices input:focus-visible + label {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  .consent {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1.4rem;
+  }
+  .consent input { margin-top: 0.25rem; }
+
+  /* honeypot: hidden from people, visible to bots */
+  .hp {
+    position: absolute !important;
+    left: -10000px !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .form-foot { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .form-foot .note { font-size: 0.82rem; color: var(--muted); margin: 0; }
+  .status {
+    margin-top: 1.2rem;
+    font-size: 0.92rem;
+    color: var(--ink);
+    display: none;
+    padding: 0.9rem 1rem;
+    border-left: 3px solid var(--gold);
+    background: var(--paper);
+  }
+  .status.show { display: block; }
+
+  /* ---------- Footer ---------- */
+  footer.site-foot {
+    background: var(--ink);
+    color: #d9d0c3;
+    padding: 3.5rem 0 2.5rem;
+    font-size: 0.92rem;
+  }
+  footer.site-foot .wordmark { color: #fff; }
+  footer.site-foot .cols {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  footer.site-foot p { margin: 0.3rem 0; }
+  footer.site-foot a { color: #e8dcc6; }
+  footer.site-foot .small {
+    border-top: 1px solid #3a342e;
+    padding-top: 1.4rem;
+    font-size: 0.8rem;
+    color: #9f968a;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap site-inner">
+    <a class="wordmark" href="#top" aria-label="Maison Orée, home">Maison Orée</a>
+    <nav class="primary" aria-label="Main">
+      <ul>
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#commissions">Commissions</a></li>
+        <li><a href="#atelier">Atelier</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Fine jewellery · Made by hand</p>
+    <h1>Rings and necklaces, shaped one piece at a time.</h1>
+    <p class="lead">Maison Orée is a small atelier. Every ring and necklace is drawn, carved and set by hand, and every commission begins with a conversation.</p>
+    <a class="btn" href="#commissions">Start a commission</a>
+    <a class="btn ghost" href="#collections">View collections</a>
+  </div>
+</section>
+
+<section class="block" id="collections">
+  <div class="wrap">
+    <h2>Collections</h2>
+    <p class="intro">Pieces made in small numbers. Each one is finished by hand and may vary slightly from the image.</p>
+    <div class="grid-3">
+      <article class="card">
+        <div class="art a" role="img" aria-label="Placeholder image: rings">Rings</div>
+        <div class="body">
+          <h3>Rings</h3>
+          <p>Signet, band and cocktail rings in recycled gold and ethically sourced stones.</p>
+          <p class="price">From €2,000</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="art b" role="img" aria-label="Placeholder image: necklaces">Necklaces</div>
+        <div class="body">
+          <h3>Necklaces</h3>
+          <p>Fine chains, pendants and sculpted collars, made to rest well against the skin.</p>
+          <p class="price">From €2,500</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="art c" role="img" aria-label="Placeholder image: one-off commissions">One-off commissions</div>
+        <div class="body">
+          <h3>One-off commissions</h3>
+          <p>A single piece designed around you: an heirloom reworked, a stone you already own, a memory made wearable.</p>
+          <p class="price">€2,000 – €40,000</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="commissions">
+  <div class="wrap">
+    <h2>Commissions</h2>
+    <p class="intro">Every commission is made from scratch for one person. The steps below show how we work together.</p>
+    <ol class="steps">
+      <li>
+        <span class="num">01</span>
+        <h3>Write to us</h3>
+        <p>Tell us what you have in mind, your budget and your timing, using the form below.</p>
+      </li>
+      <li>
+        <span class="num">02</span>
+        <h3>Consultation</h3>
+        <p>We reply within a few working days to arrange a call or visit the atelier to talk through the design.</p>
+      </li>
+      <li>
+        <span class="num">03</span>
+        <h3>Design and quote</h3>
+        <p>You receive sketches, materials and a fixed written quote before any work begins.</p>
+      </li>
+      <li>
+        <span class="num">04</span>
+        <h3>Making</h3>
+        <p>The piece is carved, set and finished by hand. You will receive progress photographs along the way.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" id="atelier">
+  <div class="wrap about">
+    <div class="art-tall" role="img" aria-label="Placeholder image: the atelier"></div>
+    <div>
+      <h2>The atelier</h2>
+      <p>Maison Orée is a one-person studio where each piece is made by hand, from the first sketch to the final polish. We work in small batches so that every ring and necklace receives the time it needs.</p>
+      <p>We use recycled precious metals and responsibly sourced stones, and we are happy to share provenance for any material in your piece.</p>
+      <p>Pieces are priced from €2,000 for a ring or necklace, and commissions range from €2,000 to €40,000 depending on materials and complexity.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="contact">
+  <div class="wrap">
+    <h2>Write to us about a commission</h2>
+    <p class="intro">Share as much or as little as you like. We read every message personally and reply within a few working days.</p>
+
+    <div class="commission-layout">
+      <aside>
+        <p>Not sure what to include? A few details help us a great deal:</p>
+        <ul>
+          <li>What the piece is for (a gift, an anniversary, yourself)</li>
+          <li>Any stones or metals you already have</li>
+          <li>Photos or references you love</li>
+          <li>Your ring size or measurements, if known</li>
+          <li>The date you would like it by</li>
+        </ul>
+        <h3>Studio</h3>
+        <p>Visits are by appointment only.</p>
+        <p>Email: <a href="mailto:studio@example.com">studio@example.com</a></p>
+      </aside>
+
+      <form class="commission" id="commission-form" novalidate>
+        <div class="field-row">
+          <div class="field" id="f-name">
+            <label for="name">Full name <span class="req" aria-hidden="true">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err">
+            <p class="error" id="name-err">Please tell us your name.</p>
+          </div>
+          <div class="field" id="f-email">
+            <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err">
+            <p class="error" id="email-err">Please enter a valid email address.</p>
+          </div>
+        </div>
+
+        <fieldset class="choice-group">
+          <legend>What are you interested in? <span class="req" aria-hidden="true">*</span></legend>
+          <div class="choices">
+            <input type="radio" id="type-ring" name="piece" value="Ring">
+            <label for="type-ring">Ring</label>
+            <input type="radio" id="type-necklace" name="piece" value="Necklace">
+            <label for="type-necklace">Necklace</label>
+            <input type="radio" id="type-commission" name="piece" value="One-off commission">
+            <label for="type-commission">One-off commission</label>
+          </div>
+          <p class="error" id="piece-err" style="display:none">Please choose one option.</p>
+        </fieldset>
+
+        <div class="field" id="f-budget">
+          <label for="budget">Budget <span class="req" aria-hidden="true">*</span></label>
+          <select id="budget" name="budget" required aria-describedby="budget-err">
+            <option value="">Choose a range</option>
+            <option>€2,000 – €5,000</option>
+            <option>€5,000 – €10,000</option>
+            <option>€10,000 – €20,000</option>
+            <option>€20,000 – €40,000</option>
+            <option>Not sure yet, would like a quote</option>
+          </select>
+          <p class="error" id="budget-err">Please choose a budget range.</p>
+        </div>
+
+        <div class="field" id="f-desc">
+          <label for="description">Tell us about your idea <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="description" name="description" required aria-describedby="desc-err desc-hint" placeholder="What would you like made? Who is it for? Any occasion or deadline?"></textarea>
+          <p class="hint" id="desc-hint">At least 20 characters.</p>
+          <p class="error" id="desc-err">Please share a few more details (at least 20 characters).</p>
+        </div>
+
+        <div class="field">
+          <label for="timing">When would you like it by? <span class="opt">(optional)</span></label>
+          <input id="timing" name="timing" type="text" placeholder="For example, spring 2027 or a specific date">
+        </div>
+
+        <div class="field">
+          <label for="references">Links to photos or inspiration <span class="opt">(optional)</span></label>
+          <input id="references" name="references" type="text" placeholder="Paste a link, or write “will send by email”">
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone <span class="opt">(optional)</span></label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel">
+        </div>
+
+        <div class="hp" aria-hidden="true">
+          <label for="website">Leave this field empty</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <label class="consent" for="consent">
+          <input id="consent" name="consent" type="checkbox">
+          <span>I agree that Maison Orée may reply to this message about my enquiry. I understand I can ask for my details to be deleted at any time.</span>
+        </label>
+        <p class="error" id="consent-err" style="display:none">Please tick the box so we can reply to you.</p>
+
+        <div class="form-foot">
+          <button class="btn" type="submit">Send enquiry</button>
+          <p class="note">Your message opens in your email app, addressed to the studio.</p>
+        </div>
+
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="wordmark" href="#top">Maison Orée</a>
+        <p>Fine jewellery, made by hand.</p>
+      </div>
+      <div>
+        <p><strong>Atelier</strong></p>
+        <p>By appointment only</p>
+        <p><a href="mailto:studio@example.com">studio@example.com</a></p>
+      </div>
+    </div>
+    <p class="small">© <span id="year"></span> Maison Orée. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Replace with the studio's real address.
+  var STUDIO_EMAIL = "studio@example.com";
+
+  var form = document.getElementById("commission-form");
+  var status = document.getElementById("status");
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function setInvalid(fieldId, invalid) {
+    var el = document.getElementById(fieldId);
+    if (!el) return;
+    el.classList.toggle("invalid", invalid);
+    var input = el.querySelector("input, select, textarea");
+    if (input) input.setAttribute("aria-invalid", invalid ? "true" : "false");
+  }
+
+  function emailLooksValid(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
+  }
+
+  function validate() {
+    var ok = true;
+    var first = null;
+
+    var name = form.name.value.trim();
+    var nameBad = name.length < 2;
+    setInvalid("f-name", nameBad);
+    if (nameBad) { ok = false; first = first || form.name; }
+
+    var email = form.email.value.trim();
+    var emailBad = !emailLooksValid(email);
+    setInvalid("f-email", emailBad);
+    if (emailBad) { ok = false; first = first || form.email; }
+
+    var pieceChecked = form.querySelector('input[name="piece"]:checked');
+    var pieceErr = document.getElementById("piece-err");
+    pieceErr.style.display = pieceChecked ? "none" : "block";
+    if (!pieceChecked) { ok = false; first = first || form.querySelector('input[name="piece"]'); }
+
+    var budgetBad = form.budget.value === "";
+    setInvalid("f-budget", budgetBad);
+    if (budgetBad) { ok = false; first = first || form.budget; }
+
+    var desc = form.description.value.trim();
+    var descBad = desc.length < 20;
+    setInvalid("f-desc", descBad);
+    if (descBad) { ok = false; first = first || form.description; }
+
+    var consentErr = document.getElementById("consent-err");
+    var consentBad = !form.consent.checked;
+    consentErr.style.display = consentBad ? "block" : "none";
+    if (consentBad) { ok = false; first = first || form.consent; }
+
+    if (first) first.focus();
+    return ok;
+  }
+
+  function line(label, value) {
+    return value ? label + ": " + value + "\n" : "";
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    status.classList.remove("show");
+
+    // Honeypot: real visitors leave this empty.
+    if (form.website.value) return;
+
+    if (!validate()) {
+      status.textContent = "Please check the highlighted fields.";
+      status.classList.add("show");
+      return;
+    }
+
+    var piece = form.querySelector('input[name="piece"]:checked').value;
+    var subject = "Commission enquiry: " + piece + " (" + form.name.value.trim() + ")";
+
+    var body =
+      "Hello Maison Orée,\n\n" +
+      "I would like to write to you about a commission.\n\n" +
+      line("Name", form.name.value.trim()) +
+      line("Email", form.email.value.trim()) +
+      line("Phone", form.phone.value.trim()) +
+      line("Interested in", piece) +
+      line("Budget", form.budget.value) +
+      line("Timing", form.timing.value.trim()) +
+      line("References", form.references.value.trim()) +
+      "\nAbout the idea:\n" + form.description.value.trim() + "\n\n" +
+      "Kind regards,\n" + form.name.value.trim();
+
+    // Keep the mailto link within safe length limits.
+    var href =
+      "mailto:" + STUDIO_EMAIL +
+      "?subject=" + encodeURIComponent(subject.slice(0, 200)) +
+      "&body=" + encodeURIComponent(body.slice(0, 1800));
+
+    window.location.href = href;
+
+    status.textContent =
+      "Thank you. Your email app should open with your message ready to send. " +
+      "If it does not, please write to " + STUDIO_EMAIL + " directly and we will reply within a few working days.";
+    status.classList.add("show");
+  });
+
+  // Clear error state as people type.
+  form.addEventListener("input", function (e) {
+    var id = e.target.id;
+    var map = { name: "f-name", email: "f-email", budget: "f-budget", description: "f-desc" };
+    if (map[id]) setInvalid(map[id], false);
+  });
+  form.addEventListener("change", function (e) {
+    if (e.target.name === "piece") {
+      document.getElementById("piece-err").style.display = "none";
+    }
+    if (e.target.name === "consent") {
+      document.getElementById("consent-err").style.display = "none";
+    }
+  });
+})();
+</script>
+</body>
+</html>

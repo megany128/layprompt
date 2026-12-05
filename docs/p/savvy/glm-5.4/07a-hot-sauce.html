@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Gutpunch — small batch hot sauce. Five heat levels, $9 a bottle, sold online and at chili festivals. Home of the monthly wing challenge. Waivers mandatory.">
+<meta name="theme-color" content="#F5EEE1">
+<title>Gutpunch — Small Batch Hot Sauce. Pick Your Punch.</title>
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --paper:#F5EEE1;
+  --paper2:#ECE2CE;
+  --ink:#191310;
+  --ink-soft:#4A4038;
+  --red:#C1121F;
+  --red-deep:#7C0D12;
+  --green:#527D2E;
+  --amber:#C98A08;
+  --orange:#D4581C;
+  --disp:Impact,"Haettenschweiler","Franklin Gothic Bold","Arial Narrow Bold",sans-serif;
+  --body:Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --shadow:5px 5px 0 var(--ink);
+  --shadow-red:5px 5px 0 var(--red);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:86px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{
+  font-family:var(--body);
+  background:var(--paper);
+  color:var(--ink);
+  font-size:1.0625rem;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+body.locked{overflow:hidden}
+::selection{background:var(--red);color:var(--paper)}
+img,svg{display:block;max-width:100%}
+a{color:var(--ink)}
+button{font-family:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.dark :focus-visible{outline-color:var(--paper)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:fixed;top:-60px;left:12px;z-index:4000;background:var(--ink);color:var(--paper);padding:.7rem 1.2rem;font-family:var(--mono);font-size:.85rem;transition:top .2s}
+.skip:focus{top:12px}
+/* paper grain */
+body::after{content:"";position:fixed;inset:-20px;z-index:3000;pointer-events:none;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E")}
+.ic{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.fill{fill:currentColor;stroke:none}
+/* ============ TYPE ============ */
+h1,h2,h3,.disp{font-family:var(--disp);font-weight:400;letter-spacing:.01em;line-height:.92;text-transform:uppercase}
+.kicker{font-family:var(--mono);font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:.8rem}
+.kicker::after{content:"";height:2px;background:var(--ink);flex:1;max-width:90px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;gap:1rem 2rem;margin-bottom:2.2rem}
+.sec-head h2{font-size:clamp(2.6rem,6vw,4.4rem)}
+.sec-num{font-family:var(--mono);font-size:.8rem;letter-spacing:.2em;color:var(--ink-soft);margin-bottom:.6rem}
+.micro{font-family:var(--mono);font-size:.75rem;letter-spacing:.04em;color:var(--ink-soft)}
+/* ============ BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:.75rem 1.5rem;font-family:var(--mono);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:3px solid var(--ink);background:var(--ink);color:var(--paper);box-shadow:var(--shadow-red);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--red)}
+.btn:active{transform:translate(3px,33px);box-shadow:0 0 0 var(--red);transform:translate(3px,3px)}
+.btn-red{background:var(--red);border-color:var(--ink);box-shadow:var(--shadow)}
+.btn-red:hover{box-shadow:7px 7px 0 var(--ink)}
+.btn-ghost{background:var(--paper);color:var(--ink);box-shadow:none}
+.btn-ghost:hover{box-shadow:var(--shadow-red);transform:translate(-2px,-2px)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:3px solid var(--ink);background:var(--paper);border-radius:0}
+.icon-btn:hover{background:var(--ink);color:var(--paper)}
+/* ============ HEADER ============ */
+.site-head{position:sticky;top:0;z-index:900;background:var(--paper);border-bottom:3px solid var(--ink)}
+.head-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:1rem;padding:.65rem 1.1rem}
+.logo{display:flex;align-items:center;gap:.55rem;text-decoration:none;font-family:var(--disp);font-size:1.5rem;letter-spacing:.03em}
+.logo .ic{width:1.4rem;height:1.4rem;color:var(--red);transform:rotate(-18deg)}
+.head-nav{margin-left:auto;display:flex;align-items:center;gap:.25rem}
+.head-nav a{font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:.7rem .8rem;border-bottom:3px solid transparent}
+.head-nav a:hover{border-bottom-color:var(--red);color:var(--red-deep)}
+.cart-btn{position:relative;margin-left:.6rem}
+.cart-badge{position:absolute;top:-9px;right:-9px;min-width:24px;height:24px;padding:0 5px;display:grid;place-items:center;background:var(--red);color:var(--paper);border:2px solid var(--ink);font-family:var(--mono);font-size:.72rem;border-radius:999px}
+.menu-btn{display:none}
+/* mobile menu */
+.mmenu{position:fixed;inset:0;z-index:950;background:var(--paper);padding:1rem 1.2rem 2rem;transform:translateY(-102%);transition:transform .3s ease;overflow-y:auto}
+.mmenu.show{transform:translateY(0)}
+.mmenu-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;border-bottom:3px solid var(--ink);padding-bottom:.7rem}
+.mmenu nav a{display:block;font-family:var(--disp);font-size:clamp(2.2rem,9vw,3.4rem);text-transform:uppercase;text-decoration:none;padding:.45rem 0;border-bottom:2px solid var(--paper2)}
+.mmenu nav a:hover{color:var(--red)}
+.mmenu .micro{margin-top:1.4rem}
+@media (max-width:860px){.head-nav{display:none}.menu-btn{display:inline-flex;margin-left:auto}.cart-btn{margin-left:0}}
+/* ============ HERO ============ */
+.hero{max-width:1180px;margin:0 auto;padding:clamp(2rem,5vw,4.5rem) 1.1rem 3rem;display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center}
+.hero-kicker{font-family:var(--mono);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:1.4rem;color:var(--ink)}
+.hero-kicker b{color:var(--red);font-weight:400}
+.hero h1{font-size:clamp(4.2rem,13vw,10.5rem);margin:.1em 0 .15em}
+.hero h1 .l2{color:var(--red);display:block;margin-left:.14em}
+.hero-sub{font-size:1.15rem;max-width:34em;margin-bottom:1.8rem}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:1.6rem}
+.hero-ship{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem}
+.hero-ship span{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.75rem;letter-spacing:.06em}
+.hero-ship .ic{color:var(--red)}
+.hero-art{width:100%;max-width:420px;margin:0 auto}
+.spin{transform-origin:268px 74px;animation:spin 46s linear infinite}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.hero-art{max-width:330px;order:-1}}
+/* ============ TICKER ============ */
+.ticker{background:var(--ink);color:var(--paper);border-block:3px solid var(--ink);overflow:hidden}
+.tick{display:flex;gap:2.4rem;padding:.85rem 0;width:max-content;flex:none;animation:tick 44s linear infinite}
+.ticker:hover .tick,.ticker:focus-within .tick{animation-play-state:paused}
+.tick span{display:inline-flex;align-items:center;gap:2.4rem;font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;white-space:nowrap}
+.tick .ic{color:var(--amber);width:1rem;height:1rem}
+@keyframes tick{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.tick{animation:none}.ticker{overflow-x:auto}}
+/* ============ SECTIONS ============ */
+section{padding:clamp(2.6rem,6vw,5rem) 1.1rem;scroll-margin-top:86px}
+.wrap{max-width:1180px;margin:0 auto}
+.sec-alt{background:var(--paper2);border-block:3px solid var(--ink)}
+/* ============ HEATOMETER ============ */
+.meter{border:3px solid var(--ink);background:var(--paper);box-shadow:var(--shadow);padding:1.4rem 1.4rem 1.6rem;margin-bottom:2.6rem}
+.meter h3{font-size:1.7rem;margin-bottom:.3rem}
+.meter .micro{margin-bottom:1rem}
+.meter-row{display:grid;grid-template-columns:1fr auto;gap:1rem 2rem;align-items:center}
+.meter output{font-family:var(--mono);font-size:1rem;display:block}
+.meter output b{font-family:var(--disp);font-size:2.2rem;color:var(--red);letter-spacing:.02em;margin-right:.4rem}
+.meter output.redline{animation:shake .35s linear infinite}
+@keyframes shake{25%{transform:translate(1px,-1px)}50%{transform:translate(-1px,1px)}75%{transform:translate(1px,1px)}}
+@media (prefers-reduced-motion:reduce){.meter output.redline{animation:none}}
+.meter-jump{grid-column:2}
+@media (max-width:640px){.meter-row{grid-template-columns:1fr}.meter-jump{grid-column:1;justify-self:start}}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--red);border:3px solid var(--ink);margin-top:-12px}
+input[type=range]::-moz-range-track{height:6px;background:var(--ink)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--red);border:3px solid var(--ink)}
+/* ============ FIGHT CARD ============ */
+.fc-list{list-style:none;border-top:3px solid var(--ink)}
+.fc-row{border-bottom:3px solid var(--ink)}
+.fc-headwrap{display:grid;grid-template-columns:1fr auto;align-items:stretch}
+.fc-head{display:grid;grid-template-columns:auto 1fr minmax(120px,220px) auto;gap:1rem 1.4rem;align-items:center;width:100%;text-align:left;background:none;border:0;padding:1.1rem .4rem;min-height:76px}
+.fc-head:hover .fc-name{color:var(--red-deep)}
+.fc-num{font-family:var(--disp);font-size:2.6rem;color:var(--paper2);-webkit-text-stroke:2px var(--ink);line-height:1}
+.fc-name{font-family:var(--disp);font-size:clamp(1.5rem,3.4vw,2.3rem);display:flex;align-items:baseline;gap:.7rem;transition:color .15s}
+.fc-name em{font-family:var(--mono);font-style:normal;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.fc-pep{font-family:var(--mono);font-size:.78rem;color:var(--ink-soft);letter-spacing:.03em}
+.fc-bar{height:14px;border:2px solid var(--ink);background:var(--paper);position:relative}
+.fc-fill{display:block;height:100%;width:var(--w);background:var(--c)}
+.fc-shu{font-family:var(--mono);font-size:.8rem;letter-spacing:.04em;white-space:nowrap}
+.fc-shu b{display:block;font-size:1rem}
+.fc-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;border:0;border-left:3px solid var(--ink);background:var(--paper);padding:.6rem 1.2rem;font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;min-width:110px}
+.fc-add:hover{background:var(--red);color:var(--paper)}
+.fc-add .ic{width:1.35rem;height:1.35rem}
+.fc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.fc-panel>div{overflow:hidden}
+.fc-row.open .fc-panel{grid-template-rows:1fr}
+.fc-panel-in{display:grid;grid-template-columns:1.4fr 1fr;gap:1.5rem;padding:0 .4rem 1.4rem 4.6rem}
+.fc-panel-in p{font-size:1rem;max-width:36em}
+.fc-stats{font-family:var(--mono);font-size:.75rem;letter-spacing:.03em;border:2px solid var(--ink);padding:.8rem 1rem;background:var(--paper)}
+.fc-stats div{display:flex;justify-content:space-between;gap:1rem;padding:.2rem 0}
+.fc-stats dt{color:var(--ink-soft)}
+/* knockout inverted row */
+.fc-row.ko .fc-head{background:var(--ink);color:var(--paper)}
+.fc-row.ko .fc-num{color:transparent;-webkit-text-stroke:2px var(--red)}
+.fc-row.ko .fc-head:hover .fc-name{color:var(--amber)}
+.fc-row.ko .fc-pep,.fc-row.ko .fc-name em{color:#C9BBA8}
+.fc-row.ko .fc-bar{background:#3A2F27;border-color:var(--paper)}
+.fc-row.ko .fc-shu b{color:var(--red);text-shadow:none}
+.fc-row.ko .fc-add{background:var(--red);color:var(--paper);border-left-color:var(--red)}
+.fc-row.ko .fc-add:hover{background:var(--paper);color:var(--ink)}
+.fc-row.ko .fc-panel{background:var(--ink);color:var(--paper)}
+.fc-row.ko .fc-panel-in{padding-left:4.6rem}
+.fc-row.ko .fc-stats{background:var(--ink);border-color:var(--paper);color:var(--paper)}
+.fc-row.ko .fc-stats dt{color:#C9BBA8}
+@media (max-width:860px){
+  .fc-headwrap{grid-template-columns:1fr}
+  .fc-head{grid-template-columns:auto 1fr;grid-template-areas:"num name" "num pep" "bar bar" "shu shu";padding:1rem .2rem}
+  .fc-num{grid-area:num;align-self:start}
+  .fc-main{grid-area:name}.fc-pep{grid-area:pep}
+  .fc-bar{grid-area:bar;margin-top:.4rem}.fc-shu{grid-area:shu}
+  .fc-add{border-left:0;border-top:3px solid var(--ink);flex-direction:row;min-height:56px;width:100%}
+  .fc-row.ko .fc-add{border-top-color:var(--red)}
+  .fc-panel-in{grid-template-columns:1fr;padding-left:.4rem}
+  .fc-row.ko .fc-panel-in{padding-left:.4rem}
+}
+/* ============ CHALLENGE ============ */
+.chal-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.chal-info{position:sticky;top:100px}
+.chal-when{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;border:3px solid var(--ink);background:var(--paper);box-shadow:var(--shadow);padding:1rem 1.2rem;margin:1.4rem 0}
+.chal-when .ic{color:var(--red);width:1.5rem;height:1.5rem}
+.chal-when b{font-family:var(--disp);font-size:1.5rem;font-weight:400;text-transform:uppercase;letter-spacing:.02em}
+.chal-when span{font-family:var(--mono);font-size:.78rem;color:var(--red-deep)}
+.chal-rules{list-style:none;margin:1.2rem 0}
+.chal-rules li{display:flex;gap:.7rem;padding:.45rem 0;border-bottom:2px solid var(--paper2);font-size:1rem}
+.chal-rules .ic{color:var(--red);margin-top:.2rem}
+.chal-rules b{font-family:var(--mono);font-weight:400;font-size:.85rem;letter-spacing:.06em}
+.spots{margin:1.5rem 0}
+.spots-bar{height:16px;border:3px solid var(--ink);background:var(--paper2);margin-top:.4rem}
+.spots-fill{height:100%;background:var(--red);transition:width .4s}
+.board{border:3px solid var(--ink);margin-top:1.6rem}
+.board h3{background:var(--ink);color:var(--paper);padding:.55rem .9rem;font-size:1.15rem}
+.board ul{list-style:none;padding:.4rem .9rem}
+.board li{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:2px solid var(--paper2);font-size:.92rem}
+.board li:last-child{border-bottom:0}
+.board .when{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);white-space:nowrap}
+/* waiver form */
+.waiver{border:3px solid var(--ink);background:var(--paper);box-shadow:var(--shadow);padding:1.5rem;position:relative}
+.waiver::before{content:"FORM 5-C · WAIVER";position:absolute;top:-14px;right:14px;background:var(--red);color:var(--paper);font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;padding:.25rem .7rem;border:2px solid var(--ink);transform:rotate(2deg)}
+.waiver h3{font-size:1.8rem;margin-bottom:.4rem}
+.waiver>.micro{margin-bottom:1.3rem}
+.frow{margin-bottom:1rem}
+.frow label,.acks legend,.initials legend{display:block;font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.35rem}
+.frow input{width:100%;padding:.75rem .8rem;font-family:var(--body);font-size:1rem;border:3px solid var(--ink);background:#FDFAF3;color:var(--ink);border-radius:0}
+.frow input:focus{outline:3px solid var(--red);outline-offset:1px}
+.frow input[aria-invalid=true]{border-color:var(--red);background:#FBEDEA}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+@media (max-width:560px){.two-col{grid-template-columns:1fr}}
+.err{color:var(--red-deep);font-family:var(--mono);font-size:.74rem;margin-top:.3rem;display:flex;gap:.4rem;align-items:baseline}
+.err::before{content:"!";display:inline-grid;place-items:center;width:15px;height:15px;background:var(--red-deep);color:var(--paper);border-radius:50%;font-size:.6rem;flex:none}
+.acks,.initials{border:0;margin:1.2rem 0}
+.acks legend,.initials legend{margin-bottom:.6rem;color:var(--red-deep)}
+.ack{display:flex;gap:.7rem;align-items:flex-start;padding:.55rem .55rem .55rem .4rem;border:2px solid transparent;font-size:.95rem}
+.ack input{width:26px;height:26px;accent-color:var(--red);flex:none;margin-top:.1rem;cursor:pointer}
+.ack:hover{border-color:var(--ink);background:var(--paper2)}
+.ini-row{display:flex;gap:1rem;flex-wrap:wrap}
+.ini-row label{margin:0}
+.ini-row input{width:64px;text-align:center;font-family:var(--disp);font-size:1.5rem;text-transform:uppercase;padding:.4rem;border:3px solid var(--ink);background:#FDFAF3;border-radius:0}
+.hint{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);margin-top:.5rem}
+.waiver .btn{width:100%;justify-content:center;margin-top:.6rem}
+.done-box{text-align:center;padding:2rem 1rem}
+.done-box .ic{width:3rem;height:3rem;color:var(--green);margin:0 auto 1rem}
+.done-box h3{font-size:2rem;margin-bottom:.5rem}
+.done-box p{max-width:26em;margin:0 auto 1.2rem}
+.done-box .btn{width:auto}
+@media (max-width:960px){.chal-grid{grid-template-columns:1fr}.chal-info{position:static}}
+/* ============ WALL OF REGRET ============ */
+.wall-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.8rem}
+.wall-nav{display:flex;gap:.6rem}
+.wall{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.5rem .2rem 1.4rem;scrollbar-width:thin;scrollbar-color:var(--ink) var(--paper2)}
+.tape{flex:none;width:min(76vw,300px);scroll-snap-align:start;border:3px solid var(--ink);background:var(--paper);box-shadow:var(--shadow);display:flex;flex-direction:column}
+.tape:nth-child(odd){transform:rotate(-1.1deg)}
+.tape:nth-child(even){transform:rotate(.9deg)}
+.tape-top{display:flex;align-items:center;gap:.5rem;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;padding:.45rem .7rem}
+.rec{width:9px;height:9px;border-radius:50%;background:var(--red);animation:blink 1.6s steps(1) infinite}
+@keyframes blink{50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.rec{animation:none}}
+.tape-top .len{margin-left:auto}
+.tape blockquote{padding:1.1rem 1.1rem .6rem;font-size:1.05rem;font-style:italic;flex:1}
+.tape footer{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;padding:.7rem 1.1rem .9rem;border-top:2px solid var(--paper2)}
+.tape footer b{color:var(--red-deep);font-weight:400}
+.wall-note{margin-top:.4rem;max-width:46em}
+/* ============ FESTIVALS ============ */
+.fest-intro{max-width:44em;margin-bottom:1.8rem}
+.fest-list{list-style:none;border-top:3px solid var(--ink)}
+.fest-list li{display:grid;grid-template-columns:auto 1fr auto;gap:.4rem 1.4rem;align-items:center;padding:1rem .3rem;border-bottom:3px solid var(--ink)}
+.fest-list .ic{width:1.5rem;height:1.5rem;color:var(--red)}
+.fest-name{font-family:var(--disp);font-size:clamp(1.25rem,3vw,1.8rem);text-transform:uppercase}
+.fest-loc{font-family:var(--mono);font-size:.75rem;color:var(--ink-soft);grid-column:2}
+.fest-date{font-family:var(--mono);font-size:.78rem;text-align:right;letter-spacing:.04em}
+.fest-date b{display:block;color:var(--red-deep);font-weight:400}
+@media (max-width:640px){.fest-list li{grid-template-columns:auto 1fr}.fest-date{grid-column:2;text-align:left}}
+.news{display:flex;gap:0;margin-top:2rem;max-width:520px}
+.news input{flex:1;min-width:0;padding:.8rem .9rem;border:3px solid var(--ink);border-right:0;background:#FDFAF3;font-family:var(--body);font-size:1rem;border-radius:0}
+.news .btn{min-height:0;box-shadow:none}
+.news-msg{margin-top:.5rem}
+/* ============ FOOTER ============ */
+.site-foot{border-top:3px solid var(--ink);background:var(--ink);color:var(--paper)}
+.foot-in{max-width:1180px;margin:0 auto;padding:2.4rem 1.1rem;display:flex;flex-wrap:wrap;gap:1.5rem 3rem;align-items:baseline;justify-content:space-between}
+.foot-in .logo{color:var(--paper)}
+.foot-links{display:flex;gap:1.4rem;flex-wrap:wrap}
+.foot-links a{color:var(--paper);font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid var(--red)}
+.foot-links a:hover{color:var(--amber)}
+.foot-fine{width:100%;font-family:var(--mono);font-size:.7rem;color:#C9BBA8;letter-spacing:.05em}
+/* ============ CART DRAWER ============ */
+.scrim{position:fixed;inset:0;z-index:940;background:rgba(25,19,16,.55)}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:960;width:min(440px,100%);background:var(--paper);border-left:3px solid var(--ink);transform:translateX(102%);transition:transform .3s ease;display:flex;flex-direction:column;height:100dvh}
+.drawer.show{transform:translateX(0)}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}}
+.drawer-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.1rem;border-bottom:3px solid var(--ink)}
+.drawer-top h2{font-size:1.6rem}
+.drawer-body{flex:1;overflow-y:auto;padding:1.1rem}
+.cart-items{list-style:none}
+.cart-items li{display:grid;grid-template-columns:1fr auto;gap:.3rem 1rem;padding:.9rem 0;border-bottom:2px solid var(--paper2)}
+.ci-name{font-family:var(--disp);font-size:1.25rem;text-transform:uppercase}
+.ci-meta{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft)}
+.ci-step{display:inline-flex;align-items:center;border:2px solid var(--ink)}
+.ci-step button{width:38px;height:38px;display:grid;place-items:center;background:var(--paper);border:0}
+.ci-step button:hover{background:var(--ink);color:var(--paper)}
+.ci-step output{width:34px;text-align:center;font-family:var(--mono);font-size:.9rem}
+.ci-line{grid-column:1;font-family:var(--mono);font-size:.82rem}
+.ci-line b{font-weight:400;color:var(--red-deep)}
+.ci-remove{grid-column:2;grid-row:2;justify-self:end;display:inline-flex;align-items:center;gap:.4rem;background:none;border:0;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:.4rem}
+.ci-remove:hover{color:var(--red-deep)}
+.cart-empty{text-align:center;padding:2.5rem 1rem}
+.cart-empty .ic{width:3rem;height:3rem;margin:0 auto 1rem;color:var(--red)}
+.cart-empty p{margin-bottom:1.2rem}
+.cart-foot{padding-top:1.2rem}
+.cart-total{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;border-top:3px solid var(--ink);padding-top:.8rem;margin-bottom:.6rem}
+.cart-total strong{font-family:var(--disp);font-size:1.9rem;font-weight:400}
+.cart-foot .micro{margin-bottom:1rem}
+.cart-foot .btn{width:100%;justify-content:center}
+.form-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.4rem}
+.form-actions .btn{flex:1;justify-content:center;min-width:140px}
+/* ============ TOASTS ============ */
+.toasts{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:4000;display:flex;flex-direction:column;gap:.6rem;width:min(420px,calc(100% - 2rem))}
+.toast{display:flex;align-items:center;gap:.7rem;background:var(--ink);color:var(--paper);border:3px solid var(--ink);box-shadow:var(--shadow-red);padding:.8rem 1rem;font-family:var(--mono);font-size:.8rem;letter-spacing:.03em;animation:tin .25s ease}
+.toast .ic{color:var(--amber)}
+.toast.warn .ic{color:var(--red)}
+.toast button{margin-left:auto;background:none;border:0;color:var(--paper);display:grid;place-items:center;width:28px;height:28px;flex:none}
+.toast.bye{opacity:0;transform:translateY(8px);transition:.3s}
+@keyframes tin{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.toast{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ ICON SPRITE ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M5.5 8h13l-1.2 12.1a2 2 0 0 1-2 1.9H8.7a2 2 0 0 1-2-1.9L5.5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M7 7l1 13.5h8L17 7M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5 10 18.5 20 6"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2s5.5 4.8 5.5 10a5.5 5.5 0 0 1-11 0c0-2.2 1-4.1 2.3-5.7.3 1.1 1 2 1.9 2.5C10.8 6.6 11.4 4.2 12 2z"/></symbol>
+  <symbol id="i-pepper" viewBox="0 0 24 24"><path d="M15.2 4.6c.6-1.5 2.1-2.5 3.8-2.3" fill="none"/><path fill="currentColor" stroke="none" d="M15 5.4c2.9.5 4.6 2.6 4.2 5.4-.5 3.8-4.3 8.8-9.3 10.5-2.9 1-5.5-.2-6-2.4-.5-2.2 1.4-3.7 3.7-5.3 2.5-1.8 5.5-4.8 7.4-8.2z"/></symbol>
+  <symbol id="i-arr-r" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-arr-l" viewBox="0 0 24 24"><path d="M20 12H5M11 5l-7 7 7 7"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="1"/><path d="M3.5 9.5h17M8 2.5v5M16 2.5v5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5S5 15.8 5 10a7 7 0 0 1 14 0c0 5.8-7 11.5-7 11.5z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 19 5.5v6.2c0 4.6-3 7.6-7 9.3-4-1.7-7-4.7-7-9.3V5.5z"/><path d="M8.8 11.6l2.2 2.3 4.4-4.6"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 22 20H2L12 3z"/><path d="M12 9.5v5M12 17.5v.5"/></symbol>
+</svg>
+
+<div id="page">
+<!-- ============ HEADER ============ -->
+<header class="site-head">
+  <div class="head-in">
+    <a class="logo" href="#top"><svg class="ic fill" aria-hidden="true"><use href="#i-pepper"/></svg>GUTPUNCH</a>
+    <nav class="head-nav" aria-label="Site">
+      <a href="#fight">Fight Card</a>
+      <a href="#challenge">Wing Challenge</a>
+      <a href="#festivals">Festivals</a>
+      <button class="icon-btn cart-btn" id="cartOpenBtn" type="button" aria-label="Open cart, empty">
+        <svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg>
+        <span class="cart-badge" id="cartBadge" hidden aria-hidden="true">0</span>
+      </button>
+    </nav>
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="Open menu">
+      <svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- mobile menu -->
+<div class="mmenu" id="mmenu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="mmenu-top">
+    <span class="logo"><svg class="ic fill" aria-hidden="true"><use href="#i-pepper"/></svg>GUTPUNCH</span>
+    <button class="icon-btn" id="menuCloseBtn" type="button" data-autofocus aria-label="Close menu"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <nav aria-label="Mobile">
+    <a href="#fight">Pick your punch</a>
+    <a href="#challenge">Wing challenge</a>
+    <a href="#wall">Wall of regret</a>
+    <a href="#festivals">Festivals</a>
+  </nav>
+  <p class="micro">Five heat levels · $9 a bottle · waiver not included</p>
+</div>
+
+<main id="main" tabindex="-1">
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="heroTitle">
+  <div>
+    <p class="hero-kicker">Small batch · <b>60 bottles at a time</b> · five heat levels · <b>$9 a bottle</b></p>
+    <h1 id="heroTitle">Gut<span class="l2">Punch</span></h1>
+    <p class="hero-sub">Five hot sauces, one promise: somebody at this table is about to regret something. Usually you. The tallest order is a Carolina Reaper bottled at <strong>1,200,000 Scoville</strong> — and yes, people sign waivers for it.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-red" href="#fight">Pick your punch <svg class="ic" aria-hidden="true"><use href="#i-arr-r"/></svg></a>
+      <a class="btn btn-ghost" href="#challenge">Sign the waiver</a>
+    </div>
+    <div class="hero-ship">
+      <span><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg>Sold online, right here</span>
+      <span><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>And at chili festivals, All summer long</span>
+    </div>
+  </div>
+  <svg class="hero-art" viewBox="0 0 340 320" role="img" aria-label="Three bottles of Gutpunch hot sauce; the front bottle wears a spinning 1.2 million Scoville badge">
+    <defs>
+      <symbol id="bottle" viewBox="0 0 96 236">
+        <rect x="34" y="2" width="28" height="17" rx="3" fill="#191310"/>
+        <path d="M38 19 h20 v21 c0 6 26 12 26 34 v126 c0 12 -9 20 -20 20 H32 c-11 0 -20 -8 -20 -20 V74 c0 -22 26 -28 26 -34 z" fill="#F5EEE1" stroke="#191310" stroke-width="3.5" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="star12" viewBox="-60 -60 120 120">
+        <path d="M52 0 34.8 9.3 45 26 25.5 25.5 26 45 9.3 34.8 0 52 -9.3 34.8 -26 45 -25.5 25.5 -45 26 -34.8 9.3 -52 0 -34.8 -9.3 -45 -26 -25.5 -25.5 -26 -45 -9.3 -34.8 0 -52 9.3 -34.8 26 -45 25.5 -25.5 45 -26 34.8 -9.3 Z" fill="#C1121F" stroke="#191310" stroke-width="3"/>
+      </symbol>
+    </defs>
+    <g transform="rotate(-12 92 180)"><use href="#bottle" x="44" y="52" width="96" height="236"/><rect x="66" y="164" width="52" height="62" fill="#527D2E" stroke="#191310" stroke-width="3"/><text x="92" y="201" text-anchor="middle" font-family="Impact,sans-serif" font-size="17" fill="#F5EEE1">JAB</text></g>
+    <g transform="rotate(10 258 180)"><use href="#bottle" x="210" y="52" width="96" height="236"/><rect x="232" y="164" width="52" height="62" fill="#C98A08" stroke="#191310" stroke-width="3"/><text x="258" y="201" text-anchor="middle" font-family="Impact,sans-serif" font-size="14" fill="#191310">HOOK</text></g>
+    <g transform="translate(0 24)"><use href="#bottle" x="126" y="56" width="112" height="276"/><rect x="150" y="176" width="64" height="74" fill="#C1121F" stroke="#191310" stroke-width="3"/><text x="182" y="208" text-anchor="middle" font-family="Impact,sans-serif" font-size="15" fill="#F5EEE1">GUT-</text><text x="182" y="230" text-anchor="middle" font-family="Impact,sans-serif" font-size="15" fill="#F5EEE1">PUNCH</text></g>
+    <g class="spin"><use href="#star12" x="268" y="74" width="104" height="104"/><text x="268" y="70" text-anchor="middle" font-family="Impact,sans-serif" font-size="24" fill="#F5EEE1">1.2M</text><text x="268" y="90" text-anchor="middle" font-family="Impact,sans-serif" font-size="14" fill="#F5EEE1">SHU</text></g>
+  </svg>
+</section>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-label="Things people have shouted at our stand">
+  <div class="tick" aria-hidden="true">
+    <span>"MY EYES SWEAT" <svg class="ic fill"><use href="#i-pepper"/></svg></span>
+    <span>"ONE MORE. NO. WAIT." <svg class="ic fill"><use href="#i-pepper"/></svg></span>
+    <span>"IT'S SO GOOD THOUGH" <svg class="ic fill"><use href="#i-pepper"/></svg></span>
+    <span>"WHERE DO YOU SIGN UP" <svg class="ic fill"><use href="#i-pepper"/></svg></span>
+    <span>"I FELT THAT IN MY BONES" <svg class="ic fill"><use href="#i-pepper"/></svg></span>
+    <span>"TELL MY WIFE I LOVE HER" <svg class="ic fill"><use href="#i-pepper"/></svg></span>
+  </div>
+  <div class="tick">
+    <span>"MY EYES SWEAT" <svg class="ic fill"><use href="#i-pepper"/></svg></span>
+    <span>"ONE MORE. NO. WAIT." <svg class="ic fill"><use href="#i-pepper"/></svg></span>
+    <span>"IT'S SO GOOD THOUGH" <svg class="ic fill"><use href="#i-pepper"/></svg></span>
+    <span>"WHERE DO YOU SIGN UP" <svg class="ic fill"><use href="#i-pepper"/></svg></span>
+    <span>"I FELT THAT IN MY BONES" <svg class="ic fill"><use href="#i-pepper"/></svg></span>
+    <span>"TELL MY WIFE I LOVE HER" <svg class="ic fill"><use href="#i-pepper"/></svg></span>
+  </div>
+</div>
+
+<!-- ============ FIGHT CARD ============ -->
+<section id="fight" aria-labelledby="fightTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="sec-num">01 / THE FIGHT CARD</p>
+        <h2 id="fightTitle">Pick your punch.</h2>
+      </div>
+      <p class="micro">Heat bar is logarithmic — like your tolerance thinks it is.</p>
+    </div>
+
+    <div class="meter">
+      <h3>Where's your limit?</h3>
+      <p class="micro">Drag the dial to your Scoville ceiling. We'll tell you which punch you'd survive.</p>
+      <div class="meter-row">
+        <label class="sr-only" for="heatRange">Your heat tolerance in Scoville units</label>
+        <input type="range" id="heatRange" min="0" max="100" step="1" value="34" aria-describedby="heatOut">
+        <output id="heatOut" aria-live="polite"><b>45,000</b>SHU</output>
+        <button class="btn btn-ghost meter-jump" type="button" id="heatJump">Face the HOOK <svg class="ic" aria-hidden="true"><use href="#i-arr-r"/></svg></button>
+      </div>
+      <p class="micro" id="heatVerdict" aria-live="polite">You can hold the HOOK — the CROSS would fold you.</p>
+    </div>
+
+    <ul class="fc-list">
+      <!-- 01 JAB -->
+      <li class="fc-row" data-id="jab" data-name="JAB" data-shu="8000" data-price="9" id="row-jab">
+        <div class="fc-headwrap">
+          <button class="fc-head" type="button" aria-expanded="false" aria-controls="panel-jab">
+            <span class="fc-num" aria-hidden="true">01</span>
+            <span><span class="fc-name">JAB <em>Mild</em></span><span class="fc-pep">Jalapeño &amp; roasted poblano</span></span>
+            <span class="fc-bar" role="img" aria-label="Heat level 1 of 5: 8,000 Scoville"><span class="fc-fill" style="--w:8%;--c:var(--green)"></span></span>
+            <span class="fc-shu"><b>8,000</b>SHU</span>
+          </button>
+          <button class="fc-add" type="button" data-add="jab"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Add · $9</button>
+        </div>
+        <div class="fc-panel" id="panel-jab" role="region" aria-label="JAB details"><div>
+          <div class="fc-panel-in">
+            <p>A crisp left-hand tap. Green, grassy, gone before you know it — the heat sits down, introduces itself, and leaves politely. The bottle we hand to people who say "I like spicy" and mean it as a personality claim.</p>
+            <dl class="fc-stats">
+              <div><dt>Heat duration</dt><dd>a polite 2 min</dd></div>
+              <div><dt>Best on</dt><dd>tacos, eggs, pizza crust</dd></div>
+              <div><dt>Batch</dt><dd>60 bottles</dd></div>
+            </dl>
+          </div>
+        </div></div>
+      </li>
+      <!-- 02 HOOK -->
+      <li class="fc-row" data-id="hook" data-name="HOOK" data-shu="45000" data-price="9" id="row-hook">
+        <div class="fc-headwrap">
+          <button class="fc-head" type="button" aria-expanded="false" aria-controls="panel-hook">
+            <span class="fc-num" aria-hidden="true">02</span>
+            <span><span class="fc-name">HOOK <em>Medium</em></span><span class="fc-pep">Serrano &amp; cayenne, lime leaf</span></span>
+            <span class="fc-bar" role="img" aria-label="Heat level 2 of 5: 45,000 Scoville"><span class="fc-fill" style="--w:38%;--c:var(--amber)"></span></span>
+            <span class="fc-shu"><b>45,000</b>SHU</span>
+          </button>
+          <button class="fc-add" type="button" data-add="hook"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Add · $9</button>
+        </div>
+        <div class="fc-panel" id="panel-hook" role="region" aria-label="HOOK details"><div>
+          <div class="fc-panel-in">
+            <p>Comes around the side. Bright, citrus-lit heat that lingers like a good heckler. Serrano keeps it sharp, cayenne keeps it honest, lime leaf makes you come back for another wing before you've recovered from the last one.</p>
+            <dl class="fc-stats">
+              <div><dt>Heat duration</dt><dd>a chatty 8 min</dd></div>
+              <div><dt>Best on</dt><dd>grilled shrimp, ramen, chips</dd></div>
+              <div><dt>Batch</dt><dd>60 bottles</dd></div>
+            </dl>
+          </div>
+        </div></div>
+      </li>
+      <!-- 03 CROSS -->
+      <li class="fc-row" data-id="cross" data-name="CROSS" data-shu="350000" data-price="9" id="row-cross">
+        <div class="fc-headwrap">
+          <button class="fc-head" type="button" aria-expanded="false" aria-controls="panel-cross">
+            <span class="fc-num" aria-hidden="true">03</span>
+            <span><span class="fc-name">CROSS <em>Hot</em></span><span class="fc-pep">Habanero &amp; charred ginger</span></span>
+            <span class="fc-bar" role="img" aria-label="Heat level 3 of 5: 350,000 Scoville"><span class="fc-fill" style="--w:74%;--c:var(--orange)"></span></span>
+            <span class="fc-shu"><b>350,000</b>SHU</span>
+          </button>
+          <button class="fc-add" type="button" data-add="cross"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Add · $9</button>
+        </div>
+        <div class="fc-panel" id="panel-cross" role="region" aria-label="CROSS details"><div>
+          <div class="fc-panel-in">
+            <p>A straight shot of fruit-fire. Habanero sweetness up front, charred ginger underneath — then the room gets very quiet and someone starts fanning you with a menu. This is where "hot sauce person" becomes a diagnosis.</p>
+            <dl class="fc-stats">
+              <div><dt>Heat duration</dt><dd>a thoughtful 20 min</dd></div>
+              <div><dt>Best on</dt><dd>wings (obviously), mac &amp; cheese</dd></div>
+              <div><dt>Batch</dt><dd>60 bottles</dd></div>
+            </dl>
+          </div>
+        </div></div>
+      </li>
+      <!-- 04 UPPERCUT -->
+      <li class="fc-row" data-id="uppercut" data-name="UPPERCUT" data-shu="700000" data-price="9" id="row-uppercut">
+        <div class="fc-headwrap">
+          <button class="fc-head" type="button" aria-expanded="false" aria-controls="panel-uppercut">
+            <span class="fc-num" aria-hidden="true">04</span>
+            <span><span class="fc-name">Uppercut <em>Fierce</em></span><span class="fc-pep">Scotch bonnet &amp; ghost pepper</span></span>
+            <span class="fc-bar" role="img" aria-label="Heat level 4 of 5: 700,000 Scoville"><span class="fc-fill" style="--w:86%;--c:var(--red)"></span></span>
+            <span class="fc-shu"><b>700,000</b>SHU</span>
+          </button>
+          <button class="fc-add" type="button" data-add="uppercut"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Add · $9</button>
+        </div>
+        <div class="fc-panel" id="panel-uppercut" role="region" aria-label="UPPERCUT details"><div>
+          <div class="fc-panel-in">
+            <p>Hits from below and rearranges your plans. Smoky, sweet, and unreasonably confident. Scotch bonnet carries the flavor; ghost pepper carries the grudge. Use a drop. We mean one drop. We are not joking. We are never joking.</p>
+            <dl class="fc-stats">
+              <div><dt>Heat duration</dt><dd>a humbling 45 min</dd></div>
+              <div><dt>Best on</dt><dd>chili, dark chocolate, bad days</dd></div>
+              <div><dt>Batch</dt><dd>60 bottles</dd></div>
+            </dl>
+          </div>
+        </div></div>
+      </li>
+      <!-- 05 KNOCKOUT -->
+      <li class="fc-row ko" data-id="knockout" data-name="KNOCKOUT" data-shu="1200000" data-price="9" id="row-knockout">
+        <div class="fc-headwrap">
+          <button class="fc-head dark" type="button" aria-expanded="false" aria-controls="panel-knockout">
+            <span class="fc-num" aria-hidden="true">05</span>
+            <span><span class="fc-name">Knockout <em>Sign the waiver</em></span><span class="fc-pep">Carolina Reaper, aged 6 weeks</span></span>
+            <span class="fc-bar" role="img" aria-label="Heat level 5 of 5: 1,200,000 Scoville"><span class="fc-fill" style="--w:95%;--c:var(--red)"></span></span>
+            <span class="fc-shu"><b>1.2M</b>SHU</span>
+          </button>
+          <button class="fc-add dark" type="button" data-add="knockout"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Add · $9</button>
+        </div>
+        <div class="fc-panel" id="panel-knockout" role="region" aria-label="KNOCKOUT details"><div>
+          <div class="fc-panel-in">
+            <p>One bottle. Sixty per batch. A Carolina Reaper mash aged six weeks until it stops being angry and starts being inevitable. This is the one they sign waivers for — the same sauce that glazes the wings at our monthly challenge. Handle with respect, or at least with dairy nearby.</p>
+            <dl class="fc-stats">
+              <div><dt>Heat duration</dt><dd>a character-building 2 hrs</dd></div>
+              <div><dt>Best on</dt><dd>a signed waiver</dd></div>
+              <div><dt>Batch</dt><dd>60 bottles, 1,200,000 SHU</dd></div>
+            </dl>
+          </div>
+        </div></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ WING CHALLENGE ============ -->
+<section id="challenge" class="sec-alt" aria-labelledby="chalTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="sec-num">02 / THE MONTHLY CHALLENGE</p>
+        <h2 id="chalTitle">Sign the waiver.</h2>
+      </div>
+      <p class="micro">Third Saturday, every month, 7 PM sharp.</p>
+    </div>
+
+    <div class="chal-grid">
+      <div class="chal-info">
+        <p>Twelve wings glazed in Knockout — our Carolina Reaper sauce, <strong>1,200,000 Scoville</strong>. Six minutes on the clock. No milk, no napkins, no mercy. Every table gets a gooseneck phone mount, because your regret deserves an audience.</p>
+        <div class="chal-when">
+          <svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>
+          <span>
+            <span class="sr-only">Next challenge: </span>
+            <b id="chalDate">—</b><br>
+            <span id="chalIn">—</span>
+          </span>
+        </div>
+        <ul class="chal-rules">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg><span><b>12 wings</b> — glazed in full-strength Knockout, no dilution, no shortcuts.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Waiver required</b> — signed on this very page. 18+ only, bring ID on the night.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-film"/></svg><span><b>Filmed</b> — you keep the footage. Tag <b>#GutpunchRegret</b> and the best clip wins a free bottle.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>Survive all 12</b> and your name goes on the board, plus a free bottle of anything except the Knockout. You've had enough.</span></li>
+        </ul>
+        <div class="spots">
+          <p class="micro" id="spotsLine">— of 30 spots left</p>
+          <div class="spots-bar" role="img" aria-label="Spots remaining"><div class="spots-fill" id="spotsFill"></div></div>
+        </div>
+        <div class="board">
+          <h3>The board — past survivors</h3>
+          <ul>
+            <li><span>Bruce "No Regerts" Delgado</span><span class="when">12 wings · 4:41 · APR record</span></li>
+            <li><span>"Two-Stroke" Tina Okafor</span><span class="when">11 wings · 5:58 · MAY</span></li>
+            <li><span>Quiet Pete (asked us not to use his name)</span><span class="when">9 wings · DNF · MAR</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <!-- waiver form -->
+        <form class="waiver" id="waiverForm" novalidate>
+          <h3>Waiver &amp; sign-up</h3>
+          <p class="micro">Fields marked * are required. On this demo, sign-ups stay in your browser — nothing is sent anywhere.</p>
+          <div class="two-col">
+            <div class="frow">
+              <label for="wFirst">First name *</label>
+              <input id="wFirst" type="text" autocomplete="given-name" maxlength="40" aria-describedby="wFirst-err">
+              <p class="err" id="wFirst-err" hidden></p>
+            </div>
+            <div class="frow">
+              <label for="wLast">Last name *</label>
+              <input id="wLast" type="text" autocomplete="family-name" maxlength="40" aria-describedby="wLast-err">
+              <p class="err" id="wLast-err" hidden></p>
+            </div>
+          </div>
+          <div class="frow">
+            <label for="wEmail">Email *</label>
+            <input id="wEmail" type="email" autocomplete="email" maxlength="80" aria-describedby="wEmail-err">
+            <p class="err" id="wEmail-err" hidden></p>
+          </div>
+          <div class="frow">
+            <label for="wDob">Date of birth *</label>
+            <input id="wDob" type="date" autocomplete="birth-date" aria-describedby="wDob-err wDob-hint">
+            <p class="hint" id="wDob-hint">You must be 18 or older. We check IDs at the stand.</p>
+            <p class="err" id="wDob-err" hidden></p>
+          </div>
+          <div class="frow">
+            <label for="wHandle">Handle for the board <span aria-hidden="true">(optional)</span></label>
+            <input id="wHandle" type="text" maxlength="24" aria-describedby="wHandle-hint">
+            <p class="hint" id="wHandle-hint">Max 24 characters. Make it something you'll proudly deny later.</p>
+          </div>
+          <fieldset class="acks">
+            <legend>Acknowledge the obvious — all four, or no wings</legend>
+            <label class="ack"><input type="checkbox" name="ack" value="reaper"><span>I understand the challenge wings are glazed in Knockout sauce: Carolina Reapers, 1,200,000 Scoville.</span></label>
+            <label class="ack"><input type="checkbox" name="ack" value="regret"><span>I accept all tears, sweat, hiccups, and sudden life clarity as my own fault.</span></label>
+            <label class="ack"><input type="checkbox" name="ack" value="sober"><span>I am 18 or older, sober, and signing this voluntarily — nobody dared me. (Someone dared me.)</span></label>
+            <label class="ack"><input type="checkbox" name="ack" value="full"><span>I have read the Five-Chili Waiver in full and accept it, in this life and any spicier one.</span></label>
+            <p class="err" id="acks-err" hidden></p>
+          </fieldset>
+          <fieldset class="initials">
+            <legend>Make it official — initial here</legend>
+            <div class="ini-row">
+              <label for="wIni1">First initial</label>
+              <input id="wIni1" type="text" maxlength="2" autocomplete="off" aria-describedby="wIni-err">
+              <label for="wIni2">Last initial</label>
+              <input id="wIni2" type="text" maxlength="2" autocomplete="off" aria-describedby="wIni-err">
+            </div>
+            <p class="hint">Must match the name above. Yes, we check.</p>
+            <p class="err" id="wIni-err" hidden></p>
+          </fieldset>
+          <button class="btn btn-red" type="submit">Sign the waiver <svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></button>
+        </form>
+
+        <!-- success -->
+        <div class="done-box" id="waiverDone" tabindex="-1" hidden>
+          <svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>
+          <h3>Waiver <span id="waNo">on file</span></h3>
+          <p>You're in for <b id="waDate">—</b>. <span id="waHandleLine"></span><span id="waSpots"></span> Bring ID, bring nerve, and leave the milk at home — it's cheating.</p>
+          <button class="btn btn-ghost" type="button" id="waiverAgain">Sign up another chili-head</button>
+        </div>
+
+        <!-- sold out -->
+        <div class="done-box" id="soldOut" tabindex="-1" hidden>
+          <svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>
+          <h3>This round is full</h3>
+          <p>30 signed, zero warned successfully. Join the waitlist — somebody always chickens out.</p>
+          <form class="news" id="waitForm" novalidate>
+            <label class="sr-only" for="waitEmail">Your email</label>
+            <input id="waitEmail" type="email" autocomplete="email" placeholder="you@regret.com" aria-describedby="wait-err">
+            <button class="btn" type="submit">Waitlist me</button>
+          </form>
+          <p class="err" id="wait-err" hidden></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WALL OF REGRET ============ -->
+<section id="wall" aria-labelledby="wallTitle">
+  <div class="wrap">
+    <div class="wall-head">
+      <div>
+        <p class="sec-num">03 / THE WALL OF REGRET</p>
+        <h2 id="wallTitle" style="font-size:clamp(2.6rem,6vw,4.4rem)">Chili-heads, filmed.</h2>
+      </div>
+      <div class="wall-nav">
+        <button class="icon-btn" id="wallPrev" type="button" aria-label="Scroll reactions backward"><svg class="ic" aria-hidden="true"><use href="#i-arr-l"/></svg></button>
+        <button class="icon-btn" id="wallNext" type="button" aria-label="Scroll reactions forward"><svg class="ic" aria-hidden="true"><use href="#i-arr-r"/></svg></button>
+      </div>
+    </div>
+    <div class="wall" id="wallTrack" tabindex="0" aria-label="Fan reaction clips — scroll horizontally">
+      <article class="tape">
+        <div class="tape-top"><span class="rec" aria-hidden="true"></span>REC<span class="len">0:47 / 3:12</span></div>
+        <blockquote>"I finished two wings. I cried for forty minutes. Five stars, would suffer again."</blockquote>
+        <footer><b>Dana R.</b> · survived 2 of 12 wings</footer>
+      </article>
+      <article class="tape">
+        <div class="tape-top"><span class="rec" aria-hidden="true"></span>REC<span class="len">1:15 / 2:58</span></div>
+        <blockquote>"My husband spoke in tongues. We're renewing our vows next month."</blockquote>
+        <footer><b>@pepperpeddler</b> · UPPERCUT, neat</footer>
+      </article>
+      <article class="tape">
+        <div class="tape-top"><span class="rec" aria-hidden="true"></span>REC<span class="len">0:22 / 1:41</span></div>
+        <blockquote>"Filmed the whole thing. My phone suggested an emergency call mid-wing."</blockquote>
+        <footer><b>Juicebox Jay</b> · wing challenge, May</footer>
+      </article>
+      <article class="tape">
+        <div class="tape-top"><span class="rec" aria-hidden="true"></span>REC<span class="len">2:03 / 4:00</span></div>
+        <blockquote>"The Uppercut is a personal attack and I respect it deeply."</blockquote>
+        <footer><b>Marisol V.</b> · 700,000 SHU, unbothered</footer>
+      </article>
+      <article class="tape">
+        <div class="tape-top"><span class="rec" aria-hidden="true"></span>REC<span class="len">0:09 / 0:09</span></div>
+        <blockquote>"I licked the bottle rim. That was a mistake. This clip is nine seconds because that's all there was."</blockquote>
+        <footer><b>Greg.</b> · just Greg.</footer>
+      </article>
+      <article class="tape">
+        <div class="tape-top"><span class="rec" aria-hidden="true"></span>REC<span class="len">3:40 / 6:00</span></div>
+        <blockquote>"This isn't a review. This is a cry for help with excellent production value."</blockquote>
+        <footer><b>Anonymous</b> · Knockout, full bottle on table</footer>
+      </article>
+    </div>
+    <p class="micro wall-note">Film your attempt, tag <b>#GutpunchRegret</b> — the best (worst?) clip each month wins a free bottle.</p>
+  </div>
+</section>
+
+<!-- ============ FESTIVALS ============ -->
+<section id="festivals" class="sec-alt" aria-labelledby="festTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="sec-num">04 / ON THE ROAD</p>
+        <h2 id="festTitle">Catch us at a festival.</h2>
+      </div>
+    </div>
+    <p class="fest-intro">We load the van, tape up the banner, and pour samples until the crowd learns fear. Every bottle above is $9 at the stand — or shipped flat from this page when you'd rather cry at home.</p>
+    <ul class="fest-list" id="festList">
+      <li data-month="5" data-wd="6" data-nth="1">
+        <svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>
+        <span><span class="fest-name">Nashville Heat Wave</span><span class="fest-loc">Nashville, TN · first Saturday of June</span></span>
+        <span class="fest-date" data-out>—</span>
+      </li>
+      <li data-month="6" data-wd="0" data-nth="2">
+        <svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>
+        <span><span class="fest-name">Great Lakes Burn-Off</span><span class="fest-loc">Chicago, IL · second Sunday of July</span></span>
+        <span class="fest-date" data-out>—</span>
+      </li>
+      <li data-month="7" data-wd="0" data-nth="-1">
+        <svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>
+        <span><span class="fest-name">Capsicum County Fair</span><span class="fest-loc">Hatch, NM · last Sunday of August</span></span>
+        <span class="fest-date" data-out>—</span>
+      </li>
+      <li data-month="10" data-wd="6" data-nth="3">
+        <svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>
+        <span><span class="fest-name">Devil's Dust Cook-Off</span><span class="fest-loc">Tucson, AZ · third Saturday of November</span></span>
+        <span class="fest-date" data-out>—</span>
+      </li>
+    </ul>
+    <form class="news" id="newsForm" novalidate>
+      <label class="sr-only" for="newsEmail">Email for festival dates and drop alerts</label>
+      <input id="newsEmail" type="email" autocomplete="email" placeholder="Get festival dates &amp; drop alerts" aria-describedby="news-err">
+      <button class="btn" type="submit">Keep me posted</button>
+    </form>
+    <p class="err news-msg" id="news-err" role="status" hidden></p>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-foot">
+  <div class="foot-in">
+    <span class="logo"><svg class="ic fill" aria-hidden="true"><use href="#i-pepper"/></svg>GUTPUNCH</span>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#fight">Fight card</a>
+      <a href="#challenge">Wing challenge</a>
+      <a href="#wall">Wall of regret</a>
+      <a href="#festivals">Festivals</a>
+    </nav>
+    <p class="foot-fine">© <span id="yr">2025</span> Gutpunch Sauce Co. · 214 Ferment Row · fermented, bottled &amp; regretted on premises · $9 a bottle, online and at chili festivals · no accounts, no tracking, just sauce.</p>
+  </div>
+</footer>
+</div><!-- /#page -->
+
+<!-- ============ CART DRAWER ============ -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+  <div class="drawer-top">
+    <h2 id="cartTitle" tabindex="-1">Your bottles</h2>
+    <button class="icon-btn" id="cartCloseBtn" type="button" aria-label="Close cart"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="drawer-body">
+    <!-- view: cart -->
+    <div id="cartView">
+      <ul class="cart-items" id="cartItems"></ul>
+      <div class="cart-empty" id="cartEmpty" hidden>
+        <svg class="ic fill" aria-hidden="true"><use href="#i-pepper"/></svg>
+        <p>Your cart is clean. Your conscience isn't.</p>
+        <button class="btn btn-red" type="button" id="emptyCta">Pick your punch</button>
+      </div>
+      <div class="cart-foot" id="cartFoot" hidden>
+        <p class="cart-total">Total <strong id="cartTotal">$0</strong></p>
+        <p class="micro">$9 a bottle, always. Shipping is confirmed by email — this site logs an order request and never touches your card.</p>
+        <button class="btn btn-red" type="button" id="checkoutBtn">Request order <svg class="ic" aria-hidden="true"><use href="#i-arr-r"/></svg></button>
+      </div>
+    </div>
+    <!-- view: checkout -->
+    <form id="checkoutForm" novalidate hidden>
+      <p class="micro" style="margin-bottom:1rem">Where should the regret be shipped?</p>
+      <div class="frow">
+        <label for="coName">Full name *</label>
+        <input id="coName" type="text" autocomplete="name" maxlength="80" aria-describedby="coName-err">
+        <p class="err" id="coName-err" hidden></p>
+      </div>
+      <div class="frow">
+        <label for="coEmail">Email *</label>
+        <input id="coEmail" type="email" autocomplete="email" maxlength="80" aria-describedby="coEmail-err">
+        <p class="err" id="coEmail-err" hidden></p>
+      </div>
+      <div class="frow">
+        <label for="coAddr">Street address *</label>
+        <input id="coAddr" type="text" autocomplete="street-address" maxlength="120" aria-describedby="coAddr-err">
+        <p class="err" id="coAddr-err" hidden></p>
+      </div>
+      <div class="two-col">
+        <div class="frow">
+          <label for="coCity">City *</label>
+          <input id="coCity" type="text" autocomplete="address-level2" maxlength="60" aria-describedby="coCity-err">
+          <p class="err" id="coCity-err" hidden></p>
+        </div>
+        <div class="frow">
+          <label for="coZip">ZIP *</label>
+          <input id="coZip" type="text" autocomplete="postal-code" maxlength="12" aria-describedby="coZip-err">
+          <p class="err" id="coZip-err" hidden></p>
+        </div>
+      </div>
+      <p class="micro" style="margin-bottom:1rem">Total: <b id="coTotal">$0</b>. We'll reply within a day with shipping and payment details. This demo doesn't process payments.</p>
+      <div class="form-actions">
+        <button class="btn btn-red" type="submit">Send order request</button>
+        <button class="btn btn-ghost" type="button" id="backToCart">Back to cart</button>
+      </div>
+    </form>
+    <!-- view: done -->
+    <div class="done-box" id="doneView" tabindex="-1" hidden>
+      <svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>
+      <h3>Order <span id="orderNo">received</span></h3>
+      <p id="doneMsg">We'll email shipping and payment details within a day. (Demo build: no money moved, no email sent — but the form works, and that's the point.)</p>
+      <div class="form-actions" style="justify-content:center">
+        <button class="btn btn-ghost" type="button" id="doneClose">Back to the sauce</button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- toasts -->
+<div class="toasts" id="toasts" aria-live="polite" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const page=$('#page'), scrim=$('#scrim');
+const EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const fmt=n=>n.toLocaleString('en-US');
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* storage that survives private-mode meltdowns */
+const store=(()=>{try{const k='__gp_t';localStorage.setItem(k,'1');localStorage.removeItem(k);return localStorage;}
+  catch(e){const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}};}})();
+function loadJSON(key,fallback){try{const v=JSON.parse(store.getItem(key));return v??fallback;}catch(e){return fallback;}}
+
+/* ---------- toasts ---------- */
+const toastBox=$('#toasts');
+function toast(msg,kind){
+  const t=document.createElement('div');
+  t.className='toast'+(kind?' '+kind:'');
+  const icon=kind==='warn'?'#i-alert':'#i-pepper';
+  t.innerHTML=`<svg class="ic fill" aria-hidden="true"><use href="${icon}"/></svg><span></span>
+    <button type="button" aria-label="Dismiss notification"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>`;
+  t.querySelector('span').textContent=msg;
+  const kill=()=>{t.classList.add('bye');setTimeout(()=>t.remove(),REDUCED?0:300);};
+  t.querySelector('button').addEventListener('click',kill);
+  toastBox.append(t);
+  setTimeout(kill,4200);
+}
+
+/* ---------- single overlay manager (drawer / mobile menu) ---------- */
+const overlay={el:null,opener:null,
+  open(el,opener){this.close(true);this.el=el;this.opener=opener||document.activeElement;
+    el.hidden=false;scrim.hidden=false;document.body.classList.add('locked');page.setAttribute('inert','');
+    requestAnimationFrame(()=>{el.classList.add('show');
+      const f=el.querySelector('[data-autofocus]')||el.querySelector('[tabindex="-1"]')||el;f.focus();});},
+  close(silent){if(!this.el)return;const el=this.el;el.classList.remove('show');el.hidden=true;
+    if(!silent){scrim.hidden=true;document.body.classList.remove('locked');page.removeAttribute('inert');}
+    this.opener&&this.opener.focus();this.el=null;this.opener=null;}
+};
+document.addEventListener('keydown',e=>{
+  if(!overlay.el)return;
+  if(e.key==='Escape'){e.preventDefault();overlay.close();return;}
+  if(e.key!=='Tab')return;
+  const f=$$('a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])',overlay.el)
+    .filter(x=>x.offsetParent!==null||x===document.activeElement);
+  if(!f.length)return;
+  const first=f[0],last=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+});
+scrim.addEventListener('click',()=>overlay.close());
+
+/* ---------- mobile menu ---------- */
+const mmenu=$('#mmenu'),menuBtn=$('#menuBtn');
+menuBtn.addEventListener('click',()=>{
+  menuBtn.setAttribute('aria-expanded','true');overlay.open(mmenu,menuBtn);
+});
+$('#menuCloseBtn').addEventListener('click',()=>{menuBtn.setAttribute('aria-expanded','false');overlay.close();});
+$$('a',mmenu).forEach(a=>a.addEventListener('click',()=>{menuBtn.setAttribute('aria-expanded','false');overlay.close();}));
+
+/* ---------- heatometer ---------- */
+const SAUCES=$$('.fc-row').map(r=>({id:r.dataset.id,name:r.dataset.name,shu:+r.dataset.shu}));
+const MAP=Object.fromEntries(SAUCES.map(s=>[s.id,s]));
+const range=$('#heatRange'),heatOut=$('#heatOut'),verdictEl=$('#heatVerdict'),jumpBtn=$('#heatJump');
+let jumpTarget='hook';
+function fmtSHU(v){
+  if(v>=1e6)return (Math.round(v/1e5)/10)+' million';
+  return fmt(Math.round(v/100)*100);
+}
+function updateMeter(){
+  const v=+range.value;
+  const shu=Math.round(1000*Math.pow(10,(v/100)*Math.log10(1300)));
+  heatOut.innerHTML='';
+  const b=document.createElement('b');b.textContent=v>=980?fmt(shu):fmtSHU(shu);
+  heatOut.append(b,document.createTextNode(v>=97?'SHU — REDLINE':'SHU'));
+  heatOut.classList.toggle('redline',v>=97);
+  let held=null;
+  for(const s of SAUCES){if(shu>=s.shu)held=s;else break;}
+  if(!held){
+    verdictEl.textContent='That is below the JAB. We make hot sauce, not salad dressing — the Jab will still wake you up.';
+    jumpTarget='jab';
+  }else if(held===SAUCES[SAUCES.length-1]){
+    verdictEl.textContent='Past the KNOCKOUT. We have nothing hotter to sell you. Respect, and good luck.';
+    jumpTarget='knockout';
+  }else{
+    const next=SAUCES[SAUCES.indexOf(held)+1];
+    verdictEl.textContent=`You can hold the ${held.name} — the ${next.name} would fold you.`;
+    jumpTarget=held.id;
+  }
+  jumpBtn.innerHTML='';
+  jumpBtn.append(document.createTextNode('Face the '+MAP[jumpTarget].name+' '));
+  const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  sv.setAttribute('class','ic');sv.setAttribute('aria-hidden','true');
+  const use=document.createElementNS('http://www.w3.org/2000/svg','use');
+  use.setAttribute('href','#i-arr-r');sv.append(use);jumpBtn.append(sv);
+}
+range.addEventListener('input',updateMeter);
+updateMeter();
+jumpBtn.addEventListener('click',()=>{
+  const row=$('#row-'+jumpTarget);
+  openRow(row,true);
+  row.scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'center'});
+  row.querySelector('.fc-head').focus();
+});
+
+/* ---------- fight card accordions ---------- */
+function openRow(row,force){
+  const head=row.querySelector('.fc-head');
+  const willOpen=force||!row.classList.contains('open');
+  $$('.fc-row.open').forEach(r=>{if(r!==row){r.classList.remove('open');r.querySelector('.fc-head').setAttribute('aria-expanded','false');}});
+  row.classList.toggle('open',willOpen);
+  head.setAttribute('aria-expanded',String(willOpen));
+}
+$$('.fc-head').forEach(h=>h.addEventListener('click',()=>openRow(h.closest('.fc-row'))));
+
+/* ---------- cart ---------- */
+let cart=loadJSON('gp_cart',{});
+if(typeof cart!=='object'||Array.isArray(cart)||!cart)cart={};
+Object.keys(cart).forEach(k=>{if(!MAP[k]||!Number.isInteger(cart[k])||cart[k]<1||cart[k]>12)delete cart[k];});
+const badge=$('#cartBadge'),cartBtn=$('#cartOpenBtn'),itemsEl=$('#cartItems'),
+      emptyEl=$('#cartEmpty'),footEl=$('#cartFoot'),totalEl=$('#cartTotal');
+const MAXQ=12;
+function cartCount(){return Object.values(cart).reduce((a,b)=>a+b,0);}
+function renderCart(){
+  const ids=Object.keys(cart);
+  const count=cartCount();
+  badge.hidden=count===0;badge.textContent=count;
+  cartBtn.setAttribute('aria-label',count?`Open cart, ${count} bottle${count>1?'s':''}`:'Open cart, empty');
+  itemsEl.innerHTML='';
+  ids.forEach(id=>{
+    const s=MAP[id],q=cart[id];
+    const li=document.createElement('li');
+    li.innerHTML=`
+      <div><p class="ci-name"></p><p class="ci-meta">$${s.price} · ${fmt(s.shu)} SHU</p></div>
+      <div class="ci-step">
+        <button type="button" data-dec aria-label="Remove one ${s.name}">–</button>
+        <output aria-label="Quantity">${q}</output>
+        <button type="button" data-inc aria-label="Add one ${s.name}">+</button>
+      </div>
+      <p class="ci-line">Line total <b>$${s.price*q}</b></p>
+      <button type="button" class="ci-remove" data-del><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg>Remove</button>`;
+    li.querySelector('.ci-name').textContent=s.name;
+    li.dataset.id=id;
+    itemsEl.append(li);
+  });
+  emptyEl.hidden=ids.length>0;
+  footEl.hidden=ids.length===0;
+  totalEl.textContent='$'+count*9;
+  $('#coTotal').textContent='$'+count*9;
+}
+function saveCart(){try{store.setItem('gp_cart',JSON.stringify(cart));}catch(e){}}
+function addToCart(id,src){
+  const q=cart[id]||0;
+  if(q>=MAXQ){toast(`Twelve is the limit per bottle — even we have rules.`,'warn');return;}
+  cart[id]=q+1;saveCart();renderCart();
+  toast(`${MAP[id].name} added — $${MAP[id].price}.`+(src?'':''));
+}
+$$('[data-add]').forEach(b=>b.addEventListener('click',()=>addToCart(b.dataset.add)));
+itemsEl.addEventListener('click',e=>{
+  const btn=e.target.closest('button');if(!btn)return;
+  const li=btn.closest('li'),id=li&&li.dataset.id;if(!id)return;
+  if(btn.hasAttribute('data-inc')){
+    if(cart[id]>=MAXQ){toast('Twelve is the limit per bottle.','warn');return;}
+    cart[id]++;saveCart();renderCart();
+  }else if(btn.hasAttribute('data-dec')){
+    cart[id]--;
+    if(cart[id]<1){delete cart[id];toast(`${MAP[id].name} removed.`);}
+    saveCart();renderCart();
+  }else if(btn.hasAttribute('data-del')){
+    delete cart[id];saveCart();renderCart();toast(`${MAP[id].name} removed.`);
+  }
+});
+
+/* drawer views */
+const drawer=$('#cartDrawer');
+const views={cart:$('#cartView'),form:$('#checkoutForm'),done:$('#doneView')};
+function showView(name,focusIt){
+  Object.entries(views).forEach(([k,el])=>el.hidden=k!==name);
+  if(focusIt){const el=views[name];el.setAttribute('tabindex','-1');el.focus();}
+}
+$('#cartOpenBtn').addEventListener('click',()=>{showView('cart');overlay.open(drawer, $('#cartOpenBtn'));});
+$('#cartCloseBtn').addEventListener('click',()=>overlay.close());
+$('#emptyCta').addEventListener('click',()=>{overlay.close();$('#fight').scrollIntoView({behavior:REDUCED?'auto':'smooth'});});
+$('#checkoutBtn').addEventListener('click',()=>showView('form',true));
+$('#backToCart').addEventListener('click',()=>showView('cart'));
+$('#doneClose').addEventListener('click',()=>{showView('cart');overlay.close();});
+renderCart();
+
+/* ---------- validation helpers ---------- */
+function err(input,msg){
+  const p=document.getElementById(input.getAttribute('aria-describedby').split(' ')[0]);
+  if(!p)return;
+  if(msg){p.textContent=msg;p.hidden=false;input.setAttribute('aria-invalid','true');}
+  else{p.textContent='';p.hidden=true;input.removeAttribute('aria-invalid');}
+}
+function hasLetter(v){return /[A-Za-z\u00C0-\u024F]/.test(v);}
+
+/* checkout */
+$('#checkoutForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(cartCount()===0){showView('cart',true);toast('Your cart emptied itself somehow. Impressive.','warn');return;}
+  const coName=$('#coName'),coEmail=$('#coEmail'),coAddr=$('#coAddr'),coCity=$('#coCity'),coZip=$('#coZip');
+  let firstBad=null;
+  const check=(input,ok,msg)=>{err(input,ok?'':msg);if(!ok&&!firstBad)firstBad=input;};
+  check(coName,coName.value.trim().length>=2&&hasLetter(coName.value),'Give us a name — at least 2 letters.');
+  check(coEmail,EMAIL.test(coEmail.value.trim()),'That email doesn\u2019t look deliverable.');
+  check(coAddr,coAddr.value.trim().length>=4,'We need somewhere to send the regret.');
+  check(coCity,coCity.value.trim().length>=2&&hasLetter(coCity.value),'Which city suffers the delivery?');
+  check(coZip,/^[A-Za-z0-9][A-Za-z0-9\s-]{2,11}$/.test(coZip.value.trim()),'A real ZIP or postal code, please.');
+  if(firstBad){firstBad.focus();return;}
+  const no='GP-'+Math.floor(10000+Math.random()*90000);
+  $('#orderNo').textContent=no;
+  cart={};saveCart();renderCart();
+  e.target.reset();
+  [coName,coEmail,coAddr,coCity,coZip].forEach(i=>err(i,''));
+  showView('done',true);
+  toast(`Order ${no} logged. We\u2019ll be in touch.`);
+});
+
+/* ---------- wing challenge ---------- */
+const CAP=30,BASE=14; /* 14 regulars pre-qualified */
+let waivers=loadJSON('gp_waivers',[]);
+if(!Array.isArray(waivers))waivers=[];
+const spotsLine=$('#spotsLine'),spotsFill=$('#spotsFill');
+function spotsLeft(){return Math.max(0,CAP-BASE-waivers.length);}
+function renderSpots(){
+  const left=spotsLeft();
+  spotsLine.textContent=`${left} of ${CAP} spots left for this round`;
+  spotsFill.style.width=(left/CAP*100)+'%';
+}
+/* dates: third Saturday of the month */
+function nthWeekday(y,m,wd,n){
+  if(n>0){const d=new Date(y,m,1);d.setDate(1+((wd-d.getDay()+7)%7)+7*(n-1));return d;}
+  const d=new Date(y,m+1,0);d.setDate(d.getDate()-((d.getDay()-wd+7)%7));return d;
+}
+function nextChallenge(){
+  const now=new Date();
+  for(let i=0;i<3;i++){
+    const m=(now.getMonth()+i)%12,y=now.getFullYear()+(now.getMonth()+i>11?1:0);
+    const d=nthWeekday(y,m,6,3);d.setHours(19,0,0,0);
+    if(d>now)return d;
+  }
+}
+const chDate=nextChallenge();
+const dateStr=chDate.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+$('#chalDate').textContent=dateStr;
+const today=new Date();today.setHours(0,0,0,0);
+const dMid=new Date(chDate);dMid.setHours(0,0,0,0);
+const days=Math.round((dMid-today)/864e5);
+$('#chalIn').textContent=days===0?'Tonight — 7 PM':days===1?'Tomorrow, 7 PM':`In ${days} days, 7 PM`;
+
+const waForm=$('#waiverForm'),waDone=$('#waiverDone'),soldOut=$('#soldOut');
+function renderWaiverViews(){
+  const full=spotsLeft()<=0;
+  waForm.hidden=full;waDone.hidden=true;soldOut.hidden=!full;
+  renderSpots();
+}
+renderWaiverViews();
+$('#wDob').max=new Date().toISOString().slice(0,10);
+function ageOn(dob,now){
+  let a=now.getFullYear()-dob.getFullYear();
+  const m=now.getMonth()-dob.getMonth();
+  if(m<0||(m===0&&now.getDate()<dob.getDate()))a--;
+  return a;
+}
+waForm.addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=$('#wFirst'),l=$('#wLast'),em=$('#wEmail'),dob=$('#wDob'),i1=$('#wIni1'),i2=$('#wIni2');
+  let firstBad=null;
+  const check=(input,ok,msg)=>{err(input,ok?'':msg);if(!ok&&!firstBad)firstBad=input;};
+  check(f,f.value.trim().length>=2&&hasLetter(f.value),'A first name, please — 2 characters minimum.');
+  check(l,l.value.trim().length>=2&&hasLetter(l.value),'A last name, please — 2 characters minimum.');
+  check(em,EMAIL.test(em.value.trim()),'That email doesn\u2019t look real. The waiver insists on real.');
+  const dv=dob.value?new Date(dob.value+'T00:00:00'):null;
+  let dobOK=!!dv&&!isNaN(dvb(dv))&&dv<=today&&dv.getFullYear()>=1900;
+  function dvb(d){return d.getTime();}
+  check(dob,dobOK,'Enter a valid date of birth that isn\u2019t in the future.');
+  if(dobOK){const a=ageOn(dv,today);if(a<18)check(dob,false,`You\u2019re ${a}. Come back in ${18-a} year${18-a>1?'s':''} — the Reaper waits.`);}
+  const boxes=$$('input[name="ack"]',waForm);
+  const allAck=boxes.every(b=>b.checked);
+  const ackErr=$('#acks-err');
+  ackErr.hidden=allAck;
+  ackErr.textContent=allAck?'':'All four boxes. No exceptions — the Reaper reads waivers.';
+  if(!allAck&&!firstBad)firstBad=boxes.find(b=>!b.checked);
+  const ini=(v)=>(v||'').replace(/[^A-Za-z]/g,'').toLowerCase();
+  const m1=ini(f.value.trim())[0]||'',m2=ini(l.value.trim())[0]||'';
+  const iOK=ini(i1.value)===m1&&ini(i2.value)===m2&&m1&&m2;
+  const iErr=$('#wIni-err');
+  iErr.hidden=iOK;iErr.textContent=iOK?'':'Initials must match the name above — we take waivers seriously.';
+  if(!iOK&&!firstBad)firstBad=i1;
+  if(firstBad){firstBad.focus();return;}
+  const email=em.value.trim().toLowerCase();
+  if(waivers.some(w=>w.email===email)){
+    err(em,'This email already signed up for this round. One bout per chili-head.');
+    em.focus();return;
+  }
+  waivers.push({f:f.value.trim(),l:l.value.trim(),email,dob:dob.value,handle:$('#wHandle').value.trim(),when:dateStr});
+  try{store.setItem('gp_waivers',JSON.stringify(waivers));}catch(e2){}
+  $('#waNo').textContent='#GP-'+(1042+BASE+waivers.length);
+  $('#waDate').textContent=dateStr;
+  const handle=$('#wHandle').value.trim();
+  $('#waHandleLine').textContent=handle?`On the board you\u2019ll be "${handle}". `:'';
+  waForm.reset();
+  [f,l,em,dob,i1,i2].forEach(i=>err(i,''));
+  renderSpots();
+  $('#waSpots').textContent=`${spotsLeft()} spots remain.`;
+  waForm.hidden=true;soldOut.hidden=true;waDone.hidden=false;
+  waDone.focus();
+  toast('Waiver signed. See you on the third Saturday.');
+});
+$('#waiverAgain').addEventListener('click',()=>{renderWaiverViews();waForm.hidden=false;waDone.hidden=true;$('#wFirst').focus();});
+
+/* waitlist (only visible if a round sells out) */
+$('#waitForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const input=$('#waitEmail'),p=$('#wait-err');
+  const v=input.value.trim();
+  if(!EMAIL.test(v)){p.hidden=false;p.textContent='That email doesn\u2019t look deliverable.';input.focus();return;}
+  const list=loadJSON('gp_wait',[]);
+  if(Array.isArray(list)&&list.includes(v.toLowerCase())){p.hidden=false;p.textContent='You\u2019re already on the waitlist. Patience — courage fails often.';return;}
+  try{store.setItem('gp_wait',JSON.stringify([...(Array.isArray(list)?list:[]),v.toLowerCase()]));}catch(e2){}
+  p.hidden=true;input.value='';
+  toast('On the waitlist. Cancellations happen. Courage fails.');
+});
+
+/* ---------- festivals ---------- */
+function nextDate(m,wd,n){
+  const now=new Date();now.setHours(0,0,0,0);
+  let d=nthWeekday(now.getFullYear(),m,wd,n);
+  if(d<now)d=nthWeekday(now.getFullYear()+1,m,wd,n);
+  return d;
+}
+const festItems=$$('#festList li').map(li=>{
+  const d=nextDate(+li.dataset.month,+li.dataset.wd,+li.dataset.nth);
+  li.dataset.sort=d.getTime();
+  const out=li.querySelector('[data-out]');
+  const delta=Math.round((d-today)/864e5);
+  out.innerHTML=`<b>${delta===0?'Today!':delta===1?'Tomorrow':'In '+delta+' days'}</b>${d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}`;
+  return li;
+}).sort((a,b)=>a.dataset.sort-b.dataset.sort);
+const festList=$('#festList');
+festItems.forEach(li=>festList.append(li));
+
+/* newsletter */
+$('#newsForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const input=$('#newsEmail'),p=$('#news-err');
+  const v=input.value.trim();
+  if(!EMAIL.test(v)){p.hidden=false;p.textContent='That email doesn\u2019t look deliverable — try again.';input.focus();return;}
+  const list=loadJSON('gp_news',[]);
+  const arr=Array.isArray(list)?list:[];
+  if(arr.includes(v.toLowerCase())){p.hidden=true;toast('You\u2019re already on the list. One email a month, remember?');return;}
+  try{store.setItem('gp_news',JSON.stringify([...arr,v.toLowerCase()]));}catch(e2){}
+  p.hidden=true;input.value='';
+  toast('Subscribed. Festival dates incoming, mostly readable.');
+});
+
+/* ---------- wall scroller ---------- */
+const track=$('#wallTrack'),prev=$('#wallPrev'),next=$('#wallNext');
+function wallStep(){const c=track.firstElementChild;return c?c.getBoundingClientRect().width+19:280;}
+function wallState(){
+  const max=track.scrollWidth-track.clientWidth;
+  prev.disabled=track.scrollLeft<=2;
+  next.disabled=track.scrollLeft>=max-2;
+}
+prev.addEventListener('click',()=>track.scrollBy({left:-wallStep(),behavior:REDUCED?'auto':'smooth'}));
+next.addEventListener('click',()=>track.scrollBy({left:wallStep(),behavior:REDUCED?'auto':'smooth'}));
+track.addEventListener('scroll',()=>requestAnimationFrame(wallState));
+window.addEventListener('resize',wallState);
+wallState();
+
+/* ---------- misc ---------- */
+$('#yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

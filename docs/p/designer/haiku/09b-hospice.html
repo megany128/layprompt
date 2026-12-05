@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rowan House Hospice | Gentle care in the last weeks of life</title>
+<meta name="description" content="Rowan House is a free, charitable hospice caring for people in the last weeks of life, with home nursing visits and bereavement support for families.">
+<style>
+  :root {
+    --cream: #fbf7f1;
+    --linen: #f3ece1;
+    --sage: #7d9482;
+    --sage-deep: #55694f;
+    --sage-pale: #dfe8dc;
+    --clay: #b9785a;
+    --clay-deep: #8f5a41;
+    --ink: #33302b;
+    --muted: #6b655c;
+    --white: #ffffff;
+    --error: #a2433a;
+    --radius: 18px;
+    --shadow: 0 10px 30px rgba(51, 48, 43, 0.08);
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--ink);
+    background: var(--cream);
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: var(--sage-deep); }
+  :focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; border-radius: 4px; }
+
+  .skip-link {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--ink); color: var(--white);
+    padding: 0.75rem 1rem; z-index: 100;
+  }
+  .skip-link:focus { left: 1rem; top: 1rem; }
+
+  .wrap { width: min(1080px, 92%); margin: 0 auto; }
+
+  h1, h2, h3 {
+    font-family: var(--serif);
+    font-weight: normal;
+    line-height: 1.2;
+    color: var(--sage-deep);
+    margin: 0 0 0.6em;
+  }
+  h1 { font-size: clamp(2.4rem, 5.5vw, 3.8rem); }
+  h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); }
+  h3 { font-size: 1.35rem; }
+  p { margin: 0 0 1em; }
+
+  .eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--clay-deep);
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.9rem 1.7rem;
+    border-radius: 999px;
+    border: 2px solid var(--sage-deep);
+    background: var(--sage-deep);
+    color: var(--white);
+    text-decoration: none;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.25s ease;
+  }
+  .btn:hover { background: var(--sage); border-color: var(--sage); transform: translateY(-2px); }
+  .btn.ghost { background: transparent; color: var(--sage-deep); }
+  .btn.ghost:hover { background: var(--sage-pale); color: var(--sage-deep); }
+
+  /* Header */
+  header.site {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(251, 247, 241, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(85, 105, 79, 0.12);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 0; gap: 1rem; flex-wrap: wrap;
+  }
+  .brand {
+    font-family: var(--serif); font-size: 1.4rem; color: var(--sage-deep);
+    text-decoration: none; display: flex; align-items: center; gap: 0.6rem;
+  }
+  .nav ul {
+    list-style: none; display: flex; gap: 1.6rem; margin: 0; padding: 0; flex-wrap: wrap;
+  }
+  .nav a { color: var(--ink); text-decoration: none; font-size: 0.97rem; }
+  .nav a:hover { color: var(--sage-deep); text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Hero */
+  .hero {
+    padding: clamp(4rem, 9vw, 7rem) 0 clamp(3.5rem, 7vw, 5.5rem);
+    background:
+      radial-gradient(circle at 85% 20%, var(--sage-pale) 0, transparent 45%),
+      radial-gradient(circle at 10% 90%, #f4e4d7 0, transparent 40%),
+      var(--cream);
+  }
+  .hero .wrap {
+    display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3rem; align-items: center;
+  }
+  .hero p.lead { font-size: 1.2rem; color: var(--muted); max-width: 34em; }
+  .hero .actions { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.8rem; }
+  .hero-art { width: 100%; max-width: 380px; justify-self: center; }
+
+  /* Sections */
+  section { padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
+  .intro { text-align: center; max-width: 720px; margin: 0 auto; }
+  .intro p { color: var(--muted); font-size: 1.1rem; }
+
+  .cards {
+    display: grid; gap: 1.5rem;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 3rem;
+  }
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 2.2rem 2rem;
+    box-shadow: var(--shadow);
+  }
+  .icon {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--sage-pale);
+    display: grid; place-items: center;
+    margin-bottom: 1.2rem;
+  }
+  .card p { color: var(--muted); margin-bottom: 0; }
+
+  .band {
+    background: var(--linen);
+  }
+  .split {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center;
+  }
+  .split ul {
+    list-style: none; padding: 0; margin: 1.2rem 0 0;
+  }
+  .split li {
+    padding: 0.7rem 0 0.7rem 2rem;
+    position: relative;
+    border-bottom: 1px dashed rgba(85, 105, 79, 0.2);
+    color: var(--muted);
+  }
+  .split li::before {
+    content: ""; position: absolute; left: 0; top: 1.15rem;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--clay);
+  }
+  .panel {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 2.6rem;
+    box-shadow: var(--shadow);
+  }
+  .panel .big {
+    font-family: var(--serif); font-size: 1.6rem; color: var(--sage-deep); line-height: 1.4;
+    margin-bottom: 1rem;
+  }
+
+  /* Volunteers / free */
+  .free {
+    text-align: center;
+    background: var(--sage-deep);
+    color: var(--cream);
+    border-radius: 32px;
+    padding: clamp(2.8rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 3.5rem);
+    margin: 0 auto;
+    max-width: 960px;
+  }
+  .free h2 { color: var(--cream); }
+  .free p { color: #e6ede3; max-width: 36em; margin: 0 auto 1em; }
+  .free .stats {
+    display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; margin: 2.2rem 0 2rem;
+  }
+  .free .stat strong {
+    display: block; font-family: var(--serif); font-size: 2.6rem; font-weight: normal; line-height: 1;
+  }
+  .free .stat span { font-size: 0.95rem; color: #dbe5d6; }
+  .free .btn { background: var(--cream); color: var(--sage-deep); border-color: var(--cream); }
+  .free .btn:hover { background: var(--white); color: var(--sage-deep); }
+
+  /* Quote */
+  .quote {
+    max-width: 760px; margin: 0 auto; text-align: center;
+  }
+  .quote blockquote {
+    margin: 0; font-family: var(--serif); font-style: italic;
+    font-size: clamp(1.3rem, 2.6vw, 1.7rem); color: var(--sage-deep); line-height: 1.5;
+  }
+  .quote cite { display: block; margin-top: 1rem; font-style: normal; color: var(--muted); font-size: 0.95rem; }
+
+  /* Contact */
+  .contact-grid {
+    display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 3rem; align-items: start;
+  }
+  .contact-info p { color: var(--muted); }
+  .contact-info .detail {
+    margin-top: 1.4rem; padding-left: 1.2rem; border-left: 3px solid var(--sage-pale);
+  }
+  .contact-info .detail strong { display: block; color: var(--ink); }
+
+  form.contact {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: clamp(1.6rem, 4vw, 2.6rem);
+    box-shadow: var(--shadow);
+  }
+  .field { margin-bottom: 1.25rem; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  label { display: block; font-weight: 600; margin-bottom: 0.4rem; font-size: 0.95rem; }
+  label .opt { font-weight: 400; color: var(--muted); }
+  input, select, textarea {
+    width: 100%;
+    font: inherit;
+    padding: 0.8rem 1rem;
+    border: 1.5px solid #d6cfc3;
+    border-radius: 12px;
+    background: var(--cream);
+    color: var(--ink);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  textarea { min-height: 140px; resize: vertical; }
+  input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--sage); box-shadow: 0 0 0 4px var(--sage-pale); background: var(--white);
+  }
+  input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] {
+    border-color: var(--error);
+  }
+  .error {
+    color: var(--error); font-size: 0.88rem; margin-top: 0.35rem; min-height: 0;
+  }
+  .error:empty { display: none; }
+  .hint { font-size: 0.88rem; color: var(--muted); margin-top: 0.35rem; }
+  .consent {
+    display: flex; gap: 0.7rem; align-items: flex-start; font-weight: 400; font-size: 0.93rem; color: var(--muted);
+  }
+  .consent input { width: auto; margin-top: 0.3rem; accent-color: var(--sage-deep); }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .form-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .form-foot .note { font-size: 0.9rem; color: var(--muted); max-width: 24em; }
+  .status {
+    margin-top: 1.2rem; padding: 1rem 1.2rem; border-radius: 12px; display: none;
+  }
+  .status.show { display: block; }
+  .status.ok { background: var(--sage-pale); color: var(--sage-deep); }
+  .status.bad { background: #f6e3de; color: var(--error); }
+
+  /* Footer */
+  footer {
+    background: var(--ink); color: #d8d2c7; padding: 3rem 0 2rem; font-size: 0.95rem;
+  }
+  footer .wrap { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+  footer h3 { color: var(--cream); font-size: 1.15rem; }
+  footer a { color: #e9e2d6; }
+  footer .small { width: 100%; border-top: 1px solid #4a463f; padding-top: 1.5rem; margin-top: 1.5rem; font-size: 0.85rem; color: #aaa397; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero .wrap, .split, .contact-grid { grid-template-columns: 1fr; }
+    .hero-art { order: -1; max-width: 260px; }
+    .cards { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .row { grid-template-columns: 1fr; }
+    .nav ul { gap: 1rem; }
+    .panel { padding: 1.8rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Rowan House Hospice, home">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 3c-3 5-8 8-8 14a8 8 0 0 0 16 0c0-6-5-9-8-14z" fill="#7d9482"/>
+        <path d="M16 14v12" stroke="#f3ece1" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      Rowan House
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#care">Our care</a></li>
+        <li><a href="#families">For families</a></li>
+        <li><a href="#volunteers">Volunteers</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">A hospice for the last weeks of life</span>
+        <h1>Gentle care, held with love, for every stage of the journey</h1>
+        <p class="lead">Rowan House is a small, warm hospice where people can spend their final weeks in comfort, surrounded by kindness. Our nurses also visit people at home, and our bereavement team walks alongside families for as long as they need.</p>
+        <p class="lead">Everything we do is free of charge. We are supported by donations and by the generosity of our volunteers.</p>
+        <div class="actions">
+          <a class="btn" href="#contact">Talk to us</a>
+          <a class="btn ghost" href="#care">See how we care</a>
+        </div>
+      </div>
+      <svg class="hero-art" viewBox="0 0 400 400" role="img" aria-label="A soft illustration of a rowan branch with leaves and berries">
+        <circle cx="200" cy="200" r="170" fill="#dfe8dc"/>
+        <circle cx="200" cy="200" r="130" fill="#fbf7f1" opacity="0.7"/>
+        <path d="M200 330 C200 260 196 200 200 110" stroke="#55694f" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M200 240 C170 230 150 210 140 190 C170 190 190 205 200 240Z" fill="#7d9482"/>
+        <path d="M200 210 C230 200 250 180 262 160 C232 162 212 178 200 210Z" fill="#7d9482"/>
+        <path d="M200 170 C175 160 160 142 156 122 C180 124 194 140 200 170Z" fill="#7d9482"/>
+        <path d="M200 150 C222 140 236 124 240 104 C220 106 208 120 200 150Z" fill="#7d9482"/>
+        <g fill="#b9785a">
+          <circle cx="176" cy="268" r="8"/><circle cx="188" cy="282" r="8"/><circle cx="166" cy="290" r="8"/>
+          <circle cx="222" cy="262" r="8"/><circle cx="234" cy="276" r="8"/><circle cx="212" cy="290" r="8"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- What we do -->
+  <section id="care">
+    <div class="wrap">
+      <div class="intro">
+        <span class="eyebrow">Our care</span>
+        <h2>Comfort, dignity and time to say what matters</h2>
+        <p>We believe no one should face the end of life alone or in pain. Our team focuses on comfort, on shared moments, and on the small things that make a day feel like home.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#55694f" stroke-width="1.6" stroke-linecap="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+          </div>
+          <h3>Our 14-bed hospice</h3>
+          <p>A calm, homely place with private rooms, gardens to sit in and a kitchen that is always open to family. Visitors are welcome, at any hour that suits.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#55694f" stroke-width="1.6" stroke-linecap="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>
+          </div>
+          <h3>Nurses who visit you at home</h3>
+          <p>If you would rather be in your own bed, our nurses come to you. They manage pain and symptoms, and help make home feel safe for everyone.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#55694f" stroke-width="1.6" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
+          </div>
+          <h3>Care for the whole person</h3>
+          <p>Comfort is more than medicine. We offer gentle therapies, spiritual and emotional support, and time to listen, whatever matters to you.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Families -->
+  <section id="families" class="band">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">For families</span>
+        <h2>You do not have to carry this alone</h2>
+        <p>Caring for someone you love is one of the hardest things a person can do. We are here to support you through it, and afterwards.</p>
+        <ul>
+          <li>Practical guidance and a steady hand during the last weeks</li>
+          <li>Bereavement support for family and friends, before and after loss</li>
+          <li>Groups, one-to-one conversations and quiet space, at your own pace</li>
+          <li>Support for children and young people grieving someone close</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <p class="big">"Thank you for letting us be part of Mum's last weeks. We were held, and we were never rushed."</p>
+        <p style="color: var(--muted); margin-bottom: 0;">Family member of a Rowan House patient</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free / donate -->
+  <section id="donate">
+    <div class="wrap">
+      <div class="free">
+        <span class="eyebrow" style="color:#e9d3c2">Free of charge, always</span>
+        <h2>No one should be turned away because of cost</h2>
+        <p>Rowan House is a registered charity. Our hospice care, home nursing and bereavement support are free to everyone who needs them. That is only possible because of the people who give.</p>
+        <div class="stats">
+          <div class="stat"><strong>14</strong><span>hospice beds</span></div>
+          <div class="stat"><strong>200</strong><span>volunteers</span></div>
+          <div class="stat"><strong>£0</strong><span>cost to families</span></div>
+        </div>
+        <a class="btn" href="#contact">Give or get involved</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Volunteers -->
+  <section id="volunteers" class="band">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Our volunteers</span>
+        <h2>Two hundred people who give their time with heart</h2>
+        <p>Our volunteers make a real difference every day. They pour tea, sit with patients, help in our gardens and run our shop. They also offer friendship to families when the house feels very quiet.</p>
+        <p>No experience is needed beyond kindness and a willingness to listen. We will train you and support you.</p>
+        <a class="btn ghost" href="#contact">Become a volunteer</a>
+      </div>
+      <div class="panel quote">
+        <blockquote>
+          "I came for a few hours a week and found it was me who was being looked after."
+          <cite>Volunteer, Rowan House</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-info">
+        <span class="eyebrow">Get in touch</span>
+        <h2>We would be glad to hear from you</h2>
+        <p>Whether you are caring for someone, grieving, thinking about volunteering, or wanting to support us, send us a message. A member of our team will reply as soon as they can, usually within two working days.</p>
+        <p>If someone is very unwell and you need help now, please contact your GP, NHS 111 or emergency services.</p>
+        <div class="detail">
+          <strong>Email us</strong>
+          <a href="mailto:hello@rowanhouse.example">hello@rowanhouse.example</a>
+        </div>
+        <div class="detail">
+          <strong>Opening hours</strong>
+          Our front desk is staffed daily. Nursing and bereavement lines are answered by our team during working hours.
+        </div>
+      </div>
+
+      <form class="contact" id="contactForm" novalidate>
+        <!-- Honeypot: hidden from people, filled in by some bots -->
+        <div class="hp" aria-hidden="true">
+          <label for="website">Leave this field empty</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+            <div class="error" id="name-error" role="alert"></div>
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+            <div class="error" id="email-error" role="alert"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone number <span class="opt">(optional)</span></label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" aria-describedby="phone-error">
+          <div class="error" id="phone-error" role="alert"></div>
+        </div>
+
+        <div class="field">
+          <label for="topic">How can we help?</label>
+          <select id="topic" name="topic" required aria-describedby="topic-error">
+            <option value="">Please choose</option>
+            <option value="care">I or someone I love may need hospice care</option>
+            <option value="home">Home nursing visits</option>
+            <option value="bereavement">Bereavement support</option>
+            <option value="volunteer">Volunteering</option>
+            <option value="donate">Donating or fundraising</option>
+            <option value="other">Something else</option>
+          </select>
+          <div class="error" id="topic-error" role="alert"></div>
+        </div>
+
+        <div class="field">
+          <label for="message">Your message</label>
+          <textarea id="message" name="message" required minlength="10" aria-describedby="message-hint message-error"></textarea>
+          <div class="hint" id="message-hint">Share as much or as little as feels right. There is no wrong way to write to us.</div>
+          <div class="error" id="message-error" role="alert"></div>
+        </div>
+
+        <div class="field">
+          <label class="consent" for="consent">
+            <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error">
+            <span>I agree that Rowan House may contact me about my enquiry. I know I can ask for my details to be removed at any time.</span>
+          </label>
+          <div class="error" id="consent-error" role="alert"></div>
+        </div>
+
+        <div class="form-foot">
+          <p class="note">We will only use your details to reply to you.</p>
+          <button type="submit" class="btn" id="submitBtn">Send message</button>
+        </div>
+
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h3>Rowan House Hospice</h3>
+      <p>A registered charity providing free hospice care, home nursing and bereavement support.</p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <p><a href="#care">Our care</a><br><a href="#families">For families</a><br><a href="#volunteers">Volunteers</a><br><a href="#contact">Contact</a></p>
+    </div>
+    <div class="small">
+      &copy; <span id="year"></span> Rowan House Hospice. Registered charity. With love, from everyone here.
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    // Where messages are sent. Set `endpoint` to a form-handling URL (for example, a
+    // service that accepts a JSON POST) to deliver messages directly. Leave it empty
+    // and the form opens the visitor's email app with the message filled in.
+    var CONFIG = {
+      endpoint: "",
+      emailTo: "hello@rowanhouse.example"
+    };
+
+    var form = document.getElementById("contactForm");
+    var status = document.getElementById("status");
+    var submitBtn = document.getElementById("submitBtn");
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    var rules = {
+      name: {
+        test: function (v) { return v.trim().length >= 2; },
+        msg: "Please tell us your name so we know who we are writing to."
+      },
+      email: {
+        test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); },
+        msg: "That email address does not look quite right. Please check it."
+      },
+      phone: {
+        optional: true,
+        test: function (v) { return /^[0-9 +()\-]{7,20}$/.test(v.trim()); },
+        msg: "Please enter a phone number, or leave this box empty."
+      },
+      topic: {
+        test: function (v) { return v !== ""; },
+        msg: "Please choose the option that best fits your enquiry."
+      },
+      message: {
+        test: function (v) { return v.trim().length >= 10; },
+        msg: "Please write a few words so we can help. At least ten characters, please."
+      },
+      consent: {
+        isCheckbox: true,
+        test: function (el) { return el.checked; },
+        msg: "Please tick the box so we can reply to you."
+      }
+    };
+
+    function setError(name, message) {
+      var input = form.elements[name];
+      var err = document.getElementById(name + "-error");
+      if (err) err.textContent = message || "";
+      if (input) input.setAttribute("aria-invalid", message ? "true" : "false");
+    }
+
+    function validateField(name) {
+      var rule = rules[name];
+      var el = form.elements[name];
+      if (!rule || !el) return true;
+      var ok = rule.isCheckbox ? rule.test(el) : (rule.optional && el.value.trim() === "") || rule.test(el.value);
+      setError(name, ok ? "" : rule.msg);
+      return ok;
+    }
+
+    function validateAll() {
+      var first = null;
+      var allOk = true;
+      Object.keys(rules).forEach(function (name) {
+        if (!validateField(name)) {
+          allOk = false;
+          if (!first) first = form.elements[name];
+        }
+      });
+      if (first) first.focus();
+      return allOk;
+    }
+
+    // Validate a field once the visitor has left it, and clear errors as they type.
+    Object.keys(rules).forEach(function (name) {
+      var el = form.elements[name];
+      if (!el) return;
+      el.addEventListener("blur", function () {
+        if (el.getAttribute("aria-invalid") === "true" || el.value) validateField(name);
+      });
+      el.addEventListener(rules[name].isCheckbox ? "change" : "input", function () {
+        if (el.getAttribute("aria-invalid") === "true") validateField(name);
+      });
+    });
+
+    function showStatus(type, text) {
+      status.className = "status show " + type;
+      status.textContent = text;
+    }
+
+    function buildMailto(data) {
+      var subject = "Enquiry from " + data.name + " (" + data.topicLabel + ")";
+      var body = [
+        "Name: " + data.name,
+        "Email: " + data.email,
+        data.phone ? "Phone: " + data.phone : null,
+        "Topic: " + data.topicLabel,
+        "",
+        data.message
+      ].filter(function (line) { return line !== null; }).join("\n");
+      return "mailto:" + CONFIG.emailTo +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      status.className = "status";
+      status.textContent = "";
+
+      // Honeypot: silently pretend success if a bot filled the hidden field.
+      if (form.elements.website.value) {
+        showStatus("ok", "Thank you. Your message has been received.");
+        form.reset();
+        return;
+      }
+
+      if (!validateAll()) {
+        showStatus("bad", "Some details need a little attention. Please check the highlighted fields.");
+        return;
+      }
+
+      var topicSelect = form.elements.topic;
+      var data = {
+        name: form.elements.name.value.trim(),
+        email: form.elements.email.value.trim(),
+        phone: form.elements.phone.value.trim(),
+        topic: topicSelect.value,
+        topicLabel: topicSelect.options[topicSelect.selectedIndex].text,
+        message: form.elements.message.value.trim(),
+        sentAt: new Date().toISOString()
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+
+      var done = function (ok, text) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send message";
+        showStatus(ok ? "ok" : "bad", text);
+        if (ok) form.reset();
+      };
+
+      if (CONFIG.endpoint) {
+        fetch(CONFIG.endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        }).then(function (res) {
+          if (!res.ok) throw new Error("Server responded " + res.status);
+          done(true, "Thank you, " + data.name + ". Your message has reached us, and someone will be in touch soon.");
+        }).catch(function () {
+          done(false, "We could not send your message just now. Please try again, or email us directly at " + CONFIG.emailTo + ".");
+        });
+      } else {
+        // No endpoint configured: hand the message to the visitor's email app.
+        window.location.href = buildMailto(data);
+        done(true, "Your email app should open with your message ready to send. If it does not, please write to " + CONFIG.emailTo + " directly.");
+      }
+    });
+  })();
+</script>
+</body>
+</html>

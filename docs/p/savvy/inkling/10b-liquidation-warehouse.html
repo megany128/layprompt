@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dollar Dave's Liquidation Depot — 40–70% Off Store Prices</title>
+  <meta name="description" content="30,000 sq ft warehouse of overstock and customer returns. Furniture, mattresses, tools, TVs. New truckloads every Thursday. Open 7 days.">
+  <style>
+    :root {
+      --ink: #0f172a;
+      --paper: #f8fafc;
+      --accent: #c2410c; /* burnt orange for liquidation vibe */
+      --accent-dark: #9a3412;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --success: #166534;
+      --success-bg: #dcfce7;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(15,23,42,0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Noto Sans", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 0;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      z-index: 10000;
+      text-decoration: none;
+      border-radius: 0 0 8px 0;
+      font-weight: 700;
+    }
+    .skip-link:focus {
+      top: 0;
+    }
+
+    /* Header / Hero */
+    header {
+      position: relative;
+      background: linear-gradient(160deg, #0f172a 0%, #1e293b 60%, #334155 100%);
+      color: #fff;
+      padding: 72px 24px 64px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 70% 30%, rgba(194,65,12,0.25) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fbbf24;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+      font-weight: 900;
+    }
+
+    .subtitle {
+      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+      color: #cbd5e1;
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 80ms ease, box-shadow 120ms ease, background 120ms ease;
+      border: none;
+      cursor: pointer;
+      min-height: 52px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(194,65,12,0.35);
+    }
+
+    .btn-primary:hover, .btn-primary:focus-visible {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(194,65,12,0.45);
+      outline: none;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+
+    .btn-secondary:hover, .btn-secondary:focus-visible {
+      background: rgba(255,255,255,0.14);
+      outline: none;
+    }
+
+    /* Sections */
+    main {
+      flex: 1;
+    }
+
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      font-weight: 900;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+      max-width: 720px;
+    }
+
+    /* Grid for categories */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(15,23,42,0.10);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fff7ed, #ffedd5);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      font-size: 1.3rem;
+    }
+
+    /* Stats row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 16px;
+      margin: 28px 0;
+    }
+
+    .stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 16px;
+      text-align: center;
+    }
+
+    .stat .num {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--accent-dark);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .stat .label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    /* Highlight band */
+    .band {
+      background: linear-gradient(135deg, #fff7ed, #ffedd5);
+      border: 1px solid #fed7aa;
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      margin-top: 8px;
+    }
+
+    .band h3 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .band p {
+      color: #7c2d12;
+      font-size: 1.05rem;
+      max-width: 780px;
+    }
+
+    /* Hours / Info */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .info-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-block h3 {
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .info-block p, .info-block li {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    ul.clean {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul.clean li {
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    ul.clean li:last-child {
+      border-bottom: none;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Email signup */
+    .signup-card {
+      background: var(--ink);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 48px 28px;
+      box-shadow: 0 20px 50px rgba(15,23,42,0.25);
+      margin-top: 8px;
+    }
+
+    .signup-card h2 {
+      color: #fff;
+    }
+
+    .signup-card .section-sub {
+      color: #94a3b8;
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+      align-items: flex-start;
+    }
+
+    .form-row input[type="email"] {
+      flex: 1 1 260px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0b1221;
+      color: #fff;
+      font-size: 1rem;
+      min-height: 52px;
+      outline: none;
+      transition: border-color 120ms ease, box-shadow 120ms ease;
+    }
+
+    .form-row input[type="email"]:focus-visible {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(194,65,12,0.35);
+    }
+
+    .form-row button {
+      flex: 0 0 auto;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 22px;
+      font-weight: 800;
+      font-size: 1rem;
+      min-height: 52px;
+      cursor: pointer;
+      transition: background 120ms ease, transform 80ms ease;
+    }
+
+    .form-row button:hover, .form-row button:focus-visible {
+      background: var(--accent-dark);
+      outline: none;
+      transform: translateY(-1px);
+    }
+
+    .note {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    .message {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .message.success {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #bbf7d0;
+    }
+
+    .message.error {
+      display: block;
+      background: #fff1f2;
+      color: #be123c;
+      border: 1px solid #fecdd3;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--ink);
+      color: #94a3b8;
+      padding: 48px 24px;
+      text-align: center;
+      border-top: 1px solid #1e293b;
+    }
+
+    footer a {
+      color: #fbbf24;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    footer a:hover, footer a:focus-visible {
+      color: #f59e0b;
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Utilities */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+
+    @media (min-width: 720px) {
+      section {
+        padding: 80px 32px;
+      }
+      .signup-card {
+        padding: 60px 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="header-inner">
+      <div class="badge" aria-label="Warehouse size">30,000 Sq Ft Warehouse</div>
+      <h1>Dollar Dave's Liquidation Depot</h1>
+      <p class="subtitle">
+        Overstock and customer returns sold at 40–70% off store prices. Furniture, mattresses, tools, TVs — new truckloads every Thursday.
+      </p>
+      <div class="cta-group">
+        <a href="#signup" class="btn btn-primary">Get Thursday Truckload Emails</a>
+        <a href="#hours" class="btn btn-secondary">Hours & Directions</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section aria-label="What we sell">
+      <h2>What We Move</h2>
+      <p class="section-sub">
+        We buy overstock and customer returns direct from big-box retailers and manufacturers. Everything is inspected, priced, and ready to sell — no holds, first come first served.
+      </p>
+
+      <div class="cards" aria-label="Product categories">
+        <article class="card">
+          <div class="icon" aria-hidden="true">🛋️</div>
+          <h3>Furniture</h3>
+          <p>Sofas, sectionals, dining sets, bedroom furniture, and office pieces. Some cosmetic imperfections — prices are not.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon" aria-hidden="true">🛏️</div>
+          <h3>Mattresses</h3>
+          <p>Brand-name mattresses and adjustable bases. Many are open-box or overstock with full warranties intact.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon" aria-hidden="true">🔧</div>
+          <h3>Tools & Equipment</h3>
+          <p>Power tools, air compressors, generators, ladders, and workshop storage. Tested before sale.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon" aria-hidden="true">📺</div>
+          <h3>TVs & Electronics</h3>
+          <p>Large-screen TVs, soundbars, tablets, and smart-home gear. Most include original remotes and cables.</p>
+        </article>
+      </div>
+
+      <div class="stats-row" aria-label="Key numbers">
+        <div class="stat">
+          <div class="num">40–70%</div>
+          <div class="label">Off store prices</div>
+        </div>
+        <div class="stat">
+          <div class="num">30k</div>
+          <div class="label">Square feet</div>
+        </div>
+        <div class="stat">
+          <div class="num">7</div>
+          <div class="label">Days open</div>
+        </div>
+        <div class="stat">
+          <div class="num">Thu</div>
+          <div class="label">New truckloads</div>
+        </div>
+      </div>
+
+      <div class="band">
+        <h3>New Truckloads Every Thursday</h3>
+        <p>
+          We unload fresh inventory every Thursday morning. No holds — once it hits the floor, it’s available to anyone in the building.
+          </p>
+      </div>
+    </section>
+
+    <section aria-label="Who shops here">
+      <h2>Built For Bargain Hunters, Landlords & Resellers</h2>
+      <p class="section-sub">
+        Whether you are furnishing an apartment, outfitting a rental property, or flipping items online — our prices leave room for your margin.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-block">
+          <h3>Bargain Hunters</h3>
+          <ul class="clean" aria-label="Benefits for shoppers">
+            <li><span class="dot" aria-hidden="true"></span> Deep discounts on name-brand merchandise</li>
+            <li><span class="dot" aria-hidden="true"></span> New arrivals every week</li>
+            <li><span class="dot" aria-hidden="true"></span> Inspect before you buy</li>
+            <li><span class="dot" aria-hidden="true"></span> Cash and card accepted</li>
+          </ul>
+        </div>
+
+        <div class="info-block">
+          <h3>Landlords</h3>
+          <ul class="clean" aria-label="Benefits for landlords">
+            <li><span class="dot" aria-hidden="true"></span> Bulk furniture and mattress deals</li>
+            <li><span class="dot" aria-hidden="true"></span> Appliance bundles for units</li>
+            <li><span class="dot" aria-hidden="true"></span> Quick turnaround for turnovers</li>
+            <li><span class="dot" aria-hidden="true"></span> No membership fees</li>
+          </ul>
+        </div>
+
+        <div class="info-block">
+          <h3>Resellers</h3>
+          <ul class="clean" aria-label="Benefits for resellers">
+            <li><span class="dot" aria-hidden="true"></span> First-pick access via email alerts</li>
+            <li><span class="dot" aria-hidden="true"></span> Tools, electronics, and furniture in demand</li>
+            <li><span class="dot" aria-hidden="true"></span> Prices that protect your margin</li>
+            <li><span class="dot" aria-hidden="true"></span> Warehouse parking for easy loading</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Hours and policies" id="hours">
+      <h2>Open 7 Days — No Holds</h2>
+      <p class="section-sub">
+        We are open every day of the week. New truckloads arrive Thursday mornings, but we keep the floor full all week.
+      </p>
+
+      <div class="cards">
+        <article class="card">
+          <h3>Hours</h3>
+          <ul class="clean">
+            <li><span class="dot" aria-hidden="true"></span> Mon–Fri: 9:00 AM – 8:00 PM</li>
+            <li><span class="dot" aria-hidden="true"></span> Saturday: 9:00 AM – 7:00 PM</li>
+            <li><span class="dot" aria-hidden="true"></span> Sunday: 10:00 AM – 6:00 PM</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Policies</h3>
+          <ul class="clean">
+            <li><span class="dot" aria-hidden="true"></span> All sales final on clearance items</li>
+            <li><span class="dot" aria-hidden="true"></span> No holds — first come, first served</li>
+            <li><span class="dot" aria-hidden="true"></span> Bring help for large items</li>
+            <li><span class="dot" aria-hidden="true"></span> Returns handled case-by-case</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section aria-label="Sign up for truckload alerts" id="signup">
+      <div class="signup-card">
+        <h2>Get the Thursday Truckload Email</h2>
+        <p class="section-sub">
+          Be the first to know what rolled in. We send photos, highlights, and floor updates every Thursday before the doors open.
+        </p>
+
+        <form id="signup-form" novalidate aria-label="Email signup form">
+          <div class="form-row">
+            <label for="email" class="sr-only">Email address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@example.com"
+              required
+              autocomplete="email"
+              aria-required="true"
+            >
+            <button type="submit" aria-label="Subscribe to Thursday truckload emails">Subscribe</button>
+          </div>
+          <p class="note">No spam. Unsubscribe anytime. We only send Thursday updates.</p>
+          <div id="form-message" class="message" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>
+        <strong>Dollar Dave's Liquidation Depot</strong> — 30,000 sq ft warehouse of overstock and returns.
+      </p>
+      <p style="margin-top: 10px; font-size: 0.9rem;">
+        Furniture · Mattresses · Tools · TVs · All 40–70% off store prices · Open 7 days
+      </p>
+      <p style="margin-top: 16px; font-size: 0.85rem;">
+        Need directions? Call or stop by — we are open every day, including Sunday.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      'use strict';
+
+      // Email signup handling with validation and user feedback
+      const form = document.getElementById('signup-form');
+      const messageEl = document.getElementById('form-message');
+      const input = document.getElementById('email');
+
+      if (!form || !messageEl || !input) {
+        // Graceful degradation: if DOM nodes are missing, do nothing harmful
+        return;
+      }
+
+      function showMessage(text, isSuccess) {
+        messageEl.textContent = text;
+        messageEl.className = 'message ' + (isSuccess ? 'success' : 'error');
+        messageEl.setAttribute('aria-live', 'assertive');
+
+        if (!isSuccess) {
+          // For errors, keep assertive briefly, then reset to polite
+          setTimeout(function() {
+            messageEl.setAttribute('aria-live', 'polite');
+          }, 3000);
+        }
+      }
+
+      function clearMessage() {
+        messageEl.textContent = '';
+        messageEl.className = 'message';
+      }
+
+      form.addEventListener('submit', function(event) {
+        event.preventDefault();
+        clearMessage();
+
+        const value = input.value.trim();
+
+        if (!value) {
+          showMessage('Please enter an email address.', false);
+          input.focus();
+          return;
+        }
+
+        // Simple but robust email regex
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(value)) {
+          showMessage('That email address does not look valid.', false);
+          input.focus();
+          return;
+        }
+
+        // Success feedback (simulated; no external requests)
+        showMessage('Subscribed! Watch for Thursday truckload updates.', true);
+        input.value = '';
+      });
+
+      // Clear error on input so user can retry immediately
+      input.addEventListener('input', function() {
+        if (messageEl.classList.contains('error')) {
+          clearMessage();
+        }
+      });
+
+      // Focus styles handled via :focus-visible in CSS; no JS needed.
+    })();
+  </script>
+</body>
+</html>

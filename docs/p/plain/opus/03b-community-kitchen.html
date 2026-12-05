@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Spoon – Community Kitchen</title>
+<meta name="description" content="Second Spoon is a community kitchen. Free hot meals three nights a week, cooking classes and a pay-what-you-can cafe. Everyone is welcome.">
+<style>
+  :root {
+    --cream: #fbf6ee;
+    --paper: #ffffff;
+    --ink: #2b2420;
+    --muted: #5e544d;
+    --tomato: #b8432f;
+    --tomato-dark: #8f3121;
+    --sage: #3f6b4f;
+    --sage-light: #e6efe7;
+    --mustard: #f2c14e;
+    --line: #e4d9ca;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.65;
+    color: var(--ink);
+    background: var(--cream);
+  }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; margin: 0 0 .5em; }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); }
+  h3 { font-size: 1.35rem; }
+  p { margin: 0 0 1em; }
+  a { color: var(--tomato-dark); }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--mustard); outline-offset: 2px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: .6rem 1rem; z-index: 10; }
+  .skip:focus { left: 1rem; top: 1rem; }
+
+  /* Header */
+  header.site { background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+  header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: .75rem; padding-bottom: .75rem; flex-wrap: wrap; }
+  .logo { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--ink); font-family: Georgia, serif; font-size: 1.4rem; font-weight: bold; }
+  .logo svg { width: 40px; height: 40px; flex: none; }
+  nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; margin: 0; padding: 0; }
+  nav a { color: var(--ink); text-decoration: none; font-size: 1rem; padding: .3rem 0; border-bottom: 2px solid transparent; }
+  nav a:hover { border-bottom-color: var(--tomato); }
+  nav a.cta { background: var(--tomato); color: #fff; padding: .45rem 1rem; border-radius: 999px; border: 0; }
+  nav a.cta:hover { background: var(--tomato-dark); }
+
+  /* Hero */
+  .hero { padding: 4rem 0 3rem; }
+  .hero .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2.5rem; align-items: center; }
+  .hero h1 { font-size: clamp(2.3rem, 6vw, 3.6rem); }
+  .hero h1 span { color: var(--tomato); }
+  .hero .lead { font-size: 1.3rem; color: var(--muted); max-width: 34ch; }
+  .welcome-badge { display: inline-block; background: var(--sage-light); color: var(--sage); font-weight: 600; padding: .35rem .9rem; border-radius: 999px; font-size: .95rem; margin-bottom: 1rem; }
+  .btns { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+  .btn { display: inline-block; padding: .8rem 1.4rem; border-radius: 999px; font-weight: 600; text-decoration: none; font-size: 1.05rem; border: 2px solid var(--tomato); cursor: pointer; font-family: inherit; }
+  .btn-primary { background: var(--tomato); color: #fff; }
+  .btn-primary:hover { background: var(--tomato-dark); border-color: var(--tomato-dark); }
+  .btn-ghost { background: transparent; color: var(--tomato-dark); }
+  .btn-ghost:hover { background: #fff; }
+  .hero-art { background: var(--paper); border-radius: 50%; aspect-ratio: 1; display: grid; place-items: center; box-shadow: 0 10px 40px rgba(80,50,20,.12); max-width: 380px; width: 100%; justify-self: center; }
+  .hero-art svg { width: 75%; height: auto; }
+
+  /* Sections */
+  section { padding: 3.5rem 0; }
+  section.alt { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .intro { max-width: 60ch; color: var(--muted); }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-top: 2rem; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem; display: flex; flex-direction: column; }
+  section.alt .card { background: var(--cream); }
+  .card .icon { width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 1rem; font-size: 1.6rem; }
+  .card .icon.t { background: #f7ddd6; }
+  .card .icon.s { background: var(--sage-light); }
+  .card .icon.m { background: #fbecc4; }
+  .card .when { margin-top: auto; padding-top: .75rem; border-top: 1px dashed var(--line); font-size: 1rem; color: var(--muted); }
+  .card .when strong { color: var(--ink); }
+
+  /* Welcome promises */
+  .promises { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem 2rem; margin-top: 1.75rem; padding: 0; list-style: none; }
+  .promises li { padding-left: 2.1rem; position: relative; }
+  .promises li::before { content: "✓"; position: absolute; left: 0; top: .05rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--sage); color: #fff; font-size: .9rem; display: grid; place-items: center; font-weight: bold; }
+
+  /* Schedule */
+  table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; background: var(--paper); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+  th, td { text-align: left; padding: .85rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--sage); color: #fff; font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  .note { font-size: 1rem; color: var(--muted); margin-top: 1rem; }
+
+  /* Pay what you can */
+  .pwyc { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .pwyc div { background: var(--cream); border-radius: var(--radius); padding: 1.25rem; border: 1px solid var(--line); }
+  .pwyc strong { display: block; font-family: Georgia, serif; font-size: 1.2rem; margin-bottom: .25rem; }
+
+  /* Volunteer */
+  .vol { display: grid; grid-template-columns: 1fr 1.3fr; gap: 2.5rem; align-items: start; }
+  .roles { list-style: none; padding: 0; margin: 1.25rem 0 0; }
+  .roles li { margin-bottom: .9rem; }
+  .roles strong { display: block; }
+  form { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.75rem; }
+  .field { margin-bottom: 1.15rem; }
+  label, legend { display: block; font-weight: 600; margin-bottom: .35rem; font-size: 1rem; }
+  .hint { font-weight: normal; color: var(--muted); font-size: .92rem; }
+  input[type=text], input[type=email], input[type=tel], textarea, select {
+    width: 100%; padding: .7rem .8rem; font: inherit; font-size: 1rem; border: 2px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink);
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--sage); }
+  textarea { min-height: 90px; resize: vertical; }
+  fieldset { border: 0; padding: 0; margin: 0 0 1.15rem; }
+  .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .4rem 1rem; }
+  .checks label { font-weight: normal; display: flex; gap: .5rem; align-items: center; margin: 0; cursor: pointer; }
+  .checks input { width: 1.15rem; height: 1.15rem; accent-color: var(--sage); }
+  .error { color: var(--tomato-dark); font-size: .95rem; margin-top: .3rem; display: none; }
+  .field.invalid input, .field.invalid select { border-color: var(--tomato); }
+  .field.invalid .error, fieldset.invalid .error { display: block; }
+  .thanks { display: none; background: var(--sage-light); border: 2px solid var(--sage); border-radius: var(--radius); padding: 1.75rem; }
+  .thanks h3 { color: var(--sage); }
+
+  /* Visit */
+  .visit { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+  .visit h3 { font-size: 1.15rem; margin-bottom: .3rem; }
+
+  footer { background: var(--ink); color: #eadfd2; padding: 2.5rem 0; font-size: 1rem; }
+  footer a { color: var(--mustard); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+  @media (max-width: 820px) {
+    .hero .wrap, .vol { grid-template-columns: 1fr; }
+    .hero-art { max-width: 240px; order: -1; }
+    .hero { padding-top: 2rem; }
+    header.site { position: static; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Second Spoon home">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="23" fill="#b8432f"/>
+        <ellipse cx="19" cy="15" rx="4.5" ry="6.5" fill="#fbf6ee"/>
+        <rect x="17.6" y="20" width="2.8" height="18" rx="1.4" fill="#fbf6ee"/>
+        <ellipse cx="30" cy="15" rx="4.5" ry="6.5" fill="#f2c14e"/>
+        <rect x="28.6" y="20" width="2.8" height="18" rx="1.4" fill="#f2c14e"/>
+      </svg>
+      Second Spoon
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#what-we-do">What we do</a></li>
+        <li><a href="#times">Times</a></li>
+        <li><a href="#cafe">Cafe</a></li>
+        <li><a href="#visit">Find us</a></li>
+        <li><a class="cta" href="#volunteer">Volunteer</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <span class="welcome-badge">Everyone is welcome here</span>
+        <h1>Good food, a warm seat, and <span>room for one more.</span></h1>
+        <p class="lead">Second Spoon is a community kitchen run by neighbours, for neighbours. Come and eat, learn to cook, or lend a hand.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="#times">Free meal times</a>
+          <a class="btn btn-ghost" href="#volunteer">Sign up to volunteer</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <path d="M70 70 q-8 -14 0 -26 q8 -12 0 -24" stroke="#c9b8a4" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M100 66 q-8 -14 0 -26 q8 -12 0 -24" stroke="#c9b8a4" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M130 70 q-8 -14 0 -26 q8 -12 0 -24" stroke="#c9b8a4" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M30 95 h140 a70 70 0 0 1 -140 0 z" fill="#b8432f"/>
+          <path d="M30 95 h140" stroke="#8f3121" stroke-width="6" stroke-linecap="round"/>
+          <ellipse cx="100" cy="95" rx="66" ry="10" fill="#f2c14e"/>
+          <circle cx="78" cy="94" r="5" fill="#3f6b4f"/>
+          <circle cx="112" cy="96" r="4" fill="#3f6b4f"/>
+          <circle cx="130" cy="93" r="4.5" fill="#e07a5f"/>
+          <circle cx="94" cy="92" r="3.5" fill="#e07a5f"/>
+          <rect x="140" y="40" width="9" height="62" rx="4.5" transform="rotate(30 145 70)" fill="#8a7a6b"/>
+          <ellipse cx="160" cy="38" rx="11" ry="15" transform="rotate(30 160 38)" fill="#8a7a6b"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- What we do -->
+  <section class="alt" id="what-we-do">
+    <div class="wrap">
+      <h2>What we do</h2>
+      <p class="intro">There are three ways to come through our door. You don't need to sign up, show ID or explain anything. Just come.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="icon t" aria-hidden="true">🍲</div>
+          <h3>Free hot meals</h3>
+          <p>A proper sit-down dinner, three nights a week. It's free for anyone who walks in. Eat in with company, or take a meal home.</p>
+          <p class="when"><strong>Three nights a week.</strong> <a href="#times">See times</a></p>
+        </article>
+        <article class="card">
+          <div class="icon s" aria-hidden="true">🥕</div>
+          <h3>Cooking classes</h3>
+          <p>Friendly, hands-on classes for all skill levels. Learn simple, low-cost meals you can make at home. Beginners are very welcome.</p>
+          <p class="when"><strong>Ask us about the next class.</strong> <a href="#visit">Get in touch</a></p>
+        </article>
+        <article class="card">
+          <div class="icon m" aria-hidden="true">☕</div>
+          <h3>Pay-what-you-can cafe</h3>
+          <p>Coffee, tea, soup and snacks. Pay what you can afford, or pay nothing at all. If you can pay a little more, you help cover someone else's meal.</p>
+          <p class="when"><strong>How it works:</strong> <a href="#cafe">Read more</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Everyone welcome -->
+  <section id="welcome">
+    <div class="wrap">
+      <h2>Everyone is welcome. We mean it.</h2>
+      <p class="intro">Whoever you are, wherever you're from, whatever's going on, there's a place for you at our table.</p>
+      <ul class="promises">
+        <li><strong>No questions asked.</strong> You don't need to prove you need a meal.</li>
+        <li><strong>No forms or ID.</strong> Just walk in.</li>
+        <li><strong>Come as you are.</strong> On your own, with friends, or with your kids.</li>
+        <li><strong>Dietary needs.</strong> We try to have a vegetarian option every night. Tell us about allergies and we'll do our best.</li>
+        <li><strong>Step-free access.</strong> Please let us know if you need anything to make your visit easier.</li>
+        <li><strong>Respect for all.</strong> We treat every guest and volunteer with kindness and dignity.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Times -->
+  <section class="alt" id="times">
+    <div class="wrap">
+      <h2>When we're open</h2>
+      <p class="intro">Free community dinners are served three nights a week. Arrive any time during serving hours.</p>
+      <table>
+        <caption class="skip" style="position:absolute;left:-999px">Opening times</caption>
+        <thead>
+          <tr><th scope="col">What</th><th scope="col">Day</th><th scope="col">Time</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Free hot meal</td><td>Monday</td><td>5:30 pm – 7:30 pm</td></tr>
+          <tr><td>Free hot meal</td><td>Wednesday</td><td>5:30 pm – 7:30 pm</td></tr>
+          <tr><td>Free hot meal</td><td>Friday</td><td>5:30 pm – 7:30 pm</td></tr>
+          <tr><td>Pay-what-you-can cafe</td><td>Tuesday – Saturday</td><td>10:00 am – 3:00 pm</td></tr>
+          <tr><td>Cooking classes</td><td>Changes each month</td><td>Ask at the cafe counter</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Times can change on public holidays. Ask at the cafe or check this page before you come.</p>
+    </div>
+  </section>
+
+  <!-- Cafe -->
+  <section id="cafe">
+    <div class="wrap">
+      <h2>How pay-what-you-can works</h2>
+      <p class="intro">There are no prices on the menu, only suggestions. Nobody checks what you pay. Every coin goes back into the kitchen.</p>
+      <div class="pwyc">
+        <div><strong>Pay nothing</strong>Times are hard. That's okay. Please take a seat and enjoy.</div>
+        <div><strong>Pay a little</strong>Put in whatever feels right for you today.</div>
+        <div><strong>Pay it forward</strong>Pay a bit extra and you'll help cover a meal for a neighbour.</div>
+      </div>
+      <p class="note">Can't pay with money? You're welcome to help out with an hour of washing up or serving instead. It's never required.</p>
+    </div>
+  </section>
+
+  <!-- Volunteer -->
+  <section class="alt" id="volunteer">
+    <div class="wrap vol">
+      <div>
+        <h2>Volunteer with us</h2>
+        <p>Second Spoon runs on volunteers. You don't need any experience, just a couple of spare hours and a friendly attitude. We'll show you everything.</p>
+        <ul class="roles">
+          <li><strong>🔪 Kitchen prep &amp; cooking</strong>Chop, stir and help the cooks get dinner ready.</li>
+          <li><strong>🍽️ Serving &amp; welcoming</strong>Greet guests, serve plates and chat at the tables.</li>
+          <li><strong>🧽 Washing up &amp; clean-down</strong>The unsung heroes. Usually the most fun shift!</li>
+          <li><strong>☕ Cafe counter</strong>Make drinks and look after cafe guests.</li>
+          <li><strong>📚 Teaching a class</strong>Got a recipe or skill to share? We'd love to hear from you.</li>
+        </ul>
+        <p class="note">Volunteers of all ages, backgrounds and abilities are welcome. Under-16s can volunteer with a parent or guardian.</p>
+      </div>
+
+      <div>
+        <form id="volunteer-form" novalidate>
+          <h3>Sign up to volunteer</h3>
+          <p class="hint" style="margin-bottom:1.25rem">Fill this in and we'll get in touch to find a shift that suits you. Fields marked * are required.</p>
+
+          <div class="field">
+            <label for="name">Your name *</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+            <p class="error" id="name-error">Please tell us your name.</p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+            <p class="error" id="email-error">Please enter an email address we can reach you on.</p>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone <span class="hint">(optional)</span></label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel">
+          </div>
+
+          <fieldset id="roles-set">
+            <legend>What would you like to help with? *</legend>
+            <div class="checks">
+              <label><input type="checkbox" name="role" value="Kitchen prep & cooking"> Kitchen &amp; cooking</label>
+              <label><input type="checkbox" name="role" value="Serving & welcoming"> Serving &amp; welcoming</label>
+              <label><input type="checkbox" name="role" value="Washing up"> Washing up</label>
+              <label><input type="checkbox" name="role" value="Cafe counter"> Cafe counter</label>
+              <label><input type="checkbox" name="role" value="Teaching a class"> Teaching a class</label>
+              <label><input type="checkbox" name="role" value="Anything that's needed"> Anything!</label>
+            </div>
+            <p class="error">Please pick at least one.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>When are you usually free? <span class="hint">(optional)</span></legend>
+            <div class="checks">
+              <label><input type="checkbox" name="when" value="Weekday daytimes"> Weekday daytimes</label>
+              <label><input type="checkbox" name="when" value="Meal nights"> Meal nights</label>
+              <label><input type="checkbox" name="when" value="Weekends"> Weekends</label>
+              <label><input type="checkbox" name="when" value="It varies"> It varies</label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="message">Anything else we should know? <span class="hint">(optional)</span></label>
+            <textarea id="message" name="message" placeholder="Languages you speak, access needs, cooking experience, questions…"></textarea>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Send my sign-up</button>
+          <p class="note" style="margin-top:.8rem">When you press send, your email app will open with your details filled in. Just press send there too.</p>
+        </form>
+
+        <div class="thanks" id="thanks" role="status" tabindex="-1">
+          <h3>Thank you, <span id="thanks-name">friend</span>!</h3>
+          <p>Your email app should have opened with your sign-up ready to go. <strong>Please press send in your email app</strong> so it reaches us.</p>
+          <p>If nothing opened, email us at <a id="thanks-email" href="#">hello@secondspoon.org</a> or just pop in during cafe hours and say hello.</p>
+          <button class="btn btn-ghost" type="button" id="again">Back to the form</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section id="visit">
+    <div class="wrap">
+      <h2>Find us &amp; get in touch</h2>
+      <div class="visit">
+        <div>
+          <h3>Address</h3>
+          <p>Second Spoon Community Kitchen<br>[Street address]<br>[Town, postcode]</p>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <p>Email: <a class="contact-email" href="mailto:hello@secondspoon.org">hello@secondspoon.org</a><br>Phone: [phone number]</p>
+        </div>
+        <div>
+          <h3>Donating food or money</h3>
+          <p>We gladly accept donations of fresh and store-cupboard food. Please talk to us at the cafe counter or send us an email.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© <span id="year">2026</span> Second Spoon Community Kitchen. Run with love by volunteers.</p>
+    <p><a href="#top">Back to top ↑</a></p>
+  </div>
+</footer>
+
+<script>
+  // Change this to the kitchen's real email address. Volunteer sign-ups are sent here.
+  var KITCHEN_EMAIL = "hello@secondspoon.org";
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+  document.querySelectorAll(".contact-email").forEach(function (a) {
+    a.href = "mailto:" + KITCHEN_EMAIL; a.textContent = KITCHEN_EMAIL;
+  });
+
+  var form = document.getElementById("volunteer-form");
+  var thanks = document.getElementById("thanks");
+
+  function setInvalid(el, bad) { el.classList.toggle("invalid", bad); }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = form.name.value.trim();
+    var email = form.email.value.trim();
+    var roles = Array.prototype.map.call(form.querySelectorAll("input[name=role]:checked"), function (c) { return c.value; });
+    var when = Array.prototype.map.call(form.querySelectorAll("input[name=when]:checked"), function (c) { return c.value; });
+
+    var nameBad = !name;
+    var emailBad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    var rolesBad = roles.length === 0;
+    setInvalid(form.name.closest(".field"), nameBad);
+    setInvalid(form.email.closest(".field"), emailBad);
+    setInvalid(document.getElementById("roles-set"), rolesBad);
+    form.name.setAttribute("aria-invalid", nameBad);
+    form.email.setAttribute("aria-invalid", emailBad);
+
+    if (nameBad) { form.name.focus(); return; }
+    if (emailBad) { form.email.focus(); return; }
+    if (rolesBad) { form.querySelector("input[name=role]").focus(); return; }
+
+    var body =
+      "Hello Second Spoon,\n\nI'd like to volunteer!\n\n" +
+      "Name: " + name + "\n" +
+      "Email: " + email + "\n" +
+      "Phone: " + (form.phone.value.trim() || "-") + "\n" +
+      "I'd like to help with: " + roles.join(", ") + "\n" +
+      "Usually free: " + (when.join(", ") || "-") + "\n\n" +
+      (form.message.value.trim() ? "Anything else:\n" + form.message.value.trim() + "\n" : "");
+
+    var link = "mailto:" + KITCHEN_EMAIL +
+      "?subject=" + encodeURIComponent("Volunteer sign-up: " + name) +
+      "&body=" + encodeURIComponent(body);
+
+    window.location.href = link;
+
+    document.getElementById("thanks-name").textContent = name.split(" ")[0];
+    var te = document.getElementById("thanks-email");
+    te.href = link; te.textContent = KITCHEN_EMAIL;
+    form.style.display = "none";
+    thanks.style.display = "block";
+    thanks.focus();
+  });
+
+  document.getElementById("again").addEventListener("click", function () {
+    thanks.style.display = "none";
+    form.style.display = "block";
+    form.name.focus();
+  });
+</script>
+</body>
+</html>

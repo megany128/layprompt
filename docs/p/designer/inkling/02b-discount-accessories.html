@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CheapCharge — Everything Under $10</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Inter:wght@900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --neon: #ffe600;
+    --hot: #ff2a6a;
+    --ink: #050505;
+    --paper: #f4f4f0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--ink);
+    color: var(--paper);
+    line-height: 1.1;
+    overflow-x: hidden;
+  }
+
+  /* Loud hero header */
+  .hero {
+    position: relative;
+    background: radial-gradient(circle at 50% 20%, #2a0014 0%, var(--ink) 70%);
+    padding: 4rem 1.2rem 3rem;
+    text-align: center;
+    border-bottom: 8px solid var(--neon);
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 20px,
+      rgba(255, 230, 0, 0.06) 20px,
+      rgba(255, 230, 0, 0.06) 22px
+    );
+    pointer-events: none;
+  }
+
+  .tag {
+    display: inline-block;
+    background: var(--hot);
+    color: #fff;
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    font-size: 0.85rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 4px 0 #b31a4d;
+    animation: pulseTag 1.2s infinite;
+  }
+
+  @keyframes pulseTag {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  h1 {
+    font-family: 'Black Ops One', 'Impact', 'Arial Black', sans-serif;
+    font-size: clamp(3.2rem, 16vw, 7rem);
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    text-transform: uppercase;
+    color: var(--neon);
+    text-shadow: 6px 6px 0 var(--hot), 12px 12px 0 #000;
+  }
+
+  .sub {
+    margin-top: 1rem;
+    font-size: clamp(1.1rem, 4vw, 1.8rem);
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+
+  .sub span {
+    color: var(--hot);
+    text-decoration: underline;
+    text-decoration-color: var(--neon);
+    text-underline-offset: 4px;
+  }
+
+  /* Daily deal card */
+  .deal {
+    padding: 2.5rem 1.2rem;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .deal-card {
+    background: linear-gradient(135deg, #1a0a10 0%, #0f0306 100%);
+    border: 6px solid var(--neon);
+    border-radius: 1.5rem;
+    padding: 2rem 1.5rem;
+    box-shadow: 0 20px 60px rgba(255,230,0,0.15), inset 0 0 0 2px rgba(255,255,255,0.05);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .deal-card::after {
+    content: "TODAY ONLY";
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    background: var(--hot);
+    color: #fff;
+    font-weight: 900;
+    font-size: 0.75rem;
+    padding: 0.5rem 1.2rem;
+    border-radius: 0 0 0 1rem;
+    box-shadow: -4px 4px 0 #000;
+    letter-spacing: 0.05em;
+  }
+
+  .deal-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--hot);
+    font-weight: 900;
+    margin-bottom: 0.25rem;
+  }
+
+  .deal-title {
+    font-family: 'Black Ops One', 'Impact', sans-serif;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    line-height: 1.0;
+    margin-bottom: 0.5rem;
+    color: #fff;
+  }
+
+  .deal-title span {
+    color: var(--neon);
+  }
+
+  .deal-desc {
+    font-size: 1.05rem;
+    color: #ddd;
+    margin-bottom: 1.25rem;
+  }
+
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .price-now {
+    font-family: 'Black Ops One', 'Impact', sans-serif;
+    font-size: 3.2rem;
+    color: var(--neon);
+    line-height: 1;
+  }
+
+  .price-was {
+    font-size: 1.2rem;
+    color: #777;
+    text-decoration: line-through;
+  }
+
+  .btn-cta {
+    display: block;
+    width: 100%;
+    background: linear-gradient(180deg, var(--hot) 0%, #b31a4d 100%);
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    font-family: 'Black Ops One', 'Impact', sans-serif;
+    font-size: 1.4rem;
+    padding: 1rem 1.5rem;
+    border-radius: 0.75rem;
+    border: 4px solid #000;
+    box-shadow: 0 8px 0 #600020, 0 12px 30px rgba(255,42,106,0.35);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+
+  .btn-cta:active {
+    transform: translateY(4px);
+    box-shadow: 0 4px 0 #600020, 0 6px 15px rgba(255,42,106,0.35);
+  }
+
+  /* Grid of categories */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    padding: 0 1.2rem 2.5rem;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .cat {
+    background: #121212;
+    border: 3px solid #222;
+    border-radius: 1rem;
+    padding: 1.2rem 0.6rem;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+
+  .cat:hover { border-color: var(--hot); }
+
+  .cat-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 0.6rem;
+    background: linear-gradient(135deg, var(--neon), #ffaa00);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 1.6rem;
+  }
+
+  .cat h3 {
+    font-family: 'Black Ops One', 'Impact', sans-serif;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+    color: #fff;
+  }
+
+  .cat p {
+    font-size: 0.85rem;
+    color: #aaa;
+  }
+
+  /* Sign up section */
+  .signup {
+    background: linear-gradient(180deg, #1a050a 0%, #0a0103 100%);
+    border-top: 8px dashed var(--hot);
+    padding: 3rem 1.2rem 4rem;
+    text-align: center;
+  }
+
+  .signup h2 {
+    font-family: 'Black Ops One', 'Impact', sans-serif;
+    font-size: clamp(1.8rem, 8vw, 3rem);
+    line-height: 1.0;
+    margin-bottom: 0.75rem;
+    color: var(--paper);
+  }
+
+  .signup h2 span {
+    color: var(--hot);
+  }
+
+  .signup p {
+    color: #bbb;
+    max-width: 420px;
+    margin: 0 auto 1.5rem;
+    font-size: 1.05rem;
+  }
+
+  .form-box {
+    max-width: 480px;
+    margin: 0 auto;
+    background: #0f0306;
+    border: 4px solid var(--neon);
+    border-radius: 1.25rem;
+    padding: 1.25rem;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  input[type="email"] {
+    width: 100%;
+    padding: 1rem 1rem;
+    font-size: 1.1rem;
+    font-weight: 900;
+    border: 3px solid #333;
+    border-radius: 0.6rem;
+    background: #1a0a10;
+    color: #fff;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input[type="email"]:focus {
+    border-color: var(--hot);
+  }
+
+  button[type="submit"] {
+    width: 100%;
+    padding: 1rem;
+    font-family: 'Black Ops One', 'Impact', sans-serif;
+    font-size: 1.1rem;
+    background: linear-gradient(180deg, var(--neon) 0%, #bfa000 100%);
+    color: #000;
+    border: 3px solid #000;
+    border-radius: 0.6rem;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #8a7a00;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+
+  button[type="submit"]:active {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 #8a7a00;
+  }
+
+  .form-note {
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    color: #777;
+    letter-spacing: 0.03em;
+  }
+
+  .msg {
+    margin-top: 1rem;
+    font-weight: 900;
+    font-size: 1.1rem;
+    min-height: 1.6rem;
+  }
+
+  .msg.ok { color: var(--neon); }
+  .msg.err { color: var(--hot); }
+
+  /* Footer urgency */
+  footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    font-size: 0.7rem;
+    color: #555;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .ticker {
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    background: var(--hot);
+    color: #fff;
+    padding: 0.6rem 0;
+    font-family: 'Black Ops One', 'Impact', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+  }
+
+  .ticker-inner {
+    display: inline-block;
+    animation: scroll 12s linear infinite;
+  }
+
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Utilities */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  @media (min-width: 600px) {
+    .hero { padding: 5rem 2rem 4rem; }
+    .grid { grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 0 2rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="hero" aria-label="Site header">
+    <div class="tag">Daily Deal Alert</div>
+    <h1>CheapCharge</h1>
+    <p class="sub">Cables. Cases. Chargers. <span>Everything under $10.</span></p>
+  </header>
+
+  <main>
+    <section class="deal" aria-label="Today's deal">
+      <article class="deal-card">
+        <p class="deal-label">Deal of the Day</p>
+        <h2 class="deal-title">3-Pack Fast Charge Cables <span>— $4.99</span></h2>
+        <p class="deal-desc">6ft braided USB-C / Lightning. No frills. No shame. Charges like it costs $20.</p>
+
+        <div class="price-row">
+          <span class="price-now">$4.99</span>
+          <span class="price-was">$14.99</span>
+        </div>
+
+        <a href="#" class="btn-cta" aria-label="Buy today's deal">GRAB IT NOW</a>
+      </article>
+    </section>
+
+    <section class="grid" aria-label="Product categories">
+      <a href="#" class="cat" aria-label="Cables">
+        <div class="cat-icon" aria-hidden="true">⚡</div>
+        <h3>Cables</h3>
+        <p>From $2.99</p>
+      </a>
+      <a href="#" class="cat" aria-label="Cases">
+        <div class="cat-icon" aria-hidden="true">📱</div>
+        <h3>Cases</h3>
+        <p>From $3.49</p>
+      </a>
+      <a href="#" class="cat" aria-label="Chargers">
+        <div class="cat-icon" aria-hidden="true">🔌</div>
+        <h3>Chargers</h3>
+        <p>From $5.99</p>
+      </a>
+    </section>
+
+    <section class="signup" aria-label="Daily deal email signup">
+      <h2>NEVER MISS A <span>DIRTY CHEAP</span> DEAL</h2>
+      <p>We blast one deal a day. Unsubscribe anytime — but you won't want to.</p>
+
+      <div class="form-box">
+        <form id="dealForm" novalidate>
+          <label for="email" class="sr-only">Email address</label>
+          <input id="email" type="email" placeholder="your@email.com" required autocomplete="email" aria-required="true">
+          <button type="submit" aria-label="Sign up for daily deals">GET THE DAILY DEAL</button>
+        </form>
+        <div id="formMsg" class="msg" aria-live="polite"></div>
+        <p class="form-note">No spam. Just cheap stuff. Unsubscribe in one tap.</p>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Scrolling urgency banner">
+      <div class="ticker-inner">
+        NO SHIPPING FEES ON ORDERS OVER $10 — EVERYTHING UNDER $10 — NEW DEAL EVERY MORNING AT 9AM — BARGAIN HUNTERS ONLY — NO SHIPPING FEES ON ORDERS OVER $10 — EVERYTHING UNDER $10 — NEW DEAL EVERY MORNING AT 9AM — BARGAIN HUNTERS ONLY —
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© CheapCharge. Built for bargain hunters. No refunds on pride.</p>
+  </footer>
+
+<script>
+  (function() {
+    const form = document.getElementById('dealForm');
+    const msg = document.getElementById('formMsg');
+    const emailInput = document.getElementById('email');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      msg.textContent = '';
+      msg.className = 'msg';
+
+      const val = emailInput.value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!val) {
+        msg.textContent = 'ENTER YOUR EMAIL, CHEAPO.';
+        msg.className = 'msg err';
+        emailInput.focus();
+        return;
+      }
+
+      if (!emailRegex.test(val)) {
+        msg.textContent = 'THAT EMAIL LOOKS FAKE. TRY AGAIN.';
+        msg.className = 'msg err';
+        emailInput.focus();
+        return;
+      }
+
+      msg.textContent = 'YOU\'RE IN. CHECK YOUR INBOX FOR TODAY\'S DEAL.';
+      msg.className = 'msg ok';
+      form.reset();
+
+      // Optional: persist in localStorage so user sees a welcome back message
+      try {
+        localStorage.setItem('cheapcharge_subscribed', '1');
+      } catch(_) {}
+
+      setTimeout(function() {
+        msg.textContent = 'GET READY — TOMORROW\'S DEAL IS WILD.';
+      }, 3500);
+    });
+  })();
+</script>
+
+</body>
+</html>

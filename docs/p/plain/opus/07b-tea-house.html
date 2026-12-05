@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tsubaki Tea Room: tea ceremony for eight guests</title>
+<meta name="description" content="Tsubaki Tea Room: a 90-minute tea ceremony for up to eight guests, £45 a person, with single-origin teas from Japan and Taiwan. Reservation only.">
+<!--
+  OWNER SETUP: before publishing, replace the placeholder details below.
+  1. Reservation email: search for RESERVATION_EMAIL in the script near the bottom.
+  2. Address, opening days and contact details: search for "[Add" in this file.
+-->
+<style>
+  :root {
+    --paper: #f7f3ec;
+    --ink: #2b2622;
+    --muted: #6b625a;
+    --camellia: #a3263a;
+    --camellia-dark: #7f1b2c;
+    --leaf: #4f6248;
+    --line: #ddd3c4;
+    --card: #fffdf9;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+  a { color: var(--camellia-dark); }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--leaf);
+    outline-offset: 2px;
+  }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 1rem; top: 1rem; background: var(--card); padding: .5rem 1rem; z-index: 10; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
+
+  header.site {
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+    position: sticky; top: 0; z-index: 5;
+  }
+  header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: .75rem; padding-bottom: .75rem; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--ink); font-size: 1.25rem; letter-spacing: .02em; }
+  .brand svg { width: 32px; height: 32px; flex: none; }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.1rem; flex-wrap: wrap; }
+  nav a { text-decoration: none; color: var(--ink); font-size: 1rem; }
+  nav a:hover { color: var(--camellia); }
+  nav a.cta { color: #fff; background: var(--camellia); padding: .35rem .9rem; border-radius: 4px; }
+  nav a.cta:hover { background: var(--camellia-dark); color: #fff; }
+
+  .hero { padding: 4.5rem 0 3.5rem; text-align: center; }
+  .hero h1 { font-weight: normal; font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.2; margin: 0 0 1rem; }
+  .hero p.lead { font-size: 1.25rem; color: var(--muted); max-width: 36rem; margin: 0 auto 2rem; }
+  .facts { display: flex; justify-content: center; flex-wrap: wrap; gap: .75rem; list-style: none; padding: 0; margin: 0 0 2.25rem; }
+  .facts li { border: 1px solid var(--line); background: var(--card); padding: .4rem 1rem; border-radius: 999px; font-size: 1rem; }
+  .button {
+    display: inline-block; background: var(--camellia); color: #fff; text-decoration: none;
+    padding: .8rem 1.6rem; border-radius: 4px; border: 0; font: inherit; cursor: pointer;
+  }
+  .button:hover { background: var(--camellia-dark); }
+
+  section { padding: 3.5rem 0; border-top: 1px solid var(--line); }
+  h2 { font-weight: normal; font-size: 2rem; margin: 0 0 1rem; }
+  h3 { font-weight: normal; font-size: 1.3rem; margin: 0 0 .4rem; }
+  .intro { max-width: 40rem; color: var(--muted); margin-top: 0; }
+
+  .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 1.75rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1.4rem; }
+  .card p { margin: 0; }
+
+  ol.steps { padding-left: 1.4rem; max-width: 40rem; }
+  ol.steps li { margin-bottom: .6rem; }
+
+  .price { font-size: 1.1rem; background: var(--card); border-left: 4px solid var(--camellia); padding: 1rem 1.25rem; max-width: 40rem; margin-top: 1.5rem; }
+
+  form { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1.5rem; margin-top: 1.5rem; max-width: 40rem; }
+  .row { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .field { margin-bottom: 1.1rem; }
+  label { display: block; font-size: 1rem; margin-bottom: .3rem; }
+  .hint { display: block; font-size: .9rem; color: var(--muted); }
+  input, select, textarea {
+    width: 100%; font: inherit; font-size: 1rem; padding: .6rem .7rem;
+    border: 1px solid #b9ad9c; border-radius: 4px; background: #fff; color: var(--ink);
+  }
+  textarea { min-height: 6rem; resize: vertical; }
+  .error { color: var(--camellia-dark); font-size: .95rem; margin-top: .25rem; display: none; }
+  .field.invalid input, .field.invalid select { border-color: var(--camellia); }
+  .field.invalid .error { display: block; }
+  .total { font-size: 1.1rem; margin: .25rem 0 1.25rem; }
+  .small { font-size: .95rem; color: var(--muted); }
+
+  #confirmation { display: none; background: var(--card); border: 1px solid var(--leaf); border-radius: 6px; padding: 1.5rem; margin-top: 1.5rem; max-width: 40rem; }
+  #confirmation pre { white-space: pre-wrap; background: var(--paper); border: 1px solid var(--line); padding: 1rem; font-family: inherit; font-size: 1rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+  .button.secondary { background: transparent; color: var(--camellia-dark); border: 1px solid var(--camellia-dark); }
+  .button.secondary:hover { background: var(--paper); }
+
+  dl.contact dt { font-weight: bold; margin-top: .75rem; }
+  dl.contact dd { margin: 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 2rem 0; font-size: .95rem; color: var(--muted); text-align: center; }
+
+  @media (max-width: 600px) {
+    nav ul { gap: .8rem; }
+    .hero { padding-top: 3rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Tsubaki Tea Room, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <g fill="#a3263a">
+          <circle cx="16" cy="9" r="6"/><circle cx="23" cy="14" r="6"/><circle cx="20" cy="22" r="6"/>
+          <circle cx="12" cy="22" r="6"/><circle cx="9" cy="14" r="6"/>
+        </g>
+        <circle cx="16" cy="16" r="3.5" fill="#e8c35a"/>
+      </svg>
+      Tsubaki Tea Room
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#ceremony">The ceremony</a></li>
+        <li><a href="#teas">Our teas</a></li>
+        <li><a href="#shop">Tea &amp; cups</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a class="cta" href="#reserve">Reserve</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero" id="top">
+    <div class="wrap">
+      <h1>A quiet tea ceremony<br>for eight guests</h1>
+      <p class="lead">Ninety minutes, one small table, and single-origin teas from Japan and Taiwan, prepared in front of you.</p>
+      <ul class="facts" aria-label="Key details">
+        <li>8 seats</li>
+        <li>90 minutes</li>
+        <li>£45 per person</li>
+        <li>Reservation only</li>
+      </ul>
+      <a class="button" href="#reserve">Request a reservation</a>
+    </div>
+  </div>
+
+  <section id="ceremony">
+    <div class="wrap">
+      <h2>The ceremony</h2>
+      <p class="intro">Each ceremony seats no more than eight people, so there is time to watch each tea being made, ask questions and taste slowly.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>90 minutes</h3>
+          <p>A full sitting, unhurried from the first pour to the last.</p>
+        </div>
+        <div class="card">
+          <h3>Eight seats</h3>
+          <p>A small group around one table. You can book a single seat or bring friends.</p>
+        </div>
+        <div class="card">
+          <h3>£45 per person</h3>
+          <p>One price per guest for the whole ceremony.</p>
+        </div>
+      </div>
+      <h3 style="margin-top:2rem">How booking works</h3>
+      <ol class="steps">
+        <li>Send a reservation request using <a href="#reserve">the form below</a>.</li>
+        <li>We check availability and reply by email to confirm your seats.</li>
+        <li>Your booking is confirmed once you have our reply.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="teas">
+    <div class="wrap">
+      <h2>Our teas</h2>
+      <p class="intro">We serve single-origin teas: each tea comes from one place, so you can taste where it was grown.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>From Japan</h3>
+          <p>Single-origin Japanese teas, prepared with care for their particular character.</p>
+        </div>
+        <div class="card">
+          <h3>From Taiwan</h3>
+          <p>Single-origin Taiwanese teas, brewed to show how each one changes from cup to cup.</p>
+        </div>
+      </div>
+      <p class="small" style="margin-top:1.25rem">The teas served change with what we have in. Ask during the ceremony and we will tell you about each one.</p>
+    </div>
+  </section>
+
+  <section id="shop">
+    <div class="wrap">
+      <h2>Tea and cups to take home</h2>
+      <p class="intro">If a tea stays with you, you can take some home.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Loose-leaf tea</h3>
+          <p>The single-origin teas we pour, sold loose so you can brew them yourself.</p>
+        </div>
+        <div class="card">
+          <h3>Handmade cups</h3>
+          <p>Handmade tea cups, each one a little different from the next.</p>
+        </div>
+      </div>
+      <p class="small" style="margin-top:1.25rem">Ask us at the end of your ceremony to see what is available.</p>
+    </div>
+  </section>
+
+  <section id="reserve">
+    <div class="wrap">
+      <h2>Request a reservation</h2>
+      <p class="intro">Tell us when you would like to come and how many of you there are. This is a request: we will reply by email to confirm whether seats are free.</p>
+
+      <form id="reserve-form" novalidate>
+        <div class="row">
+          <div class="field" id="f-date">
+            <label for="date">Preferred date</label>
+            <input type="date" id="date" name="date" required>
+            <div class="error" id="date-error">Please choose a date from today onwards.</div>
+          </div>
+          <div class="field" id="f-time">
+            <label for="time">Preferred time of day</label>
+            <select id="time" name="time" required>
+              <option value="">Choose…</option>
+              <option>Morning</option>
+              <option>Afternoon</option>
+              <option>Evening</option>
+              <option>Any time</option>
+            </select>
+            <div class="error">Please choose a time of day.</div>
+          </div>
+        </div>
+
+        <div class="field" id="f-guests">
+          <label for="guests">Number of guests</label>
+          <select id="guests" name="guests" required>
+            <option value="1">1 guest</option>
+            <option value="2" selected>2 guests</option>
+            <option value="3">3 guests</option>
+            <option value="4">4 guests</option>
+            <option value="5">5 guests</option>
+            <option value="6">6 guests</option>
+            <option value="7">7 guests</option>
+            <option value="8">8 guests (the whole table)</option>
+          </select>
+        </div>
+        <p class="total" aria-live="polite">Total: <strong id="total">£90</strong> <span class="small">(£45 per person)</span></p>
+
+        <div class="field" id="f-name">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required>
+          <div class="error">Please enter your name.</div>
+        </div>
+        <div class="row">
+          <div class="field" id="f-email">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+            <span class="hint">We send your confirmation here.</span>
+            <div class="error">Please enter a valid email address.</div>
+          </div>
+          <div class="field" id="f-phone">
+            <label for="phone">Phone <span class="hint" style="display:inline">(optional)</span></label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel">
+          </div>
+        </div>
+        <div class="field">
+          <label for="notes">Anything we should know? <span class="hint" style="display:inline">(optional)</span></label>
+          <textarea id="notes" name="notes" placeholder="Allergies, access needs, a special occasion, other dates that suit you…"></textarea>
+        </div>
+
+        <button type="submit" class="button">Send reservation request</button>
+        <p class="small" style="margin-bottom:0">Pressing the button opens your email app with your request filled in. Press send there to reach us.</p>
+      </form>
+
+      <div id="confirmation" role="status" tabindex="-1">
+        <h3>Almost done: send the email</h3>
+        <p>Your email app should have opened with your request. <strong>Press send in your email app</strong> and we will reply to confirm.</p>
+        <p>If nothing opened, copy the request below and email it to <a id="conf-email" href="#"></a>.</p>
+        <pre id="summary"></pre>
+        <div class="actions">
+          <button type="button" class="button" id="copy-btn">Copy request</button>
+          <button type="button" class="button secondary" id="edit-btn">Change my request</button>
+        </div>
+        <p class="small" id="copy-status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <h2>Visit</h2>
+      <p class="intro">We are reservation only, so please <a href="#reserve">request a seat</a> before you come.</p>
+      <dl class="contact">
+        <dt>Address</dt>
+        <dd>[Add your address]</dd>
+        <dt>Ceremony days and times</dt>
+        <dd>[Add your opening days and session times]</dd>
+        <dt>Email</dt>
+        <dd><a id="contact-email" href="#"></a></dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Tsubaki Tea Room · Tea ceremony for eight · Reservation only
+  </div>
+</footer>
+
+<script>
+(function () {
+  // OWNER SETUP: replace with the address where reservation requests should arrive.
+  var RESERVATION_EMAIL = "reservations@example.com";
+  var PRICE = 45;
+
+  var form = document.getElementById("reserve-form");
+  var dateInput = document.getElementById("date");
+  var guests = document.getElementById("guests");
+  var totalEl = document.getElementById("total");
+  var confirmation = document.getElementById("confirmation");
+  var summaryEl = document.getElementById("summary");
+
+  ["contact-email", "conf-email"].forEach(function (id) {
+    var a = document.getElementById(id);
+    a.textContent = RESERVATION_EMAIL;
+    a.href = "mailto:" + RESERVATION_EMAIL;
+  });
+
+  function todayISO() {
+    var d = new Date();
+    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+    return d.toISOString().slice(0, 10);
+  }
+  dateInput.min = todayISO();
+
+  function updateTotal() {
+    totalEl.textContent = "£" + (parseInt(guests.value, 10) * PRICE);
+  }
+  guests.addEventListener("change", updateTotal);
+  updateTotal();
+
+  function setValid(fieldId, ok) {
+    document.getElementById(fieldId).classList.toggle("invalid", !ok);
+    var input = document.querySelector("#" + fieldId + " input, #" + fieldId + " select");
+    if (input) input.setAttribute("aria-invalid", ok ? "false" : "true");
+    return ok;
+  }
+
+  function formatDate(iso) {
+    var p = iso.split("-");
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = {
+      date: dateInput.value,
+      time: form.time.value,
+      guests: parseInt(guests.value, 10),
+      name: form.name.value.trim(),
+      email: form.email.value.trim(),
+      phone: form.phone.value.trim(),
+      notes: form.notes.value.trim()
+    };
+
+    var ok = true;
+    ok = setValid("f-date", !!v.date && v.date >= todayISO()) && ok;
+    ok = setValid("f-time", !!v.time) && ok;
+    ok = setValid("f-name", !!v.name) && ok;
+    ok = setValid("f-email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) && ok;
+    if (!ok) {
+      var first = form.querySelector(".invalid input, .invalid select");
+      if (first) first.focus();
+      return;
+    }
+
+    var lines = [
+      "Reservation request: Tsubaki Tea Room",
+      "",
+      "Date: " + formatDate(v.date),
+      "Time of day: " + v.time,
+      "Guests: " + v.guests + " (£" + (v.guests * PRICE) + " total)",
+      "Name: " + v.name,
+      "Email: " + v.email
+    ];
+    if (v.phone) lines.push("Phone: " + v.phone);
+    if (v.notes) lines.push("", "Notes:", v.notes);
+    var body = lines.join("\n");
+    summaryEl.textContent = body;
+
+    var subject = "Reservation request: " + v.guests + (v.guests === 1 ? " guest" : " guests") + ", " + formatDate(v.date);
+    window.location.href = "mailto:" + RESERVATION_EMAIL +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+
+    form.style.display = "none";
+    confirmation.style.display = "block";
+    confirmation.focus();
+  });
+
+  document.getElementById("edit-btn").addEventListener("click", function () {
+    confirmation.style.display = "none";
+    form.style.display = "block";
+    document.getElementById("copy-status").textContent = "";
+    dateInput.focus();
+  });
+
+  document.getElementById("copy-btn").addEventListener("click", function () {
+    var status = document.getElementById("copy-status");
+    var text = summaryEl.textContent;
+    function fallback() {
+      var range = document.createRange();
+      range.selectNodeContents(summaryEl);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      status.textContent = "Request selected. Press Ctrl+C (or ⌘+C on a Mac) to copy it.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        status.textContent = "Copied. Paste it into an email to " + RESERVATION_EMAIL + ".";
+      }, fallback);
+    } else {
+      fallback();
+    }
+  });
+})();
+</script>
+</body>
+</html>

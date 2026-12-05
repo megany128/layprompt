@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mudhog Mayhem · Monster Truck Rally</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    body {
+      background: #1a1e0f;
+      background-image: radial-gradient(circle at 30% 10%, #2e3b1a 0%, #0f1307 95%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      color: #f5f5e6;
+    }
+
+    .mayhem-wrapper {
+      max-width: 1280px;
+      width: 100%;
+      background: rgba(25, 30, 12, 0.85);
+      backdrop-filter: blur(4px);
+      border: 3px solid #b8862d;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 0 2px #5a3e1a inset;
+      border-radius: 48px 48px 28px 28px;
+      padding: 2rem 2rem 1.5rem;
+      transition: all 0.2s;
+    }
+
+    /* header with mud splatter accent */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      border-bottom: 4px dashed #b8862d;
+      padding-bottom: 1.2rem;
+      position: relative;
+    }
+
+    .header::after {
+      content: "⚡";
+      position: absolute;
+      bottom: -18px;
+      right: 20px;
+      font-size: 2rem;
+      color: #e9b13b;
+      text-shadow: 2px 2px 0 #3a2808;
+      opacity: 0.7;
+      transform: rotate(15deg);
+    }
+
+    .logo-area h1 {
+      font-size: 3.2rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: #f7d44a;
+      text-shadow: 6px 6px 0 #5a3e1a, 2px 2px 20px #ffb300;
+      line-height: 1;
+    }
+
+    .logo-area .subhead {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #d9cba4;
+      text-transform: uppercase;
+      letter-spacing: 8px;
+      margin-top: 6px;
+      text-shadow: 1px 1px 0 #2e1e08;
+    }
+
+    .ticket-badge {
+      background: #2f2a0e;
+      padding: 0.8rem 1.4rem;
+      border-radius: 60px;
+      border: 2px solid #e9b13b;
+      box-shadow: 0 0 15px #ffbb33;
+      text-align: center;
+    }
+
+    .ticket-badge span {
+      font-size: 1.2rem;
+      font-weight: 700;
+      background: #e9b13b;
+      color: #1a1e0f;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      display: inline-block;
+      margin: 0 4px;
+      box-shadow: inset 0 -2px 0 #7a5c1a;
+    }
+
+    .ticket-badge small {
+      display: block;
+      font-size: 0.75rem;
+      color: #d9cba4;
+      letter-spacing: 2px;
+      margin-top: 6px;
+    }
+
+    /* info grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .card {
+      background: #1f2410e0;
+      border-left: 8px solid #b8862d;
+      border-radius: 20px;
+      padding: 1.5rem 1.2rem;
+      box-shadow: 0 8px 0 #0b0d04;
+      backdrop-filter: blur(2px);
+      transition: transform 0.1s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #f7d44a;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 2px dotted #5a4a1a;
+      padding-bottom: 8px;
+    }
+
+    .card p, .card li {
+      color: #ece8d9;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-top: 8px;
+    }
+
+    .card li {
+      padding: 4px 0;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .card li::before {
+      content: "★";
+      color: #e9b13b;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .highlight {
+      color: #ffd966;
+      font-weight: 700;
+    }
+
+    /* driver & truck section */
+    .showcase {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      justify-content: center;
+      margin: 2rem 0 1.5rem;
+    }
+
+    .truck-pill {
+      background: #2f2f1a;
+      border-radius: 100px;
+      padding: 0.6rem 1.6rem;
+      border: 2px solid #b8862d;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 0 #1f1b0b;
+      color: #f5eec2;
+      font-size: 0.95rem;
+    }
+
+    .truck-pill i {
+      font-style: normal;
+      font-size: 1.4rem;
+      filter: drop-shadow(0 0 6px #ffb347);
+    }
+
+    /* form section */
+    .contact-section {
+      background: #21270e;
+      border-radius: 36px;
+      padding: 2rem 2rem 1.8rem;
+      margin-top: 1.2rem;
+      border: 2px solid #b8862d;
+      box-shadow: 0 12px 0 #0f1206;
+    }
+
+    .contact-section h2 {
+      font-size: 2rem;
+      color: #f7d44a;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1rem;
+    }
+
+    .contact-section h2 span {
+      background: #b8862d;
+      color: #1a1e0f;
+      font-size: 1.3rem;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group {
+      flex: 1 1 200px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #d9cba4;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      background: #0e1105;
+      border: 2px solid #5f4e1e;
+      border-radius: 18px;
+      padding: 0.9rem 1.2rem;
+      font-size: 1rem;
+      color: #f0ead8;
+      outline: none;
+      transition: 0.15s;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #e9b13b;
+      box-shadow: 0 0 12px #e9b13b80;
+    }
+
+    .message-status {
+      margin-top: 0.8rem;
+      font-size: 0.95rem;
+      min-height: 1.6rem;
+      padding-left: 8px;
+      color: #ffd966;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.5rem;
+      margin-top: 1.3rem;
+    }
+
+    .btn-send {
+      background: #e9b13b;
+      border: none;
+      color: #1f1b0b;
+      font-weight: 800;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      padding: 0.9rem 2.5rem;
+      border-radius: 60px;
+      box-shadow: 0 6px 0 #916d1f, 0 8px 20px black;
+      cursor: pointer;
+      transition: all 0.05s linear;
+      letter-spacing: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-send:active {
+      box-shadow: 0 2px 0 #916d1f;
+      transform: translateY(4px);
+    }
+
+    .btn-send:hover {
+      background: #f7c95c;
+    }
+
+    .phone-note {
+      color: #cbb98b;
+      font-weight: 500;
+      font-size: 0.95rem;
+      border-left: 3px solid #b8862d;
+      padding-left: 12px;
+      line-height: 1.4;
+    }
+
+    .phone-note strong {
+      color: #f7d44a;
+      font-size: 1.15rem;
+      letter-spacing: 1px;
+    }
+
+    footer {
+      margin-top: 1.8rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #7d704b;
+      border-top: 2px solid #4d3e1b;
+      padding-top: 1.2rem;
+      letter-spacing: 1px;
+    }
+
+    /* monsters & mud */
+    .mud-splatter {
+      background: radial-gradient(circle, #b8862d 2px, transparent 2px);
+      background-size: 20px 20px;
+      opacity: 0.2;
+      height: 10px;
+      width: 100%;
+      margin: 8px 0;
+    }
+
+    @media (max-width: 650px) {
+      .mayhem-wrapper {
+        padding: 1.5rem 1rem;
+      }
+      .logo-area h1 {
+        font-size: 2.2rem;
+        letter-spacing: 2px;
+      }
+      .logo-area .subhead {
+        font-size: 0.85rem;
+        letter-spacing: 4px;
+      }
+      .ticket-badge span {
+        font-size: 1rem;
+        padding: 0.2rem 0.8rem;
+      }
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+      .contact-section {
+        padding: 1.5rem 1rem;
+      }
+      .btn-send {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="mayhem-wrapper">
+    <!-- HEADER -->
+    <div class="header">
+      <div class="logo-area">
+        <h1>MUDHOG<br>MAYHEM</h1>
+        <div class="subhead">MONSTER TRUCK RALLY</div>
+      </div>
+      <div class="ticket-badge">
+        <span>$18 ADULTS</span>
+        <span>$9 KIDS</span>
+        <small>3 WEEKENDS · SUMMER 2025</small>
+      </div>
+    </div>
+
+    <!-- INFO CARDS -->
+    <div class="info-grid">
+      <div class="card">
+        <h3>🏁 SCHEDULE</h3>
+        <ul>
+          <li><span class="highlight">June 13–15</span> · Gates 5pm</li>
+          <li><span class="highlight">July 11–13</span> · Gates 5pm</li>
+          <li><span class="highlight">August 8–10</span> · Gates 4pm</li>
+          <li>Show starts 7pm (Friday/Sat) · 5pm (Sun)</li>
+        </ul>
+        <p style="margin-top: 12px;"><strong>Tri-County Fairgrounds</strong><br>482 Muddy Creek Rd, Hazzard, TN</p>
+      </div>
+      <div class="card">
+        <h3>🚚 THE TRUCKS</h3>
+        <ul>
+          <li>12 national monster trucks</li>
+          <li>Car crushing · freestyle jumps</li>
+          <li>Mud drags & donut pit</li>
+          <li>Meet the drivers at <strong>Pit Party</strong> (5–6:30pm)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🎟️ TICKETS & PIT</h3>
+        <ul>
+          <li>Adults $18 · Kids (3-12) $9</li>
+          <li>Pit Party included with any ticket</li>
+          <li>Kids can meet drivers & get autographs</li>
+          <li>Cash & card at gate · no extra fees</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- TRUCK SHOWCASE -->
+    <div class="showcase">
+      <div class="truck-pill"><i>🐗</i> Mudhog</div>
+      <div class="truck-pill"><i>⚡</i> Thunder Crush</div>
+      <div class="truck-pill"><i>🔥</i> Blaze King</div>
+      <div class="truck-pill"><i>💀</i> Grave Digger (guest)</div>
+      <div class="truck-pill"><i>🌪️</i> Twisted Torque</div>
+      <div class="truck-pill"><i>🦅</i> Iron Eagle</div>
+    </div>
+
+    <!-- MESSAGE / CONTACT US -->
+    <div class="contact-section">
+      <h2><span>✉️</span> MESSAGE US</h2>
+      <p style="margin-bottom: 1.5rem; color: #d9cba4;">Questions about tickets, accessibility, or group rates? Drop us a line — we reply within 24h.</p>
+
+      <form id="contactForm" action="#" method="post">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" placeholder="e.g. Jesse Mud" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="jesse@example.com" required>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label for="msg">Message</label>
+          <textarea id="msg" name="message" rows="3" placeholder="I have a question about the pit party..." required></textarea>
+        </div>
+
+        <div class="button-group">
+          <button type="submit" class="btn-send" id="sendBtn">Send message ➤</button>
+          <div class="phone-note">
+            <strong>OR CALL US</strong><br>
+            (555) 478-6325 · Mon–Fri 10am–5pm
+          </div>
+        </div>
+        <div class="message-status" id="formStatus"></div>
+      </form>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="mud-splatter"></div>
+      🐗 MUDHOG MAYHEM · TRI-COUNTY FAIRGROUNDS · NO REFUNDS · RAIN OR SHINE 🐗
+      <div style="margin-top: 6px; opacity: 0.5;">© 2025 · ALL ENGINES ROARING</div>
+    </footer>
+  </div>
+
+  <script>
+    (function(){
+      const form = document.getElementById('contactForm');
+      const statusDiv = document.getElementById('formStatus');
+      const sendBtn = document.getElementById('sendBtn');
+
+      // prevent actual form submission and show friendly message
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // gather values (trim)
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const message = document.getElementById('msg').value.trim();
+
+        // basic validation (extra safety)
+        if (!name || !email || !message) {
+          statusDiv.textContent = '⚠️ Please fill in all fields before sending.';
+          statusDiv.style.color = '#ffb347';
+          return;
+        }
+
+        if (!email.includes('@') || !email.includes('.')) {
+          statusDiv.textContent = '📧 Please enter a valid email address.';
+          statusDiv.style.color = '#ffb347';
+          return;
+        }
+
+        // Display success message (simulate sending)
+        statusDiv.textContent = `✅ Thanks ${name}! Your message about “${message.length > 35 ? message.substring(0,35)+'…' : message}” has been sent. We’ll reply to ${email} soon.`;
+        statusDiv.style.color = '#b8e986';
+
+        // Optionally clear fields (but keep name for friendliness? we clear msg & keep name/email)
+        document.getElementById('msg').value = '';
+        // keep name/email as is – but we can clear message only
+        
+        // small extra: disable button briefly to simulate send
+        sendBtn.disabled = true;
+        sendBtn.textContent = 'Sent ✔';
+        sendBtn.style.background = '#8fa86b';
+        sendBtn.style.color = '#1a1e0f';
+
+        setTimeout(() => {
+          sendBtn.disabled = false;
+          sendBtn.textContent = 'Send message ➤';
+          sendBtn.style.background = '#e9b13b';
+          sendBtn.style.color = '#1f1b0b';
+        }, 2500);
+      });
+
+      // add a bit of showbiz: reset colour when user types
+      const inputs = ['name','email','msg'];
+      inputs.forEach(id => {
+        document.getElementById(id).addEventListener('input', function() {
+          if (statusDiv.textContent.includes('⚠️') || statusDiv.textContent.includes('📧')) {
+            statusDiv.textContent = '';
+          }
+        });
+      });
+    })();
+  </script>
+
+  <!-- small inline additional style for disabled btn -->
+  <style>
+    .btn-send:disabled {
+      opacity: 0.8;
+      cursor: not-allowed;
+      background: #9c8b5e;
+      box-shadow: 0 3px 0 #6b5c35;
+      transform: translateY(2px);
+    }
+    .btn-send:disabled:active {
+      transform: translateY(5px);
+    }
+  </style>
+</body>
+</html>

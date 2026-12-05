@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halloran's Travelling Fair — Since 1952</title>
+<style>
+  :root {
+    --red: #d40000;
+    --gold: #ffd700;
+    --black: #0a0a0a;
+    --cream: #fff8e1;
+    --darkred: #8b0000;
+    --ink: #1a1a1a;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Brush Script MT", "Segoe Script", "Comic Sans MS", cursive, sans-serif;
+    background: repeating-linear-gradient(
+      45deg,
+      #ffb300 0px,
+      #ffb300 20px,
+      #d40000 20px,
+      #d40000 40px,
+      #ffd700 40px,
+      #ffd700 60px
+    );
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  /* Marquee */
+  .marquee-wrap {
+    background: var(--black);
+    border-top: 6px solid var(--red);
+    border-bottom: 6px dashed var(--gold);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 0.6rem 0;
+  }
+  .marquee-track {
+    display: inline-block;
+    animation: scroll 18s linear infinite;
+    color: var(--gold);
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0 var(--red), 0 0 10px var(--red);
+  }
+  .marquee-track span { margin-right: 4rem; }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    text-align: center;
+    padding: 5rem 1.5rem 4rem;
+    background: radial-gradient(circle at 60% 40%, #ffd700 0%, #e60000 50%, #8b0000 100%);
+    border-bottom: 12px solid var(--black);
+    overflow: hidden;
+  }
+  .hero::before, .hero::after {
+    content: "";
+    position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+  }
+  .hero::before { top: -80px; left: -60px; }
+  .hero::after { bottom: -100px; right: -80px; }
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(3.5rem, 12vw, 8rem);
+    line-height: 0.85;
+    color: var(--cream);
+    text-shadow:
+      6px 6px 0 var(--black),
+      10px 10px 0 var(--red),
+      -3px -3px 0 var(--gold),
+      0 0 30px rgba(0,0,0,0.6);
+    letter-spacing: -0.06em;
+    transform: rotate(-2deg);
+    position: relative;
+    z-index: 1;
+  }
+  .hero .tagline {
+    margin-top: 1.5rem;
+    font-size: 1.6rem;
+    color: var(--black);
+    text-shadow: 2px 2px 0 var(--gold), 0 0 10px var(--cream);
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    transform: rotate(1deg);
+  }
+  .bulbs {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .bulb {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fffacd, var(--gold));
+    box-shadow: 0 0 12px var(--red), 0 0 24px var(--gold);
+    animation: flicker 1.6s infinite alternate;
+    border: 2px solid var(--black);
+  }
+  .bulb:nth-child(2) { animation-delay: 0.3s; }
+  .bulb:nth-child(3) { animation-delay: 0.6s; }
+  .bulb:nth-child(4) { animation-delay: 0.9s; }
+  .bulb:nth-child(5) { animation-delay: 1.2s; }
+  @keyframes flicker {
+    0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 12px var(--red), 0 0 24px var(--gold); }
+    40% { opacity: 0.7; transform: scale(0.9); box-shadow: 0 0 6px var(--red), 0 0 10px #fff; }
+  }
+
+  /* Sections layout */
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 2rem 1.2rem;
+  }
+
+  /* Gaudy card */
+  .gaudy-card {
+    position: relative;
+    background: var(--cream);
+    border: 7px double var(--darkred);
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    box-shadow: 10px 10px 0 rgba(0,0,0,0.85), inset 0 0 60px rgba(255,215,0,0.15);
+    padding: 2.5rem 2rem;
+    margin: 2.5rem 0;
+    overflow: hidden;
+  }
+  .gaudy-card::before {
+    content: "✦ HALLORAN'S ✦";
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    background: var(--red);
+    color: var(--gold);
+    padding: 0.3rem 1.2rem;
+    font-family: Impact, sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    border: 4px solid var(--black);
+    box-shadow: 3px 3px 0 var(--black);
+    white-space: nowrap;
+  }
+  .gaudy-card h2 {
+    margin-top: 1.5rem;
+    font-size: 2.2rem;
+    color: var(--red);
+    text-shadow: 3px 3px 0 var(--black), 1px 1px 0 var(--gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    position: relative;
+  }
+  .gaudy-card p, .gaudy-card ul {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 1.15rem;
+    color: var(--ink);
+  }
+  .gaudy-card ul {
+    list-style: none;
+    padding: 0;
+    text-align: center;
+  }
+  .gaudy-card ul li {
+    display: inline-block;
+    background: var(--gold);
+    border: 3px solid var(--black);
+    padding: 0.3rem 0.9rem;
+    margin: 0.3rem;
+    border-radius: 8px 20px;
+    font-weight: bold;
+    box-shadow: 3px 3px 0 var(--red);
+    transform: rotate(-1deg);
+  }
+  .gaudy-card ul li:nth-child(even) { transform: rotate(1deg); }
+
+  /* Price banner */
+  .price-banner {
+    background: var(--black);
+    color: var(--gold);
+    border-top: 8px solid var(--red);
+    border-bottom: 8px dashed var(--red);
+    text-align: center;
+    padding: 2rem;
+    margin: 2.5rem 0;
+    transform: rotate(-1deg);
+    box-shadow: 0 0 0 6px var(--gold), 0 0 30px rgba(255,0,0,0.3);
+  }
+  .price-banner h2 {
+    font-family: Impact, sans-serif;
+    font-size: 3rem;
+    margin: 0;
+    letter-spacing: 0.1em;
+    text-shadow: 3px 3px 0 var(--red);
+  }
+  .price-banner p {
+    margin: 0.5rem 0 0;
+    font-size: 1.2rem;
+    color: var(--cream);
+  }
+
+  /* Contact form */
+  form {
+    max-width: 600px;
+    margin: 2rem auto;
+  }
+  label {
+    display: block;
+    margin: 1.2rem 0 0.3rem;
+    font-weight: bold;
+    color: var(--darkred);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 1rem;
+  }
+  input, textarea {
+    width: 100%;
+    padding: 0.9rem;
+    border: 4px solid var(--black);
+    background: var(--cream);
+    font-family: inherit;
+    font-size: 1.1rem;
+    color: var(--ink);
+    border-radius: 10px 25px 10px 25px;
+    box-shadow: 4px 4px 0 var(--red);
+    outline: none;
+    transition: box-shadow 0.2s;
+  }
+  input:focus, textarea:focus {
+    box-shadow: 4px 4px 0 var(--gold), 0 0 0 3px var(--red);
+  }
+  button[type="submit"] {
+    margin-top: 1.2rem;
+    width: 100%;
+    background: linear-gradient(to bottom, var(--red), var(--darkred));
+    color: var(--gold);
+    border: 5px solid var(--black);
+    border-radius: 12px 30px;
+    padding: 1.1rem;
+    font-size: 1.3rem;
+    font-family: Impact, sans-serif;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 5px 5px 0 var(--black), 0 0 15px rgba(255,215,0,0.4);
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+  button[type="submit"]:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--black), 0 0 25px rgba(255,215,0,0.6);
+  }
+  button[type="submit"]:active {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 var(--black);
+  }
+  #formResponse {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 1.3rem;
+    font-weight: bold;
+    min-height: 2rem;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--black);
+    color: var(--gold);
+    text-align: center;
+    padding: 3rem 1rem;
+    border-top: 12px solid var(--red);
+    margin-top: 3rem;
+    position: relative;
+  }
+  footer h3 {
+    font-family: Impact, sans-serif;
+    font-size: 2rem;
+    margin: 0 0 0.5rem;
+    letter-spacing: 0.12em;
+    text-shadow: 2px 2px 0 var(--red);
+  }
+  footer p {
+    margin: 0.2rem 0;
+    color: var(--cream);
+    font-size: 1.05rem;
+  }
+  .foot-decor {
+    margin-top: 1.5rem;
+    font-size: 2.5rem;
+    filter: drop-shadow(0 0 4px var(--gold));
+  }
+
+  /* Small decorative paint splatters */
+  .splatter {
+    position: absolute;
+    width: 80px; height: 80px;
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 0;
+  }
+</style>
+</head>
+<body>
+
+  <div class="marquee-wrap" aria-label="Tour announcement">
+    <div class="marquee-track" aria-hidden="true">
+      <span>✦ NOW TOURING ✦ APRIL TO OCTOBER ✦ EVERY TOWN, EVERY WEEK ✦ 30 RIDES ✦ £1.50 A TOKEN ✦ HAND-PAINTED SIGNS ✦ CANDY FLOSS ✦ TOFFEE APPLES ✦</span>
+      <span>✦ NOW TOURING ✦ APRIL TO OCTOBER ✦ EVERY TOWN, EVERY WEEK ✦ 30 RIDES ✦ £1.50 A TOKEN ✦ HAND-PAINTED SIGNS ✦ CANDY FLOSS ✦ TOFFEE APPLES ✦</span>
+    </div>
+  </div>
+
+  <header class="hero">
+    <h1>HALLORAN'S<br>TRAVELLING FAIR</h1>
+    <p class="tagline">Since 1952 — Every Town, Every Week</p>
+    <div class="bulbs" aria-label="Decorative fairground lights">
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="gaudy-card" aria-label="About the fair">
+      <h2>The Greatest Show on Wheels</h2>
+      <p>Halloran's Travelling Fair has been rolling into town since 1952. We bring thirty rides, a bucket of noise, and every sign painted by hand. From dodgems that spark like fireworks to the spinning madness of the Waltzer and the screaming drop of our Helter-Skelter, there is something for families and teenagers alike.</p>
+      <p>We set up in a different town every single week from April through October. No corporate logos, no slick websites—just gaudy colours, loud music, candy floss on your fingers, and toffee apples sticky enough to steal your wallet.</p>
+    </section>
+
+    <section class="gaudy-card" aria-label="Rides">
+      <h2>30 Rides</h2>
+      <ul>
+        <li>Dodgems</li>
+        <li>Waltzer</li>
+        <li>Helter-Skelter</li>
+        <li>Thrill Rides</li>
+        <li>Family Classics</li>
+      </ul>
+      <p style="text-align:center; margin-top:1rem;">Every ride is tested, every light is hand-wired, and every ticket is for the thrill.</p>
+    </section>
+
+    <section class="price-banner" aria-label="Ticket prices">
+      <h2>£1.50 A TOKEN</h2>
+      <p>Grab your tokens at the booth — cash only, no fuss.</p>
+    </section>
+
+    <section class="gaudy-card" aria-label="Food and tour schedule">
+      <h2>Fare & Schedule</h2>
+      <p><strong>Candy floss</strong> in three colours. <strong>Toffee apples</strong> so shiny you can see your grin in them. We tour from <strong>April to October</strong>, pitching in a new town every week. Look for the striped tent and the hand-painted banners—if it looks like a corporate site, it isn't us.</p>
+      <p>Visitors are families with kids and teenagers chasing the lights. Come loud, come hungry, come ready.</p>
+    </section>
+
+    <section class="gaudy-card" aria-label="Contact form">
+      <h2>Send Us a Message</h2>
+      <p style="text-align:center;">Want to know where we'll be? Got a booking? Write it down—no robots, just paint.</p>
+      <form id="contactForm" novalidate>
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4" placeholder="When are you coming? What town?" required></textarea>
+
+        <button type="submit">SEND MESSAGE</button>
+      </form>
+      <div id="formResponse" role="status" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <h3>HALLORAN'S TRAVELLING FAIR</h3>
+    <p>Touring since 1952 • April to October • Every town, every week</p>
+    <p>30 rides • £1.50 a token • Hand-painted signs • Candy floss & toffee apples</p>
+    <div class="foot-decor" aria-hidden="true">✦ ✦ ✦</div>
+  </footer>
+
+<script>
+  (function() {
+    const form = document.getElementById('contactForm');
+    const resp = document.getElementById('formResponse');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById('name').value.trim();
+      const emailVal = document.getElementById('email').value.trim();
+      const msgVal = document.getElementById('message').value.trim();
+
+      if (!nameVal || !emailVal || !msgVal) {
+        resp.textContent = "Fill in every box, friend!";
+        resp.style.color = "#d40000";
+        resp.style.fontWeight = "bold";
+        return;
+      }
+
+      // Basic email check
+      if (!emailVal.includes('@') || !emailVal.includes('.')) {
+        resp.textContent = "That email looks crooked.";
+        resp.style.color = "#d40000";
+        return;
+      }
+
+      const btn = form.querySelector('button');
+      const original = btn.textContent;
+      btn.textContent = "SENDING...";
+      btn.disabled = true;
+
+      // Simulate sending
+      setTimeout(function() {
+        btn.textContent = "SENT!";
+        btn.style.background = "#000";
+        resp.textContent = "Thanks, " + nameVal + "! We'll see you at the fair.";
+        resp.style.color = "#0a0a0a";
+        form.reset();
+        setTimeout(function() {
+          btn.textContent = original;
+          btn.disabled = false;
+          btn.style.background = "";
+        }, 3000);
+      }, 900);
+    });
+  })();
+</script>
+
+</body>
+</html>

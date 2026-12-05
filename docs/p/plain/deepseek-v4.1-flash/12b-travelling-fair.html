@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Halloran's Travelling Fair · On the road since 1952</title>
+  <style>
+    /* ---------- RESET & VARIABLES ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --fair-red: #c73b2b;
+      --fair-gold: #f5b342;
+      --fair-cream: #fff8e7;
+      --fair-dark: #2e1e0f;
+      --fair-wood: #6b4f2c;
+      --fair-green: #3f6b3f;
+      --fair-soft: #fbe9d2;
+    }
+
+    body {
+      background-color: var(--fair-cream);
+      background-image: repeating-linear-gradient(45deg, rgba(245, 179, 66, 0.1) 0px, rgba(245, 179, 66, 0.1) 2px, transparent 2px, transparent 12px);
+      font-family: 'Georgia', 'Times New Roman', serif;
+      color: var(--fair-dark);
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ---------- TYPOGRAPHY & UTILS ---------- */
+    h1, h2, h3 {
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.05);
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      line-height: 1.1;
+      color: var(--fair-red);
+      font-family: 'Impact', 'Arial Black', 'Franklin Gothic Heavy', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      word-break: break-word;
+    }
+
+    h2 {
+      font-size: 2rem;
+      border-bottom: 4px double var(--fair-gold);
+      display: inline-block;
+      padding-bottom: 6px;
+      margin-bottom: 1.5rem;
+      color: var(--fair-wood);
+      font-family: 'Georgia', serif;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    h3 {
+      font-size: 1.4rem;
+      color: var(--fair-red);
+      margin-bottom: 0.75rem;
+      font-family: 'Georgia', serif;
+      font-style: italic;
+    }
+
+    p, li, label, input, textarea, button {
+      font-size: 1.1rem;
+      font-family: 'Georgia', 'Times New Roman', serif;
+    }
+
+    a {
+      color: var(--fair-red);
+      text-decoration: none;
+      font-weight: bold;
+      border-bottom: 2px dotted var(--fair-gold);
+    }
+
+    a:hover {
+      color: var(--fair-dark);
+      border-bottom-color: var(--fair-red);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ---------- HEADER (painted sign look) ---------- */
+    .fair-header {
+      background: var(--fair-red);
+      background-image: linear-gradient(145deg, #b32f1f 0%, #d44d3a 100%);
+      padding: 2rem 0 1.5rem;
+      border-bottom: 8px solid var(--fair-gold);
+      box-shadow: 0 8px 0 #8b2c1f;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fair-header::after {
+      content: "★ ★ ★";
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: var(--fair-gold);
+      font-size: 2rem;
+      letter-spacing: 18px;
+      opacity: 0.6;
+      transform: rotate(-2deg);
+    }
+
+    .header-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .title-block {
+      flex: 1 1 300px;
+    }
+
+    .title-block h1 {
+      color: var(--fair-cream);
+      text-shadow: 4px 4px 0 #6b2d1c, 0 0 0 #000;
+      font-size: 2.6rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .subhead {
+      font-size: 1.4rem;
+      color: var(--fair-gold);
+      font-family: 'Georgia', serif;
+      font-style: italic;
+      font-weight: bold;
+      text-shadow: 2px 2px 0 #3d1a10;
+      letter-spacing: 1px;
+      margin-top: -4px;
+    }
+
+    .on-road-badge {
+      background: var(--fair-gold);
+      color: var(--fair-dark);
+      font-weight: bold;
+      padding: 0.75rem 1.4rem;
+      border-radius: 40px;
+      font-size: 1.2rem;
+      border: 3px solid var(--fair-cream);
+      box-shadow: 4px 4px 0 #8b4513;
+      text-align: center;
+      line-height: 1.2;
+      transform: rotate(2deg);
+      flex-shrink: 0;
+    }
+
+    .on-road-badge span {
+      display: block;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--fair-red);
+    }
+
+    /* ---------- NAV ---------- */
+    nav {
+      background: var(--fair-dark);
+      padding: 0.8rem 0;
+      border-bottom: 4px solid var(--fair-gold);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.8rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--fair-cream);
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+      transition: 0.15s;
+      text-transform: uppercase;
+    }
+
+    .nav-links a:hover {
+      border-bottom-color: var(--fair-gold);
+      color: var(--fair-gold);
+      transform: translateY(-1px);
+    }
+
+    /* ---------- MAIN ---------- */
+    main {
+      flex: 1;
+      padding: 2.5rem 0;
+    }
+
+    section {
+      margin-bottom: 4rem;
+    }
+
+    /* ---------- HERO / WELCOME ---------- */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+      background: rgba(255, 248, 231, 0.7);
+      padding: 2rem 2rem;
+      border-radius: 60px 60px 30px 30px;
+      border: 4px solid var(--fair-gold);
+      box-shadow: 10px 10px 0 rgba(107, 79, 44, 0.15);
+      margin-bottom: 3rem;
+    }
+
+    .hero-text {
+      flex: 2 1 350px;
+    }
+
+    .hero-text p {
+      font-size: 1.3rem;
+      margin: 1.2rem 0;
+    }
+
+    .hero-illustration {
+      flex: 1 1 200px;
+      text-align: center;
+      font-size: 5rem;
+      line-height: 1.2;
+      filter: drop-shadow(6px 6px 0 rgba(199, 59, 43, 0.25));
+    }
+
+    .hero-illustration span {
+      display: inline-block;
+      transform: rotate(-3deg);
+    }
+
+    /* ---------- CANDY STRIPE / TOKEN PRICE ---------- */
+    .token-banner {
+      background: repeating-linear-gradient(45deg, var(--fair-red) 0px, var(--fair-red) 20px, var(--fair-gold) 20px, var(--fair-gold) 40px);
+      padding: 1rem;
+      border-radius: 50px;
+      margin: 2rem 0 1rem;
+      text-align: center;
+      box-shadow: 0 6px 0 #8b2c1f;
+    }
+
+    .token-banner p {
+      background-color: var(--fair-cream);
+      display: inline-block;
+      padding: 0.8rem 2.5rem;
+      border-radius: 40px;
+      font-weight: 900;
+      font-size: 1.8rem;
+      color: var(--fair-red);
+      border: 3px solid var(--fair-dark);
+      letter-spacing: 2px;
+      box-shadow: inset 0 -4px 0 rgba(0,0,0,0.05);
+    }
+
+    .token-banner small {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: normal;
+      color: var(--fair-dark);
+      margin-top: 6px;
+      letter-spacing: 0;
+    }
+
+    /* ---------- RIDE CARDS ---------- */
+    .ride-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .ride-card {
+      background: var(--fair-soft);
+      border-radius: 30px 30px 20px 20px;
+      padding: 1.8rem 1.5rem;
+      border: 3px solid var(--fair-wood);
+      box-shadow: 8px 8px 0 rgba(107, 79, 44, 0.2);
+      transition: transform 0.15s;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .ride-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 12px 12px 0 rgba(199, 59, 43, 0.25);
+    }
+
+    .ride-icon {
+      font-size: 3.8rem;
+      line-height: 1;
+      margin-bottom: 0.8rem;
+      filter: drop-shadow(2px 4px 0 rgba(0,0,0,0.1));
+    }
+
+    .ride-card h3 {
+      color: var(--fair-red);
+      font-size: 1.7rem;
+      margin-bottom: 0.25rem;
+      font-style: normal;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .ride-card p {
+      font-size: 1.05rem;
+      color: #3d2b1a;
+    }
+
+    .ride-card .extra {
+      margin-top: 0.5rem;
+      font-weight: bold;
+      color: var(--fair-green);
+      font-size: 1rem;
+    }
+
+    /* ---------- ABOUT & SIGNS ---------- */
+    .two-col {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+    }
+
+    .col {
+      flex: 1 1 300px;
+    }
+
+    .sign-list {
+      list-style: none;
+      margin-top: 1.2rem;
+    }
+
+    .sign-list li {
+      margin-bottom: 0.7rem;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .sign-list li::before {
+      content: "🖌️";
+      font-size: 1.4rem;
+      filter: drop-shadow(1px 1px 0 #c73b2b);
+    }
+
+    .highlight-box {
+      background: #faeedb;
+      border-left: 12px solid var(--fair-gold);
+      padding: 1.5rem 1.8rem;
+      border-radius: 0 40px 40px 0;
+      margin: 2rem 0;
+      font-style: italic;
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.05);
+    }
+
+    .highlight-box p {
+      font-size: 1.3rem;
+    }
+
+    /* ---------- MESSAGE / CONTACT FORM ---------- */
+    .message-section {
+      background: var(--fair-soft);
+      padding: 2.5rem 2rem;
+      border-radius: 60px 20px 60px 20px;
+      border: 4px dashed var(--fair-red);
+      margin: 3rem 0 2rem;
+      box-shadow: 0 12px 0 rgba(199, 59, 43, 0.15);
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      flex: 1 1 200px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      font-weight: bold;
+      margin-bottom: 0.4rem;
+      color: var(--fair-wood);
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      padding: 0.9rem 1rem;
+      border: 3px solid var(--fair-wood);
+      border-radius: 30px;
+      background: white;
+      font-size: 1.1rem;
+      transition: 0.15s;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--fair-red);
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(245, 179, 66, 0.5);
+    }
+
+    textarea {
+      min-height: 120px;
+      border-radius: 30px 30px 10px 10px;
+    }
+
+    .btn {
+      background: var(--fair-red);
+      color: white;
+      border: none;
+      padding: 1rem 2.5rem;
+      font-size: 1.4rem;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #7a271a;
+      transition: 0.1s;
+      letter-spacing: 1.5px;
+      border: 2px solid var(--fair-gold);
+      font-family: 'Impact', 'Arial Black', sans-serif;
+      text-transform: uppercase;
+    }
+
+    .btn:hover {
+      background: #a52e20;
+      transform: translateY(2px);
+      box-shadow: 0 4px 0 #7a271a;
+    }
+
+    .btn:active {
+      transform: translateY(6px);
+      box-shadow: 0 0 0 #7a271a;
+    }
+
+    .form-feedback {
+      margin-top: 1.2rem;
+      font-weight: bold;
+      color: var(--fair-green);
+      font-size: 1.2rem;
+      min-height: 2rem;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: var(--fair-dark);
+      color: var(--fair-cream);
+      padding: 2rem 0;
+      border-top: 8px solid var(--fair-gold);
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    footer small {
+      display: block;
+      margin-top: 0.8rem;
+      color: #b8a48b;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 700px) {
+      h1 {
+        font-size: 2rem;
+      }
+
+      .title-block h1 {
+        font-size: 2rem;
+      }
+
+      .subhead {
+        font-size: 1.1rem;
+      }
+
+      .fair-header {
+        padding: 1.5rem 0 1rem;
+      }
+
+      .on-road-badge {
+        font-size: 1rem;
+        padding: 0.6rem 1.2rem;
+      }
+
+      .on-road-badge span {
+        font-size: 1.6rem;
+      }
+
+      .token-banner p {
+        font-size: 1.3rem;
+        padding: 0.6rem 1.2rem;
+      }
+
+      .hero {
+        padding: 1.5rem;
+      }
+
+      .hero-text p {
+        font-size: 1.1rem;
+      }
+
+      .nav-links {
+        gap: 1.2rem;
+      }
+
+      .nav-links a {
+        font-size: 0.95rem;
+      }
+
+      .message-section {
+        padding: 1.8rem 1.2rem;
+      }
+
+      .btn {
+        font-size: 1.2rem;
+        padding: 0.8rem 1.5rem;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .nav-links {
+        gap: 0.8rem;
+      }
+      .nav-links a {
+        font-size: 0.85rem;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER (painted sign style) -->
+  <header class="fair-header">
+    <div class="container header-content">
+      <div class="title-block">
+        <h1>Halloran's<br>Travelling Fair</h1>
+        <div class="subhead">On the road since 1952</div>
+      </div>
+      <div class="on-road-badge">
+        April – October
+        <span>30 Rides</span>
+        different town every week
+      </div>
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <nav>
+    <div class="container">
+      <ul class="nav-links">
+        <li><a href="#rides">Rides</a></li>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#handpainted">Hand‑painted</a></li>
+        <li><a href="#message">Send a message</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <p>🎪 <strong>Roll up, roll up!</strong> Halloran's has been lighting up fairgrounds for over seventy years. From the thrill of the dodgems to the dizzy spin of the waltzer, we bring the buzz to a new town every single week.</p>
+        <p>🍬 <strong>Candy floss, toffee apples</strong> and all the classics. Families and teenagers — there's something for everyone at Halloran's.</p>
+        <p><strong>Tokens: £1.50 each.</strong> Rides take 1–3 tokens. Every sign on the fairground is painted by hand — no two are alike.</p>
+      </div>
+      <div class="hero-illustration">
+        <span>🎡🎠🎟️</span>
+      </div>
+    </section>
+
+    <!-- TOKEN PRICE BANNER -->
+    <div class="token-banner">
+      <p>£1.50 per token <small>Rides from just 1 token · family favourites all day long</small></p>
+    </div>
+
+    <!-- RIDES -->
+    <section id="rides">
+      <h2>30 Rides &amp; Attractions</h2>
+      <p style="font-size:1.2rem; margin-bottom:1.5rem;">From white-knuckle to gentle — here are just a few of our most-loved rides.</p>
+      <div class="ride-grid">
+        <div class="ride-card">
+          <div class="ride-icon">🚗💥</div>
+          <h3>Dodgems</h3>
+          <p>Bump, swerve and laugh. The classic family showdown — 2 tokens per car.</p>
+          <div class="extra">★ always busy after dark ★</div>
+        </div>
+        <div class="ride-card">
+          <div class="ride-icon">🌀</div>
+          <h3>Waltzer</h3>
+          <p>Spin, laugh and hold on tight. Our waltzer is a Halloran family heirloom.</p>
+          <div class="extra">2 tokens per person</div>
+        </div>
+        <div class="ride-card">
+          <div class="ride-icon">🏰</div>
+          <h3>Helter‑Skelter</h3>
+          <p>Grab a mat and race down the swirling slide. A favourite with the little ones.</p>
+          <div class="extra">1 token per go</div>
+        </div>
+        <div class="ride-card">
+          <div class="ride-icon">🎠</div>
+          <h3>Gallopers</h3>
+          <p>Beautiful hand-carved horses — a gentle ride for all ages.</p>
+          <div class="extra">1 token</div>
+        </div>
+        <div class="ride-card">
+          <div class="ride-icon">🍭</div>
+          <h3>Candy Floss &amp; Toffee Apples</h3>
+          <p>Freshly spun candy floss and crunchy toffee apples — made right in front of you.</p>
+          <div class="extra">from £1.50</div>
+        </div>
+        <div class="ride-card">
+          <div class="ride-icon">🎯🎪</div>
+          <h3>…and 25 more</h3>
+          <p>Hook-a-duck, coconut shy, the ghost train, dodgem bikes, and more surprises.</p>
+          <div class="extra">every week!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / STORY -->
+    <section id="about">
+      <h2>On the road since 1952</h2>
+      <div class="two-col">
+        <div class="col">
+          <p>Halloran's Travelling Fair started with just three rides and a horse-drawn cart. Now, three generations later, we're still a family-run fair — and we still travel the same way: a different town every week from April to October.</p>
+          <p>We're proud of our roots. You'll find us in market squares, showgrounds, and village greens. Come rain or shine, the lights go on at dusk.</p>
+        </div>
+        <div class="col">
+          <div class="highlight-box">
+            <p>“Every ride has a story. Every sign is painted by hand. We wouldn't have it any other way.”</p>
+            <p style="font-style:normal; font-weight:bold; margin-top:0.8rem;">— The Halloran family</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HAND-PAINTED SIGNS -->
+    <section id="handpainted">
+      <h2>Every sign painted by hand</h2>
+      <div class="two-col">
+        <div class="col">
+          <p>Step up close and you'll see the brush strokes. Our signwriter, old Mr. Halloran himself, has been painting every banner, price board and ride name since the 1970s.</p>
+          <ul class="sign-list">
+            <li>Ride name boards &amp; price lists</li>
+            <li>Token booth signs</li>
+            <li>Candy floss &amp; toffee apple menus</li>
+            <li>Waltzer &amp; dodgem artwork</li>
+            <li>“Welcome to the fair” banners</li>
+          </ul>
+        </div>
+        <div class="col">
+          <p style="font-size:1.2rem; background: #faeedb; padding: 1.2rem; border-radius: 20px;">🖌️ No vinyl. No neon. Just good old‑fashioned paint, a steady hand, and decades of experience.</p>
+          <p style="margin-top:1.2rem;">We think it adds a little magic — and people seem to agree.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MESSAGE / CONTACT -->
+    <section id="message" class="message-section">
+      <h2>Send us a message</h2>
+      <p style="font-size:1.2rem; margin-bottom:1.5rem;">Want to know where we'll be next? Have a question about a ride? Or just want to say hello? Drop us a line — we'll get back to you as soon as we can.</p>
+      <form id="contactForm" action="#" method="post">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" placeholder="e.g. Jamie Smith" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell us what's on your mind…" required></textarea>
+        </div>
+        <div style="margin-top:1.8rem;">
+          <button type="submit" class="btn">Send message</button>
+        </div>
+        <div id="formFeedback" class="form-feedback"></div>
+      </form>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>🎡 Halloran's Travelling Fair — on the road since 1952</p>
+      <p>📅 April to October · 📍 a different town every week · 🎟️ £1.50 a token</p>
+      <small>Every sign painted by hand · Family run · Candy floss &amp; toffee apples</small>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      const form = document.getElementById('contactForm');
+      const feedback = document.getElementById('formFeedback');
+
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+
+          // Get form values
+          const name = document.getElementById('name')?.value.trim() || '';
+          const email = document.getElementById('email')?.value.trim() || '';
+          const message = document.getElementById('message')?.value.trim() || '';
+
+          // Basic validation
+          if (!name || !email || !message) {
+            feedback.style.color = '#c73b2b';
+            feedback.textContent = 'Please fill in all fields before sending.';
+            return;
+          }
+
+          if (!email.includes('@') || !email.includes('.')) {
+            feedback.style.color = '#c73b2b';
+            feedback.textContent = 'Please enter a valid email address.';
+            return;
+          }
+
+          // Success (no actual network request — just a friendly message)
+          feedback.style.color = '#3f6b3f';
+          feedback.textContent = '✅ Thanks, ' + name + '! Your message is on its way. We\'ll reply as soon as we can.';
+
+          // Reset form
+          form.reset();
+
+          // Optional: clear feedback after a while
+          setTimeout(() => {
+            feedback.textContent = '';
+          }, 8000);
+        });
+      }
+
+      // Smooth scrolling for anchor links (no external requests)
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            e.preventDefault();
+            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

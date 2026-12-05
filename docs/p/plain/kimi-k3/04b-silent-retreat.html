@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Stillwater — A Silent Meditation Retreat</title>
+<meta name="description" content="Stillwater is a silent meditation retreat in the mountains. Five-day and ten-day stays, simple rooms, no phones.">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --paper:#f6f4ee;
+    --paper-2:#efeadf;
+    --card:#fbf9f3;
+    --ink:#26302b;
+    --soft:#5b665f;
+    --pine:#31463b;
+    --sage:#8fa091;
+    --water:#5e7482;
+    --line:#dcd6c6;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:5rem}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.wordmark,blockquote p{
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    font-weight:400;
+    line-height:1.15;
+    margin:0;
+  }
+  p{margin:0}
+  a{color:inherit}
+  ::selection{background:#cdd8cf}
+  :focus-visible{outline:2px solid var(--water); outline-offset:3px; border-radius:4px}
+
+  .wrap{width:min(72rem,calc(100% - 3rem)); margin-inline:auto}
+  .narrow{max-width:42rem}
+  .kicker{
+    font-size:.72rem; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--soft); margin-bottom:1rem;
+  }
+  .kicker::before{content:""; display:inline-block; width:2rem; height:1px;
+    background:var(--sage); vertical-align:middle; margin-right:.7rem; transform:translateY(-2px)}
+  h2{font-size:clamp(1.9rem,4vw,2.7rem); letter-spacing:-.01em; margin-bottom:1.2rem}
+  .lede{color:var(--soft); font-size:1.06rem}
+  .section{padding:clamp(4.5rem,10vw,8rem) 0}
+  .band{background:var(--paper-2)}
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:fixed; inset:0 0 auto 0; z-index:10;
+    background:rgba(246,244,238,.82);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease, background .3s ease;
+  }
+  .site-header.scrolled{border-bottom-color:var(--line); background:rgba(246,244,238,.94)}
+  .head-in{display:flex; align-items:center; justify-content:space-between; padding:.9rem 0}
+  .wordmark{font-size:1.3rem; letter-spacing:.02em; text-decoration:none}
+  .wordmark::after{content:"."; color:var(--water)}
+  nav a{
+    text-decoration:none; color:var(--soft); font-size:.92rem; margin-left:1.7rem;
+    transition:color .2s ease;
+  }
+  nav a:hover{color:var(--ink)}
+  .nav-cta{
+    border:1px solid var(--ink); color:var(--ink)!important; border-radius:999px;
+    padding:.42rem 1.05rem; transition:background .2s ease,color .2s ease;
+  }
+  .nav-cta:hover{background:var(--ink); color:var(--paper)!important}
+  @media (max-width:640px){ nav a:not(.nav-cta){display:none} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; min-height:100svh; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(180deg,#e9ece7 0%, var(--paper) 60%);
+  }
+  .hero-art{position:absolute; inset:0; width:100%; height:100%; z-index:0}
+  .hero::after{
+    content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+    background:radial-gradient(ellipse 62% 46% at 50% 38%, rgba(246,244,238,.88), rgba(246,244,238,0) 72%);
+  }
+  .hero-content{position:relative; z-index:2; text-align:center; padding:0 1.5rem; transform:translateY(-4vh)}
+  .hero .kicker::after{content:""; display:inline-block; width:2rem; height:1px;
+    background:var(--sage); vertical-align:middle; margin-left:.7rem; transform:translateY(-2px)}
+  .hero h1{font-size:clamp(3.2rem,9vw,6rem); letter-spacing:.01em}
+  .hero .sub{
+    max-width:34rem; margin:1.4rem auto 2.4rem; color:var(--soft); font-size:1.08rem;
+  }
+  .btn-row{display:flex; gap:.9rem; justify-content:center; flex-wrap:wrap}
+  .btn{
+    display:inline-block; padding:.85rem 1.7rem; border:1px solid var(--ink);
+    border-radius:999px; text-decoration:none; font-size:.95rem; letter-spacing:.02em;
+    color:var(--ink); background:transparent; cursor:pointer;
+    transition:background .25s ease,color .25s ease;
+  }
+  .btn:hover{background:var(--ink); color:var(--paper)}
+  .btn.primary{background:var(--ink); color:var(--paper)}
+  .btn.primary:hover{background:var(--pine)}
+  .mist{animation:drift 26s ease-in-out infinite alternate}
+  .mist-2{animation:drift 34s ease-in-out infinite alternate-reverse}
+  @keyframes drift{from{transform:translateX(-34px)}to{transform:translateX(34px)}}
+
+  /* ---------- retreat ---------- */
+  .trio{display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; margin-top:3.5rem}
+  .trio > div{border-top:1px solid var(--line); padding-top:1.1rem}
+  .trio h3{font-size:1.2rem; margin-bottom:.5rem}
+  .trio p{color:var(--soft); font-size:.95rem}
+  @media (max-width:700px){.trio{grid-template-columns:1fr; gap:1.6rem}}
+  .retreat-p + .retreat-p{margin-top:1.1rem}
+
+  /* ---------- stays ---------- */
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr)); gap:1.25rem; margin-top:2.8rem}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:2rem 1.9rem; display:flex; flex-direction:column;
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .card:hover{transform:translateY(-3px); box-shadow:0 18px 40px -22px rgba(38,48,43,.35)}
+  .card-kicker{font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--water); margin-bottom:.6rem}
+  .card h3{font-size:1.55rem; margin-bottom:.9rem}
+  .card p{color:var(--soft); font-size:.97rem}
+  .includes{list-style:none; margin:1.4rem 0 0; padding:0}
+  .includes li{color:var(--soft); font-size:.93rem; padding:.35rem 0}
+  .includes li::before{content:"—"; margin-right:.55rem; color:var(--sage)}
+  .rate{margin-top:auto; padding-top:1.2rem; font-size:.85rem; color:var(--soft); font-style:italic}
+  .text-link{
+    align-self:flex-start; margin-top:.6rem; color:var(--pine); text-decoration:none;
+    border-bottom:1px solid var(--sage); padding-bottom:1px; font-size:.95rem;
+    transition:border-color .2s ease;
+  }
+  .text-link:hover{border-bottom-color:var(--pine)}
+
+  /* ---------- a day ---------- */
+  .schedule{max-width:44rem; margin-top:2.6rem; border-top:1px solid var(--line)}
+  .slot{display:grid; grid-template-columns:4.6rem 1fr; gap:1.4rem; padding:.85rem 0; border-bottom:1px solid var(--line)}
+  .slot time{color:var(--water); font-variant-numeric:tabular-nums; font-size:.95rem; padding-top:.1rem}
+  .slot span{color:var(--ink)}
+
+  /* ---------- silence / quote ---------- */
+  .quote{max-width:38rem; margin:4rem 0 0; padding-left:1.4rem; border-left:2px solid var(--sage)}
+  .quote p{font-size:1.3rem; font-style:italic; color:var(--pine)}
+  .quote cite{display:block; margin-top:1rem; font-style:normal; font-size:.78rem;
+    letter-spacing:.16em; text-transform:uppercase; color:var(--soft)}
+  .bring{
+    margin-top:2.6rem; font-family:"Iowan Old Style",Palatino,Georgia,serif;
+    font-size:1.15rem; font-style:italic; color:var(--pine);
+  }
+
+  /* ---------- inquire ---------- */
+  .inquire-head{text-align:center; max-width:38rem; margin:0 auto 2.8rem}
+  .inquire-head .kicker::before{display:none}
+  .panel{
+    max-width:40rem; margin:0 auto; background:var(--card);
+    border:1px solid var(--line); border-radius:18px; padding:clamp(1.6rem,4vw,2.6rem);
+  }
+  .field{margin-bottom:1.1rem}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:1.1rem}
+  @media (max-width:560px){.field-row{grid-template-columns:1fr; gap:0}}
+  label{display:block; font-size:.82rem; letter-spacing:.05em; color:var(--soft); margin-bottom:.4rem}
+  .opt{text-transform:none; letter-spacing:0; color:#9aa39c}
+  input,select,textarea{
+    width:100%; font:inherit; color:var(--ink); background:#fff;
+    border:1px solid var(--line); border-radius:10px; padding:.8rem 1rem;
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  textarea{resize:vertical; min-height:7rem}
+  input:focus,select:focus,textarea:focus{
+    outline:none; border-color:var(--sage); box-shadow:0 0 0 3px rgba(143,160,145,.25);
+  }
+  select{
+    appearance:none; -webkit-appearance:none; padding-right:2.6rem; cursor:pointer;
+    background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235b665f' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 1rem center;
+  }
+  .form-hint{margin-top:1rem; font-size:.83rem; color:var(--soft)}
+  .form-note{
+    margin-top:1.1rem; padding:1rem 1.2rem; border:1px solid #b9c8b6; border-radius:10px;
+    background:#e9efe5; font-size:.93rem;
+  }
+  .form-note a{color:var(--pine)}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line); padding:3.5rem 0 3rem; text-align:center}
+  .foot-mark{font-family:"Iowan Old Style",Palatino,Georgia,serif; font-size:1.4rem; margin-bottom:.7rem}
+  footer p{color:var(--soft); font-size:.92rem}
+  footer a{color:var(--pine); text-decoration:none; border-bottom:1px solid var(--sage)}
+  .foot-small{margin-top:1.4rem; font-size:.8rem!important; color:#9aa39c!important}
+
+  /* ---------- reveal ---------- */
+  .js .reveal{opacity:0; transform:translateY(16px); transition:opacity .9s ease, transform .9s ease}
+  .js .reveal.in{opacity:1; transform:none}
+  .js .d1{transition-delay:.08s}
+  .js .d2{transition-delay:.16s}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .mist,.mist-2{animation:none}
+    .js .reveal{opacity:1; transform:none; transition:none}
+    .card,.btn,nav a,.nav-cta{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap head-in">
+    <a class="wordmark" href="#top">Stillwater</a>
+    <nav aria-label="Site">
+      <a href="#retreat">The retreat</a>
+      <a href="#stays">Stays</a>
+      <a href="#day">A day</a>
+      <a href="#rooms">Rooms</a>
+      <a class="nav-cta" href="#inquire">Inquire</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <svg class="hero-art" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="1080" cy="130" r="55" fill="#ece7d8" opacity=".9"/>
+      <g stroke="#5b665f" fill="none" stroke-width="1.5" opacity=".55">
+        <path d="M690 190 q7 -9 14 0 q7 -9 14 0"/>
+        <path d="M760 160 q6 -8 12 0 q6 -8 12 0"/>
+      </g>
+      <path d="M0 330 L180 210 L360 320 L560 180 L760 330 L980 220 L1180 340 L1440 240 L1440 620 L0 620 Z" fill="#aebdae" opacity=".7"/>
+      <path d="M0 410 L220 280 L470 430 L720 260 L1000 440 L1240 320 L1440 430 L1440 620 L0 620 Z" fill="#7d8f7a" opacity=".85"/>
+      <path d="M0 480 L300 370 L620 500 L920 350 L1200 500 L1440 410 L1440 620 L0 620 Z" fill="#35483c"/>
+      <g fill="#2b3b31">
+        <path d="M108 436 L120 404 L132 436 Z"/>
+        <path d="M199 403 L210 374 L221 403 Z"/>
+        <path d="M438 431 L450 399 L462 431 Z"/>
+        <path d="M768 420 L780 390 L792 420 Z"/>
+        <path d="M1038 420 L1050 388 L1062 420 Z"/>
+      </g>
+      <rect x="0" y="520" width="1440" height="100" fill="#5e7482"/>
+      <g stroke="#f6f4ee" stroke-width="2" stroke-linecap="round" opacity=".28">
+        <line x1="260" y1="548" x2="470" y2="548"/>
+        <line x1="620" y1="566" x2="900" y2="566"/>
+        <line x1="120" y1="590" x2="330" y2="590"/>
+        <line x1="1000" y1="544" x2="1160" y2="544"/>
+        <line x1="1040" y1="562" x2="1120" y2="562"/>
+        <line x1="1020" y1="584" x2="1140" y2="584"/>
+        <line x1="760" y1="596" x2="940" y2="596"/>
+      </g>
+      <ellipse class="mist" cx="380" cy="455" rx="340" ry="22" fill="#f6f4ee" opacity=".30"/>
+      <ellipse class="mist-2" cx="1080" cy="492" rx="300" ry="18" fill="#f6f4ee" opacity=".26"/>
+    </svg>
+    <div class="hero-content">
+      <p class="kicker">A silent meditation retreat in the mountains</p>
+      <h1>Stillwater</h1>
+      <p class="sub">Five days or ten. A simple room, three plain meals, a lake that does not move. Nothing to check, nothing to answer, no one to be.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="#inquire">Inquire about a stay</a>
+        <a class="btn" href="#stays">See the stays</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE RETREAT -->
+  <section class="section" id="retreat">
+    <div class="wrap narrow">
+      <p class="kicker reveal">The retreat</p>
+      <h2 class="reveal">The noise stops here.</h2>
+      <p class="lede retreat-p reveal">Stillwater is a small retreat house at the end of a long mountain road, beside a lake that keeps its own counsel. There is no wifi, no signal worth mentioning, and nothing for sale.</p>
+      <p class="lede retreat-p reveal d1">Most of our guests arrive with their shoulders somewhere near their ears — surgeons, founders, teachers, new parents, the quietly exhausted. You don't need any experience with meditation. You need only be willing to stop.</p>
+    </div>
+    <div class="wrap">
+      <div class="trio">
+        <div class="reveal"><h3>Silence</h3><p>Kept in all shared spaces, from the first bell of the morning to the last bell at night.</p></div>
+        <div class="reveal d1"><h3>Simplicity</h3><p>A bed, a desk, a window. Three plain meals a day, eaten slowly.</p></div>
+        <div class="reveal d2"><h3>Mountains</h3><p>Pine paths, cold clear water, and weather that minds its own business.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAYS -->
+  <section class="section band" id="stays">
+    <div class="wrap">
+      <div class="narrow">
+        <p class="kicker reveal">Stays</p>
+        <h2 class="reveal">Five days, or ten.</h2>
+        <p class="lede reveal">Every stay follows the same daily rhythm of sitting and walking meditation. The only difference is how long you give it.</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <p class="card-kicker">Five days</p>
+          <h3>The Arrival</h3>
+          <p>Five days is long enough for the static to drain out and the mind to start telling the truth. Most first-time guests begin here.</p>
+          <ul class="includes">
+            <li>A private room</li>
+            <li>All meals, eaten in silence</li>
+            <li>The full daily rhythm of sitting and walking</li>
+            <li>One private conversation a day with a teacher</li>
+          </ul>
+          <p class="rate">Rates &amp; dates on inquiry.</p>
+          <a class="text-link" href="#inquire" data-stay="five">Inquire about five days →</a>
+        </article>
+        <article class="card reveal d1">
+          <p class="card-kicker">Ten days</p>
+          <h3>The Settling</h3>
+          <p>Ten days takes you past rest and into something older and quieter. For returning guests — or first-timers who already know they need it.</p>
+          <ul class="includes">
+            <li>A private room</li>
+            <li>All meals, eaten in silence</li>
+            <li>The full daily rhythm of sitting and walking</li>
+            <li>One private conversation a day with a teacher</li>
+          </ul>
+          <p class="rate">Rates &amp; dates on inquiry.</p>
+          <a class="text-link" href="#inquire" data-stay="ten">Inquire about ten days →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- A DAY -->
+  <section class="section" id="day">
+    <div class="wrap narrow">
+      <p class="kicker reveal">A day at Stillwater</p>
+      <h2 class="reveal">The same, on purpose.</h2>
+      <p class="lede reveal">The schedule never changes. After a day or two you stop noticing it — and start noticing everything else.</p>
+      <div class="schedule reveal">
+        <div class="slot"><time datetime="05:30">5:30</time><span>The wake-up bell</span></div>
+        <div class="slot"><time datetime="06:00">6:00</time><span>Sitting meditation</span></div>
+        <div class="slot"><time datetime="07:00">7:00</time><span>Breakfast, in silence</span></div>
+        <div class="slot"><time datetime="09:00">9:00</time><span>Walking meditation by the lake</span></div>
+        <div class="slot"><time datetime="10:30">10:30</time><span>Sitting meditation</span></div>
+        <div class="slot"><time datetime="12:00">12:00</time><span>Lunch</span></div>
+        <div class="slot"><time datetime="13:30">1:30</time><span>Rest, or work practice in the garden</span></div>
+        <div class="slot"><time datetime="15:30">3:30</time><span>Tea</span></div>
+        <div class="slot"><time datetime="16:00">4:00</time><span>Sitting meditation</span></div>
+        <div class="slot"><time datetime="18:00">6:00</time><span>A light supper</span></div>
+        <div class="slot"><time datetime="19:30">7:30</time><span>Evening sit, and a few words from a teacher</span></div>
+        <div class="slot"><time datetime="21:30">9:30</time><span>The house goes quiet</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROOMS -->
+  <section class="section band" id="rooms">
+    <div class="wrap narrow">
+      <p class="kicker reveal">Rooms</p>
+      <h2 class="reveal">A bed, a desk, a window.</h2>
+      <p class="lede retreat-p reveal">Rooms are small and plainly furnished — a single bed with wool blankets, a writing desk, a window facing the lake or the pines. Bathrooms are shared and spotless. The house is warm in winter; in summer, cool air comes off the water.</p>
+      <p class="lede retreat-p reveal d1">There is nowhere to charge a phone. There are no phones.</p>
+    </div>
+  </section>
+
+  <!-- SILENCE -->
+  <section class="section" id="silence">
+    <div class="wrap narrow">
+      <p class="kicker reveal">No phones, no small talk</p>
+      <h2 class="reveal">What silence means here.</h2>
+      <p class="lede retreat-p reveal">When you arrive, your phone is sealed in an envelope and kept in the office. It comes back to you the morning you leave. If your family needs you in a true emergency, they can reach the house by landline.</p>
+      <p class="lede retreat-p reveal d1">From first bell to last, we keep silence in shared spaces. The only voices you'll hear are the teachers' — a short talk each evening, and a private conversation each day. Most guests say it takes about two days to stop missing the noise. Then they stop believing they ever lived with it.</p>
+      <p class="bring reveal d2">Bring warm layers and sturdy shoes. Leave the laptop, the work, and the news.</p>
+      <blockquote class="quote reveal">
+        <p>“I arrived with forty thousand unread emails. Ten days later, none of them mattered. I can't explain it better than that.”</p>
+        <cite>— A recent guest</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- INQUIRE -->
+  <section class="section band" id="inquire">
+    <div class="wrap">
+      <div class="inquire-head">
+        <p class="kicker reveal">Inquire</p>
+        <h2 class="reveal">Ask about a stay.</h2>
+        <p class="lede reveal">Tell us a little about yourself and when you hope to come. A real person reads every note and replies within two or three days.</p>
+      </div>
+      <div class="panel reveal">
+        <!-- Replace the email address in the script below with your own. -->
+        <form id="inquiry-form">
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-stay">Which stay?</label>
+              <select id="f-stay" name="stay" required>
+                <option value="" disabled selected>Choose…</option>
+                <option value="five">Five days</option>
+                <option value="ten">Ten days</option>
+                <option value="unsure">Not sure yet</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-when">When do you hope to come? <span class="opt">(optional)</span></label>
+              <input id="f-when" name="when" type="text" placeholder="e.g. late October">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-msg">Anything you'd like us to know? <span class="opt">(optional)</span></label>
+            <textarea id="f-msg" name="message" rows="5" placeholder="What brings you here, questions, dietary needs…"></textarea>
+          </div>
+          <button class="btn primary" type="submit">Send inquiry</button>
+          <p class="form-hint">This opens your email program with the message already written out. This site stores nothing.</p>
+          <p class="form-note" id="form-note" role="status" hidden>
+            Thank you. Your email program should have opened with your message ready to send.
+            If it didn't, you can reach us directly at
+            <a href="mailto:hello@stillwaterretreat.com">hello@stillwaterretreat.com</a>.
+            We reply within two or three days.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-mark">Stillwater</p>
+    <p>A silent meditation retreat in the mountains · <a href="mailto:hello@stillwaterretreat.com">hello@stillwaterretreat.com</a></p>
+    <p class="foot-small">© <span id="year">2025</span> Stillwater. Nothing else to click — that's on purpose.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Header border once you leave the hero */
+  var header = document.querySelector(".site-header");
+  function onScroll(){ header.classList.toggle("scrolled", window.scrollY > 24); }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* Gentle reveal on scroll */
+  var els = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    for (var i = 0; i < els.length; i++) els[i].classList.add("in");
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, {threshold:0.08, rootMargin:"0px 0px -8% 0px"});
+    for (var j = 0; j < els.length; j++) io.observe(els[j]);
+  }
+
+  /* Card links pre-select the stay length in the form */
+  var staySelect = document.getElementById("f-stay");
+  document.querySelectorAll("[data-stay]").forEach(function(a){
+    a.addEventListener("click", function(){ staySelect.value = a.getAttribute("data-stay"); });
+  });
+
+  /* Inquiry form → opens the guest's email program with the message written out */
+  var TO = "hello@stillwaterretreat.com"; /* ← replace with the retreat's real address */
+  var form = document.getElementById("inquiry-form");
+  var note = document.getElementById("form-note");
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    if (!form.checkValidity()){ form.reportValidity(); return; }
+    var name  = document.getElementById("f-name").value.trim();
+    var email = document.getElementById("f-email").value.trim();
+    var when  = document.getElementById("f-when").value.trim();
+    var msg   = document.getElementById("f-msg").value.trim();
+    var stayLabel = staySelect.options[staySelect.selectedIndex].text;
+    var body = [
+      "Name: " + name,
+      "Email: " + email,
+      "Stay: " + stayLabel,
+      "Timing: " + (when || "—"),
+      "",
+      msg || "(no message)"
+    ].join("\n");
+    window.location.href = "mailto:" + TO +
+      "?subject=" + encodeURIComponent("Stay inquiry — " + name) +
+      "&body=" + encodeURIComponent(body);
+    note.hidden = false;
+    note.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"nearest"});
+  });
+
+  /* Footer year */
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+
+</body>
+</html>

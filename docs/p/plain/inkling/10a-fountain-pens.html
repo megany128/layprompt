@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wren & Aldous — Hand-Turned Ebonite Fountain Pens</title>
+<style>
+  :root{
+    --ink:#0b0b0d;
+    --paper:#f4f1ea;
+    --gold:#c8a86c;
+    --gold-deep:#a6834f;
+    --charcoal:#141416;
+    --stone:#9a9589;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:"Cormorant Garamond","EB Garamond","Garamond","Georgia","Times New Roman",serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:rgba(200,168,108,0.25);color:var(--paper);}
+  
+  /* Subtle grain overlay */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:9999;
+    opacity:0.035;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size:256px 256px;
+  }
+
+  /* Header */
+  header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(11,11,13,0.85);
+    backdrop-filter:blur(14px) saturate(120%);
+    border-bottom:1px solid rgba(200,168,108,0.12);
+  }
+  .nav-inner{
+    max-width:1100px;
+    margin:0 auto;
+    padding:1.1rem 2rem;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    font-size:1.3rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    text-decoration:none;
+    font-weight:600;
+  }
+  nav a{
+    color:var(--stone);
+    text-decoration:none;
+    font-size:0.85rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    margin-left:2.2rem;
+    transition:color 0.3s;
+  }
+  nav a:hover{color:var(--paper);}
+
+  /* Hero */
+  .hero{
+    position:relative;
+    min-height:92vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .hero-inner{
+    max-width:1100px;
+    padding:8rem 2rem;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:4rem;
+    align-items:center;
+  }
+  .hero-text h1{
+    font-size:clamp(3.2rem,6vw,6.2rem);
+    line-height:0.92;
+    letter-spacing:-0.03em;
+    font-weight:300;
+    color:var(--paper);
+  }
+  .hero-text h1 em{
+    color:var(--gold);
+    font-style:italic;
+  }
+  .hero-text .sub{
+    margin-top:1.8rem;
+    font-size:1.15rem;
+    color:var(--stone);
+    max-width:36ch;
+  }
+  .hero-text .meta{
+    margin-top:3rem;
+    display:flex;
+    gap:3rem;
+    font-size:0.8rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold-deep);
+  }
+  .hero-text .meta span{display:block;}
+  .hero-text .meta strong{color:var(--gold);font-weight:600;font-size:1.05rem;letter-spacing:0.06em;}
+
+  /* Pen illustration */
+  .pen-figure{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .pen-figure svg{
+    width:100%;
+    max-width:520px;
+    filter:drop-shadow(0 30px 60px rgba(200,168,108,0.18));
+  }
+
+  /* Sections */
+  section{
+    max-width:1100px;
+    margin:0 auto;
+    padding:8rem 2rem;
+    border-top:1px solid rgba(200,168,108,0.1);
+  }
+  section h2{
+    font-size:clamp(2rem,4vw,3.2rem);
+    font-weight:300;
+    letter-spacing:-0.02em;
+    line-height:1.1;
+    margin-bottom:1.2rem;
+  }
+  section h2 span{color:var(--gold);font-style:italic;}
+  .section-sub{
+    color:var(--stone);
+    font-size:1.05rem;
+    max-width:60ch;
+    margin-bottom:4rem;
+  }
+
+  /* Grid cards */
+  .grid-3{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:2rem;
+  }
+  .card{
+    background:rgba(255,255,255,0.02);
+    border:1px solid rgba(200,168,108,0.08);
+    padding:2.5rem 2rem;
+    transition:transform 0.3s, border-color 0.3s;
+  }
+  .card:hover{transform:translateY(-4px);border-color:rgba(200,168,108,0.25);}
+  .card h3{
+    font-size:1.1rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:1rem;
+    font-weight:600;
+  }
+  .card p{color:var(--stone);font-size:0.95rem;line-height:1.65;}
+
+  /* The Pen / Price */
+  .price-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:4rem;
+    align-items:start;
+  }
+  .price-text p{color:var(--stone);font-size:1.05rem;margin:0.6rem 0;}
+  .price-block{
+    background:rgba(255,255,255,0.02);
+    border:1px solid rgba(200,168,108,0.1);
+    padding:2.5rem;
+  }
+  .price-block h3{
+    font-size:2.4rem;
+    font-weight:300;
+    color:var(--paper);
+    letter-spacing:-0.03em;
+    line-height:1;
+    margin-bottom:0.3rem;
+  }
+  .price-block .range{color:var(--gold);font-size:0.95rem;letter-spacing:0.1em;}
+  .price-block .note{color:var(--stone);font-size:0.9rem;margin-top:1rem;}
+
+  /* Nib section */
+  .nib-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:4rem;
+    align-items:center;
+  }
+  .nib-text h2{margin-bottom:1.5rem;}
+  .nib-text p{color:var(--stone);font-size:1.05rem;margin-bottom:1.2rem;}
+  .nib-figure{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .nib-figure svg{width:100%;max-width:420px;filter:drop-shadow(0 20px 40px rgba(0,0,0,0.6));}
+
+  /* Waiting list form */
+  .wait-area{
+    background:rgba(255,255,255,0.015);
+    border:1px solid rgba(200,168,108,0.12);
+    padding:4rem;
+    max-width:720px;
+    margin:0 auto;
+  }
+  .wait-area h2{text-align:center;margin-bottom:0.6rem;}
+  .wait-area .sub{color:var(--stone);text-align:center;margin-bottom:2.5rem;}
+  form{
+    display:grid;
+    gap:1.2rem;
+  }
+  .form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1.2rem;
+  }
+  label{
+    display:block;
+    font-size:0.75rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold-deep);
+    margin-bottom:0.35rem;
+  }
+  input, select, textarea{
+    width:100%;
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(200,168,108,0.18);
+    color:var(--paper);
+    padding:0.9rem 1rem;
+    font-family:inherit;
+    font-size:0.95rem;
+    border-radius:0;
+    outline:none;
+    transition:border-color 0.2s;
+  }
+  input:focus, select:focus, textarea:focus{border-color:var(--gold);}
+  textarea{min-height:120px;resize:vertical;}
+  button{
+    justify-self:start;
+    background:var(--gold);
+    color:var(--ink);
+    border:none;
+    padding:1rem 2.4rem;
+    font-family:inherit;
+    font-size:0.85rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    font-weight:700;
+    cursor:pointer;
+    transition:background 0.3s, color 0.3s;
+  }
+  button:hover{background:var(--paper);}
+
+  .confirmation{
+    display:none;
+    margin-top:1.5rem;
+    padding:1.2rem 1.4rem;
+    border:1px solid rgba(200,168,108,0.25);
+    background:rgba(200,168,108,0.05);
+    color:var(--gold);
+    font-size:0.95rem;
+  }
+
+  /* Footer */
+  footer{
+    max-width:1100px;
+    margin:0 auto;
+    padding:4rem 2rem 3rem;
+    border-top:1px solid rgba(200,168,108,0.1);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:var(--stone);
+    font-size:0.8rem;
+    letter-spacing:0.08em;
+  }
+
+  @media (max-width:960px){
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-text .meta{gap:1.5rem;}
+    .grid-3{grid-template-columns:1fr;}
+    .price-row{grid-template-columns:1fr;gap:2rem;}
+    .nib-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    nav a{margin-left:1rem;}
+    .nav-inner{padding:1rem;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a href="#" class="logo">Wren & Aldous</a>
+    <nav>
+      <a href="#craft">Craft</a>
+      <a href="#pens">Pens</a>
+      <a href="#nib">The Nib</a>
+      <a href="#waiting">Waiting List</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1>Hand-turned ebonite.<br><em>Grind to your hand.</em></h1>
+        <p class="sub">Numbered fountain pens made on a lathe in very small numbers. Each nib is shaped to the buyer’s handwriting. A fourteen-week wait separates the order from the first ink line.</p>
+        <div class="meta">
+          <div><strong>300</strong> <span>Per Year</span></div>
+          <div><strong>£480</strong> <span>To £2,200</span></div>
+          <div><strong>14</strong> <span>Weeks</span></div>
+        </div>
+      </div>
+      <figure class="pen-figure" aria-label="Illustration of a fountain pen">
+        <svg viewBox="0 0 400 640" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#1a1814"/>
+              <stop offset="40%" stop-color="#0b0b0d"/>
+              <stop offset="60%" stop-color="#111113"/>
+              <stop offset="100%" stop-color="#0b0b0d"/>
+            </linearGradient>
+            <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e6c88a"/>
+              <stop offset="50%" stop-color="#c8a86c"/>
+              <stop offset="100%" stop-color="#8a6f3e"/>
+            </linearGradient>
+            <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="25" stdDeviation="18" flood-color="#000000" flood-opacity="0.7"/>
+            </filter>
+          </defs>
+          <!-- Cap -->
+          <rect x="170" y="60" width="60" height="200" rx="4" fill="url(#bodyGrad)" stroke="#2a2520" stroke-width="1"/>
+          <line x1="170" y1="140" x2="230" y2="140" stroke="#c8a86c" stroke-width="0.8" opacity="0.7"/>
+          <line x1="170" y1="180" x2="230" y2="180" stroke="#c8a86c" stroke-width="0.5" opacity="0.5"/>
+          <!-- Cap clip -->
+          <path d="M230 100 Q260 120 230 200" fill="none" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M228 100 Q258 120 228 200" fill="none" stroke="#e6c88a" stroke-width="1.5" stroke-linecap="round"/>
+          
+          <!-- Body -->
+          <rect x="160" y="260" width="80" height="280" rx="6" fill="url(#bodyGrad)" stroke="#2a2520" stroke-width="1"/>
+          <!-- Body ring -->
+          <rect x="155" y="520" width="90" height="24" rx="3" fill="#161414" stroke="#c8a86c" stroke-width="0.8"/>
+          
+          <!-- Nib section -->
+          <rect x="175" y="540" width="50" height="55" rx="2" fill="#0f0e0e"/>
+          <path d="M185 545 L200 590 L215 545 Z" fill="url(#goldGrad)"/>
+          <line x1="200" y1="545" x2="200" y2="585" stroke="#0b0b0d" stroke-width="1"/>
+          <circle cx="200" cy="574" r="2.5" fill="#0b0b0d"/>
+          
+          <!-- Highlight lines -->
+          <line x1="178" y1="275" x2="178" y2="500" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <section id="craft">
+    <h2>Made slowly, <span>on a lathe.</span></h2>
+    <p class="section-sub">We turn each body from solid ebonite — a hard rubber that warms in the hand and takes polish like stone. There are no moulds. Each pen is numbered by year and order, then finished by hand.</p>
+    <div class="grid-3">
+      <article class="card">
+        <h3>Material</h3>
+        <p>Ebonite selected for its depth and warmth. It does not crack like acrylic and it carries the weight of something made to outlast fashion.</p>
+      </article>
+      <article class="card">
+        <h3>Process</h3>
+        <p>Turned on a manual lathe, sanded through twelve grits, polished with tripoli, then waxed. Each step reveals the grain beneath the black.</p>
+      </article>
+      <article class="card">
+        <h3>Number</h3>
+        <p>About three hundred leave the workshop each year. Every one is engraved with its number — not a series, but a record of its making.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="pens">
+    <h2>The collection</h2>
+    <p class="section-sub">Prices reflect the materials, time, and the custom nib work that follows. There are no standard configurations — only the pen that suits your hand.</p>
+    <div class="price-row">
+      <div class="price-text">
+        <p>Each order begins with a consultation about grip, angle, and pressure. From that we shape both the body length and the nib geometry.</p>
+        <p>The range spans smaller pocket pens to longer, balanced instruments intended for long-form writing.</p>
+        <p>Every pen includes the numbered engraving, a leather pouch, and a bottle of ink matched to the nib flow rate.</p>
+      </div>
+      <div class="price-block">
+        <h3>£480 — £2,200</h3>
+        <div class="range">Price range, inclusive of custom nib grinding</div>
+        <p class="note">Waiting list opens by application. Once confirmed, production begins at the next available slot — typically within two weeks.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="nib">
+    <div class="nib-grid">
+      <div class="nib-text">
+        <h2>The nib, <span>ground to your hand.</span></h2>
+        <p>Most nibs leave the factory uniform. We reshape the tipping, adjust the slit, and tune the flow so the pen writes with little pressure — suited to the angle at which you naturally hold it.</p>
+        <p>Buyers send a sample of handwriting. We study the loops, the slant, and the pressure points. Then we grind. The result is a line that feels inevitable rather than imposed.</p>
+        <p>Collectors value the precision. Writers value the absence of fatigue. Both find it here.</p>
+      </div>
+      <figure class="nib-figure" aria-label="Close-up of a gold nib">
+        <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="nibGold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#efd68a"/>
+              <stop offset="50%" stop-color="#c8a86c"/>
+              <stop offset="100%" stop-color="#8a6f3e"/>
+            </linearGradient>
+            <filter id="nibShadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000000" flood-opacity="0.8"/>
+            </filter>
+          </defs>
+          <path d="M60 60 Q160 20 260 60 L240 130 Q160 150 80 130 Z" fill="url(#nibGold)" filter="url(#nibShadow)"/>
+          <path d="M160 70 Q180 110 160 140 Q140 110 160 70" fill="#0b0b0d"/>
+          <line x1="160" y1="70" x2="160" y2="140" stroke="#3a2e1a" stroke-width="0.8"/>
+          <circle cx="160" cy="95" r="1.8" fill="#0b0b0d"/>
+          <rect x="120" y="110" width="80" height="22" rx="4" fill="#11110f" stroke="#3a2e1a" stroke-width="0.8"/>
+          <text x="160" y="126" text-anchor="middle" fill="#c8a86c" font-size="6" letter-spacing="1" font-family="Georgia, serif">W&A</text>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <section id="waiting">
+    <div class="wait-area">
+      <h2>Join the waiting list</h2>
+      <p class="sub">Applications are reviewed in order. We confirm availability within two business days.</p>
+      <form id="waitForm" onsubmit="event.preventDefault(); handleSubmit(this);">
+        <div class="form-row">
+          <div>
+            <label for="w-name">Name</label>
+            <input type="text" id="w-name" name="name" placeholder="Your name" required>
+          </div>
+          <div>
+            <label for="w-email">Email</label>
+            <input type="email" id="w-email" name="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div>
+          <label for="w-range">Interest & Price Range</label>
+          <select id="w-range" name="range">
+            <option>Smaller pocket pen — near £480</option>
+            <option>Mid-range writer — £900 to £1,400</option>
+            <option>Full-size, custom balance — £1,600 to £2,200</option>
+            <option>I am unsure; please advise</option>
+          </select>
+        </div>
+        <div>
+          <label for="w-notes">Handwriting & Preferences</label>
+          <textarea id="w-notes" name="notes" placeholder="Describe how you hold a pen, your usual paper, and any special requests (slant, pressure, line weight)."></textarea>
+        </div>
+        <button type="submit">Submit Application</button>
+        <div id="confirm" class="confirmation" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>Wren & Aldous — Hand-Turned Ebonite Pens</div>
+  <div>About 300 numbered pieces per year · 14-week wait</div>
+</footer>
+
+<script>
+  function handleSubmit(form){
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const range = form.range.value;
+    const notes = form.notes.value.trim();
+    
+    if(!name || !email) return;
+    
+    const msg = document.getElementById('confirm');
+    msg.style.display = 'block';
+    msg.innerHTML = '<strong>Application received.</strong><br>We have noted your interest (' + range.replace(/<[^>]*>/g,"").substring(0,80) + ') and will confirm within two days. A sample of handwriting may be requested to begin the nib study.';
+    
+    // Store locally to demonstrate functionality without a server
+    const record = {
+      name, email, range, notes,
+      date: new Date().toISOString(),
+      number: Math.floor(100 + Math.random()*900)
+    };
+    try{
+      const list = JSON.parse(localStorage.getItem('wren_aldous_wait') || '[]');
+      list.push(record);
+      localStorage.setItem('wren_aldous_wait', JSON.stringify(list));
+    }catch(e){/* storage unavailable — silent */}
+    
+    form.reset();
+    setTimeout(()=>{ msg.scrollIntoView({behavior:'smooth', block:'nearest'}); }, 100);
+  }
+</script>
+
+</body>
+</html>

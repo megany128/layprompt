@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lindqvist Field — Architecture Studio</title>
+  <style>
+    /* ---------- Reset & Base ---------- */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #2c2c2c;
+      background-color: #faf9f7;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ---------- Typography ---------- */
+    h1, h2, h3 {
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: #1a1a1a;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      line-height: 1.1;
+      font-weight: 400;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+    }
+
+    p {
+      max-width: 62ch;
+    }
+
+    /* ---------- Layout ---------- */
+    .container {
+      width: min(1180px, 92vw);
+      margin-inline: auto;
+    }
+
+    section {
+      padding: 6rem 0;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      background-color: rgba(250, 249, 247, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e8e4de;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 0;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .logo strong {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .logo span {
+      font-size: 0.78rem;
+      color: #6b6b6b;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      gap: 2.2rem;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      position: relative;
+      padding-bottom: 3px;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: #8a7c6d;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 1px;
+      background: #8a7c6d;
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      padding: 7rem 0 6rem;
+      border-bottom: 1px solid #e8e4de;
+    }
+
+    .hero-tag {
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #8a7c6d;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero h1 {
+      max-width: 20ch;
+      margin-bottom: 2rem;
+    }
+
+    .hero p.lead {
+      font-size: 1.1rem;
+      color: #4a4a4a;
+      max-width: 55ch;
+      margin-bottom: 2.4rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.6rem;
+      font-size: 0.88rem;
+      color: #6b6b6b;
+    }
+
+    .hero-meta div strong {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: #1a1a1a;
+      line-height: 1.3;
+    }
+
+    /* ---------- Studio ---------- */
+    .studio {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .studio-text p {
+      color: #4a4a4a;
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+    }
+
+    .studio-list {
+      list-style: none;
+      border-top: 1px solid #e0dbd4;
+    }
+
+    .studio-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 1rem 0;
+      border-bottom: 1px solid #e0dbd4;
+      font-size: 0.95rem;
+    }
+
+    .studio-list li span:last-child {
+      color: #8a7c6d;
+      font-size: 0.85rem;
+    }
+
+    .awards {
+      margin-top: 2.2rem;
+      font-size: 0.88rem;
+      color: #6b6b6b;
+    }
+
+    .awards strong {
+      color: #1a1a1a;
+      font-weight: 500;
+    }
+
+    /* ---------- Work ---------- */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .work-card {
+      background: #fff;
+      border: 1px solid #e8e4de;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+    }
+
+    .work-card .visual {
+      height: 200px;
+      background-color: #ebe7e0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .work-card .visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #d8d2c8 0%, #ece8e1 50%, #dcd6cc 100%);
+    }
+
+    .work-card .visual::after {
+      content: "";
+      position: absolute;
+      inset: 20% 30%;
+      border: 1px solid rgba(138, 124, 109, 0.35);
+    }
+
+    .work-card .visual.house::before {
+      background: linear-gradient(160deg, #cfd6cd 0%, #e6e3dc 100%);
+    }
+
+    .work-card .visual.museum::before {
+      background: linear-gradient(160deg, #d3d0cb 0%, #e8e4de 100%);
+    }
+
+    .work-card .visual.school::before {
+      background: linear-gradient(160deg, #e0d8cc 0%, #f0ece6 100%);
+    }
+
+    .work-card .info {
+      padding: 1.4rem 1.5rem 1.7rem;
+    }
+
+    .work-card .info small {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #8a7c6d;
+      margin-bottom: 0.5rem;
+    }
+
+    .work-card .info p {
+      font-size: 0.9rem;
+      color: #5b5b5b;
+    }
+
+    /* ---------- Contact ---------- */
+    .contact {
+      background: #f2efe9;
+      border-top: 1px solid #e8e4de;
+      border-bottom: 1px solid #e8e4de;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-info p {
+      color: #4a4a4a;
+      margin-bottom: 1rem;
+      font-size: 0.98rem;
+    }
+
+    .contact-info .detail {
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      line-height: 1.9;
+      color: #5b5b5b;
+    }
+
+    .contact-info .detail strong {
+      display: block;
+      color: #1a1a1a;
+      font-weight: 500;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    /* ---------- Form ---------- */
+    form {
+      display: grid;
+      gap: 1.3rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6b6b6b;
+      font-weight: 500;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      font-family: inherit;
+      font-size: 0.98rem;
+      color: #1a1a1a;
+      background: #fff;
+      border: 1px solid #d5cfc6;
+      padding: 0.8rem 0.95rem;
+      border-radius: 2px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      width: 100%;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: #8a7c6d;
+      box-shadow: 0 0 0 3px rgba(138, 124, 109, 0.12);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.3rem;
+    }
+
+    button[type="submit"] {
+      font-family: inherit;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #fff;
+      background: #3d3730;
+      border: none;
+      padding: 1rem 2rem;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 0.25s ease, transform 0.15s ease;
+      justify-self: start;
+    }
+
+    button[type="submit"]:hover {
+      background: #8a7c6d;
+    }
+
+    button[type="submit"]:active {
+      transform: scale(0.98);
+    }
+
+    .form-status {
+      font-size: 0.9rem;
+      min-height: 1.2em;
+      color: #3d7a4e;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .form-status.visible {
+      opacity: 1;
+    }
+
+    .form-status.error {
+      color: #a13d3d;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      padding: 2.8rem 0;
+      font-size: 0.85rem;
+      color: #7a7a7a;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    footer .offices {
+      display: flex;
+      gap: 2rem;
+    }
+
+    /* ---------- Divider accent ---------- */
+    .accent-line {
+      width: 48px;
+      height: 2px;
+      background: #8a7c6d;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 860px) {
+      .studio,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2.8rem;
+      }
+
+      nav {
+        gap: 1.4rem;
+        font-size: 0.84rem;
+      }
+
+      .hero {
+        padding: 4.5rem 0 4rem;
+      }
+
+      section {
+        padding: 4.5rem 0;
+      }
+
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      nav {
+        display: none;
+      }
+
+      .hero-meta {
+        gap: 1.8rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="Lindqvist Field home">
+        <strong>Lindqvist Field</strong>
+        <span>Architecture Studio</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#studio">Studio</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-tag">Oslo &amp; Edinburgh — Est. 2015</div>
+        <h1>Quiet buildings, made to be lived in.</h1>
+        <p class="lead">
+          We are a studio of nine architects designing houses, small museums and
+          school buildings across Norway and Scotland — for people who value
+          material honesty, daylight and a sense of calm.
+        </p>
+        <div class="hero-meta">
+          <div>
+            <strong>9</strong>
+            architects
+          </div>
+          <div>
+            <strong>2</strong>
+            national awards
+          </div>
+          <div>
+            <strong>NO &amp; UK</strong>
+            two offices
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio -->
+    <section id="studio">
+      <div class="container studio">
+        <div class="studio-text">
+          <div class="accent-line"></div>
+          <h2>The studio</h2>
+          <p>
+            Lindqvist Field works at a deliberate scale. We take on a small number
+            of projects each year so that each one receives the attention it
+            deserves — from the first sketch to the final site visit.
+          </p>
+          <p>
+            Our work is grounded in the landscapes of the North: steep sites,
+            long winters, and a strong tradition of timber building. We combine
+            that sensibility with a modern, restrained approach to form and
+            light.
+          </p>
+          <p class="awards">
+            <strong>Recognition:</strong> National Award for Timber Architecture
+            (2021) · RIAS Award for a School Building (2023)
+          </p>
+        </div>
+
+        <div>
+          <h3>What we do</h3>
+          <ul class="studio-list">
+            <li>
+              <span>Private houses &amp; cabins</span>
+              <span>Norway · Scotland</span>
+            </li>
+            <li>
+              <span>Small museums &amp; galleries</span>
+              <span>Cultural institutions</span>
+            </li>
+            <li>
+              <span>School buildings</span>
+              <span>Public &amp; independent</span>
+            </li>
+            <li>
+              <span>Feasibility &amp; early design</span>
+              <span>By arrangement</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section id="work">
+      <div class="container">
+        <div class="accent-line"></div>
+        <h2>Selected work</h2>
+        <div class="work-grid">
+
+          <article class="work-card">
+            <div class="visual house" role="img" aria-label="Abstract representation of a house project"></div>
+            <div class="info">
+              <small>House · West Norway · 2022</small>
+              <h3>Fjordside House</h3>
+              <p>
+                A single-storey timber house set into a steep slope, opening
+                entirely to the water on one side.
+              </p>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="visual museum" role="img" aria-label="Abstract representation of a museum project"></div>
+            <div class="info">
+              <small>Museum · Scotland · 2021</small>
+              <h3>Kilbride Gallery</h3>
+              <p>
+                A small museum for a local collection, built around a
+                top-lit central hall.
+              </p>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="visual school" role="img" aria-label="Abstract representation of a school project"></div>
+            <div class="info">
+              <small>School · Trøndelag · 2023</small>
+              <h3>Holt Primary School</h3>
+              <p>
+                A new school building in cross-laminated timber, organised
+                around three courtyards.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+      <div class="container contact-grid">
+
+        <div class="contact-info">
+          <div class="accent-line"></div>
+          <h2>Start a conversation</h2>
+          <p>
+            Tell us about your site, your brief, or simply where you are in the
+            process. We reply to every enquiry personally, usually within a few
+            working days.
+          </p>
+          <div class="detail">
+            <strong>Email</strong>
+            studio@lindqvistfield.com
+            <br /><br />
+            <strong>Oslo</strong>
+            Thorvald Meyers gate 44, 0555 Oslo
+            <br /><br />
+            <strong>Edinburgh</strong>
+            12 King's Stables Road, EH1 2JY
+          </div>
+        </div>
+
+        <form id="project-form" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="location">Project location</label>
+              <input type="text" id="location" name="location" placeholder="City or region" />
+            </div>
+            <div class="field">
+              <label for="type">Project type</label>
+              <select id="type" name="type">
+                <option value="">Select…</option>
+                <option value="house">House / cabin</option>
+                <option value="museum">Museum / gallery</option>
+                <option value="school">School building</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="message">About your project</label>
+            <textarea id="message" name="message" required
+              placeholder="Site, brief, timeline — a few sentences is plenty."></textarea>
+          </div>
+
+          <button type="submit">Send enquiry</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Lindqvist Field AS</span>
+      <div class="offices">
+        <span>Oslo, NO</span>
+        <span>Edinburgh, UK</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Current year in footer
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Contact form handling — no external network requests.
+      var form = document.getElementById("project-form");
+      var status = document.getElementById("form-status");
+
+      function showStatus(message, isError) {
+        status.textContent = message;
+        status.classList.toggle("error", !!isError);
+        status.classList.add("visible");
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        var name = form.name.value.trim();
+        var email = form.email.value.trim();
+        var message = form.message.value.trim();
+        var location = form.location.value.trim();
+        var type = form.type.value;
+
+        // Basic validation
+        if (!name || !email || !message) {
+          showStatus("Please fill in your name, email and a short message.", true);
+          return;
+        }
+
+        var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+          showStatus("Please enter a valid email address.", true);
+          return;
+        }
+
+        // Simulate a successful local submission.
+        // The studio's mail client can be opened with the details prefilled.
+        var subject = "Project enquiry" + (type ? " — " + type : "");
+        var bodyLines = [
+          "Name: " + name,
+          "Email: " + email,
+          location ? "Location: " + location : null,
+          type ? "Type: " + type : null,
+          "",
+          message
+        ].filter(function (line) { return line !== null; });
+
+        showStatus(
+          "Thank you — your enquiry has been prepared. Opening your mail client…",
+          false
+        );
+
+        var mailto =
+          "mailto:studio@lindqvistfield.com" +
+          "?subject=" + encodeURIComponent(subject) +
+          "&body=" + encodeURIComponent(bodyLines.join("\n"));
+
+        // Give the status message a moment to be read before opening mail.
+        window.setTimeout(function () {
+          window.location.href = mailto;
+        }, 600);
+
+        form.reset();
+      });
+    })();
+  </script>
+
+</body>
+</html>

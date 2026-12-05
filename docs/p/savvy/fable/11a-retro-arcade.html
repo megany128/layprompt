@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghost Level | Arcade and pinball, all free play for $14</title>
+<meta name="description" content="Ghost Level is an arcade with 85 cabinets from 1978 to 1996 and 22 pinball tables. Pay $14 at the door and every game is on free play. Tournament every Friday night.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#12101f">
+<style>
+  :root {
+    --bg: #12101f;
+    --panel: #1b1830;
+    --screen: #07060d;
+    --ink: #f4ecd8;
+    --muted: #c3bcd4;
+    --line: #3d3759;
+    --field-line: #8f88a8;
+    --yellow: #ffd23f;
+    --orange: #ff8a3c;
+    --coral: #ff5a45;
+    --magenta: #e84aa4;
+    --cyan: #58e0d2;
+    --error: #ff9c8f;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 68rem;
+    margin: 0 auto;
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+
+  .vh {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0; border: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  a { color: var(--cyan); text-underline-offset: 0.2em; }
+  a:hover { color: var(--ink); }
+
+  :focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .skip {
+    position: absolute;
+    left: 0.75rem; top: -6rem;
+    z-index: 10;
+    padding: 0.75rem 1rem;
+    background: var(--yellow);
+    color: #12101f;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .skip:focus { top: 0.75rem; color: #12101f; }
+
+  h1, h2, h3 { margin: 0; line-height: 1.1; text-wrap: balance; }
+  p { margin: 0; }
+
+  h2 {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: clamp(1.75rem, 1.2rem + 2.6vw, 2.75rem);
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+  h3 {
+    font-family: var(--mono);
+    font-size: 1.125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .lede {
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+    color: var(--muted);
+    max-width: 38rem;
+    text-wrap: pretty;
+  }
+  .lede strong, .body strong { color: var(--ink); }
+  .body { color: var(--muted); max-width: 38rem; text-wrap: pretty; }
+
+  /* ---------- header ---------- */
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+  .brand {
+    font-family: var(--mono);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  .brand span { color: var(--coral); }
+  .nav ul {
+    list-style: none;
+    margin: 0 0 0 -0.625rem;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.625rem;
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 0.9375rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+  }
+  .nav a:hover { color: var(--yellow); text-decoration: underline; }
+
+  /* ---------- hero ---------- */
+  .hero { padding: clamp(1.5rem, 5vw, 4rem) 0 clamp(2.5rem, 6vw, 5rem); }
+  .hero-grid { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 56rem) {
+    .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 4rem; }
+  }
+
+  .logo { margin-bottom: 1.75rem; }
+  .logo-text {
+    display: block;
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: clamp(3rem, 16vw, 6.5rem);
+    line-height: 0.95;
+    text-transform: uppercase;
+    letter-spacing: -0.04em;
+    color: var(--yellow);
+  }
+  .logo svg { display: block; width: 100%; max-width: 34rem; height: auto; }
+
+  .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--yellow);
+    border-radius: 0;
+    background: var(--yellow);
+    color: #12101f;
+    font-family: var(--mono);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--coral);
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+  }
+  .btn:hover { color: #12101f; background: #ffe07a; }
+  .btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--coral); }
+  .btn[disabled] { opacity: 0.6; cursor: progress; }
+  .btn.ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--ink);
+    box-shadow: none;
+  }
+  .btn.ghost:hover { background: var(--ink); color: #12101f; }
+  .btn.ghost:active { transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+  }
+  @media (max-width: 30rem) {
+    .cta-row .btn { width: 100%; }
+  }
+
+  /* the screen: arcade facts laid out like a high score table */
+  .screen {
+    position: relative;
+    background: var(--screen);
+    border: 2px solid var(--line);
+    border-radius: 1.25rem / 1.75rem;
+    padding: clamp(1.25rem, 4vw, 2rem);
+    font-family: var(--mono);
+    text-transform: uppercase;
+    overflow: hidden;
+  }
+  .screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(to bottom, transparent 0 3px, rgba(0, 0, 0, 0.28) 3px 4px);
+    pointer-events: none;
+  }
+  .screen-top, .screen-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.875rem;
+    letter-spacing: 0.1em;
+    color: var(--cyan);
+  }
+  .blink { color: var(--coral); font-weight: 700; }
+  @media (prefers-reduced-motion: no-preference) {
+    .blink { animation: blink 1.2s steps(1, end) 4; }
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  .scores {
+    list-style: none;
+    margin: 1.25rem 0;
+    padding: 0;
+    font-size: clamp(0.9375rem, 0.8rem + 0.9vw, 1.125rem);
+    font-weight: 700;
+  }
+  .scores li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.4rem 0;
+  }
+  .scores .rank { flex: none; width: 2.25em; }
+  .scores .what { flex: 1 1 auto; min-width: 0; }
+  .scores .val { flex: none; font-variant-numeric: tabular-nums; }
+  .scores li:nth-child(1) { color: var(--yellow); }
+  .scores li:nth-child(2) { color: var(--orange); }
+  .scores li:nth-child(3) { color: var(--coral); }
+  .scores li:nth-child(4) { color: var(--magenta); }
+  .scores li:nth-child(5) { color: var(--cyan); }
+
+  /* cabinet side-art stripe */
+  .stripe {
+    height: 1.25rem;
+    background: linear-gradient(to bottom,
+      var(--yellow) 0 25%, var(--orange) 25% 50%, var(--coral) 50% 75%, var(--magenta) 75% 100%);
+  }
+
+  /* ---------- sections ---------- */
+  section { padding: clamp(3rem, 8vw, 6rem) 0; }
+  section + section { border-top: 1px solid var(--line); }
+  .stack > * + * { margin-top: 1.25rem; }
+
+  /* games */
+  .counts { display: grid; gap: 1rem; margin-top: 2.5rem; }
+  @media (min-width: 40rem) { .counts { grid-template-columns: 1fr 1fr; } }
+  .count {
+    background: var(--panel);
+    padding: clamp(1.25rem, 4vw, 2rem);
+    border-left: 0.5rem solid var(--coral);
+  }
+  .count:nth-child(2) { border-left-color: var(--cyan); }
+  .count .num {
+    display: block;
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: clamp(4rem, 2.5rem + 9vw, 7rem);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    color: var(--ink);
+  }
+  .count h3 { margin-top: 0.75rem; }
+  .count p { margin-top: 0.5rem; color: var(--muted); }
+
+  .span-years {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: clamp(1.25rem, 1rem + 1.5vw, 1.75rem);
+  }
+  .span-years .bar {
+    flex: 1 1 auto;
+    height: 0.5rem;
+    background: linear-gradient(to right, var(--yellow), var(--orange), var(--coral), var(--magenta));
+  }
+
+  /* admission */
+  .two { display: grid; gap: 2.5rem; }
+  @media (min-width: 56rem) { .two { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; } }
+
+  .price {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: clamp(5rem, 3rem + 12vw, 9rem);
+    line-height: 0.85;
+    letter-spacing: -0.06em;
+    color: var(--yellow);
+  }
+  .steps { list-style: none; margin: 2rem 0 0; padding: 0; counter-reset: step; }
+  .steps li {
+    counter-increment: step;
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.875rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .steps li:last-child { border-bottom: 1px solid var(--line); }
+  .steps li::before {
+    content: counter(step) "P";
+    flex: none;
+    font-family: var(--mono);
+    font-weight: 700;
+    color: var(--coral);
+    width: 2rem;
+  }
+
+  .ages { display: grid; gap: 1rem; }
+  @media (min-width: 30rem) { .ages { grid-template-columns: 1fr 1fr; } }
+  .age { background: var(--panel); padding: 1.5rem; border-top: 0.5rem solid var(--yellow); }
+  .age.late { border-top-color: var(--magenta); }
+  .age .when {
+    font-family: var(--mono);
+    font-size: 0.9375rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .age .who {
+    margin-top: 0.5rem;
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 1.625rem;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+  .age p:last-child { margin-top: 0.75rem; color: var(--muted); font-size: 1rem; }
+
+  /* tournament */
+  .form-card {
+    background: var(--panel);
+    padding: clamp(1.25rem, 4vw, 2rem);
+    border: 2px solid var(--line);
+  }
+  .field { margin-bottom: 1.25rem; }
+  .field-row { display: grid; gap: 0 1rem; }
+  @media (min-width: 30rem) { .field-row { grid-template-columns: minmax(0, 1fr) 9.5rem; } }
+  label { display: block; font-weight: 700; margin-bottom: 0.25rem; }
+  .hint { display: block; color: var(--muted); font-size: 0.9375rem; margin-bottom: 0.4rem; }
+  input, select {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--screen);
+    color: var(--ink);
+    border: 2px solid var(--field-line);
+    border-radius: 0;
+    font: inherit;
+    font-size: 1.0625rem;
+  }
+  input:focus-visible, select:focus-visible { outline-offset: 1px; border-color: var(--cyan); }
+  input[aria-invalid="true"] { border-color: var(--error); }
+  #tag {
+    font-family: var(--mono);
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+  .err { display: block; margin-top: 0.4rem; color: var(--error); font-weight: 700; font-size: 0.9375rem; }
+  .err::before { content: "! "; }
+  .notice {
+    margin-bottom: 1.25rem;
+    padding: 0.875rem 1rem;
+    border: 2px solid var(--error);
+    color: var(--ink);
+  }
+  .notice.info { border-color: var(--cyan); margin: 1.25rem 0 0; }
+  .form-card .btn { width: 100%; }
+  .done h3 { font-size: 1.625rem; color: var(--yellow); overflow-wrap: anywhere; }
+  .done h3:focus { outline: none; }
+  .done .summary { margin-top: 0.75rem; overflow-wrap: anywhere; }
+  .done .btn { margin-top: 1.5rem; }
+
+  /* footer */
+  footer { padding: 2rem 0 max(2.5rem, env(safe-area-inset-bottom)); color: var(--muted); font-size: 1rem; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 2rem; }
+  .foot a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap top" id="top">
+  <a class="brand" href="#top">Ghost<span>&nbsp;Level</span></a>
+  <nav class="nav" aria-label="Main">
+    <ul>
+      <li><a href="#games">Games</a></li>
+      <li><a href="#admission">Admission</a></li>
+      <li><a href="#tournament">Tournament</a></li>
+      <li><a href="#food">Beer &amp; pizza</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 class="logo" id="logo"><span class="logo-text">Ghost Level</span></h1>
+        <p class="lede"><strong>85 arcade cabinets and 22 pinball tables, all from 1978 to 1996.</strong> Pay $14 at the door and every one of them is on free play.</p>
+        <div class="cta-row">
+          <a class="btn" href="#tournament">Sign up for Friday</a>
+          <a class="btn ghost" href="#admission">How the $14 works</a>
+        </div>
+      </div>
+
+      <div class="screen">
+        <div class="screen-top" aria-hidden="true"><span>Ghost Level</span><span class="blink">Free play</span></div>
+        <ul class="scores" aria-label="Ghost Level in numbers">
+          <li><span class="rank" aria-hidden="true">1st</span><span class="what">Arcade cabinets</span><span class="val">85</span></li>
+          <li><span class="rank" aria-hidden="true">2nd</span><span class="what">Pinball tables</span><span class="val">22</span></li>
+          <li><span class="rank" aria-hidden="true">3rd</span><span class="what">Years</span><span class="val"><span aria-hidden="true">1978–96</span><span class="vh">1978 to 1996</span></span></li>
+          <li><span class="rank" aria-hidden="true">4th</span><span class="what">To get in</span><span class="val">$14</span></li>
+          <li><span class="rank" aria-hidden="true">5th</span><span class="what">Per game</span><span class="val">$0</span></li>
+        </ul>
+        <div class="screen-bottom" aria-hidden="true"><span>Credits ∞</span><span>Press start</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stripe" role="presentation"></div>
+
+  <section id="games" aria-labelledby="games-h">
+    <div class="wrap">
+      <div class="stack">
+        <h2 id="games-h">The games you grew up on</h2>
+        <p class="lede">Everything on the floor was built between 1978 and 1996. If you spent your allowance on it one quarter at a time, there's a good chance it's here. Bring your kids and show them what you were doing at their age.</p>
+      </div>
+
+      <div class="counts">
+        <div class="count">
+          <span class="num" aria-hidden="true">85</span>
+          <h3><span class="vh">85 </span>Arcade cabinets</h3>
+          <p>Original cabinets with real joysticks, real buttons and real screens.</p>
+        </div>
+        <div class="count">
+          <span class="num" aria-hidden="true">22</span>
+          <h3><span class="vh">22 </span>Pinball tables</h3>
+          <p>Flippers, bumpers and a steel ball. No two tables play the same.</p>
+        </div>
+      </div>
+
+      <div class="span-years" aria-hidden="true">
+        <span>1978</span><span class="bar"></span><span>1996</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="admission" aria-labelledby="adm-h">
+    <div class="wrap two">
+      <div>
+        <h2 id="adm-h">One price, every game</h2>
+        <p class="price" aria-hidden="true">$14</p>
+        <p class="lede" style="margin-top:1.25rem"><strong>$14 gets you in, and every game is on free play.</strong> No quarters and no tokens.</p>
+        <ol class="steps">
+          <li>Pay $14 at the door.</li>
+          <li>Walk up to any cabinet or pinball table.</li>
+          <li>Press start. Play as many times as you like.</li>
+        </ol>
+      </div>
+
+      <div class="stack">
+        <h3 id="ages-h">Who can come in, and when</h3>
+        <div class="ages">
+          <div class="age">
+            <p class="when">Before 8pm</p>
+            <p class="who">Kids welcome</p>
+            <p>Come as a family and play together.</p>
+          </div>
+          <div class="age late">
+            <p class="when">After 8pm</p>
+            <p class="who">21 and over only</p>
+            <p>Please bring ID if you're staying past 8.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:2.5rem">The high score board</h3>
+        <p class="body">We keep a high score board. Beat a score on it and your initials go up for everyone to see, until somebody knocks you off.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tournament" aria-labelledby="tour-h">
+    <div class="wrap two">
+      <div class="stack">
+        <h2 id="tour-h">Friday night tournament</h2>
+        <p class="lede"><strong>We run a tournament every Friday night.</strong> Sign up here to save your spot, then show up and play.</p>
+        <p class="body">Ghost Level is 21 and over after 8pm, Fridays included, so bring ID if you'll be playing past then.</p>
+      </div>
+
+      <div class="form-card">
+        <form id="signup" novalidate>
+          <h3 style="margin-bottom:1.25rem">Sign up to play</h3>
+
+          <div class="notice" id="form-error" role="alert" hidden></div>
+
+          <div class="field">
+            <label for="friday">Which Friday?</label>
+            <select id="friday" name="friday" required></select>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="name" maxlength="60" required aria-describedby="name-err">
+              <span class="err" id="name-err" hidden></span>
+            </div>
+            <div class="field">
+              <label for="tag">Initials</label>
+              <input id="tag" name="tag" type="text" maxlength="3" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" required aria-describedby="tag-hint tag-err">
+              <span class="err" id="tag-err" hidden></span>
+            </div>
+          </div>
+          <span class="hint" id="tag-hint" style="margin-top:-0.75rem;margin-bottom:1.25rem">Initials are how you'll show up on the board: up to 3 letters or numbers.</span>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <span class="hint" id="email-hint">So we can reach you about the tournament.</span>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required aria-describedby="email-hint email-err">
+            <span class="err" id="email-err" hidden></span>
+          </div>
+
+          <button class="btn" type="submit" id="submit">Sign me up</button>
+          <noscript><p class="notice info">Online sign-up needs JavaScript. Turn it on in your browser and reload this page.</p></noscript>
+        </form>
+
+        <div class="done" id="done" hidden>
+          <h3 id="done-h" tabindex="-1"></h3>
+          <p class="summary" id="done-summary"></p>
+          <p class="notice info" id="done-preview" hidden>Preview only: this sign-up was saved in this browser and has not been sent to Ghost Level. The form still needs to be connected before the site goes live.</p>
+          <button class="btn ghost" type="button" id="again">Sign up another player</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="food" aria-labelledby="food-h">
+    <div class="wrap stack">
+      <h2 id="food-h">Beer, and pizza by the slice</h2>
+      <p class="lede">Cold beer for the grown-ups and pizza by the slice for everyone, so nobody has to leave when they get hungry. Grab a slice, then get back to your game.</p>
+    </div>
+  </section>
+
+</main>
+
+<div class="stripe" role="presentation"></div>
+
+<footer>
+  <div class="wrap foot">
+    <p>Ghost Level. 85 cabinets, 22 pinball tables, $14 free play. 21 and over after 8pm.</p>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* Where sign-ups are sent. Leave empty to run in preview mode (saved in the
+     visitor's browser only, and the confirmation says so). Set this to a form
+     service URL that accepts a JSON POST before the site goes live. */
+  var SIGNUP_ENDPOINT = '';
+  var STORE_KEY = 'ghostlevel.signups';
+
+  /* ---------- pixel logo ---------- */
+  try {
+    var GLYPHS = {
+      G: ['.###.', '#...#', '#....', '#.###', '#...#', '#...#', '.###.'],
+      H: ['#...#', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'],
+      O: ['.###.', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
+      S: ['.####', '#....', '#....', '.###.', '....#', '....#', '####.'],
+      T: ['#####', '..#..', '..#..', '..#..', '..#..', '..#..', '..#..'],
+      L: ['#....', '#....', '#....', '#....', '#....', '#....', '#####'],
+      E: ['#####', '#....', '#....', '####.', '#....', '#....', '#####'],
+      V: ['#...#', '#...#', '#...#', '#...#', '#...#', '.#.#.', '..#..']
+    };
+    var ROW_COLORS = ['#ffd23f', '#ffd23f', '#ff8a3c', '#ff8a3c', '#ff5a45', '#e84aa4', '#e84aa4'];
+    var NS = 'http://www.w3.org/2000/svg';
+    var logo = document.getElementById('logo');
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 30 17');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    svg.setAttribute('shape-rendering', 'crispEdges');
+
+    var all = '';
+    var byColor = {};
+    ['GHOST', 'LEVEL'].forEach(function (word, w) {
+      for (var i = 0; i < word.length; i++) {
+        var g = GLYPHS[word.charAt(i)];
+        for (var r = 0; r < 7; r++) {
+          for (var c = 0; c < 5; c++) {
+            if (g[r].charAt(c) !== '#') continue;
+            var d = 'M' + (i * 6 + c) + ' ' + (w * 9 + r) + 'h1v1h-1z';
+            var color = w === 0 ? ROW_COLORS[r] : '#f4ecd8';
+            all += d;
+            byColor[color] = (byColor[color] || '') + d;
+          }
+        }
+      }
+    });
+    var addPath = function (d, fill, extra) {
+      var p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', d);
+      p.setAttribute('fill', fill);
+      if (extra) { for (var k in extra) { p.setAttribute(k, extra[k]); } }
+      svg.appendChild(p);
+    };
+    addPath(all, '#58e0d2', { transform: 'translate(1 1)', opacity: '0.4' });
+    for (var col in byColor) { addPath(byColor[col], col); }
+    logo.appendChild(svg);
+    logo.querySelector('.logo-text').className = 'vh';
+  } catch (e) { /* the plain text heading stays visible */ }
+
+  /* ---------- tournament sign-up ---------- */
+  var form = document.getElementById('signup');
+  if (!form) return;
+
+  var fridaySel = document.getElementById('friday');
+  var nameIn = document.getElementById('name');
+  var tagIn = document.getElementById('tag');
+  var emailIn = document.getElementById('email');
+  var submitBtn = document.getElementById('submit');
+  var formError = document.getElementById('form-error');
+  var done = document.getElementById('done');
+  var doneH = document.getElementById('done-h');
+  var doneSummary = document.getElementById('done-summary');
+  var donePreview = document.getElementById('done-preview');
+  var againBtn = document.getElementById('again');
+  var sending = false;
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function isoLocal(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function niceDate(d) {
+    try {
+      return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    } catch (e) {
+      return d.toDateString();
+    }
+  }
+
+  /* The next four Fridays, counting today if today is a Friday. */
+  function fillFridays() {
+    var now = new Date();
+    var until = (5 - now.getDay() + 7) % 7;
+    fridaySel.textContent = '';
+    for (var i = 0; i < 4; i++) {
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + until + i * 7, 12);
+      var label = niceDate(d);
+      if (i === 0) { label = (until === 0 ? 'Tonight, ' : 'This ') + label; }
+      var opt = document.createElement('option');
+      opt.value = isoLocal(d);
+      opt.textContent = label;
+      opt.setAttribute('data-nice', niceDate(d));
+      fridaySel.appendChild(opt);
+    }
+  }
+  fillFridays();
+
+  function loadSaved() {
+    try {
+      var list = JSON.parse(window.localStorage.getItem(STORE_KEY) || '[]');
+      if (!Array.isArray(list)) return [];
+      var today = isoLocal(new Date());
+      return list.filter(function (s) {
+        return s && typeof s.friday === 'string' && s.friday >= today;
+      });
+    } catch (e) { return []; }
+  }
+  function save(list) {
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(list)); } catch (e) { /* storage unavailable */ }
+  }
+
+  function setError(input, msg) {
+    var el = document.getElementById(input.id + '-err');
+    if (msg) {
+      el.textContent = msg;
+      el.hidden = false;
+      input.setAttribute('aria-invalid', 'true');
+    } else {
+      el.textContent = '';
+      el.hidden = true;
+      input.removeAttribute('aria-invalid');
+    }
+  }
+  function showFormError(msg) {
+    formError.textContent = msg || '';
+    formError.hidden = !msg;
+  }
+
+  [nameIn, tagIn, emailIn].forEach(function (input) {
+    input.addEventListener('input', function () {
+      if (input.getAttribute('aria-invalid')) setError(input, '');
+      showFormError('');
+    });
+  });
+  fridaySel.addEventListener('change', function () { showFormError(''); });
+
+  function validate() {
+    var data = {
+      friday: fridaySel.value,
+      name: nameIn.value.replace(/\s+/g, ' ').trim(),
+      tag: tagIn.value.trim().toUpperCase(),
+      email: emailIn.value.trim()
+    };
+    var firstBad = null;
+    function bad(input, msg) { setError(input, msg); if (!firstBad) firstBad = input; }
+
+    if (!data.name) bad(nameIn, 'Enter your name.');
+    else setError(nameIn, '');
+
+    if (!data.tag) bad(tagIn, 'Enter your initials.');
+    else if (!/^[A-Z0-9]{1,3}$/.test(data.tag)) bad(tagIn, 'Use up to 3 letters or numbers, with no spaces or symbols.');
+    else setError(tagIn, '');
+
+    if (!data.email) bad(emailIn, 'Enter your email address.');
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) bad(emailIn, 'That email doesn’t look right. Check it and try again.');
+    else setError(emailIn, '');
+
+    if (!data.friday) {
+      fillFridays();
+      data.friday = fridaySel.value;
+    }
+    if (firstBad) { firstBad.focus(); return null; }
+    return data;
+  }
+
+  function send(data) {
+    if (!SIGNUP_ENDPOINT) return Promise.resolve();
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+    return fetch(SIGNUP_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (res) {
+      if (timer) clearTimeout(timer);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+    }, function (err) {
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  function setSending(on) {
+    sending = on;
+    submitBtn.disabled = on;
+    submitBtn.textContent = on ? 'Signing you up…' : 'Sign me up';
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (sending) return;
+    showFormError('');
+    var data = validate();
+    if (!data) return;
+
+    var opt = fridaySel.options[fridaySel.selectedIndex];
+    var nice = (opt && opt.getAttribute('data-nice')) || data.friday;
+
+    var saved = loadSaved();
+    var dupe = saved.some(function (s) {
+      return s.friday === data.friday &&
+        String(s.email).toLowerCase() === data.email.toLowerCase() &&
+        String(s.name).toLowerCase() === data.name.toLowerCase();
+    });
+    if (dupe) {
+      showFormError(data.name + ' is already signed up for ' + nice + '. Pick another Friday, or change the name to sign up someone else.');
+      fridaySel.focus();
+      return;
+    }
+
+    setSending(true);
+    send(data).then(function () {
+      saved.push(data);
+      save(saved);
+      setSending(false);
+      doneH.textContent = 'You’re in, ' + data.name + '.';
+      doneSummary.textContent = 'Playing as ' + data.tag + ' on ' + nice + '. See you Friday night.';
+      donePreview.hidden = !!SIGNUP_ENDPOINT;
+      form.hidden = true;
+      done.hidden = false;
+      doneH.focus();
+    }).catch(function () {
+      setSending(false);
+      showFormError('We couldn’t send your sign-up. Check your connection and try again. Your details are still filled in below.');
+      submitBtn.focus();
+    });
+  });
+
+  againBtn.addEventListener('click', function () {
+    var keepEmail = emailIn.value;
+    var keepFriday = fridaySel.value;
+    form.reset();
+    fillFridays();
+    for (var i = 0; i < fridaySel.options.length; i++) {
+      if (fridaySel.options[i].value === keepFriday) fridaySel.selectedIndex = i;
+    }
+    emailIn.value = keepEmail;
+    [nameIn, tagIn, emailIn].forEach(function (input) { setError(input, ''); });
+    showFormError('');
+    done.hidden = true;
+    form.hidden = false;
+    nameIn.focus();
+  });
+})();
+</script>
+</body>
+</html>

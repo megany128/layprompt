@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Corvin Skin Clinic: private dermatology with four consultant dermatologists. Mole mapping, skin cancer screening and minor surgery. Consultations £220.">
+<title>Corvin Skin Clinic | Private Dermatology</title>
+<style>
+  :root {
+    --teal: #0f5257;
+    --teal-dark: #0a3a3e;
+    --ink: #1d1d1b;
+    --muted: #4a4a46;
+    --paper: #fbfaf7;
+    --white: #ffffff;
+    --line: #d9d6cc;
+    --focus: #1a5fb4;
+    --error: #a4161a;
+    --ok: #1e6b35;
+    --radius: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--paper);
+  }
+
+  img, svg { max-width: 100%; display: block; }
+
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  .skip-link {
+    position: absolute; left: 1rem; top: -4rem; z-index: 100;
+    background: var(--white); color: var(--ink); padding: .75rem 1rem;
+    border: 2px solid var(--ink); border-radius: var(--radius); text-decoration: none; font-weight: 600;
+  }
+  .skip-link:focus { top: 1rem; }
+
+  .wrap { width: min(1100px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* ---------- Header ---------- */
+  header.site {
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 50;
+  }
+  .site .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 4rem; gap: 1rem; }
+  .brand { font-weight: 700; font-size: 1.2rem; color: var(--teal); text-decoration: none; }
+  .brand:hover { text-decoration: underline; }
+
+  .nav-toggle {
+    display: inline-flex; align-items: center; gap: .5rem;
+    min-height: 44px; min-width: 44px; padding: .5rem .9rem;
+    background: var(--white); color: var(--teal); border: 2px solid var(--teal);
+    border-radius: var(--radius); font: inherit; font-weight: 600; cursor: pointer;
+  }
+
+  #site-nav {
+    display: none;
+    position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--white); border-bottom: 1px solid var(--line);
+    padding: .5rem 0 1rem;
+  }
+  #site-nav.is-open { display: block; }
+  #site-nav ul { list-style: none; margin: 0; padding: 0 1.25rem; }
+  #site-nav a {
+    display: flex; align-items: center; min-height: 48px;
+    color: var(--ink); text-decoration: none; font-weight: 500;
+    border-bottom: 1px solid var(--line);
+  }
+  #site-nav a:hover { text-decoration: underline; color: var(--teal); }
+
+  @media (min-width: 768px) {
+    .nav-toggle { display: none; }
+    #site-nav, #site-nav.is-open {
+      display: block; position: static; background: none; border: 0; padding: 0;
+    }
+    #site-nav ul { display: flex; gap: 1.5rem; padding: 0; }
+    #site-nav a { min-height: 44px; border: 0; padding: 0 .25rem; }
+  }
+  header.site { position: sticky; }
+  header.site .wrap { position: relative; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: .75rem 1.4rem;
+    border-radius: var(--radius); border: 2px solid var(--teal);
+    background: var(--teal); color: var(--white);
+    font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+  }
+  .btn:hover { background: var(--teal-dark); border-color: var(--teal-dark); }
+  .btn:disabled { opacity: .6; cursor: not-allowed; }
+  .btn-ghost { background: transparent; color: var(--teal); }
+  .btn-ghost:hover { background: #e6f0f0; color: var(--teal-dark); }
+
+  /* ---------- Sections ---------- */
+  section { padding: 3.5rem 0; }
+  section + section { border-top: 1px solid var(--line); }
+  h1, h2, h3 { line-height: 1.25; color: var(--teal-dark); }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 1rem; }
+  h2 { font-size: clamp(1.6rem, 3.5vw, 2.1rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.2rem; margin: 0 0 .5rem; }
+  p { margin: 0 0 1rem; }
+  .lead { font-size: 1.2rem; color: var(--muted); max-width: 60ch; }
+
+  .hero { padding: 3.5rem 0 3rem; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+  .hero .badge-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; padding: 0; list-style: none; }
+  .hero .badge-row li {
+    background: #e6f0f0; color: var(--teal-dark); border-radius: 999px;
+    padding: .35rem .9rem; font-size: .95rem; font-weight: 500;
+  }
+
+  .grid { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .grid.three { grid-template-columns: repeat(3, 1fr); } .grid.two { grid-template-columns: repeat(2, 1fr); } }
+
+  .card {
+    background: var(--white); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 1.4rem;
+  }
+  .card p:last-child { margin-bottom: 0; }
+
+  .price {
+    font-size: 2.4rem; font-weight: 700; color: var(--teal); line-height: 1.1; margin: .25rem 0;
+  }
+
+  .notice {
+    border-left: 4px solid var(--teal); background: #e6f0f0;
+    padding: 1rem 1.25rem; border-radius: 0 var(--radius) var(--radius) 0; margin-top: 1.5rem;
+  }
+  .notice.urgent { border-color: var(--error); background: #fbeaea; }
+
+  /* ---------- FAQ ---------- */
+  details {
+    background: var(--white); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 0 1.25rem; margin-bottom: .75rem;
+  }
+  summary {
+    cursor: pointer; min-height: 48px; display: flex; align-items: center;
+    font-weight: 600; color: var(--teal-dark);
+  }
+  details[open] summary { padding-bottom: .25rem; }
+  details > p { padding-bottom: 1rem; }
+
+  /* ---------- Form ---------- */
+  form.request { display: grid; gap: 1.25rem; max-width: 680px; }
+  .field { display: grid; gap: .35rem; }
+  .field > label, fieldset legend {
+    font-weight: 600; color: var(--ink);
+  }
+  .hint { font-size: .92rem; color: var(--muted); margin: 0; }
+  .error-text { color: var(--error); font-weight: 600; font-size: .95rem; margin: 0; }
+
+  input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select, textarea {
+    width: 100%; min-height: 48px; padding: .6rem .8rem;
+    font: inherit; font-size: 1rem; /* 16px+ stops iOS zoom on focus */
+    color: var(--ink); background: var(--white);
+    border: 2px solid #8a8a84; border-radius: var(--radius);
+  }
+  textarea { min-height: 140px; resize: vertical; }
+  input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--error); }
+
+  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: .5rem; }
+  .choice {
+    display: flex; align-items: center; gap: .6rem;
+    min-height: 48px; padding: .5rem .8rem;
+    border: 2px solid #8a8a84; border-radius: var(--radius); background: var(--white);
+    cursor: pointer;
+  }
+  .choice input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--teal); }
+  .choice:has(input:checked) { border-color: var(--teal); background: #e6f0f0; }
+  .choice-consent { align-items: flex-start; }
+  .choice-consent input { margin-top: .2rem; }
+
+  .counter { font-size: .9rem; color: var(--muted); text-align: right; margin: 0; }
+
+  .honeypot {
+    position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden;
+  }
+
+  .error-summary {
+    border: 2px solid var(--error); background: #fbeaea; color: var(--ink);
+    border-radius: var(--radius); padding: 1rem 1.25rem;
+  }
+  .error-summary h3 { color: var(--error); }
+  .error-summary ul { margin: 0; padding-left: 1.25rem; }
+  .error-summary a { color: var(--error); font-weight: 600; }
+
+  .success {
+    border: 2px solid var(--ok); background: #eaf6ee; border-radius: var(--radius); padding: 1.25rem;
+  }
+  .success h3 { color: var(--ok); }
+  .failure { color: var(--error); font-weight: 600; }
+
+  .form-actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+
+  /* ---------- Footer ---------- */
+  footer.site-footer { background: var(--teal-dark); color: #e9f2f2; padding: 2.5rem 0; }
+  footer.site-footer a { color: #ffffff; }
+  footer.site-footer p { margin-bottom: .6rem; }
+  footer small { color: #cfe3e3; }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top" id="top">Corvin Skin Clinic</a>
+    <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+      Menu
+    </button>
+    <nav id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#fees">Fees and timings</a></li>
+        <li><a href="#referral">Referrals</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#request">Request a consultation</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <h1 id="hero-title">Private dermatology with four consultant dermatologists</h1>
+      <p class="lead">Mole mapping, skin cancer screening and minor surgery, with a consultation fee of £220. You can refer yourself, or your GP can refer you.</p>
+      <div class="actions">
+        <a class="btn" href="#request">Request a consultation</a>
+        <a class="btn btn-ghost" href="#services">See our services</a>
+      </div>
+      <ul class="badge-row" aria-label="Key facts">
+        <li>Consultation £220</li>
+        <li>Biopsy results within 5 working days</li>
+        <li>Self-referral or GP referral</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <h2 id="services-title">Our services</h2>
+      <div class="grid three">
+        <article class="card">
+          <h3>Mole mapping</h3>
+          <p>A full map of your moles, recorded so that any change can be spotted and tracked over time.</p>
+        </article>
+        <article class="card">
+          <h3>Skin cancer screening</h3>
+          <p>A careful examination of your skin by a consultant dermatologist, with a plan for any concerning spots.</p>
+        </article>
+        <article class="card">
+          <h3>Minor surgery</h3>
+          <p>Minor skin procedures, including removal of lesions and biopsies. Biopsy results come back within 5 working days.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="fees" aria-labelledby="fees-title">
+    <div class="wrap">
+      <h2 id="fees-title">Fees and timings</h2>
+      <div class="grid two">
+        <article class="card">
+          <h3>Consultation</h3>
+          <p class="price">£220</p>
+          <p>One consultation with one of our four consultant dermatologists.</p>
+        </article>
+        <article class="card">
+          <h3>Biopsy results</h3>
+          <p class="price">5 working days</p>
+          <p>Biopsy results come back within 5 working days.</p>
+        </article>
+      </div>
+      <p class="notice">If you would like to know about any costs beyond the consultation fee, please ask us before you book.</p>
+    </div>
+  </section>
+
+  <section id="referral" aria-labelledby="referral-title">
+    <div class="wrap">
+      <h2 id="referral-title">How to see us</h2>
+      <div class="grid two">
+        <article class="card">
+          <h3>Self-referral</h3>
+          <p>You do not need a GP referral. Request a consultation below and we will be in touch.</p>
+        </article>
+        <article class="card">
+          <h3>GP referral</h3>
+          <p>If your GP has sent you to us, tell us their name in the request form so we can link your referral.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <details>
+        <summary>Do I need a GP referral?</summary>
+        <p>No. You can refer yourself. If your GP has referred you, say so in the request form.</p>
+      </details>
+      <details>
+        <summary>How much is a consultation?</summary>
+        <p>A consultation is £220.</p>
+      </details>
+      <details>
+        <summary>When will I get my biopsy results?</summary>
+        <p>Biopsy results come back within 5 working days.</p>
+      </details>
+      <details>
+        <summary>How do I contact the clinic about something urgent?</summary>
+        <p>This website is not for emergencies. If you need urgent help, call 999 or go to your nearest A&amp;E. For urgent advice that is not an emergency, call NHS 111.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="request" aria-labelledby="request-title">
+    <div class="wrap">
+      <h2 id="request-title">Request a consultation</h2>
+      <p class="lead">Fill in the form and we will contact you to arrange a consultation. Fields marked <span aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.</p>
+      <p class="hint">Please do not use this form for emergencies. For urgent help, call 999.</p>
+
+      <div id="form-area">
+        <div id="error-summary" class="error-summary" role="alert" tabindex="-1" hidden>
+          <h3>Please fix the following</h3>
+          <ul id="error-list"></ul>
+        </div>
+
+        <form class="request" id="request-form" novalidate>
+          <div class="field">
+            <label for="name">Full name <span aria-hidden="true">*</span></label>
+            <input type="text" id="name" name="name" autocomplete="name" maxlength="100" required aria-required="true" aria-describedby="name-hint">
+            <p class="hint" id="name-hint">As it appears on your ID.</p>
+            <p class="error-text" id="err-name" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="dob">Date of birth <span aria-hidden="true">*</span></label>
+            <input type="date" id="dob" name="dob" autocomplete="bday" required aria-required="true">
+            <p class="error-text" id="err-dob" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email address <span aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required aria-required="true">
+            <p class="error-text" id="err-email" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone number <span aria-hidden="true">*</span></label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="25" required aria-required="true" aria-describedby="phone-hint">
+            <p class="hint" id="phone-hint">Include the area code. Between 10 and 15 digits.</p>
+            <p class="error-text" id="err-phone" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="contact-pref">Best time to contact you</label>
+            <select id="contact-pref" name="contactPref">
+              <option value="">No preference</option>
+              <option value="morning">Morning</option>
+              <option value="afternoon">Afternoon</option>
+              <option value="evening">Evening</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="reason">What would you like help with? <span aria-hidden="true">*</span></label>
+            <select id="reason" name="reason" required aria-required="true">
+              <option value="">Please choose</option>
+              <option value="mole-mapping">Mole mapping</option>
+              <option value="skin-cancer-screening">Skin cancer screening</option>
+              <option value="minor-surgery">Minor surgery</option>
+              <option value="biopsy-results">Biopsy results</option>
+              <option value="other">Something else</option>
+            </select>
+            <p class="error-text" id="err-reason" hidden></p>
+          </div>
+
+          <fieldset id="source-group" aria-describedby="source-hint">
+            <legend>How are you referred? <span aria-hidden="true">*</span></legend>
+            <p class="hint" id="source-hint">Choose one.</p>
+            <label class="choice"><input type="radio" name="source" value="self"> I am referring myself</label>
+            <label class="choice"><input type="radio" name="source" value="gp"> My GP referred me</label>
+            <p class="error-text" id="err-source" hidden></p>
+          </fieldset>
+
+          <div class="field" id="gp-field" hidden>
+            <label for="gp-name">GP name <span aria-hidden="true">*</span></label>
+            <input type="text" id="gp-name" name="gpName" maxlength="100" aria-required="false" autocomplete="off">
+            <p class="error-text" id="err-gpName" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="concern">Tell us about your concern <span aria-hidden="true">*</span></label>
+            <textarea id="concern" name="concern" maxlength="1000" required aria-required="true" aria-describedby="concern-count"></textarea>
+            <p class="counter" id="concern-count" aria-live="off">0 of 1000 characters</p>
+            <p class="error-text" id="err-concern" hidden></p>
+          </div>
+
+          <fieldset>
+            <legend class="visually-hidden">Consent</legend>
+            <label class="choice choice-consent" for="consent">
+              <input type="checkbox" id="consent" name="consent" required aria-required="true">
+              <span>I agree that Corvin Skin Clinic may use my details to contact me about my request. <span aria-hidden="true">*</span></span>
+            </label>
+            <p class="error-text" id="err-consent" hidden></p>
+          </fieldset>
+
+          <div class="honeypot" aria-hidden="true">
+            <label for="website">Leave this field empty</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-actions">
+            <button class="btn" type="submit" id="submit-btn">Send my request</button>
+            <button class="btn btn-ghost" type="reset" id="reset-btn">Clear form</button>
+          </div>
+          <p class="failure" id="submit-error" role="status" hidden></p>
+        </form>
+      </div>
+
+      <div id="request-success" class="success" role="status" tabindex="-1" hidden>
+        <h3 id="success-title">Thank you, your request has been received</h3>
+        <p>We will contact you to arrange your consultation. Your reference is <strong id="ref-code"></strong>.</p>
+        <p>Please keep this reference for your records.</p>
+        <button class="btn btn-ghost" type="button" id="new-request">Make another request</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Corvin Skin Clinic</strong></p>
+    <p>Private dermatology with four consultant dermatologists.</p>
+    <p><a href="#top">Back to top</a></p>
+    <p><small>This website does not give medical advice. If you are worried about your health, speak to your GP. For emergencies, call 999.</small></p>
+  </div>
+</footer>
+
+<noscript>
+  <p class="wrap">This form needs JavaScript to run. You can still read all the information on this page.</p>
+</noscript>
+
+<style>
+  .visually-hidden {
+    position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; padding: 0; border: 0;
+  }
+</style>
+
+<script>
+(function () {
+  'use strict';
+
+  var CONFIG = {
+    // Leave empty until a backend is connected. When empty, no network request is made.
+    endpoint: '',
+    maxConcern: 1000,
+    minConcern: 10,
+    earliestDob: '1900-01-01'
+  };
+
+  var FIELD_KEYS = ['name', 'dob', 'email', 'phone', 'reason', 'source', 'gpName', 'concern', 'consent'];
+  var FIELD_TARGETS = { source: 'source-group', consent: 'consent' };
+  var FIELD_LABELS = {
+    name: 'Full name', dob: 'Date of birth', email: 'Email address', phone: 'Phone number',
+    reason: 'What you would like help with', source: 'How you are referred',
+    gpName: 'GP name', concern: 'Your concern', consent: 'Consent'
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('request-form');
+  var submitBtn = $('submit-btn');
+  var toggle = $('nav-toggle');
+  var nav = $('site-nav');
+  var gpField = $('gp-field');
+  var concern = $('concern');
+  var concernCount = $('concern-count');
+  var dob = $('dob');
+
+  /* ---------- Helpers ---------- */
+
+  function todayISO() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1);
+    var day = String(d.getDate());
+    return d.getFullYear() + '-' + (m.length < 2 ? '0' + m : m) + '-' + (day.length < 2 ? '0' + day : day);
+  }
+
+  function isValidISODate(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    var parts = value.split('-').map(Number);
+    var d = new Date(parts[0], parts[1] - 1, parts[2]);
+    return d.getFullYear() === parts[0] && d.getMonth() === parts[1] - 1 && d.getDate() === parts[2];
+  }
+
+  function makeReference() {
+    var stamp = Date.now().toString(36).toUpperCase().slice(-5);
+    var rand = Math.floor(Math.random() * 36 * 36).toString(36).toUpperCase().padStart(2, '0');
+    return 'CSC-' + stamp + rand;
+  }
+
+  /* ---------- Pure validation (no DOM) ---------- */
+
+  // Returns an object of { fieldKey: message }. Empty object means valid.
+  function validate(d, today) {
+    var e = {};
+    today = today || todayISO();
+
+    var name = (d.name || '').trim();
+    if (!name) e.name = 'Please enter your full name.';
+    else if (name.length > 100) e.name = 'Please keep your name under 100 characters.';
+    else if (!/\p{L}/u.test(name)) e.name = 'Your name should include letters.';
+
+    var birth = (d.dob || '').trim();
+    if (!birth) e.dob = 'Please enter your date of birth.';
+    else if (!isValidISODate(birth)) e.dob = 'Please enter a real date of birth.';
+    else if (birth > today) e.dob = 'Your date of birth cannot be in the future.';
+    else if (birth < CONFIG.earliestDob) e.dob = 'Please check your date of birth.';
+
+    var email = (d.email || '').trim();
+    if (!email) e.email = 'Please enter your email address.';
+    else if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) e.email = 'Please enter an email address like name@example.com.';
+
+    var phone = (d.phone || '').trim();
+    var digits = phone.replace(/\D/g, '');
+    if (!phone) e.phone = 'Please enter your phone number.';
+    else if (!/^\+?[\d\s()-]+$/.test(phone) || digits.length < 10 || digits.length > 15) e.phone = 'Please enter a valid phone number with 10 to 15 digits.';
+
+    if (!d.reason) e.reason = 'Please choose what you would like help with.';
+
+    if (d.source !== 'self' && d.source !== 'gp') e.source = 'Please choose how you are referred.';
+
+    var gp = (d.gpName || '').trim();
+    if (d.source === 'gp') {
+      if (!gp) e.gpName = 'Please enter your GP’s name.';
+      else if (gp.length > 100) e.gpName = 'Please keep the GP name under 100 characters.';
+    }
+
+    var text = (d.concern || '').trim();
+    if (!text) e.concern = 'Please tell us a little about your concern.';
+    else if (text.length < CONFIG.minConcern) e.concern = 'Please give us a little more detail (at least ' + CONFIG.minConcern + ' characters).';
+    else if (text.length > CONFIG.maxConcern) e.concern = 'Please keep your message under ' + CONFIG.maxConcern + ' characters.';
+
+    if (d.consent !== true) e.consent = 'Please tick the box to agree before sending.';
+
+    return e;
+  }
+
+  /* ---------- DOM helpers ---------- */
+
+  function readForm() {
+    var fd = new FormData(form);
+    return {
+      name: fd.get('name') || '',
+      dob: fd.get('dob') || '',
+      email: fd.get('email') || '',
+      phone: fd.get('phone') || '',
+      contactPref: fd.get('contactPref') || '',
+      reason: fd.get('reason') || '',
+      source: fd.get('source') || '',
+      gpName: fd.get('gpName') || '',
+      concern: fd.get('concern') || '',
+      consent: $('consent').checked,
+      website: fd.get('website') || ''
+    };
+  }
+
+  function targetFor(key) {
+    return $(FIELD_TARGETS[key] || key);
+  }
+
+  function clearErrors() {
+    FIELD_KEYS.forEach(function (key) {
+      var t = targetFor(key);
+      var err = $('err-' + key);
+      if (err) { err.textContent = ''; err.hidden = true; }
+      if (t) {
+        t.removeAttribute('aria-invalid');
+        if (t.dataset.base !== undefined) {
+          if (t.dataset.base) t.setAttribute('aria-describedby', t.dataset.base);
+          else t.removeAttribute('aria-describedby');
+        }
+      }
+    });
+    $('error-summary').hidden = true;
+    $('error-list').textContent = '';
+  }
+
+  function showErrors(errors) {
+    var list = $('error-list');
+    list.textContent = '';
+    var firstTarget = null;
+
+    FIELD_KEYS.forEach(function (key) {
+      if (!errors[key]) return;
+      var t = targetFor(key);
+      var err = $('err-' + key);
+      err.textContent = errors[key];
+      err.hidden = false;
+
+      var base = t.dataset.base || '';
+      t.setAttribute('aria-describedby', (base + ' err-' + key).trim());
+      t.setAttribute('aria-invalid', 'true');
+      if (!firstTarget) firstTarget = t;
+
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '#' + t.id;
+      a.textContent = FIELD_LABELS[key] + ': ' + errors[key];
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+
+    $('error-summary').hidden = false;
+    $('error-summary').focus();
+    return firstTarget;
+  }
+
+  function setBusy(busy) {
+    submitBtn.disabled = busy;
+    submitBtn.textContent = busy ? 'Sending…' : 'Send my request';
+    submitBtn.setAttribute('aria-disabled', String(busy));
+  }
+
+  function showSuccess(ref) {
+    $('ref-code').textContent = ref;
+    $('form-area').hidden = true;
+    var box = $('request-success');
+    box.hidden = false;
+    box.focus();
+  }
+
+  function showSubmitError(message) {
+    var p = $('submit-error');
+    p.textContent = message;
+    p.hidden = false;
+  }
+
+  function clearSubmitError() {
+    var p = $('submit-error');
+    p.textContent = '';
+    p.hidden = true;
+  }
+
+  function updateGpField() {
+    var isGp = form.elements.source.value === 'gp';
+    gpField.hidden = !isGp;
+    $('gp-name').required = isGp;
+    $('gp-name').setAttribute('aria-required', String(isGp));
+    if (!isGp) {
+      $('gp-name').value = '';
+      var err = $('err-gpName');
+      err.textContent = ''; err.hidden = true;
+    }
+  }
+
+  function updateCounter() {
+    var len = concern.value.length;
+    concernCount.textContent = len + ' of ' + CONFIG.maxConcern + ' characters';
+  }
+
+  /* ---------- Init ---------- */
+
+  // Remember each field's hint ids so error descriptions can be added and removed cleanly.
+  FIELD_KEYS.forEach(function (key) {
+    var t = targetFor(key);
+    if (t) t.dataset.base = t.getAttribute('aria-describedby') || '';
+  });
+
+  dob.max = todayISO();
+  dob.min = CONFIG.earliestDob;
+
+  updateCounter();
+  updateGpField();
+
+  /* ---------- Navigation ---------- */
+
+  function setNav(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('is-open', open);
+  }
+
+  toggle.addEventListener('click', function () {
+    setNav(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  nav.addEventListener('click', function (ev) {
+    if (ev.target.tagName === 'A') setNav(false);
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setNav(false);
+      toggle.focus();
+    }
+  });
+
+  var desktop = window.matchMedia('(min-width: 768px)');
+  function onDesktopChange(ev) { if (ev.matches) setNav(false); }
+  if (desktop.addEventListener) desktop.addEventListener('change', onDesktopChange);
+  else if (desktop.addListener) desktop.addListener(onDesktopChange);
+
+  /* ---------- Form behaviour ---------- */
+
+  form.elements.source.forEach(function (radio) {
+    radio.addEventListener('change', updateGpField);
+  });
+
+  concern.addEventListener('input', updateCounter);
+
+  // Clear a field's error as soon as the user edits it, so messages do not linger.
+  form.addEventListener('input', function (ev) {
+    var key = ev.target.name === 'gpName' ? 'gpName' : ev.target.name;
+    if (!FIELD_KEYS.includes(key)) return;
+    var err = $('err-' + key);
+    if (err && !err.hidden) {
+      err.textContent = ''; err.hidden = true;
+      var t = targetFor(key);
+      if (t) {
+        t.removeAttribute('aria-invalid');
+        if (t.dataset.base) t.setAttribute('aria-describedby', t.dataset.base);
+        else t.removeAttribute('aria-describedby');
+      }
+    }
+  });
+
+  form.addEventListener('change', function (ev) {
+    if (ev.target.name === 'consent' || ev.target.name === 'source') {
+      var key = ev.target.name;
+      var err = $('err-' + key);
+      if (err && !err.hidden) { err.textContent = ''; err.hidden = true; }
+    }
+  });
+
+  form.addEventListener('reset', function () {
+    // Let the browser reset the fields first, then tidy up the dependent UI.
+    setTimeout(function () {
+      clearErrors();
+      clearSubmitError();
+      updateCounter();
+      updateGpField();
+    }, 0);
+  });
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    clearSubmitError();
+    clearErrors();
+
+    var data = readForm();
+    var errors = validate(data);
+
+    if (Object.keys(errors).length) {
+      showErrors(errors);
+      return;
+    }
+
+    // Honeypot: a filled-in hidden field means a bot. Pretend success, send nothing.
+    if (data.website) {
+      showSuccess(makeReference());
+      return;
+    }
+
+    if (!CONFIG.endpoint) {
+      showSubmitError('We could not send your request online just now. Please try again later.');
+      return;
+    }
+
+    if (submitBtn.disabled) return;
+    setBusy(true);
+
+    var payload = {
+      name: data.name.trim(),
+      dob: data.dob,
+      email: data.email.trim(),
+      phone: data.phone.trim(),
+      contactPref: data.contactPref,
+      reason: data.reason,
+      referredBy: data.source === 'gp' ? 'gp' : 'self',
+      gpName: data.source === 'gp' ? data.gpName.trim() : '',
+      concern: data.concern.trim(),
+      consent: true
+    };
+
+    var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (controller) controller.abort(); }, 15000);
+
+    fetch(CONFIG.endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        clearTimeout(timer);
+        setBusy(false);
+        form.reset();
+        showSuccess(makeReference());
+      })
+      .catch(function () {
+        clearTimeout(timer);
+        setBusy(false);
+        showSubmitError('Sorry, we could not send your request. Please check your connection and try again.');
+      });
+  });
+
+  $('new-request').addEventListener('click', function () {
+    $('request-success').hidden = true;
+    $('form-area').hidden = false;
+    $('name').focus();
+  });
+
+  // Expose the pure validator for testing. Not needed for normal use.
+  window.__cscValidate = validate;
+})();
+</script>
+</body>
+</html>

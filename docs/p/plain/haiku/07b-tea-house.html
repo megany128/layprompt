@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tsubaki Tea Room — Tea Ceremony &amp; Loose-Leaf Tea</title>
+<meta name="description" content="Reservation-only tea ceremonies with single-origin teas from Japan and Taiwan. Eight seats, 90 minutes, £45 per guest.">
+<style>
+  :root {
+    --cream: #f7f3ea;
+    --paper: #fffdf8;
+    --ink: #2b2a26;
+    --muted: #6b675c;
+    --moss: #3e5a43;
+    --moss-dark: #2c4130;
+    --camellia: #a23b3b;
+    --line: #e3dccb;
+    --focus: #d18a2b;
+    --radius: 6px;
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--cream);
+  }
+
+  img, svg { display: block; max-width: 100%; }
+
+  a { color: var(--moss-dark); }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--ink);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    z-index: 100;
+  }
+  .skip-link:focus { left: 1rem; top: 1rem; }
+
+  .wrap {
+    width: min(1080px, 92%);
+    margin: 0 auto;
+  }
+
+  /* ---------- Header ---------- */
+  header.site {
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .site-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    color: var(--moss-dark);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+  }
+  nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.95rem;
+    padding: 0.2rem 0;
+    border-bottom: 2px solid transparent;
+  }
+  nav a:hover, nav a:focus-visible { border-bottom-color: var(--moss); }
+  .nav-cta {
+    background: var(--moss);
+    color: #fff !important;
+    padding: 0.45rem 0.9rem;
+    border-radius: var(--radius);
+    border-bottom: none !important;
+  }
+  .nav-cta:hover { background: var(--moss-dark); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: 5rem 0 4.5rem;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(162, 59, 59, 0.08), transparent 40%),
+      linear-gradient(180deg, var(--cream), #efe8d8);
+  }
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.78rem;
+    color: var(--camellia);
+    margin: 0 0 0.75rem;
+    font-weight: 600;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    line-height: 1.15;
+    color: var(--moss-dark);
+    margin: 0 0 1rem;
+    max-width: 16ch;
+  }
+  .hero p.lead {
+    font-size: 1.15rem;
+    max-width: 54ch;
+    color: var(--muted);
+    margin: 0 0 2rem;
+  }
+  .btn {
+    display: inline-block;
+    background: var(--moss);
+    color: #fff;
+    text-decoration: none;
+    padding: 0.85rem 1.5rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-family: inherit;
+  }
+  .btn:hover { background: var(--moss-dark); }
+  .btn.secondary {
+    background: transparent;
+    color: var(--moss-dark);
+    border: 1.5px solid var(--moss);
+    margin-left: 0.5rem;
+  }
+  .btn.secondary:hover { background: var(--moss); color: #fff; }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+  .fact {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1rem 1.2rem;
+  }
+  .fact strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--moss-dark);
+  }
+  .fact span { font-size: 0.9rem; color: var(--muted); }
+
+  /* ---------- Sections ---------- */
+  section { padding: 4.5rem 0; }
+  section.alt { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    color: var(--moss-dark);
+    margin: 0 0 1rem;
+  }
+  h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.35rem;
+    color: var(--moss-dark);
+    margin: 0 0 0.4rem;
+  }
+  .section-intro { max-width: 62ch; color: var(--muted); margin: 0 0 2.5rem; }
+
+  /* ---------- Ceremony ---------- */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.5rem;
+    counter-reset: step;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .steps li {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+  .steps li::before {
+    counter-increment: step;
+    content: counter(step, decimal-leading-zero);
+    display: block;
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    color: var(--camellia);
+    margin-bottom: 0.4rem;
+  }
+  .steps p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+
+  .price-card {
+    margin-top: 2.5rem;
+    background: var(--moss-dark);
+    color: #f3efe4;
+    border-radius: var(--radius);
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .price-card .big {
+    font-family: var(--serif);
+    font-size: 2.6rem;
+    line-height: 1;
+  }
+  .price-card p { margin: 0.3rem 0 0; color: #d7dfd0; }
+  .price-card ul { margin: 0; padding-left: 1.1rem; color: #d7dfd0; }
+
+  /* ---------- Teas ---------- */
+  .tea-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .tea-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+  }
+  .origin {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    margin-bottom: 0.8rem;
+    background: #e6ece1;
+    color: var(--moss-dark);
+  }
+  .origin.tw { background: #f3e4df; color: var(--camellia); }
+  .tea-card p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+  .tea-note { margin-top: 1.5rem; font-size: 0.95rem; color: var(--muted); }
+
+  /* ---------- Shop ---------- */
+  .shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .shop-card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+    background: var(--cream);
+  }
+  .shop-card ul { margin: 0.6rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.98rem; }
+
+  /* ---------- Reservation ---------- */
+  .reserve-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .reserve-layout { grid-template-columns: 1fr; gap: 2rem; }
+  }
+  .reserve-info p { color: var(--muted); }
+  .reserve-info dl { margin: 1.5rem 0 0; }
+  .reserve-info dt { font-weight: 600; margin-top: 1rem; }
+  .reserve-info dd { margin: 0.1rem 0 0; color: var(--muted); }
+
+  form.reserve {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 2rem;
+  }
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 560px) {
+    .field-row { grid-template-columns: 1fr; }
+    form.reserve { padding: 1.4rem; }
+  }
+  .field { margin-bottom: 1.1rem; }
+  .field label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+  }
+  .field .hint { display: block; font-size: 0.85rem; color: var(--muted); font-weight: 400; }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #c9c1ad;
+    border-radius: var(--radius);
+    background: #fff;
+    color: var(--ink);
+  }
+  .field textarea { min-height: 90px; resize: vertical; }
+  .field input[aria-invalid="true"],
+  .field select[aria-invalid="true"] { border-color: var(--camellia); background: #fdf3f1; }
+  .error {
+    color: var(--camellia);
+    font-size: 0.88rem;
+    margin: 0.3rem 0 0;
+    min-height: 0;
+  }
+  .error:empty { display: none; }
+  .check {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+  }
+  .check input { margin-top: 0.3rem; }
+  .form-status {
+    margin-top: 1rem;
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius);
+    display: none;
+  }
+  .form-status.ok { display: block; background: #e6ece1; color: var(--moss-dark); }
+  .form-status.bad { display: block; background: #fdf3f1; color: var(--camellia); }
+  .form-status a { font-weight: 600; }
+  .small-print { font-size: 0.85rem; color: var(--muted); margin-top: 1rem; }
+
+  /* ---------- Visit / footer ---------- */
+  .visit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+  }
+  .visit-grid p { margin: 0; color: var(--muted); }
+  .visit-grid h3 { margin-bottom: 0.5rem; }
+
+  footer.site-footer {
+    background: var(--moss-dark);
+    color: #d7dfd0;
+    padding: 2.2rem 0;
+    font-size: 0.92rem;
+  }
+  footer.site-footer a { color: #f3efe4; }
+  .foot-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap site-inner">
+    <a class="brand" href="#top">Tsubaki Tea Room</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#ceremony">Ceremony</a></li>
+        <li><a href="#teas">Teas</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a class="nav-cta" href="#reserve">Reserve a seat</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <div id="top" class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Reservation only &middot; Eight seats</p>
+      <h1>A slow hour with tea from Japan and Taiwan</h1>
+      <p class="lead">
+        Tsubaki Tea Room hosts a 90-minute tea ceremony for small groups of up to eight.
+        Each session features single-origin teas, prepared and poured by hand, with time to taste,
+        ask questions and talk tea.
+      </p>
+      <a class="btn" href="#reserve">Request a reservation</a>
+      <a class="btn secondary" href="#shop">Shop loose-leaf tea</a>
+
+      <div class="facts" aria-label="Key facts">
+        <div class="fact"><strong>90 min</strong><span>per ceremony</span></div>
+        <div class="fact"><strong>£45</strong><span>per guest</span></div>
+        <div class="fact"><strong>8</strong><span>seats per session</span></div>
+        <div class="fact"><strong>JP &amp; TW</strong><span>single-origin teas</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ceremony -->
+  <section id="ceremony">
+    <div class="wrap">
+      <h2>The ceremony</h2>
+      <p class="section-intro">
+        Every session is booked for one party and runs for 90 minutes. We keep the group small so
+        that everyone sits close enough to see the tea being made and to taste it at the same time.
+      </p>
+
+      <ol class="steps">
+        <li>
+          <h3>Arrive and settle</h3>
+          <p>Remove your shoes at the entrance, take a seat and look at the tea utensils laid out before you.</p>
+        </li>
+        <li>
+          <h3>First tea</h3>
+          <p>We begin with a Japanese green tea, brewed in the way that suits its style, with a short talk on its origin.</p>
+        </li>
+        <li>
+          <h3>Second tea</h3>
+          <p>A Taiwanese oolong or black tea follows, so you can compare how terroir and processing change the cup.</p>
+        </li>
+        <li>
+          <h3>Tasting and questions</h3>
+          <p>Take your time with the cups, ask about the leaves and the growers, and leave with a note of what you liked.</p>
+        </li>
+      </ol>
+
+      <div class="price-card">
+        <div>
+          <div class="big">£45 <span style="font-size:1rem;">per guest</span></div>
+          <p>90 minutes &middot; up to 8 guests per session &middot; reservation only</p>
+        </div>
+        <ul>
+          <li>Two or more teas, poured by hand</li>
+          <li>Tea-ware and handmade cups used on the day</li>
+          <li>Tea notes to take home</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teas -->
+  <section id="teas" class="alt">
+    <div class="wrap">
+      <h2>Single-origin teas</h2>
+      <p class="section-intro">
+        We pour teas from a small number of Japanese and Taiwanese gardens and producers. Our menu changes
+        with the seasons, so the exact teas for your session are confirmed when we reply to your request.
+      </p>
+
+      <div class="tea-grid">
+        <article class="tea-card">
+          <span class="origin">Japan</span>
+          <h3>Green teas</h3>
+          <p>Sencha, gyokuro and other shaded or steamed green teas. Vegetal, sweet and umami-rich, from the main tea regions of Japan.</p>
+        </article>
+        <article class="tea-card">
+          <span class="origin">Japan</span>
+          <h3>Matcha</h3>
+          <p>Stone-ground shade-grown tea, whisked to order in the ceremony for a thick or thin cup.</p>
+        </article>
+        <article class="tea-card">
+          <span class="origin tw">Taiwan</span>
+          <h3>Oolong</h3>
+          <p>Lightly oxidised and roasted oolongs from high-mountain and lowland gardens, with floral, creamy or toasted notes.</p>
+        </article>
+        <article class="tea-card">
+          <span class="origin tw">Taiwan</span>
+          <h3>Black tea</h3>
+          <p>Malty, fruity and smooth black teas from Taiwanese estates, served at a lower temperature so the sweetness comes through.</p>
+        </article>
+      </div>
+
+      <p class="tea-note">
+        Tell us about any tea you dislike, or any allergy, when you book. Caffeine levels vary a lot between these teas,
+        so let us know if you are sensitive to it.
+      </p>
+    </div>
+  </section>
+
+  <!-- Shop -->
+  <section id="shop">
+    <div class="wrap">
+      <h2>Shop</h2>
+      <p class="section-intro">
+        Take the tea home. We sell loose-leaf tea from the same gardens we pour in the ceremony,
+        and handmade cups made by local potters.
+      </p>
+
+      <div class="shop-grid">
+        <div class="shop-card">
+          <span class="origin">Loose-leaf tea</span>
+          <h3>Teas from Japan</h3>
+          <ul>
+            <li>Sencha and gyokuro</li>
+            <li>Matcha tins</li>
+            <li>Sold in 50 g and 100 g bags</li>
+          </ul>
+        </div>
+        <div class="shop-card">
+          <span class="origin tw">Loose-leaf tea</span>
+          <h3>Teas from Taiwan</h3>
+          <ul>
+            <li>High-mountain and lowland oolong</li>
+            <li>Taiwanese black tea</li>
+            <li>Sold in 50 g and 100 g bags</li>
+          </ul>
+        </div>
+        <div class="shop-card">
+          <span class="origin">Handmade cups</span>
+          <h3>Cups to take home</h3>
+          <ul>
+            <li>Hand-thrown ceramic tea cups</li>
+            <li>Each cup is different, so no two are the same</li>
+            <li>Available in store and by request</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="tea-note">
+        Prices and stock change with each harvest. Ask us about the current price and availability for any tea or cup.
+        Items are collected in store or can be arranged by request.
+      </p>
+    </div>
+  </section>
+
+  <!-- Reservation -->
+  <section id="reserve" class="alt">
+    <div class="wrap reserve-layout">
+      <div class="reserve-info">
+        <h2>Request a reservation</h2>
+        <p>
+          Ceremonies are reservation only and seat up to eight guests. Send us a request with your preferred
+          date and time, and we will reply by email to confirm your session and the teas on the day.
+        </p>
+        <p>
+          We will only confirm once we have checked the session is free. Payment of £45 per guest is taken
+          when we confirm your booking.
+        </p>
+        <dl>
+          <dt>Ceremony length</dt>
+          <dd>90 minutes</dd>
+          <dt>Price</dt>
+          <dd>£45 per guest</dd>
+          <dt>Group size</dt>
+          <dd>1 to 8 guests per session</dd>
+          <dt>Cancellation</dt>
+          <dd>Please let us know as early as you can if your plans change.</dd>
+        </dl>
+      </div>
+
+      <form class="reserve" id="reserve-form" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+            <p class="error" id="name-error" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+            <p class="error" id="email-error" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone <span class="hint">Optional, in case we need to reach you on the day</span></label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel">
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="date">Preferred date</label>
+            <input id="date" name="date" type="date" required aria-describedby="date-error">
+            <p class="error" id="date-error" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="time">Preferred time</label>
+            <select id="time" name="time" required aria-describedby="time-error"></select>
+            <p class="error" id="time-error" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="guests">Number of guests</label>
+          <select id="guests" name="guests" required aria-describedby="guests-error"></select>
+          <p class="error" id="guests-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="notes">Tea preferences, allergies or accessibility needs <span class="hint">Optional</span></label>
+          <textarea id="notes" name="notes" rows="3"></textarea>
+        </div>
+
+        <div class="check">
+          <input id="policy" name="policy" type="checkbox" required aria-describedby="policy-error">
+          <label for="policy">I understand the ceremony is £45 per guest, lasts 90 minutes, and is reservation only.</label>
+        </div>
+        <p class="error" id="policy-error" role="alert" style="margin-top:-0.8rem;margin-bottom:0.8rem;"></p>
+
+        <button class="btn" type="submit">Send reservation request</button>
+
+        <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+
+        <p class="small-print">
+          This sends your request as an email from your own email app to our reservations inbox. Nothing is saved
+          on this website, and no booking is confirmed until we reply.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section id="visit">
+    <div class="wrap">
+      <h2>Visit us</h2>
+      <p class="section-intro">Reservation only. Please arrive a few minutes before your session starts.</p>
+      <div class="visit-grid">
+        <div>
+          <h3>Address</h3>
+          <p>[Street address]<br>[Town or city]<br>[Postcode]</p>
+        </div>
+        <div>
+          <h3>Opening hours</h3>
+          <p>[Days and hours of ceremonies]<br>Last session ends at [time]</p>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <p>Email: <a href="mailto:reservations@example.com">reservations@example.com</a><br>Phone: [phone number]</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-inner">
+    <span>&copy; Tsubaki Tea Room</span>
+    <span><a href="#reserve">Request a reservation</a> &middot; <a href="#shop">Shop</a> &middot; <a href="#visit">Visit</a></span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    // ----- Configuration (edit these) -----
+    // Where reservation requests are sent. Replace with your real reservations inbox.
+    var RESERVATIONS_EMAIL = "reservations@example.com";
+    // Start times offered for a 90-minute ceremony. Edit to match your schedule.
+    var TIME_SLOTS = ["11:00", "13:00", "15:00", "17:00", "19:00"];
+    var MAX_GUESTS = 8;
+
+    var form = document.getElementById("reserve-form");
+    var status = document.getElementById("form-status");
+    var dateInput = document.getElementById("date");
+    var timeSelect = document.getElementById("time");
+    var guestsSelect = document.getElementById("guests");
+
+    // Populate time and guest options.
+    var placeholderTime = new Option("Choose a time", "");
+    placeholderTime.disabled = true;
+    placeholderTime.selected = true;
+    timeSelect.add(placeholderTime);
+    TIME_SLOTS.forEach(function (t) { timeSelect.add(new Option(t, t)); });
+
+    var placeholderGuests = new Option("Choose number of guests", "");
+    placeholderGuests.disabled = true;
+    placeholderGuests.selected = true;
+    guestsSelect.add(placeholderGuests);
+    for (var i = 1; i <= MAX_GUESTS; i++) {
+      guestsSelect.add(new Option(i + (i === 1 ? " guest" : " guests"), String(i)));
+    }
+
+    // Earliest bookable date is today.
+    var today = new Date();
+    var pad = function (n) { return String(n).padStart(2, "0"); };
+    dateInput.min = today.getFullYear() + "-" + pad(today.getMonth() + 1) + "-" + pad(today.getDate());
+
+    function setError(input, message) {
+      var errEl = document.getElementById(input.id + "-error");
+      if (errEl) errEl.textContent = message || "";
+      if (message) {
+        input.setAttribute("aria-invalid", "true");
+      } else {
+        input.removeAttribute("aria-invalid");
+      }
+    }
+
+    function validate() {
+      var ok = true;
+      var name = document.getElementById("name");
+      var email = document.getElementById("email");
+      var policy = document.getElementById("policy");
+
+      var nameMsg = name.value.trim() ? "" : "Please enter your name.";
+      setError(name, nameMsg);
+      if (nameMsg) ok = false;
+
+      var emailValue = email.value.trim();
+      var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue);
+      var emailMsg = emailValue === "" ? "Please enter your email address." :
+                     (emailOk ? "" : "Please enter a valid email address.");
+      setError(email, emailMsg);
+      if (emailMsg) ok = false;
+
+      var dateMsg = "";
+      if (!dateInput.value) {
+        dateMsg = "Please choose a date.";
+      } else if (dateInput.value < dateInput.min) {
+        dateMsg = "Please choose today or a later date.";
+      }
+      setError(dateInput, dateMsg);
+      if (dateMsg) ok = false;
+
+      var timeMsg = timeSelect.value ? "" : "Please choose a time.";
+      setError(timeSelect, timeMsg);
+      if (timeMsg) ok = false;
+
+      var guestsMsg = guestsSelect.value ? "" : "Please choose the number of guests.";
+      setError(guestsSelect, guestsMsg);
+      if (guestsMsg) ok = false;
+
+      var policyMsg = policy.checked ? "" : "Please confirm you have read the ceremony details.";
+      document.getElementById("policy-error").textContent = policyMsg;
+      if (policyMsg) ok = false;
+
+      return ok;
+    }
+
+    function showStatus(kind, html) {
+      status.className = "form-status " + kind;
+      status.innerHTML = html;
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      status.className = "form-status";
+      status.innerHTML = "";
+
+      if (!validate()) {
+        var firstInvalid = form.querySelector("[aria-invalid='true'], #policy:not(:checked)");
+        if (firstInvalid) firstInvalid.focus();
+        showStatus("bad", "Please fix the highlighted fields and try again.");
+        return;
+      }
+
+      var data = new FormData(form);
+      var guests = data.get("guests");
+      var lines = [
+        "Reservation request for Tsubaki Tea Room",
+        "",
+        "Name: " + data.get("name").trim(),
+        "Email: " + data.get("email").trim(),
+        "Phone: " + (data.get("phone") || "not given").trim(),
+        "Preferred date: " + data.get("date"),
+        "Preferred time: " + data.get("time"),
+        "Guests: " + guests,
+        "Tea preferences, allergies or access needs: " + ((data.get("notes") || "").trim() || "none"),
+        "",
+        "Price: £45 per guest. Please reply to confirm availability and payment."
+      ];
+
+      var subject = "Reservation request: " + data.get("date") + " at " + data.get("time") + " for " + guests;
+      var mailto = "mailto:" + RESERVATIONS_EMAIL +
+                   "?subject=" + encodeURIComponent(subject) +
+                   "&body=" + encodeURIComponent(lines.join("\n"));
+
+      // Opens the guest's own email app with the request filled in. The page itself makes no network calls.
+      window.location.href = mailto;
+
+      showStatus("ok",
+        "Your request is ready in your email app. Please press send to complete it. " +
+        "If nothing opened, email us directly at <a href=\"mailto:" + RESERVATIONS_EMAIL + "\">" +
+        RESERVATIONS_EMAIL + "</a>.");
+    });
+  })();
+</script>
+
+</body>
+</html>

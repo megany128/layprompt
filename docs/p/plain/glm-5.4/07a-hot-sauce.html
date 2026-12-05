@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GUTPUNCH — Small-Batch Hot Sauce · Five Heat Levels, One Waiver</title>
+<meta name="description" content="Gutpunch small-batch hot sauce. Five heat levels up to a 1.2M Scoville Carolina Reaper haymaker. $9 a bottle, online and at chili festivals. Sign the waiver for the monthly wing challenge.">
+<style>
+/* ============ FOUNDATION ============ */
+:root{
+  --bg:#161110; --bg2:#1e1713; --ink:#211713;
+  --cream:#f2e6d0; --dim:#b7a58c; --line:#3a2d24;
+  --red:#e2452c; --red-deep:#c22a1c; --amber:#e8a33d;
+  --disp:Impact,'Haettenschweiler','Arial Narrow Bold','Franklin Gothic Medium',sans-serif;
+  --mono:'Courier New',ui-monospace,Menlo,monospace;
+  --serif:Georgia,'Times New Roman',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font:1rem/1.6 var(--serif);-webkit-font-smoothing:antialiased}
+/* film-grain texture, inline — no network */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+::selection{background:var(--red);color:var(--cream)}
+:focus-visible{outline:2px dashed var(--red);outline-offset:3px}
+img,svg{display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+section{scroll-margin-top:76px}
+
+/* shake — the signature gut punch, amplitude driven by --amp */
+@keyframes shake{
+  10%{transform:translate3d(calc(var(--amp)*-1),calc(var(--amp)*.6),0) rotate(calc(var(--amp)*-.06deg))}
+  20%{transform:translate3d(var(--amp),calc(var(--amp)*-.5),0) rotate(calc(var(--amp)*.08deg))}
+  30%{transform:translate3d(calc(var(--amp)*-.8),calc(var(--amp)*-.4),0)}
+  40%{transform:translate3d(calc(var(--amp)*.7),var(--amp),0) rotate(calc(var(--amp)*-.05deg))}
+  50%{transform:translate3d(calc(var(--amp)*-.6),calc(var(--amp)*.3),0)}
+  60%{transform:translate3d(var(--amp),calc(var(--amp)*-.6),0) rotate(calc(var(--amp)*.04deg))}
+  70%{transform:translate3d(calc(var(--amp)*-.4),0,0)}
+  80%{transform:translate3d(calc(var(--amp)*.3),calc(var(--amp)*.4),0)}
+  90%{transform:translate3d(calc(var(--amp)*-.2),0,0)}
+  100%{transform:none}
+}
+#page.shaking{animation:shake .55s linear}
+#flash{position:fixed;inset:0;background:var(--red);opacity:0;pointer-events:none;z-index:150}
+
+/* ============ BUTTONS & TYPE ============ */
+.btn{display:inline-block;font:700 .72rem var(--mono);letter-spacing:.2em;text-transform:uppercase;
+  border:2px solid var(--cream);color:var(--cream);padding:.85rem 1.5rem;text-decoration:none;
+  transition:background .15s,color .15s,transform .1s;user-select:none}
+.btn:hover{background:var(--cream);color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn-red{background:var(--red);border-color:var(--red);color:var(--cream)}
+.btn-red:hover{background:var(--cream);border-color:var(--cream);color:var(--ink)}
+.btn.wide{display:block;width:100%;text-align:center}
+.btn-s{font-size:.62rem;padding:.45rem .8rem;border-width:2px}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.kicker{font:700 .68rem var(--mono);letter-spacing:.22em;color:var(--dim)}
+.kicker .k-red{color:var(--red)}
+.sec{padding:5.5rem clamp(1.2rem,4vw,4rem)}
+.sec-head{margin-bottom:2.6rem}
+.sec-kicker{font:700 .7rem var(--mono);letter-spacing:.24em;color:var(--red);margin-bottom:.7rem}
+.sec-kicker::before{content:"";display:inline-block;width:34px;height:1px;background:var(--red);vertical-align:middle;margin-right:.7rem}
+.sec-title{font-family:var(--disp);font-weight:400;font-size:clamp(2.6rem,5.5vw,4.4rem);line-height:.9;letter-spacing:.01em}
+.sec-title-row{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
+.sec-note{font:700 .66rem var(--mono);letter-spacing:.16em;color:var(--dim);text-align:right;line-height:2}
+
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+/* ============ HEADER ============ */
+header#top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:2rem;
+  padding:.85rem clamp(1.2rem,4vw,4rem);background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{font-family:var(--disp);font-size:1.5rem;letter-spacing:.04em;text-decoration:none;display:flex;align-items:center;gap:.35rem}
+.logo-mark{width:9px;height:9px;background:var(--red);transform:rotate(45deg);display:inline-block}
+header#top nav{display:flex;gap:1.8rem;margin-left:auto}
+header#top nav a{font:700 .66rem var(--mono);letter-spacing:.18em;text-decoration:none;color:var(--dim);padding:.4rem 0}
+header#top nav a:hover{color:var(--cream)}
+.head-right{display:flex;gap:.8rem;align-items:center;margin-left:auto}
+header#top nav + .head-right{margin-left:0}
+#menuBtn{display:none;font:700 .66rem var(--mono);letter-spacing:.18em;border:2px solid var(--cream);padding:.45rem .8rem}
+#cartBtn{font:700 .66rem var(--mono);letter-spacing:.18em;border:2px solid var(--cream);padding:.45rem .8rem;display:flex;align-items:center;gap:.5rem}
+#cartBtn:hover{background:var(--cream);color:var(--ink)}
+#cartCount{background:var(--red);color:var(--cream);min-width:1.5em;text-align:center;padding:.05em .3em;font-weight:700}
+#cartBtn.bump #cartCount{animation:bump .35s}
+@keyframes bump{40%{transform:scale(1.5)}}
+#mobileMenu{display:none;position:fixed;top:64px;left:0;right:0;z-index:35;background:var(--bg2);border-bottom:2px solid var(--cream);padding:1.4rem clamp(1.2rem,4vw,4rem)}
+#mobileMenu.open{display:block}
+#mobileMenu a{display:block;font-family:var(--disp);font-size:1.7rem;text-decoration:none;padding:.5rem 0;border-bottom:1px solid var(--line)}
+
+/* ============ HERO ============ */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;
+  padding:3.5rem clamp(1.2rem,4vw,4rem) 4.5rem;min-height:calc(100vh - 60px)}
+.hero h1{font-family:var(--disp);font-weight:400;font-size:clamp(4.6rem,14vw,12.5rem);line-height:.83;letter-spacing:.01em;margin:.9rem 0 1.4rem}
+.hero h1 span{color:var(--red)}
+.hero-sub{max-width:34rem;font-size:1.12rem;color:var(--dim)}
+.hero-sub .hot-word{color:var(--red);font-style:italic}
+.hero-cta{display:flex;gap:1rem;margin:1.9rem 0 1.2rem;flex-wrap:wrap}
+.hero-tail{font:italic .92rem var(--serif);color:var(--dim)}
+.hero-stage{position:relative;width:fit-content;margin:0 auto;padding:2.2rem 2.4rem}
+.hero-bottle{position:relative;z-index:1;animation:sway 5s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(1.1deg)}}
+.tape{position:absolute;left:-8%;right:-8%;top:57%;transform:rotate(-5deg);z-index:0;
+  background:var(--ink);border:2px solid var(--cream);color:var(--cream);
+  font:700 .66rem var(--mono);letter-spacing:.2em;padding:.55rem 0;text-align:center;white-space:nowrap;overflow:hidden}
+.anno{position:absolute;z-index:2;font:11px/1.55 var(--mono);letter-spacing:.06em;color:var(--dim);max-width:190px}
+.anno::before{content:"";display:block;width:46px;height:1px;background:var(--cream);margin-bottom:.45rem}
+.a1{top:7%;right:-4%}.a2{top:42%;left:-9%}.a3{bottom:9%;right:-2%}
+@media(max-width:1150px){.anno{display:none}}
+
+/* ============ TICKER ============ */
+.ticker{overflow:hidden;border-block:2px solid var(--cream);background:var(--bg2)}
+.tk-track{display:flex;width:max-content;animation:tick 30s linear infinite}
+.tk-track span{font:700 .72rem var(--mono);letter-spacing:.2em;padding:.75rem 0;white-space:nowrap}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ============ HEAT LADDER ============ */
+#heatLadder{border-top:1px solid var(--line)}
+.lrow{border-bottom:1px solid var(--line);border-left:6px solid var(--lv);transition:background .15s}
+.lrow:hover{background:var(--bg2)}
+.lrow--max{background:#26100a}
+.lrow--max::before{content:"";display:block;height:7px;
+  background:repeating-linear-gradient(-45deg,var(--red-deep) 0 12px,var(--ink) 12px 24px)}
+.row-main{display:grid;grid-template-columns:2.6rem minmax(9rem,1.15fr) 96px minmax(7rem,1fr) 7.4rem auto 1.3rem;
+  align-items:center;gap:1rem;padding:1rem 1.2rem .95rem .8rem;cursor:pointer;user-select:none}
+.r-num{font-family:var(--disp);font-size:1.15rem;color:var(--dim)}
+.r-name b{display:block;font-family:var(--disp);font-weight:400;font-size:1.4rem;letter-spacing:.03em;line-height:1.05}
+.r-name em{display:block;font:italic .85rem var(--serif);color:var(--dim)}
+.pips{display:flex;gap:7px}
+.pips i{width:8px;height:8px;border:1px solid var(--dim);transform:rotate(45deg)}
+.pips i.on{background:var(--lv);border-color:var(--lv)}
+.r-bar{height:10px;border:1px solid var(--line)}
+.r-bar i{display:block;height:100%;background:var(--lv)}
+.r-shu{font-family:var(--disp);font-size:1.2rem;text-align:right;line-height:1}
+.r-shu small{display:block;font:700 .58rem var(--mono);letter-spacing:.2em;color:var(--dim);margin-top:.2rem}
+.lrow--max .r-shu{font-size:1.9rem;color:var(--red)}
+.r-buy{display:flex;align-items:center;gap:.7rem;justify-self:end}
+.r-price{font:700 .8rem var(--mono);color:var(--dim)}
+.chev{position:relative;width:14px;height:14px;justify-self:end;transition:transform .3s}
+.chev::before,.chev::after{content:"";position:absolute;background:var(--dim)}
+.chev::before{left:0;right:0;top:6px;height:2px}
+.chev::after{top:0;bottom:0;left:6px;width:2px}
+.lrow.open .chev{transform:rotate(45deg)}
+.row-details{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.lrow.open .row-details{grid-template-rows:1fr}
+.rd-in{overflow:hidden;min-height:0;display:grid;grid-template-columns:auto 1fr auto;gap:1.6rem;align-items:center;
+  padding:0 1.4rem 0 3.4rem}
+.lrow.open .rd-in{padding:1.1rem 1.4rem 1.7rem 3.4rem}
+.rd-copy{display:grid;gap:.8rem}
+.rd-block span{display:inline-block;font:700 .6rem var(--mono);letter-spacing:.2em;color:var(--red);width:6.4rem}
+.rd-block{font:italic .95rem var(--serif);color:var(--dim)}
+@media(max-width:900px){
+  .row-main{grid-template-columns:2rem 1fr auto auto;grid-template-areas:
+    "num name shu buy" "num bar bar bar" "num pips pips pips";row-gap:.7rem}
+  .r-num{grid-area:num}.r-name{grid-area:name}.r-shu{grid-area:shu}.r-bar{grid-area:bar}
+  .r-buy{grid-area:buy}.pips{grid-area:pips}.chev{display:none}
+  .rd-in{grid-template-columns:1fr;padding-left:1.4rem}
+  .rd-add{justify-self:start}
+}
+
+/* ============ HAYMAKER FEATURE ============ */
+#haymaker{background:var(--red-deep);color:var(--cream);border-block:3px solid var(--ink);
+  display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center;
+  padding:5rem clamp(1.2rem,4vw,4rem)}
+#haymaker .sec-kicker{color:var(--cream)}
+#haymaker .sec-kicker::before{background:var(--cream)}
+.feat-num{font-family:var(--disp);font-size:clamp(3.8rem,9vw,8.5rem);line-height:.85;letter-spacing:.01em;margin:1rem 0 .5rem}
+.feat-unit{font:700 .7rem var(--mono);letter-spacing:.24em;border-block:1px solid var(--cream);padding:.55rem 0;margin-bottom:1.4rem}
+.feat-copy{max-width:36rem;color:#f6d9c4}
+.punch-mod{text-align:center;justify-self:center}
+.punch-label{font:700 .7rem var(--mono);letter-spacing:.24em;margin-bottom:1.1rem}
+.punch-wrap{position:relative;width:250px;height:250px;margin:0 auto}
+.punch-wrap svg{position:absolute;inset:0}
+#punchBtn{position:absolute;inset:0;margin:auto;width:170px;height:170px;border-radius:50%;
+  font-family:var(--disp);font-size:1.5rem;letter-spacing:.08em;color:var(--cream);
+  border:2px solid transparent;user-select:none;touch-action:none;transition:transform .12s}
+#punchBtn:hover{transform:scale(1.04)}
+#punchBtn.holding{transform:scale(.95)}
+.punch-hint{font:700 .62rem var(--mono);letter-spacing:.2em;color:#f6d9c4;margin-top:1rem}
+.punch-out{margin-top:1.1rem;font:.78rem/1.7 var(--mono);letter-spacing:.05em;min-height:5.4em;max-width:22rem;margin-inline:auto}
+.punch-out b{color:var(--ink);background:var(--cream);padding:0 .3em}
+.punch-out .quip{display:block;font:italic .85rem var(--serif);color:#f6d9c4;margin-top:.5rem}
+#punchBest{font:700 .62rem var(--mono);letter-spacing:.18em;margin-top:.8rem;color:#f6d9c4}
+@media(max-width:900px){#haymaker{grid-template-columns:1fr}}
+
+/* ============ WING CHALLENGE ============ */
+.ch-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:3.5rem;align-items:start}
+@media(max-width:980px){.ch-grid{grid-template-columns:1fr}}
+.rules{list-style:none;margin-top:1.6rem}
+.rules li{display:grid;grid-template-columns:2.6rem 1fr;gap:.6rem;padding:.85rem 0;border-top:1px solid var(--line)}
+.rules li span{font:700 .78rem var(--mono);color:var(--red);padding-top:.25rem}
+.ch-sub{font:italic 1.02rem var(--serif);color:var(--dim);max-width:30rem}
+.wall{margin-top:2.6rem}
+.wall h3{font:700 .7rem var(--mono);letter-spacing:.22em;color:var(--amber);margin-bottom:.6rem}
+#wallList{list-style:none}
+#wallList li{display:grid;grid-template-columns:1fr 4.2rem 4.2rem 3.2rem;gap:.5rem;align-items:baseline;
+  padding:.6rem 0;border-top:1px solid var(--line);font:.82rem var(--mono)}
+#wallList li.dnf{opacity:.5}
+#wallList .rec{grid-column:1/-1;color:var(--red);font-weight:700;letter-spacing:.14em;font-size:.62rem}
+.w-note{font:italic .78rem var(--serif);color:var(--dim)}
+#spotsLine{font:700 .68rem var(--mono);letter-spacing:.18em;color:var(--amber);margin-bottom:1rem}
+
+/* the waiver — paper */
+.paper{background:#efe3cc;color:var(--ink);border:2px solid var(--ink);padding:2rem clamp(1.2rem,3vw,2.4rem);
+  transform:rotate(-.4deg);box-shadow:8px 8px 0 rgba(0,0,0,.35)}
+.paper-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-bottom:3px double var(--ink);padding-bottom:.7rem}
+.paper-top h3{font-family:var(--disp);font-weight:400;font-size:1.55rem;letter-spacing:.03em}
+.paper-top span{font:700 .62rem var(--mono);letter-spacing:.2em;color:var(--red-deep)}
+.paper label{display:block;font:700 .6rem var(--mono);letter-spacing:.2em;margin:1.15rem 0 .2rem}
+.paper input[type=text],.paper input[type=email],.paper select{width:100%;background:transparent;border:0;
+  border-bottom:2px solid var(--ink);border-radius:0;font:1.02rem var(--mono);padding:.35rem 0;color:var(--ink)}
+.paper select{padding:.35rem 0;appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23211713'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right .2rem center}
+.clause{display:grid;grid-template-columns:1fr auto;gap:1.2rem;align-items:end;padding:.9rem 0;border-top:1px dashed var(--ink)}
+.clause p{font:.95rem/1.55 var(--serif)}
+.clause p b{font-family:var(--mono)}
+.init{white-space:nowrap;display:flex;align-items:center;gap:.5rem;margin:0}
+.init-in{width:3.4ch;text-align:center;border:2px solid var(--ink)!important;font-weight:700;text-transform:uppercase}
+.age-row{display:flex;gap:.7rem;align-items:flex-start;margin:1.2rem 0 1.4rem;font:.88rem/1.5 var(--serif)}
+.age-row input{margin-top:.25rem;accent-color:var(--red-deep);width:1.1rem;height:1.1rem}
+.paper .btn-red{width:100%;text-align:center}
+.paper .btn-red:hover{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.err{display:block;font:700 .72rem var(--mono);color:var(--red-deep);margin-top:.8rem}
+.paper.wobble{animation:wob .4s}
+@keyframes wob{25%{transform:rotate(.6deg) translateX(-5px)}75%{transform:rotate(-1.4deg) translateX(5px)}}
+.stamp{display:inline-block;border:4px double var(--red-deep);color:var(--red-deep);
+  font:700 .85rem var(--mono);letter-spacing:.22em;padding:.6rem 1.2rem;transform:rotate(-7deg);margin:.4rem 0 1.2rem}
+.stamp.animate{animation:stampIn .5s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes stampIn{0%{transform:rotate(-16deg) scale(2.6);opacity:0}55%{opacity:1}100%{transform:rotate(-7deg) scale(1)}}
+#waiverDone h4{font-family:var(--disp);font-weight:400;font-size:1.8rem;margin-bottom:.7rem}
+#contNo{color:var(--red-deep)}
+#waiverDone p{font:.98rem/1.6 var(--serif)}
+#waiverDone .fine{font:italic .85rem var(--serif);color:#5c4b3a;margin-top:.8rem}
+#waiverDone .btn{margin-top:1.4rem}
+[hidden]{display:none!important}
+
+/* ============ FIND US ============ */
+.find-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:3.5rem;align-items:start}
+@media(max-width:900px){.find-grid{grid-template-columns:1fr}}
+.find-grid h3{font-family:var(--disp);font-weight:400;font-size:1.8rem;letter-spacing:.03em;margin-bottom:1rem}
+.find-grid h3::after{content:"";display:block;width:44px;height:3px;background:var(--red);margin-top:.5rem}
+.find-online p{color:var(--dim);max-width:28rem;margin-bottom:1rem}
+.find-online .btn{margin-top:.6rem}
+.fests{list-style:none;margin-top:.6rem}
+.fests li{display:grid;grid-template-columns:6.4rem 1fr;gap:1.1rem;padding:1rem .4rem;border-top:1px solid var(--line);transition:background .15s,box-shadow .15s}
+.fests li:hover{background:var(--bg2);box-shadow:inset 4px 0 0 var(--red)}
+.f-date{font:700 .74rem/1.6 var(--mono);color:var(--amber)}
+.f-name{font-family:var(--disp);font-weight:400;font-size:1.25rem;letter-spacing:.03em}
+.f-city{font:700 .62rem var(--mono);letter-spacing:.16em;color:var(--dim);margin:.15rem 0 .3rem}
+.f-note{font:italic .88rem var(--serif);color:var(--dim)}
+.fest-note{margin-top:1.4rem;font:italic .92rem var(--serif);color:var(--dim)}
+.fest-note a{color:var(--red)}
+
+/* ============ FOOTER ============ */
+footer{border-top:2px solid var(--cream);padding:3rem clamp(1.2rem,4vw,4rem) 2rem;overflow:hidden}
+.foot-word{font-family:var(--disp);font-size:clamp(3.4rem,13vw,11rem);line-height:1;white-space:nowrap;
+  color:transparent;-webkit-text-stroke:1px var(--cream);opacity:.55;text-align:center;user-select:none}
+.foot-row{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;align-items:center;
+  border-top:1px solid var(--line);margin-top:2rem;padding-top:1.4rem}
+.foot-row p,.foot-row a{font:700 .62rem var(--mono);letter-spacing:.18em;color:var(--dim);text-decoration:none}
+.foot-row nav{display:flex;gap:1.6rem}
+.foot-row a:hover{color:var(--cream)}
+.legal{margin-top:1.6rem;font:italic .8rem/1.7 var(--serif);color:#7d6d59}
+
+/* ============ CART DRAWER / MENU / TOASTS ============ */
+#scrim{position:fixed;inset:0;background:rgba(12,8,6,.6);opacity:0;pointer-events:none;transition:opacity .3s;z-index:50}
+#scrim.show{opacity:1;pointer-events:auto}
+#cart{position:fixed;top:0;right:0;height:100%;width:min(430px,100%);background:var(--bg2);z-index:60;
+  border-left:2px solid var(--cream);display:flex;flex-direction:column;
+  transform:translateX(105%);transition:transform .35s cubic-bezier(.3,1,.4,1)}
+#cart.open{transform:none}
+.cart-head{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.3rem;border-bottom:1px solid var(--line)}
+.cart-head span{font-family:var(--disp);font-size:1.25rem;letter-spacing:.05em}
+.x{font:700 1.2rem var(--mono);color:var(--dim);padding:.2rem .5rem}
+.x:hover{color:var(--red)}
+.cart-body{flex:1;overflow-y:auto;padding:.4rem 1.3rem}
+.ci{display:flex;align-items:center;gap:.9rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.chip{width:14px;height:34px;flex:none;border:1px solid var(--cream)}
+.ci-info{flex:1}
+.ci-info b{display:block;font-family:var(--disp);font-weight:400;font-size:1.1rem;letter-spacing:.04em}
+.ci-info span{font:700 .68rem var(--mono);color:var(--dim)}
+.ci-q{display:flex;align-items:center;gap:.55rem;font:700 .9rem var(--mono)}
+.ci-q button{border:1px solid var(--dim);width:1.6rem;height:1.6rem;line-height:1;color:var(--cream)}
+.ci-q button:hover{border-color:var(--red);color:var(--red)}
+.cart-empty{padding:2rem 0;font:italic .95rem var(--serif);color:var(--dim)}
+.cart-foot{padding:1.1rem 1.3rem 1.4rem;border-top:2px solid var(--cream)}
+.c-row{display:flex;justify-content:space-between;font:700 .8rem var(--mono);letter-spacing:.1em;margin-bottom:.4rem}
+.c-note{font:italic .82rem var(--serif);color:var(--dim);margin-bottom:1rem}
+.cart-foot label{display:block;font:700 .58rem var(--mono);letter-spacing:.2em;margin-bottom:.3rem}
+.cart-foot input{width:100%;background:var(--bg);border:2px solid var(--cream);color:var(--cream);
+  font:1rem var(--mono);padding:.55rem .7rem;margin-bottom:1rem}
+.linkish{font:italic .82rem var(--serif);color:var(--dim);text-decoration:underline;margin-top:.7rem}
+.linkish:hover{color:var(--cream)}
+#orderDone p{font:italic .95rem/1.6 var(--serif);color:var(--dim);margin:.8rem 0 1.2rem}
+#orderDone b{color:var(--cream)}
+#toasts{position:fixed;left:1.2rem;bottom:1.2rem;z-index:210;display:flex;flex-direction:column;gap:.6rem}
+.toast{background:var(--ink);border:2px solid var(--cream);border-left:6px solid var(--red);
+  font:700 .7rem var(--mono);letter-spacing:.1em;padding:.7rem 1rem;max-width:20rem;
+  animation:tIn .3s ease}
+.toast.out{opacity:0;transform:translateX(-12px);transition:.4s}
+@keyframes tIn{from{opacity:0;transform:translateY(10px)}}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:0;text-align:left}
+  .hero-stage{margin:1.5rem auto 0}
+}
+@media(max-width:820px){
+  header#top nav{display:none}
+  #menuBtn{display:block}
+}
+@media (prefers-reduced-motion:reduce){
+  #page.shaking,.hero-bottle{animation:none}
+  .tk-track{animation-duration:120s}
+}
+</style>
+</head>
+<body>
+<div id="page">
+
+  <!-- ============ HEADER ============ -->
+  <header id="top">
+    <a class="logo" href="#top">GUT<span class="logo-mark"></span>PUNCH</a>
+    <nav>
+      <a href="#lineup">THE LINEUP</a>
+      <a href="#haymaker">THE HAYMAKER</a>
+      <a href="#challenge">WING CHALLENGE</a>
+      <a href="#find">FIND US</a>
+    </nav>
+    <div class="head-right">
+      <button id="menuBtn" aria-label="Menu">MENU</button>
+      <button id="cartBtn" aria-label="Open cart">CART <span id="cartCount">0</span></button>
+    </div>
+  </header>
+  <div id="mobileMenu">
+    <a href="#lineup">THE LINEUP</a>
+    <a href="#haymaker">THE HAYMAKER</a>
+    <a href="#challenge">WING CHALLENGE</a>
+    <a href="#find">FIND US</a>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">SMALL-BATCH HOT SAUCE · EST. 2021 · <span class="k-red">ZERO MERCY</span></p>
+      <h1>GUT<br><span>PUNCH</span></h1>
+      <p class="hero-sub">Five heat levels — from a polite jab to a 1.2-million-Scoville
+        <em class="hot-word">haymaker</em>. $9 a bottle, online and at chili festivals. Regret ships free.</p>
+      <div class="hero-cta">
+        <a class="btn btn-red" href="#lineup">SEE THE LINEUP</a>
+        <a class="btn" href="#challenge">SIGN THE WAIVER</a>
+      </div>
+      <p class="hero-tail">Also at chili festivals — we're the booth surrounded by people making bad decisions on camera.</p>
+    </div>
+    <div class="hero-stage">
+      <div class="tape">HAYMAKER · BATCH №07 · 1,200,000 SHU · HANDLE WITH RESPECT</div>
+      <div class="anno a1">WHOLE CAROLINA REAPERS, MASHED BY HAND. NO EXTRACT, EVER.</div>
+      <div class="anno a2">5 FL OZ · SMALL BATCH №07 · HAND-STAMPED LABELS</div>
+      <div class="anno a3">THE PART THAT HURTS.</div>
+      <div class="hero-bottle" id="heroBottle"></div>
+    </div>
+  </section>
+
+  <!-- ============ TICKER ============ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="tk-track">
+      <span>GUTPUNCH HOT SAUCE /// FIVE HEAT LEVELS /// CAROLINA REAPER — 1,200,000 SHU /// $9 A BOTTLE, ONLINE &amp; AT CHILI FESTIVALS /// NO EXTRACT, EVER /// MONTHLY WING CHALLENGE — SIGN THE WAIVER /// GUTPUNCH HOT SAUCE /// FIVE HEAT LEVELS /// CAROLINA REAPER — 1,200,000 SHU /// $9 A BOTTLE, ONLINE &amp; AT CHILI FESTIVALS /// NO EXTRACT, EVER /// MONTHLY WING CHALLENGE — SIGN THE WAIVER ///&nbsp;</span>
+      <span>GUTPUNCH HOT SAUCE /// FIVE HEAT LEVELS /// CAROLINA REAPER — 1,200,000 SHU /// $9 A BOTTLE, ONLINE &amp; AT CHILI FESTIVALS /// NO EXTRACT, EVER /// MONTHLY WING CHALLENGE — SIGN THE WAIVER /// GUTPUNCH HOT SAUCE /// FIVE HEAT LEVELS /// CAROLINA REAPER — 1,200,000 SHU /// $9 A BOTTLE, ONLINE &amp; AT CHILI FESTIVALS /// NO EXTRACT, EVER /// MONTHLY WING CHALLENGE — SIGN THE WAIVER ///&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- ============ 01 · LINEUP ============ -->
+  <section id="lineup" class="sec">
+    <header class="sec-head rv">
+      <p class="sec-kicker">01 — THE LINEUP</p>
+      <div class="sec-title-row">
+        <h2 class="sec-title">PICK YOUR PUNCH</h2>
+        <p class="sec-note">$9 A BOTTLE · 5 FL OZ<br>SHIPS EVERY MONDAY</p>
+      </div>
+    </header>
+    <div id="heatLadder"></div>
+  </section>
+
+  <!-- ============ 02 · HAYMAKER ============ -->
+  <section id="haymaker">
+    <div class="rv">
+      <p class="sec-kicker">02 — THE FLAGSHIP</p>
+      <div class="feat-num">1,200,000</div>
+      <p class="feat-unit">SCOVILLE HEAT UNITS · WHOLE CAROLINA REAPERS</p>
+      <p class="feat-copy">This is the one people film themselves taking. Whole Carolina Reapers —
+        fermented slow, mashed in batches of forty bottles. No oleoresin capsicum, no "extract":
+        that's how big brands fake a number. We'd rather hurt you honestly.</p>
+    </div>
+    <div class="punch-mod rv">
+      <p class="punch-label">THINK YOU CAN TAKE IT?</p>
+      <div class="punch-wrap">
+        <svg viewBox="0 0 140 140" aria-hidden="true">
+          <circle cx="70" cy="70" r="64" fill="none" stroke="rgba(242,230,208,.3)" stroke-width="3"/>
+          <circle id="ringFg" cx="70" cy="70" r="64" fill="none" stroke="#f2e6d0" stroke-width="6"
+                  stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="402" transform="rotate(-90 70 70)"/>
+        </svg>
+        <button id="punchBtn">HOLD</button>
+      </div>
+      <p class="punch-hint">PRESS &amp; HOLD. THE LONGER YOU HOLD, THE HARDER IT HITS.</p>
+      <div class="punch-out" id="punchOut">You haven't been hit yet. The Haymaker is patient.</div>
+      <p id="punchBest"></p>
+    </div>
+  </section>
+
+  <!-- ============ 03 · WING CHALLENGE ============ -->
+  <section id="challenge" class="sec">
+    <header class="sec-head rv">
+      <p class="sec-kicker">03 — FIRST SATURDAYS, NOON</p>
+      <h2 class="sec-title">THE WING CHALLENGE</h2>
+      <p class="ch-sub" style="margin-top:1rem">Every month, twelve Haymaker-glazed wings and a clock.
+        Our chili-heads film every run — the survivors go on the Wall, everyone else goes in the blooper reel.
+        Sign up right here. Sign the actual waiver. We'll bring the wings.</p>
+    </header>
+    <div class="ch-grid">
+      <div class="ch-left rv">
+        <ol class="rules">
+          <li><span>01</span>Twelve wings, glazed in Haymaker — 1.2 million Scoville. Six minutes on the clock.</li>
+          <li><span>02</span>No breaks mid-run. Milk afterwards is free. We're not monsters.</li>
+          <li><span>03</span>Clean the plate in time and the rack is free, your name goes on the Wall, and the camera keeps rolling.</li>
+          <li><span>04</span>Every run is filmed. If you cry, cry photogenically.</li>
+          <li><span>05</span>No waiver, no wings. The form is right there. That's what it's for.</li>
+        </ol>
+        <div class="wall">
+          <h3>THE WALL — RECENT RUNS</h3>
+          <ul id="wallList"></ul>
+        </div>
+      </div>
+      <div class="ch-right rv">
+        <p id="spotsLine"></p>
+
+        <form id="waiver" class="paper" novalidate>
+          <div class="paper-top">
+            <h3>LIABILITY WAIVER</h3>
+            <span>FORM GP-12</span>
+          </div>
+          <label for="wName">FULL NAME OF THE BRAVE / RECKLESS</label>
+          <input type="text" id="wName" autocomplete="name" placeholder="e.g. Dana 'Two Napkins' Kowalski">
+          <label for="wEmail">EMAIL — FOR YOUR SPOT &amp; YOUR VIDEO</label>
+          <input type="email" id="wEmail" autocomplete="email" placeholder="you@somewherebrave.com">
+          <label for="wMonth">CHALLENGE DATE — FIRST SATURDAY</label>
+          <select id="wMonth"></select>
+
+          <div class="clause">
+            <p><b>I.</b> I acknowledge the Haymaker glaze is rated at <b>1,200,000 Scoville units</b>, and that the word "mild" means nothing here.</p>
+            <label class="init">INITIALS<input class="init-in" type="text" maxlength="3" data-c="1" autocomplete="off"></label>
+          </div>
+          <div class="clause">
+            <p><b>II.</b> I release Gutpunch Sauce Co. from liability for tears, sweat, hiccups, dramatic last words, and anything I say to the camera.</p>
+            <label class="init">INITIALS<input class="init-in" type="text" maxlength="3" data-c="2" autocomplete="off"></label>
+          </div>
+          <div class="clause">
+            <p><b>III.</b> I consent to being filmed. My suffering may be posted, shared, and cherished.</p>
+            <label class="init">INITIALS<input class="init-in" type="text" maxlength="3" data-c="3" autocomplete="off"></label>
+          </div>
+
+          <div class="age-row">
+            <input type="checkbox" id="wAge">
+            <label for="wAge" style="margin:0;font:italic .88rem var(--serif);letter-spacing:0;text-transform:none">I confirm I am 18 or older. This is not a sauce for children. It is barely a sauce for adults.</label>
+          </div>
+
+          <button type="submit" class="btn btn-red">SIGN &amp; CLAIM MY SPOT</button>
+          <span class="err" id="waiverErr" hidden></span>
+        </form>
+
+        <div id="waiverDone" class="paper" hidden>
+          <span class="stamp" id="stampEl">SIGNED · FORM GP-12</span>
+          <h4>CONTENDER <span id="contNo"></span></h4>
+          <p id="contLine"></p>
+          <p class="fine">Bring ID and low expectations. We provide milk, napkins, and applause — praise must be earned.</p>
+          <button class="btn btn-red" id="againBtn">SIGN UP ANOTHER BRAVE SOUL</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 · FIND US ============ -->
+  <section id="find" class="sec">
+    <header class="sec-head rv">
+      <p class="sec-kicker">04 — WHERE TO GET HIT</p>
+      <h2 class="sec-title">ONLINE &amp; IN THE WILD</h2>
+    </header>
+    <div class="find-grid">
+      <div class="find-online rv">
+        <h3>ONLINE</h3>
+        <p>$9 a bottle. Flat $5 shipping, free over three bottles — that's $27, a responsible amount, or a Tuesday.</p>
+        <p>We ship Mondays so your sauce never spends a weekend cooking in a distribution warehouse. Bottles don't like that. Neither do we.</p>
+        <a class="btn btn-red" href="#lineup">BUILD YOUR HAUL</a>
+      </div>
+      <div class="find-fest rv">
+        <h3>CHILI FESTIVALS</h3>
+        <ul class="fests">
+          <li>
+            <span class="f-date">AUG<br>16–17</span>
+            <div><div class="f-name">PEPPER FEVER FEST</div><div class="f-city">PORTLAND, OR · BOOTH 14</div>
+            <div class="f-note">Full lineup, testers, and a crate of milk that never survives Sunday.</div></div>
+          </li>
+          <li>
+            <span class="f-date">SEP<br>13</span>
+            <div><div class="f-name">HEAT WAVE WEEKEND</div><div class="f-city">AUSTIN, TX · MAIN ROW</div>
+            <div class="f-note">Haymaker drop at noon. It has never lasted the afternoon.</div></div>
+          </li>
+          <li>
+            <span class="f-date">SEP<br>27–28</span>
+            <div><div class="f-name">HATCH CHILE FESTIVAL</div><div class="f-city">HATCH, NM</div>
+            <div class="f-note">Selling hot sauce to people who grow it. Bold move. We're aware.</div></div>
+          </li>
+          <li>
+            <span class="f-date">OCT<br>18</span>
+            <div><div class="f-name">SCOVILLE SHOWDOWN</div><div class="f-city">BROOKLYN, NY · SEASON FINALE</div>
+            <div class="f-note">Bring the waiver — we bring the wings. Live Wall inductions all day.</div></div>
+          </li>
+        </ul>
+        <p class="fest-note">Want Gutpunch at your festival? <a href="mailto:hello@gutpunchsauce.com">hello@gutpunchsauce.com</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="foot-word" aria-hidden="true">GUTPUNCH</div>
+    <div class="foot-row">
+      <p>SMALL BATCH · EST. 2021 · MADE NEAR A FIRE EXTINGUISHER</p>
+      <nav>
+        <a href="#lineup">THE LINEUP</a>
+        <a href="#challenge">WING CHALLENGE</a>
+        <a href="#find">FIND US</a>
+        <a href="mailto:hello@gutpunchsauce.com">HELLO@GUTPUNCHSAUCE.COM</a>
+      </nav>
+    </div>
+    <p class="legal">© 2025 Gutpunch Sauce Co. "Carolina Reaper" is a pepper variety made famous by PuckerButt Pepper
+      Company — we buy ours legit and mash them with respect. Nothing on this page is medical advice.
+      Nothing in the bottle is gentle.</p>
+  </footer>
+
+</div><!-- /page -->
+
+<div id="flash"></div>
+<div id="scrim"></div>
+
+<!-- ============ CART DRAWER ============ -->
+<aside id="cart" aria-label="Shopping cart">
+  <div class="cart-head">
+    <span>THE HAUL</span>
+    <button class="x" id="cartClose" aria-label="Close cart">×</button>
+  </div>
+  <div class="cart-body" id="cartItems"></div>
+
+  <div class="cart-foot" id="cartFoot">
+    <div class="c-row"><span>SUBTOTAL</span><b id="subTotal">$0</b></div>
+    <p class="c-note" id="shipNote"></p>
+    <button class="btn btn-red wide" id="checkoutBtn">CHECKOUT</button>
+  </div>
+
+  <div class="cart-foot" id="checkoutBox" hidden>
+    <label for="coEmail">EMAIL FOR YOUR ORDER CONFIRMATION</label>
+    <input type="email" id="coEmail" placeholder="you@somewherebrave.com" autocomplete="email">
+    <button class="btn btn-red wide" id="placeBtn">PLACE ORDER — <span id="coTotal">$0</span></button>
+    <span class="err" id="coErr" hidden></span>
+    <button class="linkish" id="backToCart" type="button">back to the haul</button>
+  </div>
+
+  <div class="cart-foot" id="orderDone" hidden>
+    <span class="stamp animate">ORDER IN</span>
+    <p>Order <b id="ordNo"></b> confirmed — <b id="ordBottles"></b> ship Monday to your door.
+      Keep the Haymaker upright and your expectations low.</p>
+    <button class="btn wide" id="doneBtn">DONE</button>
+  </div>
+</aside>
+
+<div id="toasts"></div>
+
+<script>
+/* ================================================================
+   GUTPUNCH — all data, rendering and interaction live right here.
+   ================================================================ */
+'use strict';
+
+/* ---------- data ---------- */
+const LEVELS = [
+  { id:'jab',      name:'JAB',      peppers:'jalapeño & lime',           shu:8000,    color:'#8aa348',
+    notes:'Green jalapeño and fresh lime. Warm, grassy, friendly — the sauce equivalent of a firm handshake.',
+    pair:'Tacos, eggs, popcorn, bloody marys for beginners.',
+    made:'Jalapeños, lime, sea salt, garlic, vinegar.' },
+  { id:'cross',    name:'CROSS',    peppers:'serrano & roasted garlic',  shu:45000,   color:'#d9a520',
+    notes:'Serranos and slow-roasted garlic. Heat that arrives on the third bite and stays for the whole conversation.',
+    pair:'Pizza, grilled cheese, soup that was being too calm.',
+    made:'Serrano peppers, roasted garlic, onion, vinegar, salt.' },
+  { id:'hook',     name:'HOOK',     peppers:'habanero & mango',           shu:250000,  color:'#e07b28',
+    notes:'Habanero softened with mango. Fruit up front, consequences shortly after. Our best seller — which says a lot about our customers.',
+    pair:'Wings, rice bowls, anything that needs to learn a lesson.',
+    made:'Habaneros, mango, lime, brown sugar, vinegar.' },
+  { id:'uppercut', name:'UPPERCUT', peppers:'scotch bonnet & ghost',     shu:650000,  color:'#d9501f',
+    notes:'Scotch bonnet and ghost pepper. You\u2019ll feel it behind your ears. That\u2019s normal. Probably.',
+    pair:'Chili, ramen, people who said the Hook \u201Cwasn\u2019t that bad.\u201D',
+    made:'Scotch bonnets, ghost peppers, carrot, lime, vinegar.' },
+  { id:'haymaker', name:'HAYMAKER', peppers:'carolina reaper',           shu:1200000, color:'#c0271b',
+    notes:'Whole Carolina Reapers, fermented slow and mashed. 1.2 million Scoville in five ounces. No extract — we hurt you honestly.',
+    pair:'One drop at a time. We mean it. Wings, if you\u2019ve signed something.',
+    made:'Carolina Reapers, vinegar, salt. That\u2019s it. Nothing to hide behind.' }
+];
+const WALL = [
+  { n:'Big Rob', w:'12/12', t:'3:47', m:'JUN', rec:true },
+  { n:'Dana K.', w:'12/12', t:'4:32', m:'JUL' },
+  { n:'Marcus T.', w:'12/12', t:'5:58', m:'JUL' },
+  { n:'Priya S.', w:'11/12', t:'DNF', m:'JUN', note:'one wing from glory' },
+  { n:'Eddie \u201CNo Fear\u201D L.', w:'2/12', t:'DNF', m:'MAY', note:'had fears' }
+];
+const QUIPS = [
+  'That was a love tap. Your grandmother takes the Jab.',
+  'Solid. You felt that one behind the nose. That\u2019s the point.',
+  'Fruit first, consequences after. A nosebleed may be en route. Wear it proudly.',
+  'Right behind the ears, yes? That\u2019s the Uppercut saying hello. Sit down a minute.',
+  'DOWN GOES YOU. 1.2 million Scoville. We\u2019ll call someone to pick you up.'
+];
+const AMPS = [2,4,7,10,14]; // shake amplitude per level
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const page = $('page'), flash = $('flash'), scrim = $('scrim');
+const fmt = n => n.toLocaleString('en-US');
+
+function toast(msg){
+  const t = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg;
+  $('toasts').appendChild(t);
+  setTimeout(()=>t.classList.add('out'), 2800);
+  setTimeout(()=>t.remove(), 3300);
+}
+function shake(amp){
+  page.style.setProperty('--amp', amp + 'px');
+  page.classList.remove('shaking'); void page.offsetWidth;
+  page.classList.add('shaking');
+  setTimeout(()=>page.classList.remove('shaking'), 650);
+}
+function flashHit(op){
+  flash.style.transition = 'none'; flash.style.opacity = op;
+  requestAnimationFrame(()=>{ flash.style.transition = 'opacity .5s ease-out'; flash.style.opacity = 0; });
+}
+
+/* ---------- bottle illustration (pure inline SVG) ---------- */
+function bottleSVG(lv, w){
+  const h = Math.round(w * 2.6);
+  const shuTxt = lv.shu >= 1e6 ? '1.2M SHU' : fmt(lv.shu) + ' SHU';
+  return `<svg class="bottle" width="${w}" height="${h}" viewBox="0 0 120 312" aria-hidden="true">
+    <rect x="42" y="4" width="36" height="30" rx="5" fill="#211713" stroke="#f2e6d0" stroke-width="3"/>
+    <rect x="50" y="9" width="3" height="20" fill="#4a382c"/>
+    <rect x="58" y="9" width="3" height="20" fill="#4a382c"/>
+    <rect x="66" y="9" width="3" height="20" fill="#4a382c"/>
+    <path d="M48 34 H72 V52 C72 66 98 70 98 88 V282 C98 300 86 310 60 310 C34 310 22 300 22 282 V88 C22 70 48 66 48 52 Z"
+      fill="${lv.color}" stroke="#f2e6d0" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="26" y="126" width="68" height="102" fill="#f2e6d0"/>
+    <rect x="26" y="126" width="68" height="8" fill="${lv.color}"/>
+    <text x="60" y="152" text-anchor="middle" font-family="Impact,'Arial Narrow Bold',sans-serif" font-size="18" fill="#211713">GUT</text>
+    <text x="60" y="170" text-anchor="middle" font-family="Impact,'Arial Narrow Bold',sans-serif" font-size="18" fill="#211713">PUNCH</text>
+    <line x1="38" y1="180" x2="82" y2="180" stroke="#211713" stroke-width="1"/>
+    <text x="60" y="197" text-anchor="middle" font-family="'Courier New',monospace" font-weight="bold" font-size="10" letter-spacing="1" fill="${lv.color}">${lv.name}</text>
+    <text x="60" y="211" text-anchor="middle" font-family="'Courier New',monospace" font-size="8.5" fill="#211713">${shuTxt}</text>
+    <text x="60" y="223" text-anchor="middle" font-family="'Courier New',monospace" font-size="7.5" fill="#6b5a48">5 FL OZ \u00B7 BATCH \u211607</text>
+  </svg>`;
+}
+$('heroBottle').innerHTML = bottleSVG(LEVELS[4], 190);
+
+/* ---------- heat ladder ---------- */
+const barW = shu => Math.max(6, Math.min(100, (Math.log10(shu) - 3.5) / 2.6 * 100));
+const pipsHTML = i => `<span class="pips" aria-hidden="true">${
+  Array.from({length:5}, (_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</span>`;
+
+$('heatLadder').innerHTML = LEVELS.map((lv,i)=>`
+  <article class="lrow ${i===4?'lrow--max':''} rv" style="--lv:${lv.color}" data-id="${lv.id}">
+    <div class="row-main" role="button" tabindex="0" aria-expanded="false">
+      <span class="r-num">0${i+1}</span>
+      <span class="r-name"><b>${lv.name}</b><em>${lv.peppers}</em></span>
+      ${pipsHTML(i)}
+      <span class="r-bar"><i style="width:${barW(lv.shu)}%"></i></span>
+      <span class="r-shu">${lv.shu>=1e6?'1.2M':fmt(lv.shu)}<small>SHU</small></span>
+      <span class="r-buy"><span class="r-price">$9</span>
+        <button class="btn btn-s" data-add="${lv.id}">ADD</button></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="row-details"><div class="rd-in">
+      ${bottleSVG(lv,58)}
+      <div class="rd-copy">
+        <p class="rd-block"><span>TASTING</span>${lv.notes}</p>
+        <p class="rd-block"><span>GOOD ON</span>${lv.pair}</p>
+        <p class="rd-block"><span>MADE WITH</span>${lv.made}</p>
+      </div>
+      <button class="btn btn-red rd-add" data-add="${lv.id}">ADD TO CART — $9</button>
+    </div></div>
+  </article>`).join('');
+
+$('heatLadder').addEventListener('click', e=>{
+  const add = e.target.closest('[data-add]');
+  if(add){ addToCart(add.dataset.add); return; }
+  const main = e.target.closest('.row-main');
+  if(main) toggleRow(main.closest('.lrow'));
+});
+$('heatLadder').addEventListener('keydown', e=>{
+  if(e.key!=='Enter' && e.key!==' ') return;
+  const main = e.target.closest('.row-main');
+  if(main){ e.preventDefault(); toggleRow(main.closest('.lrow')); }
+});
+function toggleRow(row){
+  const open = row.classList.toggle('open');
+  row.querySelector('.row-main').setAttribute('aria-expanded', open);
+}
+
+/* ---------- cart ---------- */
+let cart = {};
+try{ cart = JSON.parse(localStorage.getItem('gp_cart')) || {}; }catch(e){ cart = {}; }
+const saveCart = ()=> localStorage.setItem('gp_cart', JSON.stringify(cart));
+const cartQty = ()=> Object.values(cart).reduce((a,b)=>a+b,0);
+const lvById = id => LEVELS.find(l=>l.id===id);
+
+function addToCart(id){
+  cart[id] = (cart[id]||0) + 1;
+  saveCart(); renderCart();
+  toast(lvById(id).name + ' added to the haul — $9. Bold move.');
+  const b = $('cartBtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+}
+$('cartItems').addEventListener('click', e=>{
+  const q = e.target.closest('[data-cq]');
+  if(!q) return;
+  const id = q.dataset.cq, d = +q.dataset.d;
+  cart[id] = (cart[id]||0) + d;
+  if(cart[id]<=0) delete cart[id];
+  saveCart(); renderCart();
+});
+function renderCart(){
+  const ids = Object.keys(cart);
+  $('cartCount').textContent = cartQty();
+  $('cartItems').innerHTML = ids.length
+    ? ids.map(id=>{
+        const lv = lvById(id);
+        return `<div class="ci">
+          <i class="chip" style="background:${lv.color}"></i>
+          <div class="ci-info"><b>${lv.name}</b><span>$9 \u00D7 ${cart[id]}</span></div>
+          <div class="ci-q">
+            <button data-cq="${id}" data-d="-1" aria-label="Less">\u2212</button><b>${cart[id]}</b>
+            <button data-cq="${id}" data-d="1" aria-label="More">+</button>
+          </div></div>`;
+      }).join('')
+    : `<p class="cart-empty">Nothing here yet. The Jab is a perfectly respectable starting point. The Haymaker is a personality test.</p>`;
+  const total = cartQty()*9;
+  $('subTotal').textContent = '$' + total;
+  $('shipNote').textContent = total >= 27 ? 'Shipping: FREE. A responsible amount.' : 'Plus $5 flat shipping — free over 3 bottles ($27).';
+  $('coTotal').textContent = '$' + (total + (total>=27?0:5));
+  $('checkoutBtn').toggleAttribute('disabled', !ids.length);
+}
+renderCart();
+
+/* drawer plumbing */
+function openCart(){ $('cart').classList.add('open'); scrim.classList.add('show'); document.body.style.overflow='hidden'; }
+function closeCart(){ $('cart').classList.remove('open'); scrim.classList.remove('show'); document.body.style.overflow='';
+  setTimeout(()=>{ $('orderDone').hidden = true; $('checkoutBox').hidden = true; $('cartFoot').hidden = false; }, 380); }
+$('cartBtn').addEventListener('click', openCart);
+$('cartClose').addEventListener('click', closeCart);
+scrim.addEventListener('click', ()=>{ closeCart(); closeMenu(); });
+
+$('checkoutBtn').addEventListener('click', ()=>{ $('cartFoot').hidden = true; $('checkoutBox').hidden = false; $('coEmail').focus(); });
+$('backToCart').addEventListener('click', ()=>{ $('checkoutBox').hidden = true; $('cartFoot').hidden = false; $('coErr').hidden = true; });
+$('placeBtn').addEventListener('click', ()=>{
+  const em = $('coEmail').value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(em)){
+    $('coErr').textContent = 'That email doesn\u2019t look brave enough to receive mail. Try again.';
+    $('coErr').hidden = false; return;
+  }
+  const bottles = cartQty();
+  $('ordNo').textContent = 'GP-' + Math.floor(10000 + Math.random()*90000);
+  $('ordBottles').textContent = bottles + (bottles===1?' bottle':' bottles');
+  cart = {}; saveCart(); renderCart();
+  $('checkoutBox').hidden = true; $('orderDone').hidden = false;
+  toast('Order placed. Bottles ship Monday — contain yourself.');
+});
+$('doneBtn').addEventListener('click', closeCart);
+
+/* ---------- mobile menu ---------- */
+function closeMenu(){ $('mobileMenu').classList.remove('open'); }
+$('menuBtn').addEventListener('click', ()=> $('mobileMenu').classList.toggle('open'));
+$('mobileMenu').addEventListener('click', e=>{ if(e.target.closest('a')) closeMenu(); });
+
+/* ---------- the punch — hold to take the hit ---------- */
+const pb = $('punchBtn'), ringFg = $('ringFg');
+const RING = 402;
+let charge = 0, raf = null, holding = false, cooling = false;
+let hardest = +(localStorage.getItem('gp_hit') ?? -1);
+if(hardest >= 0) $('punchBest').textContent = 'HARDEST HIT SO FAR: ' + LEVELS[hardest].name + ' — ' + fmt(LEVELS[hardest].shu) + ' SHU';
+const idxFor = c => c < .2 ? 0 : c < .42 ? 1 : c < .66 ? 2 : c < .88 ? 3 : 4;
+
+function startHold(){
+  if(holding || cooling) return;
+  holding = true; charge = 0; pb.classList.add('holding');
+  const tick = ()=>{
+    charge = Math.min(1, charge + 0.012);
+    ringFg.style.strokeDashoffset = RING * (1 - charge);
+    pb.textContent = LEVELS[idxFor(charge)].name;
+    if(charge >= 1){ endHold(); return; }
+    raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+}
+function endHold(){
+  if(!holding) return;
+  holding = false; cancelAnimationFrame(raf); pb.classList.remove('holding');
+  takeHit(idxFor(charge));
+}
+function takeHit(i){
+  const lv = LEVELS[i];
+  $('punchOut').innerHTML = `YOU TOOK THE <b>${lv.name}</b> — ${fmt(lv.shu)} SHU<span class="quip">${QUIPS[i]}</span>`;
+  if(i > hardest){
+    hardest = i; localStorage.setItem('gp_hit', i);
+    $('punchBest').textContent = 'HARDEST HIT SO FAR: ' + lv.name + ' — ' + fmt(lv.shu) + ' SHU';
+  }
+  shake(AMPS[i]); flashHit(0.12 + i * 0.09);
+  cooling = true; pb.textContent = 'OOF.';
+  setTimeout(()=>{
+    cooling = false; pb.textContent = 'HOLD';
+    ringFg.style.strokeDashoffset = RING;
+  }, 900);
+}
+pb.addEventListener('pointerdown', e=>{ e.preventDefault(); pb.setPointerCapture(e.pointerId); startHold(); });
+pb.addEventListener('pointerup', endHold);
+pb.addEventListener('pointercancel', ()=>{ holding = false; cancelAnimationFrame(raf); ringFg.style.strokeDashoffset = RING; pb.textContent='HOLD'; });
+pb.addEventListener('keydown', e=>{ if(e.code==='Space'||e.code==='Enter'){ e.preventDefault(); if(!e.repeat) startHold(); } });
+pb.addEventListener('keyup', e=>{ if(e.code==='Space'||e.code==='Enter') endHold(); });
+
+/* ---------- wall ---------- */
+$('wallList').innerHTML = WALL.map(w=>`
+  <li class="${w.t==='DNF'?'dnf':''}">
+    <span>${w.n}${w.note?` <em class="w-note">— ${w.note}</em>`:''}</span>
+    <span>${w.w}</span><span>${w.t}</span><span>${w.m}</span>
+    ${w.rec?'<b class="rec">WALL RECORD</b>':''}
+  </li>`).join('');
+
+/* ---------- waiver & signup ---------- */
+function firstSaturday(y,m){ const d = new Date(y,m,1); return 1 + ((6 - d.getDay() + 7) % 7); }
+function upcomingMonths(n){
+  const out = [], now = new Date(); let i = 0;
+  while(out.length < n && i < 14){
+    let y = now.getFullYear(), m = now.getMonth() + i;
+    y += Math.floor(m/12); m %= 12;
+    const dt = new Date(y, m, firstSaturday(y, m));
+    if(dt >= now) out.push({ key: y + '-' + m, dt,
+      label: dt.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric', year:'numeric'}) });
+    i++;
+  }
+  return out;
+}
+const MONTHS = upcomingMonths(4);
+$('wMonth').innerHTML = MONTHS.map((m,i)=>`<option value="${i}" ${i===0?'selected':''}>${m.label} — noon</option>`).join('');
+
+let signups = {};
+try{ signups = JSON.parse(localStorage.getItem('gp_signups')) || {}; }catch(e){ signups = {}; }
+const BASE_CLAIMED = [9,6,4,2];
+function updateSpots(){
+  const i = +$('wMonth').value, m = MONTHS[i];
+  const claimed = BASE_CLAIMED[i] + (signups[m.key]||0);
+  $('spotsLine').textContent = `${24 - claimed} OF 24 SPOTS LEFT — ${m.label.toUpperCase()}`;
+}
+$('wMonth').addEventListener('change', updateSpots);
+updateSpots();
+
+document.querySelectorAll('.init-in').forEach(inp=>{
+  inp.addEventListener('input', ()=> inp.value = inp.value.toUpperCase().replace(/[^A-Z]/g,''));
+});
+
+$('waiver').addEventListener('submit', e=>{
+  e.preventDefault();
+  const paper = $('waiver');
+  const name = $('wName').value.trim();
+  const email = $('wEmail').value.trim();
+  const inits = [...document.querySelectorAll('.init-in')].map(i=>i.value.trim());
+  const ageOK = $('wAge').checked;
+
+  let msg = '';
+  if(name.length < 2) msg = 'We need a name for the Wall. Nicknames welcome.';
+  else if(!/^\S+@\S+\.\S+$/.test(email)) msg = 'That email won\u2019t survive contact with a mailbox. Check it.';
+  else if(inits.some(v=>!v.length)) msg = 'The waiver needs your initials on all three clauses. It\u2019s a waiver, not a suggestion.';
+  else if(!ageOK) msg = '18+ only. The Reapers insist.';
+
+  if(msg){
+    $('waiverErr').textContent = msg; $('waiverErr').hidden = false;
+    paper.classList.remove('wobble'); void paper.offsetWidth; paper.classList.add('wobble');
+    return;
+  }
+  $('waiverErr').hidden = true;
+
+  const i = +$('wMonth').value, m = MONTHS[i];
+  signups[m.key] = (signups[m.key]||0) + 1;
+  localStorage.setItem('gp_signups', JSON.stringify(signups));
+  updateSpots();
+
+  $('contNo').textContent = 'GP-' + Math.floor(1000 + Math.random()*9000);
+  $('contLine').innerHTML =
+    `<b>${name}</b>, you\u2019re on the list for <b>${m.label}</b> — noon sharp, doors at 11:30. ` +
+    `We\u2019ll email ${email} the week of with the details. Spectators welcome; bring someone who won\u2019t let you quit.`;
+
+  paper.hidden = true;
+  const done = $('waiverDone'); done.hidden = false;
+  const st = $('stampEl'); st.classList.remove('animate'); void st.offsetWidth; st.classList.add('animate');
+  toast('Waiver signed. See you Saturday — bring your game face.');
+  done.scrollIntoView({behavior:'smooth', block:'center'});
+});
+$('againBtn').addEventListener('click', ()=>{
+  $('waiverDone').hidden = true;
+  const f = $('waiver'); f.hidden = false; f.reset();
+  document.querySelectorAll('.init-in').forEach(i=>i.value='');
+  f.scrollIntoView({behavior:'smooth', block:'center'});
+});
+
+/* ---------- scroll reveal ---------- */
+const io = new IntersectionObserver(es=>es.forEach(en=>{
+  if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+}), {threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

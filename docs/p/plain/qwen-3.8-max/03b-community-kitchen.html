@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Second Spoon — Community Kitchen · Everyone Eats Here</title>
+<meta name="description" content="Second Spoon is a community kitchen. Free hot meals three nights a week, cooking classes, and a pay-what-you-can café. Everyone is welcome.">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --paper:#F8F1E2;
+  --paper-2:#F1E6D0;
+  --cream:#FCF7EB;
+  --ink:#2B2118;
+  --ink-soft:#6A5847;
+  --tomato:#C8471F;
+  --tomato-deep:#A63817;
+  --butter:#E9B44C;
+  --butter-soft:#F4DCA4;
+  --sage:#4F6F45;
+  --sage-soft:#E3E8D8;
+  --board:#2E4630;
+  --line:rgba(43,33,24,.28);
+  --serif:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Courier New",ui-monospace,Menlo,monospace;
+  --hand:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;
+  --shadow:7px 7px 0 rgba(43,33,24,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--ink);
+  font-size:17px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+::selection{background:var(--butter);color:var(--ink)}
+:focus-visible{outline:3px solid var(--tomato);outline-offset:3px;border-radius:4px}
+img,svg{display:block;max-width:100%}
+a{color:var(--tomato)}
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.08;font-weight:700;letter-spacing:-.01em}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono)}
+
+/* ============ NOISE / GRAIN ============ */
+.noise{
+  position:fixed;inset:0;z-index:1500;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+/* ============ PROGRESS SPOON BAR ============ */
+.progress{position:fixed;top:0;left:0;right:0;height:5px;z-index:1400;background:transparent}
+.progress-fill{height:100%;background:var(--tomato);transform:scaleX(0);transform-origin:left}
+.progress-spoon{position:absolute;top:-7px;left:0;width:22px;height:22px;transform:translateX(-50%) rotate(-30deg);color:var(--tomato);transition:left .1s linear}
+
+/* ============ HEADER ============ */
+.site-head{
+  position:sticky;top:0;z-index:1200;background:var(--paper);
+  border-bottom:2px solid var(--ink);
+  display:flex;align-items:center;gap:18px;
+  padding:.7rem 24px;flex-wrap:wrap;
+  transition:box-shadow .3s;
+}
+.site-head.scrolled{box-shadow:0 6px 0 rgba(43,33,24,.08)}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+.brand-logo{width:42px;height:42px;background:var(--tomato);border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;color:var(--cream);box-shadow:3px 3px 0 rgba(43,33,24,.2);flex:none}
+.brand-text strong{font-family:var(--serif);font-size:1.3rem;display:block;line-height:1}
+.brand-text em{font-family:var(--mono);font-style:normal;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-soft)}
+.head-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.status-chip{
+  display:flex;align-items:center;gap:8px;font-family:var(--mono);
+  font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+  border:2px solid var(--ink);background:var(--cream);border-radius:999px;
+  padding:.42rem .9rem;white-space:nowrap;
+}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ink-soft);flex:none}
+.dot.live{background:var(--tomato);animation:blink 1.4s infinite}
+.dot.soon{background:var(--butter)}
+.dot.open{background:var(--sage);animation:blink 1.8s infinite}
+@keyframes blink{50%{opacity:.35}}
+.site-nav{display:flex;align-items:center;gap:4px}
+.site-nav a{
+  font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink);text-decoration:none;padding:.5rem .7rem;border-radius:8px;transition:background .2s;
+}
+.site-nav a:hover{background:var(--butter-soft)}
+.site-nav a.btn{color:var(--cream);margin-left:8px}
+.site-nav a.btn:hover{background:var(--tomato-deep)}
+.menu-toggle{display:none;font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;background:var(--cream);border:2px solid var(--ink);border-radius:8px;padding:.5rem .9rem;cursor:pointer}
+
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-block;background:var(--tomato);color:var(--cream);
+  font-family:var(--mono);font-weight:700;font-size:.92rem;letter-spacing:.06em;
+  text-transform:uppercase;text-decoration:none;border:2px solid var(--ink);
+  border-radius:10px;padding:.85rem 1.6rem;cursor:pointer;
+  box-shadow:4px 4px 0 var(--ink);transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink);background:var(--tomato-deep)}
+.btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+.btn-ghost{background:transparent;color:var(--ink);box-shadow:4px 4px 0 rgba(43,33,24,.25)}
+.btn-ghost:hover{background:var(--butter-soft);box-shadow:7px 7px 0 rgba(43,33,24,.25)}
+.btn-small{padding:.5rem 1rem;font-size:.75rem;border-radius:8px}
+
+/* ============ SECTION HEADINGS ============ */
+section{padding:96px 0}
+.kicker{font-family:var(--mono);font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--tomato);margin-bottom:.9rem}
+.kicker.light{color:var(--butter)}
+.sec-head h2{font-size:clamp(2rem,4.4vw,3.3rem);max-width:16em}
+.sec-sub{margin-top:1rem;max-width:44em;color:var(--ink-soft);font-size:1.05rem}
+.uline{position:relative;display:inline-block}
+.uline svg{position:absolute;left:0;bottom:-.28em;width:100%;height:.32em}
+
+/* ============ HERO ============ */
+.hero{padding:72px 0 0;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+.hero-title{font-size:clamp(3rem,8.4vw,6.4rem);letter-spacing:-.02em}
+.hero-title .accent{font-style:italic;color:var(--tomato)}
+.line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.line-inner{display:inline-block;transform:translateY(118%);animation:rise .9s cubic-bezier(.2,.75,.2,1) forwards}
+.line:nth-child(2) .line-inner{animation-delay:.14s}
+@keyframes rise{to{transform:translateY(0)}}
+.hero-lede{margin-top:1.6rem;max-width:34em;font-size:1.12rem;color:var(--ink-soft);opacity:0;animation:fadeUp .8s .45s forwards}
+.hero-ctas{margin-top:2rem;display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:fadeUp .8s .6s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero-stubs{margin-top:2.4rem;display:flex;gap:10px;flex-wrap:wrap;opacity:0;animation:fadeUp .8s .75s forwards}
+.stub{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+  border:2px dashed var(--line);border-radius:6px;padding:.4rem .8rem;color:var(--ink-soft);background:var(--cream);
+}
+.hero-side{position:relative;padding-top:2.4rem;opacity:0;animation:fadeUp .9s .5s forwards}
+.hero-panel{
+  position:absolute;inset:-28px -26px -34px -34px;z-index:-1;border:2px solid var(--ink);border-radius:18px;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 22px,rgba(79,111,69,.13) 22px 44px),
+    repeating-linear-gradient(90deg,transparent 0 22px,rgba(79,111,69,.13) 22px 44px),
+    var(--sage-soft);
+}
+.taped-note{
+  position:absolute;top:-30px;left:-14px;z-index:3;width:190px;
+  background:var(--butter-soft);border:2px solid var(--ink);
+  border-radius:255px 15px 225px 15px / 15px 225px 15px 255px;
+  padding:1rem 1.1rem;font-family:var(--hand);font-size:.95rem;line-height:1.35;
+  transform:rotate(-4deg);box-shadow:var(--shadow);
+}
+.taped-note::before{
+  content:"";position:absolute;top:-13px;left:50%;width:86px;height:24px;
+  transform:translateX(-50%) rotate(-3deg);background:rgba(233,180,76,.65);border:1px solid rgba(43,33,24,.15);
+}
+.taped-note b{display:block;margin-top:.4rem;text-align:right}
+
+/* menu ticket */
+.ticket{
+  background:var(--cream);border:2px solid var(--ink);border-radius:12px;
+  box-shadow:9px 9px 0 rgba(43,33,24,.16);transform:rotate(1.6deg);
+  transition:transform .35s cubic-bezier(.2,.75,.3,1.2);position:relative;
+}
+.ticket:hover{transform:rotate(0) translateY(-4px)}
+.ticket-top{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:1rem 1.3rem;border-bottom:2px solid var(--ink);background:var(--butter-soft);
+  border-radius:10px 10px 0 0;
+}
+.ticket-top .mono{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+.free-stamp{
+  font-family:var(--mono);font-weight:700;font-size:.78rem;letter-spacing:.28em;
+  color:var(--tomato);border:3px double var(--tomato);border-radius:6px;
+  padding:.3rem .7rem;transform:rotate(-7deg);background:rgba(252,247,235,.7);flex:none;
+}
+.ticket-body{padding:1.4rem 1.6rem 1.2rem}
+.ticket-date{font-family:var(--mono);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.ticket-title{font-family:var(--serif);font-size:1.75rem;font-style:italic;margin:.25rem 0 1rem}
+.ticket-items{list-style:none}
+.ticket-items li{padding:.5rem 0 .5rem 1.5rem;border-bottom:1px dashed var(--line);position:relative;font-size:.98rem}
+.ticket-items li::before{content:"✶";position:absolute;left:0;color:var(--tomato);font-size:.8rem;top:.62rem}
+.ticket-items li:last-child{border-bottom:none}
+.ticket-note{font-size:.84rem;color:var(--ink-soft);margin-top:.9rem;font-style:italic}
+.ticket-stub{
+  border-top:2px dashed var(--line);padding:.9rem 1.6rem;display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;
+}
+.ticket-stub::before,.ticket-stub::after{
+  content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;
+  background:var(--paper);border:2px solid var(--ink);
+}
+.ticket-stub::before{left:-12px}
+.ticket-stub::after{right:-12px}
+.ticket-stub .price{font-family:var(--serif);font-size:1.5rem;font-weight:700;color:var(--tomato)}
+.ticket-stub .price small{font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;display:block;color:var(--ink-soft)}
+
+/* steam + bowl */
+.bowl-wrap{display:flex;justify-content:center;padding:.2rem 0 .4rem}
+.steam{stroke:rgba(43,33,24,.4);stroke-width:3;fill:none;stroke-linecap:round;opacity:0;animation:steam 3.2s infinite}
+.steam.s2{animation-delay:1s}
+.steam.s3{animation-delay:2s}
+@keyframes steam{0%{opacity:0;transform:translateY(7px)}35%{opacity:.8}100%{opacity:0;transform:translateY(-15px)}}
+
+/* round stamp */
+.round-stamp{position:absolute;top:20px;right:-38px;width:128px;height:128px;z-index:4;animation:spin 30s linear infinite;color:var(--tomato)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.round-stamp text{font-family:var(--mono);font-size:11.5px;letter-spacing:2.5px;fill:currentColor;font-weight:700}
+
+/* ============ MARQUEE ============ */
+.marquee{
+  margin-top:72px;background:var(--tomato);color:var(--cream);
+  border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  overflow:hidden;padding:.85rem 0;
+}
+.marquee-track{display:flex;gap:0;width:max-content;animation:marq 30s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-group{display:flex;align-items:center;flex:none}
+.marquee-group span{font-family:var(--mono);font-size:.85rem;letter-spacing:.28em;text-transform:uppercase;padding:0 1.4rem;white-space:nowrap}
+.marquee-group i{font-style:normal;color:var(--butter)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ============ WEEK STRIP ============ */
+.week{background:var(--paper-2);border-bottom:2px solid var(--ink)}
+.week-strip{
+  list-style:none;display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-top:2.6rem;
+}
+.day{
+  background:var(--cream);border:2px solid var(--ink);border-radius:12px;padding:1rem .9rem;
+  min-height:190px;position:relative;transition:transform .25s,box-shadow .25s;
+}
+.day:hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:var(--shadow)}
+.day h3{font-family:var(--mono);font-size:.8rem;letter-spacing:.22em;border-bottom:2px solid var(--ink);padding-bottom:.5rem;margin-bottom:.7rem}
+.day ul{list-style:none;font-size:.78rem;line-height:1.45}
+.day li{margin-bottom:.5rem;display:flex;gap:.45rem;align-items:flex-start}
+.t{flex:none;width:8px;height:8px;border-radius:50%;margin-top:.4rem}
+.t.meal{background:var(--tomato)}
+.t.cls{background:var(--butter);border:1px solid var(--ink)}
+.t.cafe{background:var(--sage)}
+.day.today{background:var(--butter-soft);border-width:3px}
+.day.today h3{border-bottom-width:3px}
+.today-tag{
+  position:absolute;top:-13px;right:-10px;background:var(--tomato);color:var(--cream);
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.24em;padding:.3rem .7rem;
+  border:2px solid var(--ink);border-radius:6px;transform:rotate(6deg);box-shadow:3px 3px 0 rgba(43,33,24,.2);
+}
+.week-legend{margin-top:1.6rem;display:flex;gap:22px;flex-wrap:wrap;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.week-legend span{display:flex;align-items:center;gap:.5rem}
+
+/* ============ DOORS (what we do) ============ */
+.door{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:70px}
+.door:first-of-type{margin-top:56px}
+.door:nth-of-type(even) .door-art{order:-1}
+.door-num{font-family:var(--mono);font-size:.8rem;letter-spacing:.3em;color:var(--tomato);display:block;margin-bottom:.8rem}
+.door h3{font-size:clamp(1.6rem,2.8vw,2.3rem)}
+.door p.door-copy{margin-top:1rem;color:var(--ink-soft);max-width:32em}
+.door-facts{list-style:none;margin-top:1.4rem;border-top:2px dashed var(--line)}
+.door-facts li{padding:.6rem 0 .6rem 1.8rem;border-bottom:2px dashed var(--line);position:relative;font-size:.95rem}
+.door-facts li::before{content:"→";position:absolute;left:.2rem;color:var(--tomato);font-family:var(--mono)}
+.door-art{
+  border:2px solid var(--ink);border-radius:16px;box-shadow:var(--shadow);
+  padding:2.2rem;display:grid;place-items:center;position:relative;overflow:hidden;
+}
+.door-art.a1{background:repeating-linear-gradient(45deg,var(--butter-soft) 0 26px,#efd392 26px 52px)}
+.door-art.a2{background:var(--sage-soft)}
+.door-art.a3{background:#F3DCC8}
+.door-art svg{width:min(320px,80%)}
+.door-link{display:inline-block;margin-top:1.3rem;font-family:var(--mono);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--tomato);padding-bottom:2px}
+.door-link:hover{color:var(--tomato)}
+
+/* ============ CLASS BOARD ============ */
+.classes{background:var(--paper-2);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.class-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:2.8rem}
+.class-card{
+  background:var(--cream);border:2px solid var(--ink);border-radius:12px;padding:1.6rem 1.7rem;
+  position:relative;transition:transform .25s,box-shadow .25s;
+}
+.class-card::before{
+  content:"";position:absolute;left:0;top:14px;bottom:14px;width:0;
+  border-left:2px dashed var(--line);transform:translateX(9px);
+}
+.class-card:hover{transform:translateY(-5px) rotate(.5deg);box-shadow:var(--shadow)}
+.class-meta{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);display:flex;gap:12px;flex-wrap:wrap}
+.class-meta b{color:var(--tomato)}
+.class-card h3{font-size:1.55rem;margin:.5rem 0 .5rem}
+.class-card p{font-size:.93rem;color:var(--ink-soft)}
+.class-foot{margin-top:1.2rem;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.seats{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase}
+.seats b{color:var(--sage)}
+
+/* ============ CAFÉ CHALKBOARD ============ */
+.cafe{background:var(--board);color:var(--cream);position:relative}
+.cafe .kicker{color:var(--butter)}
+.cafe .sec-sub{color:rgba(252,247,235,.75)}
+.board-frame{
+  margin-top:3rem;border:2px dashed rgba(252,247,235,.45);border-radius:16px;
+  padding:clamp(1.6rem,4vw,3.2rem);position:relative;
+}
+.board-frame::before{content:"✶";position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--board);padding:0 14px;color:var(--butter);font-size:1.3rem}
+.board-cols{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem 4rem}
+.board-cols h3{font-family:var(--mono);font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;color:var(--butter);margin-bottom:1.1rem;border-bottom:1px dashed rgba(252,247,235,.3);padding-bottom:.6rem}
+.mi{display:flex;align-items:baseline;margin-bottom:.95rem;font-size:.98rem}
+.mi .dots{flex:1;border-bottom:2px dotted rgba(252,247,235,.35);margin:0 .7rem;transform:translateY(-4px)}
+.mi .price{font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;color:var(--butter);white-space:nowrap}
+.mi small{display:block;color:rgba(252,247,235,.6);font-size:.8rem}
+.mi-name{max-width:15em}
+.board-note{
+  margin-top:2.4rem;padding:1.2rem 1.5rem;border:2px solid var(--butter);border-radius:12px;
+  font-family:var(--serif);font-style:italic;font-size:1.1rem;text-align:center;color:var(--butter-soft);
+}
+
+/* ============ SHELF ============ */
+.shelf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:2.6rem}
+.shelf-item{
+  background:var(--cream);border:2px solid var(--ink);border-radius:12px;padding:1.2rem 1.2rem 1rem;
+  display:flex;flex-direction:column;gap:.5rem;transition:transform .2s,background .3s;
+}
+.shelf-item:hover{transform:translateY(-4px)}
+.shelf-item h3{font-size:1.12rem}
+.shelf-item .qty{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.shelf-item button{
+  margin-top:auto;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  background:transparent;border:2px solid var(--ink);border-radius:8px;padding:.5rem .7rem;cursor:pointer;
+  transition:all .2s;color:var(--ink);
+}
+.shelf-item button:hover{background:var(--butter-soft);transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.shelf-item.claimed{background:var(--sage-soft);border-color:var(--sage)}
+.shelf-item.claimed button{border-color:var(--sage);color:var(--sage);background:transparent;box-shadow:none;cursor:pointer}
+.shelf-item.claimed h3{text-decoration:underline wavy var(--sage) 2px;text-underline-offset:4px}
+.shelf-note{margin-top:1.8rem;font-family:var(--hand);font-size:1.05rem;color:var(--ink-soft)}
+
+/* ============ VOLUNTEER ============ */
+.volunteer{background:linear-gradient(var(--paper),var(--paper-2));border-top:2px solid var(--ink)}
+.vol-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:60px;align-items:start;margin-top:1rem}
+.vol-sticky{position:sticky;top:110px}
+.role-list{list-style:none;margin-top:1.8rem}
+.role-list li{display:flex;gap:14px;align-items:flex-start;padding:.75rem 0;border-bottom:2px dashed var(--line)}
+.role-list li:last-child{border-bottom:none}
+.role-ico{width:38px;height:38px;flex:none;background:var(--cream);border:2px solid var(--ink);border-radius:10px;display:grid;place-items:center;color:var(--tomato)}
+.role-list b{display:block;font-size:1rem}
+.role-list span{font-size:.86rem;color:var(--ink-soft)}
+.hand-note{margin-top:1.8rem;font-family:var(--hand);font-size:1.1rem;color:var(--sage);transform:rotate(-1.5deg);display:inline-block}
+.vol-stats{display:flex;gap:14px;margin-top:1.8rem;flex-wrap:wrap}
+.vol-stat{border:2px solid var(--ink);background:var(--cream);border-radius:10px;padding:.7rem 1rem;box-shadow:4px 4px 0 rgba(43,33,24,.12)}
+.vol-stat b{font-family:var(--serif);font-size:1.5rem;display:block;line-height:1}
+.vol-stat span{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+
+/* form */
+.form-card{
+  background:var(--cream);border:2px solid var(--ink);border-radius:14px;box-shadow:10px 10px 0 rgba(43,33,24,.15);
+  padding:clamp(1.5rem,3.5vw,2.4rem);position:relative;
+}
+.form-card .ticket-top{margin:-1px;border-radius:12px 12px 0 0;background:var(--sage-soft)}
+.form-card form{padding-top:1.6rem}
+.field{margin-bottom:1.4rem}
+.field label,.field legend{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;display:block;margin-bottom:.55rem;color:var(--ink)}
+.field input[type=text],.field input[type=contact],.field textarea,.field .txt{
+  width:100%;background:var(--paper);border:2px solid var(--ink);border-radius:8px;
+  padding:.75rem .9rem;font-family:var(--sans);font-size:.98rem;color:var(--ink);transition:border-color .2s,background .2s;
+}
+.field textarea{resize:vertical;min-height:90px}
+.field .txt:focus, .field textarea:focus{outline:none;border-color:var(--tomato);background:var(--cream)}
+.field.invalid .txt{border-color:var(--tomato);background:#FBEAE2}
+.err{display:none;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--tomato);margin-top:.4rem}
+.field.invalid .err{display:block}
+.chip-row{display:flex;flex-wrap:wrap;gap:9px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{
+  display:inline-block;border:2px solid var(--ink);border-radius:999px;background:var(--paper);
+  padding:.45rem 1rem;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .18s;
+}
+.chip:hover span{transform:translateY(-2px);box-shadow:3px 3px 0 rgba(43,33,24,.25)}
+.chip input:checked + span{background:var(--ink);color:var(--cream);box-shadow:3px 3px 0 var(--tomato)}
+.chip input:focus-visible + span{outline:3px solid var(--tomato);outline-offset:2px}
+fieldset{border:none}
+.form-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:.4rem}
+.form-foot small{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:var(--ink-soft)}
+.form-card.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+
+/* success */
+.form-success{display:none;text-align:center;padding:2.5rem 1rem 2rem}
+.form-success.show{display:block}
+.big-stamp{
+  display:inline-block;font-family:var(--mono);font-weight:700;font-size:1.4rem;letter-spacing:.3em;
+  color:var(--tomato);border:4px double var(--tomato);border-radius:10px;padding:.7rem 1.4rem;
+  transform:rotate(-6deg);margin-bottom:1.6rem;animation:stampIn .55s cubic-bezier(.2,1.4,.4,1) both;
+}
+@keyframes stampIn{0%{transform:rotate(-20deg) scale(2.2);opacity:0}60%{transform:rotate(-4deg) scale(.94);opacity:1}100%{transform:rotate(-6deg) scale(1)}}
+.form-success h3{font-size:1.9rem}
+.form-success p{margin-top:.9rem;color:var(--ink-soft);max-width:30em;margin-left:auto;margin-right:auto}
+.form-success .ref{font-family:var(--mono);font-size:.8rem;letter-spacing:.2em;background:var(--butter-soft);border:2px dashed var(--ink);border-radius:8px;display:inline-block;padding:.5rem 1rem;margin-top:1.2rem}
+.reset-link{margin-top:1.6rem;display:inline-block;background:none;border:none;font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tomato);cursor:pointer;border-bottom:2px solid var(--tomato);padding-bottom:2px}
+
+/* first shift timeline */
+.first-shift{margin-top:2.6rem;border:2px solid var(--ink);border-radius:12px;background:var(--paper);padding:1.6rem 1.7rem;box-shadow:var(--shadow)}
+.first-shift h4{font-size:1.25rem;margin-bottom:1rem}
+.first-shift ol{list-style:none}
+.first-shift li{display:flex;gap:16px;padding:.55rem 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.first-shift li:last-child{border-bottom:none}
+.first-shift .tm{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;color:var(--tomato);min-width:74px;padding-top:.15rem;font-weight:700}
+
+/* ============ STATS + STORIES ============ */
+.stats-band{background:var(--butter);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:60px 0}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.stat b{font-family:var(--serif);font-size:clamp(2.2rem,4.5vw,3.4rem);display:block;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-top:.5rem}
+.stories{background:var(--paper)}
+.story-row{display:flex;gap:28px;margin-top:3rem;justify-content:center;flex-wrap:wrap}
+.postcard{
+  width:min(340px,100%);background:var(--cream);border:2px solid var(--ink);padding:2.2rem 1.7rem 1.5rem;
+  position:relative;box-shadow:var(--shadow);transition:transform .3s;
+  border-radius:255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+.postcard:nth-child(1){transform:rotate(-2.5deg)}
+.postcard:nth-child(2){transform:rotate(1.6deg) translateY(14px)}
+.postcard:nth-child(3){transform:rotate(-1.2deg)}
+.postcard:hover{transform:rotate(0) translateY(-6px) scale(1.02);z-index:5}
+.postcard::before{
+  content:"";position:absolute;top:-14px;left:50%;width:96px;height:26px;
+  transform:translateX(-50%) rotate(2deg);background:rgba(233,180,76,.6);border:1px solid rgba(43,33,24,.15);
+}
+.postcard blockquote{font-family:var(--serif);font-style:italic;font-size:1.14rem;line-height:1.5}
+.postcard blockquote::before{content:"“";color:var(--tomato);font-size:1.6em;line-height:0;vertical-align:-.3em;margin-right:.05em}
+.postcard cite{display:block;margin-top:1.1rem;font-style:normal;font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.postcard cite b{color:var(--tomato)}
+
+/* ============ VISIT ============ */
+.visit{background:var(--sage-soft);border-top:2px solid var(--ink)}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;margin-top:1rem}
+.visit-card{background:var(--cream);border:2px solid var(--ink);border-radius:14px;padding:2rem;box-shadow:var(--shadow)}
+.visit-card address{font-family:var(--serif);font-style:normal;font-size:1.35rem;line-height:1.4}
+.visit-card address b{color:var(--tomato)}
+.hours{list-style:none;margin-top:1.4rem;font-family:var(--mono);font-size:.8rem;letter-spacing:.06em}
+.hours li{display:flex;justify-content:space-between;gap:10px;padding:.55rem 0;border-bottom:1px dashed var(--line)}
+.hours li span:last-child{color:var(--ink-soft)}
+.access{margin-top:1.4rem;list-style:none}
+.access li{padding:.35rem 0 .35rem 1.6rem;position:relative;font-size:.92rem;color:var(--ink-soft)}
+.access li::before{content:"✓";position:absolute;left:0;color:var(--sage);font-weight:700}
+.visit-contact{margin-top:1.5rem;font-size:.95rem}
+.visit-contact a{font-family:var(--mono)}
+.map-card{border:2px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);transform:rotate(1deg);background:var(--paper)}
+.map-card svg{width:100%;height:auto}
+.map-cap{font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;padding:.7rem 1rem;border-top:2px solid var(--ink);background:var(--butter-soft);text-align:center}
+.ping{transform-origin:center;animation:ping 2.2s ease-out infinite}
+@keyframes ping{0%{transform:scale(.5);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+
+/* ============ FOOTER ============ */
+footer{background:var(--ink);color:var(--cream);padding:70px 0 34px}
+.foot-word{font-family:var(--serif);font-size:clamp(2.6rem,7vw,5.4rem);line-height:1;letter-spacing:-.01em}
+.foot-word em{color:var(--butter);font-style:italic}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;margin-top:2.6rem}
+.foot-grid h4{font-family:var(--mono);font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--butter);margin-bottom:1rem}
+.foot-grid ul{list-style:none;font-size:.9rem}
+.foot-grid li{margin-bottom:.5rem}
+.foot-grid a{color:var(--cream);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
+.foot-grid a:hover{color:var(--butter);border-color:var(--butter)}
+.foot-tag{color:rgba(252,247,235,.65);font-size:.9rem;max-width:24em;margin-top:.8rem}
+.foot-bottom{margin-top:3.4rem;padding-top:1.6rem;border-top:1px dashed rgba(252,247,235,.25);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(252,247,235,.55)}
+
+/* ============ TOAST ============ */
+.toast{
+  position:fixed;bottom:26px;left:50%;transform:translate(-50%,140%);
+  background:var(--ink);color:var(--cream);border:2px solid var(--butter);
+  border-radius:12px;padding:.9rem 1.5rem;font-family:var(--mono);font-size:.82rem;letter-spacing:.05em;
+  z-index:1600;max-width:min(480px,90vw);text-align:center;
+  transition:transform .45s cubic-bezier(.2,1.2,.3,1);box-shadow:6px 6px 0 rgba(43,33,24,.3);
+}
+.toast.show{transform:translate(-50%,0)}
+
+/* ============ REVEAL ============ */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1020px){
+  .hero-grid{grid-template-columns:1fr;gap:70px}
+  .hero-side{max-width:520px}
+  .round-stamp{right:-10px;top:-46px}
+  .door{grid-template-columns:1fr;gap:30px}
+  .door:nth-of-type(even) .door-art{order:0}
+  .board-cols{grid-template-columns:1fr}
+  .shelf-grid{grid-template-columns:repeat(2,1fr)}
+  .vol-grid{grid-template-columns:1fr;gap:44px}
+  .vol-sticky{position:static}
+  .visit-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .menu-toggle{display:block}
+  .site-nav{
+    position:absolute;top:100%;left:0;right:0;background:var(--paper);
+    border-bottom:2px solid var(--ink);flex-direction:column;align-items:flex-start;
+    padding:.8rem 24px 1.4rem;display:none;gap:2px;box-shadow:0 14px 0 rgba(43,33,24,.06);
+  }
+  .site-head.nav-open .site-nav{display:flex}
+  .site-nav a{width:100%;padding:.8rem .6rem}
+  .site-nav a.btn{margin-left:0;text-align:center;width:auto;margin-top:.5rem}
+}
+@media (max-width:820px){
+  .week-strip{display:flex;overflow-x:auto;gap:12px;padding-bottom:12px;scroll-snap-type:x mandatory}
+  .day{flex:0 0 170px;scroll-snap-align:start}
+  .class-grid{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:repeat(2,1fr);gap:34px}
+}
+@media (max-width:620px){
+  section{padding:70px 0}
+  .status-chip{display:none}
+  .shelf-grid{grid-template-columns:1fr}
+  .taped-note{position:relative;top:0;left:0;width:auto;margin-bottom:1.4rem;transform:rotate(-1.5deg)}
+  .hero-panel{inset:-16px -12px -20px -18px}
+  .round-stamp{display:none}
+  .foot-grid{grid-template-columns:1fr}
+}
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .line-inner{transform:none;animation:none}
+  .hero-lede,.hero-ctas,.hero-stubs,.hero-side{opacity:1;animation:none}
+  .reveal{opacity:1;transform:none}
+  .marquee-track{animation:none;flex-wrap:wrap;width:auto}
+  .steam{display:none}
+  .round-stamp{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="noise" aria-hidden="true"></div>
+
+<div class="progress" aria-hidden="true">
+  <div class="progress-fill" id="progressFill"></div>
+  <svg class="progress-spoon" id="progressSpoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><ellipse cx="12" cy="6.5" rx="4.5" ry="5.5" fill="currentColor" stroke="none"/><path d="M12 12v9"/></svg>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-head" id="top">
+  <a class="brand" href="#top">
+    <span class="brand-logo" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><ellipse cx="12" cy="6.5" rx="4.6" ry="5.6"/><path d="M12 12.2V22"/></svg>
+    </span>
+    <span class="brand-text"><strong>Second Spoon</strong><em>community kitchen</em></span>
+  </a>
+  <div class="head-right">
+    <div class="status-chip" id="statusChip"><span class="dot" id="statusDot"></span><span id="statusText">Doors Tue · Thu · Sat, 5:30pm</span></div>
+    <button class="menu-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu ☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="Main">
+      <a href="#week">This Week</a>
+      <a href="#kitchen">The Kitchen</a>
+      <a href="#classes">Classes</a>
+      <a href="#cafe">Café</a>
+      <a href="#stories">Stories</a>
+      <a href="#visit">Visit</a>
+      <a class="btn btn-small" href="#volunteer">Volunteer</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ OPENING ============ -->
+<section class="hero" aria-labelledby="heroTitle" style="padding-top:72px">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker" style="opacity:0;animation:fadeUp .7s .1s forwards">✶ A community kitchen · est. 2019 · Elm &amp; Ninth</p>
+      <h1 class="hero-title" id="heroTitle">
+        <span class="line"><span class="line-inner">Everyone</span></span>
+        <span class="line"><span class="line-inner">eats <em class="accent">here</em>.</span></span>
+      </h1>
+      <p class="hero-lede">Second Spoon is the little kitchen on the corner of Elm &amp; Ninth. Three nights a week we lay long tables, ladle out a proper dinner, and never once ask for money. By day the café runs on whatever you can spare — and the whole thing runs on neighbours.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#volunteer">Volunteer with us</a>
+        <a class="btn btn-ghost" href="#week">See this week</a>
+      </div>
+      <div class="hero-stubs">
+        <span class="stub">Free hot meals · 3 nights a week</span>
+        <span class="stub">Cooking classes</span>
+        <span class="stub">Pay-what-you-can café</span>
+      </div>
+    </div>
+
+    <div class="hero-side">
+      <div class="hero-panel" aria-hidden="true"></div>
+      <div class="taped-note">First time? Just walk in. No forms, no fuss, no questions. <b>— Rosa &amp; the crew</b></div>
+      <svg class="round-stamp" viewBox="0 0 140 140" aria-hidden="true">
+        <defs><path id="circPath" d="M70 70 m -50 0 a50 50 0 1 1 100 0 a50 50 0 1 1 -100 0"/></defs>
+        <circle cx="70" cy="70" r="64" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 6"/>
+        <circle cx="70" cy="70" r="34" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 5"/>
+        <text textLength="308" lengthAdjust="spacingAndGlyphs"><textPath href="#circPath">EVERYONE IS WELCOME ✶ NO ONE EATS ALONE ✶ </textPath></text>
+        <g stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"><ellipse cx="70" cy="63" rx="6" ry="7.5"/><path d="M70 70.5V84"/></g>
+      </svg>
+
+      <article class="ticket" aria-label="Tonight's menu">
+        <div class="ticket-top">
+          <span class="mono">Second Spoon · Supper Ticket</span>
+          <span class="free-stamp">FREE</span>
+        </div>
+        <div class="ticket-body">
+          <p class="ticket-date" id="ticketDate">TONIGHT · TUESDAY</p>
+          <h2 class="ticket-title" id="ticketTitle">The Standing Pot</h2>
+          <ul class="ticket-items" id="ticketItems">
+            <li>Big-batch soup — today it's lentil &amp; carrot</li>
+            <li>Warm bread, salted butter</li>
+            <li>Cheese &amp; pickle toasties for the extra-hungry</li>
+            <li>Apple crumble with custard</li>
+          </ul>
+          <p class="ticket-note">Veggie, halal &amp; gluten-free friendly — just ask at the hatch.</p>
+          <div class="bowl-wrap" aria-hidden="true">
+            <svg width="130" height="78" viewBox="0 0 130 78">
+              <path class="steam s1" d="M48 30c3-4-3-8 0-13"/>
+              <path class="steam s2" d="M65 28c3-4-3-8 0-13"/>
+              <path class="steam s3" d="M82 30c3-4-3-8 0-13"/>
+              <path d="M28 40h74a2 2 0 0 1 2 2c0 16-17 28-39 28S26 58 26 42a2 2 0 0 1 2-2z" fill="#C8471F" stroke="#2B2118" stroke-width="3"/>
+              <ellipse cx="65" cy="40" rx="39" ry="6" fill="#E9B44C" stroke="#2B2118" stroke-width="3"/>
+              <path d="M92 36l22-14" stroke="#2B2118" stroke-width="4" stroke-linecap="round"/>
+              <ellipse cx="117" cy="20" rx="7" ry="5" transform="rotate(-32 117 20)" fill="#E9B44C" stroke="#2B2118" stroke-width="3"/>
+            </svg>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div>
+            <span class="mono" style="font-size:.68rem;letter-spacing:.2em;color:var(--ink-soft)">DOORS 5:30 — 7:30 PM</span>
+            <span class="mono" style="font-size:.68rem;letter-spacing:.2em;display:block;color:var(--ink-soft)">ADMIT: EVERYONE</span>
+          </div>
+          <div class="price">£0<small>ALWAYS</small></div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span>Free hot meals</span><span><i>✶</i></span><span>Everyone is welcome</span><span><i>✶</i></span><span>Pay what you can</span><span><i>✶</i></span><span>No forms at the door</span><span><i>✶</i></span><span>Come as you are</span><span><i>✶</i></span><span>No one eats alone</span><span><i>✶</i></span>
+      </div>
+      <div class="marquee-group">
+        <span>Free hot meals</span><span><i>✶</i></span><span>Everyone is welcome</span><span><i>✶</i></span><span>Pay what you can</span><span><i>✶</i></span><span>No forms at the door</span><span><i>✶</i></span><span>Come as you are</span><span><i>✶</i></span><span>No one eats alone</span><span><i>✶</i></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WEEK ============ -->
+<section class="week" id="week" aria-labelledby="weekTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">✶ This week at the kitchen</p>
+      <h2 id="weekTitle">The rota on the <span class="uline">fridge<svg viewBox="0 0 140 12" aria-hidden="true"><path d="M3 8c14-6 26 6 40 0s26-6 40 0 26 6 54-2" fill="none" stroke="#C8471F" stroke-width="4" stroke-linecap="round"/></svg></span></h2>
+      <p class="sec-sub">Everything that's on this week — meal nights, classes and the café. Today is marked; the kettle is always on.</p>
+    </div>
+    <ol class="week-strip reveal" id="weekStrip">
+      <li class="day" data-day="1">
+        <h3>MON</h3>
+        <ul>
+          <li><span class="t cafe"></span>Prep &amp; chopping day</li>
+          <li><span class="t cafe"></span>Deep clean — kitchen closed</li>
+        </ul>
+      </li>
+      <li class="day" data-day="2">
+        <h3>TUE</h3>
+        <ul>
+          <li><span class="t meal"></span><b>Meal night 5:30–7:30</b></li>
+          <li><span class="t meal"></span>The Standing Pot: soup &amp; bread</li>
+          <li><span class="t cls"></span>Volunteers from 4:45</li>
+        </ul>
+      </li>
+      <li class="day" data-day="3">
+        <h3>WED</h3>
+        <ul>
+          <li><span class="t cafe"></span>Café 8am–2pm</li>
+          <li><span class="t cls"></span>4:00 Kids' Kitchen</li>
+          <li><span class="t cls"></span>6:30 Soup in 30</li>
+        </ul>
+      </li>
+      <li class="day" data-day="4">
+        <h3>THU</h3>
+        <ul>
+          <li><span class="t meal"></span><b>Meal night 5:30–7:30</b></li>
+          <li><span class="t meal"></span>Curry Night</li>
+          <li><span class="t cls"></span>Volunteers from 4:45</li>
+        </ul>
+      </li>
+      <li class="day" data-day="5">
+        <h3>FRI</h3>
+        <ul>
+          <li><span class="t cafe"></span>Café 8am–2pm</li>
+          <li><span class="t cafe"></span>Community fridge restock</li>
+          <li><span class="t cls"></span>Menu planning, all welcome</li>
+        </ul>
+      </li>
+      <li class="day" data-day="6">
+        <h3>SAT</h3>
+        <ul>
+          <li><span class="t cafe"></span>Café 8am–2pm</li>
+          <li><span class="t cls"></span>10:00 Bread, No Fear</li>
+          <li><span class="t cls"></span>1:00 Grandmother's Dumplings</li>
+          <li><span class="t meal"></span><b>Roast Night 5:30–7:30</b></li>
+        </ul>
+      </li>
+      <li class="day" data-day="0">
+        <h3>SUN</h3>
+        <ul>
+          <li><span class="t cafe"></span>Rest day</li>
+          <li><span class="t cafe"></span>The pots get a day off. So do we.</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="week-legend reveal" aria-hidden="true">
+      <span><span class="t meal" style="margin:0"></span> Free meal service</span>
+      <span><span class="t cls" style="margin:0"></span> Class or prep</span>
+      <span><span class="t cafe" style="margin:0"></span> Café &amp; housekeeping</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT WE DO ============ -->
+<section id="kitchen" aria-labelledby="kitchenTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">✶ What we do</p>
+      <h2 id="kitchenTitle">One kitchen, three doors.</h2>
+      <p class="sec-sub">Come hungry, come curious, come wanting to help — there's a way in for all of it.</p>
+    </div>
+
+    <article class="door reveal">
+      <div>
+        <span class="door-num">01 / FREE HOT MEALS</span>
+        <h3>Three nights a week, no questions asked.</h3>
+        <p class="door-copy">From 5:30 the doors are open to anyone at all — no referral, no forms, no means-testing, no catch. You'll get a hot main, bread, pudding and a drink, brought to your table like a restaurant, because that's what you are: our guest.</p>
+        <ul class="door-facts">
+          <li>Tuesdays, Thursdays &amp; Saturdays, 5:30–7:30pm</li>
+          <li>Veggie, halal &amp; gluten-free friendly every night</li>
+          <li>Takeaway boxes if you can't stay — no fuss</li>
+          <li>Dogs welcome. Biscuits by the door.</li>
+        </ul>
+      </div>
+      <div class="door-art a1" aria-hidden="true">
+        <svg viewBox="0 0 220 160" fill="none" stroke="#2B2118" stroke-width="3.5" stroke-linecap="round">
+          <path d="M20 138h180" stroke-width="4"/>
+          <path d="M60 78h100l-6 56a6 6 0 0 1-6 4H72a6 6 0 0 1-6-4z" fill="#C8471F"/>
+          <path d="M52 78h116" stroke-width="5"/>
+          <ellipse cx="110" cy="62" rx="46" ry="10" fill="#E9B44C"/>
+          <circle cx="110" cy="50" r="7" fill="#E9B44C"/>
+          <path class="steam s1" d="M92 40c4-6-4-10 0-18"/>
+          <path class="steam s2" d="M110 36c4-6-4-10 0-18"/>
+          <path class="steam s3" d="M128 40c4-6-4-10 0-18"/>
+          <path d="M185 122c0-10 8-16 8-24" />
+          <path d="M182 138c-4-14 4-20 2-30" stroke="#4F6F45"/>
+          <circle cx="34" cy="126" r="11" fill="#E9B44C"/>
+          <path d="M34 115c0-5 3-7 3-7"/>
+        </svg>
+      </div>
+    </article>
+
+    <article class="door reveal">
+      <div>
+        <span class="door-num">02 / COOKING CLASSES</span>
+        <h3>Skills, not charity.</h3>
+        <p class="door-copy">Small, friendly classes taught by volunteers — proper soup, fearless bread, the curries our regulars argue about. Free, or pay-what-you-can if you'd like to pass it on. Aprons, ingredients and encouragement provided.</p>
+        <ul class="door-facts">
+          <li>Absolute beginners genuinely welcome</li>
+          <li>Kids' Kitchen every Wednesday at 4pm</li>
+          <li>You cook it, you eat it, you take the recipe home</li>
+          <li>Some of our teachers started as students here</li>
+        </ul>
+        <a class="door-link" href="#classes">See the class board ↓</a>
+      </div>
+      <div class="door-art a2" aria-hidden="true">
+        <svg viewBox="0 0 220 160" fill="none" stroke="#2B2118" stroke-width="3.5" stroke-linecap="round">
+          <path d="M20 138h180" stroke-width="4"/>
+          <path d="M45 138a65 34 0 0 1 130 0z" fill="#FCF7EB"/>
+          <ellipse cx="110" cy="104" rx="65" ry="9" fill="#F4DCA4"/>
+          <circle cx="96" cy="100" r="5" fill="#E9B44C"/>
+          <circle cx="124" cy="101" r="4" fill="#E9B44C"/>
+          <path d="M150 90 186 42" stroke-width="6"/>
+          <path d="M182 46l14-14" stroke-width="4"/>
+          <circle cx="180" cy="30" r="10" fill="#C8471F"/>
+          <circle cx="52" cy="34" r="2.5" fill="#2B2118" stroke="none"/>
+          <circle cx="70" cy="24" r="2" fill="#2B2118" stroke="none"/>
+          <circle cx="40" cy="56" r="2" fill="#2B2118" stroke="none"/>
+          <circle cx="64" cy="48" r="1.6" fill="#2B2118" stroke="none"/>
+        </svg>
+      </div>
+    </article>
+
+    <article class="door reveal">
+      <div>
+        <span class="door-num">03 / PAY-WHAT-YOU-CAN CAFÉ</span>
+        <h3>Lunch with sliding prices.</h3>
+        <p class="door-copy">Wednesdays to Saturdays, 8 till 2. Soup, toasties, decent coffee and whatever cake the neighbourhood baked that morning. Every item on the board shows three prices — you pick the one that's right for you today.</p>
+        <ul class="door-facts">
+          <li>If £0 is right today, £0 is right. No explanation, ever.</li>
+          <li>Every pound above £0 funds the free evening meals</li>
+          <li>Laptops, newspapers, knitting and long sits encouraged</li>
+        </ul>
+        <a class="door-link" href="#cafe">Read the café board ↓</a>
+      </div>
+      <div class="door-art a3" aria-hidden="true">
+        <svg viewBox="0 0 220 160" fill="none" stroke="#2B2118" stroke-width="3.5" stroke-linecap="round">
+          <path d="M20 138h180" stroke-width="4"/>
+          <path d="M52 92h84v22c0 14-18 24-42 24S52 128 52 114z" fill="#4F6F45"/>
+          <path d="M136 96c14 0 20 8 16 18-3 8-12 8-16 8"/>
+          <path class="steam s1" d="M78 82c4-6-4-10 0-18"/>
+          <path class="steam s2" d="M106 82c4-6-4-10 0-18"/>
+          <path d="M170 60v78M150 60h40M154 78h32M158 96h24" stroke-width="3"/>
+          <path d="M160 78a10 8 0 0 1 20 0z" fill="#C8471F"/>
+          <path d="M163 96a7 6 0 0 1 14 0z" fill="#E9B44C"/>
+          <circle cx="170" cy="52" r="6" fill="#E9B44C"/>
+        </svg>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ CLASS BOARD ============ -->
+<section class="classes" id="classes" aria-labelledby="classesTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">✶ The class board</p>
+      <h2 id="classesTitle">Pull up a stool, tie an apron.</h2>
+      <p class="sec-sub">All classes are free, or pay-what-you-can at the door. Save your seat below — we'll keep a spoon out for you.</p>
+    </div>
+    <div class="class-grid">
+      <article class="class-card reveal">
+        <p class="class-meta"><b>WEDNESDAYS</b><span>6:30–8:00 PM</span><span>BEGINNER FRIENDLY</span></p>
+        <h3>Soup in 30</h3>
+        <p>Six store-cupboard soups you can make blindfolded, plus the toast-to-soup ratio (important science).</p>
+        <div class="class-foot">
+          <span class="seats"><b data-seats>9</b> seats left</span>
+          <button class="btn btn-small book-btn" data-name="Soup in 30">Save my seat</button>
+        </div>
+      </article>
+      <article class="class-card reveal" data-delay=".08s">
+        <p class="class-meta"><b>SATURDAYS</b><span>10:00–12:30</span><span>ALL LEVELS</span></p>
+        <h3>Bread, No Fear</h3>
+        <p>Forgiving dough, hot ovens, and a first loaf to be proud of. Flour goes everywhere; that's the point.</p>
+        <div class="class-foot">
+          <span class="seats"><b data-seats>6</b> seats left</span>
+          <button class="btn btn-small book-btn" data-name="Bread, No Fear">Save my seat</button>
+        </div>
+      </article>
+      <article class="class-card reveal" data-delay=".16s">
+        <p class="class-meta"><b>WEDNESDAYS</b><span>4:00–5:15 PM</span><span>AGES 5–12</span></p>
+        <h3>Kids' Kitchen: Pizza Faces</h3>
+        <p>Little hands make pizza faces with whatever the fridge offers. Grown-ups stay, and usually eat the mistakes.</p>
+        <div class="class-foot">
+          <span class="seats"><b data-seats>4</b> seats left</span>
+          <button class="btn btn-small book-btn" data-name="Kids' Kitchen">Save my seat</button>
+        </div>
+      </article>
+      <article class="class-card reveal" data-delay=".24s">
+        <p class="class-meta"><b>SATURDAYS</b><span>1:00–3:00 PM</span><span>FILLS UP FAST</span></p>
+        <h3>Grandmother's Dumplings</h3>
+        <p>Mrs Chen from next door teaches her dumplings — pleats, patience and the proper dipping sauce. Legendary.</p>
+        <div class="class-foot">
+          <span class="seats"><b data-seats>8</b> seats left</span>
+          <button class="btn btn-small book-btn" data-name="Grandmother's Dumplings">Save my seat</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAFÉ ============ -->
+<section class="cafe" id="cafe" aria-labelledby="cafeTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">✶ Pay what you can</p>
+      <h2 id="cafeTitle">The café board</h2>
+      <p class="sec-sub">Wed–Sat, 8am–2pm. Three prices on everything: pick yours. Paying more than you need to quietly covers someone who can't today.</p>
+    </div>
+    <div class="board-frame reveal">
+      <div class="board-cols">
+        <div>
+          <h3>From the stove</h3>
+          <div class="mi"><span class="mi-name">Soup of the day <small>with warm bread &amp; butter</small></span><span class="dots"></span><span class="price">£0 / £3 / £6</span></div>
+          <div class="mi"><span class="mi-name">Cheese &amp; pickle toastie</span><span class="dots"></span><span class="price">£0 / £4 / £7</span></div>
+          <div class="mi"><span class="mi-name">Big Saturday breakfast</span><span class="dots"></span><span class="price">£0 / £5 / £9</span></div>
+          <div class="mi"><span class="mi-name">Jacket potato <small>filling of the day</small></span><span class="dots"></span><span class="price">£0 / £3 / £6</span></div>
+        </div>
+        <div>
+          <h3>Drinks &amp; sweet things</h3>
+          <div class="mi"><span class="mi-name">Filter coffee <small>refills free, obviously</small></span><span class="dots"></span><span class="price">£0 / £1 / £3</span></div>
+          <div class="mi"><span class="mi-name">Proper tea <small>a pot for the table</small></span><span class="dots"></span><span class="price">£0 / £1 / £2</span></div>
+          <div class="mi"><span class="mi-name">Chai with oat milk</span><span class="dots"></span><span class="price">£0 / £2 / £4</span></div>
+          <div class="mi"><span class="mi-name">Cake of the day <small>baked by neighbours</small></span><span class="dots"></span><span class="price">£0 / £2 / £4</span></div>
+          <div class="mi"><span class="mi-name">Warm rice pudding</span><span class="dots"></span><span class="price">£0 / £2 / £3</span></div>
+        </div>
+      </div>
+      <p class="board-note">"If the answer is £0 today, the answer is £0 — no explanation needed, ever."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE SHELF ============ -->
+<section id="shelf" aria-labelledby="shelfTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">✶ Give what you can</p>
+      <h2 id="shelfTitle">The Shelf — what we need this week.</h2>
+      <p class="sec-sub">We cook with donations almost every night. Tap an item to say you'll bring it, and we'll take it off the list. Drop-offs any time the café's open, or on meal nights from 4pm.</p>
+    </div>
+    <div class="shelf-grid reveal" id="shelfGrid">
+      <div class="shelf-item" data-id="tomatoes"><h3>Tinned tomatoes</h3><span class="qty">24 tins</span><button type="button" aria-pressed="false">I'll bring it</button></div>
+      <div class="shelf-item" data-id="rice"><h3>Basmati rice</h3><span class="qty">10 kg bag</span><button type="button" aria-pressed="false">I'll bring it</button></div>
+      <div class="shelf-item" data-id="lentils"><h3>Red lentils</h3><span class="qty">5 kg</span><button type="button" aria-pressed="false">I'll bring it</button></div>
+      <div class="shelf-item" data-id="oil"><h3>Olive oil</h3><span class="qty">6 bottles</span><button type="button" aria-pressed="false">I'll bring it</button></div>
+      <div class="shelf-item" data-id="eggs"><h3>Eggs</h3><span class="qty">5 dozen</span><button type="button" aria-pressed="false">I'll bring it</button></div>
+      <div class="shelf-item" data-id="onions"><h3>Onions &amp; garlic</h3><span class="qty">Lots. Always lots.</span><button type="button" aria-pressed="false">I'll bring it</button></div>
+      <div class="shelf-item" data-id="tea"><h3>Tea, coffee &amp; squash</h3><span class="qty">family-sized</span><button type="button" aria-pressed="false">I'll bring it</button></div>
+      <div class="shelf-item" data-id="soap"><h3>Washing-up liquid &amp; sponges</h3><span class="qty">the big bottles</span><button type="button" aria-pressed="false">I'll bring it</button></div>
+    </div>
+    <p class="shelf-note reveal">Prefer to give money? Every £1 feeds roughly one neighbour — ask at the counter and we'll show you how the tin works.</p>
+  </div>
+</section>
+
+<!-- ============ VOLUNTEER ============ -->
+<section class="volunteer" id="volunteer" aria-labelledby="volTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">✶ Join the rota</p>
+      <h2 id="volTitle">The kitchen runs on <span class="uline">neighbours<svg viewBox="0 0 140 12" aria-hidden="true"><path d="M3 8c14-6 26 6 40 0s26-6 40 0 26 6 54-2" fill="none" stroke="#C8471F" stroke-width="4" stroke-linecap="round"/></svg></span>.</h2>
+    </div>
+    <div class="vol-grid">
+      <div class="vol-sticky reveal">
+        <p style="color:var(--ink-soft);max-width:30em">Some people give us two hours a week; some give us one Saturday a month. All of it matters. No experience needed — we'll teach you the soup, the machine and the till. You'll get a proper dinner on every shift, a cuppa when you arrive, and a team that will absolutely notice when you're there.</p>
+        <ul class="role-list">
+          <li>
+            <span class="role-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h16l-1.5 9a2 2 0 0 1-2 1.7h-9A2 2 0 0 1 5.5 19z"/><path d="M3 10h18M12 10V7M9 4c0 2 6 1 6 3"/></svg></span>
+            <div><b>Cooking &amp; prep</b><span>Two-hour shifts, recipes and training given.</span></div>
+          </li>
+          <li>
+            <span class="role-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/></svg></span>
+            <div><b>Serving tables</b><span>The friendliest job in the building.</span></div>
+          </li>
+          <li>
+            <span class="role-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="13" height="8" rx="2.5"/><circle cx="18.5" cy="7" r="1.6"/><circle cx="14.5" cy="5" r="1.2"/><circle cx="20.5" cy="11" r="1.2"/></svg></span>
+            <div><b>Washing up</b><span>The unsung backbone. Headphones welcome.</span></div>
+          </li>
+          <li>
+            <span class="role-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 9h11v7a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2M8 6c1-1.5-1-2 0-3.5M12 6c1-1.5-1-2 0-3.5"/></svg></span>
+            <div><b>Café crew</b><span>Weekday mornings; learn the espresso machine.</span></div>
+          </li>
+          <li>
+            <span class="role-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6c3-1.6 5-1.6 8 0 3-1.6 5-1.6 8 0v12c-3-1.6-5-1.6-8 0-3-1.6-5-1.6-8 0z"/><path d="M12 6v12"/></svg></span>
+            <div><b>Class helpers</b><span>Stand alongside our teachers. No chef skills needed.</span></div>
+          </li>
+          <li>
+            <span class="role-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 15V9a1 1 0 0 1 1-1h11l4 4h3a1 1 0 0 1 1 1v2"/><circle cx="7" cy="17" r="2.4"/><circle cx="17" cy="17" r="2.4"/></svg></span>
+            <div><b>Food pickup</b><span>Bike or van; collections from our grocery partners.</span></div>
+          </li>
+        </ul>
+        <div class="vol-stats">
+          <div class="vol-stat"><b id="volCount">86</b><span>Active volunteers</span></div>
+          <div class="vol-stat"><b>2,140</b><span>Hours given this year</span></div>
+          <div class="vol-stat"><b>94%</b><span>Come back for a second shift</span></div>
+        </div>
+        <span class="hand-note">bring an apron, or don't — we've got spares ✶</span>
+      </div>
+
+      <div class="reveal" data-delay=".1s">
+        <div class="form-card" id="formCard">
+          <div class="ticket-top">
+            <span class="mono">Volunteer sign-up · No. 27 of 27 this month</span>
+            <span class="free-stamp" style="border-color:var(--sage);color:var(--sage)">JOIN IN</span>
+          </div>
+          <form id="volForm" novalidate>
+            <div class="field" id="fNameWrap">
+              <label for="fName">Your name *</label>
+              <input class="txt" type="text" id="fName" name="name" autocomplete="name" placeholder="e.g. Sam Okafor">
+              <p class="err">We'd love a name — even just a first one.</p>
+            </div>
+            <div class="field" id="fContactWrap">
+              <label for="fContact">Email or phone *</label>
+              <input class="txt" type="text" id="fContact" name="contact" autocomplete="email" placeholder="so Rosa can find you">
+              <p class="err">We need one way to reach you — email or phone both work.</p>
+            </div>
+            <fieldset class="field">
+              <legend>I'd like to help with…</legend>
+              <div class="chip-row" id="roleChips">
+                <label class="chip"><input type="checkbox" name="role" value="Cooking & prep"><span>Cooking &amp; prep</span></label>
+                <label class="chip"><input type="checkbox" name="role" value="Serving tables"><span>Serving tables</span></label>
+                <label class="chip"><input type="checkbox" name="role" value="Washing up"><span>Washing up</span></label>
+                <label class="chip"><input type="checkbox" name="role" value="Café crew"><span>Café crew</span></label>
+                <label class="chip"><input type="checkbox" name="role" value="Class helper"><span>Class helper</span></label>
+                <label class="chip"><input type="checkbox" name="role" value="Food pickup"><span>Food pickup</span></label>
+                <label class="chip"><input type="checkbox" name="role" value="Whatever's needed"><span>Whatever's needed</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend>I'm usually free…</legend>
+              <div class="chip-row" id="dayChips">
+                <label class="chip"><input type="checkbox" name="day" value="Tue evenings"><span>Tue eves</span></label>
+                <label class="chip"><input type="checkbox" name="day" value="Thu evenings"><span>Thu eves</span></label>
+                <label class="chip"><input type="checkbox" name="day" value="Sat evenings"><span>Sat eves</span></label>
+                <label class="chip"><input type="checkbox" name="day" value="Weekday daytime"><span>Weekday days</span></label>
+                <label class="chip"><input type="checkbox" name="day" value="Weekend daytime"><span>Weekend days</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="fNote">Anything else we should know?</label>
+              <textarea id="fNote" name="note" placeholder="Access needs, a friend you're bringing, your favourite soup…"></textarea>
+            </div>
+            <div class="form-foot">
+              <button class="btn" type="submit">Put me on the rota →</button>
+              <small>No experience needed · we'll be in touch within a few days</small>
+            </div>
+          </form>
+          <div class="form-success" id="formSuccess" tabindex="-1" aria-live="polite">
+            <span class="big-stamp">YOU'RE IN</span>
+            <h3>Welcome aboard, <span id="succName">friend</span>!</h3>
+            <p>You've signed up for <b id="succRoles">whatever's needed</b>, usually on <b id="succDays">any day</b>. Rosa, our volunteer lead, will be in touch within a few days to find you a first shift. Can't wait? Drop by on a meal night and ask for her at the hatch.</p>
+            <p class="ref" id="succRef">SS-2025-000</p>
+            <br>
+            <button class="reset-link" id="resetForm" type="button">Sign up someone else</button>
+          </div>
+        </div>
+
+        <div class="first-shift">
+          <h4>Your first meal-night shift, roughly</h4>
+          <ol>
+            <li><span class="tm">4:45 PM</span><span>Arrive. Cuppa. Meet Rosa and whoever's already chopping.</span></li>
+            <li><span class="tm">5:00 PM</span><span>Apron on, quick tour, and the ten-minute run-down of your job.</span></li>
+            <li><span class="tm">5:30 PM</span><span>Doors open. The good chaos begins.</span></li>
+            <li><span class="tm">8:00 PM</span><span>Everyone eats together. Yes, you too — you earned the good portion.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<div class="stats-band" aria-label="Our impact so far">
+  <div class="wrap">
+    <div class="stats-row">
+      <div class="stat reveal"><b><span data-count="61204">0</span></b><span>Free meals since 2019</span></div>
+      <div class="stat reveal" data-delay=".08s"><b><span data-count="86">0</span></b><span>Regular volunteers</span></div>
+      <div class="stat reveal" data-delay=".16s"><b><span data-count="341">0</span></b><span>Cooking-class graduates</span></div>
+      <div class="stat reveal" data-delay=".24s"><b>£0</b><span>Ever charged at the door</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ STORIES ============ -->
+<section class="stories" id="stories" aria-labelledby="storiesTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">✶ Word around the tables</p>
+      <h2 id="storiesTitle">Postcards from the neighbours.</h2>
+    </div>
+    <div class="story-row">
+      <article class="postcard reveal">
+        <blockquote>I came in on my own the first Tuesday, and somebody saved me a seat the second. That's never stopped.</blockquote>
+        <cite><b>Margaret, 78</b> · Tuesday regular since 2021</cite>
+      </article>
+      <article class="postcard reveal" data-delay=".12s">
+        <blockquote>I signed up to peel potatoes for two hours a week. Two years later I teach the curry class. It does things to you, this place.</blockquote>
+        <cite><b>Dev</b> · volunteer cook</cite>
+      </article>
+      <article class="postcard reveal" data-delay=".24s">
+        <blockquote>The café meant I could take my grandkids out for lunch even in a bad month. Nobody blinked. They just asked how we were.</blockquote>
+        <cite><b>Amina</b> · neighbour &amp; cake supplier</cite>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISIT ============ -->
+<section class="visit" id="visit" aria-labelledby="visitTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">✶ Find us</p>
+      <h2 id="visitTitle">Look for the yellow door.</h2>
+      <p class="sec-sub">We're on the corner, smelling faintly of bread. First time? Come in and say hello — that's the whole procedure.</p>
+    </div>
+    <div class="visit-grid">
+      <div class="visit-card reveal">
+        <address>Second Spoon Community Kitchen<br><b>19 Elm Street</b>, corner of Ninth<br>next to the laundromat</address>
+        <ul class="hours">
+          <li><span>Free meals</span><span>Tue · Thu · Sat, 5:30–7:30pm</span></li>
+          <li><span>Café</span><span>Wed–Sat, 8am–2pm</span></li>
+          <li><span>Classes</span><span>Wed &amp; Sat — see the board</span></li>
+          <li><span>Donation drop-offs</span><span>Any open hours</span></li>
+        </ul>
+        <ul class="access">
+          <li>Step-free entrance on the corner</li>
+          <li>Accessible toilet and a quiet corner inside</li>
+          <li>Bus 7 &amp; 12 stop on Ninth; bike racks out front</li>
+          <li>No referral, no ID, no forms — just walk in</li>
+        </ul>
+        <p class="visit-contact">Ring or write any time:<br><a href="tel:01614960770">0161 496 0770</a> · <a href="mailto:hello@secondspoon.org">hello@secondspoon.org</a></p>
+      </div>
+      <div class="reveal" data-delay=".12s">
+        <div class="map-card" role="img" aria-label="Hand-drawn map: Second Spoon on the corner of Elm Street and Ninth Avenue, next to the laundromat.">
+          <svg viewBox="0 0 400 300">
+            <rect width="400" height="300" fill="#E9EEDD"/>
+            <g stroke="#2B2118" stroke-width="2">
+              <rect x="0" y="128" width="400" height="46" fill="#FCF7EB"/>
+              <rect x="188" y="0" width="46" height="300" fill="#FCF7EB"/>
+              <path d="M0 151h400" stroke-dasharray="10 10" stroke="#C8471F" stroke-width="2.5" fill="none"/>
+              <path d="M211 0v300" stroke-dasharray="10 10" stroke="#C8471F" stroke-width="2.5" fill="none"/>
+            </g>
+            <g font-family="'Courier New',monospace" font-size="13" fill="#2B2118" letter-spacing="2">
+              <text x="16" y="122">ELM STREET →</text>
+              <text x="242" y="26" transform="rotate(90 242 26)">NINTH AVE →</text>
+            </g>
+            <rect x="246" y="60" width="90" height="58" fill="#D8DFC8" stroke="#2B2118" stroke-width="2" rx="4"/>
+            <text x="256" y="93" font-family="'Courier New',monospace" font-size="10" fill="#5A4A3A">LAUNDROMAT</text>
+            <rect x="60" y="190" width="110" height="70" fill="#E3E8D8" stroke="#2B2118" stroke-width="2" rx="4"/>
+            <text x="72" y="228" font-family="'Courier New',monospace" font-size="10" fill="#5A4A3A">THE PARK BIT</text>
+            <rect x="82" y="52" width="96" height="66" fill="#E9B44C" stroke="#2B2118" stroke-width="3" rx="6"/>
+            <rect x="118" y="86" width="22" height="32" fill="#C8471F" stroke="#2B2118" stroke-width="2.5"/>
+            <path d="M92 66h18M92 74h18M148 66h18M148 74h18" stroke="#2B2118" stroke-width="2"/>
+            <text x="88" y="46" font-family="Georgia,serif" font-style="italic" font-weight="bold" font-size="15" fill="#2B2118">Second Spoon ★</text>
+            <circle cx="129" cy="30" r="8" fill="none" stroke="#C8471F" stroke-width="2.5" class="ping" style="transform-box:fill-box"/>
+            <circle cx="129" cy="30" r="5" fill="#C8471F"/>
+            <g stroke="#4F6F45" stroke-width="3" stroke-linecap="round">
+              <path d="M268 210c0-10 8-14 8-22M262 210c-2-8 2-12 1-18M276 210c3-6 1-11 4-16"/>
+              <circle cx="268" cy="216" r="3" fill="#4F6F45"/>
+            </g>
+          </svg>
+          <p class="map-cap">Bus 7 &amp; 12 · bikes out front · follow your nose</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <p class="foot-word">Second <em>Spoon</em></p>
+    <div class="foot-grid">
+      <div>
+        <h4>The short version</h4>
+        <p class="foot-tag">A community kitchen on the corner of Elm &amp; Ninth. Free meals three nights a week, cooking classes, and a café where the prices slide and nobody keeps score.</p>
+      </div>
+      <div>
+        <h4>Find your way</h4>
+        <ul>
+          <li><a href="#week">This week's rota</a></li>
+          <li><a href="#classes">Class board</a></li>
+          <li><a href="#cafe">Café menu</a></li>
+          <li><a href="#shelf">The Shelf (needs list)</a></li>
+          <li><a href="#volunteer">Volunteer sign-up</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <ul>
+          <li>Meals — Tue · Thu · Sat</li>
+          <li>5:30 – 7:30 pm</li>
+          <li>Café — Wed to Sat</li>
+          <li>8:00 am – 2:00 pm</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Say hello</h4>
+        <ul>
+          <li>19 Elm Street</li>
+          <li><a href="tel:01614960770">0161 496 0770</a></li>
+          <li><a href="mailto:hello@secondspoon.org">hello@secondspoon.org</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2025</span> Second Spoon Community Benefit Society</span>
+      <span>The soup is free. So is this website — a volunteer built it too. ✶</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var MONTHS = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+  var SERVICE = [false,false,true,false,true,false,true]; // Sun..Sat
+  var MENUS = {
+    2:{title:"The Standing Pot", items:[
+      "Big-batch soup — today it's lentil & carrot",
+      "Warm bread, salted butter",
+      "Cheese & pickle toasties for the extra-hungry",
+      "Apple crumble with custard"]},
+    4:{title:"Curry Night", items:[
+      "Chickpea, spinach & coconut curry",
+      "Chicken tikka — or mushroom, your call",
+      "Basmati rice, warm flatbreads, raita",
+      "Mango whip with crushed pistachio"]},
+    6:{title:"Roast Night", items:[
+      "Roast chicken or mushroom wellington",
+      "Roast spuds, carrots & greens",
+      "Proper gravy, Yorkshire puddings",
+      "Sticky toffee pudding"]}
+  };
+
+  /* ---- toast ---- */
+  var toastEl = document.getElementById("toast"), toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 3400);
+  }
+
+  /* ---- next service + ticket + status chip ---- */
+  function nextService(){
+    var now = new Date(), h = now.getHours() + now.getMinutes()/60;
+    var start = (SERVICE[now.getDay()] && h >= 19.5) ? 1 : 0;
+    for(var i=start;i<8;i++){
+      var d = (now.getDay()+i)%7;
+      if(SERVICE[d]){
+        var dt = new Date(now); dt.setDate(now.getDate()+i);
+        return {d:d, i:i, date:dt};
+      }
+    }
+    return {d:2,i:1,date:new Date()};
+  }
+  var ns = nextService(), now = new Date(), hh = now.getHours()+now.getMinutes()/60;
+  var todayIsService = SERVICE[now.getDay()];
+  var label = ns.i===0 ? "TONIGHT" : ns.i===1 ? "TOMORROW" : "NEXT UP";
+  document.getElementById("ticketDate").textContent =
+    label + " · " + DAYS[ns.d].toUpperCase() + " " + ns.date.getDate() + " " + MONTHS[ns.date.getMonth()];
+  document.getElementById("ticketTitle").textContent = MENUS[ns.d].title;
+  var ul = document.getElementById("ticketItems");
+  ul.innerHTML = "";
+  MENUS[ns.d].items.forEach(function(it){
+    var li = document.createElement("li"); li.textContent = it; ul.appendChild(li);
+  });
+
+  var dot = document.getElementById("statusDot"), st = document.getElementById("statusText");
+  if(todayIsService && hh>=17 && hh<19.5){
+    dot.className="dot live"; st.textContent="Doors open — come in for dinner";
+  } else if(todayIsService && hh<17){
+    dot.className="dot soon"; st.textContent="Cooking tonight · doors 5:30pm";
+  } else if(now.getDay()>=3 && now.getDay()<=6 && hh>=8 && hh<14){
+    dot.className="dot open"; st.textContent="Café open now · till 2pm";
+  } else {
+    dot.className="dot"; st.textContent="Next meal: "+DAYS[ns.d]+" 5:30pm";
+  }
+
+  /* ---- highlight today on the week strip ---- */
+  var todayCell = document.querySelector('.day[data-day="'+now.getDay()+'"]');
+  if(todayCell){
+    todayCell.classList.add("today");
+    var tag = document.createElement("span");
+    tag.className = "today-tag"; tag.textContent = "TODAY";
+    tag.setAttribute("aria-hidden","true");
+    todayCell.appendChild(tag);
+  }
+
+  /* ---- header shadow + progress spoon ---- */
+  var head = document.querySelector(".site-head");
+  var fill = document.getElementById("progressFill");
+  var spoon = document.getElementById("progressSpoon");
+  var ticking = false;
+  function onScroll(){
+    if(ticking) return; ticking = true;
+    requestAnimationFrame(function(){
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      fill.style.transform = "scaleX("+p+")";
+      spoon.style.left = (p*100)+"%";
+      head.classList.toggle("scrolled", window.scrollY > 8);
+      ticking = false;
+    });
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* ---- mobile nav ---- */
+  var navToggle = document.getElementById("navToggle");
+  navToggle.addEventListener("click", function(){
+    var open = head.classList.toggle("nav-open");
+    navToggle.setAttribute("aria-expanded", open);
+  });
+  document.querySelectorAll(".site-nav a").forEach(function(a){
+    a.addEventListener("click", function(){
+      head.classList.remove("nav-open");
+      navToggle.setAttribute("aria-expanded","false");
+    });
+  });
+
+  /* ---- scroll reveals ---- */
+  document.querySelectorAll(".reveal").forEach(function(el){
+    if(el.dataset.delay) el.style.transitionDelay = el.dataset.delay;
+  });
+  if("IntersectionObserver" in window && !RM){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    },{threshold:.15, rootMargin:"0px 0px -40px 0px"});
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* ---- count-up stats ---- */
+  function countUp(el){
+    var target = parseInt(el.dataset.count,10);
+    if(RM){ el.textContent = target.toLocaleString("en-GB"); return; }
+    var t0 = null;
+    function step(t){
+      if(!t0) t0 = t;
+      var k = Math.min(1,(t-t0)/1400);
+      var eased = 1 - Math.pow(1-k,3);
+      el.textContent = Math.round(target*eased).toLocaleString("en-GB");
+      if(k<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if("IntersectionObserver" in window){
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ countUp(e.target); cio.unobserve(e.target); }
+      });
+    },{threshold:.6});
+    document.querySelectorAll("[data-count]").forEach(function(el){ cio.observe(el); });
+  } else {
+    document.querySelectorAll("[data-count]").forEach(countUp);
+  }
+
+  /* ---- the shelf: claim donations ---- */
+  var SHELF_KEY = "ss-shelf-claimed";
+  function loadClaims(){
+    try{ return JSON.parse(localStorage.getItem(SHELF_KEY)) || []; }catch(e){ return []; }
+  }
+  function saveClaims(a){ try{ localStorage.setItem(SHELF_KEY, JSON.stringify(a)); }catch(e){} }
+  var claims = loadClaims();
+  document.querySelectorAll(".shelf-item").forEach(function(item){
+    var btn = item.querySelector("button"), id = item.dataset.id;
+    function paint(){
+      var claimed = claims.indexOf(id) > -1;
+      item.classList.toggle("claimed", claimed);
+      btn.textContent = claimed ? "Claimed — thank you ✶" : "I'll bring it";
+      btn.setAttribute("aria-pressed", claimed);
+    }
+    paint();
+    btn.addEventListener("click", function(){
+      var i = claims.indexOf(id);
+      if(i>-1){ claims.splice(i,1); toast("No worries — back on the list."); }
+      else { claims.push(id); toast("Lovely — we'll put your name next to it. Thank you!"); }
+      saveClaims(claims); paint();
+    });
+  });
+
+  /* ---- class bookings ---- */
+  document.querySelectorAll(".book-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(btn.disabled) return;
+      var seatsEl = btn.closest(".class-card").querySelector("[data-seats]");
+      var n = parseInt(seatsEl.textContent,10);
+      if(n <= 0){ toast("That one's full — come along anyway, we squeeze in."); return; }
+      n -= 1;
+      seatsEl.textContent = n;
+      btn.disabled = true;
+      btn.textContent = "Seat saved ✓";
+      btn.style.background = "var(--sage)";
+      toast("Seat saved for "+btn.dataset.name+". See you there — bring an appetite.");
+    });
+  });
+
+  /* ---- volunteer form ---- */
+  var form = document.getElementById("volForm");
+  var success = document.getElementById("formSuccess");
+  var nameWrap = document.getElementById("fNameWrap");
+  var contactWrap = document.getElementById("fContactWrap");
+  var volCountEl = document.getElementById("volCount");
+  var volCount = parseInt(volCountEl.textContent,10);
+
+  function checked(name){
+    return Array.prototype.map.call(form.querySelectorAll('input[name="'+name+'"]:checked'), function(i){ return i.value; });
+  }
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var ok = true;
+    var name = document.getElementById("fName").value.trim();
+    var contact = document.getElementById("fContact").value.trim();
+    nameWrap.classList.remove("invalid");
+    contactWrap.classList.remove("invalid");
+    if(name.length < 2){ nameWrap.classList.add("invalid"); ok = false; }
+    var looksEmail = /@.+\./.test(contact);
+    var looksPhone = (contact.replace(/\D/g,"").length >= 7);
+    if(!looksEmail && !looksPhone){ contactWrap.classList.add("invalid"); ok = false; }
+    if(!ok){
+      var card = document.getElementById("formCard");
+      card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+      var firstBad = card.querySelector(".invalid input");
+      if(firstBad) firstBad.focus();
+      toast("Nearly there — just check the highlighted bits.");
+      return;
+    }
+    var roles = checked("role");
+    var days = checked("day");
+    document.getElementById("succName").textContent = name.split(" ")[0];
+    document.getElementById("succRoles").textContent = roles.length ? roles.join(", ") : "whatever's needed — perfect";
+    document.getElementById("succDays").textContent = days.length ? days.join(", ") : "whichever suits";
+    document.getElementById("succRef").textContent =
+      "SS-" + new Date().getFullYear() + "-" + Math.floor(100 + Math.random()*900);
+    volCount += 1; volCountEl.textContent = volCount;
+    form.style.display = "none";
+    success.classList.add("show");
+    success.focus();
+    toast("Welcome aboard, " + name.split(" ")[0] + "! Rosa will be in touch soon.");
+  });
+  document.getElementById("resetForm").addEventListener("click", function(){
+    form.reset();
+    form.style.display = "";
+    success.classList.remove("show");
+    nameWrap.classList.remove("invalid");
+    contactWrap.classList.remove("invalid");
+    document.getElementById("fName").focus();
+  });
+
+  /* ---- footer year ---- */
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Pip & Pop · Party in a Box!</title>
+  <style>
+    /* ── reset & base ── */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fff9e6;
+      font-family: 'Segoe UI', 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+      line-height: 1.4;
+      color: #1e1e2f;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 0.75rem 2rem;
+      background-image: radial-gradient(circle at 20% 30%, #ffeaa5 0%, transparent 30%),
+                        radial-gradient(circle at 90% 70%, #b8e1ff 0%, transparent 40%),
+                        radial-gradient(circle at 10% 90%, #ffb8d9 0%, transparent 35%);
+      background-size: 200% 200%;
+    }
+
+    /* ── confetti / silly border ── */
+    .party-border {
+      width: 100%;
+      max-width: 1100px;
+      height: 12px;
+      background: repeating-linear-gradient(45deg, 
+        #ff6b6b 0px, #ff6b6b 12px, 
+        #feca57 12px, #feca57 24px, 
+        #48dbfb 24px, #48dbfb 36px, 
+        #ff9ff3 36px, #ff9ff3 48px,
+        #1dd1a1 48px, #1dd1a1 60px);
+      border-radius: 100px;
+      margin: 0.5rem 0 1rem;
+      opacity: 0.9;
+      box-shadow: 0 4px 0 #1e1e2f;
+    }
+
+    /* ── main container ── */
+    .main-wrap {
+      max-width: 1100px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(2px);
+      border-radius: 50px 50px 30px 30px;
+      box-shadow: 0 12px 0 #1e1e2f, 0 18px 30px rgba(0, 0, 0, 0.15);
+      padding: 2rem 1.5rem 2.5rem;
+      border: 3px solid #1e1e2f;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ── floating emojis (decorative) ── */
+    .float-emoji {
+      position: absolute;
+      font-size: 2.8rem;
+      opacity: 0.3;
+      pointer-events: none;
+      user-select: none;
+      animation: floaty 4s infinite alternate ease-in-out;
+    }
+
+    .float-emoji:nth-child(1) { top: 30px; left: 15px; animation-duration: 5s; }
+    .float-emoji:nth-child(2) { top: 80px; right: 20px; animation-duration: 6s; }
+    .float-emoji:nth-child(3) { bottom: 40px; left: 30px; animation-duration: 4.5s; }
+    .float-emoji:nth-child(4) { bottom: 100px; right: 40px; animation-duration: 5.5s; }
+
+    @keyframes floaty {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-15px) rotate(8deg); }
+    }
+
+    /* ── header ── */
+    .logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.25rem;
+    }
+
+    .logo h1 {
+      font-size: clamp(2.4rem, 9vw, 4.5rem);
+      font-weight: 900;
+      letter-spacing: -1px;
+      text-transform: uppercase;
+      color: #1e1e2f;
+      text-shadow: 6px 6px 0 #feca57, 8px 8px 0 #1e1e2f;
+      line-height: 1;
+      transform: rotate(-2deg);
+    }
+
+    .logo span {
+      font-size: clamp(1.8rem, 6vw, 3rem);
+      transform: rotate(5deg);
+      display: inline-block;
+    }
+
+    .tagline {
+      font-size: clamp(1.3rem, 4vw, 2rem);
+      font-weight: 700;
+      text-align: center;
+      background: #1e1e2f;
+      color: #fff9e6;
+      display: inline-block;
+      padding: 0.3rem 1.8rem;
+      border-radius: 60px;
+      margin: 0.5rem auto 1.8rem;
+      transform: rotate(1deg);
+      box-shadow: 5px 5px 0 #ff9ff3;
+      letter-spacing: 1px;
+      border: 2px dashed #feca57;
+      width: fit-content;
+    }
+
+    /* ── theme cards ── */
+    .themes-showcase {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.2rem;
+      margin: 1.8rem 0 2.5rem;
+    }
+
+    .theme-card {
+      background: white;
+      border: 3px solid #1e1e2f;
+      border-radius: 30px;
+      padding: 1rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 8px 8px 0 #1e1e2f;
+      transition: all 0.1s ease;
+      flex: 1 1 120px;
+      max-width: 160px;
+      cursor: default;
+      transform: rotate(-1deg);
+    }
+
+    .theme-card:nth-child(2) { transform: rotate(2deg); background: #d4f0ff; }
+    .theme-card:nth-child(3) { transform: rotate(-1.5deg); background: #ffe2f0; }
+
+    .theme-card .emoji-big {
+      font-size: 3rem;
+      line-height: 1;
+      filter: drop-shadow(0 4px 2px rgba(0,0,0,0.15));
+    }
+
+    .theme-card h3 {
+      font-size: 1.3rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      background: #feca57;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      border: 2px solid #1e1e2f;
+      margin-top: 0.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── what's inside ── */
+    .inside-box {
+      background: #fdf0d5;
+      border-radius: 40px;
+      border: 3px solid #1e1e2f;
+      padding: 1.8rem 1.5rem;
+      margin: 2rem 0 2.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1.8rem 2.8rem;
+      box-shadow: inset 0 -6px 0 #1e1e2f, 0 6px 0 #1e1e2f;
+    }
+
+    .inside-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+      gap: 0.3rem;
+    }
+
+    .inside-item .emoji-med {
+      font-size: 2.4rem;
+    }
+
+    .inside-item span:last-child {
+      background: #1e1e2f;
+      color: #fff9e6;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    /* ── form section ── */
+    .form-card {
+      background: #fef9e7;
+      border: 4px solid #1e1e2f;
+      border-radius: 50px;
+      padding: 2rem 1.8rem 2.2rem;
+      box-shadow: 12px 12px 0 #1e1e2f;
+      margin: 1.5rem 0 1rem;
+      position: relative;
+    }
+
+    .form-card::before {
+      content: "🎂";
+      position: absolute;
+      top: -25px;
+      left: 50%;
+      transform: translateX(-50%) rotate(5deg);
+      font-size: 3rem;
+      background: #feca57;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #1e1e2f;
+      box-shadow: 4px 4px 0 #1e1e2f;
+    }
+
+    .form-card h2 {
+      font-size: 2rem;
+      text-align: center;
+      text-transform: uppercase;
+      margin: 0.5rem 0 1.8rem;
+      background: #ff9ff3;
+      display: inline-block;
+      padding: 0.3rem 2rem;
+      border-radius: 50px;
+      border: 3px solid #1e1e2f;
+      box-shadow: 5px 5px 0 #1e1e2f;
+      transform: rotate(-1deg);
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      margin-left: auto;
+      margin-right: auto;
+      width: fit-content;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem 1.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .main-wrap {
+        padding: 1.5rem 1rem;
+      }
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .input-group label {
+      font-weight: 800;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .input-group input,
+    .input-group select {
+      font-family: inherit;
+      font-size: 1.1rem;
+      padding: 0.8rem 1.2rem;
+      border: 3px solid #1e1e2f;
+      border-radius: 60px;
+      background: white;
+      outline: none;
+      transition: all 0.1s ease;
+      font-weight: 600;
+      color: #1e1e2f;
+      box-shadow: 0 4px 0 #1e1e2f;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus {
+      background: #fff9e6;
+      box-shadow: 0 6px 0 #1e1e2f;
+      transform: translateY(-2px);
+    }
+
+    .input-group input::placeholder {
+      color: #aaa;
+      font-weight: 500;
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    /* ── button ── */
+    .btn-party {
+      grid-column: 1 / -1;
+      background: #feca57;
+      border: 4px solid #1e1e2f;
+      color: #1e1e2f;
+      font-family: inherit;
+      font-size: 1.8rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding: 1rem 2rem;
+      border-radius: 120px;
+      cursor: pointer;
+      box-shadow: 8px 8px 0 #1e1e2f;
+      transition: all 0.05s ease;
+      letter-spacing: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+\(\)      width: 100%;
+    }
+
+    .btn-party:hover {
+      background: #ff9ff3;
+      box-shadow: 10px 10px 0 #1e1e2f;
+      transform: translate(-2px, -2px);
+    }
+
+    .btn-party:active {
+      box-shadow: 4px 4px 0 #1e1e2f;
+      transform: translate(4px, 4px);
+    }
+
+    /* ── message area ── */
+    .form-message {
+      margin-top: 1.2rem;
+      font-size: 1.3rem;
+      font-weight: 800;
+      text-align: center;
+      padding: 0.8rem;
+      border-radius: 40px;
+      border: 3px dashed #1e1e2f;
+      background: #1dd1a1;
+      color: #1e1e2f;
+      display: none;
+      animation: pop 0.3s ease;
+    }
+
+    .form-message.show {
+      display: block;
+    }
+
+    .form-message.error {
+      background: #ff6b6b;
+      color: white;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* ── footer ── */
+    .footer-note {
+      text-align: center;
+      margin-top: 2rem;
+      font-weight: 600;
+      color: #1e1e2f;
+      opacity: 0.8;
+      font-size: 1rem;
+      background: #fff9e6;
+      padding: 0.6rem;
+      border-radius: 40px;
+      border: 2px dashed #1e1e2f;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+      transform: rotate(0.5deg);
+    }
+
+    .footer-note span {
+      background: #feca57;
+      padding: 0.15rem 0.6rem;
+      border-radius: 30px;
+      margin: 0 0.2rem;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- decorative floating emojis -->
+  <div class="float-emoji">🎈</div>
+  <div class="float-emoji">🦖</div>
+  <div class="float-emoji">🚀</div>
+  <div class="float-emoji">🧜‍♀️</div>
+
+  <div class="main-wrap">
+
+    <!-- header -->
+    <div class="logo">
+      <h1>Pip & Pop</h1>
+      <span>🎉</span>
+    </div>
+    <div class="tagline">
+      🎂 PARTY IN A BOX — READY TO GO! 🎂
+    </div>
+
+    <!-- theme cards -->
+    <div class="themes-showcase">
+      <div class="theme-card">
+        <div class="emoji-big">🦖</div>
+        <h3>Dinos</h3>
+      </div>
+      <div class="theme-card">
+        <div class="emoji-big">🚀</div>
+        <h3>Space</h3>
+      </div>
+      <div class="theme-card">
+        <div class="emoji-big">🧜‍♀️</div>
+        <h3>Mermaids</h3>
+      </div>
+    </div>
+
+    <!-- what's inside -->
+    <div class="inside-box">
+      <div class="inside-item">
+        <span class="emoji-med">🎈</span>
+        <span>balloons</span>
+      </div>
+      <div class="inside-item">
+        <span class="emoji-med">🎲</span>
+        <span>games</span>
+      </div>
+      <div class="inside-item">
+        <span class="emoji-med">✨</span>
+        <span>decorations</span>
+      </div>
+      <div class="inside-item">
+        <span class="emoji-med">🧁</span>
+        <span>cake topper</span>
+      </div>
+    </div>
+
+    <!-- order form -->
+    <div class="form-card">
+      <h2>order now!</h2>
+
+      <form id="orderForm" class="form-grid" novalidate>
+
+        <div class="input-group">
+          <label for="parentName">👤 Parent's name</label>
+          <input type="text" id="parentName" placeholder="e.g. Alex" value="">
+        </div>
+
+        <div class="input-group">
+          <label for="email">📧 Email</label>
+          <input type="email" id="email" placeholder="alex@example.com" value="">
+        </div>
+
+        <div class="input-group">
+          <label for="childName">🧒 Child's name</label>
+          <input type="text" id="childName" placeholder="e.g. Riley" value="">
+        </div>
+
+        <div class="input-group">
+          <label for="age">🎂 Age (4–8)</label>
+          <select id="age">
+            <option value="" disabled selected>Choose age</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="theme">🎭 Theme</label>
+          <select id="theme">
+            <option value="" disabled selected>Pick a theme</option>
+            <option value="dinosaurs">🦖 Dinosaurs</option>
+            <option value="space">🚀 Space</option>
+            <option value="mermaids">🧜‍♀️ Mermaids</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="qty">📦 Boxes</label>
+          <select id="qty">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-party" id="submitBtn">
+          🎉 REQUEST ORDER 🎉
+        </button>
+      </form>
+
+      <div id="formMessage" class="form-message"></div>
+    </div>
+
+    <div class="footer-note">
+      <span>🎈</span> silly · loud · joyful <span>🎈</span>
+    </div>
+
+  </div>
+
+  <script>
+    (function() {
+      const orderForm = document.getElementById('orderForm');
+      const messageEl = document.getElementById('formMessage');
+
+      // form submission handler
+      orderForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        // gather values
+        const parentName = document.getElementById('parentName').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const childName = document.getElementById('childName').value.trim();
+        const ageSelect = document.getElementById('age');
+        const themeSelect = document.getElementById('theme');
+        const qtySelect = document.getElementById('qty');
+
+        const age = ageSelect.value;
+        const theme = themeSelect.value;
+        const qty = qtySelect.value;
+
+        // quick validation (age & theme must be selected)
+        if (!parentName || !email || !childName) {
+          showMessage('⚠️ Please fill in your name, email, and child\'s name!', true);
+          return;
+        }
+
+        if (!email.includes('@') || !email.includes('.')) {
+          showMessage('📧 Please enter a valid email address.', true);
+          return;
+        }
+
+        if (!age) {
+          showMessage('🎂 Please pick an age between 4 and 8.', true);
+          return;
+        }
+
+        if (!theme) {
+          showMessage('🎭 Please choose a theme: dinosaurs, space, or mermaids!', true);
+          return;
+        }
+
+        // success message — order request received
+        const themeDisplay = theme.charAt(0).toUpperCase() + theme.slice(1);
+        const successMsg = `🎉 YAY ${parentName}! Your ${themeDisplay} party box for ${childName} (age ${age}) is on its way! We'll email ${email} with confetti-fetti details. 🎈`;
+
+        showMessage(successMsg, false);
+
+        // (optional) reset form — but we keep values so user can see what they ordered? 
+        // we'll just keep them, but you could reset. 
+        // Let's leave them for a feel-good moment.
+        // But maybe reset the error state? not needed.
+      });
+
+      function showMessage(text, isError) {
+        messageEl.textContent = text;
+        messageEl.classList.add('show');
+        if (isError) {
+          messageEl.classList.add('error');
+        } else {
+          messageEl.classList.remove('error');
+        }
+
+        // if it's an error, we could remove after a while? no, they can fix and resubmit.
+        // for success, maybe auto-hide after 7 seconds? We'll leave it — party stays!
+        // But if error, we want it visible.
+        // For success, maybe also fine.
+        // But we don't want duplicate 'show' if already visible — it's fine.
+      }
+
+      // clear message on any input change (so error doesn't stick)
+      const formInputs = orderForm.querySelectorAll('input, select');
+      formInputs.forEach(input => {
+        input.addEventListener('input', function() {
+          if (messageEl.classList.contains('error')) {
+            messageEl.classList.remove('show', 'error');
+            messageEl.textContent = '';
+          }
+        });
+        input.addEventListener('change', function() {
+          if (messageEl.classList.contains('error')) {
+            messageEl.classList.remove('show', 'error');
+            messageEl.textContent = '';
+          }
+        });
+      });
+
+      // prefill age select with empty first? already done.
+      // optional: make the "choose age" option disabled & selected.
+
+      // smooth interaction: button sound? no, keep it simple.
+
+    })();
+  </script>
+
+  <!-- tiny extra: ensure no external requests, all inline, no fonts -->
+</body>
+</html>

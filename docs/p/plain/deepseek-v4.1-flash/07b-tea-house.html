@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tsubaki Tea Room · Ceremonial tea</title>
+  <style>
+    /* ----- RESET & GLOBAL ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #faf7f2;
+      font-family: 'Georgia', 'Times New Roman', Times, serif;
+      color: #2e241f;
+      line-height: 1.5;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .page {
+      max-width: 1100px;
+      width: 100%;
+      background: #fffcf8;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.03);
+      border-radius: 4px;
+      padding: 2rem 2.5rem 3rem;
+      margin: 2rem 0;
+    }
+
+    /* ----- TYPOGRAPHY ----- */
+    h1, h2, h3, .nav a, .logo {
+      font-weight: 400;
+      letter-spacing: 0.04em;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      color: #3a2c24;
+    }
+
+    h2 {
+      font-size: 1.9rem;
+      border-bottom: 1px solid #e5dbd1;
+      padding-bottom: 0.4rem;
+      margin: 2.25rem 0 1.5rem;
+      color: #3f2e25;
+      font-weight: 400;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+      color: #4f3a2f;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+    }
+
+    p, li, label, input, textarea, button, .detail {
+      font-family: 'Georgia', 'Times New Roman', Times, serif;
+      font-size: 1.05rem;
+      color: #2e241f;
+      line-height: 1.6;
+    }
+
+    a {
+      color: #6d4c3d;
+      text-decoration: none;
+      border-bottom: 1px solid #d9cdc0;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    a:hover {
+      border-color: #8b6b58;
+      color: #4b362b;
+    }
+
+    /* ----- HEADER / NAV ----- */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #e7dfd6;
+    }
+
+    .logo {
+      font-size: 1.9rem;
+      letter-spacing: 0.1em;
+      color: #2f221c;
+      font-weight: 400;
+      text-transform: uppercase;
+      border-bottom: none;
+    }
+
+    .logo span {
+      font-size: 1rem;
+      display: block;
+      letter-spacing: 0.2em;
+      text-transform: lowercase;
+      color: #7f685b;
+      margin-top: 0.25rem;
+      font-style: italic;
+    }
+
+    .nav {
+      display: flex;
+      gap: 2rem;
+      font-size: 1.05rem;
+    }
+
+    .nav a {
+      border-bottom: none;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 0.25rem;
+    }
+
+    .nav a:hover {
+      border-bottom-color: #b7a392;
+    }
+
+    /* ----- HERO / INTRO ----- */
+    .hero {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-text p {
+      margin-bottom: 1.2rem;
+      font-size: 1.15rem;
+    }
+
+    .hero-detail {
+      background: #f3ede7;
+      padding: 1.5rem 1.8rem;
+      border-radius: 2px;
+      border-left: 4px solid #b7a392;
+      font-style: italic;
+      color: #3f322b;
+    }
+
+    .hero-detail p {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    /* ----- EXPERIENCE CARDS ----- */
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.8rem;
+      margin: 1.5rem 0 1rem;
+    }
+
+    .exp-item {
+      border: 1px solid #e3d9d0;
+      padding: 1.6rem 1.4rem;
+      border-radius: 2px;
+      background: #fdfbf9;
+    }
+
+    .exp-item h3 {
+      margin-bottom: 0.75rem;
+      font-size: 1.2rem;
+      border-left: 5px solid #b7a392;
+      padding-left: 0.9rem;
+    }
+
+    /* ----- RESERVATION FORM ----- */
+    .reservation-section {
+      margin: 2.5rem 0 1rem;
+      background: #f9f5f0;
+      padding: 2rem 2.2rem;
+      border-radius: 2px;
+      border: 1px solid #e7dfd6;
+    }
+
+    .reservation-section h2 {
+      margin-top: 0;
+      border-bottom-color: #d9cdc0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem 2rem;
+      margin-top: 1.8rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-field.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #5f4a3e;
+      font-weight: 600;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      background: #ffffff;
+      border: 1px solid #d9cdc0;
+      padding: 0.75rem 1rem;
+      border-radius: 2px;
+      font-size: 1rem;
+      color: #2e241f;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: #9e8575;
+      box-shadow: 0 0 0 3px rgba(183, 163, 146, 0.15);
+    }
+
+    .form-field textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .form-field .hint {
+      font-size: 0.85rem;
+      color: #7f685b;
+      font-style: italic;
+      margin-top: 0.2rem;
+    }
+
+    .form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    button[type="submit"] {
+      background: #3a2c24;
+      color: #faf7f2;
+      border: none;
+      padding: 0.9rem 2.4rem;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.1s;
+      font-family: 'Georgia', 'Times New Roman', Times, serif;
+      font-weight: 500;
+    }
+
+    button[type="submit"]:hover {
+      background: #5e4a3e;
+    }
+
+    button[type="submit"]:active {
+      transform: scale(0.98);
+    }
+
+    .form-message {
+      font-size: 0.98rem;
+      padding: 0.4rem 0;
+      color: #2f6b4a;
+      font-style: italic;
+      min-height: 1.8rem;
+    }
+
+    .form-message.error {
+      color: #b24c3a;
+    }
+
+    /* ----- SHOP / TAKE-HOME ----- */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.8rem;
+      margin: 1.5rem 0 0.5rem;
+    }
+
+    .shop-item {
+      background: #fdfbf9;
+      border: 1px solid #e7dfd6;
+      padding: 1.8rem 1.5rem;
+      border-radius: 2px;
+      text-align: center;
+    }
+
+    .shop-item h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+      border: none;
+      padding: 0;
+    }
+
+    .shop-item p {
+      font-size: 0.98rem;
+      color: #5f4a3e;
+    }
+
+    .shop-item .price {
+      display: block;
+      margin-top: 0.9rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #3a2c24;
+    }
+
+    /* ----- FOOTER ----- */
+    .footer {
+      margin-top: 3.5rem;
+      padding-top: 1.8rem;
+      border-top: 1px solid #e7dfd6;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      color: #7f685b;
+    }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 700px) {
+      .page {
+        padding: 1.8rem 1.2rem 2.5rem;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .header {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+
+      .nav {
+        gap: 1.2rem;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-actions {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .reservation-section {
+        padding: 1.5rem 1.2rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .logo {
+        font-size: 1.5rem;
+      }
+
+      .nav {
+        flex-wrap: wrap;
+        gap: 0.8rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logo">
+        Tsubaki Tea Room
+        <span>茶室 · 椿</span>
+      </div>
+      <nav class="nav">
+        <a href="#reserve">Reserve</a>
+        <a href="#experience">Experience</a>
+        <a href="#shop">Take home</a>
+      </nav>
+    </header>
+
+    <!-- HERO / INTRO -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>An intimate tea ceremony, eight seats at a time.</h1>
+        <p>
+          Tsubaki Tea Room is a reservation-only tea salon dedicated to single-origin teas 
+          from Japan and Taiwan. Each 90-minute ceremony is guided, quiet, and focused on 
+          the leaf — its terroir, its season, its story.
+        </p>
+        <p>
+          We seat just eight guests per ceremony, so every pour is deliberate and every 
+          question has room. After the ceremony, you’re welcome to take home loose-leaf 
+          teas and handmade cups from our small shelf.
+        </p>
+      </div>
+      <div class="hero-detail">
+        <p>£45 per person · 90 minutes · reservation only · 8 seats</p>
+        <p style="margin-top: 1rem; font-style: normal; font-size: 0.95rem;">
+          Held in our tranquil room at 14 Ash Lane. We’ll confirm your request by email 
+          within 24 hours.
+        </p>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE DETAILS -->
+    <section id="experience">
+      <h2>What to expect</h2>
+      <div class="experience-grid">
+        <div class="exp-item">
+          <h3>Single-origin teas</h3>
+          <p>Rare cultivars from Uji, Kagoshima, Nantou, and Alishan. We brew each tea in 
+            small batches to highlight its unique character.</p>
+        </div>
+        <div class="exp-item">
+          <h3>Guided ceremony</h3>
+          <p>A 90-minute sequence of tasting, aroma, and quiet conversation. No prior 
+            tea knowledge is needed — just curiosity.</p>
+        </div>
+        <div class="exp-item">
+          <h3>Handmade wares</h3>
+          <p>Every cup and teapot is wheel-thrown by local ceramicists. You can purchase 
+            the exact cup you use during the ceremony.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESERVATION FORM -->
+    <section id="reserve" class="reservation-section">
+      <h2>Request a reservation</h2>
+      <p style="margin-bottom: 0.5rem; color: #5f4a3e;">
+        Fill in your details below. We’ll contact you to confirm the exact time and date. 
+        For same-day requests, please email us directly.
+      </p>
+
+      <form id="reservationForm" novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="name">Full name *</label>
+            <input type="text" id="name" name="name" placeholder="e.g. Emiko Tanaka" required>
+          </div>
+
+          <div class="form-field">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+
+          <div class="form-field">
+            <label for="phone">Phone (optional)</label>
+            <input type="tel" id="phone" name="phone" placeholder="+44 7700 900000">
+          </div>
+
+          <div class="form-field">
+            <label for="guests">Number of guests *</label>
+            <input type="number" id="guests" name="guests" min="1" max="8" value="2" required>
+            <span class="hint">Maximum 8 seats per ceremony</span>
+          </div>
+
+          <div class="form-field">
+            <label for="date">Preferred date *</label>
+            <input type="date" id="date" name="date" required>
+          </div>
+
+          <div class="form-field">
+            <label for="time">Preferred time *</label>
+            <input type="time" id="time" name="time" value="14:00" required>
+            <span class="hint">Ceremonies start at 10:00, 13:00, or 16:00</span>
+          </div>
+
+          <div class="form-field full-width">
+            <label for="notes">Tea preferences or notes</label>
+            <textarea id="notes" name="notes" placeholder="Any allergies, favourite tea types, or special occasions?"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit">Request reservation</button>
+            <div id="formMessage" class="form-message" aria-live="polite"></div>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- SHOP / TAKE HOME -->
+    <section id="shop">
+      <h2>Take a little home</h2>
+      <p style="margin-bottom: 0.5rem;">
+        After your ceremony, you can purchase loose-leaf teas and the handmade cups you 
+        tasted from.
+      </p>
+      <div class="shop-grid">
+        <div class="shop-item">
+          <h3>Single-origin tea · 50g</h3>
+          <p>Choose from our rotating selection of Japanese and Taiwanese leaves.</p>
+          <span class="price">£18</span>
+        </div>
+        <div class="shop-item">
+          <h3>Handmade cup</h3>
+          <p>Wheel-thrown stoneware, glazed in soft ash or iron tones. Each one unique.</p>
+          <span class="price">£32</span>
+        </div>
+        <div class="shop-item">
+          <h3>Tea + cup set</h3>
+          <p>A 50g pouch of your favourite tea and the cup you used during the ceremony.</p>
+          <span class="price">£45</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div>Tsubaki Tea Room · 14 Ash Lane · London</div>
+      <div>hello@tsubakitea.room · +44 20 7946 0132</div>
+    </footer>
+  </div>
+
+  <!-- INLINE JAVASCRIPT -->
+  <script>
+    (function() {
+      const form = document.getElementById('reservationForm');
+      const messageEl = document.getElementById('formMessage');
+
+      // Set the default date to tomorrow for convenience
+      const dateInput = document.getElementById('date');
+      if (dateInput && !dateInput.value) {
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const yyyy = tomorrow.getFullYear();
+        const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
+        const dd = String(tomorrow.getDate()).padStart(2, '0');
+        dateInput.value = `${yyyy}-${mm}-${dd}`;
+      }
+
+      // Set time to 13:00 if default 14:00 feels off (but we keep 14:00 as set in HTML)
+      // We could adjust but 14:00 is fine.
+
+      form.addEventListener('submit', function(event) {
+        event.preventDefault();
+        messageEl.textContent = '';
+        messageEl.classList.remove('error');
+
+        // Basic validation
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const guests = document.getElementById('guests').value.trim();
+        const date = document.getElementById('date').value.trim();
+        const time = document.getElementById('time').value.trim();
+
+        if (!name || !email || !guests || !date || !time) {
+          messageEl.textContent = 'Please fill in all required fields (*).';
+          messageEl.classList.add('error');
+          return;
+        }
+
+        // Email validation (simple)
+        if (!email.includes('@') || !email.includes('.')) {
+          messageEl.textContent = 'Please enter a valid email address.';
+          messageEl.classList.add('error');
+          return;
+        }
+
+        const guestNum = Number(guests);
+        if (isNaN(guestNum) || guestNum < 1 || guestNum > 8) {
+          messageEl.textContent = 'Number of guests must be between 1 and 8.';
+          messageEl.classList.add('error');
+          return;
+        }
+
+        // Simulate a successful reservation request (no network)
+        messageEl.textContent = `Thank you, ${name}! Your request for ${guestNum} guest(s) on ${date} at ${time} has been received. We’ll email you within 24 hours to confirm.`;
+        form.reset();
+
+        // Re-set default date after reset
+        if (dateInput) {
+          const tomorrow = new Date();
+          tomorrow.setDate(tomorrow.getDate() + 1);
+          const yyyy = tomorrow.getFullYear();
+          const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
+          const dd = String(tomorrow.getDate()).padStart(2, '0');
+          dateInput.value = `${yyyy}-${mm}-${dd}`;
+        }
+        document.getElementById('guests').value = 2;
+        document.getElementById('time').value = '14:00';
+      });
+    })();
+  </script>
+</body>
+</html>

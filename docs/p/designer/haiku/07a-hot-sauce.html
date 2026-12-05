@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gutpunch — Small-Batch Hot Sauce That Dares You</title>
+<meta name="description" content="Gutpunch makes small-batch hot sauce in five heat levels. The hottest is built with Carolina Reapers at 1.2 million Scoville. Enter the monthly Wing Challenge.">
+<style>
+  :root {
+    --ink: #0d0505;
+    --ink-2: #1a0908;
+    --ink-3: #2a0f0c;
+    --cream: #fff4e8;
+    --muted: #d9b8a6;
+    --fire: #ff3b1f;
+    --ember: #ff8a00;
+    --gold: #ffd400;
+    --bad: #ff5c7a;
+    --display: Impact, "Haettenschweiler", "Arial Narrow Bold", "Franklin Gothic Heavy", sans-serif;
+    --body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--cream);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  a { color: var(--gold); }
+  img, svg { max-width: 100%; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .wrap { width: min(1120px, 92%); margin: 0 auto; }
+
+  h1, h2, h3, .display {
+    font-family: var(--display);
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 0.95;
+    margin: 0;
+    font-weight: 400;
+  }
+
+  .btn {
+    display: inline-block;
+    font-family: var(--display);
+    text-transform: uppercase;
+    font-size: 1.25rem;
+    letter-spacing: 0.04em;
+    padding: 0.9em 1.6em;
+    border: 0;
+    border-radius: 2px;
+    background: var(--fire);
+    color: var(--cream);
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 6px 6px 0 var(--gold);
+    transition: transform 0.08s, box-shadow 0.08s, background 0.2s;
+  }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--gold); background: #ff5a33; }
+  .btn:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--gold); }
+  .btn.ghost { background: transparent; border: 3px solid var(--cream); box-shadow: none; }
+  .btn.ghost:hover { background: var(--cream); color: var(--ink); box-shadow: none; transform: none; }
+
+  /* ---------- Nav ---------- */
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(13,5,5,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 2px solid var(--fire);
+  }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 16px; flex-wrap: wrap; }
+  .logo { font-family: var(--display); font-size: 2rem; color: var(--cream); text-decoration: none; letter-spacing: 0.03em; }
+  .logo span { color: var(--fire); }
+  nav a { color: var(--cream); text-decoration: none; font-family: var(--display); text-transform: uppercase; font-size: 1.05rem; margin-left: 22px; letter-spacing: 0.05em; }
+  nav a:hover { color: var(--gold); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    padding: 90px 0 110px;
+    background:
+      radial-gradient(ellipse at 80% 20%, rgba(255,138,0,0.35), transparent 55%),
+      radial-gradient(ellipse at 10% 90%, rgba(255,59,31,0.35), transparent 60%),
+      var(--ink);
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute; left: 0; right: 0; bottom: 0; height: 90px;
+    background: linear-gradient(transparent, var(--ink));
+  }
+  .hero h1 {
+    font-size: clamp(3.4rem, 10vw, 8.5rem);
+    background: linear-gradient(180deg, var(--gold) 0%, var(--ember) 45%, var(--fire) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(4px 4px 0 #5a0f05);
+    animation: flicker 3.2s infinite alternate;
+  }
+  .hero .tag {
+    display: inline-block;
+    background: var(--gold); color: var(--ink);
+    font-family: var(--display); text-transform: uppercase;
+    padding: 4px 12px; transform: rotate(-2deg); margin-bottom: 22px; font-size: 1.1rem;
+  }
+  .hero p.lede {
+    font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+    max-width: 620px;
+    color: var(--cream);
+    margin: 26px 0 34px;
+  }
+  .hero .actions { display: flex; gap: 18px; flex-wrap: wrap; }
+  .hero .stat-row { display: flex; gap: 34px; margin-top: 50px; flex-wrap: wrap; }
+  .hero .stat-row div { font-family: var(--display); text-transform: uppercase; font-size: 1.1rem; color: var(--muted); }
+  .hero .stat-row b { display: block; font-size: 2.4rem; color: var(--gold); font-weight: 400; }
+
+  @keyframes flicker {
+    0%   { filter: drop-shadow(4px 4px 0 #5a0f05) brightness(1); }
+    40%  { filter: drop-shadow(4px 4px 0 #5a0f05) brightness(1.08); }
+    100% { filter: drop-shadow(4px 4px 0 #5a0f05) brightness(0.96); }
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding: 90px 0; }
+  .eyebrow {
+    font-family: var(--display); text-transform: uppercase; color: var(--ember);
+    letter-spacing: 0.12em; font-size: 1rem; margin-bottom: 10px;
+  }
+  .section-title { font-size: clamp(2.6rem, 6vw, 4.6rem); }
+  .section-title em { font-style: normal; color: var(--fire); }
+
+  /* ---------- Heat levels ---------- */
+  .levels { background: var(--ink-2); }
+  .level-picker { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 40px 0 28px; }
+  .level-btn {
+    background: var(--ink-3);
+    color: var(--cream);
+    border: 2px solid #4a1a14;
+    padding: 18px 10px 16px;
+    cursor: pointer;
+    text-align: center;
+    font-family: var(--display);
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    transition: transform 0.1s, border-color 0.15s, background 0.15s;
+  }
+  .level-btn .pepper { display: block; font-size: 1.7rem; letter-spacing: -2px; color: var(--fire); }
+  .level-btn:hover { transform: translateY(-3px); border-color: var(--ember); }
+  .level-btn[aria-selected="true"] { background: var(--fire); border-color: var(--gold); color: var(--cream); }
+  .level-btn[aria-selected="true"] .pepper { color: var(--gold); }
+
+  .level-panel {
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center;
+    background: var(--ink); border: 2px solid var(--fire); padding: 36px;
+    position: relative;
+  }
+  .level-panel h3 { font-size: clamp(2.2rem, 5vw, 3.6rem); color: var(--gold); }
+  .level-panel .scov { font-family: var(--display); font-size: 1.5rem; color: var(--ember); text-transform: uppercase; margin: 6px 0 16px; }
+  .level-panel p { margin: 0 0 14px; }
+  .meter { height: 22px; background: #2a0f0c; border: 2px solid var(--cream); position: relative; }
+  .meter span {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    background: linear-gradient(90deg, var(--gold), var(--ember), var(--fire));
+    transition: width 0.4s cubic-bezier(.2,.9,.3,1.3);
+  }
+  .meter-label { font-family: var(--display); text-transform: uppercase; font-size: 0.95rem; color: var(--muted); margin-top: 8px; display: flex; justify-content: space-between; }
+  .dare {
+    font-family: var(--display); font-size: 1.4rem; text-transform: uppercase; color: var(--cream);
+    background: var(--ink-3); padding: 14px 18px; border-left: 6px solid var(--gold); margin-top: 18px;
+  }
+
+  /* ---------- Shop ---------- */
+  .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+  .bottle {
+    position: relative;
+    width: 100%; max-width: 360px; margin: 0 auto;
+    aspect-ratio: 1 / 1.5;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .bottle .body {
+    position: absolute; bottom: 0; width: 62%; height: 74%;
+    background: linear-gradient(90deg, #5a0f05, var(--fire) 50%, #5a0f05);
+    border-radius: 18px 18px 8px 8px;
+    box-shadow: inset 0 0 0 4px rgba(255,212,0,0.25);
+  }
+  .bottle .neck { position: absolute; top: 6%; width: 14%; height: 22%; background: #3a1a12; border-radius: 4px; }
+  .bottle .cap { position: absolute; top: 0; width: 18%; height: 8%; background: var(--gold); border-radius: 4px 4px 0 0; }
+  .bottle .label {
+    position: absolute; bottom: 28%; width: 62%; text-align: center; background: var(--cream); color: var(--ink);
+    font-family: var(--display); text-transform: uppercase; padding: 14px 6px; transform: rotate(-4deg);
+    font-size: 1.5rem; line-height: 1; border: 3px solid var(--ink);
+  }
+  .bottle .label small { display: block; font-family: var(--body); font-size: 0.7rem; letter-spacing: 0.1em; margin-top: 6px; font-weight: 700; }
+  .price-tag {
+    display: inline-block; background: var(--gold); color: var(--ink);
+    font-family: var(--display); font-size: 4rem; line-height: 1; padding: 6px 18px; transform: rotate(3deg);
+    margin: 10px 0 20px;
+  }
+  .price-tag small { font-size: 1.2rem; }
+  .shop ul { padding-left: 20px; margin: 0 0 28px; }
+  .shop li { margin-bottom: 8px; }
+
+  /* ---------- Challenge ---------- */
+  .challenge { background: linear-gradient(160deg, var(--fire) 0%, #8a1205 100%); color: var(--cream); }
+  .challenge .eyebrow { color: var(--gold); }
+  .challenge .section-title em { color: var(--gold); }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 40px 0 50px; counter-reset: step; }
+  .step {
+    background: rgba(13,5,5,0.55); padding: 26px; border: 2px solid rgba(255,244,232,0.25);
+  }
+  .step h3 { font-size: 1.9rem; margin-bottom: 10px; color: var(--gold); }
+  .step h3::before { counter-increment: step; content: counter(step) ". "; }
+  .step p { margin: 0; }
+  .rules { font-size: 0.95rem; opacity: 0.9; }
+
+  /* ---------- Form ---------- */
+  .signup { background: var(--ink); }
+  .signup-grid { display: grid; grid-template-columns: 0.9fr 1.3fr; gap: 56px; align-items: start; }
+  .signup-copy p { margin-top: 18px; }
+  .waiver-box {
+    margin-top: 22px; max-height: 210px; overflow-y: auto;
+    background: var(--ink-2); border: 2px solid #4a1a14; padding: 16px 18px; font-size: 0.9rem; color: var(--muted);
+  }
+  .waiver-box h4 { font-family: var(--display); font-weight: 400; text-transform: uppercase; color: var(--cream); font-size: 1.2rem; margin: 0 0 8px; }
+  .waiver-box p { margin: 0 0 10px; }
+
+  form.signup-form {
+    background: var(--ink-2); border: 2px solid var(--fire); padding: 34px;
+    box-shadow: 10px 10px 0 var(--ink-3);
+  }
+  .field { margin-bottom: 20px; }
+  .field label, .field legend {
+    display: block; font-family: var(--display); text-transform: uppercase; font-size: 1.1rem; letter-spacing: 0.04em; margin-bottom: 6px; color: var(--gold); padding: 0;
+  }
+  .field .hint { font-family: var(--body); text-transform: none; font-size: 0.85rem; color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+  .field input[type="text"], .field input[type="email"], .field select {
+    width: 100%; padding: 12px 14px; background: var(--ink); color: var(--cream);
+    border: 2px solid #4a1a14; font: inherit; border-radius: 0;
+  }
+  .field input:focus, .field select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255,212,0,0.25); }
+  .field input[aria-invalid="true"] { border-color: var(--bad); }
+  .error { color: var(--bad); font-size: 0.9rem; min-height: 0; margin-top: 6px; display: none; }
+  .error.show { display: block; }
+
+  .check {
+    display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; cursor: pointer; font-size: 0.97rem;
+  }
+  .check input { margin-top: 5px; width: 20px; height: 20px; accent-color: var(--fire); flex-shrink: 0; }
+  fieldset { border: 0; padding: 0; margin: 0 0 22px; }
+  .radio-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .radio-row label {
+    position: relative; cursor: pointer; text-align: center; border: 2px solid #4a1a14; padding: 10px 4px;
+    font-family: var(--display); text-transform: uppercase; font-size: 1rem; color: var(--cream); background: var(--ink);
+  }
+  .radio-row input { position: absolute; opacity: 0; pointer-events: none; }
+  .radio-row input:checked + span { color: var(--gold); }
+  .radio-row label:has(input:checked) { border-color: var(--gold); background: var(--fire); }
+  .radio-row label:has(input:focus-visible) { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .radio-row small { display: block; font-family: var(--body); font-size: 0.7rem; color: var(--muted); letter-spacing: 0; }
+  .radio-row label:has(input:checked) small { color: var(--cream); }
+
+  .form-foot { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-top: 8px; }
+  .form-foot .btn { font-size: 1.4rem; }
+  .form-note { font-size: 0.85rem; color: var(--muted); max-width: 300px; }
+  .form-error-summary {
+    display: none; background: var(--bad); color: var(--ink); font-weight: 700; padding: 10px 14px; margin-bottom: 20px;
+  }
+  .form-error-summary.show { display: block; }
+
+  .success {
+    display: none; text-align: center; padding: 50px 30px;
+    background: var(--ink-2); border: 2px solid var(--gold); box-shadow: 10px 10px 0 var(--fire);
+  }
+  .success.show { display: block; animation: slam 0.35s cubic-bezier(.2,1.4,.4,1); }
+  .success h3 { font-size: clamp(2.4rem, 5vw, 3.8rem); color: var(--gold); margin-bottom: 14px; }
+  .success .ticket { font-family: var(--display); font-size: 1.6rem; color: var(--ember); letter-spacing: 0.1em; margin: 16px 0; }
+  .success p { max-width: 460px; margin: 10px auto; }
+  @keyframes slam { from { transform: scale(1.12); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  /* ---------- Footer ---------- */
+  footer { background: #050202; padding: 50px 0 40px; border-top: 2px solid var(--fire); font-size: 0.9rem; color: var(--muted); }
+  footer .logo { font-size: 1.8rem; }
+  footer .warn { font-family: var(--display); text-transform: uppercase; color: var(--gold); font-size: 1.2rem; margin: 18px 0 10px; }
+  footer p { margin: 6px 0; max-width: 720px; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 140%);
+    background: var(--gold); color: var(--ink); font-family: var(--display); text-transform: uppercase;
+    font-size: 1.2rem; padding: 14px 22px; box-shadow: 6px 6px 0 var(--fire);
+    transition: transform 0.3s cubic-bezier(.2,1.3,.4,1); z-index: 50; max-width: 92%; text-align: center;
+  }
+  .toast.show { transform: translate(-50%, 0); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px) {
+    .level-picker { grid-template-columns: repeat(2, 1fr); }
+    .level-panel, .shop-grid, .signup-grid { grid-template-columns: 1fr; gap: 30px; }
+    .steps { grid-template-columns: 1fr; }
+    nav a { margin-left: 14px; font-size: 0.95rem; }
+    section { padding: 70px 0; }
+  }
+  @media (max-width: 520px) {
+    .radio-row { grid-template-columns: repeat(3, 1fr); }
+    form.signup-form { padding: 22px; }
+    .hero { padding: 60px 0 80px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#top" class="logo">GUT<span>PUNCH</span></a>
+    <nav aria-label="Primary">
+      <a href="#levels">Heat</a>
+      <a href="#shop">Shop</a>
+      <a href="#challenge">Wing Challenge</a>
+      <a href="#sign-up">Sign Up</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <span class="tag">Small batch. Zero apologies.</span>
+      <h1>Hot sauce<br>that dares you.</h1>
+      <p class="lede">Five heat levels. Hand-cut chilies, small-batch kettles, and a top tier built with Carolina Reapers at 1,200,000 Scoville. Go on. Pick one. We'll wait.</p>
+      <div class="actions">
+        <a class="btn" href="#levels">Pick your poison</a>
+        <a class="btn ghost" href="#sign-up">Enter the Wing Challenge</a>
+      </div>
+      <div class="stat-row">
+        <div><b>5</b>Heat levels</div>
+        <div><b>1.2M</b>Scoville at the top</div>
+        <div><b>$9</b>Per bottle</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEAT LEVELS -->
+  <section class="levels" id="levels">
+    <div class="wrap">
+      <div class="eyebrow">The ladder</div>
+      <h2 class="section-title">Five levels. <em>One</em> bad decision.</h2>
+      <p>Tap a level to see what you're signing up for.</p>
+
+      <div class="level-picker" role="tablist" aria-label="Heat levels">
+        <button class="level-btn" role="tab" id="tab-1" aria-controls="level-panel" aria-selected="false" data-level="1"><span class="pepper">🌶</span>1 · Warm-Up</button>
+        <button class="level-btn" role="tab" id="tab-2" aria-controls="level-panel" aria-selected="false" data-level="2"><span class="pepper">🌶🌶</span>2 · Tingle</button>
+        <button class="level-btn" role="tab" id="tab-3" aria-controls="level-panel" aria-selected="true" data-level="3"><span class="pepper">🌶🌶🌶</span>3 · Sweat Tax</button>
+        <button class="level-btn" role="tab" id="tab-4" aria-controls="level-panel" aria-selected="false" data-level="4"><span class="pepper">🌶🌶🌶🌶</span>4 · Ghost Protocol</button>
+        <button class="level-btn" role="tab" id="tab-5" aria-controls="level-panel" aria-selected="false" data-level="5"><span class="pepper">🌶🌶🌶🌶🌶</span>5 · Reaper Bath</button>
+      </div>
+
+      <div class="level-panel" id="level-panel" role="tabpanel" aria-labelledby="tab-3" aria-live="polite">
+        <div>
+          <h3 id="lp-name">Sweat Tax</h3>
+          <div class="scov" id="lp-scov">75,000 Scoville</div>
+          <p id="lp-desc">Habanero, roasted garlic, a little smoke. Your forehead will start negotiating.</p>
+          <div class="dare" id="lp-dare">Put it on a sandwich. Then regret nothing.</div>
+        </div>
+        <div>
+          <div class="meter" aria-hidden="true"><span id="lp-meter" style="width:40%"></span></div>
+          <div class="meter-label"><span>Mild</span><span id="lp-pct">40%</span><span>Unhinged</span></div>
+          <p style="margin-top:22px;color:var(--muted)" id="lp-price"><strong style="color:var(--cream)">$9 a bottle.</strong> Online and at chili festivals.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section class="shop" id="shop">
+    <div class="wrap shop-grid">
+      <div class="bottle" aria-hidden="true">
+        <div class="cap"></div>
+        <div class="neck"></div>
+        <div class="body"></div>
+        <div class="label">Gutpunch<br>Reaper Bath<small>1.2M SCOVILLE · 5 OF 5</small></div>
+      </div>
+      <div>
+        <div class="eyebrow">The bottle</div>
+        <h2 class="section-title">Nine bucks.<br><em>Terrible</em> decisions.</h2>
+        <div class="price-tag">$9 <small>/ bottle</small></div>
+        <ul>
+          <li>Small-batch, cooked in limited runs. When it's gone, it's gone.</li>
+          <li>Sold online and at chili festivals. Find us by the sound of people screaming.</li>
+          <li>Every level is tested by humans who have made poor choices on purpose.</li>
+        </ul>
+        <button class="btn" id="order-btn" type="button">Order online</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- WING CHALLENGE -->
+  <section class="challenge" id="challenge">
+    <div class="wrap">
+      <div class="eyebrow">Monthly · Filmed · Unwise</div>
+      <h2 class="section-title">The Wing <em>Challenge</em></h2>
+      <p style="max-width:640px;font-size:1.15rem;margin-top:18px">Every month, we challenge the bravest chili-heads on the planet: pick a heat level, eat the wings, and film yourself doing it. Crying is allowed. Quitting is documented.</p>
+
+      <div class="steps">
+        <div class="step">
+          <h3>Sign the waiver</h3>
+          <p>You're 18+. You understand that capsaicin is not a joke and you're doing this of your own free will.</p>
+        </div>
+        <div class="step">
+          <h3>Pick your level</h3>
+          <p>Choose a heat level from 1 to 5. Level 5 is the Reapers. Ambition is encouraged. Maturity is optional.</p>
+        </div>
+        <div class="step">
+          <h3>Film it</h3>
+          <p>Record yourself eating the wings, then share it with #GutpunchChallenge. Monthly standouts get bottles and bragging rights.</p>
+        </div>
+      </div>
+      <p class="rules">Stop if you feel unwell. Don't touch your eyes. Milk is not a cure. Water makes it worse. Ask us how we know.</p>
+    </div>
+  </section>
+
+  <!-- SIGN UP -->
+  <section class="signup" id="sign-up">
+    <div class="wrap signup-grid">
+      <div class="signup-copy">
+        <div class="eyebrow">Step up</div>
+        <h2 class="section-title">Sign the waiver.<br><em>Then</em> sign up.</h2>
+        <p>Spots for the monthly Wing Challenge are limited. Read the waiver, sign with your full name, and tell us how brave you are.</p>
+        <div class="waiver-box" tabindex="0" aria-label="Waiver text">
+          <h4>Gutpunch Wing Challenge Waiver</h4>
+          <p>I voluntarily take part in the Gutpunch Wing Challenge, which involves eating wings coated in Gutpunch hot sauce at the heat level I select. I understand these sauces contain extremely high levels of capsaicin, including Carolina Reaper peppers at up to 1,200,000 Scoville units, and can cause severe burning, sweating, vomiting, breathing difficulty, and other adverse reactions.</p>
+          <p>I confirm I am at least 18 years old, I am not pregnant, and I have no medical condition that would make this unsafe. I will stop if I feel unwell and will seek medical help if needed.</p>
+          <p>I release Gutpunch, its staff, and event hosts from liability for any injury or harm arising from taking part, except where the law does not allow it. I agree that Gutpunch may use any video I submit for promotional purposes, and that my first name and handle may be shown with it.</p>
+        </div>
+      </div>
+
+      <div>
+        <form class="signup-form" id="challenge-form" novalidate>
+          <div class="form-error-summary" id="error-summary" role="alert" tabindex="-1">Fix the highlighted fields. The chilies are not going to wait for you.</div>
+
+          <div class="field">
+            <label for="f-name">Full name <span class="hint">(as on your waiver)</span></label>
+            <input type="text" id="f-name" name="name" autocomplete="name" required aria-describedby="e-name">
+            <div class="error" id="e-name">Enter your full name. We need to know who to blame.</div>
+          </div>
+
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input type="email" id="f-email" name="email" autocomplete="email" required aria-describedby="e-email">
+            <div class="error" id="e-email">That email doesn't look right.</div>
+          </div>
+
+          <div class="field">
+            <label for="f-handle">Social handle <span class="hint">(where the video lives)</span></label>
+            <input type="text" id="f-handle" name="handle" placeholder="@yourname" autocomplete="off" aria-describedby="e-handle">
+            <div class="error" id="e-handle">Use letters, numbers, dots or underscores. Optional, but we'll judge you for skipping it.</div>
+          </div>
+
+          <fieldset>
+            <legend>Pick your level</legend>
+            <div class="radio-row">
+              <label><input type="radio" name="level" value="1" required><span>1</span><small>Warm-Up</small></label>
+              <label><input type="radio" name="level" value="2"><span>2</span><small>Tingle</small></label>
+              <label><input type="radio" name="level" value="3" checked><span>3</span><small>Sweat Tax</small></label>
+              <label><input type="radio" name="level" value="4"><span>4</span><small>Ghost</small></label>
+              <label><input type="radio" name="level" value="5"><span>5</span><small>Reaper</small></label>
+            </div>
+            <div class="error" id="e-level">Pick a level. Yes, even if you're scared.</div>
+          </fieldset>
+
+          <div class="field">
+            <label for="f-city">City <span class="hint">(optional)</span></label>
+            <input type="text" id="f-city" name="city" autocomplete="address-level2">
+          </div>
+
+          <label class="check" for="c-age">
+            <input type="checkbox" id="c-age" name="age" required aria-describedby="e-age">
+            <span>I am 18 or older.</span>
+          </label>
+          <div class="error" id="e-age" style="margin-top:-6px;margin-bottom:12px">You must be 18 to face the wings.</div>
+
+          <label class="check" for="c-waiver">
+            <input type="checkbox" id="c-waiver" name="waiver" required aria-describedby="e-waiver">
+            <span>I have read the waiver above and agree to it.</span>
+          </label>
+          <div class="error" id="e-waiver" style="margin-top:-6px;margin-bottom:12px">Read and agree to the waiver first.</div>
+
+          <label class="check" for="c-film">
+            <input type="checkbox" id="c-film" name="film">
+            <span>I'll film my attempt and let Gutpunch share it (optional, but that's the whole point).</span>
+          </label>
+
+          <div class="field" style="margin-top:22px">
+            <label for="f-sig">Signature <span class="hint">(type your full name)</span></label>
+            <input type="text" id="f-sig" name="signature" autocomplete="off" aria-describedby="e-sig">
+            <div class="error" id="e-sig">Type your full name as your signature. It has to match.</div>
+          </div>
+
+          <div class="form-foot">
+            <button class="btn" type="submit">Sign &amp; dare me</button>
+            <p class="form-note">By signing you agree to the waiver above. Gutpunch is not responsible for tears.</p>
+          </div>
+        </form>
+
+        <div class="success" id="success" role="status" tabindex="-1">
+          <h3>You're in.</h3>
+          <p>Congratulations on your questionable judgement. Your spot for this month's Wing Challenge is reserved.</p>
+          <div class="ticket" id="ticket">GP-0000</div>
+          <p>Keep that code. Film yourself. Post it. Don't be the one who quit in silence.</p>
+          <button class="btn ghost" id="again" type="button" style="margin-top:14px;font-size:1rem;padding:0.7em 1.2em">Sign up someone else</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">GUT<span style="color:var(--fire)">PUNCH</span></div>
+    <p class="warn">Keep away from kids, pets, and your own eyes.</p>
+    <p>Gutpunch hot sauce is extremely hot. Do not consume undiluted. Consult a doctor if you have a medical condition, are pregnant, or are unsure whether you can handle capsaicin. Wing Challenge participants must be 18+.</p>
+    <p>&copy; Gutpunch. All heat, no refunds.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Heat levels ----------
+  var LEVELS = {
+    1: { name: "Warm-Up", scov: "2,500 Scoville", pct: 10,
+         desc: "Smoked jalapeño, carrot, a little honey. It's friendly. It's a trap.",
+         dare: "Dare: Eat it straight from the bottle. Smile for the camera." },
+    2: { name: "Tingle", scov: "15,000 Scoville", pct: 25,
+         desc: "Serrano and red pepper with lime. Your lips will notice before your brain does.",
+         dare: "Dare: Put it on everything. Including breakfast. Especially breakfast." },
+    3: { name: "Sweat Tax", scov: "75,000 Scoville", pct: 40,
+         desc: "Habanero, roasted garlic, a little smoke. Your forehead will start negotiating.",
+         dare: "Dare: Put it on a sandwich. Then regret nothing." },
+    4: { name: "Ghost Protocol", scov: "350,000 Scoville", pct: 70,
+         desc: "Ghost pepper, mango, and enough heat to make you rethink your career choices.",
+         dare: "Dare: Finish a wing without drinking anything. We're watching." },
+    5: { name: "Reaper Bath", scov: "1,200,000 Scoville", pct: 100,
+         desc: "Carolina Reapers, small batch, no shortcuts. Handle with gloves, respect, and a plan.",
+         dare: "Dare: You know you want to. Sign the waiver first." }
+  };
+
+  var tabs = document.querySelectorAll('.level-btn');
+  var lpName = document.getElementById('lp-name');
+  var lpScov = document.getElementById('lp-scov');
+  var lpDesc = document.getElementById('lp-desc');
+  var lpDare = document.getElementById('lp-dare');
+  var lpMeter = document.getElementById('lp-meter');
+  var lpPct = document.getElementById('lp-pct');
+  var panel = document.getElementById('level-panel');
+
+  function showLevel(n) {
+    var L = LEVELS[n];
+    if (!L) return;
+    lpName.textContent = L.name;
+    lpScov.textContent = L.scov;
+    lpDesc.textContent = L.desc;
+    lpDare.textContent = L.dare;
+    lpMeter.style.width = L.pct + '%';
+    lpPct.textContent = L.pct + '%';
+    tabs.forEach(function (t) {
+      var on = Number(t.getAttribute('data-level')) === n;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (on) panel.setAttribute('aria-labelledby', t.id);
+    });
+  }
+
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { showLevel(Number(t.getAttribute('data-level'))); });
+    t.addEventListener('keydown', function (e) {
+      var idx = i;
+      if (e.key === 'ArrowRight') idx = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') idx = (i - 1 + tabs.length) % tabs.length;
+      else return;
+      e.preventDefault();
+      tabs[idx].focus();
+      showLevel(Number(tabs[idx].getAttribute('data-level')));
+    });
+  });
+  showLevel(3);
+
+  // ---------- Toast ----------
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
+  }
+
+  document.getElementById('order-btn').addEventListener('click', function () {
+    toast('Online ordering isn’t live yet. Come back and dare us.');
+  });
+
+  // ---------- Form ----------
+  var form = document.getElementById('challenge-form');
+  var success = document.getElementById('success');
+  var summary = document.getElementById('error-summary');
+  var NAME_RE = /^[A-Za-z][A-Za-z '\-.]{1,}$/;
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var HANDLE_RE = /^@?[A-Za-z0-9._]{1,30}$/;
+
+  function setError(inputId, errorId, bad) {
+    var input = document.getElementById(inputId);
+    var err = document.getElementById(errorId);
+    if (input) input.setAttribute('aria-invalid', bad ? 'true' : 'false');
+    if (err) err.classList.toggle('show', bad);
+  }
+
+  function validate() {
+    var name = form.name.value.trim();
+    var email = form.email.value.trim();
+    var handle = form.handle.value.trim();
+    var sig = form.signature.value.trim();
+    var level = form.querySelector('input[name="level"]:checked');
+    var errors = [];
+
+    var bad;
+    bad = !NAME_RE.test(name) || name.split(/\s+/).length < 2;
+    setError('f-name', 'e-name', bad); if (bad) errors.push('name');
+
+    bad = !EMAIL_RE.test(email);
+    setError('f-email', 'e-email', bad); if (bad) errors.push('email');
+
+    bad = handle !== '' && !HANDLE_RE.test(handle);
+    setError('f-handle', 'e-handle', bad); if (bad) errors.push('handle');
+
+    bad = !level;
+    document.getElementById('e-level').classList.toggle('show', bad);
+    if (bad) errors.push('level');
+
+    bad = !form.age.checked;
+    document.getElementById('e-age').classList.toggle('show', bad);
+    if (bad) errors.push('age');
+
+    bad = !form.waiver.checked;
+    document.getElementById('e-waiver').classList.toggle('show', bad);
+    if (bad) errors.push('waiver');
+
+    bad = sig.toLowerCase() !== name.toLowerCase() || sig === '';
+    setError('f-sig', 'e-sig', bad); if (bad) errors.push('signature');
+
+    summary.classList.toggle('show', errors.length > 0);
+    return errors.length === 0;
+  }
+
+  // Clear errors as people fix them
+  ['f-name', 'f-email', 'f-handle', 'f-sig'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', function () {
+      if (form.hasAttribute('data-tried')) validate();
+    });
+  });
+  form.addEventListener('change', function () {
+    if (form.hasAttribute('data-tried')) validate();
+  });
+
+  function ticketId() {
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var out = 'GP-';
+    var buf = new Uint32Array(4);
+    (window.crypto || window.msCrypto).getRandomValues(buf);
+    for (var i = 0; i < 4; i++) out += chars[buf[i] % chars.length];
+    return out;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    form.setAttribute('data-tried', '1');
+    if (!validate()) {
+      summary.focus();
+      var firstBad = form.querySelector('[aria-invalid="true"], .error.show');
+      if (firstBad && firstBad.scrollIntoView) firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    // No backend is wired up in this page: nothing is sent anywhere.
+    document.getElementById('ticket').textContent = ticketId();
+    form.hidden = true;
+    success.classList.add('show');
+    success.focus();
+  });
+
+  document.getElementById('again').addEventListener('click', function () {
+    form.reset();
+    form.removeAttribute('data-tried');
+    form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.setAttribute('aria-invalid', 'false'); });
+    form.querySelectorAll('.error.show').forEach(function (el) { el.classList.remove('show'); });
+    summary.classList.remove('show');
+    form.hidden = false;
+    success.classList.remove('show');
+    document.getElementById('f-name').focus();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ghost Level — Chicago's classic arcade bar. 85 cabinets and 22 pinball tables from 1978–1996, all on free play for $14. Friday night tournaments, beer, and pizza by the slice. 21+ after 8 PM.">
+<meta name="theme-color" content="#07060e">
+<title>Ghost Level — Classic Arcade &amp; Pinball Bar</title>
+<style>
+  :root{
+    --bg:#07060e;
+    --bg2:#0d0b1d;
+    --panel:#141127;
+    --panel2:#1a1636;
+    --line:#2c2760;
+    --text:#f2f0fb;
+    --muted:#b6b1d8;
+    --cyan:#3ee6ff;
+    --pink:#ff4da6;
+    --yellow:#ffd23f;
+    --green:#5df2a0;
+    --err:#ffa4c4;
+    --on-bright:#0a0318;
+    --radius:12px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){
+    html{scroll-behavior:smooth}
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:1rem;
+    line-height:1.6;
+  }
+  /* subtle CRT scanlines */
+  body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background:repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px);
+    z-index:60;
+  }
+  @media (forced-colors:active){
+    body::after{display:none}
+  }
+  .wrap{max-width:1100px;margin:0 auto;padding:0 1.25rem}
+  .visually-hidden{
+    position:absolute!important;width:1px;height:1px;
+    padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;
+  }
+  .skip-link{
+    position:absolute;left:1rem;top:-4rem;z-index:100;
+    background:var(--yellow);color:var(--on-bright);
+    padding:.7rem 1.1rem;font-weight:700;border-radius:0 0 8px 8px;
+    transition:top .15s ease;
+  }
+  .skip-link:focus{top:0}
+  a{color:var(--cyan)}
+  a:hover{color:#8ff1ff}
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex="-1"]:focus-visible{
+    outline:3px solid var(--yellow);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+  h1,h2,h3{font-family:"Courier New",Courier,monospace;line-height:1.15}
+  h2.section-title{
+    font-size:clamp(1.5rem,4vw,2.2rem);
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    margin:0 0 .4rem;
+  }
+  h2.section-title::before{
+    content:"▸ ";
+    color:var(--pink);
+  }
+  .section-kicker{color:var(--muted);margin:0 0 1.75rem;max-width:60ch}
+  section{padding:3.5rem 0;scroll-margin-top:84px}
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(7,6,14,.94);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+    padding-top:.6rem;padding-bottom:.6rem;
+  }
+  .logo{
+    font-family:"Courier New",Courier,monospace;
+    font-weight:700;font-size:1.25rem;letter-spacing:.12em;
+    color:var(--text);text-decoration:none;
+    text-shadow:0 0 12px rgba(62,230,255,.6);
+  }
+  .logo span{color:var(--pink);text-shadow:0 0 12px rgba(255,77,166,.6)}
+  .status-chip{
+    margin:0;font-size:.8rem;font-weight:700;letter-spacing:.04em;
+    padding:.25rem .7rem;border-radius:999px;border:1px solid var(--line);
+    color:var(--muted);white-space:nowrap;
+  }
+  .status-chip[data-state="open"]{color:var(--green);border-color:rgba(93,242,160,.5)}
+  .status-chip[data-state="adult"]{color:var(--pink);border-color:rgba(255,77,166,.55)}
+  .status-chip[data-state="closed"]{color:var(--muted)}
+  .nav-toggle{
+    display:none;margin-left:auto;
+    background:var(--panel);border:1px solid var(--line);border-radius:8px;
+    padding:.55rem .7rem;cursor:pointer;color:var(--text);
+  }
+  .nav-toggle .bars,.nav-toggle .bars::before,.nav-toggle .bars::after{
+    display:block;width:22px;height:2px;background:var(--cyan);position:relative;
+    content:"";
+  }
+  .nav-toggle .bars::before{position:absolute;top:-7px;left:0}
+  .nav-toggle .bars::after{position:absolute;top:7px;left:0}
+  .site-nav{margin-left:auto}
+  .site-nav ul{
+    list-style:none;margin:0;padding:0;display:flex;gap:.25rem;flex-wrap:wrap;
+  }
+  .site-nav a{
+    display:block;padding:.5rem .75rem;color:var(--text);text-decoration:none;
+    font-size:.92rem;border-radius:8px;border:1px solid transparent;
+  }
+  .site-nav a:hover{color:var(--cyan);border-color:var(--line);background:var(--panel)}
+  @media (max-width:820px){
+    .nav-toggle{display:block}
+    .site-nav{display:none;flex-basis:100%;margin-left:0}
+    .site-nav.open{display:block}
+    .site-nav ul{flex-direction:column;padding:.5rem 0}
+    .site-nav a{padding:.8rem .75rem;border:1px solid var(--line);background:var(--bg2)}
+    .header-inner{align-items:flex-start}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:5rem 0 3rem;
+    background:
+      radial-gradient(60% 50% at 50% 0%, rgba(255,77,166,.14), transparent 70%),
+      radial-gradient(50% 40% at 80% 20%, rgba(62,230,255,.10), transparent 70%),
+      var(--bg);
+    text-align:center;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem,10vw,6rem);
+    margin:0;letter-spacing:.1em;
+    color:#fff;
+    text-shadow:
+      0 0 8px rgba(62,230,255,.9),
+      0 0 30px rgba(62,230,255,.5),
+      0 0 60px rgba(255,77,166,.4);
+  }
+  .hero .tagline{
+    font-family:"Courier New",Courier,monospace;
+    color:var(--yellow);letter-spacing:.15em;text-transform:uppercase;
+    font-size:clamp(.85rem,2.5vw,1.05rem);margin:.75rem 0 1rem;
+  }
+  .hero p.lede{max-width:56ch;margin:0 auto 1.75rem;color:var(--muted)}
+  .btn-row{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.75rem}
+  .btn{
+    display:inline-block;font-weight:700;text-decoration:none;cursor:pointer;
+    padding:.85rem 1.5rem;border-radius:10px;border:2px solid transparent;
+    font-size:1rem;font-family:inherit;line-height:1.2;text-align:center;
+  }
+  .btn-primary{background:var(--cyan);border-color:var(--cyan);color:var(--on-bright)}
+  .btn-primary:hover{background:#8ff1ff;border-color:#8ff1ff;color:var(--on-bright)}
+  .btn-ghost{background:transparent;border-color:var(--cyan);color:var(--cyan)}
+  .btn-ghost:hover{background:rgba(62,230,255,.1);color:#8ff1ff}
+  .btn-pink{background:var(--pink);border-color:var(--pink);color:var(--on-bright)}
+  .btn-pink:hover{background:#ff79bb;border-color:#ff79bb;color:var(--on-bright)}
+  .badge-row{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+  .badge{
+    font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem;
+    color:var(--muted);background:rgba(20,17,39,.7);
+  }
+  .badge b{color:var(--cyan);font-weight:700}
+  /* ticker */
+  .ticker{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    overflow:hidden;background:var(--bg2);padding:.55rem 0;
+  }
+  .ticker-track{
+    display:inline-flex;white-space:nowrap;gap:3rem;
+    font-family:"Courier New",Courier,monospace;font-size:.85rem;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--pink);
+    animation:tick 22s linear infinite;
+  }
+  .ticker-track span{padding-right:3rem}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+      animation-duration:.01ms!important;
+      animation-iteration-count:1!important;
+      transition-duration:.01ms!important;
+    }
+    .ticker-track{animation:none;transform:none;flex-wrap:wrap;white-space:normal}
+    html{scroll-behavior:auto}
+  }
+
+  /* ---------- cards & grids ---------- */
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.35rem;
+  }
+  .card h3{margin:.1rem 0 .5rem;font-size:1.15rem;letter-spacing:.04em;text-transform:uppercase}
+  .card p{margin:.25rem 0;color:var(--muted)}
+  .card .price{
+    font-family:"Courier New",Courier,monospace;font-size:2.2rem;color:var(--yellow);
+    margin:.2rem 0 .3rem;text-shadow:0 0 14px rgba(255,210,63,.45);
+  }
+  .card ul{margin:.4rem 0 0;padding-left:1.15rem;color:var(--muted)}
+  .card li{margin:.25rem 0}
+  .card strong{color:var(--text)}
+
+  .stat-row{display:flex;gap:2rem;flex-wrap:wrap;margin:0 0 2rem}
+  .stat{min-width:120px}
+  .stat b{
+    display:block;font-family:"Courier New",Courier,monospace;
+    font-size:2rem;color:var(--cyan);text-shadow:0 0 14px rgba(62,230,255,.45);
+  }
+  .stat span{color:var(--muted);font-size:.9rem}
+
+  /* ---------- game browser ---------- */
+  .filter-bar{
+    display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-end;margin-bottom:1.25rem;
+  }
+  .filter-group{display:flex;gap:.4rem;flex-wrap:wrap}
+  .filter-btn{
+    background:var(--bg2);border:1px solid var(--line);color:var(--muted);
+    border-radius:999px;padding:.4rem .95rem;cursor:pointer;font-size:.88rem;
+    font-family:inherit;
+  }
+  .filter-btn:hover{border-color:var(--cyan);color:var(--text)}
+  .filter-btn[aria-pressed="true"]{
+    background:var(--cyan);border-color:var(--cyan);color:var(--on-bright);font-weight:700;
+  }
+  .search-wrap{display:flex;flex-direction:column;gap:.3rem;flex:1;min-width:220px;max-width:340px}
+  .search-wrap label{font-size:.85rem;font-weight:700;letter-spacing:.04em}
+  input[type="text"],input[type="email"],input[type="tel"],select{
+    width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:8px;
+    color:var(--text);padding:.7rem .85rem;font-size:1rem;font-family:inherit;
+  }
+  input:focus,select:focus{border-color:var(--cyan)}
+  input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--err)}
+  .game-grid{
+    list-style:none;margin:0;padding:0;
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:.85rem;
+  }
+  .game-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:1rem 1.1rem;position:relative;
+  }
+  .game-card h3{margin:0 0 .25rem;font-size:1rem}
+  .game-card .game-meta{margin:0;color:var(--muted);font-size:.85rem}
+  .tag{
+    position:absolute;top:.7rem;right:.7rem;
+    font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    padding:.15rem .5rem;border-radius:999px;
+  }
+  .tag.arcade{background:rgba(62,230,255,.14);color:var(--cyan);border:1px solid rgba(62,230,255,.4)}
+  .tag.pinball{background:rgba(255,77,166,.14);color:var(--pink);border:1px solid rgba(255,77,166,.4)}
+  .result-count{color:var(--muted);font-size:.9rem;margin:0 0 .9rem}
+  .empty-state{
+    border:1px dashed var(--line);border-radius:var(--radius);
+    padding:2rem;text-align:center;color:var(--muted);
+  }
+  .link-btn{
+    background:none;border:none;color:var(--cyan);cursor:pointer;
+    font:inherit;text-decoration:underline;padding:0;
+  }
+
+  /* ---------- tables ---------- */
+  .table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius)}
+  .table-scroll:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+  table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:480px}
+  caption{
+    text-align:left;padding:.8rem 1rem;font-weight:700;
+    font-family:"Courier New",Courier,monospace;letter-spacing:.06em;
+    background:var(--panel2);color:var(--cyan);text-transform:uppercase;font-size:.85rem;
+  }
+  th,td{padding:.7rem 1rem;text-align:left}
+  thead th{
+    background:var(--panel2);color:var(--muted);font-size:.78rem;
+    text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--line);
+  }
+  tbody tr:nth-child(even){background:rgba(255,255,255,.025)}
+  tbody tr{border-bottom:1px solid rgba(44,39,96,.5)}
+  tbody tr:last-child{border-bottom:none}
+  td.score-cell,th.score-cell{text-align:right;font-variant-numeric:tabular-nums}
+  .initials{
+    font-family:"Courier New",Courier,monospace;font-weight:700;color:var(--yellow);
+    letter-spacing:.15em;
+  }
+  .rank{color:var(--muted);font-family:"Courier New",Courier,monospace}
+  tr.top-score .rank{color:var(--pink);font-weight:700}
+  .tablist{display:flex;gap:.4rem;margin-bottom:.9rem;flex-wrap:wrap}
+  .tablist [role="tab"]{
+    background:var(--bg2);border:1px solid var(--line);color:var(--muted);
+    padding:.5rem 1.1rem;border-radius:8px;cursor:pointer;font:inherit;font-size:.92rem;
+  }
+  .tablist [role="tab"][aria-selected="true"]{
+    background:var(--pink);border-color:var(--pink);color:var(--on-bright);font-weight:700;
+  }
+  .table-note{color:var(--muted);font-size:.85rem;margin-top:.7rem}
+
+  /* ---------- tournament ---------- */
+  .tourney-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:2rem;align-items:start}
+  @media (max-width:880px){.tourney-layout{grid-template-columns:1fr}}
+  .countdown{
+    display:flex;gap:.7rem;margin:1rem 0 1.4rem;flex-wrap:wrap;
+  }
+  .cd-cell{
+    background:var(--bg2);border:1px solid var(--line);border-radius:10px;
+    min-width:72px;text-align:center;padding:.6rem .4rem;
+  }
+  .cd-cell b{
+    display:block;font-family:"Courier New",Courier,monospace;
+    font-size:1.7rem;color:var(--yellow);font-variant-numeric:tabular-nums;
+  }
+  .cd-cell span{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+  .tourney-facts{list-style:none;margin:0 0 1rem;padding:0}
+  .tourney-facts li{
+    padding:.5rem 0;border-bottom:1px dashed rgba(44,39,96,.7);color:var(--muted);
+  }
+  .tourney-facts li:last-child{border-bottom:none}
+  .tourney-facts strong{color:var(--text)}
+  .form-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.6rem;
+  }
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+  @media (max-width:560px){.form-grid{grid-template-columns:1fr}}
+  .field{display:flex;flex-direction:column;gap:.3rem}
+  .field.full{grid-column:1/-1}
+  .field label{font-weight:700;font-size:.9rem}
+  .req{color:var(--pink)}
+  .hint{font-size:.8rem;color:var(--muted);margin:0}
+  .field-error{font-size:.85rem;color:var(--err);margin:0;font-weight:700}
+  .check{
+    display:flex;gap:.7rem;align-items:flex-start;
+    padding:.7rem;border:1px solid var(--line);border-radius:8px;background:var(--bg2);
+  }
+  .check input{margin-top:.3rem;width:1.15rem;height:1.15rem;accent-color:var(--pink);flex:none}
+  .check label{font-weight:400;font-size:.92rem}
+  .check label b{font-weight:700}
+  .form-actions{margin-top:1.25rem}
+  .error-summary{
+    border:2px solid var(--err);background:rgba(255,77,166,.09);
+    border-radius:10px;padding:1rem 1.2rem;margin-bottom:1.2rem;
+  }
+  .error-summary h3{margin:0 0 .4rem;font-size:1rem;color:var(--err)}
+  .error-summary ul{margin:0;padding-left:1.2rem}
+  .error-summary a{color:var(--err)}
+  .success-box{
+    border:2px solid var(--green);background:rgba(93,242,160,.08);
+    border-radius:10px;padding:1.1rem 1.2rem;margin-bottom:1.2rem;
+  }
+  .success-box h3{margin:0 0 .3rem;color:var(--green);font-size:1.05rem}
+  .success-box p{margin:.2rem 0;color:var(--text)}
+  .storage-note{color:var(--yellow);font-size:.85rem}
+  .reg-list{list-style:none;margin:.6rem 0 0;padding:0}
+  .reg-list li{
+    display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;
+    padding:.55rem .2rem;border-bottom:1px dashed rgba(44,39,96,.7);
+  }
+  .reg-list li:last-child{border-bottom:none}
+  .cancel-btn{
+    background:none;border:1px solid var(--line);border-radius:6px;color:var(--muted);
+    cursor:pointer;font:inherit;font-size:.8rem;padding:.3rem .7rem;
+  }
+  .cancel-btn:hover{border-color:var(--err);color:var(--err)}
+  .cancel-btn.armed{border-color:var(--err);color:var(--err);font-weight:700}
+
+  /* ---------- food ---------- */
+  .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+  .menu-list{list-style:none;margin:.6rem 0 0;padding:0}
+  .menu-list li{
+    display:flex;justify-content:space-between;gap:1rem;
+    padding:.5rem 0;border-bottom:1px dashed rgba(44,39,96,.7);
+  }
+  .menu-list li:last-child{border-bottom:none}
+  .menu-list .item-name{color:var(--text)}
+  .menu-list .item-desc{display:block;font-size:.82rem;color:var(--muted)}
+  .menu-list .price{color:var(--yellow);font-family:"Courier New",Courier,monospace;white-space:nowrap}
+
+  /* ---------- visit ---------- */
+  .visit-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem}
+  @media (max-width:820px){.visit-grid{grid-template-columns:1fr}}
+  .hours-table{min-width:0}
+  .hours-table td.today, .hours-table th.today{
+    background:rgba(62,230,255,.08);
+  }
+  .policy-list{margin:0;padding-left:1.2rem;color:var(--muted)}
+  .policy-list li{margin:.4rem 0}
+  address{font-style:normal;color:var(--muted)}
+  address a{color:var(--cyan)}
+
+  footer{
+    border-top:1px solid var(--line);padding:2rem 0 3rem;
+    color:var(--muted);font-size:.88rem;
+  }
+  footer .footer-inner{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+  footer a{color:var(--cyan)}
+  .noscript-banner{
+    background:var(--yellow);color:var(--on-bright);
+    padding:.8rem 1.25rem;font-weight:700;text-align:center;
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<noscript>
+  <div class="noscript-banner">
+    Some features on this page (game browser, live hours, tournament signup) need JavaScript.
+    To sign up for the Friday tournament, call us at <a href="tel:+17735550185" style="color:#0a0318">(773)&nbsp;555&#8209;0185</a> and we'll pencil you in.
+  </div>
+</noscript>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="Ghost Level — back to top">GHOST<span>LEVEL</span></a>
+    <p class="status-chip" id="open-status" data-state="closed">Checking hours…</p>
+    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+      <span class="bars" aria-hidden="true"></span>
+      <span class="visually-hidden">Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#games">Games</a></li>
+        <li><a href="#admission">Admission</a></li>
+        <li><a href="#scores">High Scores</a></li>
+        <li><a href="#tournament">Tournament</a></li>
+        <li><a href="#food">Food &amp; Drink</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============ HERO ============ -->
+  <div class="hero" id="top">
+    <div class="wrap">
+      <h1>GHOST LEVEL</h1>
+      <p class="tagline">107 machines. Zero quarters. One glowing room.</p>
+      <p class="lede">
+        Eighty-five arcade cabinets and twenty-two pinball tables from 1978 to 1996 —
+        every one of them on free play. Pay $14 at the door, grab a slice and a beer,
+        and chase your initials up the board. Friday nights, we crown a champion.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-pink" href="#tournament">Join the Friday tournament</a>
+        <a class="btn btn-ghost" href="#games">Browse the games</a>
+      </div>
+      <div class="badge-row" aria-label="Quick facts">
+        <span class="badge"><b>$14</b> all-day pass</span>
+        <span class="badge"><b>Free play</b> on everything</span>
+        <span class="badge">All ages until 8 PM · <b>21+ after</b></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Friday Night Knockout · every Friday · 8 PM · 32 spots · free with admission</span>
+      <span>High score gets your initials up · beat one, win a slice</span>
+      <span>Friday Night Knockout · every Friday · 8 PM · 32 spots · free with admission</span>
+      <span>High score gets your initials up · beat one, win a slice</span>
+    </div>
+  </div>
+  <p class="visually-hidden">Friday Night Knockout tournament every Friday at 8 PM. 32 spots, free with admission. Beat a high score and win a free slice.</p>
+
+  <!-- ============ GAMES ============ -->
+  <section id="games" aria-labelledby="games-title">
+    <div class="wrap">
+      <h2 class="section-title" id="games-title">The Lineup</h2>
+      <p class="section-kicker">
+        Golden-age shooters, 90s fighters, and a full pinball row — curated, restored, and
+        tuned by people who love them. Here's a taste of the floor.
+      </p>
+      <div class="stat-row">
+        <div class="stat"><b>85</b><span>arcade cabinets</span></div>
+        <div class="stat"><b>22</b><span>pinball tables</span></div>
+        <div class="stat"><b>'78–'96</b><span>the golden years</span></div>
+        <div class="stat"><b>$0</b><span>per play, forever</span></div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group" role="group" aria-label="Filter games by era">
+          <button type="button" class="filter-btn" data-era="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-era="70s" aria-pressed="false">'78–'79</button>
+          <button type="button" class="filter-btn" data-era="80s" aria-pressed="false">'80s</button>
+          <button type="button" class="filter-btn" data-era="90s" aria-pressed="false">'90s</button>
+          <button type="button" class="filter-btn" data-era="pinball" aria-pressed="false">Pinball</button>
+        </div>
+        <div class="search-wrap">
+          <label for="game-search">Search the floor</label>
+          <input type="text" id="game-search" placeholder="e.g. Galaga, Sega, 1993…" autocomplete="off">
+        </div>
+      </div>
+
+      <p class="result-count" id="game-count" aria-live="polite"></p>
+      <ul class="game-grid" id="game-grid"></ul>
+      <div class="empty-state" id="game-empty" hidden>
+        <p>Nothing on the floor matches that. Try a different search or era — or
+        <button type="button" class="link-btn" id="game-reset">clear the filters</button>.</p>
+      </div>
+      <p class="table-note">Showing the highlights — there are <strong>107 machines</strong> total on the floor, including everything above plus dozens more down pinball row.</p>
+    </div>
+  </section>
+
+  <!-- ============ ADMISSION ============ -->
+  <section id="admission" aria-labelledby="admission-title">
+    <div class="wrap">
+      <h2 class="section-title" id="admission-title">Admission</h2>
+      <p class="section-kicker">One price at the door. Every machine, all day, no quarters, no tokens, no kidding.</p>
+      <div class="card-grid">
+        <div class="card">
+          <h3>All-Day Pass</h3>
+          <p class="price">$14</p>
+          <ul>
+            <li><strong>Every machine on free play</strong> — arcade and pinball</li>
+            <li>Come and go all day with a hand stamp</li>
+            <li>Free entry to watch the Friday tournament</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Families &amp; Kids</h3>
+          <ul>
+            <li><strong>All ages welcome until 8 PM</strong>, every day</li>
+            <li>Kids under 13 stick with an adult</li>
+            <li>After 8 PM we're strictly <strong>21+</strong> — IDs checked at the door, no exceptions</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Friday Nights</h3>
+          <ul>
+            <li><strong>Friday Night Knockout</strong> tournament at 8 PM</li>
+            <li>Free to enter with admission — 32 spots</li>
+            <li>Reserve your spot <a href="#tournament">right here on the site</a> or at the bar</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HIGH SCORES ============ -->
+  <section id="scores" aria-labelledby="scores-title">
+    <div class="wrap">
+      <h2 class="section-title" id="scores-title">The Board</h2>
+      <p class="section-kicker">
+        The wall doesn't lie. Staff-verified high scores, updated when someone earns it.
+        Beat one and your initials go up — plus a free slice for your trouble.
+      </p>
+      <div class="tablist" role="tablist" aria-label="High score boards">
+        <button type="button" role="tab" id="tab-week" aria-selected="true" aria-controls="scores-panel">This week</button>
+        <button type="button" role="tab" id="tab-all" aria-selected="false" aria-controls="scores-panel" tabindex="-1">All time</button>
+      </div>
+      <div role="tabpanel" id="scores-panel" aria-labelledby="tab-week">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="High score table, scrollable">
+          <table>
+            <caption id="scores-caption">High scores — this week</caption>
+            <thead>
+              <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Initials</th>
+                <th scope="col">Game</th>
+                <th scope="col" class="score-cell">Score</th>
+              </tr>
+            </thead>
+            <tbody id="scores-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="table-note">Pinball scores play by different math — nine digits is a Tuesday. Think you've got one? Flag down a staff member to verify.</p>
+    </div>
+  </section>
+
+  <!-- ============ TOURNAMENT ============ -->
+  <section id="tournament" aria-labelledby="tournament-title">
+    <div class="wrap">
+      <h2 class="section-title" id="tournament-title">Friday Night Knockout</h2>
+      <p class="section-kicker">
+        Every Friday at 8 PM sharp. Random game drawn each round — could be Galaga, could be
+        The Addams Family. Single elimination, high score advances, winner takes the glory.
+      </p>
+      <div class="tourney-layout">
+        <div>
+          <h3 class="visually-hidden">Next tournament countdown</h3>
+          <p id="cd-label" style="margin:0;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:.85rem;color:var(--muted)">Next tournament begins in</p>
+          <div class="countdown" aria-hidden="true">
+            <div class="cd-cell"><b id="cd-d">–</b><span>days</span></div>
+            <div class="cd-cell"><b id="cd-h">–</b><span>hours</span></div>
+            <div class="cd-cell"><b id="cd-m">–</b><span>min</span></div>
+            <div class="cd-cell"><b id="cd-s">–</b><span>sec</span></div>
+          </div>
+          <p class="visually-hidden" id="cd-sr" aria-live="polite"></p>
+          <ul class="tourney-facts">
+            <li><strong>When:</strong> every Friday, 8 PM sharp (21+ hours — bring ID)</li>
+            <li><strong>Cost:</strong> free with your $14 admission</li>
+            <li><strong>Format:</strong> 32 players, single elimination, random game each round</li>
+            <li><strong>Prizes:</strong> the trophy, a $50 bar tab, and the top line on the champions board</li>
+            <li><strong>Walk-ups:</strong> any unclaimed spots go at the bar at 7:45 PM</li>
+          </ul>
+        </div>
+
+        <div class="form-card">
+          <h3 style="margin-top:0">Reserve your spot</h3>
+
+          <div class="error-summary" id="form-errors" role="alert" tabindex="-1" hidden>
+            <h3>Please fix the following:</h3>
+            <ul id="error-list"></ul>
+          </div>
+
+          <div class="success-box" id="signup-success" role="status" tabindex="-1" hidden>
+            <h3>You're on the bracket!</h3>
+            <p id="success-detail"></p>
+            <p class="storage-note" id="storage-note" hidden>Heads up: your browser blocked local storage, so this signup won't be remembered if you close this tab. Screenshot it to be safe.</p>
+          </div>
+
+          <form id="signup-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="f-name">Full name <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="f-name" name="name" autocomplete="name" required
+                       aria-describedby="err-name">
+                <p class="field-error" id="err-name" hidden></p>
+              </div>
+              <div class="field">
+                <label for="f-handle">Player handle <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="f-handle" name="handle" maxlength="12" required
+                       aria-describedby="hint-handle err-handle">
+                <p class="hint" id="hint-handle">2–12 letters, numbers, or spaces. This goes on the bracket.</p>
+                <p class="field-error" id="err-handle" hidden></p>
+              </div>
+              <div class="field">
+                <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" required
+                       aria-describedby="err-email">
+                <p class="field-error" id="err-email" hidden></p>
+              </div>
+              <div class="field">
+                <label for="f-phone">Phone <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+                <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel"
+                       aria-describedby="hint-phone err-phone">
+                <p class="hint" id="hint-phone">Only used if we need to reach you on tournament night.</p>
+                <p class="field-error" id="err-phone" hidden></p>
+              </div>
+              <div class="field full">
+                <label for="f-date">Tournament night <span class="req" aria-hidden="true">*</span></label>
+                <select id="f-date" name="date" required aria-describedby="err-date">
+                  <option value="">Choose a Friday…</option>
+                </select>
+                <p class="field-error" id="err-date" hidden></p>
+              </div>
+              <div class="field">
+                <label for="f-skill">Experience <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+                <select id="f-skill" name="skill">
+                  <option value="">Prefer not to say</option>
+                  <option value="first">First tournament</option>
+                  <option value="casual">Casual regular</option>
+                  <option value="vet">Tournament veteran</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-fav">Lucky game <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+                <input type="text" id="f-fav" name="fav" maxlength="40" placeholder="e.g. Tempest">
+              </div>
+              <div class="field full check">
+                <input type="checkbox" id="f-age" name="age" required aria-describedby="err-age">
+                <label for="f-age"><b>I'm 21 or older.</b> The tournament runs during 21+ hours and IDs are checked at the door. <span class="req" aria-hidden="true">*</span></label>
+              </div>
+              <p class="field-error" id="err-age" hidden style="grid-column:1/-1"></p>
+              <div class="field full check">
+                <input type="checkbox" id="f-updates" name="updates">
+                <label for="f-updates">Email me the bracket and results after the tournament.</label>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="submit-btn">Reserve my spot — free with admission</button>
+            </div>
+          </form>
+
+          <div style="margin-top:1.5rem">
+            <h3 style="font-size:.95rem;margin:0 0 .2rem">Signups on this device</h3>
+            <p class="hint" id="reg-empty">No tournament signups on this device yet.</p>
+            <ul class="reg-list" id="reg-list"></ul>
+            <p class="visually-hidden" id="reg-live" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOD ============ -->
+  <section id="food" aria-labelledby="food-title">
+    <div class="wrap">
+      <h2 class="section-title" id="food-title">Beer &amp; Pizza</h2>
+      <p class="section-kicker">
+        Dough made in-house, sauce recipe from 1987. Rotating taps, cold cans, and plenty of
+        non-alcoholic options. Kitchen closes one hour before we do.
+      </p>
+      <div class="menu-grid">
+        <div class="card">
+          <h3>Pizza by the Slice</h3>
+          <ul class="menu-list">
+            <li><span class="item-name">Classic Cheese<span class="item-desc">The one that started it all</span></span><span class="price">$4</span></li>
+            <li><span class="item-name">Pepperoni<span class="item-desc">Cup-and-char, obviously</span></span><span class="price">$4.50</span></li>
+            <li><span class="item-name">Veggie Supreme<span class="item-desc">Mushroom, pepper, onion, olive</span></span><span class="price">$4.50</span></li>
+            <li><span class="item-name">Slice of the Week<span class="item-desc">Ask the counter — it gets weird</span></span><span class="price">$5</span></li>
+            <li><span class="item-name">Whole Pie<span class="item-desc">Eight slices, any one style</span></span><span class="price">$18</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>On Tap</h3>
+          <ul class="menu-list">
+            <li><span class="item-name">Insert Coin IPA<span class="item-desc">Hazy, 6.4%</span></span><span class="price">$7</span></li>
+            <li><span class="item-name">Pixel Pilsner<span class="item-desc">Crisp, 4.8%</span></span><span class="price">$6</span></li>
+            <li><span class="item-name">1UP Lager<span class="item-desc">Easy drinking, 5.0%</span></span><span class="price">$6</span></li>
+            <li><span class="item-name">Rotating guest tap<span class="item-desc">Ask what's pouring</span></span><span class="price">$7</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Cans &amp; Zero-Proof</h3>
+          <ul class="menu-list">
+            <li><span class="item-name">Tallboy cans<span class="item-desc">Rotating local selection</span></span><span class="price">$5–6</span></li>
+            <li><span class="item-name">NA beer &amp; seltzer</span><span class="price">$4</span></li>
+            <li><span class="item-name">Fountain sodas<span class="item-desc">Free refills all night</span></span><span class="price">$3</span></li>
+            <li><span class="item-name">Water<span class="item-desc">Stay hydrated, champ</span></span><span class="price">Free</span></li>
+          </ul>
+          <p style="margin-top:1rem">Pace yourself — the bracket waits for no one. 21+ for the boozy stuff, always.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VISIT ============ -->
+  <section id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <h2 class="section-title" id="visit-title">Find Us</h2>
+      <p class="section-kicker">Follow the glow. Look for the neon ghost over the door.</p>
+      <div class="visit-grid">
+        <div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Hours table, scrollable">
+            <table class="hours-table" id="hours-table">
+              <caption>Hours</caption>
+              <thead>
+                <tr><th scope="col">Day</th><th scope="col">Open</th><th scope="col">Close</th></tr>
+              </thead>
+              <tbody>
+                <tr data-day="0"><td>Sunday</td><td>12 PM</td><td>10 PM</td></tr>
+                <tr data-day="1"><td>Monday</td><td>4 PM</td><td>12 AM</td></tr>
+                <tr data-day="2"><td>Tuesday</td><td>4 PM</td><td>12 AM</td></tr>
+                <tr data-day="3"><td>Wednesday</td><td>4 PM</td><td>12 AM</td></tr>
+                <tr data-day="4"><td>Thursday</td><td>4 PM</td><td>12 AM</td></tr>
+                <tr data-day="5"><td>Friday</td><td>4 PM</td><td>2 AM</td></tr>
+                <tr data-day="6"><td>Saturday</td><td>12 PM</td><td>2 AM</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Kitchen closes one hour before close. 21+ after 8 PM every night — IDs checked at the door.</p>
+        </div>
+        <div>
+          <div class="card">
+            <h3>Where</h3>
+            <address>
+              1337 W. Belmont Ave<br>
+              Chicago, IL 60657<br><br>
+              <a href="tel:+17735550185">(773) 555&#8209;0185</a><br>
+              <a href="mailto:hello@ghostlevelarcade.com">hello@ghostlevelarcade.com</a>
+            </address>
+          </div>
+          <div class="card" style="margin-top:1rem">
+            <h3>House Rules</h3>
+            <ul class="policy-list">
+              <li>$14 all-day pass, hand-stamp re-entry</li>
+              <li>All ages until 8 PM; strictly 21+ after, ID required</li>
+              <li>Kids under 13 stay with an adult</li>
+              <li>Everything's free play — leave the quarter rolls at home</li>
+              <li>Outside food and drink stay outside</li>
+              <li>Be kind to the machines — and each other</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <p style="margin:0"><strong style="color:var(--text)">GHOST LEVEL</strong> · classic arcade &amp; pinball bar</p>
+      <p style="margin:.3rem 0 0">© <span id="year">2025</span> Ghost Level Arcade. All high scores final.</p>
+    </div>
+    <div>
+      <p style="margin:0"><a href="#tournament">Tournament signup</a> · <a href="#visit">Hours &amp; directions</a> · <a href="#top">Back to top ↑</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
+  var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
+
+  /* ================= Footer year ================= */
+  $("#year").textContent = String(new Date().getFullYear());
+
+  /* ================= Mobile nav ================= */
+  var navToggle = $("#nav-toggle");
+  var siteNav = $("#site-nav");
+  function closeNav() {
+    siteNav.classList.remove("open");
+    navToggle.setAttribute("aria-expanded", "false");
+  }
+  navToggle.addEventListener("click", function () {
+    var open = siteNav.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", String(open));
+  });
+  siteNav.addEventListener("click", function (e) {
+    if (e.target.closest("a")) closeNav();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && siteNav.classList.contains("open")) {
+      closeNav();
+      navToggle.focus();
+    }
+  });
+  var mq = window.matchMedia("(min-width: 821px)");
+  var mqHandler = function (e) { if (e.matches) closeNav(); };
+  if (mq.addEventListener) { mq.addEventListener("change", mqHandler); }
+  else if (mq.addListener) { mq.addListener(mqHandler); }
+
+  /* ================= Game browser ================= */
+  var GAMES = [
+    { t: "Space Invaders", y: 1978, m: "Taito", type: "arcade" },
+    { t: "Asteroids", y: 1979, m: "Atari", type: "arcade" },
+    { t: "Galaxian", y: 1979, m: "Namco", type: "arcade" },
+    { t: "Pac-Man", y: 1980, m: "Namco", type: "arcade" },
+    { t: "Centipede", y: 1980, m: "Atari", type: "arcade" },
+    { t: "Defender", y: 1980, m: "Williams", type: "arcade" },
+    { t: "Missile Command", y: 1980, m: "Atari", type: "arcade" },
+    { t: "Donkey Kong", y: 1981, m: "Nintendo", type: "arcade" },
+    { t: "Galaga", y: 1981, m: "Namco", type: "arcade" },
+    { t: "Frogger", y: 1981, m: "Konami", type: "arcade" },
+    { t: "Tempest", y: 1981, m: "Atari", type: "arcade" },
+    { t: "Ms. Pac-Man", y: 1982, m: "Midway", type: "arcade" },
+    { t: "Dig Dug", y: 1982, m: "Namco", type: "arcade" },
+    { t: "Joust", y: 1982, m: "Williams", type: "arcade" },
+    { t: "Robotron: 2084", y: 1982, m: "Williams", type: "arcade" },
+    { t: "Q*bert", y: 1982, m: "Gottlieb", type: "arcade" },
+    { t: "Pole Position", y: 1982, m: "Namco", type: "arcade" },
+    { t: "Tron", y: 1982, m: "Bally/Midway", type: "arcade" },
+    { t: "BurgerTime", y: 1982, m: "Data East", type: "arcade" },
+    { t: "Mario Bros.", y: 1983, m: "Nintendo", type: "arcade" },
+    { t: "Star Wars", y: 1983, m: "Atari", type: "arcade" },
+    { t: "Tapper", y: 1983, m: "Bally/Midway", type: "arcade" },
+    { t: "Spy Hunter", y: 1983, m: "Bally/Midway", type: "arcade" },
+    { t: "Dragon's Lair", y: 1983, m: "Cinematronics", type: "arcade" },
+    { t: "Punch-Out!!", y: 1984, m: "Nintendo", type: "arcade" },
+    { t: "Marble Madness", y: 1984, m: "Atari", type: "arcade" },
+    { t: "Gauntlet", y: 1985, m: "Atari", type: "arcade" },
+    { t: "Ghosts 'n Goblins", y: 1985, m: "Capcom", type: "arcade" },
+    { t: "Paperboy", y: 1985, m: "Atari", type: "arcade" },
+    { t: "Out Run", y: 1986, m: "Sega", type: "arcade" },
+    { t: "Bubble Bobble", y: 1986, m: "Taito", type: "arcade" },
+    { t: "Arkanoid", y: 1986, m: "Taito", type: "arcade" },
+    { t: "Rampage", y: 1986, m: "Bally/Midway", type: "arcade" },
+    { t: "Double Dragon", y: 1987, m: "Technos", type: "arcade" },
+    { t: "Contra", y: 1987, m: "Konami", type: "arcade" },
+    { t: "R-Type", y: 1987, m: "Irem", type: "arcade" },
+    { t: "After Burner", y: 1987, m: "Sega", type: "arcade" },
+    { t: "Altered Beast", y: 1988, m: "Sega", type: "arcade" },
+    { t: "Narc", y: 1988, m: "Williams", type: "arcade" },
+    { t: "Teenage Mutant Ninja Turtles", y: 1989, m: "Konami", type: "arcade" },
+    { t: "Final Fight", y: 1989, m: "Capcom", type: "arcade" },
+    { t: "Golden Axe", y: 1989, m: "Sega", type: "arcade" },
+    { t: "Smash TV", y: 1990, m: "Williams", type: "arcade" },
+    { t: "Raiden", y: 1990, m: "Seibu Kaihatsu", type: "arcade" },
+    { t: "Street Fighter II", y: 1991, m: "Capcom", type: "arcade" },
+    { t: "The Simpsons", y: 1991, m: "Konami", type: "arcade" },
+    { t: "X-Men", y: 1992, m: "Konami", type: "arcade" },
+    { t: "Mortal Kombat", y: 1992, m: "Midway", type: "arcade" },
+    { t: "Virtua Racing", y: 1992, m: "Sega", type: "arcade" },
+    { t: "NBA Jam", y: 1993, m: "Midway", type: "arcade" },
+    { t: "Mortal Kombat II", y: 1993, m: "Midway", type: "arcade" },
+    { t: "Daytona USA", y: 1994, m: "Sega", type: "arcade" },
+    { t: "Killer Instinct", y: 1994, m: "Rare/Midway", type: "arcade" },
+    { t: "Tekken", y: 1994, m: "Namco", type: "arcade" },
+    { t: "Primal Rage", y: 1994, m: "Atari Games", type: "arcade" },
+    { t: "Area 51", y: 1995, m: "Atari Games", type: "arcade" },
+    { t: "The House of the Dead", y: 1996, m: "Sega", type: "arcade" },
+    { t: "Die Hard Arcade", y: 1996, m: "Sega", type: "arcade" },
+    { t: "Flash", y: 1979, m: "Williams", type: "pinball" },
+    { t: "Black Knight", y: 1980, m: "Williams", type: "pinball" },
+    { t: "High Speed", y: 1986, m: "Williams", type: "pinball" },
+    { t: "Pin*Bot", y: 1986, m: "Williams", type: "pinball" },
+    { t: "FunHouse", y: 1990, m: "Williams", type: "pinball" },
+    { t: "The Addams Family", y: 1992, m: "Bally", type: "pinball" },
+    { t: "Twilight Zone", y: 1993, m: "Bally", type: "pinball" },
+    { t: "Indiana Jones: The Pinball Adventure", y: 1993, m: "Williams", type: "pinball" },
+    { t: "White Water", y: 1993, m: "Williams", type: "pinball" },
+    { t: "Star Trek: The Next Generation", y: 1993, m: "Williams", type: "pinball" },
+    { t: "Attack from Mars", y: 1995, m: "Bally", type: "pinball" },
+    { t: "Theatre of Magic", y: 1995, m: "Bally", type: "pinball" },
+    { t: "Scared Stiff", y: 1996, m: "Bally", type: "pinball" },
+    { t: "Tales of the Arabian Nights", y: 1996, m: "Williams", type: "pinball" }
+  ];
+
+  var eraOf = function (y) { return y < 1980 ? "70s" : (y < 1990 ? "80s" : "90s"); };
+  var gameGrid = $("#game-grid");
+  var gameCount = $("#game-count");
+  var gameEmpty = $("#game-empty");
+  var gameSearch = $("#game-search");
+  var filterState = { era: "all", q: "" };
+
+  function gameMatches(g) {
+    if (filterState.era === "pinball") {
+      if (g.type !== "pinball") return false;
+    } else if (filterState.era !== "all") {
+      if (eraOf(g.y) !== filterState.era) return false;
+    }
+    if (filterState.q) {
+      var hay = (g.t + " " + g.m + " " + g.y + " " + g.type).toLowerCase();
+      if (hay.indexOf(filterState.q) === -1) return false;
+    }
+    return true;
+  }
+
+  function renderGames() {
+    var filtered = GAMES.filter(gameMatches);
+    gameGrid.textContent = "";
+    filtered.forEach(function (g) {
+      var li = document.createElement("li");
+      li.className = "game-card";
+      var h = document.createElement("h3");
+      h.textContent = g.t;
+      var p = document.createElement("p");
+      p.className = "game-meta";
+      p.textContent = g.y + " · " + g.m;
+      var tag = document.createElement("span");
+      tag.className = "tag " + g.type;
+      tag.textContent = g.type === "pinball" ? "Pinball" : "Arcade";
+      li.appendChild(tag);
+      li.appendChild(h);
+      li.appendChild(p);
+      gameGrid.appendChild(li);
+    });
+    gameCount.textContent = "Showing " + filtered.length + " of " + GAMES.length + " listed machines";
+    var hasResults = filtered.length > 0;
+    gameEmpty.hidden = hasResults;
+    gameGrid.hidden = !hasResults;
+  }
+
+  $$(".filter-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      filterState.era = btn.getAttribute("data-era");
+      $$(".filter-btn").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      renderGames();
+    });
+  });
+  gameSearch.addEventListener("input", function () {
+    filterState.q = gameSearch.value.trim().toLowerCase();
+    renderGames();
+  });
+  $("#game-reset").addEventListener("click", function () {
+    filterState.q = "";
+    filterState.era = "all";
+    gameSearch.value = "";
+    $$(".filter-btn").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-era") === "all"));
+    });
+    renderGames();
+    gameSearch.focus();
+  });
+  renderGames();
+
+  /* ================= High score tabs ================= */
+  var SCORES = {
+    week: [
+      ["MOO", "The Addams Family (pinball)", 388120450],
+      ["JO!", "Ms. Pac-Man", 233610],
+      ["REX", "Donkey Kong", 204800],
+      ["OOO", "Tempest", 187940],
+      ["KIM", "Tapper", 158300],
+      ["DRE", "Paperboy", 41225],
+      ["AAA", "Space Invaders", 38990],
+      ["ZED", "NBA Jam", 76]
+    ],
+    all: [
+      ["MOO", "The Addams Family (pinball)", 1240556120],
+      ["OOO", "Robotron: 2084", 2300110],
+      ["NED", "Smash TV", 1504330],
+      ["AAA", "Centipede", 1112555],
+      ["REX", "Donkey Kong", 1048200],
+      ["VAN", "Galaga", 989220],
+      ["JO!", "Ms. Pac-Man", 921360],
+      ["PIX", "Tempest", 812447]
+    ]
+  };
+  var scoresBody = $("#scores-body");
+  var scoresCaption = $("#scores-caption");
+  var scoresPanel = $("#scores-panel");
+  var tabs = { week: $("#tab-week"), all: $("#tab-all") };
+
+  function renderScores(key) {
+    scoresBody.textContent = "";
+    SCORES[key].forEach(function (row, i) {
+      var tr = document.createElement("tr");
+      if (i === 0) tr.className = "top-score";
+      var rank = document.createElement("td");
+      rank.className = "rank";
+      rank.textContent = String(i + 1).padStart(2, "0");
+      var init = document.createElement("td");
+      init.className = "initials";
+      init.textContent = row[0];
+      var game = document.createElement("td");
+      game.textContent = row[1];
+      var score = document.createElement("td");
+      score.className = "score-cell";
+      score.textContent = row[2].toLocaleString();
+      tr.appendChild(rank); tr.appendChild(init); tr.appendChild(game); tr.appendChild(score);
+      scoresBody.appendChild(tr);
+    });
+    scoresCaption.textContent = key === "week" ? "High scores — this week" : "High scores — all time";
+  }
+
+  function selectTab(key, focusTab) {
+    Object.keys(tabs).forEach(function (k) {
+      var active = k === key;
+      tabs[k].setAttribute("aria-selected", String(active));
+      tabs[k].tabIndex = active ? 0 : -1;
+    });
+    scoresPanel.setAttribute("aria-labelledby", tabs[key].id);
+    renderScores(key);
+    if (focusTab) tabs[key].focus();
+  }
+  Object.keys(tabs).forEach(function (key) {
+    tabs[key].addEventListener("click", function () { selectTab(key, false); });
+  });
+  $(".tablist").addEventListener("keydown", function (e) {
+    var keys = Object.keys(tabs);
+    var current = keys.findIndex(function (k) { return tabs[k] === document.activeElement; });
+    if (current === -1) return;
+    var next = null;
+    if (e.key === "ArrowRight") next = (current + 1) % keys.length;
+    else if (e.key === "ArrowLeft") next = (current - 1 + keys.length) % keys.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = keys.length - 1;
+    if (next !== null) {
+      e.preventDefault();
+      selectTab(keys[next], true);
+    }
+  });
+  selectTab("week", false);
+
+  /* ================= Hours / open status ================= */
+  // Minutes since midnight; close > 1440 means past midnight into the next day.
+  var HOURS = [
+    { open: 12 * 60, close: 22 * 60 },  // Sun
+    { open: 16 * 60, close: 24 * 60 },  // Mon
+    { open: 16 * 60, close: 24 * 60 },  // Tue
+    { open: 16 * 60, close: 24 * 60 },  // Wed
+    { open: 16 * 60, close: 24 * 60 },  // Thu
+    { open: 16 * 60, close: 26 * 60 },  // Fri (2 AM)
+    { open: 12 * 60, close: 26 * 60 }   // Sat (2 AM)
+  ];
+  function fmtTime(mins) {
+    mins = ((mins % 1440) + 1440) % 1440;
+    var h = Math.floor(mins / 60);
+    var m = mins % 60;
+    var ampm = h >= 12 ? "PM" : "AM";
+    var hh = h % 12 === 0 ? 12 : h % 12;
+    return m ? hh + ":" + String(m).padStart(2, "0") + " " + ampm : hh + " " + ampm;
+  }
+  var statusChip = $("#open-status");
+  function updateStatus() {
+    var now = new Date();
+    var mins = now.getHours() * 60 + now.getMinutes();
+    var day = now.getDay();
+    var today = HOURS[day];
+    var yday = HOURS[(day + 6) % 7];
+    var open = false;
+    var viaSpill = false;
+    if (mins >= today.open && mins < today.close) {
+      open = true;
+    } else if (yday.close > 1440 && mins < yday.close - 1440) {
+      open = true;
+      viaSpill = true;
+    }
+    var adult = mins >= 20 * 60 || viaSpill;
+    var text, state;
+    if (open) {
+      state = adult ? "adult" : "open";
+      text = adult ? "Open now · 21+ only" : "Open now · all ages";
+    } else {
+      state = "closed";
+      if (mins < today.open) {
+        text = "Closed · opens " + fmtTime(today.open) + " today";
+      } else {
+        text = "Closed · opens " + fmtTime(HOURS[(day + 1) % 7].open) + " tomorrow";
+      }
+    }
+    statusChip.textContent = text;
+    statusChip.setAttribute("data-state", state);
+  }
+  updateStatus();
+  setInterval(updateStatus, 60000);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) updateStatus();
+  });
+
+  // Highlight today's row in the hours table
+  (function () {
+    var today = String(new Date().getDay());
+    $$("#hours-table tr").forEach(function (tr) {
+      if (tr.getAttribute("data-day") === today) {
+        $$("td", tr).forEach(function (td) {
+          td.classList.add("today");
+          td.setAttribute("title", "Today");
+        });
+        tr.firstElementChild.appendChild(document.createTextNode(" (today)"));
+      }
+    });
+  })();
+
+  /* ================= Tournament countdown ================= */
+  function nextTournamentDate() {
+    var now = new Date();
+    var target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 20, 0, 0, 0);
+    var add = (5 - now.getDay() + 7) % 7; // 5 = Friday
+    if (add === 0 && now >= target) add = 7;
+    target.setDate(target.getDate() + add);
+    return target;
+  }
+  var cdD = $("#cd-d"), cdH = $("#cd-h"), cdM = $("#cd-m"), cdS = $("#cd-s"), cdSr = $("#cd-sr");
+  var cdTarget = nextTournamentDate();
+  var lastSrMinute = -1;
+  function tickCountdown() {
+    var diff = cdTarget - Date.now();
+    if (diff <= 0) {
+      cdTarget = nextTournamentDate();
+      diff = cdTarget - Date.now();
+    }
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor((diff % 86400000) / 3600000);
+    var m = Math.floor((diff % 3600000) / 60000);
+    var s = Math.floor((diff % 60000) / 1000);
+    cdD.textContent = String(d);
+    cdH.textContent = String(h).padStart(2, "0");
+    cdM.textContent = String(m).padStart(2, "0");
+    cdS.textContent = String(s).padStart(2, "0");
+    if (m !== lastSrMinute) {
+      lastSrMinute = m;
+      cdSr.textContent = "Next tournament in " + d + " day" + (d === 1 ? "" : "s") + ", " +
+        h + " hour" + (h === 1 ? "" : "s") + ", " + m + " minute" + (m === 1 ? "" : "s") + ".";
+    }
+  }
+  tickCountdown();
+  setInterval(tickCountdown, 1000);
+
+  /* ================= Tournament signup ================= */
+  var MAX_SPOTS = 32;
+  var LS_KEY = "ghostlevel.signups.v1";
+  var memFallback = null;
+
+  function loadSignups() {
+    try {
+      var raw = window.localStorage.getItem(LS_KEY);
+      if (!raw) return {};
+      var parsed = JSON.parse(raw);
+      return (parsed && typeof parsed === "object" && !Array.isArray(parsed)) ? parsed : {};
+    } catch (e) {
+      return memFallback || {};
+    }
+  }
+  function saveSignups(obj) {
+    try {
+      window.localStorage.setItem(LS_KEY, JSON.stringify(obj));
+      return true;
+    } catch (e) {
+      memFallback = obj;
+      return false;
+    }
+  }
+
+  function isoOf(d) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" +
+      String(d.getDate()).padStart(2, "0");
+  }
+  function nextFridays(n) {
+    var out = [];
+    var d = new Date();
+    d.setHours(0, 0, 0, 0);
+    while (d.getDay() !== 5) d.setDate(d.getDate() + 1);
+    for (var i = 0; i < n; i++) {
+      out.push(new Date(d));
+      d.setDate(d.getDate() + 7);
+    }
+    return out;
+  }
+  function dateLabel(d) {
+    return d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+  }
+  function dateLabelFromISO(iso) {
+    var parts = iso.split("-").map(Number);
+    if (parts.length !== 3 || parts.some(isNaN)) return iso;
+    return dateLabel(new Date(parts[0], parts[1] - 1, parts[2]));
+  }
+
+  var form = $("#signup-form");
+  var dateSelect = $("#f-date");
+  var errorSummary = $("#form-errors");
+  var errorList = $("#error-list");
+  var successBox = $("#signup-success");
+  var successDetail = $("#success-detail");
+  var storageNote = $("#storage-note");
+  var regList = $("#reg-list");
+  var regEmpty = $("#reg-empty");
+  var regLive = $("#reg-live");
+
+  function populateDates() {
+    var current = dateSelect.value;
+    var signups = loadSignups();
+    // Keep only the placeholder option
+    while (dateSelect.options.length > 1) dateSelect.remove(1);
+    nextFridays(8).forEach(function (d) {
+      var iso = isoOf(d);
+      var taken = (signups[iso] || []).length;
+      var left = Math.max(0, MAX_SPOTS - taken);
+      var opt = document.createElement("option");
+      opt.value = iso;
+      if (left <= 0) {
+        opt.textContent = dateLabel(d) + " — FULL";
+        opt.disabled = true;
+      } else {
+        opt.textContent = dateLabel(d) + " — " + left + " of " + MAX_SPOTS + " spots left";
+      }
+      dateSelect.appendChild(opt);
+    });
+    // Restore previous selection if still valid and not full
+    var stillValid = Array.prototype.some.call(dateSelect.options, function (o) {
+      return o.value === current && current !== "" && !o.disabled;
+    });
+    dateSelect.value = stillValid ? current : "";
+  }
+
+  function renderRegistrations() {
+    var signups = loadSignups();
+    var dates = Object.keys(signups).sort();
+    regList.textContent = "";
+    var any = false;
+    dates.forEach(function (iso) {
+      (signups[iso] || []).forEach(function (rec) {
+        any = true;
+        var li = document.createElement("li");
+        var span = document.createElement("span");
+        span.textContent = rec.handle + " — " + dateLabelFromISO(iso);
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cancel-btn";
+        btn.textContent = "Cancel";
+        btn.setAttribute("data-date", iso);
+        btn.setAttribute("data-email", rec.email);
+        btn.setAttribute("aria-label", "Cancel registration for " + rec.handle + " on " + dateLabelFromISO(iso));
+        li.appendChild(span);
+        li.appendChild(btn);
+        regList.appendChild(li);
+      });
+    });
+    regEmpty.hidden = any;
+  }
+
+  // Two-step cancel: first click arms, second confirms (auto-reverts after 4s)
+  var armTimer = null;
+  regList.addEventListener("click", function (e) {
+    var btn = e.target.closest(".cancel-btn");
+    if (!btn) return;
+    if (btn.classList.contains("armed")) {
+      if (armTimer) { clearTimeout(armTimer); armTimer = null; }
+      var iso = btn.getAttribute("data-date");
+      var email = btn.getAttribute("data-email");
+      var signups = loadSignups();
+      var arr = signups[iso] || [];
+      var idx = -1;
+      for (var i = 0; i < arr.length; i++) {
+        if (arr[i].email.toLowerCase() === String(email).toLowerCase()) { idx = i; break; }
+      }
+      if (idx > -1) {
+        var handle = arr[idx].handle;
+        arr.splice(idx, 1);
+        if (arr.length === 0) delete signups[iso]; else signups[iso] = arr;
+        saveSignups(signups);
+        regLive.textContent = "Registration canceled for " + handle + " on " + dateLabelFromISO(iso) + ".";
+      } else {
+        regLive.textContent = "That registration was already removed.";
+      }
+      renderRegistrations();
+      populateDates();
+    } else {
+      // disarm any other armed button
+      $$(".cancel-btn.armed", regList).forEach(function (b) {
+        b.classList.remove("armed");
+        b.textContent = "Cancel";
+      });
+      btn.classList.add("armed");
+      btn.textContent = "Confirm cancel?";
+      armTimer = setTimeout(function () {
+        btn.classList.remove("armed");
+        btn.textContent = "Cancel";
+        armTimer = null;
+      }, 4000);
+    }
+  });
+
+  function setFieldError(inputId, errId, message) {
+    var input = $("#" + inputId);
+    var err = $("#" + errId);
+    if (message) {
+      err.textContent = message;
+      err.hidden = false;
+      input.setAttribute("aria-invalid", "true");
+    } else {
+      err.textContent = "";
+      err.hidden = true;
+      input.removeAttribute("aria-invalid");
+    }
+  }
+
+  // Clear a field's error as soon as the user edits it
+  [["f-name", "err-name"], ["f-handle", "err-handle"], ["f-email", "err-email"],
+   ["f-phone", "err-phone"], ["f-date", "err-date"], ["f-age", "err-age"]
+  ].forEach(function (pair) {
+    var el = $("#" + pair[0]);
+    var evt = el.type === "checkbox" || el.tagName === "SELECT" ? "change" : "input";
+    el.addEventListener(evt, function () { setFieldError(pair[0], pair[1], null); });
+  });
+
+  // Clicking an error-summary link focuses its field
+  errorSummary.addEventListener("click", function (e) {
+    var a = e.target.closest("a");
+    if (!a) return;
+    var target = document.querySelector(a.getAttribute("href"));
+    if (target) {
+      e.preventDefault();
+      target.focus();
+    }
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    successBox.hidden = true;
+
+    var name = $("#f-name").value.trim();
+    var handle = $("#f-handle").value.trim();
+    var email = $("#f-email").value.trim();
+    var phone = $("#f-phone").value.trim();
+    var date = dateSelect.value;
+    var age = $("#f-age").checked;
+    var updates = $("#f-updates").checked;
+    var skill = $("#f-skill").value;
+    var fav = $("#f-fav").value.trim();
+
+    // Clear all field errors first
+    setFieldError("f-name", "err-name", null);
+    setFieldError("f-handle", "err-handle", null);
+    setFieldError("f-email", "err-email", null);
+    setFieldError("f-phone", "err-phone", null);
+    setFieldError("f-date", "err-date", null);
+    setFieldError("f-age", "err-age", null);
+
+    var errors = [];
+
+    if (name.length < 2) {
+      errors.push({ field: "f-name", err: "err-name", msg: "Enter your full name." });
+    }
+    if (!/^[A-Za-z0-9 ]{2,12}$/.test(handle)) {
+      errors.push({ field: "f-handle", err: "err-handle", msg: "Handle must be 2–12 letters, numbers, or spaces." });
+    }
+    if (!email) {
+      errors.push({ field: "f-email", err: "err-email", msg: "Enter your email address." });
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      errors.push({ field: "f-email", err: "err-email", msg: "That email address doesn't look right." });
+    }
+    if (phone) {
+      var digits = phone.replace(/\D/g, "");
+      if (!/^[\d\s()+.\-]+$/.test(phone) || digits.length < 7 || digits.length > 15) {
+        errors.push({ field: "f-phone", err: "err-phone", msg: "That phone number doesn't look right." });
+      }
+    }
+    var validDates = nextFridays(8).map(isoOf);
+    if (!date) {
+      errors.push({ field: "f-date", err: "err-date", msg: "Pick a tournament night." });
+    } else if (validDates.indexOf(date) === -1) {
+      errors.push({ field: "f-date", err: "err-date", msg: "That date isn't an upcoming tournament night." });
+    }
+    if (!age) {
+      errors.push({ field: "f-age", err: "err-age", msg: "The tournament runs during 21+ hours — you must confirm you're 21 or older." });
+    }
+
+    // Capacity + duplicate checks (only if basics pass)
+    if (errors.length === 0) {
+      var signups = loadSignups();
+      var list = signups[date] || [];
+      if (list.length >= MAX_SPOTS) {
+        errors.push({ field: "f-date", err: "err-date", msg: "That Friday just filled up — please pick another night." });
+        populateDates();
+      } else if (list.some(function (r) { return r.email.toLowerCase() === email.toLowerCase(); })) {
+        errors.push({ field: "f-email", err: "err-email", msg: "That email is already registered for " + dateLabelFromISO(date) + "." });
+      }
+    }
+
+    if (errors.length > 0) {
+      errorList.textContent = "";
+      errors.forEach(function (er) {
+        setFieldError(er.field, er.err, er.msg);
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.href = "#" + er.field;
+        a.textContent = er.msg;
+        li.appendChild(a);
+        errorList.appendChild(li);
+      });
+      errorSummary.hidden = false;
+      errorSummary.focus();
+      return;
+    }
+
+    errorSummary.hidden = true;
+
+    var signups2 = loadSignups();
+    if (!signups2[date]) signups2[date] = [];
+    var rec = {
+      name: name,
+      handle: handle,
+      email: email,
+      phone: phone,
+      skill: skill,
+      fav: fav,
+      updates: updates,
+      ts: Date.now()
+    };
+    signups2[date].push(rec);
+    var persisted = saveSignups(signups2);
+
+    var code = "GL-" + rec.ts.toString(36).toUpperCase().slice(-6);
+    successDetail.textContent = handle + " is registered for " + dateLabelFromISO(date) +
+      " at 8 PM. Confirmation " + code + " — show it at the counter. Doors check IDs, so bring yours.";
+    storageNote.hidden = persisted;
+    successBox.hidden = false;
+
+    form.reset();
+    populateDates();
+    renderRegistrations();
+    successBox.focus();
+  });
+
+  populateDates();
+  renderRegistrations();
+})();
+</script>
+</body>
+</html>

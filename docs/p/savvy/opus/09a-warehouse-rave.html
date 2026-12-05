@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SUBSTRATA: techno and drum & bass in a warehouse. Last Friday of every month, 11pm to 6am. Three rooms, £12 advance tickets, over 18s only.">
+<meta name="theme-color" content="#0b0b0c">
+<title>SUBSTRATA | Techno &amp; Drum &amp; Bass, Last Friday Monthly</title>
+<style>
+  :root {
+    --bg: #0b0b0c;
+    --panel: #161618;
+    --line: #34343a;
+    --text: #f2f2f2;
+    --muted: #b9b9c0;
+    --accent: #c6ff3d;
+    --accent-ink: #0b0b0c;
+    --error: #ff8a8a;
+    --ok: #9dff9d;
+    --radius: 6px;
+    --max: 64rem;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+  a { color: var(--accent); text-underline-offset: 0.18em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  .skip {
+    position: absolute; left: 1rem; top: -100px;
+    background: var(--accent); color: var(--accent-ink);
+    padding: 0.75rem 1rem; font-weight: 700; z-index: 10; border-radius: var(--radius);
+  }
+  .skip:focus { top: 1rem; }
+
+  .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+
+  header.site {
+    border-bottom: 1px solid var(--line);
+  }
+  header.site .wrap {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    min-height: 3.75rem; flex-wrap: wrap;
+  }
+  .logo { font-weight: 900; letter-spacing: 0.2em; font-size: 1.05rem; color: var(--text); text-decoration: none; padding: 0.5rem 0; }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.25rem; flex-wrap: wrap; }
+  nav a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.75rem;
+    color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem;
+  }
+  nav a:hover { color: var(--accent); }
+
+  .hero { padding: 3.5rem 0 3rem; border-bottom: 1px solid var(--line);
+    background:
+      repeating-linear-gradient(0deg, transparent 0 22px, rgba(255,255,255,0.025) 22px 23px),
+      var(--bg);
+  }
+  .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.85rem; margin: 0 0 0.75rem; }
+  h1 {
+    font-size: clamp(2.6rem, 13vw, 7rem); line-height: 0.95; margin: 0 0 1rem;
+    font-weight: 900; letter-spacing: 0.04em;
+  }
+  .tagline { font-size: clamp(1.15rem, 3.5vw, 1.5rem); margin: 0 0 1.75rem; max-width: 36rem; }
+
+  .next {
+    background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: var(--radius); padding: 1rem 1.25rem; margin: 0 0 1.75rem; max-width: 36rem;
+  }
+  .next p { margin: 0; }
+  .next .label { color: var(--muted); font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+  .next .date { font-size: 1.35rem; font-weight: 800; }
+  .next .sub { color: var(--muted); margin-top: 0.25rem; }
+  .live { color: var(--accent); }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: 0.75rem 1.4rem; border-radius: var(--radius);
+    font: inherit; font-weight: 800; text-decoration: none; cursor: pointer;
+    border: 2px solid var(--accent); background: var(--accent); color: var(--accent-ink);
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn.ghost { background: transparent; color: var(--accent); }
+  .btn[disabled] { opacity: 0.6; cursor: progress; }
+
+  section { padding: 3rem 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: clamp(1.6rem, 5vw, 2.25rem); line-height: 1.15; margin: 0 0 1.25rem; letter-spacing: 0.02em; }
+  h3 { font-size: 1.15rem; margin: 0 0 0.35rem; }
+
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin: 0; }
+  .facts div { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; }
+  .facts dt { color: var(--muted); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+  .facts dd { margin: 0.2rem 0 0; font-size: 1.15rem; font-weight: 700; }
+
+  .rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0; }
+  .rooms li { border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; background: var(--panel); }
+  .rooms .num { color: var(--accent); font-weight: 900; font-size: 0.9rem; letter-spacing: 0.1em; }
+  .rooms p { margin: 0; color: var(--muted); }
+
+  .notice {
+    border: 2px solid var(--accent); border-radius: var(--radius); padding: 1rem 1.25rem; margin: 1.5rem 0 0;
+  }
+  .notice strong { color: var(--accent); }
+
+  .split { display: grid; gap: 2rem; grid-template-columns: 1fr; }
+  @media (min-width: 48rem) { .split { grid-template-columns: 1fr 1fr; align-items: start; } }
+
+  form { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; }
+  .field { margin-bottom: 1.1rem; }
+  label { display: block; font-weight: 700; margin-bottom: 0.35rem; }
+  .hint { display: block; color: var(--muted); font-size: 0.92rem; margin: -0.15rem 0 0.4rem; }
+  input[type="email"] {
+    width: 100%; min-height: 48px; padding: 0.7rem 0.85rem;
+    font: inherit; font-size: 1rem; /* 16px+ stops iOS zoom on focus */
+    color: var(--text); background: var(--bg);
+    border: 2px solid #6b6b73; border-radius: var(--radius);
+  }
+  input[type="email"]:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(198,255,61,0.35); }
+  input[aria-invalid="true"] { border-color: var(--error); }
+  .check { display: flex; gap: 0.75rem; align-items: flex-start; }
+  .check input { width: 1.5rem; height: 1.5rem; margin: 0.15rem 0 0; flex: none; accent-color: var(--accent); }
+  .check label { font-weight: 600; margin: 0; }
+  .error { color: var(--error); font-weight: 600; font-size: 0.95rem; margin: 0.4rem 0 0; }
+  .error:empty { display: none; }
+  .status { margin: 1rem 0 0; font-weight: 700; }
+  .status:empty { display: none; }
+  .status.ok { color: var(--ok); }
+  .status.bad { color: var(--error); }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .small { color: var(--muted); font-size: 0.92rem; margin: 1rem 0 0; }
+
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary {
+    cursor: pointer; font-weight: 700; padding: 0.9rem 0; min-height: 44px; list-style-position: outside;
+  }
+  .faq details p { margin: 0 0 1rem; color: var(--muted); }
+
+  footer { padding: 2rem 0 3rem; color: var(--muted); font-size: 0.95rem; }
+  footer p { margin: 0.25rem 0; }
+
+  @media (max-width: 30rem) {
+    header.site .wrap { justify-content: center; }
+    nav ul { justify-content: center; }
+    .actions .btn { flex: 1 1 100%; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  @media (forced-colors: active) {
+    .btn { border: 2px solid ButtonText; }
+    .next, .notice { border: 2px solid CanvasText; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="SUBSTRATA home">SUBSTRATA</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#info">Info</a></li>
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#tickets">Tickets</a></li>
+        <li><a href="#lineup">Lineup</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="hero" id="top">
+    <div class="wrap">
+      <p class="eyebrow">Warehouse club night &middot; 18+</p>
+      <h1>SUBSTRATA</h1>
+      <p class="tagline">Techno and drum &amp; bass across three rooms. The last Friday of every month, 11pm until 6am.</p>
+
+      <div class="next" id="next" aria-live="polite">
+        <p class="label">Next night</p>
+        <p class="date" id="next-date">Last Friday of the month</p>
+        <p class="sub" id="next-sub">11pm to 6am &middot; lineup announced a week before</p>
+      </div>
+
+      <div class="actions">
+        <a class="btn" href="#tickets">Tickets &pound;12</a>
+        <a class="btn ghost" href="#lineup">Get the lineup by email</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="info" aria-labelledby="info-h">
+    <div class="wrap">
+      <h2 id="info-h">The essentials</h2>
+      <dl class="facts">
+        <div><dt>When</dt><dd>Last Friday of every month</dd></div>
+        <div><dt>Hours</dt><dd>11pm to 6am</dd></div>
+        <div><dt>Music</dt><dd>Techno &amp; drum &amp; bass</dd></div>
+        <div><dt>Where</dt><dd>A warehouse, three rooms</dd></div>
+        <div><dt>Capacity</dt><dd>800 people</dd></div>
+        <div><dt>Tickets</dt><dd>&pound;12 advance</dd></div>
+        <div><dt>Age</dt><dd>Over 18s only</dd></div>
+        <div><dt>Lineup</dt><dd>Announced a week before</dd></div>
+      </dl>
+      <p class="notice"><strong>Over 18s only.</strong> Bring valid photo ID. You won't get in without it, even with a ticket.</p>
+    </div>
+  </section>
+
+  <section id="rooms" aria-labelledby="rooms-h">
+    <div class="wrap">
+      <h2 id="rooms-h">Three rooms</h2>
+      <ul class="rooms">
+        <li><span class="num">ROOM 1</span><h3>Main room</h3><p>The big floor. Hours of heavy, driving sound until close.</p></li>
+        <li><span class="num">ROOM 2</span><h3>Second room</h3><p>A different pace when you want a change of scene.</p></li>
+        <li><span class="num">ROOM 3</span><h3>Third room</h3><p>Smaller and closer, for the ones who don't stop.</p></li>
+      </ul>
+      <p class="small">Which sound goes in which room is revealed with the lineup, a week before each night.</p>
+    </div>
+  </section>
+
+  <section id="tickets" aria-labelledby="tickets-h">
+    <div class="wrap">
+      <h2 id="tickets-h">Tickets</h2>
+      <p><strong>&pound;12 in advance.</strong> 800 capacity, so when they're gone, they're gone. Buy early so you're not stuck outside.</p>
+      <!-- TODO: replace href with the real ticket sales link -->
+      <p><a class="btn" href="#tickets" id="ticket-link">Buy advance tickets: &pound;12</a></p>
+      <p class="small">Over 18s only. Photo ID is checked on the door.</p>
+    </div>
+  </section>
+
+  <section id="lineup" aria-labelledby="lineup-h">
+    <div class="wrap split">
+      <div>
+        <h2 id="lineup-h">Get the lineup first</h2>
+        <p>We announce the lineup a week before every night. Leave your email and we'll send it to you as soon as it's out, once a month. Nothing else.</p>
+        <p id="lineup-when" class="small">The lineup comes out on the Friday a week before each night.</p>
+      </div>
+
+      <!-- TODO: set action="" to your mailing-list provider's endpoint. Without one, the form confirms on this page only. -->
+      <form id="signup" action="" method="post" novalidate aria-labelledby="form-h">
+        <h3 id="form-h">Lineup alerts</h3>
+        <div class="field">
+          <label for="email">Email address</label>
+          <span class="hint" id="email-hint">For example, name@example.com</span>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email"
+                 autocapitalize="off" spellcheck="false" maxlength="254" required
+                 aria-describedby="email-hint email-error">
+          <p class="error" id="email-error"></p>
+        </div>
+        <div class="field">
+          <div class="check">
+            <input type="checkbox" id="age" name="age" required aria-describedby="age-error">
+            <label for="age">I'm 18 or over</label>
+          </div>
+          <p class="error" id="age-error"></p>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="website">Leave this empty</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="btn" type="submit" id="submit">Sign up</button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <p class="small">One email a month with the lineup. Unsubscribe any time.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-h" class="faq">
+    <div class="wrap">
+      <h2 id="faq-h">FAQ</h2>
+      <details>
+        <summary>When is it on?</summary>
+        <p>The last Friday of every month, from 11pm on Friday until 6am on Saturday morning.</p>
+      </details>
+      <details>
+        <summary>How old do I have to be?</summary>
+        <p>18 or over. Bring valid photo ID. No ID, no entry.</p>
+      </details>
+      <details>
+        <summary>How much are tickets?</summary>
+        <p>&pound;12 in advance. Capacity is 800, so buy early.</p>
+      </details>
+      <details>
+        <summary>When is the lineup announced?</summary>
+        <p>A week before each night. Sign up above to get it by email.</p>
+      </details>
+      <details>
+        <summary>What music is it?</summary>
+        <p>Techno and drum &amp; bass, across three rooms.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>SUBSTRATA</strong> &middot; Last Friday monthly &middot; 11pm to 6am &middot; 18+</p>
+    <p>Techno &amp; drum &amp; bass in a warehouse.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Next date (calculated in UK time so visitors abroad see the right night) ----------
+  var HOUR = 3600000, DAY = 24 * HOUR;
+
+  function londonNowWall() {
+    var now = new Date();
+    try {
+      var parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/London", year: "numeric", month: "numeric", day: "numeric",
+        hour: "numeric", minute: "numeric", hourCycle: "h23"
+      }).formatToParts(now);
+      var p = {};
+      parts.forEach(function (x) { p[x.type] = parseInt(x.value, 10); });
+      if (isNaN(p.year) || isNaN(p.hour)) throw new Error("bad parts");
+      return Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute);
+    } catch (e) {
+      // Fall back to the visitor's own clock
+      return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours(), now.getMinutes());
+    }
+  }
+
+  // Start of the night (Friday 23:00) as a "wall clock" UTC timestamp
+  function eventStart(y, m) {
+    var last = new Date(Date.UTC(y, m + 1, 0));           // last day of month (handles year rollover)
+    var back = (last.getUTCDay() - 5 + 7) % 7;            // days back to Friday
+    return Date.UTC(last.getUTCFullYear(), last.getUTCMonth(), last.getUTCDate() - back, 23, 0);
+  }
+
+  function fmt(ts, opts) {
+    opts.timeZone = "UTC";
+    try { return new Date(ts).toLocaleDateString("en-GB", opts); }
+    catch (e) { return new Date(ts).toDateString(); }
+  }
+  var LONG = { weekday: "long", day: "numeric", month: "long", year: "numeric" };
+  var SHORT = { weekday: "long", day: "numeric", month: "long" };
+
+  function updateNext() {
+    var now = londonNowWall();
+    var d = new Date(now);
+    var y = d.getUTCFullYear(), m = d.getUTCMonth();
+    // Check last month (night can spill into the 1st), this month, next month
+    var candidates = [eventStart(y, m - 1), eventStart(y, m), eventStart(y, m + 1)];
+    var start = null;
+    for (var i = 0; i < candidates.length; i++) {
+      if (now < candidates[i] + 7 * HOUR) { start = candidates[i]; break; }
+    }
+    if (start === null) return;
+
+    var dateEl = document.getElementById("next-date");
+    var subEl = document.getElementById("next-sub");
+    var lineupEl = document.getElementById("lineup-when");
+    var lineupDay = start - 7 * DAY;
+
+    if (now >= start) {
+      dateEl.innerHTML = '<span class="live">On now</span>';
+      subEl.textContent = "Tonight runs until 6am on Saturday " + fmt(start + DAY, { day: "numeric", month: "long" }) + ".";
+    } else {
+      var daysAway = Math.round((Date.UTC(new Date(start).getUTCFullYear(), new Date(start).getUTCMonth(), new Date(start).getUTCDate()) -
+                                 Date.UTC(y, m, d.getUTCDate())) / DAY);
+      var when = daysAway === 0 ? "Tonight: " : daysAway === 1 ? "Tomorrow: " : "";
+      dateEl.textContent = when + fmt(start, LONG);
+      subEl.textContent = "11pm to 6am · " + (now >= lineupDay
+        ? "lineup out now, sign up to get it by email"
+        : "lineup announced " + fmt(lineupDay, SHORT));
+    }
+
+    lineupEl.textContent = now >= lineupDay
+      ? "The lineup for this month's night is out. Sign up and we'll email it to you."
+      : "The lineup for " + fmt(start, SHORT) + " comes out on " + fmt(lineupDay, SHORT) + ".";
+  }
+
+  updateNext();
+  // Keep it right if the page is left open across midnight or the night starting
+  setInterval(updateNext, 60000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) updateNext(); });
+
+  // ---------- Signup form ----------
+  var form = document.getElementById("signup");
+  var email = document.getElementById("email");
+  var age = document.getElementById("age");
+  var hp = document.getElementById("website");
+  var emailErr = document.getElementById("email-error");
+  var ageErr = document.getElementById("age-error");
+  var status = document.getElementById("status");
+  var submit = document.getElementById("submit");
+  var busy = false;
+  var EMAIL_RE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/;
+
+  function setErr(input, el, msg) {
+    el.textContent = msg;
+    if (msg) input.setAttribute("aria-invalid", "true");
+    else input.removeAttribute("aria-invalid");
+  }
+
+  function checkEmail() {
+    var v = email.value.trim();
+    if (!v) return "Enter your email address.";
+    if (v.length > 254) return "That email address is too long.";
+    if (v.indexOf("@") === -1) return "Your email address needs an @, like name@example.com.";
+    if (/\s/.test(v)) return "Remove any spaces from your email address.";
+    if (/\.\./.test(v) || !EMAIL_RE.test(v)) return "Enter a full email address, like name@example.com.";
+    return "";
+  }
+
+  function stored() {
+    try { return JSON.parse(localStorage.getItem("substrata-signups") || "[]"); } catch (e) { return []; }
+  }
+  function store(list) {
+    try { localStorage.setItem("substrata-signups", JSON.stringify(list)); } catch (e) { /* private mode: ignore */ }
+  }
+
+  // Clear an error once the person fixes it (don't nag while they type)
+  email.addEventListener("input", function () {
+    if (email.getAttribute("aria-invalid") === "true" && !checkEmail()) setErr(email, emailErr, "");
+    if (status.classList.contains("ok")) { status.textContent = ""; status.className = "status"; }
+  });
+  email.addEventListener("blur", function () {
+    if (email.value.trim()) setErr(email, emailErr, checkEmail());
+  });
+  age.addEventListener("change", function () { if (age.checked) setErr(age, ageErr, ""); });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (busy) return;
+    status.textContent = ""; status.className = "status";
+
+    var eMsg = checkEmail();
+    var aMsg = age.checked ? "" : "You must be 18 or over to sign up.";
+    setErr(email, emailErr, eMsg);
+    setErr(age, ageErr, aMsg);
+    if (eMsg) { email.focus(); return; }
+    if (aMsg) { age.focus(); return; }
+
+    // Bots fill hidden fields: pretend success, store nothing
+    var value = email.value.trim().toLowerCase();
+    if (hp.value) { done(value, false); return; }
+
+    var list = stored();
+    if (list.indexOf(value) !== -1) {
+      status.className = "status ok";
+      status.textContent = "You're already on the list with " + value + ". We'll email the lineup when it's out.";
+      return;
+    }
+
+    busy = true;
+    submit.disabled = true;
+    submit.textContent = "Signing up…";
+
+    var action = form.getAttribute("action");
+    if (action && window.fetch) {
+      fetch(action, { method: "POST", body: new FormData(form) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); list.push(value); store(list); done(value, true); })
+        .catch(function () {
+          status.className = "status bad";
+          status.textContent = "Something went wrong and you're not signed up yet. Check your connection and try again.";
+        })
+        .then(reset);
+    } else {
+      list.push(value); store(list);
+      done(value, true);
+      reset();
+    }
+  });
+
+  function reset() {
+    busy = false;
+    submit.disabled = false;
+    submit.textContent = "Sign up";
+  }
+
+  function done(value) {
+    status.className = "status ok";
+    status.textContent = "You're on the list. We'll email the lineup to " + value + " a week before the night.";
+    form.reset();
+    setErr(email, emailErr, "");
+    setErr(age, ageErr, "");
+  }
+})();
+</script>
+</body>
+</html>

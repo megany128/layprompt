@@ -1,9 +1,9 @@
 {
  "model_names": {
-  "haiku": "Claude Haiku",
-  "sonnet": "Claude Sonnet",
-  "opus": "Claude Opus",
-  "fable": "Claude Fable",
+  "haiku": "Claude Haiku 5.5",
+  "sonnet": "Claude Sonnet 5.5",
+  "opus": "Claude Opus 5.5",
+  "fable": "Claude Fable 5.2",
   "deepseek-v4.1-flash": "DeepSeek V4.1 Flash",
   "glm-5.4": "GLM 5.4",
   "muse-spark-open": "Muse Spark Open",
@@ -14,34 +14,34 @@
  "headline": "A benchmark of what AI builds when an ordinary person asks for a website in plain words. Every page is scored in code, with no model acting as judge.",
  "running": [
   {
-   "text": "Re-scoring every page with the corrected grader",
-   "state": "run"
-  },
-  {
-   "text": "Savvy-ask pages: Opus and Fable finishing, 6 open models done",
-   "state": "run"
-  },
-  {
-   "text": "Red team and page audit: finished",
+   "text": "Plain and savvy arms: all ten models scored",
    "state": "done"
   },
   {
-   "text": "Grader freeze 4:15 PM, final numbers 4:50 PM",
+   "text": "Designer arm: pages built, scoring in progress",
+   "state": "run"
+  },
+  {
+   "text": "Grader freeze about 4:35 PM, everything ready by 5:20 PM",
    "state": "wait"
   },
   {
-   "text": "Vercel key: waiting",
+   "text": "Blind picks from Megan: waiting",
    "state": "wait"
+  },
+  {
+   "text": "Modal spend: $101 of $250",
+   "state": "done"
   }
  ],
  "standing": [
-  "Public repository: <a href=\"https://github.com/megany128/plain-ask\">github.com/megany128/plain-ask</a>. It holds the tasks, grader, self-test, red-team pages, agent, run scripts and this log as PROGRESS.md.",
-  "The hosted pipeline works end to end on Valkyrie with Modal sandboxes.",
-  "24 businesses, three versions of each request: plain (the benchmark), savvy (plain plus one sentence asking for accessibility and edge cases) and designer (a designer-written brief).",
-  "The grader has 37 scored checks in six categories and six more that are reported only. The reference page scores 1.00, and each deliberately broken copy fails exactly the check it should.",
-  "The grader has been attacked by a red team (62 pages) and audited against 39 real pages by hand."
+  "Public repository: <a href=\"https://github.com/megany128/plain-ask\">github.com/megany128/plain-ask</a>. It holds the tasks, grader, self-test, red-team pages, agent, run scripts, results, the results explorer and this log as PROGRESS.md.",
+  "Ten models have 24 pages each on the plain ask and on the savvy ask. Plain scores run from 0.77 to 0.94. The savvy sentence raises every model, by 0.01 to 0.13.",
+  "The grader has 38 scored checks in six categories and six more that are reported only. The reference page scores 1.00, and each deliberately broken copy fails exactly the check it should.",
+  "The grader has been attacked by a red team (62 pages) and audited against 39 real pages by hand. Every false alarm found by reading real failures is listed in the work log with its fix.",
+  "The results explorer (docs/index.html in the repository) opens every score to the page and the reasons behind it."
  ],
- "score_note": "Local Claude runs use the Claude Code command line, so they are a development check and not the final hosted numbers.",
+ "score_note": "Claude models ran through the Claude Code command line on this Mac (no API key for Valkyrie); the open models ran one-shot on Valkyrie with Modal. All pages are scored by the same grader.",
  "changes": [
   {
    "title": "A third arm, the savvy ask, makes the benchmark's claim measurable",
@@ -62,27 +62,58 @@
  ],
  "asks": [
   {
-   "title": "About 10 minutes of blind picks, at about 3:45 PM",
-   "body": "A page of side-by-side pairs. You pick the better-built page in each pair without seeing scores, and I report how often the code score agrees with you."
+   "title": "Blind picks, about 10 minutes, any time before 5:00 PM",
+   "body": "Run <code>open validation/site/index.html</code> in the plain-ask folder, pick the better-built page in each of 16 pairs, and paste the <code>PLAIN-ASK-PICKS</code> line back to me. I report how often the code score agrees with you."
   },
   {
-   "title": "Record the video after 4:50 PM",
-   "body": "The grader freezes at 4:15, the final hosted run follows, and exact final numbers plus a script will be ready by about 4:50."
+   "title": "Record the video from about 5:20 PM",
+   "body": "The grader freezes at about 4:35. Exact final numbers, the explorer and a script will be ready by 5:20."
   },
   {
-   "title": "Vercel AI Gateway key, if it arrives",
-   "body": "Save it yourself with <code>valk secret set vercel-key</code> and tell me. That adds GPT and Gemini."
+   "title": "GitHub Pages for the explorer (optional)",
+   "body": "If you want the explorer at a public link, say so and I will tell you the one setting to switch on. It also works by opening docs/index.html."
   }
  ],
  "findings": [
-  "Round 1 spreads nine models from 0.51 to 0.95 on craft, and the order does not follow model size or price: Claude Opus scores below Haiku, and Kimi K3, the most expensive open model, sits mid-table.",
-  "Craft belongs to the model, not the brief. A designer-written brief leaves craft almost unchanged for all three models tested (within 0.04).",
-  "The plain request mutes the design. Colour spread across the 24 businesses is roughly half as wide under plain requests as under designer briefs, for every model tested.",
-  "Sticky headers are a common trap: on Muse Spark Open, 64% of pages with navigation land the section heading underneath the header.",
-  "Inkling asks for web fonts on 29% of pages although the task says no network requests.",
-  "GLM 5.4 spends 27,000 to 40,000 tokens thinking before it writes a page, and still ships text under 12px and pages that scroll sideways on a phone."
+  "Nobody gets a clean page by default. Of 240 pages built from plain requests, one passes every check. An ordinary person gets between 2.2 defects per page (Claude Opus 5.5) and 7.4 (GLM 5.4, Qwen 3.8 Max).",
+  "One sentence closes part of the gap for every model. Adding \"make sure it's accessible and works well on phones, and test all the edge cases\" raises all ten scores; for nine the 95% interval excludes zero. The gap is about 0.02 for the strongest models and 0.09 to 0.13 for the four weakest.",
+  "Asking never closes all of it. With the savvy sentence, 8 of 240 pages are clean and models still ship 1.2 to 4.9 defects per page.",
+  "What asking fixes: text contrast (52% of pages pass on the plain ask, 84% on the savvy ask), respect for reduced motion (70% to 94%), a main landmark (80% to 100%), layouts that survive one long word (64% to 82%).",
+  "What asking does not fix: feedback when you press a button (28% of pages, then 24%), hover feedback (82%, then 81%), navigation links that land under a sticky header (87% both times). Models hear \"accessible\" and get more defensive, but not more responsive.",
+  "Models with the same total differ in kind. Claude Sonnet 5.5 has the most legible pages (0.99) and the weakest function score of the Claude models (0.75: 29% of its pages have hover feedback). DeepSeek V4.1 Flash has the best function score of all ten (0.93) and the worst integrity score (0.85).",
+  "Qwen 3.8 Max sets form fields under 16px on every plain page that has a form, so an iPhone zooms the page on every tap into a field. With JavaScript off, only 21% of its pages still show their content."
  ],
  "log": [
+  {
+   "time": "4:00 PM",
+   "title": "Modal spend check",
+   "body": "$101 of $250 used. The savvy and designer runs cost about $6 each, more than the $2 to $3 estimated. One parity run (about $6) remains.",
+   "decision": "No further model runs beyond the parity check."
+  },
+  {
+   "time": "4:00 PM",
+   "title": "Plain against savvy, all ten models: the direction holds",
+   "body": "Plain scores: Opus 0.94, Sonnet 0.94, Haiku 0.92, Fable 0.92, DeepSeek 0.89, Inkling 0.86, Kimi 0.80, Muse 0.79, GLM 0.77, Qwen 0.77. The savvy sentence raises all ten (gaps +0.01 to +0.13, nine intervals exclude zero). Weaknesses to state: the four Claude models are within 0.02 on the plain ask; they ran through a different harness; the savvy ask is one wording; part of the larger gap on weaker models is headroom.",
+   "decision": "Keep the three-arm design. Headline with defects per page and the paired gap."
+  },
+  {
+   "time": "3:50 PM",
+   "title": "Length gate was zeroing real pages",
+   "body": "The rule that a page under 120 words is not a website scored four real pages 0 (rave and tea-house pages of 100 to 106 words from Sonnet and DeepSeek). The gate is now 40 words. DeepSeek's plain score moved from 0.85 to 0.89 and Sonnet's savvy score from 0.91 to 0.95.",
+   "decision": "A gate exists to catch empty answers, not short pages. 40 words."
+  },
+  {
+   "time": "3:00 PM",
+   "title": "First read of plain against savvy (partial data)",
+   "body": "On the four Claude models the savvy sentence changes behaviour in a consistent way. Pages get more defensive: long words stop breaking layouts (Sonnet 65% to 100% of pages), phone navigation is reachable more often, tap targets and input types improve. At the same time the models drop interaction feedback: pages with a pressed-button style fall from 9 to 0 for Haiku and 5 to 1 for Opus, and Sonnet's pages with hover styles fall from 9 to 3. The two effects roughly cancel, so the overall gap is small (about +0.02).",
+   "decision": "Wait for all ten models before calling it."
+  },
+  {
+   "time": "3:05 PM",
+   "title": "Savvy pages were being punished for being careful: two more false alarms",
+   "body": "Comparing plain against savvy check by check showed Opus losing contrast points under the savvy ask. The cause was the grader, not Opus: savvy pages add a hidden \"skip to content\" link for keyboard users, and the grader was judging that hidden link as unreadable text. Separately, a fixed \"See deal\" bar was covering readable text in the full-page picture the contrast check uses. Both fixed: text parked off the page or cut away by its box is not judged, and every contrast failure now gets a second look with the text scrolled to the middle of the screen. A real catch survived the second look: Opus set a cream link on a cream form.",
+   "decision": "The re-score was restarted with these fixes. This version is the freeze candidate."
+  },
   {
    "time": "2:55 PM",
    "title": "Seven false alarms fixed by reading real failures",
@@ -104,7 +135,7 @@
   {
    "time": "2:10 PM",
    "title": "Grader rebuilt: third generation",
-   "body": "Changes that came out of the red team: contrast is now measured from pixels (hide the text, photograph the page, sample the colour behind every run of text) and judges 100% of visible text; the phone pass is real phone emulation with touch; tap targets follow WCAG 2.5.8 exactly, including its spacing exception; contrast and tiny text give half credit when at most 5% of characters fail; a page with under 120 words scores 0; style-only rules (heading order, <code>transition: all</code>, layout keyframes, hover gating, 44px targets, autocomplete) are reported but not scored. 37 scored checks in six categories.",
+   "body": "Changes that came out of the red team: contrast is now measured from pixels (hide the text, photograph the page, sample the colour behind every run of text) and judges 100% of visible text; the phone pass is real phone emulation with touch; tap targets follow WCAG 2.5.8 exactly, including its spacing exception; contrast and tiny text give half credit when at most 5% of characters fail; a page with under 40 words scores 0; style-only rules (heading order, <code>transition: all</code>, layout keyframes, hover gating, 44px targets, autocomplete) are reported but not scored. 37 scored checks in six categories.",
    "decision": "A check is scored only if a visitor could notice the failure and the published sources agree on it."
   },
   {
@@ -175,9 +206,9 @@
   }
  ],
  "queue": [
-  "Read the plain-versus-savvy result critically and decide whether the new arm holds up.",
-  "Blind-pick page for Megan.",
-  "Freeze the grader, final hosted run on all three arms.",
-  "Results section, write-up and video script."
+  "Score the designer arm.",
+  "Freeze the grader: self-test, red-team re-run, rebuild and re-push the tasks, parity check on Valkyrie.",
+  "Guided example in the explorer for the video.",
+  "Final tables, write-up and video script by 5:20 PM."
  ]
 }

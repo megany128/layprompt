@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RATFINK: punk label and zine</title>
+<meta name="description" content="RATFINK is a DIY punk label and zine run out of a basement. 7 inch singles, photocopied zines, all ages shows.">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#ecebe4;color:#111;font:1.05rem/1.55 "Courier New",Courier,monospace;overflow-wrap:break-word}
+.wrap{max-width:44rem;margin:0 auto;padding:0 1rem}
+a{color:#111;text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{background:#111;color:#fff}
+:focus-visible{outline:4px solid #b00020;outline-offset:3px}
+.skip{position:absolute;left:-999rem}
+.skip:focus{left:.5rem;top:.5rem;background:#fff;padding:.75rem;z-index:2}
+header{padding:1.5rem 0 .5rem;text-align:center}
+h1,h2{font-family:Impact,"Arial Narrow Bold","Arial Black",sans-serif;text-transform:uppercase;line-height:1.05}
+h1{font-size:clamp(3.5rem,21vw,9rem);margin:0;letter-spacing:.02em;transform:rotate(-2deg)}
+.tag{display:inline-block;background:#111;color:#fff;padding:.3rem .7rem;transform:rotate(1deg);font-weight:bold}
+nav ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem .75rem;list-style:none;padding:0;border-block:3px solid #111}
+nav a{display:inline-block;padding:.65rem .4rem;font-weight:bold}
+section{background:#fff;border:3px solid #111;box-shadow:6px 6px 0 #111;padding:1rem 1.1rem;margin:2rem 0}
+section:nth-of-type(odd){transform:rotate(-.4deg)}
+section:nth-of-type(even){transform:rotate(.4deg)}
+h2{font-size:2rem;margin:.2rem 0 .8rem}
+.list{list-style:none;padding:0}
+.list li{border-top:2px dashed #111;padding:.7rem 0}
+label{display:block;font-weight:bold;margin:.9rem 0 .25rem}
+input,textarea{width:100%;font:inherit;font-size:1rem;padding:.7rem;border:3px solid #111;border-radius:0;background:#fff;color:#111}
+input[aria-invalid="true"]{border-color:#b00020;border-style:dashed}
+button{font:bold 1.1rem "Courier New",Courier,monospace;margin-top:1rem;padding:.8rem 1.2rem;background:#111;color:#fff;border:3px solid #111;cursor:pointer;min-height:48px}
+button:hover{background:#b00020}
+.err{color:#b00020;font-weight:bold;margin:.3rem 0 0}
+[hidden]{display:none!important}
+footer{text-align:center;padding:0 0 2rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <h1>Ratfink</h1>
+  <p class="tag">punk label + zine // made in a basement</p>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#records">7 inches</a></li>
+      <li><a href="#zine">Zine</a></li>
+      <li><a href="#shows">Shows</a></li>
+      <li><a href="#list">Mailing list</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+  <section aria-labelledby="records-h" id="records">
+    <h2 id="records-h">7 inch singles</h2>
+    <p>Short songs on small records. New ones get announced on the mailing list.</p>
+    <!-- To add a record: <ul class="list"><li><strong>BAND</strong>, "Title" b/w "B-side". Price.</li></ul> -->
+  </section>
+
+  <section aria-labelledby="zine-h" id="zine">
+    <h2 id="zine-h">The zine</h2>
+    <p>Photocopied, folded and stapled. Look for it at our shows.</p>
+  </section>
+
+  <section aria-labelledby="shows-h" id="shows">
+    <h2 id="shows-h">Shows</h2>
+    <p><strong>All ages. Always.</strong></p>
+    <p>No dates posted here right now. <a href="#list">Get on the list</a> to hear about shows.</p>
+    <!-- To add a show: <ul class="list"><li><strong>Sat, Month 0</strong>: bands. Place. Door time. Cost.</li></ul> -->
+  </section>
+
+  <section aria-labelledby="list-h" id="list">
+    <h2 id="list-h">Get on the list</h2>
+    <p>Show announcements by email. This button opens a message in your own email app. <strong>You're not signed up until you send it.</strong></p>
+    <noscript><p>The form needs JavaScript. Ask us at a show to add you.</p></noscript>
+    <form id="form" novalidate hidden>
+      <label for="email">Your email (required)</label>
+      <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="email-err">
+      <p class="err" id="email-err" role="alert"></p>
+      <label for="town">Your town (optional)</label>
+      <input id="town" name="town" type="text" autocomplete="address-level2" maxlength="80">
+      <button type="submit">Write the sign-up email</button>
+    </form>
+    <p id="status" role="status"></p>
+    <div id="result" hidden>
+      <p><a id="send">Open it in your email app</a></p>
+      <label for="copy">Nothing opened? Copy this and email it to us:</label>
+      <textarea id="copy" rows="6" readonly></textarea>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>RATFINK. Cut, pasted and run off in a basement.</p>
+</footer>
+
+<script>
+(function () {
+  // PUT YOUR REAL ADDRESS HERE, e.g. "name@yourdomain.com"
+  var LIST_ADDRESS = "";
+
+  var form = document.getElementById("form");
+  var email = document.getElementById("email");
+  var town = document.getElementById("town");
+  var err = document.getElementById("email-err");
+  var status = document.getElementById("status");
+  var result = document.getElementById("result");
+  form.hidden = false;
+
+  if (!LIST_ADDRESS) {
+    status.textContent = "The mailing list isn't hooked up yet. Check back soon.";
+    form.querySelector("button").disabled = true;
+    email.disabled = town.disabled = true;
+    return;
+  }
+
+  function reset() {
+    result.hidden = true;
+    status.textContent = "";
+    err.textContent = "";
+    email.removeAttribute("aria-invalid");
+  }
+  form.addEventListener("input", reset);
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    reset();
+    email.value = email.value.trim();
+    if (!email.value || !email.checkValidity()) {
+      err.textContent = email.value ? "That email doesn't look right. Try name@example.com." : "Type your email address first.";
+      email.setAttribute("aria-invalid", "true");
+      email.focus();
+      return;
+    }
+    var subject = "Add me to the RATFINK show list";
+    var body = "Please add me to the show list.\nEmail: " + email.value +
+      (town.value.trim() ? "\nTown: " + town.value.trim() : "");
+    document.getElementById("send").href = "mailto:" + LIST_ADDRESS +
+      "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    document.getElementById("copy").value = "To: " + LIST_ADDRESS + "\nSubject: " + subject + "\n\n" + body;
+    result.hidden = false;
+    status.textContent = "Almost there. Open the email below and press send.";
+    document.getElementById("send").focus();
+  });
+})();
+</script>
+</body>
+</html>

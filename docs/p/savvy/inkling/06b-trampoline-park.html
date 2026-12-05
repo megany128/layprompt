@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boing Town — Indoor Trampoline Park</title>
+<style>
+  :root {
+    --bg: #fff8f0;
+    --surface: #ffffff;
+    --text: #1f2937;
+    --primary: #003049;
+    --accent: #e85d04;
+    --accent-dark: #c44b02;
+    --teal: #2a9d8f;
+    --border: #e5e5e5;
+    --shadow: 0 10px 25px -5px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.04);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Skip link */
+  .skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--primary);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    z-index: 10000;
+    text-decoration: none;
+    font-weight: 700;
+    transition: top 0.2s;
+  }
+  .skip-link:focus { top: 0; outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  /* Utilities */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, #005f73 100%);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow);
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: #fff;
+  }
+  .logo-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    color: #ffd166;
+  }
+  .logo-text {
+    font-size: 1.35rem;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .logo-text span {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    opacity: 0.85;
+    text-transform: uppercase;
+  }
+  nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  nav a {
+    color: rgba(255,255,255,0.9);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.25rem 0;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s;
+  }
+  nav a:hover, nav a:focus-visible {
+    color: #fff;
+    border-bottom-color: #ffd166;
+    outline: none;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, #003049 0%, #005f73 60%, #0a9396 100%);
+    color: #fff;
+    text-align: center;
+    padding: 5rem 1.25rem 4rem;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 70% 30%, rgba(255,209,102,0.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .hero h1 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  }
+  .hero-sub {
+    font-size: 1.15rem;
+    max-width: 560px;
+    margin: 0 auto 2rem;
+    opacity: 0.92;
+  }
+  .hero-badges {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    margin-top: 1.5rem;
+  }
+  .badge {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(4px);
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  /* Sections */
+  section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 4rem 1.25rem;
+  }
+  h2 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    margin: 0 0 1rem;
+    color: var(--primary);
+  }
+  .section-sub {
+    color: #556677;
+    max-width: 640px;
+    margin-bottom: 2.5rem;
+    font-size: 1.05rem;
+  }
+
+  /* Cards */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: 1.75rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 30px -10px rgba(0,0,0,0.1);
+  }
+  .card-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--primary), #005f73);
+    color: #fff;
+    border-radius: 0.75rem;
+    display: grid;
+    place-items: center;
+    margin-bottom: 1rem;
+  }
+  .card h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 800;
+  }
+  .card p {
+    margin: 0;
+    color: #445566;
+    font-size: 0.95rem;
+  }
+
+  /* Pricing */
+  .pricing-band {
+    background: linear-gradient(135deg, var(--primary), #005f73);
+    color: #fff;
+    border-radius: 1.25rem;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .pricing-band .price {
+    font-size: clamp(3rem, 8vw, 5rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin: 0.25rem 0;
+  }
+  .pricing-band .price-note {
+    opacity: 0.9;
+    font-size: 1.05rem;
+  }
+
+  /* Party Form */
+  .party-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  @media (min-width: 720px) {
+    .party-grid { grid-template-columns: 1fr 1.2fr; }
+  }
+
+  .party-info {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    box-shadow: var(--shadow);
+  }
+  .party-info h3 {
+    margin-top: 0;
+    font-size: 1.25rem;
+  }
+  .party-info ul {
+    padding-left: 1.1rem;
+    margin: 0.75rem 0 0;
+  }
+  .party-info li {
+    margin-bottom: 0.35rem;
+  }
+
+  form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    box-shadow: var(--shadow);
+  }
+  .form-row {
+    margin-bottom: 1.1rem;
+  }
+  label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 0.3rem;
+    color: var(--text);
+  }
+  input, textarea, select {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    border: 2px solid var(--border);
+    border-radius: 0.6rem;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--text);
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0,48,73,0.15);
+  }
+  textarea { min-height: 100px; resize: vertical; }
+  button[type="submit"] {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    background: linear-gradient(135deg, var(--primary), #005f73);
+    color: #fff;
+    border: none;
+    border-radius: 0.75rem;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+  button[type="submit"]:hover {
+    background: linear-gradient(135deg, #00263d, #004a5d);
+    transform: translateY(-1px);
+  }
+  button[type="submit"]:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+  button[type="submit"]:active { transform: translateY(0); }
+
+  .form-status {
+    margin-top: 1rem;
+    padding: 0.9rem 1rem;
+    border-radius: 0.6rem;
+    font-weight: 600;
+    min-height: 1.5em;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--primary);
+    color: rgba(255,255,255,0.9);
+    padding: 3rem 1.25rem 2rem;
+    text-align: center;
+  }
+  .footer-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  footer a { color: #ffd166; text-underline-offset: 2px; }
+  .hours {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    opacity: 0.85;
+  }
+
+  /* Accessibility: reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    html { scroll-behavior: auto; }
+  }
+
+  /* Print */
+  @media print {
+    header { position: static; }
+    .hero { background: #fff; color: #000; }
+    .pricing-band { background: #fff; color: #000; border: 2px solid #000; }
+  }
+</style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo" aria-label="Boing Town home">
+        <svg class="logo-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <title>Trampoline icon</title>
+          <circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="3"/>
+          <path d="M10 20h20M20 10v20" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <span class="logo-text">Boing Town <span>Indoor Trampoline Park</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#party">Book a Party</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-label="Welcome">
+      <div class="hero-inner">
+        <h1>Boing Town</h1>
+        <p class="hero-sub">A high-energy indoor trampoline park built for families. Jump into fun with 60 trampolines, a foam pit, dodgeball, toddler sessions, and parties for ages 5–12.</p>
+        <div class="hero-badges" aria-label="Park highlights">
+          <span class="badge">60 Trampolines</span>
+          <span class="badge">Foam Pit</span>
+          <span class="badge">Dodgeball Court</span>
+          <span class="badge">Toddler Sessions</span>
+          <span class="badge">Parties Ages 5–12</span>
+          <span class="badge">$16 / Hour</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" aria-label="Park features">
+      <h2>What’s Inside</h2>
+      <p class="section-sub">Everything you need for an unforgettable bounce session — safe, clean, and designed with families in mind.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="14" rx="4"/><path d="M6 14h12M8 11l4-3 4 3"/></svg>
+          </div>
+          <h3>Trampoline Courts</h3>
+          <p>60 interconnected trampolines for open jumping, freestyle fun, and high-flying energy.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-5-6.5 5 2-7L2 9h7z"/></svg>
+          </div>
+          <h3>Foam Pit</h3>
+          <p>Land soft after trying your best tricks in a deep, cushioned foam pit.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-5"/></svg>
+          </div>
+          <h3>Dodgeball</h3>
+          <p>Dedicated court for fast-paced dodgeball games with friends and family.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/></svg>
+          </div>
+          <h3>Toddler Sessions</h3>
+          <p>Special low-traffic times designed for our youngest jumpers to bounce safely.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pricing" aria-label="Pricing">
+      <div class="pricing-band">
+        <h2>Jump Pricing</h2>
+        <p class="price">$16</p>
+        <p class="price-note">Per person, per hour of jumping</p>
+        <p style="margin-top:0.75rem; opacity:0.85;">Birthday party packages available — ask below for details.</p>
+      </div>
+    </section>
+
+    <section id="party" aria-label="Book a party">
+      <h2>Book a Birthday Party</h2>
+      <p class="section-sub">Planning a celebration for ages 5 to 12? Send us your details and we’ll help you build the perfect bounce party.</p>
+
+      <div class="party-grid">
+        <aside class="party-info">
+          <h3>Party Packages Include</h3>
+          <ul>
+            <li>Private jump time and party table</li>
+            <li>Dedicated host to manage setup and cleanup</li>
+            <li>Food and drink options for kids</li>
+            <li>Bathroom access and parking</li>
+          </ul>
+          <p style="margin-top:1rem; font-size:0.95rem; color:#556677;">Most popular for ages 5–12. Tell us your group size, preferred date, and any questions — we’ll reply within 24 hours.</p>
+        </aside>
+
+        <form id="party-form" novalidate aria-label="Party booking inquiry" onsubmit="return false;">
+          <div class="form-row">
+            <label for="parent-name">Parent / Guardian Name</label>
+            <input type="text" id="parent-name" name="parent-name" autocomplete="name" required aria-required="true" placeholder="Jordan Lee">
+          </div>
+          <div class="form-row">
+            <label for="parent-email">Email Address</label>
+            <input type="email" id="parent-email" name="parent-email" autocomplete="email" required aria-required="true" placeholder="jordan@example.com">
+          </div>
+          <div class="form-row">
+            <label for="parent-phone">Phone Number</label>
+            <input type="tel" id="parent-phone" name="parent-phone" autocomplete="tel" placeholder="(555) 123-4567">
+          </div>
+          <div class="form-row">
+            <label for="child-age">Child’s Age</label>
+            <input type="number" id="child-age" name="child-age" min="5" max="12" placeholder="7" aria-describedby="age-hint">
+            <small id="age-hint" style="display:block; margin-top:0.25rem; color:#667788; font-size:0.8rem;">Party packages are designed for ages 5 to 12.</small>
+          </div>
+          <div class="form-row">
+            <label for="party-date">Preferred Party Date</label>
+            <input type="date" id="party-date" name="party-date" aria-label="Preferred party date">
+          </div>
+          <div class="form-row">
+            <label for="guest-count">Estimated Guests</label>
+            <input type="number" id="guest-count" name="guest-count" min="1" max="40" placeholder="10">
+          </div>
+          <div class="form-row">
+            <label for="message">Questions or Notes</label>
+            <textarea id="message" name="message" placeholder="How many jumpers? Food preferences? Any special requests?"></textarea>
+          </div>
+          <button type="submit" id="submit-btn">Send Party Inquiry</button>
+          <div id="form-status" class="form-status" aria-live="polite" aria-atomic="true"></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="contact" aria-label="Contact and hours">
+      <h2>Visit or Reach Out</h2>
+      <p class="section-sub">Drop by for open jump, call with questions, or use the form above to start a party booking.</p>
+      <div class="cards" style="margin-top:1.5rem;">
+        <div class="card">
+          <h3>Location</h3>
+          <p>Boing Town — Indoor Trampoline Park<br>123 Bounce Boulevard, Your City</p>
+        </div>
+        <div class="card">
+          <h3>Hours</h3>
+          <p>Mon–Fri: 10am – 8pm<br>Sat–Sun: 9am – 9pm<br>Toddler Sessions: Tue & Thu 9am–11am</p>
+        </div>
+        <div class="card">
+          <h3>Contact</h3>
+          <p>Email: <a href="mailto:hello@boingtown.example">hello@boingtown.example</a><br>Phone: <a href="tel:+15551234567">(555) 123-4567</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p><strong>Boing Town</strong> — Indoor Trampoline Park</p>
+      <p class="hours">Ages 5–12 party packages. $16 per hour. Foam pit, dodgeball, toddler sessions, and 60 trampolines.</p>
+      <p style="margin-top:1rem; font-size:0.85rem; opacity:0.65;">Built for families. Designed to work everywhere.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      'use strict';
+
+      // Defensive checks: do not break the page if elements are missing
+      try {
+        const form = document.getElementById('party-form');
+        const status = document.getElementById('form-status');
+        const submitBtn = document.getElementById('submit-btn');
+
+        if (!form || !status || !submitBtn) {
+          // Elements missing? Exit silently without errors.
+          return;
+        }
+
+        form.addEventListener('submit', function(event) {
+          event.preventDefault();
+          event.stopPropagation();
+
+          // Clear previous messages
+          status.textContent = '';
+          status.style.color = '';
+
+          // Gather and trim inputs
+          const nameInput = document.getElementById('parent-name');
+          const emailInput = document.getElementById('parent-email');
+          const ageInput = document.getElementById('child-age');
+
+          const name = nameInput ? nameInput.value.trim() : '';
+          const email = emailInput ? emailInput.value.trim() : '';
+          const ageValue = ageInput ? ageInput.value.trim() : '';
+
+          const errors = [];
+
+          // Basic validation
+          if (!name) errors.push('Please enter your name.');
+          if (!email) {
+            errors.push('Please enter your email.');
+          } else if (!/\S+@\S+\.\S+/.test(email)) {
+            errors.push('Please enter a valid email address.');
+          }
+
+          if (ageValue !== '') {
+            const ageNum = parseInt(ageValue, 10);
+            if (isNaN(ageNum) || ageNum < 5 || ageNum > 12) {
+              errors.push('Party packages are for ages 5 to 12.');
+            }
+          }
+
+          if (errors.length > 0) {
+            status.textContent = errors.join(' ');
+            status.style.color = '#d62828';
+            status.setAttribute('role', 'alert');
+            // Keep focus on status for accessibility
+            status.focus();
+            return;
+          }
+
+          // Simulate successful inquiry (no external network call required)
+          submitBtn.textContent = 'Sent!';
+          submitBtn.disabled = true;
+
+          status.textContent = 'Thanks! We received your party inquiry and will contact you within 24 hours.';
+          status.style.color = '#2a9d8f';
+          status.setAttribute('role', 'status');
+
+          // Reset form after a brief delay so users see confirmation
+          setTimeout(function() {
+            form.reset();
+            submitBtn.textContent = 'Send Party Inquiry';
+            submitBtn.disabled = false;
+            status.textContent = 'Your message was sent. Need anything else? Fill out the form again or call us.';
+          }, 6000);
+
+          // Focus management for screen readers
+          const heading = document.getElementById('party');
+          if (heading) {
+            heading.setAttribute('tabindex', '-1');
+            heading.focus();
+            heading.removeAttribute('tabindex');
+          }
+        });
+
+        // Prevent double-tap zoom on button for mobile accessibility
+        submitBtn.addEventListener('touchend', function() {
+          // No-op; touch-action is handled via CSS, but this ensures no stuck states
+        });
+
+      } catch (err) {
+        // Any unexpected error is caught so the site never breaks for users
+        console.error('Boing Town interactive error:', err);
+      }
+    })();
+  </script>
+</body>
+</html>

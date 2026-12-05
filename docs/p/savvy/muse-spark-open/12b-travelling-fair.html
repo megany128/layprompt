@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halloran's Travelling Fair — On the Road Since 1952</title>
+<meta name="description" content="Halloran's Travelling Fair — 30 rides including dodgems, waltzer & helter-skelter, candy floss & toffee apples. A different town every week April to October. £1.50 a token. Hand-painted signs. Since 1952.">
+<meta name="color-scheme" content="light">
+<style>
+  :root{
+    --navy:#16233e;
+    --navy-2:#1e345e;
+    --cream:#fff8e7;
+    --cream-2:#ffefd1;
+    --gold:#ffcc33;
+    --gold-2:#e6a800;
+    --red:#c1272d;
+    --red-dark:#8e1c21;
+    --teal:#0e7a6e;
+    --ink:#141414;
+    --muted:#4a4a4a;
+    --focus:#ff8c00;
+    --radius:16px;
+    --shadow:0 6px 24px rgba(22,35,62,.15);
+    --max:1100px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;
+    color:var(--ink);
+    background:var(--cream);
+  }
+  a{color:var(--navy-2); text-underline-offset:3px}
+  a:hover{color:var(--red)}
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{
+    outline:3px solid var(--focus);
+    outline-offset:2px;
+  }
+  .skip-link{
+    position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;
+  }
+  .skip-link:focus{
+    left:12px; top:12px; width:auto; height:auto; padding:10px 16px;
+    background:#fff; color:var(--navy); border:2px solid var(--navy); border-radius:8px; z-index:9999;
+  }
+  /* Header */
+  header{
+    background:var(--navy);
+    color:var(--cream);
+    position:sticky; top:0; z-index:100;
+    box-shadow:0 2px 10px rgba(0,0,0,.25);
+  }
+  .topbar{
+    max-width:var(--max); margin:0 auto; padding:10px 16px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit;
+  }
+  .brand-mark{
+    width:44px; height:44px; flex:0 0 44px; background:var(--gold); color:var(--navy);
+    display:grid; place-items:center; border-radius:50%; font-weight:800; font-size:1.1rem;
+    border:2px solid var(--cream);
+  }
+  .brand-text{line-height:1.1}
+  .brand-text strong{display:block; font-size:1.15rem; letter-spacing:.02em}
+  .brand-text span{font-size:.85rem; opacity:.9}
+  nav ul{list-style:none; margin:0; padding:0; display:flex; gap:6px; flex-wrap:wrap}
+  nav a{
+    color:var(--cream); text-decoration:none; padding:8px 12px; border-radius:999px; font-weight:600; font-size:.95rem;
+  }
+  nav a:hover, nav a:focus-visible{background:rgba(255,255,255,.14); color:var(--cream)}
+  nav a[aria-current="page"]{background:var(--gold); color:var(--navy)}
+  .menu-toggle{
+    display:none; background:var(--gold); color:var(--navy); border:2px solid transparent;
+    padding:8px 12px; border-radius:10px; font-weight:700; cursor:pointer;
+  }
+  @media (max-width:820px){
+    nav ul{display:none; position:absolute; left:12px; right:12px; top:64px; background:var(--navy); padding:12px; border-radius:14px; flex-direction:column; box-shadow:var(--shadow)}
+    nav ul.is-open{display:flex}
+    .menu-toggle{display:inline-block}
+    .topbar{align-items:center}
+  }
+  /* Hero */
+  .hero{
+    background:linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+    color:var(--cream);
+    padding:28px 16px 36px;
+  }
+  .hero-inner{max-width:var(--max); margin:0 auto; display:grid; grid-template-columns:1.15fr .85fr; gap:28px; align-items:center}
+  @media (max-width:860px){ .hero-inner{grid-template-columns:1fr} }
+  .eyebrow{
+    display:inline-block; background:var(--gold); color:var(--navy);
+    font-weight:800; letter-spacing:.06em; text-transform:uppercase; font-size:.8rem;
+    padding:6px 10px; border-radius:999px;
+  }
+  h1{font-size:clamp(2rem,5vw,3.2rem); line-height:1.05; margin:14px 0 10px; text-wrap:balance}
+  .hero p.lead{font-size:1.15rem; max-width:52ch; margin:0 0 18px; color:#fff0c2}
+  .hero-actions{display:flex; gap:12px; flex-wrap:wrap}
+  .btn{
+    display:inline-block; text-decoration:none; border:2px solid transparent; cursor:pointer;
+    padding:12px 18px; border-radius:999px; font-weight:800; font-size:1rem; line-height:1;
+  }
+  .btn-primary{background:var(--gold); color:var(--navy)}
+  .btn-primary:hover{background:#ffe27a; color:var(--navy)}
+  .btn-secondary{background:transparent; color:var(--cream); border-color:var(--cream)}
+  .btn-secondary:hover{background:var(--cream); color:var(--navy)}
+  .hero-card{
+    background:var(--cream); color:var(--ink); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow);
+    border:4px solid var(--gold);
+  }
+  .hero-card h2{margin:0 0 8px; font-size:1.2rem; color:var(--navy)}
+  .badge-row{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0}
+  .badge{background:var(--navy); color:var(--cream); padding:6px 10px; border-radius:999px; font-size:.85rem; font-weight:700}
+  .badge.alt{background:var(--red)}
+  .token-box{
+    margin-top:14px; background:var(--cream-2); border:2px dashed var(--gold-2); border-radius:12px; padding:12px; text-align:center;
+  }
+  .token-price{font-size:1.9rem; font-weight:900; color:var(--red)}
+  .token-price small{font-size:.9rem; color:var(--muted); font-weight:600}
+  /* Main layout */
+  main{max-width:var(--max); margin:0 auto; padding:24px 16px 48px}
+  section{margin:36px 0; scroll-margin-top:80px}
+  section>h2{font-size:clamp(1.6rem,3.5vw,2.2rem); color:var(--navy); margin:0 0 6px; line-height:1.15}
+  .section-desc{color:var(--muted); max-width:65ch; margin:0 0 18px}
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  .grid-2{display:grid; grid-template-columns:repeat(2,1fr); gap:18px}
+  @media (max-width:860px){ .grid-3,.grid-2{grid-template-columns:1fr} }
+  .card{
+    background:#fff; border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); border:1px solid #f0dca8;
+  }
+  .card h3{margin:8px 0 6px; color:var(--navy); font-size:1.2rem}
+  .card p{margin:0; color:var(--muted)}
+  .icon{
+    width:48px; height:48px; border-radius:12px; display:grid; place-items:center; background:var(--navy); color:var(--gold); font-weight:800;
+  }
+  .handpainted{
+    background:linear-gradient(135deg, #fff 0%, #fff8e7 100%); border:3px solid var(--navy); border-radius:18px; padding:20px; display:grid; grid-template-columns:1fr 1.2fr; gap:18px; align-items:center;
+  }
+  @media (max-width:860px){ .handpainted{grid-template-columns:1fr} }
+  .sign{
+    background:var(--gold); color:var(--navy); border:4px solid var(--navy); border-radius:12px; padding:16px; text-align:center; transform:rotate(-1deg); box-shadow:4px 6px 0 var(--navy);
+    font-weight:900; line-height:1;
+  }
+  .sign span{display:block; font-size:.85rem; letter-spacing:.12em; text-transform:uppercase; font-weight:800}
+  .sign strong{font-size:1.8rem; display:block; margin:6px 0}
+  .sign em{font-style:normal; font-size:.95rem; background:var(--navy); color:var(--cream); padding:4px 8px; border-radius:6px}
+  /* Tour table */
+  .tour-wrap{overflow:auto; border-radius:14px; border:1px solid #e8d9b0; background:#fff; box-shadow:var(--shadow)}
+  table{width:100%; border-collapse:collapse; min-width:560px}
+  caption{padding:12px; font-weight:800; text-align:left; background:var(--navy); color:var(--cream); caption-side:top}
+  th, td{padding:12px 14px; text-align:left; border-bottom:1px solid #f0e6c8}
+  th{background:var(--cream-2); color:var(--navy); font-size:.9rem; text-transform:uppercase; letter-spacing:.04em}
+  td{font-size:.97rem}
+  tr:last-child td{border-bottom:none}
+  .status{font-weight:800; padding:4px 8px; border-radius:999px; font-size:.8rem; display:inline-block}
+  .status.open{background:#d1fae5; color:#065f46}
+  .status.soon{background:#fef3c7; color:#92400e}
+  .status.closed{background:#f3f4f6; color:#374151}
+  /* Tokens */
+  .price-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  @media (max-width:700px){ .price-grid{grid-template-columns:1fr} }
+  .price-card{text-align:center; border:2px solid var(--navy); background:#fff; border-radius:16px; padding:18px}
+  .price-card.featured{border-color:var(--red); background:var(--cream-2); transform:translateY(-4px)}
+  .price-card h3{margin:0}
+  .price{font-size:2rem; font-weight:900; color:var(--navy); margin:6px 0}
+  .price-card ul{list-style:none; padding:0; margin:10px 0 0; color:var(--muted); font-size:.95rem}
+  /* Form */
+  form{background:#fff; border-radius:16px; padding:20px; box-shadow:var(--shadow); border:1px solid #f0dca8}
+  fieldset{border:1px solid #e8d9b0; border-radius:12px; padding:16px; margin:0 0 16px}
+  legend{padding:0 8px; font-weight:800; color:var(--navy)}
+  label{display:block; font-weight:700; margin:12px 0 4px; color:var(--navy)}
+  label span.req{color:var(--red); margin-left:4px}
+  input, textarea, select{
+    width:100%; padding:12px 12px; border:2px solid #d9c99a; border-radius:10px; font:inherit; background:#fffdf0; color:var(--ink);
+  }
+  input[aria-invalid="true"], textarea[aria-invalid="true"], select[aria-invalid="true"]{border-color:var(--red); background:#fff1f1}
+  .hint{font-size:.85rem; color:var(--muted); margin:4px 0 0}
+  .error{font-size:.88rem; color:var(--red-dark); margin:4px 0 0; min-height:1.2em}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  @media (max-width:700px){ .form-row{grid-template-columns:1fr} }
+  .checkbox-row{display:flex; gap:10px; align-items:flex-start; margin-top:12px}
+  .checkbox-row input{width:auto}
+  .form-actions{display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:14px}
+  .alert{
+    padding:14px 16px; border-radius:12px; margin:12px 0; border:2px solid transparent;
+  }
+  .alert[hidden]{display:none !important}
+  .alert-success{background:#d1fae5; border-color:#10b981; color:#065f46}
+  .alert-error{background:#fee2e2; border-color:var(--red); color:var(--red-dark)}
+  /* Footer */
+  footer{background:var(--navy); color:var(--cream); padding:24px 16px; margin-top:24px}
+  .footer-inner{max-width:var(--max); margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr; gap:18px}
+  @media (max-width:860px){ .footer-inner{grid-template-columns:1fr} }
+  footer h3{margin:0 0 8px; font-size:1.05rem}
+  footer a{color:var(--gold)}
+  .small{font-size:.88rem; opacity:.9}
+  .tag{font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; opacity:.85}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header role="banner">
+  <div class="topbar">
+    <a class="brand" href="#home" aria-label="Halloran's Travelling Fair home">
+      <span class="brand-mark" aria-hidden="true">H</span>
+      <span class="brand-text"><strong>Halloran's Travelling Fair</strong><span>On the road since 1952</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" id="menu-btn">Menu ☰</button>
+    <nav aria-label="Primary">
+      <ul id="primary-nav">
+        <li><a href="#about">About</a></li>
+        <li><a href="#rides">Rides &amp; Treats</a></li>
+        <li><a href="#tour">Where to find us</a></li>
+        <li><a href="#tokens">Tokens</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">73 summers and counting — Est. 1952</span>
+      <h1>Step right up! The fair that comes to you.</h1>
+      <p class="lead">We’re Halloran’s — a family-run travelling fair with <strong>30 rides</strong>, candy floss clouds, toffee apples, and music you can hear from three streets away. A different town every week from April to October.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#tour">See this season’s tour</a>
+        <a class="btn btn-secondary" href="#contact">Send us a message</a>
+      </div>
+      <p class="small" style="margin-top:12px; color:#ffeeb8">Loved by families by day, teenagers by night — everyone’s welcome under our lights.</p>
+    </div>
+    <div class="hero-card" aria-labelledby="hero-card-title">
+      <h2 id="hero-card-title">Hello — we’re Halloran’s!</h2>
+      <p style="margin:0; color:var(--muted)">Three generations on the road. Nan still runs the toffee apple stand. Grandad still paints <em>every sign by hand</em>.</p>
+      <div class="badge-row" aria-label="Key facts">
+        <span class="badge">30 rides</span>
+        <span class="badge alt">Since 1952</span>
+        <span class="badge">April → October</span>
+      </div>
+      <!-- Inline SVG illustration - no external request -->
+      <div role="img" aria-label="Illustration of fairground with helter-skelter, waltzer and dodgems lights">
+        <svg viewBox="0 0 400 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="border-radius:12px; background:#fff6d6; border:2px solid #e8d9b0">
+          <rect x="0" y="0" width="400" height="220" fill="#fff6d6"/>
+          <!-- sky lights -->
+          <circle cx="40" cy="40" r="6" fill="#ffcc33" stroke="#16233e" stroke-width="2"/><circle cx="80" cy="30" r="5" fill="#c1272d"/><circle cx="120" cy="38" r="6" fill="#0e7a6e"/><circle cx="160" cy="28" r="5" fill="#ffcc33"/><circle cx="200" cy="36" r="6" fill="#c1272d"/>
+          <!-- helter skelter -->
+          <polygon points="300,30 340,70 260,70" fill="#ffcc33" stroke="#16233e" stroke-width="3"/>
+          <rect x="292" y="70" width="16" height="80" fill="#16233e"/><rect x="292" y="70" width="16" height="80" fill="none" stroke="#fff" stroke-dasharray="4 4"/>
+          <path d="M310 90 Q 330 110 310 130 Q 290 150 310 170" fill="none" stroke="#c1272d" stroke-width="6" stroke-linecap="round"/>
+          <!-- waltzer -->
+          <ellipse cx="120" cy="155" rx="70" ry="22" fill="#fff" stroke="#16233e" stroke-width="3"/>
+          <circle cx="80" cy="140" r="16" fill="#0e7a6e" stroke="#16233e" stroke-width="2"/><circle cx="120" cy="125" r="16" fill="#c1272d" stroke="#16233e" stroke-width="2"/><circle cx="160" cy="140" r="16" fill="#ffcc33" stroke="#16233e" stroke-width="2"/>
+          <text x="120" y="168" text-anchor="middle" font-weight="900" font-size="14" fill="#16233e">WALTZER • DODGEMS</text>
+          <text x="120" y="185" text-anchor="middle" font-size="11" fill="#4a4a4a">Roll up! Roll up!</text>
+        </svg>
+      </div>
+      <div class="token-box" aria-label="Token price">
+        <div>One token rides it all</div>
+        <div class="token-price">£1.50 <small>a token</small></div>
+        <div class="small" style="color:var(--muted)">No booking — just turn up and tap a token. Cash &amp; card at the caravan.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+  <section id="about" aria-labelledby="about-heading">
+    <h2 id="about-heading">On the road since 1952</h2>
+    <p class="section-desc">Halloran’s started with one lorry, a second-hand waltzer and a hand-painted sign that read “Halloran’s — Here for Fun”. Seventy-odd years later we run <strong>30 rides</strong> from the classics to the screamers, and we still paint every single sign by hand — no vinyl, no printers, just brushes and proper enamel.</p>
+    <div class="grid-2">
+      <div class="handpainted">
+        <div class="sign" aria-hidden="true">
+          <span>Halloran’s</span>
+          <strong>TRAVELLING FAIR</strong>
+          <em>Every sign painted by hand</em>
+          <span style="margin-top:8px">Est. 1952</span>
+        </div>
+        <div>
+          <h3 style="margin-top:0; color:var(--navy)">Hand-painted, heart-made</h3>
+          <p style="margin:0; color:var(--muted)">You’ll spot the wobble in the lettering and the extra swirl on the “S”. That’s how you know it’s ours. We paint in the yard all winter so that when we roll out in April, the whole fair gleams — even the candy floss stand.</p>
+          <p class="small" style="margin-top:10px"><strong>Different town every week, April to October.</strong> We work with local councils and fields, bring our own power, and leave the grass as we found it.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Who’s it for?</h3>
+        <p><strong>Families</strong> love us by day — gentle rides, prizes, and the lowest queues before 4pm. <strong>Teenagers</strong> take over after dark when the lights go up and the music goes loud. Come at any age, stay as long as you like.</p>
+        <ul style="margin:12px 0 0; padding-left:18px; color:var(--muted)">
+          <li>Step-free access routes and accessible toilets at every site</li>
+          <li>Quiet hour on Sundays 11am–12pm (no music, lower lights)</li>
+          <li>Staff DBS-checked and first-aid trained</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="rides" aria-labelledby="rides-heading">
+    <h2 id="rides-heading">Rides &amp; treats</h2>
+    <p class="section-desc">30 rides — from timeless favourites to white-knuckle spins. And yes, the good stuff: candy floss, toffee apples, hot donuts, and coffee that actually tastes like coffee.</p>
+    <div class="grid-3">
+      <article class="card">
+        <div class="icon" aria-hidden="true">⚡</div>
+        <h3>Dodgems</h3>
+        <p>Bump, laugh, repeat. Our 1950s floor is still the fastest — 20 cars, full-size track, spark showers.</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true" style="background:var(--red)">♫</div>
+        <h3>The Waltzer</h3>
+        <p>The classic that never slows down. Spinning cars, mirror ball centre, and operators who know exactly when to give you that extra spin.</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true" style="background:var(--teal)">◎</div>
+        <h3>Helter-Skelter</h3>
+        <p>The big striped lighthouse you can see across town. Climb up, grab a mat, shout all the way down.</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">🎠</div>
+        <h3>Family favourites</h3>
+        <p>Carousel, teacups, mini waltzer, funhouse mirrors, hook-a-duck and 20 more. Height boards at every ride — no guesswork.</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true" style="background:var(--gold); color:var(--navy)">☁</div>
+        <h3>Candy floss &amp; toffee apples</h3>
+        <p>Spun pink clouds made while you watch, apples dipped every morning, plus hot donuts, popcorn and slush in four flavours.</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true" style="background:var(--navy)">✦</div>
+        <h3>After dark</h3>
+        <p>From 6pm the fair changes gear — neon on, bass up. Same 30 rides, whole different feeling. Tokens still £1.50.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="tour" aria-labelledby="tour-heading">
+    <h2 id="tour-heading">Where to find us — 2026 season</h2>
+    <p class="section-desc">A different town every week, April to October. Gates open Friday 4pm–10pm, Saturday 12pm–10pm, Sunday 11am–8pm unless noted. Follow the hand-painted signs!</p>
+    <div class="tour-wrap">
+      <table>
+        <caption>Halloran’s Travelling Fair 2026 tour dates</caption>
+        <thead>
+          <tr><th scope="col">Week</th><th scope="col">Town / Field</th><th scope="col">Dates</th><th scope="col">Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>York — Knavesmire</td><td>10–12 Apr</td><td><span class="status open">On now</span></td></tr>
+          <tr><td>2</td><td>Harrogate — Valley Gardens</td><td>17–19 Apr</td><td><span class="status soon">Next stop</span></td></tr>
+          <tr><td>3</td><td>Skipton — Aireville Park</td><td>24–26 Apr</td><td><span class="status soon">Coming soon</span></td></tr>
+          <tr><td>4</td><td>Leeds — Woodhouse Moor</td><td>1–3 May</td><td><span class="status closed">Book ahead</span></td></tr>
+          <tr><td>5</td><td>Sheffield — Norfolk Park</td><td>8–10 May</td><td><span class="status closed">Book ahead</span></td></tr>
+          <tr><td>6</td><td>Manchester — Heaton Park</td><td>15–17 May</td><td><span class="status closed">Book ahead</span></td></tr>
+          <tr><td colspan="4" style="text-align:center; color:var(--muted); background:var(--cream-2)"><em>…and every week through to October — full list at the caravan or ask via our message form below.</em></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-top:8px; color:var(--muted)">Weather happens. If high winds force us to close a ride, we’ll post on-site and refund unused tokens for that ride.</p>
+  </section>
+
+  <section id="tokens" aria-labelledby="tokens-heading">
+    <h2 id="tokens-heading">Tokens — £1.50 a go</h2>
+    <p class="section-desc">One price, every ride. No wristbands, no fuss. Every ride takes tokens — 1 token per person per ride (some thrill rides 2 tokens). Buy at the blue caravan.</p>
+    <div class="price-grid">
+      <div class="price-card">
+        <h3>Single token</h3>
+        <div class="price">£1.50</div>
+        <p style="margin:0; color:var(--muted)">1 ride = 1 token</p>
+        <ul><li>Any ride, any time</li><li>Valid all season</li><li>Cash &amp; card</li></ul>
+      </div>
+      <div class="price-card featured" aria-label="Most popular">
+        <p class="badge" style="display:inline-block; background:var(--red); margin-bottom:6px">Most popular</p>
+        <h3>Family bundle</h3>
+        <div class="price">£28 <span style="font-size:1rem; font-weight:700">for 20</span></div>
+        <p style="margin:0; color:var(--muted)">Save £2 — share with friends</p>
+        <ul><li>20 tokens in a Halloran’s pouch</li><li>Free candy floss with bundle (Sat/Sun)</li><li>Refunded if unused? Yes — next visit.</li></ul>
+      </div>
+      <div class="price-card">
+        <h3>Night owl</h3>
+        <div class="price">£14 <span style="font-size:1rem; font-weight:700">for 10</span></div>
+        <p style="margin:0; color:var(--muted)">After 7pm only</p>
+        <ul><li>10 tokens, Fri &amp; Sat nights</li><li>Teen groups welcome</li><li>ID for over-14 rides</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Send us a message</h2>
+    <p class="section-desc">Questions about access, bookings for schools, hiring the fair, or just want to know when we’re near you? Drop us a line — we read every message and usually reply within 48 hours (we’re on the road, so bear with us on show days).</p>
+
+    <div id="form-feedback" class="alert" role="status" aria-live="polite" hidden></div>
+
+    <form id="contact-form" novalidate aria-describedby="form-help">
+      <p id="form-help" class="small" style="margin-top:0; color:var(--muted)">Fields marked with <span aria-hidden="true" style="color:var(--red)">*</span> are required. We never share your details.</p>
+
+      <fieldset>
+        <legend>Your details</legend>
+        <div class="form-row">
+          <div>
+            <label for="name">Full name <span class="req" aria-hidden="true">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="name-hint name-error" aria-required="true">
+            <p id="name-hint" class="hint">As you’d like us to reply.</p>
+            <p id="name-error" class="error" aria-live="polite"></p>
+          </div>
+          <div>
+            <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="120" inputmode="email" aria-describedby="email-hint email-error" aria-required="true">
+            <p id="email-hint" class="hint">We’ll only use this to reply.</p>
+            <p id="email-error" class="error" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="phone">Phone <span style="font-weight:600; color:var(--muted)">(optional)</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" inputmode="tel" pattern="^[0-9 +().-]*$" aria-describedby="phone-hint phone-error">
+            <p id="phone-hint" class="hint">Only if you’d like a call back.</p>
+            <p id="phone-error" class="error" aria-live="polite"></p>
+          </div>
+          <div>
+            <label for="topic">What’s it about? <span class="req" aria-hidden="true">*</span></label>
+            <select id="topic" name="topic" required aria-describedby="topic-error" aria-required="true">
+              <option value="">— Choose one —</option>
+              <option value="visiting">Visiting this week</option>
+              <option value="access">Access &amp; facilities</option>
+              <option value="booking">Private booking / school visit</option>
+              <option value="lost">Lost property</option>
+              <option value="other">Something else</option>
+            </select>
+            <p id="topic-error" class="error" aria-live="polite"></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your message</legend>
+        <label for="message">Message <span class="req" aria-hidden="true">*</span></label>
+        <textarea id="message" name="message" rows="5" required maxlength="1000" aria-describedby="msg-hint msg-error" aria-required="true" placeholder="Tell us which town, date, and what you need…"></textarea>
+        <p id="msg-hint" class="hint"><span id="char-count" aria-live="polite">1000</span> characters remaining</p>
+        <p id="msg-error" class="error" aria-live="polite"></p>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error" aria-required="true">
+          <label for="consent" style="margin:0; font-weight:600">I understand my message will be used only to reply to me. <span class="req" aria-hidden="true">*</span></label>
+        </div>
+        <p id="consent-error" class="error" aria-live="polite"></p>
+      </fieldset>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" style="border:none; padding:14px 22px">Send message</button>
+        <button type="reset" class="btn btn-secondary" style="border-color:var(--navy); color:var(--navy)">Clear form</button>
+        <span class="small" style="color:var(--muted)">We’ll show a confirmation here — nothing is sent externally. This demo site stores nothing.</span>
+      </div>
+    </form>
+
+    <div class="grid-2" style="margin-top:18px">
+      <div class="card">
+        <h3>Other ways to find us</h3>
+        <p>On show days we’re by the blue caravan with the gold “H”. Or write to:<br><strong>Halloran’s Travelling Fair, c/o Winter Yard, Skipton BD23 2TA</strong><br>Phone (in season, 9am–6pm): <a href="tel:+441753456789">01753 456 789</a></p>
+      </div>
+      <div class="card">
+        <h3>Accessibility</h3>
+        <p>Large-print token prices, step-free routes marked on the site map at the entrance, and a quiet hour Sundays 11–12. Need something else? Tell us in the form — we’ll plan ahead for you.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer role="contentinfo">
+  <div class="footer-inner">
+    <div>
+      <h3>Halloran’s Travelling Fair</h3>
+      <p class="small" style="margin:0">On the road since 1952. Family-run, hand-painted, and proud of it. 30 rides, candy floss &amp; toffee apples, £1.50 a token. A different town every week, April to October.</p>
+      <p class="tag" style="margin:10px 0 0">Every sign painted by hand — since day one.</p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <p class="small" style="margin:0"><a href="#rides">Rides &amp; treats</a><br><a href="#tour">Tour dates</a><br><a href="#tokens">Tokens</a><br><a href="#contact">Contact</a></p>
+    </div>
+    <div>
+      <h3>Note</h3>
+      <p class="small" style="margin:0">This is a demonstration website for Halloran’s. Messages are validated in your browser and not sent to a server. No external requests, no tracking.</p>
+      <p class="small" style="margin-top:8px">© 2026 Halloran’s Travelling Fair</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const btn = document.getElementById('menu-btn');
+  const nav = document.getElementById('primary-nav');
+  if(btn && nav){
+    btn.addEventListener('click', () => {
+      const open = nav.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Close ✕' : 'Menu ☰';
+    });
+    // close on link click (mobile)
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      if(nav.classList.contains('is-open')){
+        nav.classList.remove('is-open');
+        btn.setAttribute('aria-expanded','false');
+        btn.textContent='Menu ☰';
+      }
+    }));
+    // close on Escape
+    document.addEventListener('keydown', (e)=>{
+      if(e.key==='Escape' && nav.classList.contains('is-open')){
+        nav.classList.remove('is-open');
+        btn.setAttribute('aria-expanded','false');
+        btn.textContent='Menu ☰';
+        btn.focus();
+      }
+    });
+  }
+
+  const form = document.getElementById('contact-form');
+  const feedback = document.getElementById('form-feedback');
+  const charCount = document.getElementById('char-count');
+  const fields = ['name','email','phone','topic','message','consent'];
+
+  function byId(id){ return document.getElementById(id); }
+  function showFeedback(msg, type){
+    if(!feedback) return;
+    feedback.textContent = msg;
+    feedback.className = 'alert ' + (type==='success' ? 'alert-success' : 'alert-error');
+    feedback.hidden = false;
+    feedback.focus?.();
+  }
+  function clearFeedback(){
+    if(!feedback) return;
+    feedback.hidden = true;
+    feedback.textContent = '';
+    feedback.className = 'alert';
+  }
+  function setError(id, msg){
+    const input = byId(id);
+    const err = byId(id+'-error');
+    if(err) err.textContent = msg || '';
+    if(input){
+      if(msg){
+        input.setAttribute('aria-invalid','true');
+      } else {
+        input.removeAttribute('aria-invalid');
+      }
+    }
+  }
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function validEmail(v){
+    // simple but solid; handles edge cases like missing @, spaces
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  }
+  function validPhone(v){
+    if(!v) return true;
+    return /^[0-9 +().-]{7,20}$/.test(v) && (v.replace(/[^0-9]/g,'').length >= 7);
+  }
+
+  // char counter + live trimming
+  const msgEl = byId('message');
+  if(msgEl && charCount){
+    const update = () => {
+      const remaining = 1000 - (msgEl.value || '').length;
+      charCount.textContent = String(remaining);
+      if(remaining < 100) charCount.style.color = '#8e1c21';
+      else charCount.style.color = '';
+    };
+    msgEl.addEventListener('input', update);
+    msgEl.addEventListener('paste', () => setTimeout(update,0));
+    update();
+  }
+
+  // clear errors on input
+  ['name','email','phone','topic','message','consent'].forEach(id=>{
+    const el = byId(id);
+    if(!el) return;
+    const evt = el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input';
+    el.addEventListener(evt, ()=> setError(id, ''));
+  });
+
+  if(form){
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      clearFeedback();
+
+      const nameVal = (byId('name')?.value || '').trim();
+      const emailVal = (byId('email')?.value || '').trim();
+      const phoneVal = (byId('phone')?.value || '').trim();
+      const topicVal = (byId('topic')?.value || '').trim();
+      const messageVal = (byId('message')?.value || '').trim();
+      const consentVal = !!byId('consent')?.checked;
+
+      let firstError = null;
+      const set = (id,msg)=>{ setError(id,msg); if(!firstError) firstError = byId(id); };
+
+      // Name: 2-80 chars, letters spaces etc, protect from whitespace-only, scripts
+      if(!nameVal) set('name','Enter your name.');
+      else if(nameVal.length < 2) set('name','Name should be at least 2 characters.');
+      else if(nameVal.length > 80) set('name','Name must be 80 characters or fewer.');
+      else if(/<|>|http/i.test(nameVal)) set('name','Name looks like it contains a link — please use plain text.');
+      else set('name','');
+
+      if(!emailVal) set('email','Enter your email address.');
+      else if(emailVal.length > 120) set('email','Email must be 120 characters or fewer.');
+      else if(!validEmail(emailVal)) set('email','Enter a valid email, like name@example.com.');
+      else set('email','');
+
+      if(phoneVal && !validPhone(phoneVal)) set('phone','Enter a valid phone number or leave it blank.');
+      else set('phone','');
+
+      if(!topicVal) set('topic','Choose what your message is about.');
+      else set('topic','');
+
+      if(!messageVal) set('message','Enter your message.');
+      else if(messageVal.length < 10) set('message','Message is too short — add a little more detail (at least 10 characters).');
+      else if(messageVal.length > 1000) set('message','Message must be 1000 characters or fewer.');
+      else set('message','');
+
+      if(!consentVal) set('consent','Please tick to confirm you’re happy for us to reply.');
+      else set('consent','');
+
+      // if any errors, focus first
+      const hasErrors = ['name','email','phone','topic','message','consent'].some(id=>{
+        const err = byId(id+'-error');
+        return err && err.textContent;
+      });
+      if(hasErrors){
+        showFeedback('Please check the highlighted fields and try again.', 'error');
+        if(firstError) firstError.focus();
+        return;
+      }
+
+      // success — sanitise for display (prevent XSS edge case)
+      const safeName = escapeHtml(nameVal);
+      const safeTopic = escapeHtml(topicVal);
+      showFeedback('Thank you, ' + safeName + ' — your message about “' + safeTopic + '” has been received. If this were live, we’d reply to ' + escapeHtml(emailVal) + ' within 48 hours. (Demo: nothing was sent.)', 'success');
+      // optionally clear message but keep name/email for edge case of double send
+      // add to form reset? We keep data; user can clear with reset.
+      feedback.scrollIntoView({behavior:'smooth', block:'center'});
+      // move focus to feedback for screen readers
+      feedback.setAttribute('tabindex','-1');
+      feedback.focus();
+    });
+
+    form.addEventListener('reset', ()=>{
+      // clear all errors and feedback on reset, handle edge case of lingering aria-invalid
+      setTimeout(()=>{
+        fields.forEach(id=> setError(id,''));
+        clearFeedback();
+        if(charCount) charCount.textContent='1000';
+      },0);
+    });
+
+    // Prevent submission on Enter in single-line fields from bypassing validation (edge case)
+    form.addEventListener('keydown', (e)=>{
+      if(e.key==='Enter' && e.target.tagName==='INPUT' && e.target.type!=='submit'){
+        // allow default but validation will run on submit; do nothing special
+      }
+    });
+  }
+
+  // Edge case: if JS disabled, form does nothing — but novalidate still lets native required work when JS not running. We handle both.
+})();
+</script>
+</body>
+</html>

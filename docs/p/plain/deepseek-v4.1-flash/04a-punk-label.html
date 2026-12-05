@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RATFINK · DIY PUNK LABEL + ZINE</title>
+<style>
+  /* ----- RESET / BASEMENT AESTHETIC ----- */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: #0b0b0b;
+    background-image: 
+      repeating-linear-gradient(45deg, #1a1a1a 0px, #1a1a1a 2px, #0b0b0b 2px, #0b0b0b 8px);
+    font-family: 'Courier New', Courier, 'Lucida Sans Typewriter', monospace;
+    color: #e0e0e0;
+    line-height: 1.4;
+    min-height: 100vh;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  /* ----- MAIN CONTAINER – like a xeroxed flyer taped to concrete ----- */
+  .wrapper {
+    max-width: 880px;
+    width: 100%;
+    background: #111111;
+    border: 3px solid #f0f0f0;
+    box-shadow: 12px 12px 0 #2a2a2a, 0 0 0 2px #000000 inset;
+    padding: 2rem 2rem 2.5rem;
+    margin: 2rem 0 1rem;
+    position: relative;
+    transform: rotate(-0.25deg);
+  }
+
+  /* torn-paper / staple effect */
+  .wrapper::before,
+  .wrapper::after {
+    content: '';
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    border: 2px solid #444;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .wrapper::before {
+    top: -8px;
+    left: 20px;
+    border-right: none;
+    border-bottom: none;
+    transform: rotate(20deg);
+    background: #1a1a1a;
+  }
+
+  .wrapper::after {
+    bottom: -8px;
+    right: 20px;
+    border-left: none;
+    border-top: none;
+    transform: rotate(-15deg);
+    background: #1a1a1a;
+  }
+
+  /* ----- HEADER — STENCIL / STAMP LOOK ----- */
+  .masthead {
+    text-align: center;
+    margin-bottom: 2rem;
+    border-bottom: 4px double #e0e0e0;
+    padding-bottom: 1.5rem;
+  }
+
+  h1 {
+    font-size: clamp(3.5rem, 15vw, 6rem);
+    font-weight: 900;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-shadow: 
+      4px 4px 0 #b30000,
+      8px 8px 0 #000000,
+      -1px -1px 0 #ff6666;
+    line-height: 0.9;
+    margin-bottom: 0.25rem;
+    word-break: break-word;
+    font-family: 'Courier New', Courier, monospace;
+    transform: skewX(-2deg) rotate(0.5deg);
+  }
+
+  .tagline {
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #bbbbbb;
+    border-top: 1px solid #444;
+    border-bottom: 1px solid #444;
+    display: inline-block;
+    padding: 0.35rem 1rem;
+    background: #000;
+    transform: rotate(0.6deg);
+    margin-top: 0.75rem;
+    font-weight: bold;
+    word-spacing: 6px;
+  }
+
+  /* ----- ZINE-LIKE CONTENT BLOCKS ----- */
+  .section {
+    margin: 2.2rem 0;
+    padding: 0 0.25rem;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #f0f0f0;
+    border-left: 12px solid #b30000;
+    padding-left: 0.75rem;
+    margin-bottom: 1.2rem;
+    background: linear-gradient(to right, #1e1e1e, transparent);
+    display: inline-block;
+    width: 100%;
+    font-style: italic;
+    transform: rotate(-0.3deg);
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem 1rem;
+    margin-top: 1rem;
+  }
+
+  .card {
+    background: #181818;
+    border: 2px solid #3a3a3a;
+    padding: 1.2rem 0.9rem;
+    box-shadow: 5px 5px 0 #000000;
+    transform: rotate(0.3deg);
+    transition: 0.05s linear;
+  }
+
+  .card:nth-child(2) {
+    transform: rotate(-0.6deg);
+    border-color: #4a4a4a;
+  }
+
+  .card:nth-child(3) {
+    transform: rotate(0.9deg);
+    border-color: #2e2e2e;
+  }
+
+  .card h3 {
+    font-size: 1.2rem;
+    color: #ff4d4d;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px dashed #555;
+    padding-bottom: 0.25rem;
+  }
+
+  .card p {
+    font-size: 0.9rem;
+    color: #c0c0c0;
+    margin-bottom: 0.3rem;
+  }
+
+  .card .detail {
+    font-weight: bold;
+    color: #ffffff;
+    background: #2a2a2a;
+    display: inline-block;
+    padding: 0.1rem 0.4rem;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+  }
+
+  /* ----- MAILING LIST / SHOW SIGNUP – PUNK FLYER STYLE ----- */
+  .mailing {
+    background: #1c1c1c;
+    border: 4px solid #ffffff;
+    padding: 2rem 1.5rem 1.8rem;
+    margin: 2.5rem 0 1.5rem;
+    box-shadow: 8px 8px 0 #b30000, 0 0 0 3px #000000 inset;
+    transform: rotate(-0.4deg);
+    position: relative;
+  }
+
+  .mailing::after {
+    content: '✖';
+    position: absolute;
+    top: -18px;
+    right: 20px;
+    font-size: 3rem;
+    color: #b30000;
+    font-weight: bold;
+    text-shadow: 2px 2px 0 #000;
+    line-height: 1;
+  }
+
+  .mailing h2 {
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #ffffff;
+    text-shadow: 2px 2px 0 #b30000;
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+  }
+
+  .mailing p {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    color: #cccccc;
+    font-weight: bold;
+  }
+
+  .form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-end;
+  }
+
+  .input-group {
+    flex: 1 1 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .input-group label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #aaaaaa;
+    font-weight: bold;
+  }
+
+  .input-group input {
+    background: #000000;
+    border: 2px solid #5a5a5a;
+    color: #f0f0f0;
+    padding: 0.8rem 0.75rem;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    outline: none;
+    transition: 0.1s;
+    box-shadow: 3px 3px 0 #2a2a2a;
+  }
+
+  .input-group input:focus {
+    border-color: #ff4d4d;
+    box-shadow: 3px 3px 0 #b30000;
+    background: #0a0a0a;
+  }
+
+  .input-group input::placeholder {
+    color: #4a4a4a;
+    font-style: italic;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    font-weight: normal;
+  }
+
+  button {
+    background: #ffffff;
+    color: #0b0b0b;
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 900;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 0.9rem 2rem;
+    cursor: pointer;
+    border: 3px solid #000000;
+    box-shadow: 6px 6px 0 #b30000;
+    transition: 0.07s linear;
+    flex-shrink: 0;
+    margin-top: 0.4rem;
+    width: 100%;
+  }
+
+  button:hover {
+    background: #b30000;
+    color: #ffffff;
+    box-shadow: 6px 6px 0 #ffffff;
+    transform: translate(-2px, -2px);
+  }
+
+  button:active {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 #b30000;
+  }
+
+  .form-message {
+    margin-top: 1rem;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    min-height: 2.5rem;
+    color: #ff4d4d;
+  }
+
+  .form-message.success {
+    color: #66ff66;
+    text-shadow: 0 0 6px #00aa00;
+  }
+
+  /* ----- FOOTER / CONTACT ----- */
+  .footer {
+    margin-top: 2.5rem;
+    border-top: 2px dashed #444;
+    padding-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #888;
+    font-weight: bold;
+  }
+
+  .footer .stamp {
+    border: 2px solid #b30000;
+    padding: 0.4rem 1rem;
+    color: #b30000;
+    transform: rotate(-2deg);
+    font-size: 1rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    background: #000;
+  }
+
+  .footer a {
+    color: #cccccc;
+    text-decoration: none;
+    border-bottom: 2px solid #b30000;
+    padding-bottom: 2px;
+  }
+
+  .footer a:hover {
+    color: #ff4d4d;
+    border-bottom-color: #ff4d4d;
+  }
+
+  /* small details */
+  .scrawl {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.8rem;
+    color: #6a6a6a;
+    margin-top: 0.8rem;
+    font-style: italic;
+    transform: rotate(0.8deg);
+    border-left: 3px solid #b30000;
+    padding-left: 0.75rem;
+  }
+
+  hr {
+    border: none;
+    border-top: 2px dotted #3a3a3a;
+    margin: 1.8rem 0;
+  }
+
+  /* responsive */
+  @media (max-width: 550px) {
+    .wrapper {
+      padding: 1.5rem 1rem;
+      transform: rotate(0deg);
+    }
+    h1 {
+      letter-spacing: 2px;
+      text-shadow: 3px 3px 0 #b30000, 6px 6px 0 #000;
+    }
+    .mailing {
+      padding: 1.5rem 1rem;
+    }
+    .mailing h2 {
+      font-size: 1.5rem;
+    }
+    button {
+      font-size: 1rem;
+      padding: 0.8rem 0.5rem;
+    }
+    .footer {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <h1>RATFINK</h1>
+    <div class="tagline">DIY PUNK · 7" SINGLES · ZINES · ALL AGES</div>
+  </div>
+
+  <!-- ZINE INTRO / BASEMENT MISSION -->
+  <div class="section">
+    <div class="section-title">✖ FROM THE BASEMENT ✖</div>
+    <p style="font-size:1.1rem; margin-bottom:1rem; font-weight:bold; color:#dddddd;">
+      NO BOSS. NO BULLSHIT. RATFINK IS A DIY PUNK LABEL &amp; ZINE RUN OUT OF A DAMN BASEMENT. WE PUT OUT 7-INCH RECORDS, 
+      PHOTOCOPIED ZINES, AND THROW ALL-AGES SHOWS. IF YOU'RE NOT AN ASSHOLE, YOU'RE FAMILY.
+    </p>
+    <div class="scrawl">— 3 staples, 2 chords, 1 glue stick —</div>
+  </div>
+
+  <!-- 3-UP: RELEASES / ZINES / SHOWS -->
+  <div class="section">
+    <div class="grid-3">
+      <div class="card">
+        <h3>7" SINGLES</h3>
+        <p>Split tapes, lathe cuts, and hand-stamped vinyl.</p>
+        <p><span class="detail">LTD 100</span> <span class="detail">$5</span></p>
+        <p style="margin-top:0.6rem; font-size:0.8rem;">RATFINK #001 — SOLD OUT<br>RATFINK #002 — OUT NOW</p>
+      </div>
+      <div class="card">
+        <h3>ZINES</h3>
+        <p>Photocopied, stapled, and smeared with ink.</p>
+        <p><span class="detail">ISSUE 4</span> <span class="detail">$2</span></p>
+        <p style="margin-top:0.6rem; font-size:0.8rem;">Interviews, rants, show photos,<br>and a lot of typos.</p>
+      </div>
+      <div class="card">
+        <h3>ALL AGES SHOWS</h3>
+        <p>Basement, VFW, backyard — no age limit, no attitude.</p>
+        <p><span class="detail">NEXT: TBA</span></p>
+        <p style="margin-top:0.6rem; font-size:0.8rem;">$5–$10 · NO ONE TURNED AWAY<br>BRING EARPLUGS</p>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- MAILING LIST – THE THING -->
+  <div class="mailing">
+    <h2>GET ON THE LIST</h2>
+    <p>SHOW ANNOUNCEMENTS · NEW RELEASES · ZINE DROPS · NO SPAM, JUST NOISE.</p>
+    <form id="mailingForm">
+      <div class="form-row">
+        <div class="input-group">
+          <label for="nameInput">YOUR NAME</label>
+          <input type="text" id="nameInput" placeholder="e.g. JESSE" required>
+        </div>
+        <div class="input-group">
+          <label for="emailInput">EMAIL</label>
+          <input type="email" id="emailInput" placeholder="you@basement.com" required>
+        </div>
+        <div class="input-group" style="flex: 0 0 auto; width: auto;">
+          <label>&nbsp;</label>
+          <button type="submit" id="submitBtn">SIGN ME UP</button>
+        </div>
+      </div>
+      <div id="formMessage" class="form-message"></div>
+    </form>
+    <p style="margin-top:1rem; font-size:0.75rem; color:#888; font-style:italic; letter-spacing:1px;">
+      ⚡ WE'LL ONLY EMAIL YOU WHEN THERE'S A SHOW OR A NEW RECORD. THAT'S IT. ⚡
+    </p>
+  </div>
+
+  <hr>
+
+  <!-- FOOTER / CONTACT -->
+  <div class="footer">
+    <div>
+      <span class="stamp">RATFINK</span>
+      <div style="margin-top:0.5rem;">BASEMENT · ANYTOWN · USA</div>
+    </div>
+    <div style="text-align:right;">
+      <div>RATFINKRECORDS@PROTONMAIL.COM</div>
+      <div style="margin-top:0.5rem;">@RATFINKDIY</div>
+    </div>
+    <div style="width:100%; text-align:center; margin-top:1.2rem; font-size:0.7rem; color:#555;">
+      THIS SITE IS A SINGLE HTML FILE. NO TRACKERS. NO CORPORATE BULLSHIT. STAY PUNK.
+    </div>
+  </div>
+
+</div>
+
+<!-- INLINE JAVASCRIPT – MAILING LIST FORM -->
+<script>
+  (function() {
+    const form = document.getElementById('mailingForm');
+    const nameInput = document.getElementById('nameInput');
+    const emailInput = document.getElementById('emailInput');
+    const messageDiv = document.getElementById('formMessage');
+    const submitBtn = document.getElementById('submitBtn');
+
+    // store the original button text (for reset)
+    const originalBtnText = submitBtn.textContent;
+
+    // simple in-memory "mailing list" — just stores locally for demo
+    const mailingList = [];
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+
+      // basic validation
+      if (!name || !email) {
+        messageDiv.textContent = '✖ FILL IN BOTH FIELDS, DUMMY.';
+        messageDiv.classList.remove('success');
+        messageDiv.style.color = '#ff4d4d';
+        return;
+      }
+
+      if (!email.includes('@') || !email.includes('.')) {
+        messageDiv.textContent = '✖ THAT EMAIL LOOKS BOGUS. TRY AGAIN.';
+        messageDiv.classList.remove('success');
+        messageDiv.style.color = '#ff4d4d';
+        return;
+      }
+
+      // simulate success (store in array, no network)
+      mailingList.push({ name, email, date: new Date().toISOString() });
+
+      // show success message
+      messageDiv.textContent = '✔ YOU\'RE ON THE LIST, ' + name.toUpperCase() + '! WATCH YOUR INBOX FOR SHOW INFO.';
+      messageDiv.classList.add('success');
+      messageDiv.style.color = '#66ff66';
+
+      // clear fields
+      nameInput.value = '';
+      emailInput.value = '';
+
+      // button feedback
+      submitBtn.textContent = 'SIGNED UP ✓';
+      submitBtn.disabled = true;
+      submitBtn.style.opacity = '0.7';
+      submitBtn.style.cursor = 'default';
+
+      // reset button after 3 seconds
+      setTimeout(function() {
+        submitBtn.textContent = originalBtnText;
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = '1';
+        submitBtn.style.cursor = 'pointer';
+      }, 3000);
+
+      // log to console for the hell of it
+      console.log('RATFINK mailing list:', mailingList);
+    });
+
+    // clear error message on input
+    nameInput.addEventListener('input', function() {
+      if (messageDiv.textContent.startsWith('✖')) {
+        messageDiv.textContent = '';
+      }
+    });
+    emailInput.addEventListener('input', function() {
+      if (messageDiv.textContent.startsWith('✖')) {
+        messageDiv.textContent = '';
+      }
+    });
+
+  })();
+</script>
+
+</body>
+</html>

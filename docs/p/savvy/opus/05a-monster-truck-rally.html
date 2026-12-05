@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mudhog Mayhem | Monster Truck Rally at the Tri-County Fairgrounds</title>
+<meta name="description" content="Mudhog Mayhem: 12 monster trucks, car crushing, freestyle jumps and a pit party where kids meet the drivers. Three weekends every summer at the Tri-County Fairgrounds. Adults $18, kids $9.">
+<style>
+  :root {
+    --bg: #1a130e;
+    --bg-2: #261c15;
+    --card: #2f241b;
+    --text: #f6efe6;
+    --muted: #d4c5b3;
+    --accent: #ff9a2e;
+    --accent-dark: #1a130e;
+    --mud: #7a5434;
+    --error: #ffb4a8;
+    --ok: #a8e6a3;
+    --radius: 14px;
+    --max: 1100px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    background: var(--bg);
+    color: var(--text);
+    overflow-wrap: break-word;
+  }
+  img, svg { max-width: 100%; height: auto; }
+  a { color: var(--accent); }
+  a:hover { text-decoration-thickness: 3px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; }
+  h1 { font-size: clamp(2.4rem, 8vw, 4.75rem); font-weight: 900; text-transform: uppercase; }
+  h2 { font-size: clamp(1.75rem, 5vw, 2.6rem); font-weight: 900; text-transform: uppercase; }
+  h3 { font-size: 1.3rem; }
+  p { margin: 0 0 1em; }
+
+  .skip-link {
+    position: absolute; left: 1rem; top: -100px; z-index: 100;
+    background: var(--accent); color: var(--accent-dark);
+    padding: .75rem 1rem; font-weight: 700; border-radius: 8px; text-decoration: none;
+  }
+  .skip-link:focus { top: 1rem; }
+  .visually-hidden {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+
+  /* Header */
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(26,19,14,.96);
+    border-bottom: 3px solid var(--mud);
+  }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; }
+  .brand {
+    display: flex; align-items: center; gap: .5rem;
+    color: var(--text); text-decoration: none; font-weight: 900; font-size: 1.2rem; text-transform: uppercase;
+  }
+  .brand svg { width: 42px; height: 28px; flex: none; }
+  .brand span b { color: var(--accent); }
+  .nav-toggle {
+    display: none;
+    background: transparent; color: var(--text);
+    border: 2px solid var(--muted); border-radius: 8px;
+    min-height: 44px; min-width: 44px; padding: .4rem .8rem;
+    font: inherit; font-weight: 700; cursor: pointer;
+  }
+  .nav-list { list-style: none; display: flex; gap: .25rem; margin: 0; padding: 0; }
+  .nav-list a {
+    display: block; padding: .6rem .8rem; min-height: 44px;
+    color: var(--text); text-decoration: none; font-weight: 600; border-radius: 8px;
+  }
+  .nav-list a:hover { background: var(--card); }
+  .nav-list a.nav-cta { background: var(--accent); color: var(--accent-dark); }
+  .nav-list a.nav-cta:hover { background: #ffb15e; }
+
+  @media (max-width: 760px) {
+    .nav-toggle { display: inline-block; }
+    .js .site-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--bg); border-bottom: 3px solid var(--mud); }
+    .js .site-nav.open { display: block; }
+    .js .nav-list { flex-direction: column; padding: .5rem 1.25rem 1rem; }
+    .js .nav-list a { padding: .85rem .8rem; }
+    /* Without JS, show the nav wrapped under the brand */
+    .no-js .header-inner { flex-wrap: wrap; padding: .5rem 0; }
+    .no-js .nav-toggle { display: none; }
+    .no-js .nav-list { flex-wrap: wrap; }
+  }
+
+  /* Hero */
+  .hero {
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(ellipse at 20% 110%, #5a3c24 0%, transparent 55%),
+      radial-gradient(ellipse at 90% 100%, #4a311d 0%, transparent 50%),
+      linear-gradient(180deg, #120d09 0%, var(--bg) 100%);
+    padding: clamp(3rem, 9vw, 6rem) 0 clamp(2.5rem, 7vw, 4.5rem);
+  }
+  .eyebrow {
+    display: inline-block; background: var(--mud); color: var(--text);
+    padding: .3rem .8rem; border-radius: 999px; font-weight: 700; font-size: .95rem; margin-bottom: 1rem;
+  }
+  .hero h1 .accent { color: var(--accent); display: block; }
+  .hero-lead { font-size: clamp(1.1rem, 2.6vw, 1.35rem); max-width: 40rem; color: var(--muted); }
+  .hero-facts { list-style: none; padding: 0; margin: 1.5rem 0 2rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+  .hero-facts li { background: var(--card); border: 1px solid #4a3a2c; border-radius: 10px; padding: .5rem .9rem; font-weight: 600; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: .75rem 1.4rem;
+    font: inherit; font-weight: 800; text-decoration: none; text-transform: uppercase; letter-spacing: .02em;
+    border-radius: 10px; border: 2px solid var(--accent); cursor: pointer;
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-dark); }
+  .btn-primary:hover { background: #ffb15e; border-color: #ffb15e; }
+  .btn-ghost { background: transparent; color: var(--text); }
+  .btn-ghost:hover { background: var(--card); }
+  .btn[disabled] { opacity: .6; cursor: not-allowed; }
+  .hero-truck { display: block; width: min(560px, 100%); margin: 2.5rem auto 0; }
+  @media (min-width: 900px) {
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 2rem; }
+    .hero-truck { margin: 0; }
+  }
+
+  /* Sections */
+  section { padding: clamp(3rem, 8vw, 5rem) 0; scroll-margin-top: 70px; }
+  .section-alt { background: var(--bg-2); }
+  .section-intro { color: var(--muted); max-width: 44rem; font-size: 1.1rem; }
+  .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin-top: 2rem; }
+  .card {
+    background: var(--card); border-radius: var(--radius); padding: 1.5rem;
+    border-top: 5px solid var(--accent);
+  }
+  .card svg { width: 48px; height: 48px; margin-bottom: .75rem; color: var(--accent); }
+  .card p { color: var(--muted); margin: 0; }
+  .big-num { font-size: 3rem; font-weight: 900; color: var(--accent); line-height: 1; display: block; margin-bottom: .25rem; }
+
+  .who { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); margin-top: 2rem; }
+  .who .card { border-top-color: var(--mud); }
+  .who ul { margin: .5rem 0 0; padding-left: 1.2rem; color: var(--muted); }
+
+  /* Tickets */
+  .prices { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); margin: 2rem 0; }
+  .price-card { background: var(--card); border-radius: var(--radius); padding: 1.5rem; text-align: center; border: 2px solid #4a3a2c; }
+  .price-card .label { font-weight: 700; text-transform: uppercase; color: var(--muted); }
+  .price-card .amount { font-size: 3.25rem; font-weight: 900; color: var(--accent); line-height: 1.1; }
+  .price-card .per { color: var(--muted); font-size: .95rem; }
+
+  .calc { background: var(--card); border-radius: var(--radius); padding: 1.5rem; max-width: 560px; }
+  .calc fieldset { border: 0; padding: 0; margin: 0; }
+  .calc legend { font-weight: 800; font-size: 1.2rem; margin-bottom: 1rem; padding: 0; }
+  .qty-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: .6rem 0; border-bottom: 1px solid #4a3a2c; }
+  .qty-row label { font-weight: 700; }
+  .qty-row label small { display: block; font-weight: 400; color: var(--muted); }
+  .stepper { display: flex; align-items: center; gap: .4rem; }
+  .stepper button {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--bg); color: var(--text); border: 2px solid var(--muted);
+    font-size: 1.4rem; font-weight: 800; line-height: 1; cursor: pointer;
+  }
+  .stepper button:hover:not([disabled]) { border-color: var(--accent); }
+  .stepper button[disabled] { opacity: .45; cursor: not-allowed; }
+  .stepper input {
+    width: 4.2rem; height: 44px; text-align: center;
+    font: inherit; font-weight: 700; font-size: 1.15rem;
+    background: var(--bg); color: var(--text); border: 2px solid var(--muted); border-radius: 10px;
+    -moz-appearance: textfield; appearance: textfield;
+  }
+  .stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .calc-total { margin-top: 1rem; font-size: 1.25rem; font-weight: 800; }
+  .calc-total output { color: var(--accent); }
+  .calc-note { color: var(--muted); font-size: .95rem; margin: .5rem 0 0; }
+
+  /* Contact */
+  .contact-grid { display: grid; gap: 2rem; grid-template-columns: 1fr; }
+  @media (min-width: 860px) { .contact-grid { grid-template-columns: .8fr 1.2fr; } }
+  form.contact { background: var(--card); padding: 1.5rem; border-radius: var(--radius); }
+  .field { margin-bottom: 1.15rem; }
+  .field label { display: block; font-weight: 700; margin-bottom: .35rem; }
+  .field .req { color: var(--accent); }
+  .field .hint { display: block; color: var(--muted); font-size: .92rem; font-weight: 400; }
+  .field input, .field select, .field textarea {
+    width: 100%; font: inherit; font-size: 1rem; /* 16px prevents iOS zoom */
+    color: var(--text); background: var(--bg);
+    border: 2px solid #8a7967; border-radius: 10px; padding: .7rem .85rem; min-height: 48px;
+  }
+  .field textarea { min-height: 150px; resize: vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); outline: 3px solid var(--accent); outline-offset: 1px; }
+  .field [aria-invalid="true"] { border-color: var(--error); }
+  .error-msg { color: var(--error); font-weight: 600; font-size: .95rem; margin-top: .3rem; display: block; }
+  .error-msg:empty { display: none; }
+  .counter { color: var(--muted); font-size: .9rem; text-align: right; margin-top: .25rem; }
+  .counter.over { color: var(--error); font-weight: 700; }
+  .form-summary {
+    border: 2px solid var(--error); border-radius: 10px; padding: 1rem; margin-bottom: 1rem; display: none;
+  }
+  .form-summary.show { display: block; }
+  .form-summary h3 { font-size: 1.05rem; margin-bottom: .4rem; color: var(--error); }
+  .form-summary ul { margin: 0; padding-left: 1.2rem; }
+  .form-summary a { color: var(--error); }
+  .form-status { margin-top: 1rem; }
+  .form-status .ok { border: 2px solid var(--ok); border-radius: 10px; padding: 1rem; }
+  .form-status .ok h3 { color: var(--ok); font-size: 1.1rem; }
+  .form-status textarea {
+    width: 100%; min-height: 140px; font: inherit; font-size: .95rem;
+    background: var(--bg); color: var(--text); border: 2px solid #8a7967; border-radius: 10px; padding: .6rem;
+  }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  /* Footer */
+  footer { border-top: 3px solid var(--mud); padding: 2rem 0; color: var(--muted); font-size: .95rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; }
+  footer a { color: var(--text); }
+
+  @media print {
+    .site-header, .nav-toggle, .hero-truck, form.contact { display: none; }
+    body { background: #fff; color: #000; }
+  }
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.replace("no-js", "js");</script>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Mudhog Mayhem, back to top">
+      <svg viewBox="0 0 64 40" aria-hidden="true" focusable="false">
+        <rect x="10" y="8" width="38" height="12" rx="3" fill="#ff9a2e"/>
+        <path d="M20 8 L26 1 H40 L46 8 Z" fill="#ff9a2e"/>
+        <circle cx="16" cy="28" r="10" fill="#f6efe6"/><circle cx="16" cy="28" r="4" fill="#1a130e"/>
+        <circle cx="46" cy="28" r="10" fill="#f6efe6"/><circle cx="46" cy="28" r="4" fill="#1a130e"/>
+      </svg>
+      <span>Mudhog <b>Mayhem</b></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="#show">The Show</a></li>
+        <li><a href="#pit-party">Pit Party</a></li>
+        <li><a href="#tickets">Tickets</a></li>
+        <li><a href="#contact" class="nav-cta">Ask Us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Tri-County Fairgrounds &middot; Three weekends every summer</p>
+        <h1>Mudhog <span class="accent">Mayhem</span></h1>
+        <p class="hero-lead">Twelve monster trucks. Crushed cars. Big air. Then come down to the pits and meet the drivers. A loud, muddy day out for the whole family.</p>
+        <ul class="hero-facts" aria-label="Quick facts">
+          <li>12 trucks</li>
+          <li>Car crushing</li>
+          <li>Freestyle jumps</li>
+          <li>Kids' pit party</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#tickets">See ticket prices</a>
+          <a class="btn btn-ghost" href="#contact">Send us a question</a>
+        </div>
+      </div>
+      <svg class="hero-truck" viewBox="0 0 400 240" role="img" aria-labelledby="truck-title">
+        <title id="truck-title">Illustration of a monster truck on giant tires, launching off a dirt ramp</title>
+        <path d="M0 220 Q100 190 200 215 T400 205 V240 H0 Z" fill="#5a3c24"/>
+        <path d="M250 225 L400 150 V240 H250 Z" fill="#7a5434"/>
+        <g transform="rotate(-8 200 120)">
+          <rect x="95" y="70" width="210" height="50" rx="10" fill="#ff9a2e"/>
+          <path d="M140 72 L165 30 H245 L270 72 Z" fill="#ff9a2e"/>
+          <path d="M160 68 L176 40 H203 V68 Z M213 68 V40 H238 L254 68 Z" fill="#1a130e" opacity=".85"/>
+          <rect x="110" y="120" width="180" height="16" rx="4" fill="#2f241b"/>
+          <path d="M115 95 h40 M245 95 h40" stroke="#1a130e" stroke-width="6" stroke-linecap="round"/>
+          <g fill="#f6efe6">
+            <circle cx="125" cy="165" r="48"/><circle cx="275" cy="165" r="48"/>
+          </g>
+          <g fill="#2f241b">
+            <circle cx="125" cy="165" r="38"/><circle cx="275" cy="165" r="38"/>
+          </g>
+          <g fill="#ff9a2e">
+            <circle cx="125" cy="165" r="14"/><circle cx="275" cy="165" r="14"/>
+          </g>
+        </g>
+        <g fill="#7a5434" opacity=".9">
+          <circle cx="60" cy="200" r="7"/><circle cx="40" cy="185" r="5"/><circle cx="75" cy="178" r="4"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <section id="show" aria-labelledby="show-heading">
+    <div class="wrap">
+      <h2 id="show-heading">The Show</h2>
+      <p class="section-intro">Every Mudhog Mayhem weekend brings the full lineup to the Tri-County Fairgrounds. Here's what you'll see.</p>
+      <div class="grid">
+        <article class="card">
+          <span class="big-num" aria-hidden="true">12</span>
+          <h3>Twelve Monster Trucks</h3>
+          <p>A dozen trucks on giant tires, all running in one show. Pick a favorite and cheer it on.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 34h36v6H6zM10 26l4-8h20l4 8v6H10z"/><path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" d="M24 4v8M16 7l3 6M32 7l-3 6"/></svg>
+          <h3>Car Crushing</h3>
+          <p>Trucks roll right over rows of old cars and flatten them. Loud, messy, and the crowd favorite.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 44 L22 30 V44 Z"/><path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 7" d="M22 28 Q34 2 46 24"/><circle cx="36" cy="10" r="5" fill="currentColor"/></svg>
+          <h3>Freestyle Jumps</h3>
+          <p>Drivers show off their best tricks: big air off the ramps, wheelies and donuts in the dirt.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="16" cy="14" r="7" fill="currentColor"/><circle cx="34" cy="18" r="5" fill="currentColor"/><path fill="currentColor" d="M4 42c0-9 5-16 12-16s12 7 12 16zM26 42c0-7 3-13 8-13s9 6 9 13z"/></svg>
+          <h3>Pit Party</h3>
+          <p>Get up close to the trucks and meet the drivers. Kids love it. <a href="#pit-party">More about the pit party</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="pit-party" class="section-alt" aria-labelledby="pit-heading">
+    <div class="wrap">
+      <h2 id="pit-heading">Pit Party: Meet the Drivers</h2>
+      <p class="section-intro">The pit party is where kids get to meet the drivers face to face and see the trucks up close. Bring your camera and your questions.</p>
+      <div class="who">
+        <div class="card">
+          <h3>For families</h3>
+          <ul>
+            <li>Kids' tickets are half price at $9</li>
+            <li>Meet the drivers at the pit party</li>
+            <li>See the trucks up close</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>For gearheads</h3>
+          <ul>
+            <li>Twelve trucks in one show</li>
+            <li>Car crushing and freestyle runs</li>
+            <li>Talk shop with the drivers in the pits</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top:1.5rem">Questions about the pit party, like times or what to bring? <a href="#contact">Send us a message</a>.</p>
+    </div>
+  </section>
+
+  <section id="tickets" aria-labelledby="tickets-heading">
+    <div class="wrap">
+      <h2 id="tickets-heading">Tickets</h2>
+      <p class="section-intro">Simple pricing, same every weekend.</p>
+      <div class="prices">
+        <div class="price-card">
+          <div class="label">Adults</div>
+          <div class="amount">$18</div>
+          <div class="per">per ticket</div>
+        </div>
+        <div class="price-card">
+          <div class="label">Kids</div>
+          <div class="amount">$9</div>
+          <div class="per">per ticket</div>
+        </div>
+      </div>
+
+      <form class="calc" id="calc" novalidate onsubmit="return false">
+        <fieldset>
+          <legend>How much for your group?</legend>
+          <div class="qty-row">
+            <label for="qty-adult">Adults <small>$18 each</small></label>
+            <div class="stepper">
+              <button type="button" data-step="-1" data-target="qty-adult" aria-label="Remove one adult ticket">&minus;</button>
+              <input id="qty-adult" type="number" inputmode="numeric" min="0" max="50" step="1" value="2">
+              <button type="button" data-step="1" data-target="qty-adult" aria-label="Add one adult ticket">+</button>
+            </div>
+          </div>
+          <div class="qty-row">
+            <label for="qty-kid">Kids <small>$9 each</small></label>
+            <div class="stepper">
+              <button type="button" data-step="-1" data-target="qty-kid" aria-label="Remove one kid ticket">&minus;</button>
+              <input id="qty-kid" type="number" inputmode="numeric" min="0" max="50" step="1" value="2">
+              <button type="button" data-step="1" data-target="qty-kid" aria-label="Add one kid ticket">+</button>
+            </div>
+          </div>
+        </fieldset>
+        <p class="calc-total">Total: <output id="calc-total" for="qty-adult qty-kid" aria-live="polite">$54</output></p>
+        <p class="calc-note" id="calc-note">Up to 50 of each. Big group? <a href="#contact">Ask us</a>.</p>
+      </form>
+      <p style="margin-top:1.5rem">Questions about buying tickets or which weekends we're running? <a href="#contact">Message us</a> and we'll get back to you.</p>
+    </div>
+  </section>
+
+  <section id="contact" class="section-alt" aria-labelledby="contact-heading">
+    <div class="wrap contact-grid">
+      <div>
+        <h2 id="contact-heading">Ask Us Anything</h2>
+        <p class="section-intro">Questions about tickets, dates, the pit party, parking or group visits? Send us a message and we'll reply by email.</p>
+        <p>When you press <strong>Send message</strong>, your email app opens with the message filled in. Press send there to reach us.</p>
+      </div>
+
+      <form class="contact" id="contact-form" action="mailto:info@example.com" method="post" enctype="text/plain" novalidate>
+        <div class="form-summary" id="form-summary" role="alert" tabindex="-1">
+          <h3>Please fix these before sending:</h3>
+          <ul id="form-summary-list"></ul>
+        </div>
+
+        <p style="margin-top:0"><span class="req" aria-hidden="true">*</span> marks a required field.</p>
+
+        <div class="field">
+          <label for="f-name">Your name <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="f-name-err">
+          <span class="error-msg" id="f-name-err"></span>
+        </div>
+
+        <div class="field">
+          <label for="f-email">Your email <span class="req" aria-hidden="true">*</span>
+            <span class="hint" id="f-email-hint">So we can write back to you</span></label>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" aria-describedby="f-email-hint f-email-err">
+          <span class="error-msg" id="f-email-err"></span>
+        </div>
+
+        <div class="field">
+          <label for="f-topic">What's it about?</label>
+          <select id="f-topic" name="topic">
+            <option>General question</option>
+            <option>Tickets</option>
+            <option>Dates and times</option>
+            <option>Pit party</option>
+            <option>Group visit</option>
+            <option>Something else</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-message">Your message <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="f-message" name="message" required maxlength="1500" aria-describedby="f-message-count f-message-err"></textarea>
+          <div class="counter" id="f-message-count" aria-live="polite">0 of 1500 characters</div>
+          <span class="error-msg" id="f-message-err"></span>
+        </div>
+
+        <div class="hp" aria-hidden="true">
+          <label for="f-website">Leave this empty</label>
+          <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button class="btn btn-primary" type="submit" id="f-submit">Send message</button>
+
+        <div class="form-status" id="form-status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0"><strong>Mudhog Mayhem</strong> &middot; Tri-County Fairgrounds &middot; Three weekends every summer</p>
+    <p style="margin:0"><a href="#contact">Contact us</a> &middot; <a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ===== EDIT THIS: the email address where questions should go ===== */
+  var CONTACT_EMAIL = "info@example.com";
+
+  var ADULT_PRICE = 18, KID_PRICE = 9, MAX_QTY = 50;
+
+  /* ---------- Mobile nav ---------- */
+  var toggle = document.querySelector(".nav-toggle");
+  var nav = document.getElementById("site-nav");
+  function setNav(open, returnFocus) {
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.textContent = open ? "Close" : "Menu";
+    nav.classList.toggle("open", open);
+    if (!open && returnFocus) toggle.focus();
+  }
+  toggle.addEventListener("click", function () {
+    setNav(toggle.getAttribute("aria-expanded") !== "true");
+  });
+  nav.addEventListener("click", function (e) {
+    if (e.target.closest("a")) setNav(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && nav.classList.contains("open")) setNav(false, true);
+  });
+  document.addEventListener("click", function (e) {
+    if (nav.classList.contains("open") && !nav.contains(e.target) && !toggle.contains(e.target)) setNav(false);
+  });
+  var mq = window.matchMedia("(min-width: 761px)");
+  function onMq() { if (mq.matches) setNav(false); }
+  if (mq.addEventListener) mq.addEventListener("change", onMq); else if (mq.addListener) mq.addListener(onMq);
+
+  /* ---------- Ticket calculator ---------- */
+  var adult = document.getElementById("qty-adult");
+  var kid = document.getElementById("qty-kid");
+  var totalOut = document.getElementById("calc-total");
+
+  function readQty(input) {
+    // Accept only whole numbers 0..MAX_QTY; anything else counts as 0 for the total.
+    var raw = String(input.value).trim();
+    if (!/^\d+$/.test(raw)) return 0;
+    return Math.min(parseInt(raw, 10), MAX_QTY);
+  }
+  function normalize(input) {
+    // On blur/change, snap the visible value to a valid whole number.
+    input.value = readQty(input);
+  }
+  function updateButtons() {
+    document.querySelectorAll(".stepper button").forEach(function (b) {
+      var q = readQty(document.getElementById(b.dataset.target));
+      var step = parseInt(b.dataset.step, 10);
+      b.disabled = step < 0 ? q <= 0 : q >= MAX_QTY;
+    });
+  }
+  function updateTotal() {
+    var a = readQty(adult), k = readQty(kid);
+    var total = a * ADULT_PRICE + k * KID_PRICE;
+    var parts = [];
+    parts.push(a + (a === 1 ? " adult" : " adults"));
+    parts.push(k + (k === 1 ? " kid" : " kids"));
+    totalOut.textContent = "$" + total.toLocaleString("en-US");
+    totalOut.setAttribute("aria-label", "$" + total + " for " + parts.join(" and "));
+    updateButtons();
+  }
+  [adult, kid].forEach(function (input) {
+    input.addEventListener("input", updateTotal);
+    input.addEventListener("change", function () { normalize(input); updateTotal(); });
+    input.addEventListener("blur", function () { normalize(input); updateTotal(); });
+    // Block characters that can't make a whole number (e, +, -, .)
+    input.addEventListener("keydown", function (e) {
+      if (["e", "E", "+", "-", ".", ","].indexOf(e.key) !== -1) e.preventDefault();
+    });
+    // Stop the mouse wheel from silently changing the number while scrolling the page
+    input.addEventListener("wheel", function () { if (document.activeElement === input) input.blur(); }, { passive: true });
+  });
+  document.querySelectorAll(".stepper button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var input = document.getElementById(b.dataset.target);
+      var q = readQty(input) + parseInt(b.dataset.step, 10);
+      input.value = Math.max(0, Math.min(MAX_QTY, q));
+      updateTotal();
+      // If the button just got disabled, keep focus on something usable
+      if (b.disabled) input.focus();
+    });
+  });
+  updateTotal();
+
+  /* ---------- Contact form ---------- */
+  var form = document.getElementById("contact-form");
+  form.setAttribute("action", "mailto:" + CONTACT_EMAIL);
+  var fName = document.getElementById("f-name");
+  var fEmail = document.getElementById("f-email");
+  var fTopic = document.getElementById("f-topic");
+  var fMsg = document.getElementById("f-message");
+  var fHp = document.getElementById("f-website");
+  var counter = document.getElementById("f-message-count");
+  var summary = document.getElementById("form-summary");
+  var summaryList = document.getElementById("form-summary-list");
+  var statusBox = document.getElementById("form-status");
+  var submitBtn = document.getElementById("f-submit");
+  var MSG_MAX = 1500, MSG_MIN = 10;
+
+  // Counter text updates visually on every keystroke but only announces near the limit.
+  function updateCounter() {
+    var n = fMsg.value.length;
+    counter.textContent = n + " of " + MSG_MAX + " characters";
+    counter.classList.toggle("over", n >= MSG_MAX);
+    counter.setAttribute("aria-live", n > MSG_MAX - 100 ? "polite" : "off");
+  }
+  fMsg.addEventListener("input", updateCounter);
+  updateCounter();
+
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function validators() {
+    return [
+      { el: fName, err: "f-name-err", check: function () {
+          var v = fName.value.trim();
+          if (!v) return "Please enter your name.";
+          return "";
+        } },
+      { el: fEmail, err: "f-email-err", check: function () {
+          var v = fEmail.value.trim();
+          if (!v) return "Please enter your email so we can reply.";
+          if (!EMAIL_RE.test(v) || v.indexOf("..") !== -1) return "That email doesn't look right. It should look like name@example.com.";
+          return "";
+        } },
+      { el: fMsg, err: "f-message-err", check: function () {
+          var v = fMsg.value.trim();
+          if (!v) return "Please type your question or message.";
+          if (v.length < MSG_MIN) return "Your message is a bit short. Please add a few more words.";
+          if (v.length > MSG_MAX) return "Your message is too long. Please keep it under " + MSG_MAX + " characters.";
+          return "";
+        } }
+    ];
+  }
+
+  function showError(v, msg) {
+    document.getElementById(v.err).textContent = msg;
+    v.el.setAttribute("aria-invalid", msg ? "true" : "false");
+  }
+
+  // Re-check a field when the user leaves it, but only after they've typed something
+  // or after a failed submit, so we don't nag on first tab-through.
+  var submittedOnce = false;
+  validators().forEach(function (v) {
+    v.el.addEventListener("blur", function () {
+      if (submittedOnce || v.el.value.trim()) showError(v, v.check());
+    });
+    v.el.addEventListener("input", function () {
+      if (v.el.getAttribute("aria-invalid") === "true") showError(v, v.check());
+    });
+  });
+
+  function buildBody() {
+    return "Name: " + fName.value.trim() +
+      "\nEmail: " + fEmail.value.trim() +
+      "\nTopic: " + fTopic.value +
+      "\n\n" + fMsg.value.trim();
+  }
+
+  var sending = false;
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (sending) return;
+    submittedOnce = true;
+    statusBox.innerHTML = "";
+
+    // Spam bots fill hidden fields; quietly pretend success.
+    if (fHp.value) { showSuccess(null); form.reset(); updateCounter(); return; }
+
+    var problems = [];
+    validators().forEach(function (v) {
+      var msg = v.check();
+      showError(v, msg);
+      if (msg) problems.push({ id: v.el.id, msg: msg });
+    });
+
+    summaryList.innerHTML = "";
+    if (problems.length) {
+      problems.forEach(function (p) {
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.href = "#" + p.id;
+        a.textContent = p.msg;
+        a.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          document.getElementById(p.id).focus();
+        });
+        li.appendChild(a);
+        summaryList.appendChild(li);
+      });
+      summary.classList.add("show");
+      summary.focus();
+      return;
+    }
+    summary.classList.remove("show");
+
+    sending = true;
+    submitBtn.disabled = true;
+    var subject = "Mudhog Mayhem question: " + fTopic.value;
+    var body = buildBody();
+    var href = "mailto:" + CONTACT_EMAIL +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+
+    showSuccess(subject + "\n\n" + body);
+    window.location.href = href;
+
+    // Re-enable after a moment so a second message can be sent if needed.
+    setTimeout(function () { sending = false; submitBtn.disabled = false; }, 2500);
+  });
+
+  function showSuccess(text) {
+    var wrap = document.createElement("div");
+    wrap.className = "ok";
+    var h = document.createElement("h3");
+    h.textContent = "Your email app should open now";
+    wrap.appendChild(h);
+    var p = document.createElement("p");
+    p.textContent = "Press send in your email app to reach us. If nothing opened, copy your message below and email it to ";
+    var a = document.createElement("a");
+    a.href = "mailto:" + CONTACT_EMAIL;
+    a.textContent = CONTACT_EMAIL;
+    p.appendChild(a);
+    p.appendChild(document.createTextNode("."));
+    wrap.appendChild(p);
+
+    if (text) {
+      var lbl = document.createElement("label");
+      lbl.setAttribute("for", "f-copy");
+      lbl.textContent = "Your message";
+      lbl.style.fontWeight = "700";
+      lbl.style.display = "block";
+      var ta = document.createElement("textarea");
+      ta.id = "f-copy";
+      ta.readOnly = true;
+      ta.value = text;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-ghost";
+      btn.style.marginTop = ".6rem";
+      btn.textContent = "Copy message";
+      var note = document.createElement("span");
+      note.setAttribute("role", "status");
+      note.style.marginLeft = ".75rem";
+      btn.addEventListener("click", function () {
+        function fallback() {
+          ta.focus(); ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+          note.textContent = ok ? "Copied." : "Select the text above and copy it.";
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () { note.textContent = "Copied."; }, fallback);
+        } else { fallback(); }
+      });
+      wrap.appendChild(lbl);
+      wrap.appendChild(ta);
+      wrap.appendChild(btn);
+      wrap.appendChild(note);
+    }
+    statusBox.appendChild(wrap);
+  }
+})();
+</script>
+</body>
+</html>

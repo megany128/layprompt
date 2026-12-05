@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vectorgrid — Time-series database for infrastructure teams</title>
+<meta name="description" content="Vectorgrid ingests millions of metric points per second and answers p99 queries in milliseconds. Built for infrastructure teams that can't afford to sample.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0E11">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1' y='1' width='22' height='22' rx='4' fill='%230B0E11' stroke='%2345EFA5'/%3E%3Cpolyline points='4,13 9,13 11,6 14,18 16,10 20,10' fill='none' stroke='%2345EFA5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --bg:#0B0E11;
+  --bg-raised:#10151B;
+  --panel:#0E1319;
+  --line:#1C232B;
+  --line-strong:#2B3540;
+  --text:#E9EEF3;
+  --text-2:#ABB6C0;
+  --text-3:#7E8B96;
+  --accent:#45EFA5;
+  --accent-dim:rgba(69,239,165,.14);
+  --accent-ink:#05231606;
+  --on-accent:#052015;
+  --amber:#F5B84A;
+  --red:#F27D7D;
+  --mono:ui-monospace,"SF Mono","Cascadia Code","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --radius:8px;
+  --header-h:60px;
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+[hidden]{display:none !important}
+img,svg{display:block}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+::selection{background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.12;margin:0}
+p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.container{width:min(1120px,100% - 40px);margin-inline:auto}
+.skip-link{
+  position:fixed;top:10px;left:10px;z-index:200;
+  background:var(--accent);color:var(--on-accent);
+  font-family:var(--mono);font-size:13px;
+  padding:10px 16px;border-radius:6px;
+  transform:translateY(-64px);
+}
+.skip-link:focus{transform:none}
+section{scroll-margin-top:calc(var(--header-h) + 16px)}
+
+/* ---------- shared type ---------- */
+.kicker{
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:16px;
+}
+.section{padding:88px 0;border-top:1px solid var(--line)}
+.section h2{font-size:clamp(1.7rem,3.4vw,2.4rem);max-width:22ch}
+.section .lede{color:var(--text-2);max-width:58ch;margin-top:14px;font-size:16.5px}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:13.5px;font-weight:600;letter-spacing:.02em;
+  padding:12px 20px;border-radius:6px;border:1px solid transparent;
+  text-decoration:none;transition:transform .12s ease,background-color .15s ease,border-color .15s ease;
+  white-space:nowrap;
+}
+.btn:hover{text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{background:#63f5b6}
+.btn-primary:disabled{opacity:.55;cursor:wait;transform:none}
+.btn-ghost{border-color:var(--line-strong);color:var(--text)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-sm{padding:9px 14px;font-size:12.5px}
+.btn .arr{transition:transform .15s ease}
+.btn:hover .arr{transform:translateX(3px)}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(11,14,17,.85);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid transparent;
+  transition:border-color .2s ease;
+}
+.site-header.scrolled{border-bottom-color:var(--line)}
+.header-inner{display:flex;align-items:center;gap:28px;height:var(--header-h)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.brand:hover{text-decoration:none}
+.brand svg{width:24px;height:24px}
+.brand-word{font-family:var(--mono);font-size:16px;font-weight:700;letter-spacing:-.02em}
+.brand-accent{color:var(--accent)}
+.site-nav{display:flex;gap:26px;margin-left:12px}
+.site-nav a{
+  font-family:var(--mono);font-size:13px;color:var(--text-2);
+  text-decoration:none;padding:6px 2px;
+}
+.site-nav a:hover{color:var(--text);text-decoration:none}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:12px}
+.nav-toggle{
+  display:none;width:42px;height:42px;align-items:center;justify-content:center;
+  border:1px solid var(--line-strong);border-radius:6px;color:var(--text);
+}
+.nav-toggle:hover{border-color:var(--accent)}
+.nav-toggle[aria-expanded="true"] .icon-burger{display:none}
+.nav-toggle[aria-expanded="false"] .icon-close{display:none}
+.mobile-menu{
+  position:absolute;top:100%;left:0;right:0;
+  background:var(--bg-raised);border-bottom:1px solid var(--line);
+  padding:10px 20px 22px;
+}
+.mobile-menu a{
+  display:block;padding:13px 4px;font-family:var(--mono);font-size:15px;
+  color:var(--text);text-decoration:none;border-bottom:1px solid var(--line);
+}
+.mobile-menu a:hover{color:var(--accent)}
+.mobile-menu .btn{margin-top:16px;width:100%;justify-content:center}
+.mobile-menu nav:last-of-type{border-bottom:0}
+@media (max-width:880px){
+  .site-nav{display:none}
+  .nav-toggle{display:flex}
+  .header-cta{display:none}
+}
+
+/* ---------- hero ---------- */
+.hero{padding:84px 0 72px}
+.hero h1{
+  font-size:clamp(2.5rem,6.4vw,4.35rem);
+  letter-spacing:-.035em;line-height:1.04;max-width:16ch;
+}
+.hero h1 .dot{color:var(--accent)}
+.lede{color:var(--text-2);font-size:clamp(1rem,1.6vw,1.14rem);max-width:56ch;margin-top:22px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.stat-strip{
+  list-style:none;margin:44px 0 0;padding:0;
+  display:flex;flex-wrap:wrap;row-gap:18px;
+}
+.stat-strip li{
+  padding:2px 26px 2px 0;margin-right:26px;
+  border-right:1px solid var(--line-strong);
+}
+.stat-strip li:last-child{border-right:0;margin-right:0}
+.stat-strip .v{font-family:var(--mono);font-size:19px;font-weight:700;color:var(--text)}
+.stat-strip .l{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);margin-top:2px}
+@media (max-width:640px){
+  .stat-strip li{border-right:0;padding-right:0;margin-right:0;width:calc(50% - 10px)}
+}
+
+/* ---------- live chart ---------- */
+.chart-wrap{margin-top:48px}
+.chart-panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 18px 12px;
+}
+.chart-head{
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.chart-title{font-family:var(--mono);font-size:12.5px;color:var(--text-2);display:flex;align-items:center;gap:8px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+@media (prefers-reduced-motion:no-preference){
+  .live-dot{animation:pulse 2s ease infinite}
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.chart-counter{font-family:var(--mono);font-size:12.5px;color:var(--text-3)}
+.chart-counter strong{color:var(--text);font-weight:600}
+.chart{position:relative;height:320px;touch-action:pan-y;cursor:crosshair;border-radius:4px}
+.chart:focus-visible{outline-offset:4px}
+.chart canvas{width:100%;height:100%;display:block}
+.chart-fallback{color:var(--text-2);font-size:13px;padding:24px 4px}
+.chart-hint{font-family:var(--mono);font-size:11.5px;color:var(--text-3);margin-top:8px}
+@media (max-width:640px){.chart{height:230px}}
+
+/* ---------- query console ---------- */
+.split{display:grid;grid-template-columns:5fr 7fr;gap:52px;align-items:start}
+@media (max-width:900px){.split{grid-template-columns:1fr;gap:36px}}
+.console{
+  background:var(--bg-raised);border:1px solid var(--line-strong);border-radius:var(--radius);
+  overflow:hidden;
+}
+.console-head{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  padding:12px 16px;border-bottom:1px solid var(--line);
+  background:var(--panel);
+}
+.console-title{font-size:12px;color:var(--text-3);letter-spacing:.05em}
+.console-status{font-size:11.5px;color:var(--text-2);display:flex;align-items:center;gap:7px}
+.console-status .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.console-status[data-state="running"] .dot{background:var(--amber)}
+.console-status[data-state="running"] .dot{animation:pulse 1s ease infinite}
+.console-presets{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.preset{
+  font-family:var(--mono);font-size:12px;color:var(--text-2);
+  border:1px solid var(--line-strong);border-radius:5px;padding:7px 11px;
+  transition:border-color .15s ease,color .15s ease,background-color .15s ease;
+}
+.preset:hover{border-color:var(--accent);color:var(--text)}
+.preset:disabled{opacity:.45;cursor:wait}
+.preset.active{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
+.console-body{padding:18px 16px 20px;font-family:var(--mono);font-size:13px;min-height:230px}
+.console-line{display:flex;gap:8px;color:var(--text)}
+.prompt{color:var(--accent);flex:none}
+.caret{display:inline-block;width:8px;height:16px;background:var(--accent);margin-top:2px}
+@media (prefers-reduced-motion:no-preference){
+  .caret{animation:blink 1.05s steps(1) infinite}
+}
+@keyframes blink{50%{opacity:0}}
+.console-hint{color:var(--text-3);font-size:12px;margin-top:10px}
+.scan-line{color:var(--text-3);font-size:12.5px;margin-top:12px}
+.result-meta{
+  display:flex;align-items:center;gap:8px;margin-top:16px;
+  color:var(--accent);font-size:12.5px;
+}
+.result-meta svg{width:14px;height:14px;flex:none}
+.result-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}
+.result-table th{
+  text-align:left;font-weight:600;color:var(--text-3);
+  font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  padding:6px 8px;border-bottom:1px solid var(--line-strong);
+}
+.result-table td{padding:7px 8px;border-bottom:1px solid var(--line);color:var(--text)}
+.result-table tr:last-child td{border-bottom:0}
+.result-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.result-table th.num{text-align:right}
+.bar-cell{width:38%}
+.bar{display:block;height:5px;border-radius:3px;background:rgba(69,239,165,.45);min-width:2px}
+.tag{font-size:11.5px;padding:2px 8px;border-radius:4px;border:1px solid}
+.tag.ok{color:var(--accent);border-color:rgba(69,239,165,.4);background:rgba(69,239,165,.08)}
+.tag.warn{color:var(--amber);border-color:rgba(245,184,74,.4);background:rgba(245,184,74,.08)}
+.tag.bad{color:var(--red);border-color:rgba(242,125,125,.4);background:rgba(242,125,125,.08)}
+
+/* ---------- architecture ---------- */
+.spec-list{margin-top:48px;border-bottom:1px solid var(--line)}
+.spec-row{
+  display:grid;grid-template-columns:64px 1fr 280px;gap:28px;
+  padding:30px 0;border-top:1px solid var(--line);
+}
+.spec-num{font-size:14px;color:var(--accent);padding-top:5px}
+.spec-row h3{font-size:19px;letter-spacing:-.01em}
+.spec-row p{color:var(--text-2);font-size:15px;margin-top:8px;max-width:56ch}
+.spec-meta{
+  font-size:12px;color:var(--text-3);line-height:1.9;
+  align-self:start;padding:10px 14px;
+  border:1px solid var(--line);border-radius:6px;background:var(--panel);
+  overflow-wrap:break-word;
+}
+.spec-meta b{color:var(--text-2);font-weight:600}
+@media (max-width:900px){
+  .spec-row{grid-template-columns:44px 1fr;gap:8px 18px}
+  .spec-meta{grid-column:2}
+}
+@media (max-width:520px){
+  .spec-row{grid-template-columns:1fr}
+  .spec-num{padding-top:0}
+  .spec-meta{grid-column:1}
+}
+
+/* ---------- performance ---------- */
+.table-scroll{overflow-x:auto;margin-top:40px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+.perf-table{width:100%;border-collapse:collapse;min-width:640px;font-size:14px}
+.perf-table th{
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--text-3);text-align:left;font-weight:600;
+  padding:12px 18px;border-bottom:1px solid var(--line-strong);white-space:nowrap;
+}
+.perf-table td{padding:13px 18px;border-bottom:1px solid var(--line)}
+.perf-table tr:last-child td{border-bottom:0}
+.perf-table td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.perf-table td.hi{color:var(--accent);font-weight:600}
+.perf-table tbody tr:hover{background:rgba(255,255,255,.02)}
+.perf-notes{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:26px}
+.perf-notes p{color:var(--text-2);font-size:14.5px;padding-left:14px;border-left:2px solid var(--accent)}
+.footnote{font-family:var(--mono);font-size:11.5px;color:var(--text-3);margin-top:28px}
+@media (max-width:700px){.perf-notes{grid-template-columns:1fr}}
+
+/* ---------- demo / form ---------- */
+.demo h2{max-width:20ch}
+.demo-list{list-style:none;margin:26px 0 0;padding:0;counter-reset:step}
+.demo-list li{
+  counter-increment:step;position:relative;
+  padding:13px 0 13px 44px;border-bottom:1px solid var(--line);
+  color:var(--text-2);font-size:15px;
+}
+.demo-list li::before{
+  content:"0" counter(step);
+  position:absolute;left:0;top:14px;
+  font-family:var(--mono);font-size:12px;color:var(--accent);
+}
+.async-note{margin-top:24px;color:var(--text-2);font-size:14.5px}
+.form-panel{
+  background:var(--bg-raised);border:1px solid var(--line-strong);border-radius:var(--radius);
+  padding:30px 28px;
+}
+.form-panel h3{font-size:18px;margin-bottom:4px}
+.form-panel .form-sub{color:var(--text-3);font-size:13px;margin-bottom:22px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+.field-full{grid-column:1 / -1}
+@media (max-width:560px){.form-grid{grid-template-columns:1fr}.form-panel{padding:24px 20px}}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
+.field label .opt{color:var(--text-3);font-weight:400}
+.field input,.field select,.field textarea{
+  width:100%;background:var(--bg);color:var(--text);
+  border:1px solid var(--line-strong);border-radius:6px;
+  font-family:var(--mono);font-size:14px;padding:11px 12px;
+  transition:border-color .15s ease;
+}
+.field textarea{resize:vertical;min-height:96px}
+.field select{appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%237E8B96' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;
+  padding-right:36px;
+}
+.field input::placeholder,.field textarea::placeholder{color:var(--text-3)}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{
+  border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px;
+}
+.field input[aria-invalid="true"],.field select[aria-invalid="true"]{border-color:var(--red)}
+.field-error{display:none;color:var(--red);font-size:13px;margin-top:6px}
+.field-error.visible{display:block}
+.form-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px}
+.form-note{font-size:12.5px;color:var(--text-3);font-family:var(--mono)}
+.spinner{
+  display:none;width:14px;height:14px;flex:none;border-radius:50%;
+  border:2px solid rgba(5,32,21,.3);border-top-color:var(--on-accent);
+}
+.is-sending .spinner{display:inline-block}
+@media (prefers-reduced-motion:no-preference){
+  .is-sending .spinner{animation:spin .7s linear infinite}
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.success-panel{text-align:left}
+.success-icon{
+  width:44px;height:44px;border-radius:50%;background:var(--accent-dim);
+  display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+}
+.success-icon svg{width:22px;height:22px}
+.success-panel h3{font-size:22px}
+.success-panel p{color:var(--text-2);font-size:15px;margin-top:12px;max-width:46ch}
+.success-panel .small{font-size:13px;color:var(--text-3)}
+.success-panel .btn{margin-top:24px}
+
+/* ---------- footer ---------- */
+.site-footer{border-top:1px solid var(--line);padding:44px 0 52px;margin-top:40px}
+.footer-inner{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center}
+.footer-nav{display:flex;gap:22px;flex-wrap:wrap}
+.footer-nav a{font-family:var(--mono);font-size:12.5px;color:var(--text-2)}
+.footer-nav a:hover{color:var(--text)}
+.footer-status{margin-left:auto;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--text-3)}
+.footer-status .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.footer-legal{width:100%;font-family:var(--mono);font-size:11.5px;color:var(--text-3);margin-top:6px}
+@media (max-width:720px){.footer-status{margin-left:0;width:100%}}
+
+/* ---------- reveal ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .js .reveal{opacity:0;transform:translateY(14px);
+    transition:opacity .55s ease,transform .55s cubic-bezier(.22,.61,.36,1);
+    transition-delay:var(--d,0s)}
+  .js .reveal.in{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Vectorgrid — back to top">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <rect x="1" y="1" width="22" height="22" rx="4" fill="none" stroke="#2B3540"/>
+        <polyline points="4,13 9,13 11,6 14,18 16,10 20,10" fill="none" stroke="#45EFA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">vector<span class="brand-accent">grid</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#query">Live query</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#performance">Performance</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm header-cta" href="#demo">Request demo <span class="arr" aria-hidden="true">→</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="icon-burger" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+          <path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <svg class="icon-close" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+          <path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Mobile">
+      <a href="#query">Live query</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#performance">Performance</a>
+    </nav>
+    <a class="btn btn-primary" href="#demo">Request demo <span class="arr" aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= hero ================= -->
+  <section class="hero" id="top" aria-label="Introduction">
+    <div class="container">
+      <p class="kicker reveal">// time-series database · built for infrastructure teams</p>
+      <h1 class="reveal" style="--d:.05s">Millions of points in<span class="dot">.</span><br>Milliseconds out<span class="dot">.</span></h1>
+      <p class="lede reveal" style="--d:.1s">Vectorgrid is the time-series database for teams that can't afford to sample. 42 million points per second per node, p99 queries at 7.4&nbsp;ms across a billion active series — and the Grafana dashboards you already have keep working.</p>
+      <div class="hero-cta reveal" style="--d:.15s">
+        <a class="btn btn-primary" href="#demo">Request a demo <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#query">Run a live query</a>
+      </div>
+      <ul class="stat-strip reveal" style="--d:.2s" aria-label="Key numbers">
+        <li><span class="v">42M</span><span class="l">pts/sec per node</span></li>
+        <li><span class="v">7.4 ms</span><span class="l">p99 at 1B series</span></li>
+        <li><span class="v">14:1</span><span class="l">compression vs raw</span></li>
+        <li><span class="v">400 days</span><span class="l">retention in 2.1 TB</span></li>
+      </ul>
+    </div>
+
+    <div class="container chart-wrap reveal" style="--d:.25s">
+      <div class="chart-panel">
+        <div class="chart-head">
+          <p class="chart-title"><span class="live-dot" aria-hidden="true"></span> live · cluster ingest rate (pts/s)</p>
+          <p class="chart-counter"><strong id="ingest-counter">0</strong> points since you opened this page</p>
+        </div>
+        <div class="chart" id="chart" tabindex="0" role="group"
+             aria-label="Live chart of ingest rate across a twelve-node cluster. Use the left and right arrow keys to inspect individual points; Home and End jump to the oldest and newest point."
+             aria-describedby="chart-hint">
+          <canvas id="chart-canvas" aria-hidden="true"></canvas>
+          <span class="sr-only" id="chart-live" aria-live="polite"></span>
+          <p class="chart-fallback mono" id="chart-fallback" hidden>
+            Live chart unavailable in this browser. Current cluster ingest: ~41.8M points/s · p99 read latency 6.9 ms.
+          </p>
+        </div>
+        <p class="chart-hint" id="chart-hint">Hover, touch, or use ← → to inspect any point.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= live query console ================= -->
+  <section class="section" id="query" aria-labelledby="query-title">
+    <div class="container split">
+      <div class="reveal">
+        <p class="kicker">// try the read path</p>
+        <h2 id="query-title">Ask something unreasonable.</h2>
+        <p class="lede">This console replays a 1.3-billion-series production snapshot through Vectorgrid's read path. These are real query shapes our customers run on a regular Tuesday — pick one and watch the samples scan.</p>
+        <p class="lede">No sampling, no pre-aggregation, no caching tricks between runs. Just the index doing its job.</p>
+      </div>
+      <div class="console reveal" id="console" aria-busy="false">
+        <div class="console-head">
+          <span class="console-title mono">vectorgrid · read path · us-east-1</span>
+          <span class="console-status mono" id="console-status" data-state="ready"><span class="dot" aria-hidden="true"></span><span id="status-text">ready</span></span>
+        </div>
+        <div class="console-presets" role="group" aria-label="Example queries">
+          <button type="button" class="preset" data-preset="latency">p99 latency by region</button>
+          <button type="button" class="preset" data-preset="burn">error budget burn</button>
+          <button type="button" class="preset" data-preset="cardinality">top series by cardinality</button>
+        </div>
+        <div class="console-body mono">
+          <div class="console-line" aria-hidden="true">
+            <span class="prompt">&gt;</span><span id="query-text"></span><span class="caret" id="caret" hidden></span>
+          </div>
+          <p class="console-hint" id="console-hint"># pick a query above — it runs against the full dataset</p>
+          <p class="scan-line" id="scan-line" hidden>scanning <span id="scan-count">0</span> samples…</p>
+          <div id="console-result" hidden>
+            <div class="result-meta">
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 8.5 6 12l7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span id="result-meta"></span>
+            </div>
+            <table class="result-table" id="result-table"></table>
+          </div>
+          <span class="sr-only" id="console-live" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= architecture ================= -->
+  <section class="section" id="architecture" aria-labelledby="arch-title">
+    <div class="container">
+      <div class="reveal">
+        <p class="kicker">// how it works</p>
+        <h2 id="arch-title">Boring by design. Fast by consequence.</h2>
+        <p class="lede">Every architectural decision optimizes the same two numbers: points per second in, milliseconds out. Everything else was refused.</p>
+      </div>
+      <div class="spec-list">
+        <div class="spec-row reveal">
+          <p class="spec-num mono" aria-hidden="true">01</p>
+          <div>
+            <h3>Time-partitioned, columnar, compressed</h3>
+            <p>Every series lands in day-sized partitions, sorted by series and compressed with delta-plus-Gorilla encoding. A 30-day range query reads exactly 30 partitions — never the whole database — and 400 days of a billion-series dataset fits in 2.1&nbsp;TB.</p>
+          </div>
+          <p class="spec-meta mono">partition <b>1d</b> · sort <b>series_id</b><br>codec <b>delta + gorilla</b> → <b>14:1</b></p>
+        </div>
+        <div class="spec-row reveal">
+          <p class="spec-num mono" aria-hidden="true">02</p>
+          <div>
+            <h3>A cardinality-aware index</h3>
+            <p>High-cardinality labels are where time-series databases go to die. Vectorgrid stores posting lists as Roaring bitmaps per label pair, so a million distinct pod names degrade lookup gently instead of taking the cluster down at 3&nbsp;a.m.</p>
+          </div>
+          <p class="spec-meta mono">postings <b>roaring bitmap</b><br>lookup <b>O(k)</b> over k label pairs</p>
+        </div>
+        <div class="spec-row reveal">
+          <p class="spec-num mono" aria-hidden="true">03</p>
+          <div>
+            <h3>Ingest without backpressure</h3>
+            <p>Writes are append-only into a per-core write-ahead log, batched and fsynced in groups. Per-tenant quotas and rate limits are enforced at the door — one noisy tenant can't starve the rest of the fleet.</p>
+          </div>
+          <p class="spec-meta mono">wal <b>fsync-batch</b> · <b>42M</b> pts/s/node<br>quotas <b>per tenant</b></p>
+        </div>
+        <div class="spec-row reveal">
+          <p class="spec-num mono" aria-hidden="true">04</p>
+          <div>
+            <h3>Native PromQL and SQL</h3>
+            <p>Point Grafana at Vectorgrid and your dashboards work — no proxy, no translation layer, no agent swap. The same data answers SQL for the people who join metrics to tickets and invoices.</p>
+          </div>
+          <p class="spec-meta mono">langs <b>promql · sql</b><br>transport <b>remote read + write</b></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= performance ================= -->
+  <section class="section" id="performance" aria-labelledby="perf-title">
+    <div class="container">
+      <div class="reveal">
+        <p class="kicker">// benchmarks</p>
+        <h2 id="perf-title">Numbers you can take to your staff engineer.</h2>
+        <p class="lede">No twelve-node benchmarking cluster, no sampling, no rollups. One commodity node with NVMe — the kind you already have too many of.</p>
+      </div>
+      <div class="table-scroll reveal">
+        <table class="perf-table">
+          <caption class="sr-only">Query latencies on a dataset of one billion active series</caption>
+          <thead>
+            <tr>
+              <th scope="col">Query pattern</th>
+              <th scope="col">Samples scanned</th>
+              <th scope="col">p50</th>
+              <th scope="col">p99</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Instant rate, 1k series, 5-minute window</td>
+              <td class="num">8.2M</td>
+              <td class="num">1.1 ms</td>
+              <td class="num hi">2.1 ms</td>
+            </tr>
+            <tr>
+              <td>p99 histogram grouped by region, 1B series</td>
+              <td class="num">1.2B</td>
+              <td class="num">4.6 ms</td>
+              <td class="num hi">7.4 ms</td>
+            </tr>
+            <tr>
+              <td>Raw sample scan, single series, 100M samples</td>
+              <td class="num">100M</td>
+              <td class="num">48 ms</td>
+              <td class="num hi">61 ms</td>
+            </tr>
+            <tr>
+              <td>Cardinality estimate over the full index</td>
+              <td class="num">— index —</td>
+              <td class="num">71 ms</td>
+              <td class="num hi">88 ms</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="perf-notes reveal">
+        <p>400 days of a billion-series dataset in 2.1&nbsp;TB — 14:1 compression against raw 8-byte floats, verified on real Kubernetes, edge-gateway, and CI-fleet workloads.</p>
+        <p>Run on a single node: 32&nbsp;vCPU, 128&nbsp;GB RAM, one NVMe device. No query cache warm-up between measurements.</p>
+      </div>
+      <p class="footnote reveal">Benchmarks: Vectorgrid 2.8, 2025-06. Reproduce with vgbench — the methodology ships with your demo.</p>
+    </div>
+  </section>
+
+  <!-- ================= demo request ================= -->
+  <section class="section demo" id="demo" aria-labelledby="demo-title">
+    <div class="container split">
+      <div class="reveal">
+        <p class="kicker">// request a demo</p>
+        <h2 id="demo-title">See it on your own data.</h2>
+        <p class="lede">Thirty minutes with an engineer — not a sales deck. We'll push a dataset shaped like yours through Vectorgrid and hand you the numbers to keep.</p>
+        <ol class="demo-list">
+          <li>Live walkthrough on a dataset with your cardinality and retention shape</li>
+          <li>Index and storage review with a solutions engineer</li>
+          <li>Migration plan from Prometheus, InfluxDB, or TimescaleDB</li>
+          <li>Pricing for your actual scale — not a list price</li>
+        </ol>
+        <p class="async-note">Prefer async? Write to <a href="mailto:demos@vectorgrid.dev">demos@vectorgrid.dev</a> and skip the form.</p>
+      </div>
+
+      <div class="form-panel reveal">
+        <form id="demo-form" novalidate>
+          <h3>Request a demo</h3>
+          <p class="form-sub">Fields marked * are required. We reply within one business day.</p>
+
+          <p class="sr-only" id="form-status" role="status" aria-live="polite"></p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-name">Full name *</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" aria-required="true" aria-describedby="err-name">
+              <p class="field-error" id="err-name"></p>
+            </div>
+            <div class="field">
+              <label for="f-email">Work email *</label>
+              <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" aria-required="true" aria-describedby="err-email" placeholder="you@company.com">
+              <p class="field-error" id="err-email"></p>
+            </div>
+            <div class="field">
+              <label for="f-company">Company *</label>
+              <input id="f-company" name="organization" type="text" autocomplete="organization" maxlength="120" aria-required="true" aria-describedby="err-company">
+              <p class="field-error" id="err-company"></p>
+            </div>
+            <div class="field">
+              <label for="f-size">Team size *</label>
+              <select id="f-size" name="team-size" aria-required="true" aria-describedby="err-size">
+                <option value="" selected>Select…</option>
+                <option value="1-10">1–10 engineers</option>
+                <option value="11-50">11–50 engineers</option>
+                <option value="51-200">51–200 engineers</option>
+                <option value="201-1000">201–1,000 engineers</option>
+                <option value="1000+">1,000+ engineers</option>
+              </select>
+              <p class="field-error" id="err-size"></p>
+            </div>
+            <div class="field field-full">
+              <label for="f-stack">What do you run today? <span class="opt">(optional)</span></label>
+              <select id="f-stack" name="current-stack">
+                <option value="" selected>Select…</option>
+                <option value="prometheus">Prometheus</option>
+                <option value="victoriametrics">VictoriaMetrics</option>
+                <option value="influxdb">InfluxDB</option>
+                <option value="timescaledb">TimescaleDB</option>
+                <option value="datadog">Datadog</option>
+                <option value="other">Other / none yet</option>
+              </select>
+            </div>
+            <div class="field field-full">
+              <label for="f-message">Anything specific you want to see? <span class="opt">(optional)</span></label>
+              <textarea id="f-message" name="message" rows="4" maxlength="600" placeholder="e.g. 40k pods, high-cardinality trace IDs, 13-month retention…"></textarea>
+            </div>
+          </div>
+
+          <div class="form-foot">
+            <button class="btn btn-primary" type="submit" id="demo-submit">
+              <span class="spinner" id="submit-spinner" aria-hidden="true"></span>
+              <span id="submit-label">Request demo</span>
+              <span class="arr" id="submit-arr" aria-hidden="true">→</span>
+            </button>
+            <p class="form-note">No mailing lists. One engineer replies. That's it.</p>
+          </div>
+        </form>
+
+        <div class="success-panel" id="demo-success" hidden tabindex="-1">
+          <div class="success-icon">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 8.5 6 12l7.5-8" fill="none" stroke="#45EFA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Request received.</h3>
+          <p id="success-line">Thanks — we'll reply within one business day with times for a walkthrough.</p>
+          <p class="small">While you wait: the live console above runs the same query engine you'd get in the demo.</p>
+          <button class="btn btn-ghost" type="button" id="success-reset">Submit another request</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="brand" href="#top" aria-label="Vectorgrid — back to top">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <rect x="1" y="1" width="22" height="22" rx="4" fill="none" stroke="#2B3540"/>
+        <polyline points="4,13 9,13 11,6 14,18 16,10 20,10" fill="none" stroke="#45EFA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">vector<span class="brand-accent">grid</span></span>
+    </a>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="#query">Live query</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#performance">Performance</a>
+      <a href="#demo">Request demo</a>
+    </nav>
+    <p class="footer-status"><span class="dot" aria-hidden="true"></span> all systems operational · 99.99% uptime, trailing 90 days</p>
+    <p class="footer-legal">© <span id="year">2025</span> Vectorgrid Systems. Built for the people who get paged.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  document.documentElement.classList.add('js');
+
+  /* ---------- helpers ---------- */
+  var $  = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var rmQuery = null;
+  try { rmQuery = window.matchMedia('(prefers-reduced-motion: reduce)'); } catch (e) { /* no matchMedia */ }
+  function reduced() { return rmQuery ? rmQuery.matches : false; }
+
+  var numberFmt = null;
+  try { numberFmt = new Intl.NumberFormat('en-US'); } catch (e) { numberFmt = null; }
+  function fmt(n) {
+    if (numberFmt) { try { return numberFmt.format(n); } catch (e) { /* fall through */ } }
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function fmtC(n) { // compact: 214003120 -> 214.0M
+    if (n >= 1e9) return (n / 1e9).toFixed(1) + 'B';
+    if (n >= 1e6) return (n / 1e6).toFixed(1) + 'M';
+    if (n >= 1e3) return (n / 1e3).toFixed(0) + 'K';
+    return String(n);
+  }
+  function clock(d) {
+    try { return d.toLocaleTimeString('en-US', { hour12: false }); }
+    catch (e) { return d.getHours() + ':' + d.getMinutes() + ':' + d.getSeconds(); }
+  }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  /* ---------- footer year ---------- */
+  var yearEl = $('#year');
+  if (yearEl) { yearEl.textContent = String(new Date().getFullYear()); }
+
+  /* ---------- mobile nav ---------- */
+  (function () {
+    var toggle = $('#nav-toggle');
+    var menu = $('#mobile-menu');
+    if (!toggle || !menu) { return; }
+    function setOpen(open) {
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menu.hidden = !open;
+    }
+    toggle.addEventListener('click', function () {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+    $$('a', menu).forEach(function (a) {
+      a.addEventListener('click', function () { setOpen(false); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !menu.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 880 && !menu.hidden) { setOpen(false); }
+    });
+  })();
+
+  /* ---------- header border on scroll ---------- */
+  (function () {
+    var header = $('#site-header');
+    if (!header) { return; }
+    var update = function () {
+      header.classList.toggle('scrolled', (window.scrollY || 0) > 8);
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  })();
+
+  /* ---------- reveal on scroll ---------- */
+  (function () {
+    var items = $$('.reveal');
+    if (!items.length) { return; }
+    function showAll() { items.forEach(function (el) { el.classList.add('in'); }); }
+    if (reduced() || typeof IntersectionObserver !== 'function') { showAll(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+    // Safety net: anything the observer somehow never fires for becomes visible.
+    setTimeout(showAll, 4000);
+  })();
+
+  /* ---------- ingest counter ---------- */
+  var counter = (function () {
+    var el = $('#ingest-counter');
+    var pts = 0, lastPaint = 0;
+    function paint(force) {
+      if (!el) { return; }
+      var now = Date.now();
+      if (!force && now - lastPaint < 90) { return; }
+      lastPaint = now;
+      var txt = fmt(Math.floor(pts));
+      if (el.textContent !== txt) { el.textContent = txt; }
+    }
+    return {
+      tick: function (dt, rateMillions) { pts += (rateMillions || 42) * 1e6 * dt; paint(false); },
+      bump: function () { pts += 42e6 * (0.94 + Math.random() * 0.12); paint(true); },
+      hasEl: !!el
+    };
+  })();
+
+  /* ---------- live chart ---------- */
+  var chartApi = null;
+  (function () {
+    var wrap = $('#chart');
+    var canvas = $('#chart-canvas');
+    var fallback = $('#chart-fallback');
+    var live = $('#chart-live');
+    if (!wrap || !canvas) { return; }
+    var ctx = null;
+    try { ctx = canvas.getContext('2d'); } catch (e) { ctx = null; }
+    if (!ctx) {
+      canvas.hidden = true;
+      if (fallback) { fallback.hidden = false; }
+      return;
+    }
+
+    var STEP_PX = 4;        // px between points
+    var STEP_MS = 1200;     // real ms between points
+    var VMIN = 16, VMAX = 64;
+    var PAD_L = 48, PAD_R = 16, PAD_T = 34, PAD_B = 26;
+
+    var w = 0, h = 0, dpr = 1;
+    var pts = [];            // {v, p}
+    var walkV = 40, spike = 0;
+    var dataTimer = 0;
+    var scrubIdx = null;     // set by pointer or keyboard
+    var announcedIdx = null;
+    var active = true, rafId = null, lastT = 0;
+
+    function push() {
+      if (spike > 0.4) { spike *= 0.78; } else { spike = 0; }
+      if (Math.random() < 0.022) { spike = 6 + Math.random() * 14; }
+      walkV += (40 - walkV) * 0.04 + (Math.random() - 0.5) * 2.8 + spike * 0.55;
+      walkV = clamp(walkV, 18, 60);
+      var p99 = clamp(2.4 + spike * 0.32 + (walkV - 40) * 0.09 + (Math.random() - 0.5) * 1.3, 2, 15);
+      pts.push({ v: walkV, p: p99 });
+      if (pts.length > capacity()) { pts.shift(); }
+    }
+    function capacity() { return Math.max(10, Math.ceil((w - PAD_L - PAD_R) / STEP_PX) + 3); }
+
+    function resize() {
+      var rect = wrap.getBoundingClientRect();
+      w = Math.max(220, rect.width);
+      h = Math.max(160, rect.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 3);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var cap = capacity();
+      while (pts.length > cap) { pts.shift(); }
+      while (pts.length < cap) { pts.unshift(pts.length ? { v: pts[0].v, p: pts[0].p } : { v: 40, p: 5 }); }
+      if (scrubIdx !== null) { scrubIdx = clamp(scrubIdx, 0, pts.length - 1); }
+      draw();
+    }
+
+    function xFor(i) {
+      var frac = clamp(dataTimer / STEP_MS, 0, 1);
+      return PAD_L + (w - PAD_L - PAD_R) - (pts.length - 1 - i) * STEP_PX - frac * STEP_PX;
+    }
+    function yFor(v) {
+      return PAD_T + (1 - (v - VMIN) / (VMAX - VMIN)) * (h - PAD_T - PAD_B);
+    }
+    function timeFor(i) {
+      return new Date(Date.now() - (pts.length - 1 - i) * STEP_MS);
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      var gridVals = [20, 32, 44, 56];
+      ctx.font = '10px ' + getMono();
+      ctx.textBaseline = 'middle';
+      for (var g = 0; g < gridVals.length; g++) {
+        var gy = yFor(gridVals[g]);
+        ctx.strokeStyle = '#182028';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(PAD_L, gy + 0.5);
+        ctx.lineTo(w - PAD_R, gy + 0.5);
+        ctx.stroke();
+        ctx.fillStyle = '#7E8B96';
+        ctx.textAlign = 'right';
+        ctx.fillText(gridVals[g] + 'M', PAD_L - 8, gy);
+      }
+      // x-axis time labels
+      if (pts.length > 1) {
+        ctx.fillStyle = '#7E8B96';
+        ctx.textAlign = 'center';
+        for (var k = 0; k < 4; k++) {
+          var i = Math.round((pts.length - 1) * k / 3);
+          var lx = clamp(xFor(i), PAD_L + 24, w - PAD_R - 24);
+          ctx.fillText(clock(timeFor(i)), lx, h - PAD_B + 12);
+        }
+      }
+      if (pts.length < 2) { return; }
+      // area fill (flat, low alpha)
+      ctx.beginPath();
+      ctx.moveTo(xFor(0), yFor(pts[0].v));
+      for (var a = 1; a < pts.length; a++) { ctx.lineTo(xFor(a), yFor(pts[a].v)); }
+      ctx.lineTo(xFor(pts.length - 1), h - PAD_B);
+      ctx.lineTo(xFor(0), h - PAD_B);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(69,239,165,0.07)';
+      ctx.fill();
+      // line
+      ctx.beginPath();
+      ctx.moveTo(xFor(0), yFor(pts[0].v));
+      for (var b = 1; b < pts.length; b++) { ctx.lineTo(xFor(b), yFor(pts[b].v)); }
+      ctx.strokeStyle = '#45EFA5';
+      ctx.lineWidth = 1.6;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.stroke();
+      // scrub overlay
+      if (scrubIdx !== null && pts[scrubIdx]) {
+        var sx = xFor(scrubIdx), sy = yFor(pts[scrubIdx].v);
+        ctx.strokeStyle = '#3A4653';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(sx + 0.5, PAD_T - 6);
+        ctx.lineTo(sx + 0.5, h - PAD_B);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(sx, sy, 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#45EFA5';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#0B0E11';
+        ctx.stroke();
+        drawTooltip(sx, pts[scrubIdx], timeFor(scrubIdx));
+      }
+    }
+
+    function drawTooltip(sx, pt, t) {
+      var line1 = clock(t);
+      var line2 = pt.v.toFixed(1) + 'M pts/s · p99 ' + pt.p.toFixed(1) + ' ms';
+      ctx.font = '11px ' + getMono();
+      var bw = Math.max(ctx.measureText(line1).width, ctx.measureText(line2).width) + 18;
+      var bh = 40;
+      var bx = clamp(sx - bw / 2, PAD_L, w - PAD_R - bw);
+      var by = 4;
+      ctx.fillStyle = '#10151B';
+      ctx.strokeStyle = '#2B3540';
+      ctx.lineWidth = 1;
+      // rounded rect
+      var r = 5;
+      ctx.beginPath();
+      ctx.moveTo(bx + r, by);
+      ctx.arcTo(bx + bw, by, bx + bw, by + bh, r);
+      ctx.arcTo(bx + bw, by + bh, bx, by + bh, r);
+      ctx.arcTo(bx, by + bh, bx, by, r);
+      ctx.arcTo(bx, by, bx + bw, by, r);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#7E8B96';
+      ctx.fillText(line1, bx + 9, by + 13);
+      ctx.fillStyle = '#E9EEF3';
+      ctx.font = '600 11.5px ' + getMono();
+      ctx.fillText(line2, bx + 9, by + 28);
+    }
+
+    function getMono() {
+      return 'ui-monospace,"SF Mono",Menlo,Consolas,monospace';
+    }
+
+    function announce(i) {
+      if (!live || i === announcedIdx || !pts[i]) { return; }
+      announcedIdx = i;
+      live.textContent = pts[i].v.toFixed(1) + ' million points per second, p99 ' +
+        pts[i].p.toFixed(1) + ' milliseconds, at ' + clock(timeFor(i));
+    }
+
+    /* pointer scrubbing */
+    function scrubFromX(clientX) {
+      var rect = wrap.getBoundingClientRect();
+      var x = clientX - rect.left;
+      var frac = clamp(dataTimer / STEP_MS, 0, 1);
+      var i = pts.length - 1 - Math.round(((PAD_L + (w - PAD_L - PAD_R) - frac * STEP_PX) - x) / STEP_PX);
+      scrubIdx = clamp(i, 0, pts.length - 1);
+      announce(scrubIdx);
+      if (reduced()) { draw(); }
+    }
+    var pointerSeen = false;
+    wrap.addEventListener('pointermove', function (e) { pointerSeen = true; scrubFromX(e.clientX); });
+    wrap.addEventListener('pointerdown', function (e) { pointerSeen = true; scrubFromX(e.clientX); });
+    wrap.addEventListener('pointerleave', function () {
+      scrubIdx = null; announcedIdx = null;
+      if (reduced()) { draw(); }
+    });
+
+    /* keyboard scrubbing */
+    wrap.addEventListener('keydown', function (e) {
+      var handled = true;
+      var cur = scrubIdx === null ? pts.length - Math.min(6, pts.length) : scrubIdx;
+      var step = e.shiftKey ? 10 : 1;
+      switch (e.key) {
+        case 'ArrowLeft':  scrubIdx = clamp(cur - step, 0, pts.length - 1); break;
+        case 'ArrowRight': scrubIdx = clamp(cur + step, 0, pts.length - 1); break;
+        case 'Home':       scrubIdx = 0; break;
+        case 'End':        scrubIdx = pts.length - 1; break;
+        default: handled = false;
+      }
+      if (handled) {
+        e.preventDefault();
+        announce(scrubIdx);
+        if (reduced() || rafId === null) { draw(); }
+      }
+    });
+
+    /* main loop */
+    function loop(now) {
+      rafId = null;
+      var dt = Math.min((now - lastT) || 16, 100) / 1000;
+      lastT = now;
+      dataTimer += dt * 1000;
+      while (dataTimer >= STEP_MS) { push(); dataTimer -= STEP_MS; }
+      var latest = pts.length ? pts[pts.length - 1].v : 42;
+      counter.tick(dt, latest);
+      draw();
+      if (active && !document.hidden) { rafId = requestAnimationFrame(loop); }
+    }
+    function start() {
+      if (reduced() || rafId !== null || !active || document.hidden) { return; }
+      lastT = performance.now();
+      rafId = requestAnimationFrame(loop);
+    }
+    function stop() {
+      if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+    }
+
+    // pause when scrolled out of view
+    if (typeof IntersectionObserver === 'function') {
+      new IntersectionObserver(function (entries) {
+        active = entries[0].isIntersecting;
+        if (active) { start(); } else { stop(); }
+      }, { threshold: 0 }).observe(wrap);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { stop(); } else { start(); }
+    });
+
+    window.addEventListener('resize', resize);
+    window.addEventListener('orientationchange', resize);
+
+    // seed the buffer, then go
+    var cap = capacity();
+    for (var s = 0; s < cap; s++) { push(); }
+    resize();
+    if (reduced()) { draw(); } else { start(); }
+
+    chartApi = { reducedMotion: reduced };
+  })();
+
+  // Standalone counter fallback (reduced motion or chart unavailable)
+  if (reduced() || !chartApi) {
+    if (counter.hasEl) {
+      counter.bump();
+      setInterval(function () { if (!document.hidden) { counter.bump(); } }, 1000);
+    }
+  }
+
+  /* ---------- query console ---------- */
+  (function () {
+    var consoleEl = $('#console');
+    if (!consoleEl) { return; }
+    var queryText = $('#query-text'), caret = $('#caret'), hint = $('#console-hint');
+    var scanLine = $('#scan-line'), scanCount = $('#scan-count');
+    var resultEl = $('#console-result'), resultMeta = $('#result-meta'), resultTable = $('#result-table');
+    var statusEl = $('#console-status'), statusText = $('#status-text');
+    var liveEl = $('#console-live');
+    var presetBtns = $$('.preset', consoleEl);
+
+    var PRESETS = {
+      latency: {
+        type: 'bar',
+        label: 'p99 latency by region',
+        query: 'histogram_quantile(0.99, sum by (le, region) (rate(api_latency_bucket[5m])))',
+        scan: 1204119330,
+        meta: '6 series · 1.2B samples scanned · 3.2 ms',
+        caption: 'p99 latency by region, in milliseconds',
+        head: ['region', 'share of max', 'p99 (ms)'],
+        rows: [['us-east-1', 6.8], ['us-west-2', 7.4], ['eu-west-1', 7.1], ['ap-southeast-1', 9.2], ['sa-east-1', 11.6], ['eu-central-1', 6.9]],
+        fmt: function (v) { return v.toFixed(1); }
+      },
+      burn: {
+        type: 'status',
+        label: 'error budget burn',
+        query: 'sum by (service) (rate(slo_violations[1h])) / sum by (service) (rate(slo_windows[1h]))',
+        scan: 89211004,
+        meta: '4 services · 89.2M samples scanned · 2.1 ms',
+        caption: 'error budget burn rate by service',
+        head: ['service', 'burn rate', 'budget'],
+        rows: [
+          ['payments-api', 0.4, 'within budget', 'ok'],
+          ['checkout', 1.1, 'watch', 'warn'],
+          ['auth', 0.2, 'within budget', 'ok'],
+          ['search', 2.6, 'burning', 'bad']
+        ]
+      },
+      cardinality: {
+        type: 'bar',
+        label: 'top series by cardinality',
+        query: 'topk(5, count by (job) ({__name__=~".+"}))',
+        scan: 1004003211,
+        meta: '5 series · full index scan · 41 ms',
+        caption: 'top five jobs by active series count',
+        head: ['job', 'share of max', 'active series'],
+        rows: [['node_exporter', 214003120], ['envoy_proxy', 96412871], ['kube_state', 61103254], ['postgres_exporter', 44871936], ['custom_app', 31204118]],
+        fmt: fmtC
+      }
+    };
+
+    var runToken = 0;
+
+    function setStatus(state) {
+      statusEl.setAttribute('data-state', state);
+      statusText.textContent = state;
+    }
+    function setBusy(busy) {
+      consoleEl.setAttribute('aria-busy', busy ? 'true' : 'false');
+      presetBtns.forEach(function (b) { b.disabled = busy; });
+    }
+    function announce(msg) { if (liveEl) { liveEl.textContent = msg; } }
+
+    function renderResult(p) {
+      var html = '<caption class="sr-only">' + p.caption + '</caption>';
+      html += '<thead><tr>';
+      p.head.forEach(function (th, i) {
+        var cls = (p.type === 'bar' && i === 2) || (p.type === 'status' && i === 1) ? ' class="num"' : '';
+        html += '<th scope="col"' + cls + '>' + th + '</th>';
+      });
+      html += '</tr></thead><tbody>';
+      if (p.type === 'bar') {
+        var max = 0;
+        p.rows.forEach(function (r) { max = Math.max(max, r[1]); });
+        p.rows.forEach(function (r) {
+          var pct = Math.max(2, Math.round(r[1] / max * 100));
+          html += '<tr><td>' + r[0] + '</td>' +
+            '<td class="bar-cell"><span class="bar" style="width:' + pct + '%"></span></td>' +
+            '<td class="num">' + p.fmt(r[1]) + '</td></tr>';
+        });
+      } else {
+        p.rows.forEach(function (r) {
+          html += '<tr><td>' + r[0] + '</td><td class="num">' + r[1].toFixed(1) + '×</td>' +
+            '<td><span class="tag ' + r[3] + '">' + r[2] + '</span></td></tr>';
+        });
+      }
+      html += '</tbody>';
+      resultTable.innerHTML = html;
+      resultMeta.textContent = p.meta;
+      resultEl.hidden = false;
+    }
+
+    function finish(token, p) {
+      if (token !== runToken) { return; }
+      scanLine.hidden = true;
+      renderResult(p);
+      setStatus('done');
+      setBusy(false);
+      announce('Query finished: ' + p.label + '. ' + p.meta + '. Results are in the table below.');
+    }
+
+    function beginScan(token, p) {
+      if (token !== runToken) { return; }
+      scanLine.hidden = false;
+      if (reduced()) {
+        scanCount.textContent = fmt(p.scan);
+        setTimeout(function () { finish(token, p); }, 250);
+        return;
+      }
+      var t0 = performance.now();
+      var dur = 520 + Math.random() * 260;
+      (function step() {
+        if (token !== runToken) { return; }
+        var k = Math.min(1, (performance.now() - t0) / dur);
+        scanCount.textContent = fmt(Math.round(p.scan * k));
+        if (k < 1) { requestAnimationFrame(step); }
+        else { setTimeout(function () { finish(token, p); }, 140); }
+      })();
+    }
+
+    function runPreset(key, btn) {
+      var p = PRESETS[key];
+      if (!p) { return; }
+      var token = ++runToken;
+      if (hint) { hint.hidden = true; }
+      resultEl.hidden = true;
+      scanLine.hidden = true;
+      queryText.textContent = '';
+      caret.hidden = false;
+      setStatus('running');
+      setBusy(true);
+      presetBtns.forEach(function (b) { b.classList.remove('active'); });
+      if (btn) { btn.classList.add('active'); }
+      announce('Running query: ' + p.label);
+
+      if (reduced()) {
+        queryText.textContent = p.query;
+        beginScan(token, p);
+        return;
+      }
+      var i = 0;
+      (function type() {
+        if (token !== runToken) { return; }
+        i += 1;
+        queryText.textContent = p.query.slice(0, i);
+        if (i < p.query.length) {
+          setTimeout(type, 10 + Math.random() * 22);
+        } else {
+          setTimeout(function () { beginScan(token, p); }, 200);
+        }
+      })();
+    }
+
+    presetBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        runPreset(btn.getAttribute('data-preset'), btn);
+      });
+    });
+  })();
+
+  /* ---------- demo request form ---------- */
+  (function () {
+    var form = $('#demo-form');
+    if (!form) { return; }
+    var success = $('#demo-success');
+    var successLine = $('#success-line');
+    var statusEl = $('#form-status');
+    var submitBtn = $('#demo-submit');
+    var submitLabel = $('#submit-label');
+    var submitArr = $('#submit-arr');
+    var resetBtn = $('#success-reset');
+
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    var DRAFT_KEY = 'vg-demo-draft';
+
+    var fields = [
+      { input: $('#f-name'),    err: $('#err-name'),    check: function (v) { return v ? '' : 'Enter your name.'; } },
+      { input: $('#f-email'),   err: $('#err-email'),   check: function (v) {
+          if (!v) { return 'Enter your work email.'; }
+          return EMAIL_RE.test(v) ? '' : 'That doesn\u2019t look like a valid email address.';
+        } },
+      { input: $('#f-company'), err: $('#err-company'), check: function (v) { return v ? '' : 'Enter your company name.'; } },
+      { input: $('#f-size'),    err: $('#err-size'),    check: function (v) { return v ? '' : 'Select your team size.'; } }
+    ];
+    var optional = [$('#f-stack'), $('#f-message')];
+    fields = fields.filter(function (f) { return f.input && f.err; });
+
+    function setError(f, msg) {
+      if (msg) {
+        f.err.textContent = msg;
+        f.err.classList.add('visible');
+        f.input.setAttribute('aria-invalid', 'true');
+      } else {
+        f.err.textContent = '';
+        f.err.classList.remove('visible');
+        f.input.removeAttribute('aria-invalid');
+      }
+    }
+    function validateField(f) {
+      var msg = f.check(f.input.value.trim());
+      setError(f, msg);
+      return !msg;
+    }
+
+    /* draft persistence (best effort, never fatal) */
+    function gatherDraft() {
+      var vals = {};
+      fields.concat(optional.filter(Boolean).map(function (i) { return { input: i }; })).forEach(function (f) {
+        if (f.input && f.input.id) { vals[f.input.id] = f.input.value; }
+      });
+      return vals;
+    }
+    function saveDraft() {
+      try { localStorage.setItem(DRAFT_KEY, JSON.stringify(gatherDraft())); } catch (e) { /* private mode etc. */ }
+    }
+    function clearDraft() {
+      try { localStorage.removeItem(DRAFT_KEY); } catch (e) { /* ignore */ }
+    }
+    (function restoreDraft() {
+      var raw = null;
+      try { raw = localStorage.getItem(DRAFT_KEY); } catch (e) { return; }
+      if (!raw) { return; }
+      var vals;
+      try { vals = JSON.parse(raw); } catch (e) { return; }
+      if (!vals || typeof vals !== 'object') { return; }
+      var all = fields.map(function (f) { return f.input; }).concat(optional.filter(Boolean));
+      all.forEach(function (input) {
+        var v = vals[input.id];
+        if (typeof v !== 'string' || !v || v.length > 600) { return; }
+        if (input.tagName === 'SELECT') {
+          var has = Array.prototype.some.call(input.options, function (o) { return o.value === v; });
+          if (has) { input.value = v; }
+        } else if (v.length <= (parseInt(input.getAttribute('maxlength'), 10) || 600)) {
+          input.value = v;
+        }
+      });
+    })();
+
+    var draftTimer = null;
+    form.addEventListener('input', function (e) {
+      var f = null;
+      for (var i = 0; i < fields.length; i++) {
+        if (fields[i].input === e.target) { f = fields[i]; break; }
+      }
+      if (f && f.input.getAttribute('aria-invalid') === 'true') { validateField(f); }
+      if (draftTimer) { clearTimeout(draftTimer); }
+      draftTimer = setTimeout(saveDraft, 400);
+    });
+    form.addEventListener('change', function () {
+      if (draftTimer) { clearTimeout(draftTimer); }
+      draftTimer = setTimeout(saveDraft, 200);
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var firstBad = null, badCount = 0;
+      fields.forEach(function (f) {
+        var ok = validateField(f);
+        if (!ok) { badCount += 1; if (!firstBad) { firstBad = f; } }
+      });
+      if (firstBad) {
+        if (statusEl) { statusEl.textContent = 'The form has ' + badCount +
+          (badCount === 1 ? ' error' : ' errors') + '. Fix the highlighted ' +
+          (badCount === 1 ? 'field' : 'fields') + ' and try again.'; }
+        firstBad.input.focus();
+        return;
+      }
+      // simulate the request round-trip (this page has no backend)
+      submitBtn.disabled = true;
+      submitBtn.classList.add('is-sending');
+      submitLabel.textContent = 'Sending request…';
+      if (submitArr) { submitArr.hidden = true; }
+      if (statusEl) { statusEl.textContent = 'Sending your request.'; }
+
+      var email = $('#f-email').value.trim();
+      var name = $('#f-name').value.trim();
+      var firstName = name.split(/\s+/)[0] || 'there';
+
+      setTimeout(function () {
+        clearDraft();
+        form.hidden = true;
+        if (successLine) {
+          successLine.textContent = 'Thanks, ' + firstName + ' — we\u2019ll reply to ' + email +
+            ' within one business day with times for a walkthrough.';
+        }
+        success.hidden = false;
+        success.focus();
+        if (statusEl) { statusEl.textContent = 'Request received. We\u2019ll reply to ' + email + '.'; }
+        // restore button for a possible next round
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('is-sending');
+        submitLabel.textContent = 'Request demo';
+        if (submitArr) { submitArr.hidden = false; }
+      }, 900);
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        success.hidden = true;
+        form.reset();
+        fields.forEach(function (f) { setError(f, ''); });
+        form.hidden = false;
+        var first = fields.length ? fields[0].input : null;
+        if (first) { first.focus(); }
+        if (statusEl) { statusEl.textContent = 'Form cleared.'; }
+      });
+    }
+  })();
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ghost Level Arcade — 85 classic cabinets (1978-1996) + 22 pinball tables. $14 free-play admission. High scores, Friday night tournaments, beer & pizza. Family friendly by day, 21+ after 8pm.">
+<meta name="color-scheme" content="dark light">
+<title>Ghost Level Arcade — Play Free. Stay Late.</title>
+<style>
+  :root{
+    --bg:#0e0e14;
+    --bg2:#171725;
+    --bg3:#23233a;
+    --accent:#ff3b5c;
+    --accent2:#2ef2ff;
+    --accent3:#ffea2e;
+    --text:#f5f5ff;
+    --muted:#b8b8cc;
+    --ok:#3dff88;
+    --warn:#ffb84d;
+    --error:#ff4d6a;
+    --radius:16px;
+    --max:1120px;
+    --focus:0 0 0 3px #2ef2ff, 0 0 0 6px #0e0e14;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;
+    color:var(--text);
+    background:var(--bg);
+  }
+  a{color:var(--accent2)}
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
+    outline:none;
+    box-shadow:var(--focus);
+  }
+  .skip-link{
+    position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;
+  }
+  .skip-link:focus{
+    left:12px;top:12px;width:auto;height:auto;
+    background:#fff;color:#000;padding:10px 14px;z-index:9999;border-radius:8px;font-weight:700;
+  }
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(14,14,20,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid #2a2a44;
+  }
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 16px}
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:10px 0;
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);
+    min-width:0;
+  }
+  .logo{
+    width:40px;height:40px;border-radius:10px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:grid;place-items:center;font-weight:900;letter-spacing:0.5px;color:#0e0e14;
+    flex-shrink:0;
+  }
+  .brand span{display:block;line-height:1}
+  .brand strong{font-size:1.15rem;letter-spacing:0.04em}
+  .brand em{font-style:normal;color:var(--muted);font-size:0.78rem}
+  nav ul{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  nav a{
+    display:block;padding:8px 10px;border-radius:999px;text-decoration:none;
+    color:var(--text);font-weight:600;font-size:0.95rem;
+    border:1px solid transparent;
+  }
+  nav a:hover{background:var(--bg3);border-color:#33335a}
+  .cta-nav{
+    background:var(--accent);color:#0e0e14 !important;border-color:transparent !important;
+  }
+  .cta-nav:hover{filter:brightness(1.1)}
+  .hero{
+    padding:28px 0 18px;
+    background:
+      radial-gradient(600px 400px at 20% 0%, rgba(46,242,255,0.18), transparent 70%),
+      radial-gradient(700px 500px at 90% 10%, rgba(255,59,92,0.22), transparent 70%),
+      linear-gradient(180deg,#16162a 0%, var(--bg) 100%);
+    border-bottom:1px solid #23233a;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.2fr 0.8fr;gap:24px;align-items:center;
+  }
+  @media(max-width:860px){ .hero-grid{grid-template-columns:1fr} nav ul{gap:4px} nav a{padding:7px 9px;font-size:0.9rem} }
+  @media(max-width:520px){ .nav{flex-direction:column;align-items:stretch} nav ul{justify-content:flex-start} }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:#fff;color:#0e0e14;font-weight:800;letter-spacing:0.06em;
+    font-size:0.75rem;padding:6px 10px;border-radius:999px;text-transform:uppercase;
+  }
+  h1{
+    margin:12px 0 8px;font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.05;letter-spacing:-0.02em;
+  }
+  h1 span{color:var(--accent2)}
+  .hero p{color:var(--muted);font-size:1.05rem;margin:0 0 14px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+  .badge{
+    font-size:0.85rem;font-weight:700;padding:7px 10px;border-radius:999px;
+    background:var(--bg3);border:1px solid #2e2e51;color:var(--text);
+  }
+  .badge strong{color:var(--accent3)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{
+    appearance:none;border:none;border-radius:999px;padding:12px 18px;
+    font-weight:800;font-size:1rem;cursor:pointer;text-decoration:none;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:44px;min-width:44px;line-height:1;
+  }
+  .btn-primary{background:var(--accent);color:#0e0e14}
+  .btn-primary:hover{filter:brightness(1.08)}
+  .btn-secondary{background:transparent;color:var(--text);border:2px solid #3a3a60}
+  .btn-secondary:hover{background:var(--bg3)}
+  .card{
+    background:var(--bg2);border:1px solid #2a2a44;border-radius:var(--radius);
+    padding:16px;
+  }
+  .price-card{
+    text-align:center;
+    background:linear-gradient(180deg,#1d1d32,#171725);
+  }
+  .price{font-size:3rem;font-weight:900;line-height:1;margin:6px 0}
+  .price small{font-size:1rem;font-weight:600;color:var(--muted)}
+  .price-note{color:var(--muted);font-size:0.9rem;margin:6px 0 0}
+  .pill-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px;text-align:left}
+  .pill-list li{display:flex;gap:10px;align-items:flex-start;font-size:0.95rem}
+  .pill-list li svg{flex-shrink:0;margin-top:2px}
+  .notice{
+    margin-top:12px;padding:10px 12px;border-radius:12px;
+    background:#2a1a1a;border:1px solid #5a2a2a;color:#ffd1d6;font-size:0.88rem;font-weight:600;
+  }
+  .notice strong{color:#fff}
+  section{padding:26px 0;scroll-margin-top:74px}
+  h2{font-size:clamp(1.4rem,3.5vw,2rem);margin:0 0 6px;letter-spacing:-0.01em}
+  .sub{color:var(--muted);margin:0 0 16px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:860px){ .grid-3,.grid-2{grid-template-columns:1fr} }
+  .feature h3{margin:8px 0 4px;font-size:1.05rem}
+  .feature p{margin:0;color:var(--muted);font-size:0.95rem}
+  .kicker{font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent2);font-weight:800;margin:0 0 4px}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:10px 8px;text-align:left;border-bottom:1px solid #2a2a44;font-size:0.95rem}
+  th{color:var(--muted);font-size:0.8rem;letter-spacing:0.06em;text-transform:uppercase;font-weight:800}
+  td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
+  .table-wrap{overflow:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid #2a2a44}
+  .table-wrap table{min-width:540px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:600px){ .form-grid{grid-template-columns:1fr} }
+  label{font-weight:700;font-size:0.92rem;display:block;margin:0 0 4px}
+  label span{font-weight:600;color:var(--muted);font-size:0.85rem}
+  input,select,textarea{
+    width:100%;padding:11px 12px;border-radius:10px;
+    border:1px solid #3a3a60;background:#0f0f1a;color:var(--text);
+    font-size:1rem;min-height:44px;
+  }
+  input:invalid,select:invalid,textarea:invalid{border-color:#5a2a44}
+  .field{margin:0}
+  .hint{font-size:0.82rem;color:var(--muted);margin:4px 0 0}
+  .error-msg{color:var(--error);font-size:0.85rem;font-weight:700;margin:6px 0 0;min-height:1.1em}
+  .success{
+    display:none;padding:12px 14px;border-radius:12px;background:#0f2a1e;border:1px solid #1c6b3d;color:#c9ffdd;font-weight:700;
+  }
+  .success[aria-hidden="false"]{display:block}
+  .roster{margin-top:12px}
+  .roster ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+  .roster li{display:flex;justify-content:space-between;gap:8px;background:var(--bg3);padding:8px 10px;border-radius:10px;border:1px solid #2e2e51;font-size:0.92rem}
+  .hours{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:600px){ .hours{grid-template-columns:1fr} }
+  .hours dt{font-weight:800}
+  .hours dd{margin:0 0 8px;color:var(--muted)}
+  footer{border-top:1px solid #23233a;padding:18px 0;color:var(--muted);font-size:0.88rem}
+  .footer-grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+  .age{font-weight:800;color:#ffd1d6}
+  .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header role="banner">
+  <div class="wrap">
+    <div class="nav">
+      <a class="brand" href="#top" aria-label="Ghost Level Arcade home">
+        <div class="logo" aria-hidden="true">GL</div>
+        <span>
+          <strong>GHOST LEVEL</strong>
+          <em>Arcade • Est. 2019 • Downtown</em>
+        </span>
+      </a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#games">Games</a></li>
+          <li><a href="#scores">High Scores</a></li>
+          <li><a href="#tournament">Tournament</a></li>
+          <li><a href="#visit">Visit</a></li>
+          <li><a class="cta-nav" href="#tournament">Sign Up Friday</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow" aria-label="Highlights">👾 85 cabinets 1978–1996 • 22 pinball tables</div>
+        <h1 id="hero-title">Insert coin nostalgia. <span>Stay for the ghost.</span></h1>
+        <p>Ghost Level is a free-play arcade: pay <strong style="color:var(--text)">$14 at the door</strong> and every cabinet and pinball table is on us. No quarters. No tokens. Just high scores.</p>
+        <div class="badges" role="list" aria-label="Quick facts">
+          <div class="badge" role="listitem"><strong>Free Play</strong> — $14 entry</div>
+          <div class="badge" role="listitem">High Score Board — updated nightly</div>
+          <div class="badge" role="listitem">Friday Night Tournament — 8PM</div>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#tournament">Join Friday Tournament</a>
+          <a class="btn btn-secondary" href="#visit">Hours &amp; Directions</a>
+        </div>
+        <p style="margin:12px 0 0;color:var(--muted);font-size:0.9rem"><strong style="color:var(--text)">Family friendly by day.</strong> <span class="age">21+ only after 8PM</span> — valid photo ID required. Under-21 must exit by 8PM.</p>
+      </div>
+
+      <div class="card price-card" aria-labelledby="price-title">
+        <p class="kicker" style="text-align:center">Admission</p>
+        <h2 id="price-title" style="text-align:center;margin:6px 0 0">All You Can Play</h2>
+        <div class="price" aria-label="14 dollars">$14 <small>/ person</small></div>
+        <p class="price-note">One entry. All 107 games on free play. Re-entry with wristband same day.</p>
+        <ul class="pill-list" aria-label="Included">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>
+            85 cabinets from '78 to '96 — restored CRTs, original hardware where possible
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>
+            22 pinball tables — EM to DMD, leveled &amp; waxed weekly
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>
+            Kids welcome before 8PM — parents grew up here, now they bring the crew
+          </li>
+        </ul>
+        <div class="notice" role="note" aria-label="Age policy">
+          <strong>21+ after 8PM.</strong> We card at the door. No exceptions. Friday tournament is 21+ only.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="games" aria-labelledby="games-title">
+    <div class="wrap">
+      <p class="kicker">The lineup</p>
+      <h2 id="games-title">107 games. No quarters needed.</h2>
+      <p class="sub">For adults who grew up on these glow-in-the-dark rooms — and for their kids who are about to love them. All games set to free play with your $14 admission.</p>
+      <div class="grid-3">
+        <article class="card feature">
+          <div aria-hidden="true" style="font-size:1.6rem">🕹️</div>
+          <h3>85 Cabinets • 1978–1996</h3>
+          <p>From Space Invaders &amp; Pac-Man to MKII, NBA Jam, The Simpsons, TMNT, Street Fighter II, Tron, Donkey Kong, Galaga, Ms. Pac-Man, Q*bert, Paperboy, and more. Rotated &amp; maintained on site.</p>
+        </article>
+        <article class="card feature">
+          <div aria-hidden="true" style="font-size:1.6rem">🔔</div>
+          <h3>22 Pinball Tables</h3>
+          <p>Adams Family, FunHouse, Twilight Zone, Medieval Madness, Attack From Mars, Elvira, Fish Tales &amp; classic EMs. Staff tech on duty — no tilted excuses.</p>
+        </article>
+        <article class="card feature">
+          <div aria-hidden="true" style="font-size:1.6rem">🍕</div>
+          <h3>Beer &amp; Pizza by the Slice</h3>
+          <p>12 taps + cans, cider &amp; seltzer. Cheese, pepperoni, and rotating specialty slice. No outside alcohol — pizza boxes welcome at the high tables only, not on machines.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="scores" aria-labelledby="scores-title">
+    <div class="wrap">
+      <p class="kicker">Bragging rights</p>
+      <h2 id="scores-title">High Score Board</h2>
+      <p class="sub">Updated nightly at close. Snap a photo of your score and show staff to verify. Initials engraved monthly for top 3.</p>
+      <div class="table-wrap card" style="padding:0;overflow:hidden">
+        <table aria-describedby="scores-desc">
+          <caption class="visually-hidden">Current high scores</caption>
+          <thead>
+            <tr>
+              <th scope="col">Game</th>
+              <th scope="col">Champion</th>
+              <th scope="col">Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Donkey Kong (1981)</td><td>M. R.</td><td>1,127,400</td></tr>
+            <tr><td>Ms. Pac-Man</td><td>Jae L.</td><td>932,400</td></tr>
+            <tr><td>Galaga</td><td>Priya S.</td><td>3,445,820</td></tr>
+            <tr><td>NBA Jam (1993)</td><td>Carlos &amp; Dev — 68-0</td><td>Undefeated</td></tr>
+            <tr><td>Street Fighter II</td><td>Kenji T.</td><td>27 win streak</td></tr>
+            <tr><td>Medieval Madness (Pinball)</td><td>Sam W.</td><td>124,883,450</td></tr>
+            <tr><td>Twilight Zone (Pinball)</td><td>A. Patel</td><td>987,102,300</td></tr>
+            <tr><td>Tetris (1989)</td><td>Riley K.</td><td>812,340</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="scores-desc" class="hint" style="margin-top:8px">Scores are in-store only. No online submissions. Ties broken by earliest date.</p>
+    </div>
+  </section>
+
+  <section id="tournament" aria-labelledby="tournament-title" style="background:var(--bg2);border-top:1px solid #23233a;border-bottom:1px solid #23233a">
+    <div class="wrap">
+      <div class="grid-2" style="align-items:start">
+        <div>
+          <p class="kicker">Every Friday • 8PM sharp</p>
+          <h2 id="tournament-title">Friday Night Tournament</h2>
+          <p class="sub">21+ only. $5 extra to enter (on top of $14 admission). Double elimination, rotating game. Prizes: cash pot + bar tab + your initials on the wall. Check-in by 7:45PM.</p>
+          <div class="card" style="background:var(--bg3)">
+            <h3 style="margin:0 0 4px">Next tournament</h3>
+            <p id="tourney-date" style="margin:0;color:var(--accent3);font-weight:800;font-size:1.1rem">Loading…</p>
+            <p id="tourney-game" style="margin:4px 0 0;color:var(--muted)">This week: <strong style="color:var(--text)">Mortal Kombat II</strong> — sign up locks at 7:45PM Friday.</p>
+            <ul style="margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:0.92rem">
+              <li>Bring valid 21+ photo ID</li>
+              <li>Max 32 players — first come, first served</li>
+              <li>Free play still $14 — tournament entry optional</li>
+            </ul>
+            <div id="spots-left" class="hint" aria-live="polite" style="margin-top:10px;font-weight:700"></div>
+          </div>
+          <div class="roster card" aria-live="polite" aria-atomic="true">
+            <h3 style="margin:0">This week’s sign-ups (<span id="count">0</span>/32)</h3>
+            <p class="hint" style="margin:2px 0 0">Names shown as you register on this device. Stored locally only — check in at front desk to confirm.</p>
+            <ul id="roster-list"></ul>
+            <button id="clear-btn" class="btn btn-secondary" type="button" style="margin-top:10px;width:100%">Clear my device list</button>
+          </div>
+        </div>
+
+        <div class="card" style="background:#0f0f1a">
+          <h3 style="margin:0 0 8px">Sign up for Friday</h3>
+          <p class="hint" style="margin:0 0 12px">Fields marked * are required. You’ll get a check-in code after submitting. No payment online — pay at door.</p>
+
+          <div id="form-success" class="success" role="status" aria-live="polite" aria-hidden="true" tabindex="-1"></div>
+
+          <form id="signup-form" novalidate aria-describedby="form-help">
+            <p id="form-help" class="visually-hidden">All data stays on your device for demo purposes. Age verification is at the door.</p>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Full name *</label>
+                <input id="name" name="name" type="text" autocomplete="name" required maxlength="50" aria-describedby="name-err" placeholder="Alex Rivera">
+                <p id="name-err" class="error-msg" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="email">Email *</label>
+                <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" inputmode="email" aria-describedby="email-err" placeholder="alex@example.com">
+                <p id="email-err" class="error-msg" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="form-grid" style="margin-top:10px">
+              <div class="field">
+                <label for="phone">Phone <span>(optional)</span></label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" aria-describedby="phone-err phone-hint" placeholder="(555) 555-0100">
+                <p id="phone-hint" class="hint">For day-of contact only. Not required.</p>
+                <p id="phone-err" class="error-msg" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="handle">Gamer tag / initials *</label>
+                <input id="handle" name="handle" type="text" required maxlength="12" aria-describedby="handle-err" placeholder="GHOST99">
+                <p id="handle-err" class="error-msg" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="field" style="margin-top:10px">
+              <label for="fav">Favorite cabinet <span>(optional)</span></label>
+              <select id="fav" name="fav">
+                <option value="">— pick one —</option>
+                <option>Donkey Kong</option>
+                <option>Pac-Man / Ms. Pac-Man</option>
+                <option>Galaga</option>
+                <option>Street Fighter II</option>
+                <option>Mortal Kombat II</option>
+                <option>NBA Jam</option>
+                <option>The Simpsons</option>
+                <option>TMNT</option>
+                <option>Tron</option>
+                <option>Paperboy</option>
+                <option>Pinball — Addams Family</option>
+                <option>Pinball — Twilight Zone</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="field" style="margin-top:12px">
+              <label for="notes">Notes <span>(accessibility needs, team name, etc.)</span></label>
+              <textarea id="notes" name="notes" rows="2" maxlength="200" placeholder="Need a low stool, bringing a teammate, etc."></textarea>
+              <p class="hint"><span id="notes-count">0</span>/200 characters</p>
+            </div>
+
+            <div style="margin-top:12px;padding:10px;border-radius:10px;background:var(--bg3);border:1px solid #2e2e51">
+              <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin:0">
+                <input id="age" name="age" type="checkbox" required aria-describedby="age-err" style="width:20px;height:20px;min-height:20px;margin-top:2px;flex-shrink:0">
+                <span>I am 21+ and will bring valid photo ID to the tournament. I understand 21+ only after 8PM. *</span>
+              </label>
+              <p id="age-err" class="error-msg" aria-live="polite"></p>
+            </div>
+
+            <button class="btn btn-primary" type="submit" style="margin-top:14px;width:100%" id="submit-btn">Reserve My Spot — Free</button>
+            <p class="hint" style="text-align:center;margin:8px 0 0">32 spots. No online payment. Your spot is held until 7:45PM check-in.</p>
+            <p id="form-status" class="visually-hidden" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <p class="kicker">Plan your run</p>
+      <h2 id="visit-title">Visit Ghost Level</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin:0 0 8px">Hours</h3>
+          <dl class="hours">
+            <div><dt>Mon–Thu</dt><dd>4PM – 11PM</dd></div>
+            <div><dt>Fri</dt><dd>4PM – 1AM — Tournament 8PM</dd></div>
+            <div><dt>Sat</dt><dd>12PM – 1AM</dd></div>
+            <div><dt>Sun</dt><dd>12PM – 10PM</dd></div>
+          </dl>
+          <p class="notice" style="margin-top:8px"><strong>After 8PM: 21+ only.</strong> Under-21 welcome with guardian until 8PM. Last entry 30 min before close.</p>
+          <h3 style="margin:14px 0 6px">Find us</h3>
+          <address style="font-style:normal;color:var(--muted)">
+            1337 Neon Row, Downtown<br>
+            Arcade entrance on 2nd — look for the pink ghost.<br>
+            <a href="https://maps.example.com" onclick="event.preventDefault();alert('Demo site: 1337 Neon Row — replace with your real map link.');">Open in maps</a> • Street parking + garage at 14th &amp; Main
+          </address>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 6px">Good to know</h3>
+          <ul style="margin:0;padding-left:18px;color:var(--muted)">
+            <li><strong style="color:var(--text)">$14 free play:</strong> Pay once, play all day (wristband = re-entry).</li>
+            <li>Kids and families welcome before 8PM — strollers park at front.</li>
+            <li>Beer, seltzer, soda, water + pizza by the slice. No outside alcohol.</li>
+            <li>All games on free play — please don’t move machines or drinks onto cabinets.</li>
+            <li>Accessibility: step-free entry, accessible restroom, low-height pinball available — message us via notes.</li>
+          </ul>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+            <a class="btn btn-secondary" href="tel:+15555550100">Call (555) 555-0100</a>
+            <a class="btn btn-secondary" href="mailto:hi@ghostlevel.example">hi@ghostlevel.example</a>
+          </div>
+          <p class="hint" style="margin-top:10px">Questions about the 21+ policy? Ask at the door — we ID everyone after 8PM.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer role="contentinfo">
+  <div class="wrap footer-grid">
+    <div>
+      <strong style="color:var(--text)">GHOST LEVEL ARCADE</strong> — 85 cabinets (1978–1996) • 22 pinball • $14 free play<br>
+      1337 Neon Row • Open daily • <span class="age">21+ after 8PM with ID</span>
+    </div>
+    <div style="text-align:right">
+      © <span id="year"></span> Ghost Level. No quarters needed.<br>
+      <span style="font-size:0.82rem">Demo site — no external requests. Built for phones, keyboards, and screen readers.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var doc = document;
+  var yearEl = doc.getElementById('year');
+  if(yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  // Next Friday calculation - edge cases: today is Friday before/after 8pm cutoff
+  function nextFriday(){
+    var now = new Date();
+    var d = new Date(now);
+    var day = d.getDay(); // 0 Sun .. 5 Fri
+    var diff = (5 - day + 7) % 7;
+    // if today is Friday and past 20:00, show next week
+    if(diff === 0 && now.getHours() >= 20) diff = 7;
+    // if today is Friday before 8pm, still today
+    d.setDate(d.getDate() + diff);
+    d.setHours(20,0,0,0);
+    return d;
+  }
+  var nf = nextFriday();
+  var dateEl = doc.getElementById('tourney-date');
+  if(dateEl){
+    try{
+      var fmt = new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'});
+      dateEl.textContent = fmt.format(nf);
+      dateEl.setAttribute('datetime', nf.toISOString());
+    } catch(e){
+      dateEl.textContent = nf.toLocaleString();
+    }
+  }
+
+  var form = doc.getElementById('signup-form');
+  var successBox = doc.getElementById('form-success');
+  var statusEl = doc.getElementById('form-status');
+  var rosterList = doc.getElementById('roster-list');
+  var countEl = doc.getElementById('count');
+  var spotsEl = doc.getElementById('spots-left');
+  var clearBtn = doc.getElementById('clear-btn');
+  var notes = doc.getElementById('notes');
+  var notesCount = doc.getElementById('notes-count');
+  var submitBtn = doc.getElementById('submit-btn');
+  var STORAGE_KEY = 'ghostlevel-signups-v1';
+  var MAX_SPOTS = 32;
+
+  function safeGet(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return [];
+      var arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : [];
+    } catch(e){ return []; }
+  }
+  function safeSet(arr){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch(e){}
+  }
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function render(){
+    var items = safeGet();
+    if(countEl) countEl.textContent = String(items.length);
+    if(spotsEl){
+      var left = MAX_SPOTS - items.length;
+      if(left <= 0) spotsEl.textContent = 'Sold out on this device (32/32). Come early for standby — cancellations happen.';
+      else if(left <= 5) spotsEl.textContent = 'Only ' + left + ' spots left on this device! Check in by 7:45PM to keep yours.';
+      else spotsEl.textContent = left + ' spots left (out of 32).';
+    }
+    if(rosterList){
+      rosterList.innerHTML = '';
+      if(items.length === 0){
+        var li0 = doc.createElement('li');
+        li0.textContent = 'No sign-ups yet on this device. Be first!';
+        li0.style.opacity = '0.8';
+        li0.style.fontStyle = 'italic';
+        rosterList.appendChild(li0);
+      } else {
+        items.forEach(function(it, idx){
+          var li = doc.createElement('li');
+          li.innerHTML = '<span><strong>' + escapeHtml(it.handle) + '</strong> — ' + escapeHtml(it.name) + '</span><span style="color:var(--muted);font-variant-numeric:tabular-nums">#' + String(idx+1).padStart(2,'0') + '</span>';
+          rosterList.appendChild(li);
+        });
+      }
+    }
+    if(submitBtn){
+      submitBtn.disabled = safeGet().length >= MAX_SPOTS;
+      submitBtn.textContent = submitBtn.disabled ? 'Sold Out — Try At Door' : 'Reserve My Spot — Free';
+      submitBtn.setAttribute('aria-disabled', String(submitBtn.disabled));
+    }
+  }
+
+  if(notes && notesCount){
+    notes.addEventListener('input', function(){
+      notesCount.textContent = String(notes.value.length);
+    });
+    notesCount.textContent = String(notes.value.length);
+  }
+
+  function setErr(id, msg){
+    var el = doc.getElementById(id);
+    if(el) el.textContent = msg || '';
+  }
+  function isValidEmail(v){
+    // Simple robust check, covers edge cases without over-rejecting
+    var s = v.trim();
+    if(!s || s.length > 254) return false;
+    if(s.includes(' ') || s.includes('..')) return false;
+    var parts = s.split('@');
+    if(parts.length !== 2) return false;
+    if(parts[0].length === 0 || parts[1].length === 0) return false;
+    if(parts[1].indexOf('.') === -1) return false;
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+  }
+  function isValidPhone(v){
+    if(!v.trim()) return true;
+    var digits = v.replace(/\D/g,'');
+    return digits.length >= 10 && digits.length <= 15;
+  }
+  function isValidName(v){
+    var s = v.trim();
+    if(s.length < 2 || s.length > 50) return false;
+    return /^[\p{L}\p{M}\s'.-]+$/u.test(s);
+  }
+
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      // reset errors
+      setErr('name-err',''); setErr('email-err',''); setErr('phone-err',''); setErr('handle-err',''); setErr('age-err','');
+      if(successBox){ successBox.setAttribute('aria-hidden','true'); successBox.style.display='none'; successBox.textContent=''; }
+
+      var fd = new FormData(form);
+      var name = (fd.get('name')||'').toString();
+      var email = (fd.get('email')||'').toString();
+      var phone = (fd.get('phone')||'').toString();
+      var handle = (fd.get('handle')||'').toString();
+      var ageEl = doc.getElementById('age');
+      var ageChecked = ageEl ? ageEl.checked : false;
+
+      var ok = true;
+      var firstInvalid = null;
+
+      if(!isValidName(name)){
+        setErr('name-err','Enter 2–50 letters. No numbers or symbols (except apostrophe, hyphen, period).');
+        ok=false; firstInvalid = firstInvalid || doc.getElementById('name');
+      }
+      if(!isValidEmail(email)){
+        setErr('email-err','Enter a valid email, like name@example.com.');
+        ok=false; firstInvalid = firstInvalid || doc.getElementById('email');
+      } else {
+        // duplicate check
+        var existing = safeGet();
+        var dup = existing.some(function(it){ return it.email.toLowerCase() === email.trim().toLowerCase(); });
+        if(dup){
+          setErr('email-err','That email is already signed up on this device.');
+          ok=false; firstInvalid = firstInvalid || doc.getElementById('email');
+        }
+      }
+      if(!isValidPhone(phone)){
+        setErr('phone-err','Enter at least 10 digits, or leave blank.');
+        ok=false; firstInvalid = firstInvalid || doc.getElementById('phone');
+      }
+      var h = handle.trim();
+      if(h.length < 2 || h.length > 12){
+        setErr('handle-err','Use 2–12 characters for your tag.');
+        ok=false; firstInvalid = firstInvalid || doc.getElementById('handle');
+      } else if(!/^[A-Za-z0-9_\-]+$/.test(h)){
+        setErr('handle-err','Letters, numbers, underscore and hyphen only.');
+        ok=false; firstInvalid = firstInvalid || doc.getElementById('handle');
+      }
+      if(!ageChecked){
+        setErr('age-err','You must confirm you’re 21+ with ID for the 8PM tournament.');
+        ok=false; firstInvalid = firstInvalid || doc.getElementById('age');
+      }
+      var items = safeGet();
+      if(items.length >= MAX_SPOTS){
+        ok=false;
+        if(statusEl) statusEl.textContent = 'Sorry, 32 spots are filled on this device.';
+        setErr('handle-err','All 32 spots are taken on this device. Try at the door for standby.');
+        firstInvalid = firstInvalid || doc.getElementById('handle');
+      }
+
+      if(!ok){
+        if(firstInvalid) firstInvalid.focus();
+        if(statusEl) statusEl.textContent = 'Fix the highlighted fields and try again.';
+        return;
+      }
+
+      // success - generate code
+      var code = 'GL-' + Math.random().toString(36).slice(2,6).toUpperCase() + '-' + String(Date.now()).slice(-4);
+      var entry = {
+        name: name.trim().replace(/\s+/g,' '),
+        email: email.trim().toLowerCase(),
+        phone: phone.trim(),
+        handle: h,
+        fav: (doc.getElementById('fav')||{}).value || '',
+        code: code,
+        at: new Date().toISOString()
+      };
+      items.push(entry);
+      safeSet(items);
+      render();
+
+      var msg = 'You’re in, ' + escapeHtml(entry.handle) + '! Check-in code: ' + escapeHtml(code) + '. Next Friday 8PM — bring 21+ ID and check in by 7:45PM. We saved ' + escapeHtml(entry.email) + ' on this device.';
+      if(successBox){
+        successBox.innerHTML = '✅ <strong>Signed up!</strong> ' + msg + '<br><span style="font-weight:600;color:#a0ffcc">No payment online — $14 admission + $5 tournament at the door.</span>';
+        successBox.setAttribute('aria-hidden','false');
+        successBox.style.display = 'block';
+        successBox.focus();
+      }
+      if(statusEl) statusEl.textContent = 'Signed up successfully. Code ' + code;
+      form.reset();
+      if(notesCount) notesCount.textContent = '0';
+      // after reset, restore focus to success for screen readers
+      window.scrollTo({top: doc.getElementById('tournament').offsetTop - 70, behavior:'smooth'});
+    });
+  }
+
+  if(clearBtn){
+    clearBtn.addEventListener('click', function(){
+      try{ localStorage.removeItem(STORAGE_KEY); } catch(e){}
+      render();
+      if(statusEl) statusEl.textContent = 'Cleared local sign-up list.';
+      if(successBox){
+        successBox.setAttribute('aria-hidden','true');
+        successBox.style.display='none';
+      }
+    });
+  }
+
+  render();
+
+  // Edge case: handle broken localStorage, ensure no throw
+  window.addEventListener('error', function(e){
+    // prevent page break; log quietly
+    if(statusEl) statusEl.textContent = 'Something glitched, but you can still sign up.';
+  });
+
+})();
+</script>
+</body>
+</html>

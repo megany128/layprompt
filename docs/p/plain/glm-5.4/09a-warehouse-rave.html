@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUBSTRATA — Warehouse Techno & Drum and Bass</title>
+<meta name="description" content="SUBSTRATA — monthly warehouse sessions. Techno & drum and bass, three rooms, 800 capacity. Last Friday of every month, 23:00–06:00. £12 advance. 18+.">
+<style>
+  :root{
+    --bg:#0b0b0c;
+    --panel:#101012;
+    --line:#2a2a30;
+    --bone:#e9e7df;
+    --dim:#9a978c;
+    --volt:#d2f42b;
+    --hz:#ff4a1d;
+    --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --disp:Impact,Haettenschweiler,"Arial Narrow Bold","Arial Black",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  body{
+    background:var(--bg);color:var(--bone);
+    font-family:var(--mono);font-size:15px;line-height:1.65;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--volt);color:#0b0b0c}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  :focus-visible{outline:2px solid var(--volt);outline-offset:3px}
+  img,svg{display:block}
+  .grain{
+    position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:999;
+    opacity:.055;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;height:64px;
+    display:flex;align-items:center;gap:28px;
+    padding:0 clamp(16px,4vw,48px);
+    background:rgba(11,11,12,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-size:22px;letter-spacing:.05em}
+  .logo i{width:11px;height:11px;background:var(--volt);display:inline-block}
+  .nav-links{display:flex;gap:26px;margin-left:auto}
+  .nav-links a{font-size:12px;letter-spacing:.2em;color:var(--dim);transition:color .2s;text-transform:uppercase}
+  .nav-links a:hover{color:var(--bone)}
+  .nav-links a.act{color:var(--volt)}
+  .nav-chip{font-size:11px;letter-spacing:.14em;border:1px solid var(--line);padding:7px 12px;color:var(--dim);white-space:nowrap}
+  .nav-chip.live{background:var(--volt);border-color:var(--volt);color:#0b0b0c;font-weight:700}
+  .nav-cta{font-size:12px;letter-spacing:.18em;background:var(--volt);color:#0b0b0c;padding:9px 16px;font-weight:700;transition:background .2s}
+  .nav-cta:hover{background:var(--bone)}
+  @media(max-width:840px){
+    .nav-links a{display:none}
+    .nav{gap:14px}
+    .nav-chip{margin-left:auto}
+  }
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-block;font-size:13px;letter-spacing:.16em;text-transform:uppercase;
+    padding:15px 26px;border:1px solid var(--bone);transition:all .2s;text-align:center;
+  }
+  .btn:hover{background:var(--bone);color:#0b0b0c}
+  .btn-volt{background:var(--volt);border-color:var(--volt);color:#0b0b0c;font-weight:700}
+  .btn-volt:hover{background:transparent;color:var(--volt)}
+
+  /* ---------- section chrome ---------- */
+  section{padding:clamp(76px,9vw,130px) clamp(20px,5vw,72px);border-top:1px solid var(--line)}
+  .shead{margin-bottom:clamp(36px,5vw,60px)}
+  .sidx{font-size:12px;letter-spacing:.3em;color:var(--dim);display:block;margin-bottom:14px}
+  .stitle{font-family:var(--disp);font-size:clamp(44px,8.5vw,120px);line-height:.9;letter-spacing:.01em;text-transform:uppercase;font-weight:400}
+  .stitle .ol{
+    color:transparent;-webkit-text-stroke:1.5px var(--bone);
+  }
+  @supports not (-webkit-text-stroke:1px black){.stitle .ol{color:var(--dim)}}
+  .ssub{margin-top:16px;color:var(--dim);font-size:13px;letter-spacing:.05em;max-width:60ch}
+
+  /* reveal on scroll */
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.16,1,.3,1)}
+  .rv.rv-in{opacity:1;transform:none}
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100svh;display:flex;flex-direction:column;
+    padding:96px clamp(20px,5vw,72px) 0;border-top:0;
+  }
+  .hero-eyebrow{
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-size:11px;letter-spacing:.24em;color:var(--dim);text-transform:uppercase;
+    padding-bottom:18px;
+  }
+  .hero-eyebrow b{color:var(--volt);font-weight:400}
+  .hero-main{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative}
+  .scanline{
+    position:absolute;left:-10vw;right:-10vw;top:0;height:1px;background:var(--volt);opacity:.14;
+    animation:scan 9s linear infinite;pointer-events:none;
+  }
+  @keyframes scan{0%{top:0}100%{top:100%}}
+  .wm{
+    position:relative;display:inline-block;user-select:none;
+    font-family:var(--disp);font-weight:400;
+    font-size:clamp(3.2rem,18.4vw,21rem);
+    line-height:1;letter-spacing:-.015em;color:var(--bone);
+  }
+  .wm-mask{display:inline-block;overflow:hidden;line-height:1}
+  .wl{display:inline-block;line-height:1;transform:translateY(112%);transition:transform 1s cubic-bezier(.16,1,.3,1),color .15s}
+  .wm.in .wl{transform:translateY(0)}
+  .wl:hover{color:var(--volt)}
+  .wm-layer{position:absolute;inset:0;line-height:1;pointer-events:none;opacity:0;transition:opacity .8s .9s;white-space:nowrap}
+  .wm.in .wm-layer{opacity:1}
+  .wm-a{color:var(--volt);clip-path:inset(0 0 58% 0);transform:translate(calc(var(--wx,0px)*-1),calc(var(--wy,0px)*-1))}
+  .wm-b{color:var(--volt);clip-path:inset(64% 0 0 0);transform:translate(var(--wx,0px),var(--wy,0px))}
+  .wm.in .wm-c{opacity:.75}
+  .wm-c{color:var(--hz);clip-path:inset(46% 0 46% 0);transform:translate(calc(var(--wx,0px)*.5),0)}
+  .wm-def{margin-top:22px;font-size:13px;color:var(--dim);letter-spacing:.02em}
+  .wm-def b{color:var(--volt);font-weight:400}
+  .hero-foot{
+    border-top:1px solid var(--line);
+    display:grid;grid-template-columns:1.2fr 1fr auto;gap:clamp(16px,3vw,48px);
+    padding:20px 0 26px;align-items:center;
+  }
+  .hf-k{font-size:10px;letter-spacing:.28em;color:var(--dim);text-transform:uppercase;display:block;margin-bottom:6px}
+  .hf-date{font-family:var(--disp);font-size:clamp(22px,2.6vw,32px);letter-spacing:.03em;line-height:1}
+  .hf-cd{font-size:13px;color:var(--volt);letter-spacing:.14em;margin-top:6px;min-height:20px}
+  .hf-line{font-size:13px;letter-spacing:.06em}
+  .hf-line span{color:var(--dim)}
+  .hf-cta{display:flex;gap:12px;flex-wrap:wrap}
+  @media(max-width:820px){
+    .hero-foot{grid-template-columns:1fr 1fr}
+    .hf-cta{grid-column:1/-1}
+  }
+
+  /* ---------- ticker ---------- */
+  .ticker{
+    background:var(--volt);color:#0b0b0c;overflow:hidden;
+    transform:rotate(-1.4deg) scale(1.06);
+    padding:11px 0;position:relative;z-index:5;
+  }
+  .tk-track{display:flex;width:max-content;white-space:nowrap;animation:tk 30s linear infinite}
+  .ticker:hover .tk-track{animation-play-state:paused}
+  .tk-track span{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding-right:12px}
+  @keyframes tk{to{transform:translateX(-50%)}}
+  .ticker-alt{
+    background:var(--bg);color:var(--bone);border-block:1px solid var(--line);
+    transform:rotate(0);margin-top:-1px;
+  }
+  .ticker-alt .tk-track{animation-direction:reverse;animation-duration:36s}
+  .ticker-alt .tk-track span{font-weight:400;color:var(--dim)}
+  .ticker-alt .tk-track span b{color:var(--volt);font-weight:700}
+
+  /* ---------- rooms ---------- */
+  .shead-rooms{display:grid;grid-template-columns:1fr max-content;gap:clamp(24px,4vw,56px);align-items:end}
+  @media(max-width:900px){.shead-rooms{grid-template-columns:1fr}}
+  .map{
+    font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--dim);
+    overflow-x:auto;padding:4px 2px;
+  }
+  .map b{font-weight:400;color:var(--dim);transition:color .2s}
+  .map b.on{color:var(--volt);font-weight:700}
+  .rooms{border-bottom:1px solid var(--line)}
+  .room{border-top:1px solid var(--line)}
+  .room-head{width:100%;display:block}
+  .rb{
+    width:100%;display:grid;grid-template-columns:58px 1fr max-content max-content 44px;
+    grid-template-areas:"idx name tag cap plus";
+    align-items:center;gap:20px;padding:26px 6px;text-align:left;transition:background .22s,color .22s;
+  }
+  .rb:hover,.room.open .rb{background:var(--volt);color:#0b0b0c}
+  .room-idx{grid-area:idx;font-size:12px;letter-spacing:.2em;color:inherit;opacity:.65}
+  .room-name{grid-area:name;font-family:var(--disp);font-size:clamp(36px,5.6vw,78px);line-height:.9;letter-spacing:.02em}
+  .tag{border:1px solid currentColor;padding:6px 11px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;grid-area:tag}
+  .tag-v{color:var(--volt)} .tag-h{color:var(--hz)} .tag-p{color:var(--bone)}
+  .rb:hover .tag,.room.open .rb .tag{color:#0b0b0c}
+  .room-cap{grid-area:cap;font-size:12px;letter-spacing:.18em;opacity:.7}
+  .room-plus{grid-area:plus;font-size:26px;line-height:1;text-align:center;transition:transform .35s}
+  .room.open .room-plus{transform:rotate(45deg)}
+  .acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.16,1,.3,1)}
+  .acc-item.open .acc-body{grid-template-rows:1fr}
+  .acc-inner{overflow:hidden;min-height:0}
+  .room-body{
+    display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);
+    padding:34px 6px 44px 84px;
+  }
+  @media(max-width:820px){
+    .rb{grid-template-columns:40px 1fr 34px;grid-template-areas:"idx name plus" ". tag cap";row-gap:12px}
+    .room-body{grid-template-columns:1fr;padding-left:6px}
+  }
+  .room-body p{color:var(--bone);max-width:56ch}
+  .room-body p em{font-style:normal;color:var(--dim)}
+  .rspecs{font-size:13px}
+  .rspecs div{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .rspecs dt{color:var(--dim);letter-spacing:.16em;font-size:11px;text-transform:uppercase;padding-top:2px}
+  .rspecs dd{letter-spacing:.03em}
+
+  /* ---------- lineup ---------- */
+  .shead-lu{display:grid;grid-template-columns:1fr max-content;gap:24px;align-items:end}
+  @media(max-width:820px){.shead-lu{grid-template-columns:1fr}}
+  .lu-status{text-align:right}
+  @media(max-width:820px){.lu-status{text-align:left}}
+  #lu-l1{font-size:12px;letter-spacing:.24em;color:var(--dim);text-transform:uppercase}
+  #lu-l1 b{color:var(--volt);font-weight:400}
+  #lu-cd{font-family:var(--disp);font-size:clamp(30px,4.6vw,58px);color:var(--volt);letter-spacing:.04em;line-height:1.05;margin-top:6px}
+  .poster{border:1px solid var(--line);padding:clamp(32px,6vw,80px) clamp(16px,4vw,56px);text-align:center;position:relative}
+  .p-note{font-size:11px;letter-spacing:.26em;color:var(--dim);text-transform:uppercase;margin-bottom:clamp(26px,4vw,44px)}
+  .p-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.35em .9em;margin-bottom:clamp(18px,3vw,30px)}
+  .p-row:last-child{margin-bottom:0}
+  .slot{font-family:var(--mono);letter-spacing:.14em;padding:4px 6px;transition:color .15s}
+  .slot:hover,.slot:focus-visible{color:var(--volt)}
+  .p-hero .slot{font-size:clamp(24px,4.4vw,56px);font-weight:700}
+  .p-mid .slot{font-size:clamp(16px,2.2vw,26px);font-weight:700}
+  .p-res .slot{font-size:clamp(13px,1.6vw,17px);color:var(--dim)}
+  .p-res .slot:hover{color:var(--volt)}
+  .p-res .lab{font-size:11px;letter-spacing:.26em;color:var(--dim);margin-right:.6em}
+  .op-name{font-family:var(--disp);letter-spacing:.02em;line-height:1}
+  .p-hero .op-name{font-size:clamp(38px,8vw,110px)}
+  .p-mid .op-name{font-size:clamp(24px,3.6vw,48px)}
+  .p-res .op-name{font-family:var(--mono);font-size:clamp(13px,1.6vw,17px);letter-spacing:.14em;color:var(--dim)}
+  .times{margin-top:clamp(30px,5vw,54px);text-align:left;border-top:1px solid var(--line)}
+  .trow{display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:18px;padding:16px 4px;border-bottom:1px solid var(--line);font-size:13px}
+  .trow b{font-family:var(--disp);font-weight:400;font-size:19px;letter-spacing:.06em}
+  .trow span{color:var(--dim)}
+  .trow span i{font-style:normal;color:var(--bone)}
+  @media(max-width:640px){.trow{grid-template-columns:1fr;gap:4px}}
+  .lu-cta{display:flex;justify-content:center;gap:14px;margin-top:clamp(28px,4vw,44px);flex-wrap:wrap}
+  .lu-cta p{font-size:13px;color:var(--dim);align-self:center}
+  .lu-cta p b{color:var(--volt);font-weight:400}
+
+  /* ---------- the list ---------- */
+  .list-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:start}
+  @media(max-width:860px){.list-grid{grid-template-columns:1fr}}
+  .lead{font-size:clamp(17px,1.6vw,21px);line-height:1.7;max-width:44ch}
+  .lead b{color:var(--volt);font-weight:400}
+  .perks{list-style:none;margin-top:34px}
+  .perks li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:15px 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--dim)}
+  .perks li span{color:var(--volt);letter-spacing:.1em}
+  .perks li i{font-style:normal;color:var(--bone)}
+  .list-panel{border:1px solid var(--line);background:var(--panel);padding:clamp(24px,3.4vw,44px)}
+  .lp-k{font-size:11px;letter-spacing:.28em;color:var(--dim);text-transform:uppercase;display:block;margin-bottom:18px}
+  .field label{display:block;font-size:11px;letter-spacing:.22em;color:var(--dim);margin-bottom:8px;text-transform:uppercase}
+  .field input{
+    width:100%;background:transparent;border:1px solid var(--line);color:var(--bone);
+    font-family:var(--mono);font-size:15px;padding:15px 16px;transition:border-color .2s;
+  }
+  .field input::placeholder{color:#5c5a52}
+  .field input:focus{outline:none;border-color:var(--volt)}
+  .field input.err{border-color:var(--hz);animation:shake .35s}
+  @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+  #sf .btn{width:100%;margin-top:14px}
+  #sf .btn[disabled]{opacity:.55;cursor:wait}
+  .fnote{font-size:11.5px;color:var(--dim);margin-top:14px;letter-spacing:.02em}
+  .ferr{color:var(--hz);font-size:12.5px;margin-top:10px;letter-spacing:.04em}
+  .ok-big{font-family:var(--disp);font-size:clamp(30px,3.4vw,44px);color:var(--volt);line-height:1;margin-bottom:14px;letter-spacing:.02em}
+  .ok p{font-size:13.5px;margin-bottom:8px}
+  .ok b{color:var(--bone);font-weight:700}
+  .ok .dim{color:var(--dim)}
+  .linkish{font-size:12px;color:var(--dim);text-decoration:underline;text-underline-offset:3px;margin-top:16px}
+  .linkish:hover{color:var(--hz)}
+  .confirm-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+  .confirm-bar p{font-size:12.5px;color:var(--bone)}
+  .mini{font-size:11px;letter-spacing:.14em;border:1px solid var(--line);padding:8px 14px;transition:all .2s}
+  .mini:hover{border-color:var(--bone)}
+  .mini-danger{border-color:var(--hz);color:var(--hz)}
+  .mini-danger:hover{background:var(--hz);color:#0b0b0c;border-color:var(--hz)}
+
+  /* ---------- specs ---------- */
+  .specs{border-bottom:1px solid var(--line)}
+  .spec{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:18px;padding:17px 4px;border-top:1px solid var(--line)}
+  .spec .k{font-size:11px;letter-spacing:.26em;color:var(--dim);text-transform:uppercase;padding-top:3px}
+  .spec .v{font-size:14.5px;letter-spacing:.03em}
+  .spec .v b{font-weight:700}
+  .spec .v .volt{color:var(--volt)}
+  .spec .v .warn{color:var(--hz)}
+  .spec .v small{color:var(--dim);font-size:12.5px}
+  @media(max-width:640px){.spec{grid-template-columns:1fr;gap:4px}}
+
+  /* ---------- faq ---------- */
+  .faq{border-bottom:1px solid var(--line)}
+  .fq{border-top:1px solid var(--line)}
+  .fq-q{
+    width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:20px;
+    text-align:left;padding:22px 4px;font-size:15px;letter-spacing:.04em;transition:color .2s;
+  }
+  .fq-q:hover{color:var(--volt)}
+  .fq-q .fx{font-size:20px;transition:transform .35s;flex:none}
+  .fq.open .fq-q .fx{transform:rotate(45deg);color:var(--volt)}
+  .fq-a{max-width:64ch;color:var(--dim);font-size:14px;padding:0 4px 26px}
+  .fq-a b{color:var(--bone);font-weight:700}
+
+  /* ---------- footer ---------- */
+  footer{padding:clamp(60px,8vw,110px) clamp(20px,5vw,72px) 40px}
+  .ft-big{
+    font-family:var(--disp);font-size:clamp(38px,9vw,130px);line-height:.9;letter-spacing:.01em;
+    color:transparent;-webkit-text-stroke:1.5px var(--bone);transition:color .3s;cursor:default;
+  }
+  .ft-big:hover{color:var(--volt);-webkit-text-stroke:1.5px var(--volt)}
+  @supports not (-webkit-text-stroke:1px black){.ft-big{color:var(--bone)}}
+  .ft-grid{display:flex;flex-wrap:wrap;gap:clamp(28px,5vw,80px);margin-top:clamp(36px,5vw,60px);border-top:1px solid var(--line);padding-top:34px}
+  .ft-col .hf-k{margin-bottom:12px}
+  .ft-col p{font-size:13px;color:var(--dim);max-width:34ch}
+  .ft-col p b{color:var(--bone);font-weight:400}
+  .cp{display:block;font-size:13px;letter-spacing:.05em;padding:4px 0;color:var(--bone);transition:color .2s;text-align:left}
+  .cp:hover{color:var(--volt)}
+  .cp span{color:var(--dim);font-size:11px;letter-spacing:.18em;margin-right:10px}
+  .ft-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px;font-size:11px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+  .ft-bottom .warn{color:var(--hz)}
+
+  /* ---------- toasts ---------- */
+  #toasts{position:fixed;left:18px;bottom:18px;z-index:200;display:flex;flex-direction:column;gap:10px;max-width:min(88vw,420px)}
+  .toast{
+    background:#141416;border:1px solid var(--line);border-left:3px solid var(--volt);
+    padding:13px 18px;font-size:12.5px;letter-spacing:.06em;color:var(--bone);
+    animation:t-in .35s cubic-bezier(.16,1,.3,1);cursor:pointer;
+  }
+  .toast.danger{border-left-color:var(--hz)}
+  .toast.out{opacity:0;transform:translateY(8px);transition:all .3s}
+  @keyframes t-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  .noscript{padding:14px clamp(20px,5vw,72px);font-size:12px;color:var(--hz);border-bottom:1px solid var(--line);letter-spacing:.1em}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    .rv{opacity:1;transform:none}
+    .wl{transform:none}
+    .wm-layer{display:none}
+    .scanline{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<noscript><div class="noscript">JAVASCRIPT IS OFF — LIVE DATES, THE LINEUP FEED AND THE LIST FORM NEED IT. THE NIGHT IS STILL REAL: LAST FRIDAY MONTHLY, 23:00–06:00, £12 ADVANCE.</div></noscript>
+
+<header class="nav">
+  <a class="logo" href="#top" aria-label="Substrata — back to top"><i aria-hidden="true"></i>SUBSTRATA</a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#rooms" data-nl="rooms">Rooms</a>
+    <a href="#lineup" data-nl="lineup">Lineup</a>
+    <a href="#info" data-nl="info">Info</a>
+    <a href="#faq" data-nl="faq">Questions</a>
+  </nav>
+  <span class="nav-chip" id="nav-chip">NEXT — LAST FRIDAY · 23:00</span>
+  <a class="nav-cta" href="#list">THE LIST</a>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-label="Substrata">
+    <div class="hero-main">
+      <div class="scanline" aria-hidden="true"></div>
+      <div class="hero-eyebrow">
+        <span>Monthly warehouse sessions — techno &amp; drum and bass</span>
+        <span>Est. 2023 · <b>21 editions deep</b> · seven sold out</span>
+      </div>
+
+      <h1 class="wm" id="wm" aria-label="Substrata">
+        <span class="wm-base" aria-hidden="true"><span class="wm-mask"><span class="wl">S</span></span><span class="wm-mask"><span class="wl">U</span></span><span class="wm-mask"><span class="wl">B</span></span><span class="wm-mask"><span class="wl">S</span></span><span class="wm-mask"><span class="wl">T</span></span><span class="wm-mask"><span class="wl">R</span></span><span class="wm-mask"><span class="wl">A</span></span><span class="wm-mask"><span class="wl">T</span></span><span class="wm-mask"><span class="wl">A</span></span></span>
+        <span class="wm-layer wm-a" aria-hidden="true">SUBSTRATA</span>
+        <span class="wm-layer wm-b" aria-hidden="true">SUBSTRATA</span>
+        <span class="wm-layer wm-c" aria-hidden="true">SUBSTRATA</span>
+      </h1>
+
+      <p class="wm-def">substrata /ˌsʌbˈstrɑːtə/ — n. the layers beneath everything else. <b>You're standing on one.</b></p>
+    </div>
+
+    <div class="hero-foot">
+      <div>
+        <span class="hf-k">Next session</span>
+        <span class="hf-date" id="ev-date">LAST FRIDAY · MONTHLY</span>
+        <div class="hf-cd" id="cd-hero">—</div>
+      </div>
+      <div class="hf-line">
+        23:00 — 06:00<br>
+        <span>Unit 14, Meridian Trading Estate</span><br>
+        <span>£12 advance · 800 capacity · 18+</span>
+      </div>
+      <div class="hf-cta">
+        <a class="btn btn-volt" href="#list">Join the list</a>
+        <a class="btn" href="#lineup">Lineup ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TICKER ============ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="tk-track">
+      <span>SUBSTRATA // LAST FRIDAY MONTHLY // 23:00 — 06:00 // TECHNO &amp; DRUM AND BASS // THREE ROOMS // 800 CAPACITY // £12 ADVANCE // 18+ ID REQUIRED // LINEUP DROPS 7 DAYS BEFORE //</span>
+      <span>SUBSTRATA // LAST FRIDAY MONTHLY // 23:00 — 06:00 // TECHNO &amp; DRUM AND BASS // THREE ROOMS // 800 CAPACITY // £12 ADVANCE // 18+ ID REQUIRED // LINEUP DROPS 7 DAYS BEFORE //</span>
+    </div>
+  </div>
+
+  <!-- ============ ROOMS ============ -->
+  <section id="rooms" class="rv" aria-labelledby="rooms-t">
+    <div class="shead shead-rooms">
+      <div>
+        <span class="sidx">01 — THE BUILDING</span>
+        <h2 class="stitle" id="rooms-t">THREE ROOMS.<br><span class="ol">800 BODIES.</span></h2>
+        <p class="ssub">One warehouse, three strata. Descend as the night goes on — the music gets heavier the deeper you dig.</p>
+      </div>
+      <pre class="map" role="img" aria-label="Floor plan: a large main room called Bedrock, with two smaller rooms, Sediment and Fault, beside the entrance queue.">┌─────────────────────────────┐
+│                             │
+│          [<b data-map="bedrock">BEDROCK</b>]          │
+│         techno  500         │
+│                             │
+├──────┬──────────┬───────────┤
+│ queue│ <b data-map="sediment">SEDIMENT</b> │  <b data-map="fault">FAULT</b>     │
+│18+ id│ dnb 200  │  whatever │
+└──────┴──────────┴───────────┘</pre>
+    </div>
+
+    <div class="rooms" data-acc>
+      <!-- ROOM 1 -->
+      <article class="room acc-item" data-room="bedrock">
+        <div class="room-head">
+          <button class="rb" aria-expanded="false" aria-controls="rb-1">
+            <span class="room-idx">R/01</span>
+            <span class="room-name">BEDROCK</span>
+            <span class="tag tag-v">Techno</span>
+            <span class="room-cap">500 CAP</span>
+            <span class="room-plus" aria-hidden="true">+</span>
+          </button>
+        </div>
+        <div class="acc-body" id="rb-1">
+          <div class="acc-inner">
+            <div class="room-body">
+              <p>The main room. Peak-time techno on a hand-built horn-loaded system — a wall of sub, fog you can chew, a ceiling low enough to keep the pressure in. Dark as a mine the whole night. <em>This is where the room peaks at 03:00.</em></p>
+              <dl class="rspecs">
+                <div><dt>System</dt><dd>32 kW — hand-built horn array + sub wall</dd></div>
+                <div><dt>Resident</dt><dd>HALIDE</dd></div>
+                <div><dt>Tempo</dt><dd>130 — 145 BPM, all night</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ROOM 2 -->
+      <article class="room acc-item" data-room="sediment">
+        <div class="room-head">
+          <button class="rb" aria-expanded="false" aria-controls="rb-2">
+            <span class="room-idx">R/02</span>
+            <span class="room-name">SEDIMENT</span>
+            <span class="tag tag-h">Drum &amp; Bass</span>
+            <span class="room-cap">200 CAP</span>
+            <span class="room-plus" aria-hidden="true">+</span>
+          </button>
+        </div>
+        <div class="acc-body" id="rb-2">
+          <div class="acc-inner">
+            <div class="room-body">
+              <p>Rollers, jungle, liquid — drum &amp; bass at full pressure in the tightest space in the building. The most sub per square metre in the estate. <em>The 6 AM crowd lives here.</em></p>
+              <dl class="rspecs">
+                <div><dt>System</dt><dd>18 kW — tuned for 40 Hz and violence</dd></div>
+                <div><dt>Resident</dt><dd>D-KETT</dd></div>
+                <div><dt>Tempo</dt><dd>170 — 178 BPM</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ROOM 3 -->
+      <article class="room acc-item" data-room="fault">
+        <div class="room-head">
+          <button class="rb" aria-expanded="false" aria-controls="rb-3">
+            <span class="room-idx">R/03</span>
+            <span class="room-name">FAULT</span>
+            <span class="tag tag-p">Breaks / Electro</span>
+            <span class="room-cap">100 CAP</span>
+            <span class="room-plus" aria-hidden="true">+</span>
+          </button>
+        </div>
+        <div class="acc-body" id="rb-3">
+          <div class="acc-inner">
+            <div class="room-body">
+              <p>The small weird one. Breaks, electro, ghetto house, things without names — the residents go rogue until close, and the guests are never announced. <em>Capacity 100. Find it, or don't.</em></p>
+              <dl class="rspecs">
+                <div><dt>System</dt><dd>8 kW — whatever fits through the door</dd></div>
+                <div><dt>Resident</dt><dd>BRECCIA</dd></div>
+                <div><dt>Guests</dt><dd>Unannounced. That's the point.</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ LINEUP ============ -->
+  <section id="lineup" class="rv" aria-labelledby="lu-t">
+    <div class="shead shead-lu">
+      <div>
+        <span class="sidx">02 — LINEUP</span>
+        <h2 class="stitle" id="lu-t">WHO'S <span class="ol">PLAYING.</span></h2>
+        <p class="ssub">Names stay encrypted until seven days before the party. Then, at 12:00, the list gets them first — along with the £12 advance link.</p>
+      </div>
+      <div class="lu-status" aria-live="polite">
+        <span id="lu-l1">ENCRYPTED — DROPS SOON</span>
+        <div id="lu-cd">—</div>
+      </div>
+    </div>
+
+    <div class="poster">
+      <p class="p-note" id="lu-note">Next edition — signal locked. Hover a name to interfere with it.</p>
+      <div id="lu-locked" aria-label="Lineup locked, announced seven days before the event"></div>
+      <div id="lu-open" hidden>
+        <div class="p-row p-hero">
+          <span class="op-name">ANODIZE</span>
+          <span class="op-name">KLATTER</span>
+        </div>
+        <div class="p-row p-mid">
+          <span class="op-name">SINTER</span>
+          <span class="op-name">OKTAV</span>
+          <span class="op-name">MARROW</span>
+          <span class="op-name">TALUS</span>
+        </div>
+        <div class="p-row p-res">
+          <span class="lab">RESIDENTS</span>
+          <span class="op-name">HALIDE</span>
+          <span class="op-name">D-KETT</span>
+          <span class="op-name">BRECCIA</span>
+        </div>
+        <div class="times" id="lu-times"></div>
+      </div>
+    </div>
+
+    <div class="lu-cta">
+      <p>Decryption happens by email first. <b>Get it the second it drops.</b></p>
+      <a class="btn btn-volt" href="#list">Get the lineup first</a>
+    </div>
+  </section>
+
+  <!-- ============ THE LIST ============ -->
+  <section id="list" class="rv" aria-labelledby="li-t">
+    <div class="shead">
+      <span class="sidx">03 — THE LIST</span>
+      <h2 class="stitle" id="li-t">GET IT <span class="ol">FIRST.</span></h2>
+    </div>
+    <div class="list-grid">
+      <div class="list-copy">
+        <p class="lead">One email a month, seven days before the party. The full lineup, set times when they land, and the <b>£12 advance ticket link</b> before anyone else gets a look in. Nothing else, ever.</p>
+        <ul class="perks">
+          <li><span>01</span><span><i>The lineup at 12:00, seven days out</i> — before socials, before the group chats.</span></li>
+          <li><span>02</span><span><i>The £12 advance link</i> — 800 cap, and the last seven editions sold out.</span></li>
+          <li><span>03</span><span><i>The exact warehouse pin</i> — sent with your ticket, night before.</span></li>
+          <li><span>04</span><span><i>Set times two days out</i> — plan your night across all three rooms.</span></li>
+        </ul>
+      </div>
+      <div class="list-panel">
+        <span class="lp-k">Join the list — free, 18+</span>
+        <form id="sf" novalidate>
+          <div class="field">
+            <label for="em">Email address</label>
+            <input id="em" name="email" type="email" autocomplete="email" placeholder="name@domain.com" spellcheck="false">
+          </div>
+          <p class="ferr" id="ferr" role="alert" hidden></p>
+          <button class="btn btn-volt" type="submit" id="sub">Put me on the list</button>
+          <p class="fnote">One email a month. No spam, no partners, leave any time with one click.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SPECS ============ -->
+  <section id="info" class="rv" aria-labelledby="sp-t">
+    <div class="shead">
+      <span class="sidx">04 — SPECS</span>
+      <h2 class="stitle" id="sp-t">THE <span class="ol">DATASHEET.</span></h2>
+    </div>
+    <div class="specs">
+      <div class="spec"><span class="k">Frequency</span><span class="v">Monthly — <b>last Friday</b> of every month</span></div>
+      <div class="spec"><span class="k">Hours</span><span class="v"><b>23:00 — 06:00</b>. No early night has ever survived.</span></div>
+      <div class="spec"><span class="k">Capacity</span><span class="v"><b>800</b> across three rooms — <small>500 / 200 / 100</small></span></div>
+      <div class="spec"><span class="k">Advance</span><span class="v"><span class="volt"><b>£12</b></span> — ticket link sent to the list with the lineup, seven days out</span></div>
+      <div class="spec"><span class="k">On the door</span><span class="v">£15, card only — <small>only if it hasn't sold out. It usually has.</small></span></div>
+      <div class="spec"><span class="k">Age</span><span class="v"><b>18+</b> strictly — physical photo ID required, no exceptions</span></div>
+      <div class="spec"><span class="k">Sound</span><span class="v">Hand-built systems in every room — <small>free earplugs at the cloakroom, use them</small></span></div>
+      <div class="spec"><span class="k">Location</span><span class="v"><b>Unit 14, Meridian Trading Estate</b> — <small>the exact pin arrives with your ticket. Look for the volt X on the door.</small></span></div>
+      <div class="spec"><span class="k">Cloakroom</span><span class="v">Yes — £2 per item, card only</span></div>
+      <div class="spec"><span class="k">Re-entry</span><span class="v">None. <small>In is in, out is out.</small></span></div>
+      <div class="spec"><span class="k">Strobes</span><span class="v"><span class="warn"><b>Yes — heavy.</b></span> <small>Strobe and haze throughout. Warning on the door, warning here too.</small></span></div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" class="rv" aria-labelledby="fq-t">
+    <div class="shead">
+      <span class="sidx">05 — QUESTIONS</span>
+      <h2 class="stitle" id="fq-t">ASKED <span class="ol">OFTEN.</span></h2>
+    </div>
+    <div class="faq" data-acc>
+      <div class="fq acc-item">
+        <button class="fq-q" aria-expanded="false" aria-controls="fa-1">When exactly does the lineup drop?<span class="fx" aria-hidden="true">+</span></button>
+        <div class="acc-body" id="fa-1"><div class="acc-inner"><p class="fq-a"><b>12:00, seven days before the party</b> — first to the email list, then to socials that evening. The £12 advance tickets go on sale in the same email. Set times publish two days out. If you're reading names before then, they're rumours.</p></div></div>
+      </div>
+      <div class="fq acc-item">
+        <button class="fq-q" aria-expanded="false" aria-controls="fa-2">Do advance tickets sell out?<span class="fx" aria-hidden="true">+</span></button>
+        <div class="acc-body" id="fa-2"><div class="acc-inner"><p class="fq-a">Usually, yes — <b>the last seven editions did.</b> 800 capacity across three rooms keeps it tight. The list gets first access to the advance allocation; door entry is never guaranteed.</p></div></div>
+      </div>
+      <div class="fq acc-item">
+        <button class="fq-q" aria-expanded="false" aria-controls="fa-3">What ID do you accept?<span class="fx" aria-hidden="true">+</span></button>
+        <div class="acc-body" id="fa-3"><div class="acc-inner"><p class="fq-a">Passport, driving licence or national ID card — <b>physical, with a photo.</b> Photos of IDs on your phone don't count, expired ones don't count. We operate challenge-25: look under 25 and you'll be asked. 18+ means 18+.</p></div></div>
+      </div>
+      <div class="fq acc-item">
+        <button class="fq-q" aria-expanded="false" aria-controls="fa-4">Are phones allowed on the floor?<span class="fx" aria-hidden="true">+</span></button>
+        <div class="acc-body" id="fa-4"><div class="acc-inner"><p class="fq-a">On the floor: <b>keep them down.</b> No flash, no filming the crowd — the lights are for you, not your feed. There's a photo corner by the exit if you must. The residents will tell you to live a little.</p></div></div>
+      </div>
+      <div class="fq acc-item">
+        <button class="fq-q" aria-expanded="false" aria-controls="fa-5">Is the warehouse accessible?<span class="fx" aria-hidden="true">+</span></button>
+        <div class="acc-body" id="fa-5"><div class="acc-inner"><p class="fq-a"><b>Step-free entrance, accessible toilet, lowered section at the bar.</b> Expect heavy strobe, haze and sub-bass throughout. Earplugs are free at the cloakroom — email <b>hello@substrata.club</b> ahead of time for any other arrangement and we'll sort it.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ TICKER 2 ============ -->
+<div class="ticker ticker-alt" aria-hidden="true">
+  <div class="tk-track">
+    <span>SEE YOU IN THE DARK // <b>BRING ID</b> // £12 ADVANCE // EARPLUGS AT THE CLOAKROOM // LAST FRIDAY MONTHLY // NO RE-ENTRY // <b>STROBES IN USE</b> //</span>
+    <span>SEE YOU IN THE DARK // <b>BRING ID</b> // £12 ADVANCE // EARPLUGS AT THE CLOAKROOM // LAST FRIDAY MONTHLY // NO RE-ENTRY // <b>STROBES IN USE</b> //</span>
+  </div>
+</div>
+
+<footer>
+  <p class="ft-big" tabindex="0">SEE YOU IN THE DARK</p>
+  <div class="ft-grid">
+    <div class="ft-col">
+      <span class="hf-k">Substrata</span>
+      <p>A night run by people who like basements. <b>Techno &amp; drum and bass, monthly, 800 of you at a time.</b></p>
+    </div>
+    <div class="ft-col">
+      <span class="hf-k">Contact — click to copy</span>
+      <button class="cp" data-copy="hello@substrata.club"><span>GENERAL</span>hello@substrata.club</button>
+      <button class="cp" data-copy="demos@substrata.club"><span>DJ DEMOS</span>demos@substrata.club — send a mix link, not a bio</button>
+    </div>
+    <div class="ft-col">
+      <span class="hf-k">Elsewhere — click to copy</span>
+      <button class="cp" data-copy="instagram.com/substrata.night"><span>IG</span>@substrata.night</button>
+      <button class="cp" data-copy="soundcloud.com/substrata-night"><span>SC</span>soundcloud.com/substrata-night</button>
+      <button class="cp" data-copy="ra.co/substrata"><span>RA</span>ra.co/substrata</button>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <span>© 2025 SUBSTRATA — 18+ — PHOTO ID REQUIRED</span>
+    <span class="warn">WARNING: STROBE LIGHTING IN USE ON PREMISES</span>
+  </div>
+</footer>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- toasts ---------- */
+  function toast(msg, danger){
+    var box = $("#toasts");
+    var t = document.createElement("div");
+    t.className = "toast" + (danger ? " danger" : "");
+    t.textContent = msg;
+    t.addEventListener("click", function(){ kill(); });
+    box.appendChild(t);
+    function kill(){ t.classList.add("out"); setTimeout(function(){ t.remove(); }, 320); }
+    setTimeout(kill, 3800);
+  }
+
+  /* ---------- date logic: last Friday of the month ---------- */
+  var MONTHS = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+  var DAYS = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
+  function lastFriday(y, m){
+    var d = new Date(y, m + 1, 0, 12);
+    while (d.getDay() !== 5) d.setDate(d.getDate() - 1);
+    return d;
+  }
+  function compute(){
+    var now = new Date();
+    var ev = lastFriday(now.getFullYear(), now.getMonth());
+    ev.setHours(23, 0, 0, 0);
+    var end = new Date(ev); end.setDate(end.getDate() + 1); end.setHours(6, 0, 0, 0);
+    if (now >= end){
+      var nm = new Date(now.getFullYear(), now.getMonth() + 1, 1, 12);
+      ev = lastFriday(nm.getFullYear(), nm.getMonth());
+      ev.setHours(23, 0, 0, 0);
+      end = new Date(ev); end.setDate(end.getDate() + 1); end.setHours(6, 0, 0, 0);
+    }
+    var reveal = new Date(ev);
+    reveal.setDate(reveal.getDate() - 7);
+    reveal.setHours(12, 0, 0, 0);
+    return { now: now, ev: ev, end: end, reveal: reveal };
+  }
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function fmtDate(d){ return DAYS[d.getDay()] + " " + pad(d.getDate()) + " " + MONTHS[d.getMonth()]; }
+  function cdStr(ms){
+    var s = Math.max(0, Math.floor(ms / 1000));
+    var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600),
+        m = Math.floor(s % 3600 / 60), sec = s % 60;
+    return pad(d) + "D " + pad(h) + "H " + pad(m) + "M " + pad(sec) + "S";
+  }
+
+  /* ---------- lineup data ---------- */
+  var LINEUP = {
+    hero: ["ANODIZE", "KLATTER"],
+    mid: ["SINTER", "OKTAV", "MARROW", "TALUS"],
+    res: ["HALIDE", "D-KETT", "BRECCIA"]
+  };
+  var TIMES = [
+    ["BEDROCK", [["23:00","HALIDE"],["01:00","MARROW"],["03:00","ANODIZE"],["05:00","SINTER"]]],
+    ["SEDIMENT", [["23:00","D-KETT"],["00:30","OKTAV"],["02:00","KLATTER"],["04:00","TALUS"]]],
+    ["FAULT", [["23:00","BRECCIA"],["01:00","UNANNOUNCED"],["03:00","UNANNOUNCED"],["05:00","BRECCIA"]]]
+  ];
+
+  /* ---------- build locked poster ---------- */
+  var GLYPHS = "#%/\\<>+=*!?§$@0123456789XKQZVWM";
+  var slots = [];
+  function makeSlot(name){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "slot";
+    b.dataset.name = name;
+    b.setAttribute("aria-label", "Locked lineup name");
+    b.textContent = mask(name);
+    b.addEventListener("mouseenter", function(){ b._h = true; });
+    b.addEventListener("mouseleave", function(){ b._h = false; });
+    b.addEventListener("focus", function(){ b._h = true; });
+    b.addEventListener("blur", function(){ b._h = false; });
+    slots.push(b);
+    return b;
+  }
+  function scramble(name, hover){
+    var out = "";
+    for (var i = 0; i < name.length; i++){
+      var c = name[i];
+      if (c === " " || c === "-") { out += c; continue; }
+      var realChance = hover ? 0.55 : 0.06;
+      out += (Math.random() < realChance) ? c : GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+    }
+    return out;
+  }
+  function mask(name){
+    var out = "";
+    for (var i = 0; i < name.length; i++){
+      out += (name[i] === " " || name[i] === "-") ? name[i] : "#";
+    }
+    return out;
+  }
+  (function buildLocked(){
+    var box = $("#lu-locked");
+    var r1 = document.createElement("div"); r1.className = "p-row p-hero";
+    LINEUP.hero.forEach(function(n){ r1.appendChild(makeSlot(n)); });
+    var r2 = document.createElement("div"); r2.className = "p-row p-mid";
+    LINEUP.mid.forEach(function(n){ r2.appendChild(makeSlot(n)); });
+    var r3 = document.createElement("div"); r3.className = "p-row p-res";
+    var lab = document.createElement("span"); lab.className = "lab"; lab.textContent = "RESIDENTS";
+    r3.appendChild(lab);
+    LINEUP.res.forEach(function(n){ r3.appendChild(makeSlot(n)); });
+    box.appendChild(r1); box.appendChild(r2); box.appendChild(r3);
+    if (!REDUCED){
+      setInterval(function(){
+        if (luState !== "locked") return;
+        slots.forEach(function(b){
+          if (Math.random() < (b._h ? 0.9 : 0.35)) b.textContent = scramble(b.dataset.name, b._h);
+        });
+      }, 90);
+    } else {
+      slots.forEach(function(b){ b.textContent = mask(b.dataset.name); });
+    }
+  })();
+
+  /* ---------- revealed poster: timetable + decode ---------- */
+  (function buildTimes(){
+    var box = $("#lu-times");
+    TIMES.forEach(function(row){
+      var r = document.createElement("div"); r.className = "trow";
+      var b = document.createElement("b"); b.textContent = row[0];
+      var s = document.createElement("span");
+      s.innerHTML = row[1].map(function(p){ return "<i>" + p[0] + "</i> " + p[1]; }).join(" &nbsp;·&nbsp; ");
+      r.appendChild(b); r.appendChild(s);
+      box.appendChild(r);
+    });
+  })();
+  function decodeAll(){
+    $$("#lu-open .op-name").forEach(function(el, idx){
+      var name = el.textContent;
+      if (REDUCED) return;
+      el.textContent = mask(name);
+      var len = name.length, step = 0;
+      setTimeout(function(){
+        var iv = setInterval(function(){
+          step++;
+          var pos = Math.ceil((step / 10) * len);
+          el.textContent = name.slice(0, pos) + scramble(name.slice(pos), true);
+          if (step >= 10){ clearInterval(iv); el.textContent = name; }
+        }, 55);
+      }, idx * 120);
+    });
+  }
+
+  /* ---------- lineup state + countdown loop ---------- */
+  var luState = "";
+  function setState(s, c){
+    if (s === luState) return;
+    luState = s;
+    if (s === "locked"){
+      $("#lu-open").hidden = true;
+      $("#lu-locked").hidden = false;
+      $("#lu-note").textContent = "Next edition — signal locked. Hover a name to interfere with it.";
+      $("#lu-l1").innerHTML = "ENCRYPTED — DROPS <b>" + fmtDate(c.reveal) + " · 12:00</b>";
+    } else {
+      $("#lu-locked").hidden = true;
+      $("#lu-open").hidden = false;
+      $("#lu-note").textContent = "Lineup is in. Set times below — the list got this at 12:00, seven days out.";
+      $("#lu-l1").innerHTML = "DECRYPTED — SENT TO THE LIST <b>" + fmtDate(c.reveal) + " · 12:00</b>";
+      $("#lu-cd").textContent = "£12 ADVANCE LINK — LIVE";
+      decodeAll();
+    }
+  }
+  function tick(){
+    var c = compute();
+    var live = c.now >= c.ev && c.now < c.end;
+    // nav chip
+    var chip = $("#nav-chip");
+    if (live){ chip.textContent = "DOORS OPEN — TILL 06:00"; chip.classList.add("live"); }
+    else { chip.textContent = "NEXT — " + fmtDate(c.ev) + " · 23:00"; chip.classList.remove("live"); }
+    // hero
+    $("#ev-date").textContent = fmtDate(c.ev) + " — 23:00";
+    $("#cd-hero").textContent = live ? "DOORS ARE OPEN — TILL 06:00" : "T– " + cdStr(c.ev - c.now) + " TO DOORS";
+    // lineup
+    var open = c.now >= c.reveal && c.now < c.end;
+    setState(open ? "open" : "locked", c);
+    if (!open){ $("#lu-cd").textContent = "T– " + cdStr(c.reveal - c.now); }
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------- accordions (rooms + faq) ---------- */
+  $$("[data-acc]").forEach(function(group){
+    $$(".acc-item", document);
+    var items = $$(".acc-item").filter(function(el){ return group.contains(el); });
+    items.forEach(function(item){
+      var btn = item.querySelector("button[aria-expanded]");
+      btn.addEventListener("click", function(){
+        var isOpen = item.classList.contains("open");
+        items.forEach(function(other){
+          other.classList.remove("open");
+          var b = other.querySelector("button[aria-expanded]");
+          if (b) b.setAttribute("aria-expanded", "false");
+          if (other.hasAttribute("data-room")) setMap(other.getAttribute("data-room"), false);
+        });
+        if (!isOpen){
+          item.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+          if (item.hasAttribute("data-room")) setMap(item.getAttribute("data-room"), true);
+        }
+      });
+    });
+  });
+
+  /* ---------- floorplan highlight ---------- */
+  function setMap(room, on){
+    var el = document.querySelector('[data-map="' + room + '"]');
+    if (el) el.classList.toggle("on", on);
+  }
+  $$(".room").forEach(function(room){
+    var r = room.getAttribute("data-room");
+    room.addEventListener("mouseenter", function(){ setMap(r, true); });
+    room.addEventListener("mouseleave", function(){
+      if (!room.classList.contains("open")) setMap(r, false);
+    });
+  });
+
+  /* ---------- signup ---------- */
+  var KEY = "substrata_list";
+  var form = $("#sf"), input = $("#em"), err = $("#ferr"), sub = $("#sub");
+  function storeGet(){
+    try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){ return null; }
+  }
+  function storeSet(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  function storeDel(){ try { localStorage.removeItem(KEY); } catch(e){} }
+  function memberNo(email){
+    var h = 0;
+    for (var i = 0; i < email.length; i++) h = ((h * 31) + email.charCodeAt(i)) >>> 0;
+    return "SUB–" + (1000 + (h % 9000));
+  }
+  function panel(){ return form.parentElement; }
+  var revealStr = (function(){ var c = compute(); return fmtDate(c.reveal) + " · 12:00"; })();
+
+  function showSubscribed(rec){
+    panel().innerHTML =
+      '<span class="lp-k">You’re on the list</span>' +
+      '<div class="ok">' +
+        '<p class="ok-big">ON THE LIST.</p>' +
+        '<p><b>' + rec.e + '</b></p>' +
+        '<p class="dim">Member no. <b>' + rec.n + '</b> — next transmission ' + revealStr + '.</p>' +
+        '<button class="linkish" id="unsub" type="button">Wrong address? Remove me from the list</button>' +
+      '</div>';
+    $("#unsub").addEventListener("click", function(){
+      panel().innerHTML =
+        '<span class="lp-k">You’re on the list</span>' +
+        '<div class="ok">' +
+          '<p class="ok-big">ON THE LIST.</p>' +
+          '<p>Remove <b>' + rec.e + '</b>? You’ll lose first access to the lineup and the £12 advance link.</p>' +
+          '<div class="confirm-bar">' +
+            '<button class="mini mini-danger" id="yes-r" type="button">YES, REMOVE</button>' +
+            '<button class="mini" id="no-r" type="button">KEEP ME IN</button>' +
+          '</div>' +
+        '</div>';
+      $("#yes-r").addEventListener("click", function(){
+        storeDel();
+        restoreForm();
+        toast("REMOVED — THE WAREHOUSE DOOR STAYS OPEN.");
+      });
+      $("#no-r").addEventListener("click", function(){ showSubscribed(rec); });
+    });
+  }
+  function restoreForm(){
+    panel().innerHTML =
+      '<span class="lp-k">Join the list — free, 18+</span>' +
+      '<form id="sf" novalidate>' +
+        '<div class="field"><label for="em">Email address</label>' +
+        '<input id="em" name="email" type="email" autocomplete="email" placeholder="name@domain.com" spellcheck="false"></div>' +
+        '<p class="ferr" id="ferr" role="alert" hidden></p>' +
+        '<button class="btn btn-volt" type="submit" id="sub">Put me on the list</button>' +
+        '<p class="fnote">One email a month. No spam, no partners, leave any time with one click.</p>' +
+      '</form>';
+    bindForm();
+  }
+  function bindForm(){
+    form = $("#sf"); input = $("#em"); err = $("#ferr"); sub = $("#sub");
+    form.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var v = input.value.trim();
+      var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+      if (!ok){
+        err.hidden = false;
+        err.textContent = "That address doesn’t look right. Try name@domain.com";
+        input.classList.remove("err"); void input.offsetWidth; input.classList.add("err");
+        input.focus();
+        return;
+      }
+      err.hidden = true;
+      input.classList.remove("err");
+      sub.disabled = true;
+      sub.textContent = "TRANSMITTING…";
+      setTimeout(function(){
+        var rec = { e: v, n: memberNo(v) };
+        storeSet(rec);
+        showSubscribed(rec);
+        toast("WELCOME TO THE LIST — SEE YOU IN THE DARK.");
+      }, 700);
+    });
+    input.addEventListener("input", function(){ err.hidden = true; input.classList.remove("err"); });
+  }
+  bindForm();
+  var saved = storeGet();
+  if (saved && saved.e){ showSubscribed(saved); }
+
+  /* ---------- copy-to-clipboard ---------- */
+  function copyText(t){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){
+        toast("COPIED — " + t);
+      }, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); toast("COPIED — " + t); }
+      catch(e){ toast("COPY FAILED — " + t, true); }
+      ta.remove();
+    }
+  }
+  $$("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click", function(){ copyText(btn.getAttribute("data-copy")); });
+  });
+
+  /* ---------- nav active section ---------- */
+  var navMap = {};
+  $$(".nav-links a").forEach(function(a){ navMap[a.getAttribute("data-nl")] = a; });
+  var secObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      var link = navMap[en.target.id];
+      if (!link) return;
+      if (en.isIntersecting){
+        $$(".nav-links a").forEach(function(a){ a.classList.remove("act"); });
+        link.classList.add("act");
+      }
+    });
+  }, { rootMargin: "-35% 0px -55% 0px" });
+  ["rooms","lineup","info","faq"].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) secObs.observe(el);
+  });
+
+  /* ---------- reveal on scroll ---------- */
+  if (!REDUCED){
+    var rvObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add("rv-in"); rvObs.unobserve(en.target); }
+      });
+    }, { threshold: 0.1 });
+    $$(".rv").forEach(function(el){ rvObs.observe(el); });
+  } else {
+    $$(".rv").forEach(function(el){ el.classList.add("rv-in"); });
+  }
+
+  /* ---------- hero: entrance + misregistration ---------- */
+  var wm = $("#wm");
+  setTimeout(function(){ wm.classList.add("in"); }, 120);
+  if (!REDUCED){
+    var tx = 0, ty = 0, cx = 0, cy = 0, t0 = performance.now();
+    var hero = document.querySelector(".hero");
+    hero.addEventListener("mousemove", function(e){
+      var r = wm.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 12;
+      ty = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 7;
+    });
+    hero.addEventListener("mouseleave", function(){ tx = 0; ty = 0; });
+    (function loop(t){
+      var ix = Math.sin((t - t0) / 1600) * 2.2;   /* idle drift */
+      var iy = Math.cos((t - t0) / 2100) * 1.2;
+      cx += (tx - cx) * 0.06;
+      cy += (ty - cy) * 0.06;
+      wm.style.setProperty("--wx", (cx + ix).toFixed(2) + "px");
+      wm.style.setProperty("--wy", (cy + iy).toFixed(2) + "px");
+      requestAnimationFrame(loop);
+    })(t0);
+  }
+})();
+</script>
+</body>
+</html>

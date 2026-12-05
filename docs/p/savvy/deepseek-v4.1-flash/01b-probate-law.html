@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Hargreave & Lowe — Wills, Estates & Probate</title>
+    <style>
+        /* ---------- RESET & BASE ---------- */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-size: 100%;
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            background-color: #faf8f4;
+            color: #1e1e1e;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ---------- ACCESSIBILITY ---------- */
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        :focus-visible {
+            outline: 3px solid #8b6b3d;
+            outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* ---------- LAYOUT ---------- */
+        .wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+            width: 100%;
+        }
+
+        /* ---------- SKIP LINK ---------- */
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: 0.5rem;
+            background: #2c3e50;
+            color: #fff;
+            padding: 0.75rem 1.5rem;
+            z-index: 999;
+            font-size: 1rem;
+            text-decoration: none;
+            border-radius: 0 0 6px 6px;
+            font-weight: bold;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* ---------- HEADER ---------- */
+        .site-header {
+            background: #2c3e50;
+            color: #f5f0e8;
+            padding: 1.5rem 0 1.25rem;
+            border-bottom: 4px solid #8b6b3d;
+        }
+
+        .header-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.75rem 2rem;
+        }
+
+        .firm-name {
+            font-size: clamp(1.5rem, 5vw, 2.2rem);
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            line-height: 1.2;
+        }
+
+        .firm-name span {
+            font-weight: 400;
+            font-style: italic;
+            font-size: 0.85em;
+        }
+
+        .tagline {
+            font-size: clamp(0.85rem, 2.5vw, 1rem);
+            color: #c9b99a;
+            font-style: italic;
+            letter-spacing: 0.03em;
+        }
+
+        /* ---------- NAV ---------- */
+        .site-nav {
+            margin-top: 0.75rem;
+        }
+
+        .site-nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.5rem;
+        }
+
+        .site-nav a {
+            color: #e8e0d0;
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 0.25rem 0;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s ease, color 0.2s ease;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .site-nav a:hover,
+        .site-nav a:focus {
+            border-bottom-color: #c9a84c;
+            color: #fff;
+        }
+
+        /* ---------- MAIN ---------- */
+        main {
+            flex: 1;
+            padding: 2.5rem 0 3rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            font-size: clamp(1.35rem, 4vw, 1.8rem);
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid #d4c5a9;
+            letter-spacing: 0.01em;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            max-width: 65ch;
+        }
+
+        /* ---------- HERO ---------- */
+        .hero {
+            background: #f0ebe1;
+            padding: 2.5rem 2rem;
+            border-radius: 6px;
+            margin-bottom: 3rem;
+            border-left: 5px solid #8b6b3d;
+        }
+
+        .hero h2 {
+            border-bottom: none;
+            padding-bottom: 0;
+            font-size: clamp(1.5rem, 4.5vw, 2rem);
+            margin-bottom: 0.75rem;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2.5vw, 1.15rem);
+            color: #3a3a3a;
+        }
+
+        /* ---------- SERVICE CARDS ---------- */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .service-card {
+            background: #fff;
+            border: 1px solid #e0d8cc;
+            border-radius: 6px;
+            padding: 1.5rem 1.5rem 1.25rem;
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 4px 16px rgba(44, 62, 80, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .service-card h3 {
+            font-size: 1.15rem;
+            color: #2c3e50;
+            margin-bottom: 0.6rem;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            color: #444;
+            margin-bottom: 0;
+        }
+
+        /* ---------- ABOUT / HERITAGE ---------- */
+        .heritage-block {
+            background: #fff;
+            border-radius: 6px;
+            padding: 1.75rem 1.75rem 1.25rem;
+            border: 1px solid #e0d8cc;
+        }
+
+        .heritage-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ---------- APPOINTMENT FORM ---------- */
+        .appointment-section {
+            background: #fff;
+            border-radius: 6px;
+            padding: 2rem 2rem 1.75rem;
+            border: 1px solid #e0d8cc;
+        }
+
+        .form-intro {
+            margin-bottom: 1.5rem;
+            color: #444;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.1rem;
+        }
+
+        @media (min-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .form-grid .full-width {
+                grid-column: 1 / -1;
+            }
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .field-group label {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.3rem;
+        }
+
+        .required-mark {
+            color: #b33a3a;
+            font-weight: 700;
+            margin-left: 0.15em;
+        }
+
+        .field-group input,
+        .field-group select,
+        .field-group textarea {
+            font-family: inherit;
+            font-size: 1rem;
+            padding: 0.65rem 0.75rem;
+            border: 1.5px solid #b8ada0;
+            border-radius: 4px;
+            background: #fdfcf9;
+            color: #1e1e1e;
+            width: 100%;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .field-group input:focus,
+        .field-group select:focus,
+        .field-group textarea:focus {
+            border-color: #8b6b3d;
+            box-shadow: 0 0 0 3px rgba(139, 107, 61, 0.15);
+            outline: none;
+        }
+
+        .field-group input[aria-invalid="true"],
+        .field-group select[aria-invalid="true"],
+        .field-group textarea[aria-invalid="true"] {
+            border-color: #b33a3a;
+            box-shadow: 0 0 0 3px rgba(179, 58, 58, 0.12);
+        }
+
+        .field-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .field-hint {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-size: 0.78rem;
+            color: #6b6b6b;
+            margin-top: 0.2rem;
+        }
+
+        .error-message {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-size: 0.82rem;
+            color: #b33a3a;
+            margin-top: 0.25rem;
+            min-height: 1.2em;
+        }
+
+        .form-actions {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn-submit {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            background: #2c3e50;
+            color: #fff;
+            border: none;
+            padding: 0.8rem 2.2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.1s ease;
+            letter-spacing: 0.02em;
+        }
+
+        .btn-submit:hover {
+            background: #1e2b38;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        .btn-submit:focus-visible {
+            outline: 3px solid #8b6b3d;
+            outline-offset: 3px;
+        }
+
+        .form-status {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-size: 0.95rem;
+            padding: 0.5rem 0;
+            min-height: 1.5em;
+            font-weight: 600;
+        }
+
+        .form-status.success {
+            color: #1e6b3a;
+        }
+
+        .form-status.error {
+            color: #b33a3a;
+        }
+
+        /* ---------- FOOTER ---------- */
+        .site-footer {
+            background: #2c3e50;
+            color: #c9b99a;
+            padding: 2rem 0 1.5rem;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem 2rem;
+        }
+
+        .footer-grid h3 {
+            color: #f0ebe1;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+        }
+
+        .footer-grid p,
+        .footer-grid address {
+            margin-bottom: 0.4rem;
+            font-style: normal;
+            line-height: 1.5;
+        }
+
+        .footer-grid a {
+            color: #d4c5a9;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .footer-grid a:hover,
+        .footer-grid a:focus {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #3d5166;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            font-size: 0.8rem;
+            color: #8a9bad;
+            text-align: center;
+        }
+
+        /* ---------- SMALL SCREENS ---------- */
+        @media (max-width: 500px) {
+            .wrapper {
+                padding: 0 1rem;
+            }
+
+            .hero {
+                padding: 1.75rem 1.25rem;
+            }
+
+            .appointment-section,
+            .heritage-block {
+                padding: 1.25rem 1rem;
+            }
+
+            .header-inner {
+                flex-direction: column;
+                gap: 0.4rem;
+            }
+
+            .site-nav ul {
+                gap: 0.4rem 1rem;
+            }
+        }
+
+        /* ---------- PRINT ---------- */
+        @media print {
+            .site-header,
+            .site-footer,
+            .btn-submit,
+            .form-actions {
+                display: none;
+            }
+            body {
+                background: #fff;
+                color: #000;
+            }
+            .appointment-section {
+                border: 1px solid #000;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- ===== HEADER ===== -->
+    <header class="site-header">
+        <div class="wrapper">
+            <div class="header-inner">
+                <div>
+                    <div class="firm-name">Hargreave <span>&amp;</span> Lowe</div>
+                    <div class="tagline">Solicitors &amp; Estate Practitioners &mdash; Est. 1934</div>
+                </div>
+                <nav class="site-nav" aria-label="Main navigation">
+                    <ul>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#about">About the Firm</a></li>
+                        <li><a href="#appointment">Request an Appointment</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== MAIN ===== -->
+    <main id="main-content" class="wrapper">
+
+        <!-- HERO -->
+        <section class="hero" aria-labelledby="hero-heading">
+            <h2 id="hero-heading">Serving local families for ninety years</h2>
+            <p>
+                Hargreave &amp; Lowe has stood on the same high street since 1934. We help families
+                across the county with wills, estates, and probate &mdash; carefully, clearly, and at a
+                fair price.
+            </p>
+        </section>
+
+        <!-- SERVICES -->
+        <section id="services" aria-labelledby="services-heading">
+            <h2 id="services-heading">How we can help</h2>
+            <div class="service-grid">
+                <article class="service-card">
+                    <h3>Wills</h3>
+                    <p>
+                        Straightforward, properly drafted wills that reflect your wishes and
+                        protect your family. Home visits available.
+                    </p>
+                </article>
+                <article class="service-card">
+                    <h3>Estates</h3>
+                    <p>
+                        Practical advice on estate planning, inheritance tax, and
+                        passing on assets with minimal fuss.
+                    </p>
+                </article>
+                <article class="service-card">
+                    <h3>Probate</h3>
+                    <p>
+                        Compassionate support after a bereavement &mdash; we handle the paperwork,
+                        the correspondence, and the deadlines.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" aria-labelledby="about-heading">
+            <h2 id="about-heading">About the firm</h2>
+            <div class="heritage-block">
+                <p>
+                    Founded in 1934 by Arthur Hargreave and Margaret Lowe, our firm has quietly
+                    served the same market town and its surrounding villages for nine decades.
+                    We have acted for grandparents, parents, and grandchildren &mdash; often in the
+                    same afternoon.
+                </p>
+                <p>
+                    We remain a small, independent practice. You will always deal with a named
+                    solicitor who knows your family and your circumstances.
+                </p>
+            </div>
+        </section>
+
+        <!-- APPOINTMENT -->
+        <section id="appointment" class="appointment-section" aria-labelledby="appointment-heading">
+            <h2 id="appointment-heading">Request an appointment</h2>
+            <p class="form-intro">
+                Fill in the form below and we will call you back within one working day to
+                arrange a time. Fields marked <span class="required-mark">*</span> are required.
+            </p>
+
+            <form id="appointment-form" novalidate>
+                <div class="form-grid">
+
+                    <!-- Name -->
+                    <div class="field-group">
+                        <label for="name">Your full name <span class="required-mark" aria-hidden="true">*</span></label>
+                        <input type="text" id="name" name="name" autocomplete="name"
+                               aria-required="true" aria-describedby="name-error">
+                        <div class="error-message" id="name-error" role="alert" aria-live="polite"></div>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="field-group">
+                        <label for="phone">Phone number <span class="required-mark" aria-hidden="true">*</span></label>
+                        <input type="tel" id="phone" name="phone" autocomplete="tel"
+                               aria-required="true" aria-describedby="phone-error">
+                        <div class="error-message" id="phone-error" role="alert" aria-live="polite"></div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="field-group full-width">
+                        <label for="email">Email address <span class="required-mark" aria-hidden="true">*</span></label>
+                        <input type="email" id="email" name="email" autocomplete="email"
+                               aria-required="true" aria-describedby="email-error">
+                        <div class="error-message" id="email-error" role="alert" aria-live="polite"></div>
+                    </div>
+
+                    <!-- Service -->
+                    <div class="field-group full-width">
+                        <label for="service">What do you need help with? <span class="required-mark" aria-hidden="true">*</span></label>
+                        <select id="service" name="service" aria-required="true" aria-describedby="service-error">
+                            <option value="">Please choose&hellip;</option>
+                            <option value="wills">Wills</option>
+                            <option value="estates">Estates</option>
+                            <option value="probate">Probate</option>
+                            <option value="other">Something else</option>
+                        </select>
+                        <div class="error-message" id="service-error" role="alert" aria-live="polite"></div>
+                    </div>
+
+                    <!-- Preferred time -->
+                    <div class="field-group full-width">
+                        <label for="preferred-time">Preferred time to call</label>
+                        <input type="text" id="preferred-time" name="preferred-time"
+                               placeholder="e.g. weekday mornings"
+                               aria-describedby="preferred-time-hint">
+                        <div class="field-hint" id="preferred-time-hint">Optional &mdash; let us know when suits you.</div>
+                    </div>
+
+                    <!-- Message -->
+                    <div class="field-group full-width">
+                        <label for="message">Briefly, what is the matter?</label>
+                        <textarea id="message" name="message" rows="4"
+                                  aria-describedby="message-hint"></textarea>
+                        <div class="field-hint" id="message-hint">Optional, but it helps us prepare.</div>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit" id="submit-btn">Request appointment</button>
+                    <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="wrapper">
+            <div class="footer-grid">
+                <div>
+                    <h3>Hargreave &amp; Lowe</h3>
+                    <address>
+                        14 Market Street<br>
+                        Ashcombe<br>
+                        AC1 4RT
+                    </address>
+                </div>
+                <div>
+                    <h3>Contact</h3>
+                    <p>Telephone: <a href="tel:+441234567890">01234 567 890</a></p>
+                    <p>Email: <a href="mailto:office@hargreave-lowe.example">office@hargreave-lowe.example</a></p>
+                </div>
+                <div>
+                    <h3>Opening hours</h3>
+                    <p>Monday &ndash; Friday<br>9:00am &ndash; 5:00pm</p>
+                    <p>Saturday by appointment</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 1934&ndash;2025 Hargreave &amp; Lowe. All rights reserved. Regulated by the
+                Solicitors Regulation Authority.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        (function () {
+            'use strict';
+
+            // --- Element references ---
+            var form = document.getElementById('appointment-form');
+            var nameInput = document.getElementById('name');
+            var phoneInput = document.getElementById('phone');
+            var emailInput = document.getElementById('email');
+            var serviceSelect = document.getElementById('service');
+            var nameError = document.getElementById('name-error');
+            var phoneError = document.getElementById('phone-error');
+            var emailError = document.getElementById('email-error');
+            var serviceError = document.getElementById('service-error');
+            var formStatus = document.getElementById('form-status');
+            var submitBtn = document.getElementById('submit-btn');
+
+            // --- Prevent double-submit (edge case: double-click) ---
+            var isSubmitting = false;
+
+            // --- Validation helpers ---
+
+            function clearErrors() {
+                nameError.textContent = '';
+                phoneError.textContent = '';
+                emailError.textContent = '';
+                serviceError.textContent = '';
+                formStatus.textContent = '';
+                formStatus.className = 'form-status';
+
+                nameInput.removeAttribute('aria-invalid');
+                phoneInput.removeAttribute('aria-invalid');
+                emailInput.removeAttribute('aria-invalid');
+                serviceSelect.removeAttribute('aria-invalid');
+            }
+
+            function setError(input, errorEl, message) {
+                input.setAttribute('aria-invalid', 'true');
+                errorEl.textContent = message;
+            }
+
+            function isValidEmail(value) {
+                // Simple, robust-enough email check.
+                // Handles common edge cases: no @, multiple @, missing TLD, etc.
+                if (!value || typeof value !== 'string') return false;
+                var trimmed = value.trim();
+                if (trimmed.length < 5) return false; // a@b.c is 5
+                if (trimmed.indexOf(' ') !== -1) return false;
+                var parts = trimmed.split('@');
+                if (parts.length !== 2) return false;
+                var local = parts[0];
+                var domain = parts[1];
+                if (!local || !domain) return false;
+                if (local.length > 64) return false;
+                if (domain.length < 3) return false;
+                if (domain.indexOf('.') === -1) return false;
+                if (domain.indexOf('..') !== -1) return false;
+                if (domain.charAt(0) === '.' || domain.charAt(domain.length - 1) === '.') return false;
+                return true;
+            }
+
+            function isValidPhone(value) {
+                // Allow digits, spaces, hyphens, parentheses, leading +.
+                // Require at least 7 digits (UK-friendly).
+                if (!value) return false;
+                var digits = value.replace(/[^0-9]/g, '');
+                return digits.length >= 7 && digits.length <= 15;
+            }
+
+            function validateField(input, errorEl, validator, emptyMessage, invalidMessage) {
+                var value = input.value.trim();
+                if (value === '') {
+                    setError(input, errorEl, emptyMessage);
+                    return false;
+                }
+                if (!validator(value)) {
+                    setError(input, errorEl, invalidMessage);
+                    return false;
+                }
+                input.removeAttribute('aria-invalid');
+                errorEl.textContent = '';
+                return true;
+            }
+
+            function validateForm() {
+                clearErrors();
+                var valid = true;
+
+                // Name
+                var nameValue = nameInput.value.trim();
+                if (nameValue === '') {
+                    setError(nameInput, nameError, 'Please enter your full name.');
+                    valid = false;
+                } else if (nameValue.length < 2) {
+                    setError(nameInput, nameError, 'Name must be at least 2 characters.');
+                    valid = false;
+                } else if (nameValue.length > 200) {
+                    setError(nameInput, nameError, 'Name is too long.');
+                    valid = false;
+                } else {
+                    nameInput.removeAttribute('aria-invalid');
+                    nameError.textContent = '';
+                }
+
+                // Phone
+                if (!validateField(
+                        phoneInput, phoneError, isValidPhone,
+                        'Please enter your phone number.',
+                        'Please enter a valid phone number (at least 7 digits).'
+                    )) {
+                    valid = false;
+                }
+
+                // Email
+                if (!validateField(
+                        emailInput, emailError, isValidEmail,
+                        'Please enter your email address.',
+                        'Please enter a valid email address.'
+                    )) {
+                    valid = false;
+                }
+
+                // Service
+                var serviceValue = serviceSelect.value;
+                if (serviceValue === '') {
+                    setError(serviceSelect, serviceError, 'Please choose a service.');
+                    valid = false;
+                } else {
+                    serviceSelect.removeAttribute('aria-invalid');
+                    serviceError.textContent = '';
+                }
+
+                return valid;
+            }
+
+            // --- Live re-validation on blur (only after first interaction) ---
+            function attachBlurValidation(input, errorEl, validator, emptyMessage, invalidMessage) {
+                input.addEventListener('blur', function () {
+                    var value = input.value.trim();
+                    if (value === '') {
+                        // Only show required empty error on submit if untouched; on blur,
+                        // clear the error silently if the field is empty (so we don't nag).
+                        errorEl.textContent = '';
+                        input.removeAttribute('aria-invalid');
+                        return;
+                    }
+                    if (!validator(value)) {
+                        setError(input, errorEl, invalidMessage);
+                    } else {
+                        input.removeAttribute('aria-invalid');
+                        errorEl.textContent = '';
+                    }
+                });
+            }
+
+            attachBlurValidation(
+                nameInput, nameError,
+                function (v) { return v.length >= 2 && v.length <= 200; },
+                '', 'Name must be between 2 and 200 characters.'
+            );
+
+            attachBlurValidation(
+                phoneInput, phoneError, isValidPhone,
+                '', 'Please enter a valid phone number (at least 7 digits).'
+            );
+
+            attachBlurValidation(
+                emailInput, emailError, isValidEmail,
+                '', 'Please enter a valid email address.'
+            );
+
+            // Service: clear on change
+            serviceSelect.addEventListener('change', function () {
+                if (serviceSelect.value !== '') {
+                    serviceSelect.removeAttribute('aria-invalid');
+                    serviceError.textContent = '';
+                }
+            });
+
+            // --- Submit handler ---
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+
+                // Edge case: prevent double submit
+                if (isSubmitting) {
+                    return;
+                }
+
+                if (!validateForm()) {
+                    // Move focus to first invalid field for accessibility
+                    var firstInvalid = form.querySelector('[aria-invalid="true"]');
+                    if (firstInvalid) {
+                        firstInvalid.focus();
+                    }
+                    formStatus.className = 'form-status error';
+                    formStatus.textContent = 'Please correct the errors above.';
+                    return;
+                }
+
+                // --- Simulate submission (no network) ---
+                isSubmitting = true;
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Sending\u2026';
+                formStatus.className = 'form-status';
+                formStatus.textContent = '';
+
+                // Simulate a short delay, then success
+                window.setTimeout(function () {
+                    isSubmitting = false;
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Request appointment';
+
+                    // Success feedback
+                    formStatus.className = 'form-status success';
+                    formStatus.textContent =
+                        'Thank you. We will call you back within one working day to arrange your appointment.';
+
+                    // Reset the form, but keep it usable afterwards
+                    form.reset();
+                    clearErrors();
+                }, 800);
+            });
+
+            // --- Edge case: catch any unexpected JS errors gracefully ---
+            window.addEventListener('error', function () {
+                // Don't break the page; just log to console if available.
+                if (window.console && console.error) {
+                    console.error('An unexpected error occurred on the page.');
+                }
+            });
+
+        })();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mudhog Mayhem — Monster Truck Rally at the Tri-County Fairgrounds</title>
+<meta name="description" content="Mudhog Mayhem: twelve monster trucks, car crushing, freestyle jumps and a kids' pit party. Three weekends every summer at the Tri-County Fairgrounds. Tickets $18 adults, $9 kids.">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ============ TOKENS & BASE ============ */
+:root{
+  --ink:#231a11;
+  --ink-2:#2f2419;
+  --paper:#f4ecdd;
+  --paper-2:#eae0c9;
+  --paper-3:#fdf8ec;
+  --accent:#f0530a;
+  --accent-deep:#b53d06; /* accent for text on light backgrounds (AA) */
+  --caution:#f2b705;
+  --dirt:#6b4a2f;
+  --bad:#9e1c0c;
+  --display:Impact,'Haettenschweiler','Arial Narrow Bold',sans-serif;
+  --body:Georgia,'Times New Roman',serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font:16px/1.65 var(--body);
+  background:var(--paper);
+  color:var(--ink);
+}
+img,svg{max-width:100%}
+h1,h2,h3{margin:0;line-height:1.05}
+p{margin:0 0 1em}
+a{color:inherit}
+button{font-family:inherit;font-size:inherit;color:inherit}
+section{scroll-margin-top:88px}
+.wrap{max-width:1080px;margin-inline:auto;padding-inline:clamp(16px,4vw,28px)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+::selection{background:var(--accent);color:var(--ink)}
+
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--ink);color:var(--paper);padding:10px 16px;font-weight:700;text-decoration:none;transition:top .2s}
+.skip:focus{top:10px}
+
+/* display type helper */
+.dsp{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.03em}
+
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-family:var(--body);font-weight:700;text-transform:uppercase;letter-spacing:.09em;
+  font-size:.84rem;padding:13px 22px;border:2px solid var(--ink);
+  background:var(--accent);color:var(--ink);cursor:pointer;text-decoration:none;
+  box-shadow:4px 4px 0 var(--ink);transition:transform .15s ease,box-shadow .15s ease;
+}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+.btn--ghost{background:var(--paper)}
+.btn--paper{background:var(--paper);color:var(--ink);border-color:var(--paper);box-shadow:4px 4px 0 rgba(36,26,18,.55)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:4px 4px 0 var(--ink)}
+.btn--sm{padding:9px 14px;font-size:.78rem}
+
+/* ============ HEADER ============ */
+.site-header{position:sticky;top:0;z-index:60;background:var(--paper);border-bottom:2px solid var(--ink)}
+.site-header.scrolled{box-shadow:0 4px 0 rgba(35,26,17,.18)}
+.hd-in{display:flex;align-items:center;gap:18px;min-height:62px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{flex:none}
+.logo b{font-family:var(--display);font-weight:400;font-size:1.08rem;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.logo b i{font-style:normal;color:var(--accent-deep)}
+.main-nav{display:flex;align-items:center;gap:2px;margin-left:auto}
+.main-nav a{
+  text-decoration:none;font-weight:700;font-size:.8rem;text-transform:uppercase;
+  letter-spacing:.11em;padding:10px 9px;
+}
+.main-nav a:hover,.main-nav a:focus-visible{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:6px}
+.hd-cta{margin-left:6px}
+.menu-btn{display:none;margin-left:auto;background:none;border:2px solid var(--ink);padding:9px 10px;cursor:pointer}
+.menu-btn svg{display:block}
+.m-nav{display:contents}
+.m-nav a{display:none}
+
+@media (max-width:860px){
+  .main-nav,.hd-cta{display:none}
+  .menu-btn{display:block}
+  .m-nav{display:block;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:2px solid var(--ink);padding:6px 20px 18px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:.18s ease}
+  .m-nav.open{transform:none;opacity:1;visibility:visible}
+  .m-nav a{display:block;font-family:var(--display);font-size:1.25rem;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;padding:13px 0;border-bottom:1px dashed rgba(35,26,17,.35)}
+  .m-nav a:last-child{border-bottom:none;color:var(--accent-deep)}
+}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;overflow:hidden;
+  background-image:radial-gradient(rgba(35,26,17,.075) 1px,transparent 1.6px);
+  background-size:15px 15px;
+}
+.hero-in{position:relative;padding-top:clamp(38px,6vw,72px)}
+.kicker{font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.18em;margin:0 0 14px}
+.kicker::before{content:"";display:inline-block;width:34px;height:8px;background:var(--accent);margin-right:12px;transform:skewX(-14deg)}
+.hero h1{transform:rotate(-1.6deg);transform-origin:left bottom;width:fit-content}
+.hero h1 .l1{display:block;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(3.3rem,11.5vw,7.6rem);line-height:.88;letter-spacing:.01em}
+.hero h1 .l2{display:block;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(3.3rem,11.5vw,7.6rem);line-height:.88;color:var(--accent);margin-left:clamp(18px,6vw,120px)}
+.tagline{font-size:clamp(1.02rem,2vw,1.25rem);font-style:italic;max-width:36em;margin:22px 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px;list-style:none;padding:0}
+.chips li{border:2px solid var(--ink);background:var(--paper-3);padding:7px 13px;font-weight:700;font-size:.82rem;letter-spacing:.03em;box-shadow:3px 3px 0 var(--ink)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hero-note{font-size:.86rem;margin:14px 0 0;font-style:italic}
+
+.badge{position:absolute;right:3%;top:clamp(28px,5vw,60px);width:118px;height:118px;animation:spin 28s linear infinite}
+@media (max-width:760px){.badge{display:none}}
+
+/* truck stage */
+.stage{margin-top:clamp(6px,2vw,14px)}
+.stage-btn{display:block;width:min(680px,100%);margin:0 auto;background:none;border:none;padding:0;cursor:pointer;border-radius:6px}
+.stage-btn svg{display:block;width:100%;height:auto}
+.stage-hint{text-align:center;font-style:italic;font-size:.92rem;color:var(--dirt);margin:2px 0 12px}
+#truckG{transform-box:fill-box;transform-origin:50% 100%}
+.wheel-spin{transform-box:fill-box;transform-origin:center}
+.jumping #truckG{animation:truckjump .95s cubic-bezier(.3,.5,.3,1)}
+.jumping .wheel-spin{animation:wheelspin .95s ease-out}
+.clod{opacity:0}
+.jumping .clod{animation:clodfly .8s ease-out;animation-delay:var(--d,0s)}
+.splash{transition:opacity .2s}
+.blink .splash{animation:blink .4s ease}
+@keyframes truckjump{
+  0%{transform:translateY(0) rotate(0deg)}
+  12%{transform:translateY(8px) rotate(1deg)}
+  45%{transform:translateY(-64px) rotate(-6deg)}
+  74%{transform:translateY(-10px) rotate(2deg)}
+  88%{transform:translateY(6px) rotate(0deg)}
+  100%{transform:translateY(0) rotate(0deg)}
+}
+@keyframes wheelspin{to{transform:rotate(230deg)}}
+@keyframes clodfly{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+@keyframes blink{50%{opacity:.25}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ============ TICKER ============ */
+.ticker{background:var(--ink);color:var(--paper);overflow:hidden}
+.tick-track{display:flex;width:max-content;animation:tickmove 26s linear infinite}
+.ticker:hover .tick-track{animation-play-state:paused}
+.tick-group{display:flex;align-items:center;white-space:nowrap}
+.tick-group span{display:flex;align-items:center;gap:22px;padding:11px 11px;font-family:var(--display);font-size:1.12rem;letter-spacing:.07em;text-transform:uppercase}
+.tick-sep{color:var(--accent);font-family:var(--body);font-weight:700}
+@keyframes tickmove{to{transform:translateX(-50%)}}
+
+/* ============ SECTION SCAFFOLD ============ */
+.sec{padding-block:clamp(52px,8vw,92px)}
+.sec-kicker{font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.2em;color:var(--accent-deep);margin:0 0 8px}
+.sec h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(1.9rem,4.6vw,3rem);letter-spacing:.02em}
+.sec h2::after{content:"";display:block;width:86px;height:7px;background:var(--accent);margin-top:12px;transform:skewX(-14deg)}
+.sec-blurb{max-width:38em;margin-top:16px}
+
+/* reveal on scroll (JS-gated so content is never hidden without JS) */
+html.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+html.js .reveal.in{opacity:1;transform:none}
+
+/* ============ RUNDOWN ============ */
+.rundown-grid{display:grid;grid-template-columns:280px 1fr;gap:clamp(24px,4vw,56px)}
+.rundown-left{position:sticky;top:100px;align-self:start}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:18px 0;border-bottom:2px dotted rgba(35,26,17,.3)}
+.timeline li:last-child{border-bottom:none}
+.t-time{font-family:var(--display);font-size:1.45rem;color:var(--accent-deep);letter-spacing:.03em;padding-top:2px}
+.timeline h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1.12rem;letter-spacing:.05em;margin-bottom:4px}
+.timeline p{margin:0;font-size:.95rem}
+@media (max-width:860px){
+  .rundown-grid{grid-template-columns:1fr}
+  .rundown-left{position:static}
+}
+
+/* ============ SCHEDULE ============ */
+.schedule{background:var(--paper-2);border-top:2px solid var(--ink)}
+.weekend{border:2px solid var(--ink);background:var(--paper-3);margin-top:18px}
+.weekend summary{display:grid;grid-template-columns:92px 1fr 26px;align-items:center;gap:16px;padding:14px 18px;cursor:pointer;list-style:none}
+.weekend summary::-webkit-details-marker{display:none}
+.weekend summary:hover{background:var(--paper)}
+.w-date{text-align:center;border-right:2px solid var(--ink);padding-right:14px;line-height:1}
+.w-date .m{display:block;font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.16em}
+.w-date .d{display:block;font-family:var(--display);font-size:1.9rem;margin-top:3px}
+.w-main h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(1.15rem,2.6vw,1.55rem);letter-spacing:.04em}
+.w-main p{margin:2px 0 0;font-style:italic;font-size:.92rem}
+.chev{transition:transform .2s ease}
+details[open] .chev{transform:rotate(180deg)}
+.w-body{border-top:2px dotted rgba(35,26,17,.35);padding:16px 18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:8px 30px}
+.w-body h4{margin:0 0 4px;font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;color:var(--accent-deep)}
+.w-body ul{margin:0;padding:0;list-style:none}
+.w-body li{padding:4px 0;font-size:.94rem}
+.w-body li::before{content:"— ";color:var(--accent-deep);font-weight:700}
+.w-facts{grid-column:1/-1;margin-top:8px;border-top:2px solid var(--ink);padding-top:10px;font-weight:700;font-size:.84rem;display:flex;flex-wrap:wrap;gap:6px 0}
+.w-facts span::after{content:"·";margin:0 10px;color:var(--accent-deep)}
+.w-facts span:last-child::after{content:""}
+.tag{display:inline-block;background:var(--ink);color:var(--paper);padding:3px 9px;font-weight:700;font-size:.66rem;text-transform:uppercase;letter-spacing:.14em;vertical-align:middle;margin-left:8px}
+.tag--hot{background:var(--accent);color:var(--ink)}
+@media (max-width:640px){
+  .w-body{grid-template-columns:1fr}
+  .weekend summary{grid-template-columns:76px 1fr 22px;padding:12px}
+  .w-date .d{font-size:1.55rem}
+}
+
+/* ============ TRUCKS (dark) ============ */
+.trucks{background:var(--ink);color:var(--paper)}
+.trucks .sec-kicker{color:var(--accent)}
+.trucks .sec-blurb{color:rgba(244,236,221,.85)}
+.fleet{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:clamp(20px,3vw,32px);margin-top:30px}
+.roster{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
+.truck-tab{
+  display:flex;align-items:baseline;gap:9px;width:100%;text-align:left;
+  background:transparent;border:2px solid transparent;color:var(--paper);
+  padding:11px 10px;cursor:pointer;
+}
+.tt-num{font-family:var(--display);color:var(--accent);font-size:.95rem;min-width:2ch}
+.tt-name{font-family:var(--display);text-transform:uppercase;font-size:1.06rem;letter-spacing:.04em}
+.tt-driver{margin-left:auto;font-size:.74rem;font-style:italic;color:rgba(244,236,221,.75)}
+.truck-tab:hover{border-color:rgba(244,236,221,.4)}
+.truck-tab[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper);box-shadow:5px 5px 0 var(--accent)}
+.truck-tab[aria-pressed="true"] .tt-num{color:var(--accent-deep)}
+.truck-tab[aria-pressed="true"] .tt-driver{color:var(--dirt)}
+
+.spec-panel{position:relative;border:2px solid var(--paper);background:var(--ink-2);padding:24px clamp(18px,3vw,30px) 26px;overflow:hidden}
+.water{position:absolute;right:10px;top:-14px;font-family:var(--display);font-size:9rem;line-height:1;color:rgba(244,236,221,.07);pointer-events:none;user-select:none}
+.sp-head{display:flex;align-items:center;gap:12px;position:relative}
+.swatch{width:20px;height:20px;border:2px solid var(--paper);flex:none}
+#tName{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(1.9rem,4vw,2.8rem);letter-spacing:.03em}
+.sp-driver{margin:6px 0 0;font-style:italic;color:rgba(244,236,221,.9);position:relative}
+.sp-driver b{color:var(--accent);font-style:normal}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:0 30px;margin:18px 0 0;position:relative}
+.spec>div{padding:10px 0;border-bottom:1px solid rgba(244,236,221,.22)}
+.spec dt{font-size:.7rem;text-transform:uppercase;letter-spacing:.16em;font-weight:700;color:var(--accent)}
+.spec dd{margin:3px 0 0;font-size:1rem}
+.spec .move dd{font-style:italic}
+.panel-pop{animation:pop .3s ease}
+@keyframes pop{from{opacity:.25;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media (max-width:900px){
+  .fleet{grid-template-columns:1fr}
+  .roster{display:flex;overflow-x:auto;gap:8px;padding-bottom:10px;scroll-snap-type:x proximity}
+  .truck-tab{flex:0 0 auto;scroll-snap-align:start;border-color:rgba(244,236,221,.3)}
+  .tt-driver{display:none}
+  .spec{grid-template-columns:1fr}
+}
+
+/* ============ PIT PARTY ============ */
+.caution{height:14px;background:repeating-linear-gradient(-45deg,var(--caution) 0 16px,var(--ink) 16px 32px)}
+.pit{background:var(--accent);color:var(--ink)}
+.pit .sec h2::after{background:var(--ink)}
+.pit .sec-kicker{color:var(--ink)}
+.pit-grid{display:grid;grid-template-columns:1fr minmax(280px,350px);gap:clamp(24px,4vw,48px);align-items:start;margin-top:10px}
+.perks{list-style:none;margin:22px 0 0;padding:0}
+.perks li{display:flex;gap:16px;padding:16px 0;border-bottom:2px dashed rgba(35,26,17,.45)}
+.perks li:last-child{border-bottom:none}
+.icon-circle{flex:none;width:46px;height:46px;border:2px solid var(--ink);background:var(--paper);display:grid;place-items:center;border-radius:50%}
+.perks h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1.05rem;letter-spacing:.05em}
+.perks p{margin:3px 0 0;font-size:.93rem}
+.checklist{
+  background:var(--paper-3);border:2px solid var(--ink);box-shadow:7px 7px 0 var(--ink);
+  padding:20px 22px;transform:rotate(-1.8deg);
+}
+.checklist h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1.2rem;letter-spacing:.05em;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.checklist ul{list-style:none;margin:12px 0 0;padding:0}
+.checklist li{display:flex;gap:10px;align-items:baseline;padding:6px 0;font-size:.93rem}
+.checklist li svg{flex:none;transform:translateY(2px)}
+.checklist .fine{margin:14px 0 0;font-size:.8rem;font-style:italic}
+@media (max-width:940px){.pit-grid{grid-template-columns:1fr}.checklist{transform:none;max-width:420px}}
+
+/* ============ TICKETS ============ */
+.tix-grid{display:grid;grid-template-columns:1.15fr .95fr;gap:clamp(26px,4vw,52px);align-items:start}
+.stubs{display:flex;flex-wrap:wrap;gap:20px;margin:26px 0 18px}
+.stub{
+  position:relative;flex:1 1 220px;background:var(--paper-3);border:2px solid var(--ink);
+  box-shadow:6px 6px 0 var(--accent);padding:16px 20px;
+}
+.stub::before,.stub::after{
+  content:"";position:absolute;top:50%;width:16px;height:16px;border-radius:50%;
+  background:var(--paper);border:2px solid var(--ink);transform:translateY(-50%);
+}
+.stub::before{left:-11px}
+.stub::after{right:-11px}
+.stub .s-top{font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.16em}
+.stub .s-price{font-family:var(--display);font-size:3rem;line-height:1;margin:6px 0 2px}
+.stub .s-sub{font-size:.84rem;font-style:italic;color:var(--dirt)}
+.stub svg{display:block;margin-top:10px}
+.fine-list{list-style:none;margin:0;padding:0;font-size:.88rem}
+.fine-list li{padding:5px 0;border-bottom:1px dotted rgba(35,26,17,.35)}
+.fine-list li::before{content:"— ";color:var(--accent-deep);font-weight:700}
+
+.calc{border:2px solid var(--ink);background:var(--paper-3);box-shadow:8px 8px 0 var(--ink);padding:22px clamp(16px,2.5vw,26px) 26px}
+.calc h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1.45rem;letter-spacing:.04em}
+.calc fieldset{border:none;margin:16px 0 0;padding:0}
+.calc legend{font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.1em;padding:0}
+.step-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dotted rgba(35,26,17,.35)}
+.step-row label{flex:1;font-size:.95rem}
+.step-row label b{display:block;font-size:.78rem;color:var(--dirt);font-weight:400;font-style:italic}
+.step-btn{
+  width:44px;height:44px;border:2px solid var(--ink);background:var(--paper);cursor:pointer;
+  display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink);transition:transform .12s;
+}
+.step-btn:hover:not([disabled]){transform:translate(-1px,-1px)}
+.step-btn[disabled]{opacity:.35;cursor:not-allowed;box-shadow:none}
+.qty{font-family:var(--display);font-size:1.5rem;min-width:2ch;text-align:center}
+.day-row{margin:16px 0 0}
+.day-row label{display:block;font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+select,input,textarea{
+  width:100%;padding:11px 12px;border:2px solid var(--ink);background:#fff;
+  font:16px var(--body);color:var(--ink);border-radius:0;
+}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:2px solid var(--ink);margin-top:16px;padding-top:12px}
+.total .t-lab{font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.1em}
+.total .t-amt{font-family:var(--display);font-size:2.2rem}
+.help{font-size:.84rem;font-style:italic;color:var(--dirt);margin:8px 0 12px}
+.calc .btn{width:100%}
+.calc .group-note{font-size:.8rem;margin:12px 0 0}
+.calc .group-note a{color:var(--accent-deep)}
+@media (max-width:940px){.tix-grid{grid-template-columns:1fr}}
+
+/* ============ FAQ ============ */
+.faq{background:var(--paper-2);border-top:2px solid var(--ink)}
+.faq-list{margin-top:26px;border-top:2px solid var(--ink)}
+.faq-list details{border-bottom:2px solid var(--ink)}
+.faq-list summary{display:flex;align-items:center;gap:14px;padding:17px 4px;cursor:pointer;list-style:none;font-weight:700;font-size:1.02rem}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary:hover{color:var(--accent-deep)}
+.faq-list .fplus{flex:none;margin-left:auto;transition:transform .2s ease}
+.faq-list details[open] .fplus{transform:rotate(45deg)}
+.faq-list p{padding:0 40px 18px 4px;margin:0;max-width:62em}
+@media (max-width:640px){.faq-list p{padding-right:8px}}
+
+/* ============ CONTACT ============ */
+.contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(26px,4vw,52px);margin-top:28px}
+.cform label{display:block;font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.12em;margin:18px 0 6px}
+.cform label:first-child{margin-top:0}
+.req{color:var(--accent-deep)}
+.err{display:none;color:var(--bad);font-size:.84rem;font-style:italic;margin:6px 0 0}
+.err.show{display:block}
+input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--bad)}
+.count{display:block;text-align:right;font-size:.74rem;color:var(--dirt);margin-top:4px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+@media (max-width:640px){.two-col{grid-template-columns:1fr}}
+.cform .btn{margin-top:22px}
+.form-note{font-size:.84rem;font-style:italic;color:var(--dirt);margin:10px 0 0}
+.form-ok{border:2px solid var(--ink);background:var(--paper-3);box-shadow:6px 6px 0 var(--accent);padding:24px}
+.form-ok h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1.5rem;display:flex;gap:12px;align-items:center}
+.form-ok .ref{font-family:var(--display);font-size:1.3rem;background:var(--ink);color:var(--accent);padding:4px 12px;display:inline-block;margin:10px 0}
+.link-btn{background:none;border:none;padding:0;color:var(--accent-deep);font-weight:700;text-decoration:underline;cursor:pointer;font-size:.95rem}
+.info-card{border:2px solid var(--ink);background:var(--paper-3);box-shadow:6px 6px 0 var(--ink);padding:20px 22px}
+.info-card h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1.2rem;margin-bottom:10px}
+.info-row{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dotted rgba(35,26,17,.35)}
+.info-row:last-of-type{border-bottom:none}
+.info-row svg{flex:none;margin-top:4px}
+.info-row a{color:var(--accent-deep);font-weight:700}
+.info-card .hours{font-size:.86rem;font-style:italic;color:var(--dirt);margin:10px 0 0}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr}}
+
+/* ============ FOOTER ============ */
+footer{background:var(--ink);color:var(--paper);border-top:2px solid var(--ink)}
+.foot-big{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(2rem,6vw,4rem);letter-spacing:.02em;padding:clamp(36px,6vw,60px) 0 10px;line-height:1}
+.foot-grid{display:flex;flex-wrap:wrap;gap:26px 60px;padding:14px 0 30px}
+.foot-grid nav{display:flex;flex-direction:column;gap:8px}
+.foot-grid a{color:var(--paper);text-decoration:none;font-size:.9rem}
+.foot-grid a:hover{color:var(--accent);text-decoration:underline}
+.foot-grid h4{margin:0 0 8px;font-size:.74rem;text-transform:uppercase;letter-spacing:.18em;color:var(--accent)}
+.foot-small{border-top:1px solid rgba(244,236,221,.25);padding:16px 0 26px;font-size:.8rem;color:rgba(244,236,221,.85)}
+
+/* ============ DIALOG & TOAST ============ */
+dialog{
+  border:2px solid var(--ink);background:var(--paper);color:var(--ink);
+  padding:26px;position:relative;width:min(460px,calc(100vw - 32px));
+  box-shadow:10px 10px 0 rgba(35,26,17,.4);
+}
+dialog::backdrop{background:rgba(24,17,10,.72)}
+dialog h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1.6rem;padding-right:44px}
+.res-code{font-family:var(--display);font-size:2.1rem;letter-spacing:.1em;background:var(--ink);color:var(--accent);padding:5px 16px;display:inline-block;margin:12px 0}
+.res-sum{font-size:.95rem;margin:0 0 6px}
+.res-note{font-size:.84rem;font-style:italic;color:var(--dirt);margin:0 0 18px}
+.dlg-actions{display:flex;flex-wrap:wrap;gap:10px}
+.dlg-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border:2px solid var(--ink);background:var(--paper);display:grid;place-items:center;cursor:pointer}
+.dlg-x:hover{background:var(--accent)}
+html.modal-open{overflow:hidden}
+
+#toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);opacity:0;z-index:120;
+  background:var(--ink);color:var(--paper);border:2px solid var(--paper);
+  padding:11px 20px;font-weight:700;font-size:.9rem;pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease;max-width:calc(100vw - 32px);text-align:center;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .tick-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}
+  .tick-group[aria-hidden="true"]{display:none}
+  .badge{animation:none}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header" id="siteHeader">
+  <div class="wrap hd-in">
+    <a class="logo" href="#top" aria-label="Mudhog Mayhem — back to top">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="6 5"/><circle cx="20" cy="20" r="6" fill="currentColor"/></svg>
+      <b>MUDHOG <i>MAYHEM</i></b>
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="#rundown">The Show</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#trucks">The Trucks</a>
+      <a href="#pitparty">Pit Party</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn--sm hd-cta" href="#tickets">Tickets&nbsp;$18</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="m-nav" id="mobileNav" aria-label="Primary, mobile">
+      <a href="#rundown">The Show</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#trucks">The Trucks</a>
+      <a href="#pitparty">Pit Party</a>
+      <a href="#tickets">Tickets</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top" aria-labelledby="heroTitle">
+  <div class="wrap hero-in">
+    <svg class="badge" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><path id="circPath" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+      <text style="font:700 10px Georgia,serif;letter-spacing:2.2px" fill="currentColor"><textPath href="#circPath">MUDHOG MAYHEM • TRI-COUNTY FAIRGROUNDS • EST. 1998 • </textPath></text>
+      <circle cx="60" cy="60" r="27" fill="none" stroke="currentColor" stroke-width="6" stroke-dasharray="7 5"/>
+      <circle cx="60" cy="60" r="10" fill="currentColor"/>
+    </svg>
+
+    <p class="kicker">Tri-County Fairgrounds presents the loudest thing we do all year</p>
+    <h1 id="heroTitle"><span class="l1">Mudhog</span><span class="l2">Mayhem</span></h1>
+    <p class="tagline">Twelve trucks. Three weekends. One very nervous row of sedans. Monster truck racing, car crushing and freestyle jumps every summer — plus a pit party where the kids meet the drivers up close.</p>
+
+    <ul class="chips" aria-label="Event dates and location">
+      <li>June 14–15</li>
+      <li>July 12–13</li>
+      <li>Aug 9–10</li>
+      <li>Tri-County Fairgrounds</li>
+    </ul>
+
+    <div class="hero-ctas">
+      <a class="btn" href="#tickets">Tickets — $18 / $9</a>
+      <a class="btn btn--ghost" href="#trucks">Meet the 12 trucks</a>
+    </div>
+    <p class="hero-note">Gates 4 PM · Engines 6 PM · Rain or shine — mud is the point.</p>
+
+    <div class="stage">
+      <button class="stage-btn" id="jumpBtn" aria-label="Make the Mudhog truck jump — purely for fun">
+        <svg viewBox="0 0 720 320" aria-hidden="true" focusable="false">
+          <!-- ground -->
+          <rect x="0" y="296" width="720" height="24" fill="#231a11"/>
+          <g fill="#f4ecdd" opacity=".28">
+            <rect x="42" y="306" width="26" height="4" rx="2"/><rect x="182" y="306" width="26" height="4" rx="2"/>
+            <rect x="342" y="306" width="26" height="4" rx="2"/><rect x="522" y="306" width="26" height="4" rx="2"/>
+            <rect x="648" y="306" width="26" height="4" rx="2"/>
+          </g>
+          <!-- mud splashes -->
+          <g class="splash" id="splash" fill="#6b4a2f">
+            <circle cx="96" cy="268" r="14"/><circle cx="74" cy="284" r="10"/><circle cx="122" cy="288" r="8"/><circle cx="58" cy="264" r="6"/>
+            <circle cx="588" cy="282" r="9"/><circle cx="606" cy="268" r="6"/>
+          </g>
+          <!-- flying mud clods (animate on jump) -->
+          <g fill="#6b4a2f">
+            <circle class="clod" cx="140" cy="210" r="7" style="--dx:-70px;--dy:-95px;--d:0s"/>
+            <circle class="clod" cx="172" cy="205" r="5" style="--dx:-28px;--dy:-125px;--d:.05s"/>
+            <circle class="clod" cx="200" cy="215" r="6" style="--dx:24px;--dy:-105px;--d:.09s"/>
+            <circle class="clod" cx="150" cy="230" r="5" style="--dx:-115px;--dy:-45px;--d:.03s"/>
+            <circle class="clod" cx="190" cy="235" r="7" style="--dx:-58px;--dy:-145px;--d:.12s"/>
+            <circle class="clod" cx="212" cy="225" r="4" style="--dx:46px;--dy:-70px;--d:.07s"/>
+          </g>
+          <!-- truck -->
+          <g id="truckG">
+            <rect x="168" y="224" width="324" height="14" rx="7" fill="#231a11"/>
+            <!-- exhaust stacks -->
+            <rect x="236" y="56" width="12" height="88" rx="3" fill="#231a11"/>
+            <rect x="236" y="56" width="12" height="10" rx="3" fill="#f4ecdd"/>
+            <rect x="252" y="64" width="12" height="80" rx="3" fill="#231a11"/>
+            <rect x="252" y="64" width="12" height="9" rx="3" fill="#f0530a"/>
+            <!-- body -->
+            <path d="M 84 214 L 78 152 Q 77 142 88 142 L 254 142 L 262 100 Q 264 92 273 92 L 356 92 L 392 140 L 560 146 Q 572 147 573 156 L 578 204 Q 579 214 568 214 Z"
+                  fill="#f0530a" stroke="#231a11" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M 84 200 C 200 182 300 214 420 196 C 480 188 540 196 577 200 L 578 204 Q 579 214 568 214 L 84 214 Z" fill="#6b4a2f" opacity=".85"/>
+            <!-- roof light bar -->
+            <rect x="298" y="82" width="46" height="9" rx="2" fill="#231a11"/>
+            <circle cx="310" cy="86.5" r="3" fill="#f4ecdd"/><circle cx="334" cy="86.5" r="3" fill="#f4ecdd"/>
+            <!-- window -->
+            <path d="M 276 102 L 344 102 L 370 138 L 276 138 Z" fill="#231a11"/>
+            <path d="M 284 108 l 10 0 l -7 26 l -10 0 z" fill="#f4ecdd" opacity=".4"/>
+            <!-- door number -->
+            <rect x="120" y="156" width="66" height="46" rx="6" fill="#f4ecdd" stroke="#231a11" stroke-width="3"/>
+            <text x="153" y="192" text-anchor="middle" style="font-family:Impact,'Arial Narrow Bold',sans-serif;font-size:31px" fill="#231a11">01</text>
+            <!-- bumpers & light -->
+            <path d="M 560 176 h 30 v 16 h -30 z" fill="#231a11"/>
+            <path d="M 62 176 h 22 v 14 h -22 z" fill="#231a11"/>
+            <circle cx="556" cy="160" r="6" fill="#f4ecdd" stroke="#231a11" stroke-width="2"/>
+            <!-- wheels -->
+            <g transform="translate(168,232)"><g class="wheel-spin">
+              <circle r="64" fill="#231a11"/>
+              <circle r="54" fill="none" stroke="#f4ecdd" stroke-opacity=".16" stroke-width="7" stroke-dasharray="5 13"/>
+              <circle r="24" fill="#f4ecdd"/><circle r="9" fill="#231a11"/>
+              <g fill="#231a11"><circle cx="16" cy="0" r="3.2"/><circle cx="4.9" cy="15.2" r="3.2"/><circle cx="-12.9" cy="9.4" r="3.2"/><circle cx="-12.9" cy="-9.4" r="3.2"/><circle cx="4.9" cy="-15.2" r="3.2"/></g>
+            </g></g>
+            <g transform="translate(492,232)"><g class="wheel-spin">
+              <circle r="64" fill="#231a11"/>
+              <circle r="54" fill="none" stroke="#f4ecdd" stroke-opacity=".16" stroke-width="7" stroke-dasharray="5 13"/>
+              <circle r="24" fill="#f4ecdd"/><circle r="9" fill="#231a11"/>
+              <g fill="#231a11"><circle cx="16" cy="0" r="3.2"/><circle cx="4.9" cy="15.2" r="3.2"/><circle cx="-12.9" cy="9.4" r="3.2"/><circle cx="-12.9" cy="-9.4" r="3.2"/><circle cx="4.9" cy="-15.2" r="3.2"/></g>
+            </g></g>
+          </g>
+        </svg>
+      </button>
+      <p class="stage-hint">Go on — give the truck a tap. It lives for this.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TICKER ================= -->
+<div class="ticker" aria-hidden="true">
+  <div class="tick-track">
+    <div class="tick-group">
+      <span>12 TRUCKS <i class="tick-sep">///</i></span><span>CAR CRUSHING <i class="tick-sep">///</i></span>
+      <span>FREESTYLE JUMPS <i class="tick-sep">///</i></span><span>PIT PARTY <i class="tick-sep">///</i></span>
+      <span>3 WEEKENDS <i class="tick-sep">///</i></span><span>TRI-COUNTY FAIRGROUNDS <i class="tick-sep">///</i></span>
+    </div>
+    <div class="tick-group">
+      <span>12 TRUCKS <i class="tick-sep">///</i></span><span>CAR CRUSHING <i class="tick-sep">///</i></span>
+      <span>FREESTYLE JUMPS <i class="tick-sep">///</i></span><span>PIT PARTY <i class="tick-sep">///</i></span>
+      <span>3 WEEKENDS <i class="tick-sep">///</i></span><span>TRI-COUNTY FAIRGROUNDS <i class="tick-sep">///</i></span>
+    </div>
+  </div>
+</div>
+<p class="sr-only">Featuring: 12 trucks, car crushing, freestyle jumps, pit party, three weekends, at the Tri-County Fairgrounds.</p>
+
+<!-- ================= RUNDOWN ================= -->
+<section class="sec" id="rundown" aria-labelledby="rundownTitle">
+  <div class="wrap rundown-grid">
+    <div class="rundown-left reveal">
+      <p class="sec-kicker">A show day, start to finish</p>
+      <h2 id="rundownTitle">The Rundown</h2>
+      <p class="sec-blurb">Every show day runs the same spine: gates, dirt, engines, more dirt. Bring sunglasses. They will not stay clean.</p>
+    </div>
+    <ol class="timeline reveal">
+      <li><span class="t-time">4:00<span class="sr-only"> PM</span></span><div><h3>Gates + Pit Party</h3><p>The first 500 ticket-holders through the gate get down on the dirt: meet all 12 drivers, grab autographs, and watch crews wrench between hot laps.</p></div></li>
+      <li><span class="t-time">5:30</span><div><h3>Engine Alley</h3><p>Roam the haulers while crews bleed brakes and bolt fresh 66-inch tires on in front of you. Yes, you can ask questions. Please do.</p></div></li>
+      <li><span class="t-time">6:00</span><div><h3>Bracket Racing</h3><p>Two trucks, one course, side-by-side sprints over whoops and a bus stack. Loser goes home mad. Winner goes back to the line.</p></div></li>
+      <li><span class="t-time">7:15</span><div><h3>The Car Crush</h3><p>Forty fresh sedans laid out like a buffet. All twelve trucks. Zero mercy. This is the part your kid will not stop talking about.</p></div></li>
+      <li><span class="t-time">8:30</span><div><h3>Freestyle</h3><p>Ninety seconds each. Big air, donuts, slap wheelies — the crowd scores it by cheering, so warm up your voice.</p></div></li>
+      <li><span class="t-time">9:30</span><div><h3>Checkered Flag</h3><p>Podium, photos at the fence, and the merch stand stays open late for the folks who need a t-shirt to prove they were there.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= SCHEDULE ================= -->
+<section class="sec schedule" id="schedule" aria-labelledby="scheduleTitle">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="sec-kicker">Three weekends, every summer</p>
+      <h2 id="scheduleTitle">Pick Your Weekend</h2>
+      <p class="sec-blurb">Same full card every night — racing, car crush, freestyle — plus something special each weekend. Tap a weekend for the extras.</p>
+    </div>
+
+    <details class="weekend reveal" open>
+      <summary>
+        <span class="w-date"><span class="m">June</span><span class="d">14–15</span></span>
+        <span class="w-main"><h3>The Thaw Out <span class="tag">Season opener</span></h3><p>The season kicks the door open.</p></span>
+        <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="w-body">
+        <div><h4>Saturday, June 14</h4><ul><li>Opening ceremony and driver parade lap</li><li>Bracket racing + full car crush</li><li>Freestyle qualifying rounds</li></ul></div>
+        <div><h4>Sunday, June 15</h4><ul><li>Rookie qualifying — see the new guys gassed</li><li>Double car-crush relay</li><li>Freestyle + pit party for the first 500</li></ul></div>
+        <div class="w-facts"><span>Gates 4:00 PM</span><span>Engines 6:00 PM</span><span>Pit party 4:00–5:30 PM</span></div>
+      </div>
+    </details>
+
+    <details class="weekend reveal">
+      <summary>
+        <span class="w-date"><span class="m">July</span><span class="d">12–13</span></span>
+        <span class="w-main"><h3>Midsummer Makedown</h3><p>Midsummer. Mid-meltdown.</p></span>
+        <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="w-body">
+        <div><h4>Saturday, July 12</h4><ul><li>Long-jump exhibition off the dirt kicker</li><li>Bracket racing + full car crush</li><li>Freestyle under the lights</li></ul></div>
+        <div><h4>Sunday, July 13</h4><ul><li>Tug-of-war: three trucks vs. the fair's grand champion tractor</li><li>Blind-draw racing bracket</li><li>Freestyle + pit party for the first 500</li></ul></div>
+        <div class="w-facts"><span>Gates 4:00 PM</span><span>Engines 6:00 PM</span><span>Pit party 4:00–5:30 PM</span></div>
+      </div>
+    </details>
+
+    <details class="weekend reveal">
+      <summary>
+        <span class="w-date"><span class="m">Aug</span><span class="d">9–10</span></span>
+        <span class="w-main"><h3>The Finals <span class="tag tag--hot">Points on the line</span></h3><p>Nothing left in the tank.</p></span>
+        <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="w-body">
+        <div><h4>Saturday, Aug 9</h4><ul><li>Freestyle championship — crowd-scored, no holds barred</li><li>Season points bracket racing</li><li>The big car crush — 60 cars deep</li></ul></div>
+        <div><h4>Sunday, Aug 10</h4><ul><li>Awards night and driver autograph session</li><li>Freestyle exhibition of champions</li><li>Fireworks over the grandstand to close the summer</li></ul></div>
+        <div class="w-facts"><span>Gates 4:00 PM</span><span>Engines 6:00 PM</span><span>Pit party 4:00–5:30 PM</span></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= TRUCKS ================= -->
+<section class="sec trucks" id="trucks" aria-labelledby="trucksTitle">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="sec-kicker">The twelve</p>
+      <h2 id="trucksTitle">Meet the Fleet</h2>
+      <p class="sec-blurb">Every truck on the card, from the host hog to the rooks. Pick a name from the roster to see what's under the hood and who's holding the wheel.</p>
+    </div>
+
+    <div class="fleet reveal">
+      <ul class="roster" id="rosterList" aria-label="Truck roster">
+        <li><button type="button" class="truck-tab" data-i="0" aria-pressed="true" aria-controls="truckPanel"><span class="tt-num">01</span><span class="tt-name">Mudhog</span><span class="tt-driver">Kowalski</span></button></li>
+        <li><button type="button" class="truck-tab" data-i="1" aria-pressed="false" aria-controls="truckPanel"><span class="tt-num">02</span><span class="tt-name">Dirt Nap</span><span class="tt-driver">Vega</span></button></li>
+        <li><button type="button" class="truck-tab" data-i="2" aria-pressed="false" aria-controls="truckPanel"><span class="tt-num">03</span><span class="tt-name">Torque County</span><span class="tt-driver">Whitmore</span></button></li>
+        <li><button type="button" class="truck-tab" data-i="3" aria-pressed="false" aria-controls="truckPanel"><span class="tt-num">04</span><span class="tt-name">Gravel Gremlin</span><span class="tt-driver">Nagurski</span></button></li>
+        <li><button type="button" class="truck-tab" data-i="4" aria-pressed="false" aria-controls="truckPanel"><span class="tt-num">05</span><span class="tt-name">Sunday Sludge</span><span class="tt-driver">Holcomb</span></button></li>
+        <li><button type="button" class="truck-tab" data-i="5" aria-pressed="false" aria-controls="truckPanel"><span class="tt-num">06</span><span class="tt-name">Pig Iron</span><span class="tt-driver">Callahan</span></button></li>
+        <li><button type="button" class="truck-tab" data-i="6" aria-pressed="false" aria-controls="truckPanel"><span class="tt-num">07</span><span class="tt-name">Hayride Havoc</span><span class="tt-driver">Sparks</span></button></li>
+        <li><button type="button" class="truck-tab" data-i="7" aria-pressed="false" aria-controls="truckPanel"><span class="tt-num">08</span><span class="tt-name">Tractor Fever</span><span class="tt-driver">Grimstad</span></button></li>
+        <li><button type="button" class="truck-tab" data-i="8" aria-pressed="false" aria-controls="truckPanel"><span class="tt-num">09</span><span class="tt-name">Fence-Post Flyer</span><span class="tt-driver">Nguyen</span></button></li>
+        <li><button type="button" class="truck-tab" data-i="9" aria-pressed="false" aria-controls="truckPanel"><span class="tt-num">10</span><span class="tt-name">Big Mud Fish</span><span class="tt-driver">Tutwiler</span></button></li>
+        <li><button type="button" class="truck-tab" data-i="10" aria-pressed="false" aria-controls="truckPanel"><span class="tt-num">11</span><span class="tt-name">Rust Bucket Express</span><span class="tt-driver">Okafor</span></button></li>
+        <li><button type="button" class="truck-tab" data-i="11" aria-pressed="false" aria-controls="truckPanel"><span class="tt-num">12</span><span class="tt-name">Clodhopper</span><span class="tt-driver">Moreau</span></button></li>
+      </ul>
+
+      <div class="spec-panel" id="truckPanel" aria-labelledby="tName">
+        <span class="water" id="tNum" aria-hidden="true">01</span>
+        <div class="sp-head">
+          <span class="swatch" id="tSwatch" style="background:#f0530a"></span>
+          <h3 id="tName">Mudhog</h3>
+        </div>
+        <p class="sp-driver">Driven by <b id="tDriver">Earl “Pigpen” Kowalski</b> — <span id="tHome">Cedar Falls</span></p>
+        <dl class="spec">
+          <div><dt>Engine</dt><dd id="tEngine">540 ci big-block on alcohol</dd></div>
+          <div><dt>Power</dt><dd id="tPower">1,500 hp</dd></div>
+          <div><dt>Tires</dt><dd id="tTires">66″ Terra Treaders</dd></div>
+          <div><dt>Suspension</dt><dd id="tTravel">28 in. wheel travel</dd></div>
+          <div class="move"><dt>Signature move</dt><dd id="tMove">“The Hog Call” — a nose-high wheelie over the bus stack</dd></div>
+          <div><dt>Career wins</dt><dd id="tWins">41</dd></div>
+        </dl>
+      </div>
+      <p class="sr-only" id="rosterStatus" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PIT PARTY ================= -->
+<div class="caution" aria-hidden="true"></div>
+<section class="sec pit" id="pitparty" aria-labelledby="pitTitle">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="sec-kicker">For the kids (and the kid in you)</p>
+      <h2 id="pitTitle">The Pit Party</h2>
+      <p class="sec-blurb" style="max-width:44em">The first 500 ticket-holders through the gate on every show day get full pit access from 4:00 to 5:30 PM. It's the part of the day families plan their summer around.</p>
+    </div>
+
+    <div class="pit-grid reveal">
+      <ul class="perks">
+        <li>
+          <span class="icon-circle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+          <div><h3>Meet the drivers</h3><p>Every driver signs autographs at their hauler. Bring a pen, a shirt, a forehead — they'll sign anything that holds still.</p></div>
+        </li>
+        <li>
+          <span class="icon-circle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+          <div><h3>Watch the crews work</h3><p>Crews run live tire changes and wrench on the trucks right in front of you — a 66-inch tire is bigger up close. A lot bigger.</p></div>
+        </li>
+        <li>
+          <span class="icon-circle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg></span>
+          <div><h3>Sit in a real cab</h3><p>Kids can climb into the driver's seat of a parked truck for a photo. Crew members buckle them in personally. Parents, charge your phones.</p></div>
+        </li>
+      </ul>
+
+      <aside class="checklist" aria-label="Pit party checklist">
+        <h3>Pit Party Checklist</h3>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 7"/></svg>Autograph book — we sell them at the gate, $3</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 7"/></svg>Closed-toe shoes — it's a working pit</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 7"/></svg>Ear muffs for little ears</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 7"/></svg>Camera</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 7"/></svg>Questions for the drivers — they love 'em</li>
+        </ul>
+        <p class="fine">Kids must bring an adult. Adults need not bring a kid — come alone, we don't judge.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TICKETS ================= -->
+<section class="sec" id="tickets" aria-labelledby="ticketsTitle">
+  <div class="wrap tix-grid">
+    <div class="reveal">
+      <p class="sec-kicker">Straight prices, zero fees</p>
+      <h2 id="ticketsTitle">Tickets</h2>
+
+      <div class="stubs">
+        <div class="stub">
+          <p class="s-top">Adult · 13 &amp; up</p>
+          <p class="s-price">$18</p>
+          <p class="s-sub">Every show day, both weekends*</p>
+          <svg width="120" height="26" viewBox="0 0 120 26" aria-hidden="true"><g fill="#231a11"><rect x="0" width="4" height="26"/><rect x="8" width="2" height="26"/><rect x="14" width="6" height="26"/><rect x="24" width="2" height="26"/><rect x="30" width="4" height="26"/><rect x="38" width="2" height="26"/><rect x="44" width="7" height="26"/><rect x="55" width="2" height="26"/><rect x="60" width="4" height="26"/><rect x="68" width="2" height="26"/><rect x="74" width="6" height="26"/><rect x="84" width="2" height="26"/><rect x="90" width="3" height="26"/><rect x="98" width="6" height="26"/><rect x="108" width="2" height="26"/><rect x="113" width="4" height="26"/></g></svg>
+        </div>
+        <div class="stub">
+          <p class="s-top">Kid · 12 &amp; under</p>
+          <p class="s-price">$9</p>
+          <p class="s-sub">Under 4 rides free on a lap</p>
+          <svg width="120" height="26" viewBox="0 0 120 26" aria-hidden="true"><g fill="#231a11"><rect x="0" width="3" height="26"/><rect x="7" width="6" height="26"/><rect x="17" width="2" height="26"/><rect x="22" width="4" height="26"/><rect x="30" width="2" height="26"/><rect x="36" width="7" height="26"/><rect x="47" width="2" height="26"/><rect x="52" width="4" height="26"/><rect x="60" width="2" height="26"/><rect x="66" width="5" height="26"/><rect x="76" width="3" height="26"/><rect x="83" width="6" height="26"/><rect x="94" width="2" height="26"/><rect x="99" width="4" height="26"/><rect x="107" width="6" height="26"/></g></svg>
+        </div>
+      </div>
+
+      <ul class="fine-list">
+        <li>*All six show days. Pick your day at reserve time below.</li>
+        <li>Pit party included with any ticket — first 500 through the gate.</li>
+        <li>Free parking · Concessions on site · Rain or shine.</li>
+        <li>Will-call holds until 5:30 PM on show day. Cash or card at the gate.</li>
+      </ul>
+    </div>
+
+    <div class="calc reveal" aria-labelledby="calcTitle">
+      <h3 id="calcTitle">Build Your Crew</h3>
+      <form id="tixForm" novalidate>
+        <fieldset>
+          <legend>Tickets</legend>
+          <div class="step-row">
+            <label for="adultQty">Adults — $18<b>13 &amp; up</b></label>
+            <button type="button" class="step-btn" data-field="a" data-delta="-1" aria-label="Remove one adult ticket"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <output class="qty" id="adultQty" for="adultMinus adultPlus">2</output>
+            <button type="button" class="step-btn" data-field="a" data-delta="1" aria-label="Add one adult ticket"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div>
+          <div class="step-row">
+            <label for="kidQty">Kids — $9<b>12 &amp; under</b></label>
+            <button type="button" class="step-btn" data-field="k" data-delta="-1" aria-label="Remove one kid ticket"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <output class="qty" id="kidQty">2</output>
+            <button type="button" class="step-btn" data-field="k" data-delta="1" aria-label="Add one kid ticket"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div>
+        </fieldset>
+
+        <div class="day-row">
+          <label for="pickDay">Which show day?</label>
+          <select id="pickDay">
+            <option value="">Choose a show day…</option>
+            <option>Sat, June 14 — The Thaw Out</option>
+            <option>Sun, June 15 — The Thaw Out</option>
+            <option>Sat, July 12 — Midsummer Makedown</option>
+            <option>Sun, July 13 — Midsummer Makedown</option>
+            <option>Sat, Aug 9 — The Finals</option>
+            <option>Sun, Aug 10 — The Finals + fireworks</option>
+          </select>
+        </div>
+
+        <div class="total" aria-live="polite">
+          <span class="t-lab" id="totalLine">2 adults, 2 kids — total</span>
+          <span class="t-amt" id="totalOut">$54</span>
+        </div>
+        <p class="help" id="tickHelp">Pick a show day to reserve.</p>
+        <button class="btn" type="submit" id="reserveBtn" disabled>Reserve at will-call</button>
+        <p class="group-note">Group of 15 or more? <a href="#contact">Holler at us</a> for group rates.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec faq" id="faq" aria-labelledby="faqTitle">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="sec-kicker">Straight answers</p>
+      <h2 id="faqTitle">Before You Come</h2>
+    </div>
+    <div class="faq-list reveal">
+      <details>
+        <summary>Is it loud?<svg class="fplus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>Extremely — that's most of the point. We recommend ear protection for everyone and require it for kids under 12. Foam plugs are free at every gate, and kids' earmuffs are $5 at the merch stand.</p>
+      </details>
+      <details>
+        <summary>What's the parking situation?<svg class="fplus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>Free field parking at Gate 1. Accessible paved parking is 40 feet from the main gate — hang your placard and attendants will wave you in. Rideshare drop-off is on Fairground Road at Gate 3.</p>
+      </details>
+      <details>
+        <summary>Can we bring food or a cooler?<svg class="fplus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>One sealed water bottle per person. Beyond that, leave the cooler at home — the grandstand concourse has brisket, funnel cakes, fried pickles, lemonade and coffee all night.</p>
+      </details>
+      <details>
+        <summary>What happens if it storms?<svg class="fplus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>We run rain or shine — mud is the whole business model. If lightning comes within 10 miles we pause the show under the grandstand and resume when it clears. If a session is cancelled outright, your ticket is good for any remaining summer date or a full refund.</p>
+      </details>
+      <details>
+        <summary>Is the venue accessible?<svg class="fplus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>Yes. Accessible parking and restrooms, a raised wheelchair viewing deck at turn one, and ASL interpreters at both finals sessions in August. Service animals are welcome — water stations are at Gates 1 and 3. Tell us what you need via the contact form and we'll have it ready.</p>
+      </details>
+      <details>
+        <summary>How does the pit party work?<svg class="fplus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>The first 500 ticket-holders through the gate on show days get pit access from 4:00 to 5:30 PM. Drivers sign autographs, crews run live tire changes, and kids can sit in a real truck cab. It's included with any ticket — just get there early.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="sec" id="contact" aria-labelledby="contactTitle">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="sec-kicker">Holler at us</p>
+      <h2 id="contactTitle">Got a Question?</h2>
+      <p class="sec-blurb">Ticket trouble, group rates, booking a truck for your festival, accessibility needs — send it through this form and a real human answers within two business days.</p>
+    </div>
+
+    <div class="contact-grid reveal">
+      <div>
+        <form class="cform" id="contactForm" novalidate>
+          <div class="two-col">
+            <div>
+              <label for="cName">Your name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="cName" name="name" autocomplete="name" aria-describedby="eName" required>
+              <p class="err" id="eName">Give us a name to call you by.</p>
+            </div>
+            <div>
+              <label for="cEmail">Email <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="cEmail" name="email" autocomplete="email" aria-describedby="eEmail" required>
+              <p class="err" id="eEmail">That email doesn't look right — check it and try again.</p>
+            </div>
+          </div>
+
+          <label for="cTopic">What's this about?</label>
+          <select id="cTopic" name="topic">
+            <option>Tickets &amp; will-call</option>
+            <option>Group sales (15+)</option>
+            <option>Booking a truck or driver</option>
+            <option>Vendors &amp; sponsorship</option>
+            <option>Accessibility</option>
+            <option>Something else</option>
+          </select>
+
+          <label for="cMsg">Your message <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="cMsg" name="message" rows="6" maxlength="1000" aria-describedby="eMsg msgCount" required></textarea>
+          <span class="count" id="msgCount">0 / 1000</span>
+          <p class="err" id="eMsg">Give us at least a sentence to work with (10+ characters).</p>
+
+          <button class="btn" type="submit" id="sendBtn">Send it</button>
+          <p class="form-note">We answer within two business days. On show days, the gate line is faster for same-day ticket issues.</p>
+        </form>
+
+        <div class="form-ok" id="formOk" hidden tabindex="-1">
+          <h3><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--accent-deep)"><path d="M4 12l5 5L20 7"/></svg>Got it — message logged</h3>
+          <p>Your reference number is <span class="ref" id="okRef">MSG-0000</span></p>
+          <p id="okSummary" style="font-size:.92rem"></p>
+          <p style="font-size:.9rem">We'll reply within two business days. Want a paper trail? <a id="okMail" class="link-btn" href="#">Send a copy through your email app</a>.</p>
+          <p style="margin-top:18px"><button class="link-btn" id="againBtn" type="button">Write another message</button></p>
+        </div>
+      </div>
+
+      <aside class="info-card" aria-label="Contact details">
+        <h3>Reach Us Directly</h3>
+        <div class="info-row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 10.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <p style="margin:0"><a href="tel:+16075550143">(607) 555-0143</a><br><span style="font-size:.84rem;font-style:italic;color:var(--dirt)">Gate line on show days</span></p>
+        </div>
+        <div class="info-row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+          <p style="margin:0"><a href="mailto:howdy@mudhogmayhem.com">howdy@mudhogmayhem.com</a></p>
+        </div>
+        <div class="info-row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <p style="margin:0">Tri-County Fairgrounds<br>4478 Fairground Rd, Harlow Springs</p>
+        </div>
+        <div class="info-row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <p style="margin:0">Office: Mon–Fri, 9 AM–5 PM</p>
+        </div>
+        <p class="hours">Accessibility requests are welcome — include seating or interpreting needs in your message and we'll sort it before you arrive.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <p class="foot-big">See you in the dirt.</p>
+    <div class="foot-grid">
+      <nav aria-label="Footer">
+        <h4>The Rally</h4>
+        <a href="#schedule">Schedule</a>
+        <a href="#trucks">The 12 trucks</a>
+        <a href="#pitparty">Pit party</a>
+        <a href="#tickets">Tickets</a>
+      </nav>
+      <nav aria-label="Footer contact">
+        <h4>Find Us</h4>
+        <a href="tel:+16075550143">(607) 555-0143</a>
+        <a href="mailto:howdy@mudhogmayhem.com">howdy@mudhogmayhem.com</a>
+        <a href="#contact">Tri-County Fairgrounds, Harlow Springs</a>
+      </nav>
+      <div>
+        <h4>Small Print</h4>
+        <p style="max-width:26em;font-size:.88rem;margin:0">Rain or shine — mud guaranteed. Bring ear protection, closed-toe shoes for the pit, and a healthy respect for 66-inch tires.</p>
+      </div>
+    </div>
+    <div class="foot-small">© Mudhog Mayhem · Tri-County Fairgrounds · Three weekends every summer since 1998.</div>
+  </div>
+</footer>
+
+<!-- ================= DIALOG & TOAST ================= -->
+<dialog id="resDialog" aria-labelledby="resTitle">
+  <button class="dlg-x" id="resClose" aria-label="Close dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h3 id="resTitle">Will-Call Reserved</h3>
+  <p class="res-code" id="resCode">MH-0000</p>
+  <p class="res-sum" id="resSummary"></p>
+  <p class="res-note">We hold these until 5:30 PM on show day at the will-call desk under the big orange flag. Pay at the gate — cash or card.</p>
+  <div class="dlg-actions">
+    <button class="btn btn--sm" id="copyCode" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy code</button>
+    <a class="btn btn--ghost btn--sm" id="emailCode" href="#">Email me the code</a>
+    <button class="btn btn--ghost btn--sm" id="resDone" type="button">Done</button>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---------- Toast ---------- */
+const toastEl = $('#toast');
+let toastTimer;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+}
+
+/* ---------- Header shadow ---------- */
+const header = $('#siteHeader');
+function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 8); }
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+/* ---------- Mobile menu ---------- */
+const menuBtn = $('#menuBtn');
+const mobileNav = $('#mobileNav');
+function setMenu(open){
+  mobileNav.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+menuBtn.addEventListener('click', () => setMenu(!mobileNav.classList.contains('open')));
+mobileNav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && mobileNav.classList.contains('open')){
+    setMenu(false); menuBtn.focus();
+  }
+});
+window.addEventListener('resize', () => { if (window.innerWidth > 860) setMenu(false); });
+
+/* ---------- Reveal on scroll ---------- */
+const revealEls = $$('.reveal');
+if ('IntersectionObserver' in window && !reducedMotion.matches){
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold: .1});
+  revealEls.forEach(el => io.observe(el));
+} else {
+  revealEls.forEach(el => el.classList.add('in'));
+}
+
+/* ---------- Truck jump (hero) ---------- */
+const jumpBtn = $('#jumpBtn');
+const stageSvg = jumpBtn.querySelector('svg');
+let jumping = false;
+jumpBtn.addEventListener('click', () => {
+  if (jumping) return;
+  jumping = true;
+  if (reducedMotion.matches){
+    // Motion-light feedback: quick blink of the mud splash, no translation
+    stageSvg.classList.add('blink');
+    setTimeout(() => { stageSvg.classList.remove('blink'); jumping = false; }, 420);
+    return;
+  }
+  stageSvg.classList.add('jumping');
+  setTimeout(() => { stageSvg.classList.remove('jumping'); jumping = false; }, 980);
+});
+
+/* ---------- Truck roster ---------- */
+const TRUCKS = [
+  {name:'Mudhog', driver:'Earl “Pigpen” Kowalski', home:'Cedar Falls', eng:'540 ci big-block on alcohol', hp:'1,500 hp', tires:'66″ Terra Treaders', travel:'28 in. wheel travel', move:'“The Hog Call” — a nose-high wheelie over the bus stack', wins:'41', color:'#f0530a'},
+  {name:'Dirt Nap', driver:'Marisol Vega', home:'Rattler’s Gap', eng:'526 ci Hemi on methanol', hp:'1,475 hp', tires:'66″ Terra Treaders', travel:'30 in. wheel travel', move:'“The Tuck-In” — a stoppie so steep the judge flinches', wins:'22', color:'#5a6b3b'},
+  {name:'Torque County', driver:'Dale Whitmore', home:'Bellflower', eng:'632 ci big-block Chevy', hp:'1,650 hp', tires:'66″ Boggers', travel:'26 in. wheel travel', move:'“County Line” — two wheels down the whole straightaway', wins:'35', color:'#3f5566'},
+  {name:'Gravel Gremlin', driver:'Tiny Nagurski', home:'Possum Hollow', eng:'540 ci big-block', hp:'1,400 hp', tires:'66″ Terra Treaders', travel:'29 in. wheel travel', move:'“Pebble Dash” — cyclone donuts that swallow the flag stand', wins:'18', color:'#6d3b52'},
+  {name:'Sunday Sludge', driver:'Bev Holcomb', home:'Two Rivers Junction', eng:'555 ci big-block Ford', hp:'1,450 hp', tires:'66″ Boggers', travel:'27 in. wheel travel', move:'“The Sermon” — a sky wheelie that gets the whole grandstand up', wins:'27', color:'#c98a1b'},
+  {name:'Pig Iron', driver:'Rex Callahan', home:'Foundry Flats', eng:'632 ci big-block', hp:'1,700 hp', tires:'66″ Boggers', travel:'24 in. wheel travel', move:'“Cast Blast” — the long jump off the kicker, no lip, no fear', wins:'33', color:'#8a2f22'},
+  {name:'Hayride Havoc', driver:'Junie Rae Sparks', home:'Clover Bend', eng:'528 ci Ford stroker', hp:'1,420 hp', tires:'66″ Terra Treaders', travel:'28 in. wheel travel', move:'“Bale Out” — a side-by-side save that shouldn’t be possible', wins:'14', color:'#a33b2a'},
+  {name:'Tractor Fever', driver:'Otis Grimstad', home:'Thistle Farms', eng:'509 ci big-block', hp:'1,300 hp', tires:'66″ Ag Treaders', travel:'25 in. wheel travel', move:'“Plow Day” — grinding the furrow turn like it’s spring seeding', wins:'11', color:'#3f5566'},
+  {name:'Fence-Post Flyer', driver:'Carla “Sparky” Nguyen', home:'Kettle Creek', eng:'540 ci big-block', hp:'1,480 hp', tires:'66″ Terra Treaders', travel:'31 in. wheel travel', move:'“Wire Cut” — threading three obstacles with an inch to spare', wins:'19', color:'#b53d06'},
+  {name:'Big Mud Fish', driver:'Hollis Tutwiler', home:'Bayou Vert', eng:'572 ci big-block', hp:'1,550 hp', tires:'66″ Boggers', travel:'26 in. wheel travel', move:'“The Gill Net” — a full-track drift that soaks the first ten rows', wins:'24', color:'#2f6b62'},
+  {name:'Rust Bucket Express', driver:'Dee Okafor', home:'Slag City', eng:'500 ci (allegedly)', hp:'1,350 hp', tires:'66″ Terra Treaders', travel:'23 in. wheel travel', move:'“Patina” — bounces back from hits that end other trucks’ nights', wins:'9', color:'#7a5230'},
+  {name:'Clodhopper', driver:'Frank “Stilts” Moreau', home:'Gravel Lick', eng:'540 ci big-block', hp:'1,430 hp', tires:'66″ Boggers', travel:'30 in. wheel travel', move:'“Stilt Walk” — a nose-stand carousel around the turn', wins:'16', color:'#3f5566'}
+];
+const rosterStatus = $('#rosterStatus');
+const panel = $('#truckPanel');
+const tabs = $$('.truck-tab');
+function selectTruck(i, animate){
+  const t = TRUCKS[i];
+  $('#tName').textContent = t.name;
+  $('#tDriver').textContent = t.driver;
+  $('#tHome').textContent = t.home;
+  $('#tEngine').textContent = t.eng;
+  $('#tPower').textContent = t.hp;
+  $('#tTires').textContent = t.tires;
+  $('#tTravel').textContent = t.travel;
+  $('#tMove').textContent = t.move;
+  $('#tWins').textContent = t.wins;
+  $('#tSwatch').style.background = t.color;
+  $('#tNum').textContent = String(i + 1).padStart(2, '0');
+  tabs.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.i) === i)));
+  rosterStatus.textContent = 'Showing ' + t.name + ', driven by ' + t.driver + '.';
+  if (animate && !reducedMotion.matches){
+    panel.classList.remove('panel-pop');
+    void panel.offsetWidth;
+    panel.classList.add('panel-pop');
+  }
+}
+tabs.forEach(b => b.addEventListener('click', () => selectTruck(Number(b.dataset.i), true)));
+
+/* ---------- Ticket calculator ---------- */
+const MAX_QTY = 10;
+const ADULT_PRICE = 18, KID_PRICE = 9;
+let qtyA = 2, qtyK = 2;
+const pickDay = $('#pickDay');
+const reserveBtn = $('#reserveBtn');
+const tickHelp = $('#tickHelp');
+const HELP_HOLD = 'We’ll hold these at will-call until 5:30 PM on show day — pay at the gate.';
+
+function plural(n, word){ return n + ' ' + word + (n === 1 ? '' : 's'); }
+
+function renderTickets(){
+  $('#adultQty').textContent = qtyA;
+  $('#kidQty').textContent = qtyK;
+  const seats = qtyA + qtyK;
+  const total = qtyA * ADULT_PRICE + qtyK * KID_PRICE;
+  $('#totalLine').textContent = plural(qtyA, 'adult') + ', ' + plural(qtyK, 'kid') + ' — total';
+  $('#totalOut').textContent = '$' + total;
+  $$('.step-btn').forEach(b => {
+    const cur = b.dataset.field === 'a' ? qtyA : qtyK;
+    b.disabled = b.dataset.delta === '1' ? cur >= MAX_QTY : cur <= 0;
+  });
+  const dayOk = pickDay.value !== '';
+  reserveBtn.disabled = !(seats > 0 && dayOk);
+  if (seats === 0)        tickHelp.textContent = 'Add at least one ticket to reserve.';
+  else if (!dayOk)        tickHelp.textContent = 'Pick a show day to reserve.';
+  else                    tickHelp.textContent = HELP_HOLD;
+}
+$$('.step-btn').forEach(b => b.addEventListener('click', () => {
+  const d = Number(b.dataset.delta);
+  if (b.dataset.field === 'a') qtyA = Math.min(MAX_QTY, Math.max(0, qtyA + d));
+  else qtyK = Math.min(MAX_QTY, Math.max(0, qtyK + d));
+  renderTickets();
+}));
+pickDay.addEventListener('change', renderTickets);
+renderTickets();
+
+/* ---------- Random code ---------- */
+function makeCode(prefix, len){
+  const chars = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  let out = '';
+  let vals;
+  if (window.crypto && crypto.getRandomValues){
+    vals = new Uint8Array(len);
+    crypto.getRandomValues(vals);
+  } else {
+    vals = Array.from({length: len}, () => Math.floor(Math.random() * 256));
+  }
+  for (let i = 0; i < len; i++) out += chars[vals[i] % chars.length];
+  return prefix + '-' + out;
+}
+
+/* ---------- Will-call dialog ---------- */
+const dlg = $('#resDialog');
+let lastFocus = null;
+let currentCode = '';
+
+function lockScroll(on){ document.documentElement.classList.toggle('modal-open', on); }
+
+function openDialog(){
+  currentCode = makeCode('MH', 4);
+  $('#resCode').textContent = currentCode;
+  $('#resSummary').textContent = 'Will-call: ' + plural(qtyA, 'adult') + ' + ' + plural(qtyK, 'kid') +
+    ' — ' + pickDay.value + '. Total at the gate: $' + (qtyA * ADULT_PRICE + qtyK * KID_PRICE) + '.';
+  $('#emailCode').setAttribute('href',
+    'mailto:howdy@mudhogmayhem.com?subject=' + encodeURIComponent('Will-call ' + currentCode + ' — Mudhog Mayhem') +
+    '&body=' + encodeURIComponent('Hold my will-call under code ' + currentCode + '.\n' +
+      plural(qtyA, 'adult') + ' + ' + plural(qtyK, 'kid') + ' — ' + pickDay.value + '.\nThanks!'));
+  lastFocus = document.activeElement;
+  if (typeof dlg.showModal === 'function'){ dlg.showModal(); }
+  else { dlg.setAttribute('open', ''); }  // very old browsers
+  lockScroll(true);
+  $('#resClose').focus();
+}
+function closeDialog(){
+  if (typeof dlg.close === 'function' && dlg.open){ dlg.close(); }
+  else { dlg.removeAttribute('open'); }
+  lockScroll(false);
+  if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+}
+$('#tixForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (reserveBtn.disabled) return;
+  openDialog();
+});
+$('#resClose').addEventListener('click', closeDialog);
+$('#resDone').addEventListener('click', closeDialog);
+dlg.addEventListener('cancel', () => { lockScroll(false); }); // Escape
+dlg.addEventListener('click', e => { if (e.target === dlg) closeDialog(); }); // backdrop
+
+$('#copyCode').addEventListener('click', () => {
+  const done = () => toast('Code copied — see you at the gate.');
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(currentCode).then(done).catch(() => fallbackCopy(done));
+  } else { fallbackCopy(done); }
+  function fallbackCopy(cb){
+    const ta = document.createElement('textarea');
+    ta.value = currentCode;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch(err){ ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? 'Code copied — see you at the gate.' : 'Copy failed — jot the code down.');
+  }
+});
+
+/* ---------- Contact form ---------- */
+const form = $('#contactForm');
+const okPanel = $('#formOk');
+const sendBtn = $('#sendBtn');
+const cName = $('#cName'), cEmail = $('#cEmail'), cTopic = $('#cTopic'), cMsg = $('#cMsg');
+const msgCount = $('#msgCount');
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function setErr(input, errEl, bad){
+  errEl.classList.toggle('show', bad);
+  input.setAttribute('aria-invalid', bad ? 'true' : 'false');
+}
+cMsg.addEventListener('input', () => {
+  msgCount.textContent = cMsg.value.length + ' / 1000';
+});
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const badName = cName.value.trim().length < 2;
+  const badEmail = !EMAIL_RE.test(cEmail.value.trim());
+  const badMsg = cMsg.value.trim().length < 10;
+  setErr(cName, $('#eName'), badName);
+  setErr(cEmail, $('#eEmail'), badEmail);
+  setErr(cMsg, $('#eMsg'), badMsg);
+  if (badName || badEmail || badMsg){
+    (badName ? cName : badEmail ? cEmail : cMsg).focus();
+    return;
+  }
+  sendBtn.disabled = true;
+  sendBtn.textContent = 'Sending…';
+  const ref = makeCode('MSG', 4);
+  const name = cName.value.trim(), email = cEmail.value.trim(),
+        topic = cTopic.value, msg = cMsg.value.trim();
+  setTimeout(() => {  // brief pause so the send state reads as real
+    form.hidden = true;
+    $('#okRef').textContent = ref;
+    $('#okSummary').textContent = 'From ' + name + ' about “' + topic + '”: “' +
+      (msg.length > 90 ? msg.slice(0, 90) + '…' : msg) + '”';
+    $('#okMail').setAttribute('href',
+      'mailto:howdy@mudhogmayhem.com?subject=' + encodeURIComponent('[Ref ' + ref + '] ' + topic) +
+      '&body=' + encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nTopic: ' + topic + '\n\n' + msg));
+    okPanel.hidden = false;
+    okPanel.focus();
+  }, 650);
+});
+$('#againBtn').addEventListener('click', () => {
+  okPanel.hidden = true;
+  form.reset();
+  msgCount.textContent = '0 / 1000';
+  sendBtn.disabled = false;
+  sendBtn.textContent = 'Send it';
+  [cName, cEmail, cMsg].forEach(el => el.setAttribute('aria-invalid', 'false'));
+  $$('.err').forEach(el => el.classList.remove('show'));
+  form.hidden = false;
+  cName.focus();
+});
+
+})();
+</script>
+</body>
+</html>

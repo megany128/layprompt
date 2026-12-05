@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tsubaki Tea Room: tea ceremony by reservation</title>
+<meta name="description" content="A 90-minute tea ceremony with single-origin teas from Japan and Taiwan. Eight seats, £45 a person, by reservation only.">
+<style>
+:root{--paper:#f6f3ea;--ink:#22281f;--moss:#44573a;--camellia:#a32d3c;--line:#d6d0bf}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.075rem/1.65 Georgia,"Times New Roman",serif}
+.wrap{max-width:42rem;margin:0 auto;padding:0 1.25rem}
+a{color:var(--camellia)}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between;padding-top:1.25rem;padding-bottom:1.25rem}
+nav ul{display:flex;gap:1.25rem;list-style:none;margin:0;padding:0}
+header{padding:3rem 0 3.5rem}
+h1{font-size:clamp(2.2rem,7vw,3.4rem);font-weight:normal;line-height:1.15;margin:0 0 1rem}
+h2{font-size:1.6rem;font-weight:normal;color:var(--moss);margin:0 0 1rem}
+section{border-top:1px solid var(--line);padding:2.75rem 0}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1.5rem}
+dt{color:var(--moss);font-weight:bold}
+dd{margin:0}
+.button,button{display:inline-block;background:var(--camellia);color:#fff;border:0;border-radius:3px;padding:.75rem 1.4rem;font:inherit;text-decoration:none;cursor:pointer}
+label{display:block;margin:1rem 0 .25rem}
+input,select,textarea{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #8a8776;border-radius:3px;padding:.6rem}
+:focus-visible{outline:3px solid var(--moss);outline-offset:2px}
+form button{margin-top:1.5rem}
+#result{margin-top:2rem}
+#result[hidden]{display:none}
+#message{min-height:13rem}
+#result .button,#result button{margin:.75rem .5rem 0 0}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;font-size:.95rem}
+</style>
+</head>
+<body>
+<nav class="wrap" aria-label="Main">
+  <strong>Tsubaki Tea Room</strong>
+  <ul>
+    <li><a href="#ceremony">Ceremony</a></li>
+    <li><a href="#shop">Tea and cups</a></li>
+    <li><a href="#reserve">Reserve</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+  <header>
+    <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true">
+      <g fill="#a32d3c"><circle cx="32" cy="17" r="14"/><circle cx="46" cy="28" r="14"/><circle cx="41" cy="44" r="14"/><circle cx="23" cy="44" r="14"/><circle cx="18" cy="28" r="14"/></g>
+      <circle cx="32" cy="33" r="10" fill="#e8b93e"/>
+    </svg>
+    <h1>A 90-minute tea ceremony, with eight seats</h1>
+    <p>We serve single-origin teas from Japan and Taiwan. Visits are by reservation only.</p>
+    <p><a class="button" href="#reserve">Request a reservation</a></p>
+  </header>
+
+  <section id="ceremony">
+    <h2>The ceremony</h2>
+    <dl>
+      <dt>Length</dt><dd>90 minutes</dd>
+      <dt>Price</dt><dd>£45 a person</dd>
+      <dt>Seats</dt><dd>Eight</dd>
+      <dt>Teas</dt><dd>Single-origin, from Japan and Taiwan</dd>
+      <dt>Booking</dt><dd>By reservation only</dd>
+    </dl>
+  </section>
+
+  <section id="shop">
+    <h2>Tea and cups to take home</h2>
+    <p>We sell loose-leaf tea and handmade cups. If there is something you would like to ask about, add it to the notes on your reservation request.</p>
+  </section>
+
+  <section id="reserve">
+    <h2>Request a reservation</h2>
+    <p>Fill in the form to prepare an email to us, then send it from your own email account. Your seats are not booked until we reply to confirm them.</p>
+    <form id="form">
+      <label for="name">Your name</label>
+      <input id="name" autocomplete="name" required>
+
+      <label for="email">Your email address</label>
+      <input id="email" type="email" autocomplete="email" required>
+
+      <label for="date">Preferred date</label>
+      <input id="date" type="date" required>
+
+      <label for="time">Preferred time</label>
+      <input id="time" type="time" required>
+
+      <label for="guests">Number of guests (£45 each)</label>
+      <select id="guests">
+        <option>1</option><option selected>2</option><option>3</option><option>4</option>
+        <option>5</option><option>6</option><option>7</option><option>8</option>
+      </select>
+      <p id="total" aria-live="polite">Total for 2 guests: £90</p>
+
+      <label for="notes">Notes (optional): allergies, access needs, questions about tea or cups</label>
+      <textarea id="notes" rows="3"></textarea>
+
+      <button type="submit">Prepare my request</button>
+    </form>
+
+    <div id="result" hidden>
+      <h3 id="result-title" tabindex="-1">Your request is ready, but not yet sent</h3>
+      <p>Open it in your email app and press send. If nothing opens, copy the text below and email it to <strong id="address"></strong>.</p>
+      <label for="message">Your request</label>
+      <textarea id="message" readonly></textarea>
+      <a class="button" id="mail" href="#">Open in email app</a>
+      <button type="button" id="copy">Copy text</button>
+      <p id="status" role="status"></p>
+    </div>
+    <noscript><p>The form needs JavaScript. Please turn it on to prepare your request.</p></noscript>
+  </section>
+</main>
+
+<footer class="wrap">Tsubaki Tea Room. Tea ceremony by reservation only.</footer>
+
+<script>
+// Replace with the tea room's real email address before publishing.
+const EMAIL = "bookings@example.com";
+
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+const now = new Date();
+$("date").min = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+$("address").textContent = EMAIL;
+
+$("guests").addEventListener("change", () => {
+  const n = Number($("guests").value);
+  $("total").textContent = `Total for ${n} ${n === 1 ? "guest" : "guests"}: £${n * 45}`;
+});
+
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const date = new Date($("date").value + "T12:00").toLocaleDateString("en-GB", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+  const subject = `Reservation request: ${date}`;
+  const body = [
+    "Hello, I would like to request a reservation.",
+    "",
+    `Name: ${$("name").value}`,
+    `Email: ${$("email").value}`,
+    `Date: ${date}`,
+    `Time: ${$("time").value}`,
+    `Guests: ${$("guests").value}`,
+    `Notes: ${$("notes").value || "None"}`
+  ].join("\n");
+  $("message").value = body;
+  $("mail").href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  $("status").textContent = "";
+  $("result").hidden = false;
+  $("result-title").focus();
+});
+
+// Hide a prepared request once the details change, so an old one is not sent.
+$("form").addEventListener("input", () => { $("result").hidden = true; });
+
+$("copy").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($("message").value);
+    $("status").textContent = "Copied.";
+  } catch {
+    $("message").select();
+    $("status").textContent = "The text is selected. Copy it with your keyboard or menu.";
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Lindqvist Field is an architecture studio of nine, designing houses, museums and schools in Norway and Scotland.">
+<title>Lindqvist Field — Architecture Studio</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --paper: #f6f5f2;
+    --stone: #e8e6e1;
+    --clay: #8a8178;
+    --accent: #c45c3e;
+    --radius: 2px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    font-size: 17px;
+  }
+
+  /* Skip link */
+  .skip-link {
+    position: absolute;
+    top: -2.5rem;
+    left: 0.5rem;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.5rem 1rem;
+    z-index: 100;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-weight: 600;
+    transition: top 0.2s ease;
+  }
+  .skip-link:focus { top: 0.5rem; }
+
+  /* Layout */
+  .site-wrap {
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 4rem;
+  }
+
+  /* Header */
+  header {
+    border-bottom: 1px solid var(--stone);
+    padding-bottom: 2.5rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .logo {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--ink);
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .logo:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  .tagline {
+    margin-top: 0.35rem;
+    color: var(--clay);
+    font-size: 1.05rem;
+    max-width: 32ch;
+  }
+
+  /* Sections */
+  section {
+    margin-bottom: 4.5rem;
+  }
+
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.5rem, 3.5vw, 2rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+    line-height: 1.15;
+  }
+
+  p {
+    margin-bottom: 1.1rem;
+    max-width: 64ch;
+    word-break: break-word;
+  }
+
+  /* Cards / services */
+  .cards {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--stone);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+
+  .card h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .card p {
+    font-size: 0.95rem;
+    color: #333;
+    margin-bottom: 0;
+  }
+
+  /* Awards / badges */
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  /* Contact */
+  .contact-grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 52rem) {
+    .contact-grid {
+      grid-template-columns: 1fr 1.4fr;
+      align-items: start;
+    }
+  }
+
+  .email-link {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.2rem;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 0.1rem;
+  }
+
+  .email-link:hover,
+  .email-link:focus-visible {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .email-link:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* Form */
+  form {
+    background: #fff;
+    border: 1px solid var(--stone);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+
+  .field {
+    margin-bottom: 1.25rem;
+  }
+
+  label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-bottom: 0.35rem;
+    letter-spacing: 0.01em;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--stone);
+    border-radius: var(--radius);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border-color: var(--clay);
+    box-shadow: 0 0 0 3px rgba(138, 129, 120, 0.15);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 7rem;
+  }
+
+  button[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--ink);
+    color: var(--paper);
+    border: 1px solid var(--ink);
+    padding: 0.85rem 1.6rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.05s;
+  }
+
+  button[type="submit"]:hover {
+    background: #333;
+  }
+
+  button[type="submit"]:active {
+    transform: translateY(1px);
+  }
+
+  button[type="submit"]:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* Error / success messages */
+  .message {
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+    display: none;
+  }
+
+  .message.is-visible {
+    display: block;
+  }
+
+  .message.error {
+    background: #fdeaea;
+    color: #7a1f1f;
+    border: 1px solid #f0caca;
+  }
+
+  .message.success {
+    background: #e8f5e9;
+    color: #1b3a1b;
+    border: 1px solid #c8e6c9;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--stone);
+    padding-top: 2rem;
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    color: var(--clay);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  /* Utility */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to content</a>
+
+<div class="site-wrap">
+  <header>
+    <a href="#" class="logo" aria-label="Lindqvist Field home">Lindqvist Field</a>
+    <p class="tagline">Architecture studio of nine — houses, museums and school buildings in Norway and Scotland.</p>
+  </header>
+
+  <main id="main-content">
+    <section aria-label="About the studio">
+      <h2>About</h2>
+      <p>We are nine architects, designers and model makers working between Oslo and Edinburgh. For private homeowners and cultural institutions we design houses, small museums and school buildings that sit quietly in their landscape and serve the people who use them.</p>
+      <p>Over the past decade our work has received two national architecture awards in Norway and Scotland, recognised for craft, sustainability and long-term value.</p>
+      <div class="badges" aria-label="Awards">
+        <span class="badge">National Award — Norway</span>
+        <span class="badge">National Award — Scotland</span>
+      </div>
+    </section>
+
+    <section aria-label="What we design">
+      <h2>Work</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Houses</h3>
+          <p>Private homes shaped by light, weather and the rhythms of daily life. Built with local timber, stone and care.</p>
+        </article>
+        <article class="card">
+          <h3>Small Museums</h3>
+          <p>Cultural buildings that frame landscape and story. Quiet spaces for collections, gatherings and memory.</p>
+        </article>
+        <article class="card">
+          <h3>School Buildings</h3>
+          <p>Learning environments designed for longevity, natural ventilation and the wellbeing of students and teachers.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-label="Contact">
+      <h2>Start a project</h2>
+      <div class="contact-grid">
+        <div>
+          <p>If you are considering a new house, museum or school building, write to us. We reply within two working days.</p>
+          <p>
+            <a href="mailto:hello@lindqvistfield.com?subject=Project enquiry" class="email-link">hello@lindqvistfield.com</a>
+          </p>
+        </div>
+
+        <form id="contact-form" novalidate aria-label="Project enquiry form">
+          <div class="field">
+            <label for="cf-name">Your name</label>
+            <input type="text" id="cf-name" name="name" required autocomplete="name" aria-required="true" aria-describedby="err-name">
+            <div id="err-name" class="sr-only" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input type="email" id="cf-email" name="email" required autocomplete="email" aria-required="true" aria-describedby="err-email">
+            <div id="err-email" class="sr-only" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <label for="cf-type">Project type</label>
+            <select id="cf-type" name="project_type" required aria-required="true">
+              <option value="">Choose one</option>
+              <option value="House">House</option>
+              <option value="Small museum">Small museum</option>
+              <option value="School building">School building</option>
+              <option value="Something else">Something else</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="cf-location">Location</label>
+            <select id="cf-location" name="location" required aria-required="true">
+              <option value="">Choose one</option>
+              <option value="Norway">Norway</option>
+              <option value="Scotland">Scotland</option>
+              <option value="Elsewhere">Elsewhere</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="cf-message">Tell us about your project</label>
+            <textarea id="cf-message" name="message" required aria-required="true" placeholder="A few lines about the site, the brief and the timeline..."></textarea>
+          </div>
+
+          <button type="submit" aria-label="Send project enquiry">Send enquiry</button>
+        </form>
+      </div>
+
+      <div id="form-status" class="message" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© Lindqvist Field</span>
+    <span>Oslo — Edinburgh</span>
+  </footer>
+</div>
+
+<script>
+  (function() {
+    'use strict';
+
+    const form = document.getElementById('contact-form');
+    const statusEl = document.getElementById('form-status');
+    const emailLink = 'hello@lindqvistfield.com';
+
+    function clearErrors() {
+      document.querySelectorAll('[aria-describedby]').forEach(el => {
+        const errId = el.getAttribute('aria-describedby');
+        if (errId) {
+          const errEl = document.getElementById(errId);
+          if (errEl) errEl.textContent = '';
+        }
+      });
+    }
+
+    function showError(input, message) {
+      const errId = input.getAttribute('aria-describedby');
+      if (errId) {
+        const errEl = document.getElementById(errId);
+        if (errEl) {
+          errEl.textContent = message;
+          // Make it visible for screen readers by moving out of sr-only temporarily if needed
+          // But since it's sr-only, we rely on aria-describedby association.
+          // We'll also add visible text near input.
+        }
+      }
+      // Add visible inline error for all users
+      let span = input.parentElement.querySelector('.visible-error');
+      if (!span) {
+        span = document.createElement('span');
+        span.className = 'visible-error';
+        span.style.color = '#7a1f1f';
+        span.style.fontSize = '0.85rem';
+        span.style.display = 'block';
+        span.style.marginTop = '0.25rem';
+        input.parentElement.appendChild(span);
+      }
+      span.textContent = message;
+      input.setAttribute('aria-invalid', 'true');
+    }
+
+    function clearVisibleError(input) {
+      const span = input.parentElement.querySelector('.visible-error');
+      if (span) span.remove();
+      input.setAttribute('aria-invalid', 'false');
+    }
+
+    function validateEmail(value) {
+      // Simple robust check
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    }
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      clearErrors();
+      statusEl.classList.remove('is-visible', 'success', 'error');
+      statusEl.textContent = '';
+
+      const nameInput = document.getElementById('cf-name');
+      const emailInput = document.getElementById('cf-email');
+      const typeSelect = document.getElementById('cf-type');
+      const locationSelect = document.getElementById('cf-location');
+      const messageInput = document.getElementById('cf-message');
+
+      let valid = true;
+
+      // Remove old visible errors
+      [nameInput, emailInput, typeSelect, locationSelect, messageInput].forEach(inp => {
+        clearVisibleError(inp);
+      });
+
+      if (!nameInput.value.trim()) {
+        showError(nameInput, 'Please enter your name.');
+        valid = false;
+      }
+
+      if (!emailInput.value.trim()) {
+        showError(emailInput, 'Please enter your email.');
+        valid = false;
+      } else if (!validateEmail(emailInput.value.trim())) {
+        showError(emailInput, 'Please enter a valid email address.');
+        valid = false;
+      }
+
+      if (!typeSelect.value) {
+        showError(typeSelect, 'Please select a project type.');
+        valid = false;
+      }
+
+      if (!locationSelect.value) {
+        showError(locationSelect, 'Please select a location.');
+        valid = false;
+      }
+
+      if (!messageInput.value.trim()) {
+        showError(messageInput, 'Please tell us a little about the project.');
+        valid = false;
+      }
+
+      if (!valid) {
+        statusEl.classList.add('is-visible', 'error');
+        statusEl.textContent = 'Please check the highlighted fields and try again.';
+        // Focus first invalid
+        const firstInvalid = form.querySelector('[aria-invalid="true"]');
+        if (firstInvalid) {
+          firstInvalid.focus();
+        }
+        return;
+      }
+
+      // Build mailto
+      const name = encodeURIComponent(nameInput.value.trim());
+      const email = encodeURIComponent(emailInput.value.trim());
+      const type = encodeURIComponent(typeSelect.value);
+      const location = encodeURIComponent(locationSelect.value);
+      const message = encodeURIComponent(messageInput.value.trim());
+
+      const subject = encodeURIComponent('Project enquiry: ' + typeSelect.value);
+      const body = encodeURIComponent(
+        'Name: ' + nameInput.value.trim() +
+        '\nEmail: ' + emailInput.value.trim() +
+        '\nProject type: ' + typeSelect.value +
+        '\nLocation: ' + locationSelect.value +
+        '\n\nMessage:\n' + messageInput.value.trim()
+      );
+
+      const mailtoUrl = 'mailto:' + emailLink +
+        '?subject=' + subject +
+        '&body=' + body;
+
+      // Show success and offer direct link
+      statusEl.classList.add('is-visible', 'success');
+      statusEl.innerHTML = '<strong>Thank you.</strong> Your message is ready to send. ' +
+        '<a href="' + mailtoUrl + '" style="color:inherit;text-decoration:underline;font-weight:600;">Click here to open your email app</a>. ' +
+        'If the link does not open automatically, copy the details below or email us directly at ' +
+        '<a href="mailto:' + emailLink + '" style="color:inherit;text-decoration:underline;font-weight:600;">' + emailLink + '</a>.';
+
+      // Also attempt to open mailto (may be blocked by browser settings)
+      try {
+        window.location.href = mailtoUrl;
+      } catch (err) {
+        // Silently ignore if blocked
+      }
+
+      // Reset form values but keep accessibility state clean
+      form.reset();
+      [nameInput, emailInput, typeSelect, locationSelect, messageInput].forEach(inp => {
+        inp.setAttribute('aria-invalid', 'false');
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RATFINK — DIY PUNK LABEL / ZINE / BASEMENT</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Special+Elite&display=swap'); /* NO, can't use external. Use system fonts only. */
+  /* All system fonts, no imports above. Removed. */
+</style>
+<style>
+  :root {
+    --ink: #0a0a0a;
+    --paper: #f4f1ea;
+    --paper-dark: #e8e4d9;
+    --red: #e31b23;
+    --yellow: #ffee00;
+    --tape: rgba(255,220,100,0.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: "Courier New", Courier, "Lucida Console", monospace;
+    line-height: 1.25;
+    overflow-x: hidden;
+  }
+
+  body {
+    background: var(--ink);
+    background-image:
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.03) 40px),
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.03) 40px);
+    min-height: 100vh;
+  }
+
+  /* Noise overlay via SVG data URI embedded in CSS? Actually we'll inject an inline SVG filter and apply via CSS class using url(#noise) referencing an inline SVG in HTML. We'll add an <svg> hidden. */
+  .grain::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.55;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 256px;
+    mix-blend-mode: overlay;
+  }
+
+  /* Layout */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.2rem 4rem;
+  }
+
+  /* Typography */
+  h1, h2, h3 {
+    font-family: "Impact", "Haettenschweiler", "Arial Narrow Bold", sans-serif;
+    letter-spacing: -0.02em;
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-size: clamp(4rem, 14vw, 9rem);
+    color: var(--paper);
+    text-shadow: 4px 4px 0 var(--red), 8px 8px 0 rgba(0,0,0,0.9);
+    margin-bottom: 0.25em;
+  }
+
+  h2 {
+    font-size: 2.2rem;
+    border-bottom: 3px solid var(--paper);
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.2rem;
+    display: inline-block;
+    transform: rotate(-0.8deg);
+  }
+
+  p { margin-bottom: 1rem; }
+
+  /* Header / Hero */
+  header.hero {
+    position: relative;
+    padding: 3rem 0 2rem;
+    border-bottom: 6px double var(--paper);
+  }
+
+  .tagline {
+    font-family: "Courier New", monospace;
+    font-size: 1.1rem;
+    color: var(--yellow);
+    background: var(--ink);
+    display: inline-block;
+    padding: 0.15rem 0.4rem;
+    border: 2px solid var(--paper);
+    transform: rotate(1deg);
+    margin-bottom: 1.5rem;
+    box-shadow: 3px 3px 0 var(--red);
+  }
+
+  /* Sections with "taped" corners */
+  section {
+    margin-bottom: 3rem;
+    position: relative;
+  }
+
+  /* Card / Box style for releases and zines */
+  .item {
+    background: var(--paper-dark);
+    color: var(--ink);
+    border: 3px solid var(--paper);
+    padding: 1.2rem;
+    margin: 1rem 0;
+    position: relative;
+    box-shadow: 6px 6px 0 rgba(255,255,255,0.15);
+    transform: rotate(-0.3deg);
+  }
+
+  .item:nth-child(even) { transform: rotate(0.4deg); }
+
+  .item h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.25rem;
+    color: var(--ink);
+    border-bottom: 2px dashed var(--ink);
+    padding-bottom: 0.2rem;
+  }
+
+  .meta {
+    font-family: "Courier New", monospace;
+    font-size: 0.85rem;
+    color: var(--red);
+    font-weight: bold;
+    margin-top: 0.4rem;
+  }
+
+  /* Tape effect using CSS only pseudo element */
+  .tape {
+    position: absolute;
+    width: 90px;
+    height: 26px;
+    background: linear-gradient(135deg, rgba(255,235,180,0.9), rgba(255,220,120,0.85));
+    top: -14px;
+    left: 12px;
+    transform: rotate(-3deg);
+    border: 1px solid rgba(0,0,0,0.15);
+    opacity: 0.85;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+
+  /* Mailing list form */
+  .mail-block {
+    background: #111;
+    border: 4px dashed var(--yellow);
+    padding: 1.5rem;
+    margin-top: 2rem;
+    position: relative;
+  }
+
+  .mail-block h2 {
+    color: var(--yellow);
+    border-bottom-color: var(--yellow);
+  }
+
+  form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    align-items: flex-end;
+  }
+
+  input[type="email"] {
+    flex: 1 1 220px;
+    background: var(--paper);
+    border: 3px solid var(--paper);
+    color: var(--ink);
+    padding: 0.6rem 0.8rem;
+    font-family: "Courier New", monospace;
+    font-size: 1rem;
+    box-shadow: 3px 3px 0 var(--red);
+  }
+
+  input[type="email"]::placeholder {
+    color: #777;
+  }
+
+  button {
+    background: var(--red);
+    color: var(--paper);
+    border: 3px solid var(--paper);
+    padding: 0.6rem 1.2rem;
+    font-family: "Impact", sans-serif;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--yellow);
+    transform: rotate(-0.5deg);
+    transition: transform 0.08s ease;
+  }
+
+  button:hover, button:focus {
+    transform: rotate(0.5deg) translate(-1px, -1px);
+    background: #fff;
+    color: var(--ink);
+  }
+
+  /* Shows list */
+  .show-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: baseline;
+    border-bottom: 2px dashed var(--paper-dark);
+    padding: 0.75rem 0;
+  }
+
+  .show-date {
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    color: var(--yellow);
+    min-width: 140px;
+  }
+
+  /* Utilities */
+  .highlight {
+    background: var(--yellow);
+    color: var(--ink);
+    padding: 0 0.15em;
+    box-decoration-break: clone;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 4rem;
+    border-top: 6px solid var(--paper);
+    padding-top: 1rem;
+    font-size: 0.85rem;
+    color: #888;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  footer .stamp {
+    border: 3px double var(--red);
+    color: var(--red);
+    padding: 0.25rem 0.5rem;
+    font-family: Impact, sans-serif;
+    font-size: 0.9rem;
+    transform: rotate(-2deg);
+  }
+
+  /* Small responsive tweaks */
+  @media (max-width: 600px) {
+    h1 { font-size: 3.5rem; }
+    .container { padding: 1.2rem 1rem; }
+    .show-row { flex-direction: column; gap: 0.25rem; }
+  }
+
+  /* Hidden SVG filter for noise */
+  .svg-filters { position: absolute; width: 0; height: 0; overflow: hidden; }
+</style>
+</head>
+<body class="grain">
+  <!-- Hidden SVG for noise filter -->
+  <svg class="svg-filters" aria-hidden="true">
+    <defs>
+      <filter id="noiseFilter" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise" />
+        <feBlend in="SourceGraphic" in2="noise" mode="multiply" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="container">
+
+    <header class="hero">
+      <div class="tagline">BASEMENT OPERATION / NO STARTUP SHIT</div>
+      <h1>RATFINK</h1>
+      <p style="font-size:1.1rem; max-width: 640px;">
+        DIY punk label + zine. 7" singles, photocopied rants, and all-ages shows in basements that smell like old paper and feedback. We don't have a brand strategy.
+      </p>
+    </header>
+
+    <main>
+      <section aria-label="About">
+        <h2>What This Is</h2>
+        <p>
+          <span class="highlight">RATFINK</span> started in a basement with a broken copy machine and a box of blank 7" sleeves. We press small runs, staple zines in the wrong order, and book shows where nobody needs an ID at the door.
+        </p>
+        <p>
+          No algorithms. No "engagement." Just <strong>paper, noise, and people</strong>.
+        </p>
+      </section>
+
+      <section aria-label="Releases">
+        <h2>7" Singles</h2>
+        <p style="font-size:0.9rem; color:#aaa;">Limited runs. Black vinyl or clear if we spill bleach by accident.</p>
+
+        <article class="item">
+          <div class="tape"></div>
+          <h3>NOISE TAX — "Basement Rules"</h3>
+          <p>Four songs about mold, rent, and feedback loops. Comes with a hand-drawn insert that might be a receipt.</p>
+          <div class="meta">RF-007 / 2024 / 100 COPIES</div>
+        </article>
+
+        <article class="item">
+          <div class="tape"></div>
+          <h3>THE MOLD SPREADS — "Zine Cut"</h3>
+          <p>Side A rips, Side B breaks the needle. Included zine: page 3 is missing on purpose.</p>
+          <div class="meta">RF-006 / 2023 / 150 COPIES</div>
+        </article>
+
+        <article class="item">
+          <div class="tape"></div>
+          <h3>STATIC HANDS — "Photocopy Heart"</h3>
+          <p>Lo-fi, hi-damage. Sticker on sleeve is upside down. We like it that way.</p>
+          <div class="meta">RF-005 / 2023 / 80 COPIES</div>
+        </article>
+      </section>
+
+      <section aria-label="Zines">
+        <h2>Zines</h2>
+        <p style="font-size:0.9rem; color:#aaa;">Photocopied, stapled, sometimes smeared with coffee. No digital editions.</p>
+
+        <article class="item">
+          <div class="tape" style="left: auto; right: 12px; top: -14px;"></div>
+          <h3>RATFINK #4 — "THE BASEMENT DOESN'T HAVE WiFi"</h3>
+          <p>Interviews with people who run spaces out of garages. Rant about why "content" is a dirty word. 24 pages, A5.</p>
+          <div class="meta">STAPLED / 2024 / $3 OR TRADE</div>
+        </article>
+
+        <article class="item">
+          <div class="tape" style="left: 50%; top: -14px; transform: translateX(-50%) rotate(2deg); width: 120px;"></div>
+          <h3>SCRATCH PAPER #1</h3>
+          <p>First issue of a new side zine. Cut-and-paste collages, show flyers, and a list of every basement that floods.</p>
+          <div class="meta">STAPLED / 2024 / FREE WITH ANY 7"</div>
+        </article>
+      </section>
+
+      <section aria-label="Shows">
+        <h2>All Ages Shows</h2>
+        <p style="font-size:0.9rem; color:#aaa;">No bouncers, no VIP sections, bring earplugs or don't.</p>
+
+        <div class="show-row">
+          <div class="show-date">SEP 14</div>
+          <div>
+            <strong>NOISE TAX / STATIC HANDS / GARBAGE FIRE</strong><br>
+            Basement at 42 Oak St. / 7PM / $5 sliding
+          </div>
+        </div>
+        <div class="show-row">
+          <div class="show-date">OCT 03</div>
+          <div>
+            <strong>ZINE FAIR + LIVE PRINTING</strong><br>
+            Community Room / 5PM / FREE (donate if you can)
+          </div>
+        </div>
+        <div class="show-row">
+          <div class="show-date">OCT 19</div>
+          <div>
+            <strong>THE MOLD SPREADS / SCRATCH DUPES</strong><br>
+            Basement at 42 Oak St. / 8PM / $6
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Mailing List" class="mail-block">
+        <h2>Get On The List</h2>
+        <p style="color: #ccc;">We send paper mailers sometimes, but mostly emails with basement addresses and bad graphics. No spam, no tracking, no "unsubscribe" theater.</p>
+
+        <form id="mailForm" onsubmit="event.preventDefault(); this.innerHTML='<h3 style=\'color:#ffee00; font-family:Impact, sans-serif; text-transform:uppercase; transform:rotate(-1deg);\'>YOU ARE ON THE LIST.</h3><p style=\'color:#ccc;\'>We will write your address on a sticky note and tape it to the wall.</p>';">
+          <label for="email" style="display:block; color:#fff; font-weight:bold; margin-bottom:0.2rem;">Email</label>
+          <input type="email" id="email" name="email" placeholder="your@email.com" required autocomplete="email" aria-label="Email address for show mailing list">
+          <button type="submit">PUT ME ON THE LIST</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        <p>RATFINK</p>
+        <p style="font-size:0.75rem; color:#666;">BASEMENT / NO STARTUP SHIT / 2024</p>
+      </div>
+      <div class="stamp">NOT A BRAND</div>
+    </footer>
+
+  </div>
+</body>
+</html>

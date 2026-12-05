@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boing Town | Indoor Trampoline Park</title>
+<meta name="description" content="Boing Town is an indoor trampoline park with 60 trampolines, a foam pit, a dodgeball court, toddler sessions, and birthday party packages for ages 5 to 12.">
+<style>
+  :root {
+    --yellow: #ffc628;
+    --pink: #ff4f8b;
+    --blue: #2b7de9;
+    --green: #22b573;
+    --ink: #1f2430;
+    --muted: #5b6270;
+    --bg: #fff9ec;
+    --card: #ffffff;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+  }
+  a { color: var(--blue); }
+  img, svg { max-width: 100%; }
+
+  header.site {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--card);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .logo {
+    font-weight: 900;
+    font-size: 1.6rem;
+    color: var(--pink);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--blue); }
+  .nav ul {
+    list-style: none;
+    display: flex;
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+  }
+  .nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .nav a:hover, .nav a:focus { color: var(--pink); }
+
+  .hero {
+    background: linear-gradient(135deg, var(--yellow) 0%, var(--pink) 55%, var(--blue) 100%);
+    color: #fff;
+    padding: 90px 0 100px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    margin: 0 0 12px;
+    line-height: 1.1;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.12);
+  }
+  .hero p {
+    font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+    max-width: 640px;
+    margin: 0 auto 28px;
+  }
+  .badge {
+    display: inline-block;
+    background: #fff;
+    color: var(--pink);
+    font-weight: 800;
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-size: 1.05rem;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.15);
+  }
+  .btn {
+    display: inline-block;
+    background: var(--ink);
+    color: #fff;
+    padding: 14px 26px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-family: inherit;
+  }
+  .btn:hover, .btn:focus { background: #000; }
+  .btn.alt { background: #fff; color: var(--ink); }
+  .btn.alt:hover, .btn.alt:focus { background: var(--yellow); }
+  .hero .actions { margin-top: 10px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  section { padding: 70px 0; }
+  section h2 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    margin: 0 0 10px;
+    text-align: center;
+  }
+  section .lead {
+    text-align: center;
+    color: var(--muted);
+    max-width: 640px;
+    margin: 0 auto 40px;
+    font-size: 1.1rem;
+  }
+
+  .grid {
+    display: grid;
+    gap: 22px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 26px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+  }
+  .card .icon {
+    font-size: 2.4rem;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 1.25rem; }
+  .card p { margin: 0; color: var(--muted); }
+
+  .price-card {
+    background: var(--ink);
+    color: #fff;
+    text-align: center;
+    border-radius: var(--radius);
+    padding: 40px 26px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .price-card .amount {
+    font-size: 3.6rem;
+    font-weight: 900;
+    color: var(--yellow);
+    line-height: 1;
+  }
+  .price-card .per { font-size: 1.1rem; opacity: 0.85; }
+  .price-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 22px 0 0;
+    text-align: left;
+  }
+  .price-card li { padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.12); }
+  .price-card li::before { content: "✔ "; color: var(--green); font-weight: 700; }
+
+  .parties { background: #fff; }
+  .package-grid .card { border-top: 6px solid var(--pink); }
+  .package-grid .card:nth-child(2) { border-top-color: var(--blue); }
+  .package-grid .card:nth-child(3) { border-top-color: var(--green); }
+  .package-grid .card h3 .age { display: block; font-size: 0.95rem; color: var(--muted); font-weight: 600; }
+  .package-grid ul { padding-left: 18px; margin: 12px 0 0; color: var(--muted); }
+
+  .toddler { background: var(--bg); }
+  .split {
+    display: grid;
+    gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    align-items: center;
+  }
+  .split ul { padding-left: 20px; }
+  .split li { margin-bottom: 8px; }
+  .callout {
+    background: var(--yellow);
+    border-radius: var(--radius);
+    padding: 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  /* Booking form */
+  .booking { background: linear-gradient(180deg, #fff 0%, var(--bg) 100%); }
+  .form-card {
+    max-width: 680px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 34px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  }
+  .form-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .form-grid .full { grid-column: 1 / -1; }
+  @media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .hero { padding: 60px 0 70px; }
+  }
+  label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.95rem; }
+  label .req { color: var(--pink); }
+  input, select, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #e2e5ec;
+    border-radius: 12px;
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(43,125,233,0.2);
+  }
+  textarea { min-height: 110px; resize: vertical; }
+  .hint { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+  .error { color: #c62828; font-size: 0.85rem; margin-top: 4px; min-height: 0; }
+  .field.invalid input, .field.invalid select, .field.invalid textarea { border-color: #c62828; }
+  .form-actions { margin-top: 8px; }
+  .form-actions .btn { width: 100%; }
+  .status {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    display: none;
+    font-weight: 600;
+  }
+  .status.show { display: block; }
+  .status.ok { background: #e6f7ef; color: #14643e; }
+  .status.bad { background: #fdecec; color: #8a1c1c; }
+
+  .visit { background: #fff; }
+  .visit-grid {
+    display: grid;
+    gap: 22px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+  .visit .card h3 { font-size: 1.1rem; }
+
+  footer.site {
+    background: var(--ink);
+    color: #d7dbe3;
+    padding: 36px 0;
+    text-align: center;
+    font-size: 0.95rem;
+  }
+  footer.site .logo { color: var(--yellow); display: inline-block; margin-bottom: 8px; }
+  footer.site a { color: var(--yellow); }
+
+  .skip {
+    position: absolute;
+    left: -9999px;
+  }
+  .skip:focus { left: 10px; top: 10px; background: #fff; padding: 8px; z-index: 100; }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top">Boing<span>Town</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#jump">Jump</a></li>
+        <li><a href="#toddlers">Toddlers</a></li>
+        <li><a href="#parties">Birthday Parties</a></li>
+        <li><a href="#booking">Ask About a Party</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div id="top"></div>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <span class="badge">60 trampolines under one roof!</span>
+    <h1 id="hero-title" style="margin-top:18px;">Boing Town</h1>
+    <p>The indoor trampoline park built for families. Bounce, dodge, dive into the foam pit, and let the kids burn off some energy.</p>
+    <div class="actions">
+      <a class="btn" href="#jump">Explore the park</a>
+      <a class="btn alt" href="#booking">Ask about a birthday party</a>
+    </div>
+  </div>
+</section>
+
+<section id="jump" aria-labelledby="jump-title">
+  <div class="wrap">
+    <h2 id="jump-title">Something for every jumper</h2>
+    <p class="lead">Wall-to-wall trampolines, a foam pit, and a dodgeball court, all in one place.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon" aria-hidden="true">🤸</div>
+        <h3>60 Trampolines</h3>
+        <p>Plenty of room to jump, flip, and bounce. Lots of trampolines means shorter waits and more fun.</p>
+      </div>
+      <div class="card">
+        <div class="icon" aria-hidden="true">🧽</div>
+        <h3>Foam Pit</h3>
+        <p>The classic big landing zone. Dive in from the trampolines and land in a sea of foam.</p>
+      </div>
+      <div class="card">
+        <div class="icon" aria-hidden="true">🏐</div>
+        <h3>Dodgeball Court</h3>
+        <p>Team up, dodge, and dodge some more. A favorite for older kids and friendly competition.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="price-title" style="padding-top:20px;">
+  <div class="wrap">
+    <h2 id="price-title">Simple pricing</h2>
+    <p class="lead">One price, all the jumping you can fit into an hour.</p>
+    <div class="price-card">
+      <div class="amount">$16</div>
+      <div class="per">for one hour of jumping</div>
+      <ul>
+        <li>Access to all 60 trampolines</li>
+        <li>Foam pit and dodgeball court</li>
+        <li>Socks required for jumping (grip socks available)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="toddlers" class="toddler" aria-labelledby="toddler-title">
+  <div class="wrap split">
+    <div>
+      <h2 id="toddler-title" style="text-align:left;">Toddler sessions</h2>
+      <p class="lead" style="text-align:left; margin-left:0;">Little jumpers get their own time to bounce safely.</p>
+      <ul>
+        <li>A calmer, dedicated session for younger kids</li>
+        <li>Soft, supervised fun for first-time jumpers</li>
+        <li>A great way for parents to get the kids moving</li>
+      </ul>
+    </div>
+    <div class="callout">
+      🌈 Toddler sessions are a Boing Town favorite. Ask us about session times when you visit or send us a question below.
+    </div>
+  </div>
+</section>
+
+<section id="parties" class="parties" aria-labelledby="parties-title">
+  <div class="wrap">
+    <h2 id="parties-title">Birthday party packages</h2>
+    <p class="lead">Made for kids ages 5 to 12. We do the setup, you enjoy the cake.</p>
+    <div class="grid package-grid">
+      <div class="card">
+        <h3>Bounce Party <span class="age">Ages 5 to 12</span></h3>
+        <p>The core birthday experience with trampoline time, foam pit fun, and room for the whole group.</p>
+        <ul>
+          <li>Reserved party time</li>
+          <li>Dedicated party host</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Dodgeball Party <span class="age">Ages 5 to 12</span></h3>
+        <p>Add a dodgeball court session for a competitive twist on the party.</p>
+        <ul>
+          <li>Everything in Bounce Party</li>
+          <li>Dodgeball court time</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ultimate Party <span class="age">Ages 5 to 12</span></h3>
+        <p>Our biggest celebration, with all the park's highlights for the birthday kid and friends.</p>
+        <ul>
+          <li>Everything in Dodgeball Party</li>
+          <li>Extended jump time for the group</li>
+        </ul>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:30px; margin-bottom:0;">Packages and exact details depend on group size and date. Send us a request below and we will get back to you.</p>
+  </div>
+</section>
+
+<section id="booking" class="booking" aria-labelledby="booking-title">
+  <div class="wrap">
+    <h2 id="booking-title">Ask about booking a party</h2>
+    <p class="lead">Tell us about your child's party and we will get back to you with availability and package options.</p>
+
+    <form class="form-card" id="party-form" novalidate>
+      <div class="form-grid">
+        <div class="field" data-field="parentName">
+          <label for="parentName">Parent or guardian name <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="parentName" name="parentName" autocomplete="name" required>
+          <div class="error" aria-live="polite"></div>
+        </div>
+
+        <div class="field" data-field="email">
+          <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+          <div class="error" aria-live="polite"></div>
+        </div>
+
+        <div class="field" data-field="phone">
+          <label for="phone">Phone (optional)</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel">
+          <div class="error" aria-live="polite"></div>
+        </div>
+
+        <div class="field" data-field="childName">
+          <label for="childName">Birthday child's first name <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="childName" name="childName" required>
+          <div class="error" aria-live="polite"></div>
+        </div>
+
+        <div class="field" data-field="childAge">
+          <label for="childAge">Birthday child's age <span class="req" aria-hidden="true">*</span></label>
+          <select id="childAge" name="childAge" required>
+            <option value="">Choose an age</option>
+            <option>5</option>
+            <option>6</option>
+            <option>7</option>
+            <option>8</option>
+            <option>9</option>
+            <option>10</option>
+            <option>11</option>
+            <option>12</option>
+          </select>
+          <div class="error" aria-live="polite"></div>
+        </div>
+
+        <div class="field" data-field="guests">
+          <label for="guests">Expected number of guests <span class="req" aria-hidden="true">*</span></label>
+          <input type="number" id="guests" name="guests" min="1" max="200" inputmode="numeric" required>
+          <div class="error" aria-live="polite"></div>
+        </div>
+
+        <div class="field" data-field="date">
+          <label for="date">Preferred date <span class="req" aria-hidden="true">*</span></label>
+          <input type="date" id="date" name="date" required>
+          <div class="error" aria-live="polite"></div>
+        </div>
+
+        <div class="field" data-field="time">
+          <label for="time">Preferred time (optional)</label>
+          <input type="text" id="time" name="time" placeholder="e.g. 2:00 PM or Saturday afternoon">
+          <div class="error" aria-live="polite"></div>
+        </div>
+
+        <div class="field full" data-field="package">
+          <label for="package">Package you are interested in</label>
+          <select id="package" name="package">
+            <option value="Not sure yet">Not sure yet</option>
+            <option value="Bounce Party">Bounce Party</option>
+            <option value="Dodgeball Party">Dodgeball Party</option>
+            <option value="Ultimate Party">Ultimate Party</option>
+          </select>
+          <div class="error" aria-live="polite"></div>
+        </div>
+
+        <div class="field full" data-field="message">
+          <label for="message">Questions or details</label>
+          <textarea id="message" name="message" placeholder="Anything else we should know? Food, decorations, allergies, a theme, questions about the package..."></textarea>
+          <div class="hint">Please don't include payment details here.</div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn">Send party inquiry</button>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<section id="visit" class="visit" aria-labelledby="visit-title">
+  <div class="wrap">
+    <h2 id="visit-title">Plan your visit</h2>
+    <p class="lead">Come bounce with us. Here's what to know before you arrive.</p>
+    <div class="visit-grid">
+      <div class="card">
+        <h3>Wear grip socks</h3>
+        <p>Socks are required on the trampolines. Bring your own or pick up a pair at the front desk.</p>
+      </div>
+      <div class="card">
+        <h3>Kids of all jump levels</h3>
+        <p>From toddler sessions to the dodgeball court, there's a place for every age and skill level.</p>
+      </div>
+      <div class="card">
+        <h3>Ready to book a party?</h3>
+        <p>Use the inquiry form above to ask about dates, times, and packages. We'll reply as soon as we can.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="logo">Boing<span style="color:var(--blue)">Town</span></div>
+    <p>Indoor trampoline park for families.</p>
+    <p>Questions? <a href="#booking">Send us a message</a>.</p>
+    <p style="opacity:0.7; font-size:0.85rem;">&copy; <span id="year"></span> Boing Town. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Where party inquiries are sent. Replace with the real address before launch.
+  var INQUIRY_EMAIL = "parties@example.com";
+
+  var form = document.getElementById("party-form");
+  var status = document.getElementById("status");
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function setError(field, message) {
+    var wrap = form.querySelector('[data-field="' + field + '"]');
+    if (!wrap) return;
+    var err = wrap.querySelector(".error");
+    if (message) {
+      wrap.classList.add("invalid");
+      err.textContent = message;
+      var input = wrap.querySelector("input, select, textarea");
+      if (input) input.setAttribute("aria-invalid", "true");
+    } else {
+      wrap.classList.remove("invalid");
+      err.textContent = "";
+      var input2 = wrap.querySelector("input, select, textarea");
+      if (input2) input2.removeAttribute("aria-invalid");
+    }
+  }
+
+  function val(name) {
+    return form.elements[name].value.trim();
+  }
+
+  function validate() {
+    var ok = true;
+    var required = {
+      parentName: "Please enter a name.",
+      childName: "Please enter the birthday child's first name.",
+      childAge: "Please choose an age between 5 and 12.",
+      guests: "Please enter the expected number of guests.",
+      date: "Please choose a preferred date."
+    };
+
+    Object.keys(required).forEach(function (field) {
+      if (!val(field)) {
+        setError(field, required[field]);
+        ok = false;
+      } else {
+        setError(field, "");
+      }
+    });
+
+    var email = val("email");
+    if (!email || !EMAIL_RE.test(email)) {
+      setError("email", "Please enter a valid email address so we can reply.");
+      ok = false;
+    } else {
+      setError("email", "");
+    }
+
+    var guests = parseInt(val("guests"), 10);
+    if (val("guests") && (isNaN(guests) || guests < 1 || guests > 200)) {
+      setError("guests", "Please enter a number between 1 and 200.");
+      ok = false;
+    }
+
+    if (val("date")) {
+      var picked = new Date(val("date") + "T00:00:00");
+      var today = new Date();
+      today.setHours(0, 0, 0, 0);
+      if (picked < today) {
+        setError("date", "Please choose today or a future date.");
+        ok = false;
+      }
+    }
+
+    return ok;
+  }
+
+  function showStatus(kind, text) {
+    status.className = "status show " + kind;
+    status.textContent = text;
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    status.className = "status";
+    status.textContent = "";
+
+    if (!validate()) {
+      showStatus("bad", "Please fix the highlighted fields and try again.");
+      var first = form.querySelector(".field.invalid input, .field.invalid select, .field.invalid textarea");
+      if (first) first.focus();
+      return;
+    }
+
+    var lines = [
+      "Party inquiry from the Boing Town website",
+      "",
+      "Parent/guardian: " + val("parentName"),
+      "Email: " + val("email"),
+      "Phone: " + (val("phone") || "Not provided"),
+      "Birthday child: " + val("childName") + " (age " + val("childAge") + ")",
+      "Expected guests: " + val("guests"),
+      "Preferred date: " + val("date"),
+      "Preferred time: " + (val("time") || "Flexible"),
+      "Package interest: " + val("package"),
+      "",
+      "Questions or details:",
+      val("message") || "None"
+    ];
+
+    var subject = "Party inquiry: " + val("childName") + " (age " + val("childAge") + ")";
+    var mailto = "mailto:" + INQUIRY_EMAIL +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(lines.join("\n"));
+
+    window.location.href = mailto;
+
+    showStatus("ok", "Thanks! Your email app should open with your inquiry filled in. Just press send. If nothing opens, email " + INQUIRY_EMAIL + " directly and we'll get back to you soon.");
+  });
+})();
+</script>
+
+</body>
+</html>

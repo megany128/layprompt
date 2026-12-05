@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUBSTRATA — Techno &amp; Drum &amp; Bass, last Friday of every month</title>
+<meta name="description" content="SUBSTRATA: a warehouse club night on the last Friday of every month. Techno and drum & bass across three rooms, 11pm–6am. 18+. £12 advance.">
+<style>
+  :root {
+    --bg: #0b0b0c;
+    --panel: #151517;
+    --line: #2a2a2e;
+    --text: #ecebe6;
+    --muted: #a3a29c;
+    --acid: #c6ff3d;
+    --heat: #ff4d2e;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--acid); }
+  :focus-visible { outline: 3px solid var(--acid); outline-offset: 3px; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--acid); color: #000; padding: .5rem 1rem; z-index: 10; }
+  .skip:focus { left: 1rem; top: 1rem; }
+
+  /* Header */
+  header.top {
+    position: sticky; top: 0; z-index: 5;
+    background: rgba(11,11,12,.88);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .logo { font-family: var(--mono); font-weight: 700; letter-spacing: .3em; text-decoration: none; color: var(--text); }
+  header nav a { font-family: var(--mono); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-decoration: none; margin-left: 1.25rem; }
+  header nav a:hover { color: var(--text); }
+  @media (max-width: 560px) { header nav a:not(.nav-cta) { display: none; } }
+  .nav-cta { color: var(--acid) !important; }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    padding: clamp(4rem, 12vw, 9rem) 0 clamp(3rem, 8vw, 6rem);
+  }
+  .strata {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      repeating-linear-gradient(180deg, transparent 0 22px, rgba(255,255,255,.035) 22px 23px),
+      radial-gradient(ellipse 70% 60% at 85% 100%, rgba(255,77,46,.22), transparent 70%),
+      radial-gradient(ellipse 60% 50% at 10% 0%, rgba(198,255,61,.10), transparent 70%);
+  }
+  .hero .wrap { position: relative; }
+  .kicker { font-family: var(--mono); font-size: .85rem; letter-spacing: .2em; text-transform: uppercase; color: var(--acid); margin: 0 0 1rem; }
+  h1 {
+    font-size: clamp(3.2rem, 14vw, 10rem);
+    line-height: .85;
+    letter-spacing: -.04em;
+    margin: 0 0 1.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+  h1 span { display: block; color: transparent; -webkit-text-stroke: 2px var(--text); }
+  .lede { font-size: clamp(1.1rem, 2.4vw, 1.4rem); max-width: 34ch; color: var(--text); margin: 0 0 2rem; }
+  .next {
+    display: inline-flex; flex-wrap: wrap; gap: .25rem 1.25rem; align-items: baseline;
+    font-family: var(--mono); border: 1px solid var(--line); background: rgba(21,21,23,.8);
+    padding: .9rem 1.1rem; margin-bottom: 2rem;
+  }
+  .next .label { color: var(--muted); font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; }
+  .next strong { font-size: 1.1rem; }
+  .next .count { color: var(--acid); font-size: .9rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .btn {
+    display: inline-block; font-family: var(--mono); font-weight: 700; font-size: .95rem;
+    letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+    padding: 1rem 1.5rem; border: 2px solid var(--acid); cursor: pointer;
+    transition: transform .15s, background .15s, color .15s;
+  }
+  .btn-primary { background: var(--acid); color: #000; }
+  .btn-primary:hover { background: transparent; color: var(--acid); }
+  .btn-ghost { background: transparent; color: var(--text); border-color: var(--text); }
+  .btn-ghost:hover { border-color: var(--acid); color: var(--acid); }
+
+  /* Facts strip */
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); border-bottom: 1px solid var(--line); }
+  .fact { padding: 1.5rem 1.25rem; border-right: 1px solid var(--line); }
+  .fact:last-child { border-right: 0; }
+  .fact dt { font-family: var(--mono); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: .35rem; }
+  .fact dd { margin: 0; font-size: 1.35rem; font-weight: 700; }
+
+  section { padding: clamp(3.5rem, 8vw, 6rem) 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1; letter-spacing: -.02em; text-transform: uppercase; margin: 0 0 1rem; }
+  .section-kicker { font-family: var(--mono); color: var(--heat); font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 .75rem; }
+  .intro { color: var(--muted); max-width: 60ch; font-size: 1.1rem; margin: 0 0 2.5rem; }
+
+  /* Rooms */
+  .rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .room { background: var(--panel); padding: 2rem 1.5rem; position: relative; min-height: 200px; }
+  .room .num { font-family: var(--mono); font-size: .8rem; color: var(--muted); letter-spacing: .15em; }
+  .room h3 { font-size: 1.6rem; margin: .5rem 0 .5rem; text-transform: uppercase; letter-spacing: -.01em; }
+  .room p { color: var(--muted); margin: 0; }
+  .room .bpm { position: absolute; right: 1.5rem; top: 2rem; font-family: var(--mono); font-size: .75rem; color: var(--acid); }
+  .bars { display: flex; gap: 3px; align-items: flex-end; height: 28px; margin-top: 1.5rem; }
+  .bars i { flex: 1; background: var(--acid); opacity: .7; animation: eq 1s ease-in-out infinite alternate; }
+  .room.dnb .bars i { background: var(--heat); animation-duration: .55s; }
+  .bars i:nth-child(2n) { animation-delay: -.3s; }
+  .bars i:nth-child(3n) { animation-delay: -.6s; }
+  .bars i:nth-child(5n) { animation-delay: -.15s; }
+  @keyframes eq { from { height: 15%; } to { height: 100%; } }
+
+  /* Lineup */
+  .lineup-box {
+    border: 1px dashed var(--line); padding: clamp(1.5rem, 4vw, 3rem);
+    display: grid; gap: 2rem; grid-template-columns: 1fr; align-items: center;
+  }
+  @media (min-width: 780px) { .lineup-box { grid-template-columns: 1.1fr 1fr; } }
+  .tba { font-family: var(--mono); font-size: clamp(2.2rem, 7vw, 4.5rem); font-weight: 700; line-height: 1; color: var(--line); letter-spacing: .05em; user-select: none; }
+  .tba span { display: block; }
+  .lineup-box p { margin: 0 0 1rem; }
+  .lineup-box .muted { color: var(--muted); }
+
+  /* Tickets */
+  .ticket {
+    display: grid; grid-template-columns: 1fr; border: 1px solid var(--line); background: var(--panel);
+  }
+  @media (min-width: 720px) { .ticket { grid-template-columns: 1fr auto; } }
+  .ticket-main { padding: 2rem 1.5rem; }
+  .ticket-main h3 { margin: 0 0 .5rem; font-size: 1.4rem; text-transform: uppercase; }
+  .ticket-main ul { list-style: none; padding: 0; margin: 1rem 0 0; color: var(--muted); }
+  .ticket-main li { padding: .35rem 0; border-top: 1px solid var(--line); font-family: var(--mono); font-size: .9rem; }
+  .ticket-main li:first-child { border-top: 0; }
+  .ticket-price {
+    padding: 2rem 1.5rem; border-top: 2px dashed var(--line);
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1rem; min-width: 240px;
+  }
+  @media (min-width: 720px) { .ticket-price { border-top: 0; border-left: 2px dashed var(--line); } }
+  .price { font-size: 3.5rem; font-weight: 900; line-height: 1; letter-spacing: -.03em; }
+  .price small { display: block; font-family: var(--mono); font-size: .75rem; font-weight: 400; letter-spacing: .15em; color: var(--muted); text-transform: uppercase; margin-top: .4rem; }
+
+  /* Signup */
+  .signup { background: var(--acid); color: #000; border-bottom: 0; }
+  .signup h2 { color: #000; }
+  .signup .section-kicker { color: #000; opacity: .7; }
+  .signup .intro { color: #1a1a1a; }
+  form { max-width: 620px; }
+  .field-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+  label.email-label { display: block; font-family: var(--mono); font-weight: 700; font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; margin-bottom: .5rem; }
+  input[type=email] {
+    flex: 1 1 260px; font: inherit; font-size: 1.1rem; padding: 1rem; border: 2px solid #000;
+    background: #fff; color: #000; border-radius: 0; min-width: 0;
+  }
+  .signup :focus-visible { outline-color: #000; }
+  .signup .btn { background: #000; color: var(--acid); border-color: #000; }
+  .signup .btn:hover { background: transparent; color: #000; }
+  .check { display: flex; gap: .65rem; align-items: flex-start; margin-top: 1rem; font-size: .95rem; cursor: pointer; }
+  .check input { width: 1.2rem; height: 1.2rem; margin-top: .15rem; accent-color: #000; flex: none; }
+  .error { color: #8a0000; font-weight: 700; margin: .75rem 0 0; min-height: 1.4em; font-size: .95rem; }
+  .fine { font-size: .85rem; color: #262626; margin-top: .5rem; }
+  .thanks { display: none; border: 2px solid #000; padding: 1.5rem; max-width: 620px; }
+  .thanks strong { display: block; font-size: 1.4rem; text-transform: uppercase; margin-bottom: .25rem; }
+  .signup.done form { display: none; }
+  .signup.done .thanks { display: block; }
+
+  /* FAQ */
+  .faq { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  details { background: var(--panel); }
+  summary { cursor: pointer; padding: 1.25rem 1.5rem; font-weight: 700; font-size: 1.1rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-family: var(--mono); color: var(--acid); font-size: 1.3rem; line-height: 1; }
+  details[open] summary::after { content: "−"; }
+  details p { margin: 0; padding: 0 1.5rem 1.25rem; color: var(--muted); max-width: 70ch; }
+
+  footer { padding: 2.5rem 0 3rem; color: var(--muted); font-family: var(--mono); font-size: .8rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+  .age { display: inline-block; border: 2px solid var(--heat); color: var(--heat); font-weight: 700; padding: .1rem .45rem; margin-right: .5rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .bars i { animation: none; height: 60%; }
+    .bars i:nth-child(2n) { height: 35%; }
+    .bars i:nth-child(3n) { height: 85%; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">SUBSTRATA</a>
+    <nav aria-label="Main">
+      <a href="#rooms">Rooms</a>
+      <a href="#tickets">Tickets</a>
+      <a href="#faq">Info</a>
+      <a class="nav-cta" href="#signup">Get the lineup</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="strata" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="kicker">Techno / Drum &amp; Bass / Warehouse</p>
+      <h1>Sub<span>strata</span></h1>
+      <p class="lede">Three rooms. Seven hours. The last Friday of every month, 11pm until 6am.</p>
+
+      <div class="next" aria-live="polite">
+        <span class="label">Next night</span>
+        <strong id="next-date">Last Friday of the month</strong>
+        <span class="count" id="next-count"></span>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="#tickets">Tickets £12</a>
+        <a class="btn btn-ghost" href="#signup">Email me the lineup</a>
+      </div>
+    </div>
+  </div>
+
+  <dl class="facts wrap" style="padding:0">
+    <div class="fact"><dt>When</dt><dd>Last Fri monthly</dd></div>
+    <div class="fact"><dt>Hours</dt><dd>11pm – 6am</dd></div>
+    <div class="fact"><dt>Rooms</dt><dd>3</dd></div>
+    <div class="fact"><dt>Capacity</dt><dd>800</dd></div>
+    <div class="fact"><dt>Entry</dt><dd>18+ only</dd></div>
+  </dl>
+
+  <section id="rooms">
+    <div class="wrap">
+      <p class="section-kicker">The space</p>
+      <h2>Three rooms, two sounds</h2>
+      <p class="intro">One warehouse, 800 people, split across three rooms of techno and drum &amp; bass. Move between them all night.</p>
+
+      <div class="rooms">
+        <article class="room">
+          <span class="num">ROOM 01</span>
+          <span class="bpm">TECHNO</span>
+          <h3>Main Room</h3>
+          <p>The big room. Heavy techno on a proper rig until close.</p>
+          <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+        <article class="room dnb">
+          <span class="num">ROOM 02</span>
+          <span class="bpm">DRUM &amp; BASS</span>
+          <h3>Room Two</h3>
+          <p>Fast and loud. Drum &amp; bass from start to finish.</p>
+          <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+        <article class="room">
+          <span class="num">ROOM 03</span>
+          <span class="bpm">TECHNO / DNB</span>
+          <h3>Room Three</h3>
+          <p>The smallest room, closer to the decks. Both sounds through the night.</p>
+          <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="lineup">
+    <div class="wrap">
+      <p class="section-kicker">Lineup</p>
+      <h2>Announced one week before</h2>
+      <div class="lineup-box">
+        <div class="tba" aria-hidden="true"><span>??? ???</span><span>?? ?????</span><span>???? ??</span></div>
+        <div>
+          <p>We announce the full lineup for each night one week before it happens.</p>
+          <p class="muted">Want it first? Sign up and we’ll email it to you on announcement day.</p>
+          <a class="btn btn-primary" href="#signup">Email me the lineup</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tickets">
+    <div class="wrap">
+      <p class="section-kicker">Tickets</p>
+      <h2>Get in</h2>
+      <div class="ticket">
+        <div class="ticket-main">
+          <h3>Advance entry</h3>
+          <p id="ticket-date" style="margin:0;color:var(--muted)">Last Friday of the month, 11pm – 6am</p>
+          <ul>
+            <li>All three rooms</li>
+            <li>Techno + drum &amp; bass</li>
+            <li>800 capacity, so buy early</li>
+            <li>18+ only, photo ID required</li>
+          </ul>
+        </div>
+        <div class="ticket-price">
+          <div class="price">£12<small>Advance</small></div>
+          <!-- TODO: point this at the real ticket shop URL -->
+          <a class="btn btn-primary" href="#tickets">Buy tickets</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="signup" class="signup">
+    <div class="wrap">
+      <p class="section-kicker">Mailing list</p>
+      <h2>Get the lineup by email</h2>
+      <p class="intro">One email a week before each night, when the lineup drops. Nothing else.</p>
+
+      <!-- TODO: set action/method to your mailing list provider -->
+      <form id="signup-form" novalidate>
+        <label class="email-label" for="email">Email address</label>
+        <div class="field-row">
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="form-error">
+          <button class="btn" type="submit">Sign up</button>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="age" name="age" required aria-describedby="form-error">
+          <span>I’m 18 or over</span>
+        </label>
+        <p class="error" id="form-error" role="alert"></p>
+        <p class="fine">Unsubscribe any time from the link in each email.</p>
+      </form>
+
+      <div class="thanks" id="thanks" tabindex="-1">
+        <strong>You’re on the list</strong>
+        <span>We’ll email <b id="thanks-email"></b> when the next lineup is announced.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <p class="section-kicker">Good to know</p>
+      <h2>Info</h2>
+      <div class="faq">
+        <details>
+          <summary>When is it?</summary>
+          <p>The last Friday of every month, from 11pm until 6am.</p>
+        </details>
+        <details>
+          <summary>Is it 18+?</summary>
+          <p>Yes, strictly over 18s only. Bring valid photo ID or you won’t get in, even with a ticket.</p>
+        </details>
+        <details>
+          <summary>How much are tickets?</summary>
+          <p>£12 in advance. With 800 capacity, nights can sell out, so buy before the day.</p>
+        </details>
+        <details>
+          <summary>When do you announce the lineup?</summary>
+          <p>One week before each night. <a href="#signup">Sign up</a> and we’ll email it to you.</p>
+        </details>
+        <details>
+          <summary>What music is it?</summary>
+          <p>Techno and drum &amp; bass across three rooms.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><span class="age">18+</span>SUBSTRATA · Last Friday monthly · 11pm–6am</span>
+    <span>Techno / Drum &amp; Bass</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Find the next SUBSTRATA night: last Friday of the month, 23:00 until 06:00 Saturday.
+  function lastFriday(year, month) {
+    var d = new Date(year, month + 1, 0); // last day of month
+    var back = (d.getDay() - 5 + 7) % 7;
+    d.setDate(d.getDate() - back);
+    d.setHours(23, 0, 0, 0);
+    return d;
+  }
+  var now = new Date();
+  var start = lastFriday(now.getFullYear(), now.getMonth());
+  var end = new Date(start.getTime() + 7 * 3600 * 1000);
+  if (now >= end) {
+    start = lastFriday(now.getFullYear(), now.getMonth() + 1);
+    end = new Date(start.getTime() + 7 * 3600 * 1000);
+  }
+  var label = start.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+  document.getElementById("next-date").textContent = label;
+  document.getElementById("ticket-date").textContent = label + ", 11pm – 6am";
+
+  var countEl = document.getElementById("next-count");
+  var msDay = 86400000;
+  var announce = new Date(start.getTime() - 7 * msDay);
+  if (now >= start && now < end) {
+    countEl.textContent = "On now";
+  } else {
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var day = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+    var days = Math.round((day - today) / msDay);
+    var txt = days === 0 ? "Tonight" : days === 1 ? "Tomorrow" : "In " + days + " days";
+    txt += now >= announce ? " · lineup out" : " · lineup " + announce.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+    countEl.textContent = txt;
+  }
+
+  // Signup form
+  var form = document.getElementById("signup-form");
+  var email = document.getElementById("email");
+  var age = document.getElementById("age");
+  var err = document.getElementById("form-error");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var value = email.value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    email.removeAttribute("aria-invalid");
+    age.removeAttribute("aria-invalid");
+    if (!ok) {
+      err.textContent = "Enter a valid email address.";
+      email.setAttribute("aria-invalid", "true");
+      email.focus();
+      return;
+    }
+    if (!age.checked) {
+      err.textContent = "You need to be 18 or over to sign up.";
+      age.setAttribute("aria-invalid", "true");
+      age.focus();
+      return;
+    }
+    err.textContent = "";
+    document.getElementById("thanks-email").textContent = value;
+    document.getElementById("signup").classList.add("done");
+    document.getElementById("thanks").focus();
+  });
+})();
+</script>
+</body>
+</html>

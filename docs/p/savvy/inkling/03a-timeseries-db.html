@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vectorgrid — Time-Series Database for Infra Teams</title>
+  <meta name="description" content="Millions of metrics per second in, millisecond queries out. Vectorgrid is the time-series database built for staff engineers and SREs.">
+  <style>
+    :root {
+      --bg: #060814;
+      --surface: #0b0e18;
+      --text: #f0f2f8;
+      --text-muted: #8b92a8;
+      --accent: #22d3ee;
+      --accent-hover: #67e8f9;
+      --border: #161b2e;
+      --error: #f87171;
+      --success: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--accent);
+      color: var(--bg);
+      padding: 0.6rem 1.2rem;
+      text-decoration: none;
+      z-index: 100;
+      font-weight: 800;
+      border-bottom-right-radius: 0.5rem;
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus {
+      top: 0;
+    }
+
+    /* Layout */
+    .container {
+      width: 92%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(6, 8, 20, 0.85);
+      backdrop-filter: blur(14px) saturate(120%);
+      -webkit-backdrop-filter: blur(14px) saturate(120%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 1rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-weight: 900;
+      font-size: 1.6rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.06em;
+      white-space: nowrap;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.25rem 0.1rem;
+      position: relative;
+      transition: color 0.2s;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      color: var(--accent);
+      outline: none;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 2px;
+    }
+
+    /* Main sections */
+    main {
+      flex: 1 0 auto;
+    }
+
+    section {
+      padding-block: 6rem;
+      position: relative;
+    }
+
+    /* Hero */
+    .hero {
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 30%, rgba(34, 211, 238, 0.10), transparent 60%),
+                  radial-gradient(circle at 80% 80%, rgba(34, 211, 238, 0.08), transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 6.5vw, 5rem);
+      line-height: 1.05;
+      letter-spacing: -0.045em;
+      font-weight: 900;
+      margin-bottom: 1.25rem;
+      max-width: 900px;
+      text-wrap: balance;
+    }
+
+    .hero p.subtitle {
+      font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+      color: var(--text-muted);
+      max-width: 640px;
+      margin-bottom: 2.5rem;
+      text-wrap: pretty;
+    }
+
+    .cta {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--bg);
+      padding: 1rem 2.25rem;
+      border-radius: 0.65rem;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+      transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+      box-shadow: 0 12px 30px rgba(34, 211, 238, 0.25);
+      border: none;
+      cursor: pointer;
+    }
+
+    .cta:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 16px 40px rgba(34, 211, 238, 0.35);
+    }
+
+    .cta:active {
+      transform: translateY(1px);
+    }
+
+    .cta:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 4px;
+    }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 1.25rem;
+      margin-top: 3rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2rem;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(34, 211, 238, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      text-wrap: pretty;
+    }
+
+    /* Demo section */
+    .demo-section {
+      background: linear-gradient(180deg, var(--bg) 0%, var(--surface) 60%, var(--bg) 100%);
+      border-block: 1px solid var(--border);
+    }
+
+    .demo-section h2 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      letter-spacing: -0.035em;
+      font-weight: 900;
+      margin-bottom: 0.75rem;
+      text-wrap: balance;
+    }
+
+    .demo-section > .container > .subtitle {
+      margin-bottom: 2.5rem;
+      max-width: 560px;
+    }
+
+    /* Form */
+    form {
+      max-width: 580px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    label .required {
+      color: var(--accent);
+      margin-left: 0.15rem;
+      font-weight: 800;
+    }
+
+    input,
+    textarea {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 0.85rem 1rem;
+      border-radius: 0.6rem;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%;
+      word-break: break-word;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--text-muted);
+      opacity: 0.7;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2);
+      outline: none;
+    }
+
+    input.error,
+    textarea.error {
+      border-color: var(--error);
+      box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.15);
+    }
+
+    .error-text {
+      color: var(--error);
+      font-size: 0.85rem;
+      display: none;
+      font-weight: 600;
+    }
+
+    .error-text.visible {
+      display: block;
+    }
+
+    button[type="submit"] {
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+      padding: 1.05rem 1.75rem;
+      border-radius: 0.65rem;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+      align-self: flex-start;
+    }
+
+    button[type="submit"]:hover {
+      background: var(--accent-hover);
+    }
+
+    button[type="submit"]:active {
+      transform: translateY(1px);
+    }
+
+    button[type="submit"]:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+
+    /* Success state */
+    .success-message {
+      display: none;
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      border-radius: 0.75rem;
+      padding: 2.25rem;
+      margin-top: 0.5rem;
+      animation: fadeUp 0.35s ease both;
+    }
+
+    .success-message.visible {
+      display: block;
+    }
+
+    .success-message h3 {
+      color: var(--success);
+      margin-bottom: 0.6rem;
+      font-weight: 800;
+      font-size: 1.3rem;
+      letter-spacing: -0.02em;
+    }
+
+    .success-message p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Footer */
+    footer {
+      padding-block: 3rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    footer a {
+      color: var(--text-muted);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    footer a:hover {
+      color: var(--accent);
+    }
+
+    /* Mobile refinements */
+    @media (max-width: 640px) {
+      header .container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav ul {
+        gap: 1rem;
+      }
+
+      section {
+        padding-block: 4rem;
+      }
+
+      .hero .container {
+        text-align: center;
+      }
+
+      .hero .subtitle {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .cta {
+        width: 100%;
+        text-align: center;
+        display: block;
+      }
+
+      button[type="submit"] {
+        width: 100%;
+      }
+
+      .card {
+        padding: 1.5rem;
+      }
+    }
+
+    /* Very small screens */
+    @media (max-width: 360px) {
+      h1 {
+        font-size: 2.2rem;
+      }
+
+      .logo {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="container">
+      <a href="#" aria-label="Vectorgrid Home" class="logo">Vectorgrid</a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#demo">Request Demo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-label="Introduction">
+      <div class="container">
+        <h1>Millions of metrics per second. Millisecond queries out.</h1>
+        <p class="subtitle">Vectorgrid is the time-series database built for the people who keep the lights on. Ingest at massive scale. Query in real time. Sleep through the page.</p>
+        <a href="#demo" class="cta">Request a Demo</a>
+      </div>
+    </section>
+
+    <section id="features" aria-label="Features">
+      <div class="container">
+        <h2 style="font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.03em; font-weight: 900; text-wrap: balance;">Built for staff engineers and SREs</h2>
+        <div class="features-grid">
+          <article class="card">
+            <h3>Sub-millisecond queries</h3>
+            <p>Slice and dice billions of points without breaking a sweat. Your dashboards stay responsive under load.</p>
+          </article>
+          <article class="card">
+            <h3>Millions of series</h3>
+            <p>Handle extreme cardinality. Millions of active metrics in, zero degradation out.</p>
+          </article>
+          <article class="card">
+            <h3>No clustering headaches</h3>
+            <p>Single binary, no exotic orchestration. Deploy, point, and go back to fixing real problems.</p>
+          </article>
+          <article class="card">
+            <h3>SRE-first ergonomics</h3>
+            <p>Predictable resource usage, transparent metrics, and failure modes you can reason about at 3 a.m.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="demo-section" aria-label="Request a demo">
+      <div class="container">
+        <h2>Request a demo</h2>
+        <p class="subtitle">See Vectorgrid ingest millions of metrics per second and serve millisecond queries. We'll show you the internals that matter.</p>
+
+        <form id="demo-form" novalidate aria-label="Demo request form">
+          <div class="form-row">
+            <label for="demo-name">Full Name <span class="required" aria-label="required">*</span></label>
+            <input type="text" id="demo-name" name="name" autocomplete="name" required aria-required="true" aria-describedby="name-error" placeholder="Alex Chen">
+            <div id="name-error" class="error-text" role="alert">Please enter your full name.</div>
+          </div>
+
+          <div class="form-row">
+            <label for="demo-email">Work Email <span class="required" aria-label="required">*</span></label>
+            <input type="email" id="demo-email" name="email" autocomplete="email" required aria-required="true" aria-describedby="email-error" placeholder="alex@company.com">
+            <div id="email-error" class="error-text" role="alert">Please enter a valid work email.</div>
+          </div>
+
+          <div class="form-row">
+            <label for="demo-company">Company</label>
+            <input type="text" id="demo-company" name="company" autocomplete="organization" aria-describedby="company-error" placeholder="Infrastructure Inc">
+          </div>
+
+          <div class="form-row">
+            <label for="demo-message">How can we help? <span class="required" aria-label="required">*</span></label>
+            <textarea id="demo-message" name="message" rows="4" required aria-required="true" aria-describedby="message-error" placeholder="Tell us about your workload and query patterns..."></textarea>
+            <div id="message-error" class="error-text" role="alert">Please describe how we can help.</div>
+          </div>
+
+          <button type="submit">Request Demo</button>
+        </form>
+
+        <div id="success-msg" class="success-message" tabindex="-1" aria-live="polite" aria-atomic="true">
+          <h3>Request received</h3>
+          <p>We'll reach out within one business day to schedule your walkthrough. No marketing noise, just engineering.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© Vectorgrid. Built for the people running production.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      'use strict';
+
+      var form = document.getElementById('demo-form');
+      var nameInput = document.getElementById('demo-name');
+      var emailInput = document.getElementById('demo-email');
+      var messageInput = document.getElementById('demo-message');
+      var companyInput = document.getElementById('demo-company');
+
+      var nameError = document.getElementById('name-error');
+      var emailError = document.getElementById('email-error');
+      var messageError = document.getElementById('message-error');
+
+      var successMsg = document.getElementById('success-msg');
+
+      function isValidEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      }
+
+      function resetErrors() {
+        [nameInput, emailInput, messageInput].forEach(function(el) {
+          el.classList.remove('error');
+          el.setAttribute('aria-invalid', 'false');
+        });
+        nameError.classList.remove('visible');
+        emailError.classList.remove('visible');
+        messageError.classList.remove('visible');
+      }
+
+      function setFieldError(el, msgEl, text) {
+        el.classList.add('error');
+        el.setAttribute('aria-invalid', 'true');
+        msgEl.textContent = text || msgEl.textContent;
+        msgEl.classList.add('visible');
+      }
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        resetErrors();
+
+        var valid = true;
+
+        // Name validation
+        if (!nameInput.value.trim()) {
+          setFieldError(nameInput, nameError, 'Please enter your full name.');
+          if (valid) {
+            nameInput.focus();
+          }
+          valid = false;
+        }
+
+        // Email validation
+        if (!emailInput.value.trim()) {
+          setFieldError(emailInput, emailError, 'Please enter your work email.');
+          if (valid) {
+            emailInput.focus();
+          }
+          valid = false;
+        } else if (!isValidEmail(emailInput.value.trim())) {
+          setFieldError(emailInput, emailError, 'Please enter a valid email address (e.g., alex@company.com).');
+          if (valid) {
+            emailInput.focus();
+          }
+          valid = false;
+        }
+
+        // Message validation
+        if (!messageInput.value.trim()) {
+          setFieldError(messageInput, messageError, 'Please describe how we can help.');
+          if (valid) {
+            messageInput.focus();
+          }
+          valid = false;
+        }
+
+        if (!valid) {
+          return;
+        }
+
+        // Simulate submission success
+        form.style.display = 'none';
+        successMsg.classList.add('visible');
+        // Allow screen readers to announce and allow keyboard focus
+        successMsg.setAttribute('tabindex', '-1');
+        successMsg.focus();
+      });
+
+      // Clear individual errors on input
+      [nameInput, emailInput, messageInput].forEach(function(input) {
+        input.addEventListener('input', function() {
+          if (this.value.trim()) {
+            this.classList.remove('error');
+            this.setAttribute('aria-invalid', 'false');
+            if (this.id === 'demo-name') {
+              nameError.classList.remove('visible');
+            } else if (this.id === 'demo-email') {
+              emailError.classList.remove('visible');
+            } else if (this.id === 'demo-message') {
+              messageError.classList.remove('visible');
+            }
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GUTPUNCH — 1.2M SCOVILLE. SIGN THE WAIVER.</title>
+<style>
+  :root {
+    --void: #060202;
+    --blood: #e60012;
+    --flame: #ff2a00;
+    --ember: #ff6a00;
+    --ash: #b0b0b0;
+    --bone: #f4f4f4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--void);
+    color: var(--bone);
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    overflow-x: hidden;
+    line-height: 1.4;
+  }
+
+  ::selection {
+    background: var(--flame);
+    color: var(--void);
+  }
+
+  /* Noise overlay using SVG data URI for texture */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px 256px;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(6,2,2,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 4px solid var(--blood);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .logo {
+    font-family: Impact, 'Arial Black', 'Haettenschweiler', sans-serif;
+    font-size: 2rem;
+    color: var(--bone);
+    text-shadow: 0 0 10px var(--flame), 0 0 20px var(--blood);
+    letter-spacing: 0.12em;
+  }
+  .logo span { color: var(--flame); }
+
+  nav a {
+    color: var(--bone);
+    text-decoration: none;
+    margin-left: 2rem;
+    font-weight: 700;
+    font-size: 0.85rem;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s;
+  }
+  nav a:hover { border-bottom: 2px solid var(--flame); color: var(--flame); }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 30%, rgba(230,0,18,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero h1 {
+    font-family: Impact, 'Arial Black', 'Haettenschweiler', sans-serif;
+    font-size: clamp(4rem, 14vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: var(--bone);
+    text-shadow:
+      0 0 20px var(--flame),
+      0 0 60px var(--blood),
+      0 10px 30px rgba(0,0,0,0.8);
+    animation: flicker 4s infinite alternate;
+  }
+
+  .hero h1 .reaper {
+    display: block;
+    color: var(--flame);
+    text-shadow:
+      0 0 10px #fff,
+      0 0 40px var(--flame),
+      0 0 80px var(--ember);
+  }
+
+  @keyframes flicker {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    5% { opacity: 0.92; transform: scale(0.99); }
+    10% { opacity: 0.96; transform: scale(1.01); }
+    15% { opacity: 1; }
+    50% { opacity: 0.98; }
+    90% { opacity: 1; }
+  }
+
+  .hero-sub {
+    margin-top: 2rem;
+    font-size: 1.25rem;
+    max-width: 700px;
+    color: var(--ash);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+  }
+
+  .hero-sub strong {
+    color: var(--bone);
+    border-bottom: 3px solid var(--flame);
+    padding-bottom: 0.1em;
+  }
+
+  /* Heat Scale */
+  .section {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+    border-top: 4px dashed var(--blood);
+  }
+
+  .section h2 {
+    font-family: Impact, 'Arial Black', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+    color: var(--bone);
+    text-shadow: 0 4px 10px rgba(230,0,18,0.4);
+  }
+
+  .heat-bars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .bar-card {
+    border: 3px solid #222;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .bar-card:hover { transform: translateY(-4px); border-color: var(--flame); }
+
+  .bar-card h3 {
+    font-family: Impact, 'Arial Black', sans-serif;
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+  }
+
+  .scoville {
+    font-size: 0.9rem;
+    color: var(--ash);
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+
+  .heat-meter {
+    height: 14px;
+    background: #1a0303;
+    border: 2px solid #330000;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .heat-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff9900, var(--flame));
+    width: 0%;
+    transition: width 1s ease-out;
+  }
+
+  /* Specific levels */
+  .level-1 .heat-fill { width: 20%; background: linear-gradient(90deg, #ffaa00, #ffcc00); }
+  .level-2 .heat-fill { width: 35%; background: linear-gradient(90deg, #ffaa00, var(--ember)); }
+  .level-3 .heat-fill { width: 55%; background: linear-gradient(90deg, #ff8800, var(--flame)); }
+  .level-4 .heat-fill { width: 75%; background: linear-gradient(90deg, var(--flame), #ff1a00); }
+  .level-5 .heat-fill {
+    width: 100%;
+    background: linear-gradient(90deg, var(--flame), #ff0000);
+    animation: pulse-fill 1.2s infinite alternate;
+    box-shadow: 0 0 10px var(--flame);
+  }
+
+  @keyframes pulse-fill {
+    from { filter: brightness(1); }
+    to { filter: brightness(1.4); }
+  }
+
+  .level-5 h3 { color: var(--flame); text-shadow: 0 0 8px var(--blood); }
+
+  /* Product / Price */
+  .product-strip {
+    background: linear-gradient(90deg, #0a0000, #1a0300, #0a0000);
+    border-top: 4px solid var(--flame);
+    border-bottom: 4px solid var(--flame);
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+
+  .product-strip h2 {
+    margin-bottom: 0.5rem;
+  }
+
+  .price-tag {
+    display: inline-block;
+    font-family: Impact, 'Arial Black', sans-serif;
+    font-size: 5rem;
+    color: var(--bone);
+    border: 4px solid var(--bone);
+    padding: 0.2em 0.6em;
+    transform: rotate(-2deg);
+    box-shadow: 8px 8px 0 var(--flame);
+    margin-top: 1rem;
+  }
+
+  /* Wing Challenge Section */
+  .challenge {
+    position: relative;
+    background: linear-gradient(180deg, #080000 0%, #120000 100%);
+    border: 6px solid var(--blood);
+    padding: 5rem 2rem;
+    margin-top: 4rem;
+    box-shadow: 0 0 40px rgba(230,0,18,0.25);
+  }
+
+  .challenge::before {
+    content: "MONTHLY WING CHALLENGE";
+    position: absolute;
+    top: -1.2rem;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    background: var(--void);
+    border: 3px solid var(--bone);
+    padding: 0.5rem 1.5rem;
+    font-family: Impact, 'Arial Black', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.1em;
+    color: var(--bone);
+    box-shadow: 0 0 15px var(--flame);
+  }
+
+  .challenge h2 {
+    margin-top: 2rem;
+  }
+
+  .challenge p {
+    max-width: 680px;
+    margin: 0 auto 2.5rem;
+    color: var(--ash);
+    font-size: 1.1rem;
+    text-align: center;
+  }
+
+  .challenge-form {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #0e0202;
+    border: 3px solid #330000;
+    padding: 2rem;
+    box-shadow: inset 0 0 30px rgba(255,42,0,0.1);
+  }
+
+  .challenge-form label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    color: var(--bone);
+  }
+
+  .challenge-form input[type="text"],
+  .challenge-form input[type="email"] {
+    width: 100%;
+    padding: 1rem;
+    margin-bottom: 1.25rem;
+    background: #1a0303;
+    border: 2px solid var(--flame);
+    color: var(--bone);
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .challenge-form input:focus {
+    border-color: var(--bone);
+    box-shadow: 0 0 10px var(--flame);
+  }
+
+  .waiver-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    border-left: 4px solid var(--blood);
+    background: rgba(230,0,18,0.08);
+  }
+
+  .waiver-box input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    accent-color: var(--flame);
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+  }
+
+  .waiver-box label {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--bone);
+    text-transform: none;
+    letter-spacing: normal;
+  }
+
+  .challenge-form button {
+    width: 100%;
+    padding: 1.2rem;
+    font-family: Impact, 'Arial Black', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, var(--blood), var(--flame));
+    color: var(--void);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #8a0000, 0 0 20px var(--flame);
+    transition: transform 0.1s, box-shadow 0.2s;
+  }
+
+  .challenge-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 0 #8a0000, 0 0 30px var(--flame);
+  }
+
+  .challenge-form button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #8a0000, 0 0 10px var(--flame);
+  }
+
+  /* Message */
+  #challenge-msg {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-family: Impact, 'Arial Black', sans-serif;
+    font-size: 1.3rem;
+    color: var(--bone);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    min-height: 2rem;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 4px solid var(--blood);
+    padding: 3rem 2rem;
+    text-align: center;
+    color: #333;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  footer .big {
+    font-family: Impact, 'Arial Black', sans-serif;
+    font-size: 2rem;
+    color: var(--bone);
+    margin-bottom: 0.5rem;
+  }
+
+  /* Responsive tweaks */
+  @media (max-width: 600px) {
+    header { flex-direction: column; gap: 0.5rem; }
+    nav a { margin-left: 1rem; margin-right: 1rem; }
+    .hero h1 { font-size: 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="logo" aria-label="Gutpunch Home">GUT<span>PUNCH</span></a>
+  <nav aria-label="Primary">
+    <a href="#heat">Heat Scale</a>
+    <a href="#shop">Bottle</a>
+    <a href="#challenge">Challenge</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-label="Hero">
+    <h1>
+      GUTPUNCH
+      <span class="reaper">CAROLINA REAPER</span>
+    </h1>
+    <p class="hero-sub">
+      1.2 MILLION SCOVILLE. <strong>$9 A BOTTLE.</strong> NO REFUNDS.
+    </p>
+    <p style="margin-top:1rem; color:#888; font-weight:700; text-transform:uppercase; letter-spacing:0.15em;">
+      Sold Online. Sold at Chili Festivals. Sold in HELL.
+    </p>
+  </section>
+
+  <section class="section" id="heat" aria-label="Heat Scale">
+    <h2>Five Heat Levels. One Regret.</h2>
+    <div class="heat-bars">
+      <article class="bar-card level-1">
+        <h3>Level 1 — Warm-Up</h3>
+        <p class="scoville">~2,000 SCOVILLE</p>
+        <div class="heat-meter" aria-hidden="true"><div class="heat-fill"></div></div>
+      </article>
+      <article class="bar-card level-2">
+        <h3>Level 2 — Sting</h3>
+        <p class="scoville">~15,000 SCOVILLE</p>
+        <div class="heat-meter" aria-hidden="true"><div class="heat-fill"></div></div>
+      </article>
+      <article class="bar-card level-3">
+        <h3>Level 3 — Burn</h3>
+        <p class="scoville">~150,000 SCOVILLE</p>
+        <div class="heat-meter" aria-hidden="true"><div class="heat-fill"></div></div>
+      </article>
+      <article class="bar-card level-4">
+        <h3>Level 4 — Agony</h3>
+        <p class="scoville">~600,000 SCOVILLE</p>
+        <div class="heat-meter" aria-hidden="true"><div class="heat-fill"></div></div>
+      </article>
+      <article class="bar-card level-5">
+        <h3>Level 5 — REAPER</h3>
+        <p class="scoville">1,200,000 SCOVILLE</p>
+        <div class="heat-meter" aria-hidden="true"><div class="heat-fill"></div></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="product-strip" id="shop" aria-label="Shop">
+    <h2>Grab the Bottle</h2>
+    <p style="color:#aaa; text-transform:uppercase; letter-spacing:0.1em; font-size:0.9rem;">Small-batch. Hand-labeled. No apologies.</p>
+    <div class="price-tag">$9</div>
+    <p style="max-width:500px; margin:1.5rem auto 0; color:#777; font-size:0.85rem;">Available online and at select chili festivals. Bring cash. Bring a witness.</p>
+  </section>
+
+  <section class="section challenge" id="challenge" aria-label="Wing Challenge">
+    <h2>Monthly Wing Challenge</h2>
+    <p>
+      Once a month we pour Level 5 straight onto the hottest wings you can imagine. Customers film themselves trying it. Most fail. Some cry. All of them sign the waiver first. You want in? Fill it out. Lie about your pain tolerance. We don't care.
+    </p>
+
+    <form class="challenge-form" id="challengeForm" novalidate aria-label="Wing Challenge Sign-up">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" placeholder="Your real name" required autocomplete="name">
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="burn@yourinbox.com" required autocomplete="email">
+
+      <div class="waiver-box">
+        <input type="checkbox" id="waiver" name="waiver" required aria-required="true">
+        <label for="waiver">
+          I understand this sauce is made with Carolina Reapers rated at <strong>1.2 million Scoville</strong>. I accept the risk of pain, regret, and public humiliation on video. I release GUTPUNCH from all liability. <strong>Sign the waiver.</strong>
+        </label>
+      </div>
+
+      <button type="submit">SIGN THE WAIVER</button>
+    </form>
+
+    <div id="challenge-msg" role="status" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="big">GUTPUNCH</div>
+  <p>Small-batch hot sauce. 5 levels. Carolina Reaper. 1.2M Scoville.</p>
+  <p style="margin-top:0.5rem;">No refunds. No mercy. Only fire.</p>
+</footer>
+
+<script>
+  (function() {
+    const form = document.getElementById('challengeForm');
+    const msg = document.getElementById('challenge-msg');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const nameInput = document.getElementById('name');
+      const emailInput = document.getElementById('email');
+      const waiverInput = document.getElementById('waiver');
+
+      if (!nameInput.value.trim() || !emailInput.value.trim()) {
+        msg.textContent = "FILL EVERYTHING. NO COWARDS.";
+        msg.style.color = "var(--flame)";
+        return;
+      }
+
+      if (!emailInput.checkValidity()) {
+        msg.textContent = "USE A REAL EMAIL. WE'LL SEND THE WING DATE.";
+        msg.style.color = "var(--flame)";
+        return;
+      }
+
+      if (!waiverInput.checked) {
+        msg.textContent = "CHECK THE WAIVER. NO SIGNATURE, NO WINGS.";
+        msg.style.color = "var(--flame)";
+        return;
+      }
+
+      // Success state
+      msg.textContent = "WAIVER SIGNED. WELCOME TO HELL. SEE YOU AT THE CHALLENGE.";
+      msg.style.color = "#fff";
+      msg.style.textShadow = "0 0 15px var(--flame)";
+      form.style.opacity = "0.4";
+      form.style.pointerEvents = "none";
+
+      // Confetti-style flame particles using pure JS/CSS
+      for (let i = 0; i < 30; i++) {
+        const spark = document.createElement('span');
+        spark.style.position = 'fixed';
+        spark.style.width = '8px';
+        spark.style.height = '8px';
+        spark.style.background = i % 2 === 0 ? 'var(--flame)' : '#ffd500';
+        spark.style.borderRadius = '50%';
+        spark.style.left = Math.random() * 100 + 'vw';
+        spark.style.top = Math.random() * 100 + 'vh';
+        spark.style.pointerEvents = 'none';
+        spark.style.zIndex = 9999;
+        spark.style.opacity = '0.9';
+        spark.style.animation = `spark-float ${0.8 + Math.random() * 1}s linear forwards`;
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 2000);
+      }
+    });
+  })();
+</script>
+
+<style>
+  @keyframes spark-float {
+    0% { transform: translateY(0) scale(1); opacity: 0.9; }
+    100% { transform: translateY(-120vh) scale(0.2); opacity: 0; }
+  }
+</style>
+
+</body>
+</html>

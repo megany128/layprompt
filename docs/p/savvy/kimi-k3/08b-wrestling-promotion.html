@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Knuckle Valley Wrestling — independent pro wrestling live at the Dutton Armory the first Saturday of every month. Tag teams, cage matches, title fights. Tickets from $15.">
+<title>Knuckle Valley Wrestling — Live at the Dutton Armory</title>
+<style>
+  :root{
+    --bg:#17121a;
+    --bg-alt:#221a26;
+    --ink:#f6f1e7;
+    --muted:#d8cfc0;
+    --gold:#ffc531;
+    --gold-hover:#ffd457;
+    --on-gold:#241a04;
+    --red:#d7263d;
+    --red-deep:#8f1626;
+    --border:#3a3340;
+    --focus:#6ee7ff;
+    --error:#ff9aa4;
+    --success:#86efac;
+    --font-display:"Impact","Haettenschweiler","Arial Black","Arial Narrow Bold",sans-serif;
+    --font-body:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  ::selection{background:var(--gold);color:var(--on-gold)}
+  svg{display:inline-block;vertical-align:middle}
+  a{color:var(--gold)}
+  a:hover{color:var(--gold-hover)}
+
+  :focus{outline:none}
+  :focus-visible{
+    outline:3px solid var(--focus);
+    outline-offset:2px;
+    border-radius:.25rem;
+  }
+
+  .sr-only{
+    position:absolute;width:1px;height:1px;
+    padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0 0 0 0);white-space:nowrap;border:0;
+  }
+
+  .skip-link{
+    position:absolute;left:1rem;top:-100%;z-index:200;
+    background:var(--gold);color:var(--on-gold);
+    font-weight:700;text-decoration:none;
+    padding:.75rem 1rem;border-radius:0 0 .5rem .5rem;
+  }
+  .skip-link:focus{top:0;color:var(--on-gold)}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:100;
+    background:var(--bg);
+    border-bottom:3px solid var(--gold);
+  }
+  .header-inner{
+    max-width:72rem;margin-inline:auto;
+    padding:.6rem clamp(1rem,4vw,2rem);
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  }
+  .brand{
+    font-family:var(--font-display);
+    text-transform:uppercase;letter-spacing:.06em;
+    color:var(--gold);text-decoration:none;
+    font-size:clamp(1.05rem,3.5vw,1.4rem);
+    line-height:1.1;
+    padding:.35rem 0;
+  }
+  .brand:hover{color:var(--gold-hover)}
+
+  .site-nav{position:static}
+  .menu-toggle{
+    display:inline-flex;align-items:center;gap:.5rem;
+    min-height:44px;min-width:44px;
+    padding:.55rem .9rem;
+    font:inherit;font-weight:700;
+    color:var(--ink);background:transparent;
+    border:2px solid var(--border);border-radius:.5rem;
+    cursor:pointer;
+  }
+  .menu-toggle:hover{border-color:var(--gold);color:var(--gold)}
+  .primary-menu{
+    display:none;
+    list-style:none;margin:0;padding:.5rem 0;
+    position:absolute;left:0;right:0;top:100%;
+    background:var(--bg-alt);
+    border-bottom:3px solid var(--gold);
+    flex-direction:column;
+  }
+  .primary-menu.open{display:flex}
+  .primary-menu a{
+    display:block;
+    padding:.9rem clamp(1rem,4vw,2rem);
+    min-height:44px;
+    color:var(--ink);text-decoration:none;font-weight:600;
+  }
+  .primary-menu a:hover{background:var(--bg);color:var(--gold)}
+  @media (min-width:48em){
+    .menu-toggle{display:none}
+    .primary-menu{
+      display:flex;position:static;flex-direction:row;
+      background:transparent;border:0;padding:0;gap:.25rem;
+    }
+    .primary-menu a{padding:.55rem .8rem;border-radius:.4rem}
+  }
+
+  /* ---------- Layout ---------- */
+  main{display:block}
+  .wrap{max-width:72rem;margin-inline:auto;padding-inline:clamp(1rem,4vw,2rem)}
+  section{padding-block:clamp(2.5rem,7vw,4.5rem)}
+  section[id]{scroll-margin-top:5rem}
+  h1,h2,h3{line-height:1.1}
+  h2{
+    font-family:var(--font-display);
+    text-transform:uppercase;letter-spacing:.05em;
+    font-size:clamp(1.8rem,5vw,2.6rem);
+    color:var(--ink);margin:0 0 1.25rem;
+  }
+  h2::after{
+    content:"";display:block;
+    width:3.5rem;height:.3rem;margin-top:.5rem;
+    background:var(--red);border-radius:2px;
+  }
+  .lead{font-size:clamp(1.05rem,2.5vw,1.25rem);color:var(--muted);max-width:60ch}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    text-align:center;
+    padding-block:clamp(3rem,10vw,6rem);
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(215,38,61,.28), transparent 60%),
+      var(--bg);
+  }
+  .hero .eyebrow{
+    text-transform:uppercase;letter-spacing:.18em;
+    font-weight:700;font-size:.85rem;color:var(--muted);
+    margin:0 0 .75rem;
+  }
+  .hero h1{
+    font-family:var(--font-display);
+    text-transform:uppercase;letter-spacing:.02em;
+    font-size:clamp(2.6rem,10vw,6rem);
+    color:var(--gold);
+    margin:0 0 1rem;
+    text-shadow:.05em .05em 0 var(--red-deep);
+  }
+  .hero p{max-width:55ch;margin:0 auto 1.75rem}
+  .ring-ropes{
+    height:2rem;margin:0 auto 1.75rem;max-width:22rem;
+    background-image:
+      linear-gradient(var(--red),var(--red)),
+      linear-gradient(var(--ink),var(--ink)),
+      linear-gradient(var(--gold),var(--gold));
+    background-repeat:no-repeat;
+    background-size:100% 4px;
+    background-position:0 0,0 50%,0 100%;
+  }
+  .cta-row{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
+
+  .btn{
+    display:inline-block;
+    font-weight:700;text-decoration:none;
+    padding:.85rem 1.5rem;min-height:48px;
+    border-radius:.5rem;border:2px solid transparent;
+    cursor:pointer;font-size:1rem;
+  }
+  .btn-primary{background:var(--gold);color:var(--on-gold)}
+  .btn-primary:hover{background:var(--gold-hover);color:var(--on-gold)}
+  .btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* ---------- Cards & facts ---------- */
+  .cards{
+    display:grid;gap:1.25rem;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));
+  }
+  .card{
+    background:var(--bg-alt);
+    border:1px solid var(--border);
+    border-radius:.75rem;
+    padding:1.5rem;
+  }
+  .card h3{
+    font-family:var(--font-display);
+    text-transform:uppercase;letter-spacing:.05em;
+    color:var(--gold);font-size:1.4rem;margin:0 0 .5rem;
+  }
+  .card p{margin:0;color:var(--muted)}
+
+  .show-card{
+    background:var(--bg-alt);
+    border:1px solid var(--border);
+    border-left:.5rem solid var(--red);
+    border-radius:.75rem;
+    padding:clamp(1.25rem,4vw,2rem);
+  }
+  .show-date{
+    font-family:var(--font-display);
+    text-transform:uppercase;letter-spacing:.03em;
+    font-size:clamp(1.6rem,5vw,2.4rem);
+    color:var(--gold);margin:0 0 .25rem;
+  }
+  .show-away{margin:0 0 1.25rem;color:var(--muted);font-weight:600}
+  .facts{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+  .facts li{padding-left:1.4rem;position:relative}
+  .facts li::before{
+    content:"";position:absolute;left:0;top:.55em;
+    width:.5rem;height:.5rem;background:var(--gold);border-radius:50%;
+  }
+  .facts strong{color:var(--ink)}
+
+  /* ---------- Tickets ---------- */
+  .tier{text-align:center}
+  .tier .price{
+    font-family:var(--font-display);
+    font-size:clamp(2.5rem,7vw,3.5rem);
+    color:var(--ink);margin:.25rem 0 .5rem;line-height:1;
+  }
+  .tier .price small{font-size:.4em;color:var(--muted);letter-spacing:.05em}
+  .tier.featured{
+    border-color:var(--gold);
+    box-shadow:0 0 0 1px var(--gold);
+    position:relative;
+  }
+  .badge{
+    position:absolute;top:-.9rem;left:50%;transform:translateX(-50%);
+    background:var(--red);color:#fff;
+    font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    padding:.3rem .8rem;border-radius:999px;white-space:nowrap;
+  }
+  .ticket-notes{margin-top:1.5rem;color:var(--muted);max-width:60ch}
+  .ticket-notes a{color:var(--gold)}
+
+  /* ---------- Signup ---------- */
+  .signup{
+    background:
+      radial-gradient(ellipse 70% 80% at 50% 120%, rgba(215,38,61,.22), transparent 60%),
+      var(--bg-alt);
+    border-top:3px solid var(--gold);
+    text-align:center;
+  }
+  .signup h2::after{margin-inline:auto}
+  .signup form{
+    margin:1.5rem auto 0;max-width:38rem;
+    display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;
+  }
+  .signup .field{
+    flex:1 1 16rem;min-width:0;text-align:left;
+  }
+  .signup label{
+    display:block;font-weight:700;margin-bottom:.4rem;
+  }
+  .signup input[type="email"]{
+    width:100%;min-height:48px;
+    font:inherit;color:var(--ink);
+    background:var(--bg);
+    border:2px solid var(--border);
+    border-radius:.5rem;
+    padding:.8rem 1rem;
+  }
+  .signup input[type="email"]:focus-visible{outline-offset:0;border-color:var(--focus)}
+  .signup input[aria-invalid="true"]{border-color:var(--error)}
+  .signup .submit-wrap{align-self:flex-end}
+  .hint{font-size:.9rem;color:var(--muted);margin:.4rem 0 0}
+  .form-status{min-height:1.6em;font-weight:700;margin:.9rem 0 0}
+  .form-status.error{color:var(--error)}
+  .form-status.success{color:var(--success)}
+  .noscript-note{
+    max-width:40rem;margin:1rem auto 0;
+    background:var(--bg);border:1px solid var(--border);
+    border-radius:.5rem;padding:1rem;
+  }
+
+  /* ---------- Footer ---------- */
+  .site-footer{
+    border-top:3px solid var(--gold);
+    background:#100d12;
+    padding-block:2rem;
+    font-size:.95rem;color:var(--muted);
+  }
+  .site-footer .wrap{display:grid;gap:1rem}
+  .site-footer .brand{font-size:1.1rem}
+  .site-footer p{margin:0}
+  .site-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:1rem}
+  @media (min-width:48em){
+    .site-footer .wrap{grid-template-columns:1fr auto;align-items:start}
+  }
+
+  @media (prefers-reduced-motion:no-preference){
+    html{scroll-behavior:smooth}
+    .card{transition:transform .2s ease,border-color .2s ease}
+    .card:hover{transform:translateY(-3px);border-color:var(--gold)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+  @media (forced-colors:active){
+    .btn,.menu-toggle,.card,.show-card,.signup input{border:2px solid CanvasText}
+    .badge{outline:1px solid CanvasText}
+    .facts li::before{background:CanvasText}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a class="brand" href="#top">Knuckle Valley Wrestling</a>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <button class="menu-toggle" id="menu-toggle" type="button"
+              aria-expanded="false" aria-controls="primary-menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        </svg>
+        Menu
+      </button>
+      <ul class="primary-menu" id="primary-menu">
+        <li><a href="#next-show">Next Show</a></li>
+        <li><a href="#action">The Action</a></li>
+        <li><a href="#tickets">Tickets</a></li>
+        <li><a href="#signup">Email List</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="wrap">
+      <p class="eyebrow">Independent Pro Wrestling &middot; Dutton</p>
+      <h1 id="hero-heading">Knuckle Valley Wrestling</h1>
+      <div class="ring-ropes" aria-hidden="true"></div>
+      <p class="lead">Six hundred seats. Zero bad ones. Tag teams, steel cages, and title fights &mdash; live the <strong>first Saturday of every month</strong> at the Dutton Armory.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#tickets">Get Tickets &mdash; from $15</a>
+        <a class="btn btn-ghost" href="#signup">Join the Email List</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="next-show" aria-labelledby="next-show-heading">
+    <div class="wrap">
+      <h2 id="next-show-heading">Next Show</h2>
+      <div class="show-card">
+        <p class="show-date" id="show-date">The first Saturday of every month</p>
+        <p class="show-away" id="show-away">Mark your calendar.</p>
+        <ul class="facts">
+          <li><strong>Where:</strong> Dutton Armory &mdash; 214 Armory Way, Dutton</li>
+          <li><strong>When:</strong> Doors 7:00 PM &middot; Bell time 8:00 PM</li>
+          <li><strong>Capacity:</strong> 600 seats, all close to the ring</li>
+          <li><strong>Who:</strong> All ages &mdash; families and die-hards alike</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="action" aria-labelledby="action-heading">
+    <div class="wrap">
+      <h2 id="action-heading">What You&rsquo;ll See</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Tag Team Chaos</h3>
+          <p>Two-in, two-out mayhem as the Valley&rsquo;s best duos brawl for tag team gold. Bodies fly. Partners get launched. Nobody stays on the apron for long.</p>
+        </article>
+        <article class="card">
+          <h3>Steel Cage Matches</h3>
+          <p>Fifteen feet of cold steel wrapped around the ring. No escape, no count-outs, no excuses. When the door locks, the talking stops.</p>
+        </article>
+        <article class="card">
+          <h3>Title Fights</h3>
+          <p>The Knuckle Valley Championship goes on the line every month &mdash; settled in the ring, in front of 600 of the loudest fans anywhere.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="tickets" aria-labelledby="tickets-heading">
+    <div class="wrap">
+      <h2 id="tickets-heading">Tickets</h2>
+      <div class="cards">
+        <article class="card tier">
+          <h3>General Admission</h3>
+          <p class="price">$15 <small>/ seat</small></p>
+          <p>Any seat in the house. In a 600-seat armory, there isn&rsquo;t a bad one &mdash; and the loud section finds you.</p>
+        </article>
+        <article class="card tier featured">
+          <span class="badge">Best Seats</span>
+          <h3>Ringside</h3>
+          <p class="price">$30 <small>/ seat</small></p>
+          <p>Front row, right on the apron. Close enough to feel the chops &mdash; and to get a stern warning from the referee.</p>
+        </article>
+      </div>
+      <p class="ticket-notes">
+        Tickets are available at the door while seats last &mdash; cash or card. Box office opens at 6:00 PM on show night.
+        Family friendly: kids are welcome, and ear protection is a smart call for the littlest die-hards.
+        Questions? Call the Armory box office at <a href="tel:+15555550134">(555) 555-0134</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="signup" id="signup" aria-labelledby="signup-heading">
+    <div class="wrap">
+      <h2 id="signup-heading">Get Show Announcements</h2>
+      <p class="lead" style="margin-inline:auto">One email before every show &mdash; card announcements, ticket reminders, and the occasional cage-match warning. No spam, ever. Unsubscribe anytime.</p>
+
+      <form id="signup-form" novalidate>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" required
+                 autocomplete="email" inputmode="email"
+                 autocapitalize="none" spellcheck="false"
+                 maxlength="254" aria-describedby="email-hint"
+                 placeholder="you@example.com">
+          <p class="hint" id="email-hint">We&rsquo;ll only email you about Knuckle Valley Wrestling shows.</p>
+        </div>
+        <div class="submit-wrap">
+          <button class="btn btn-primary" type="submit">Sign Me Up</button>
+        </div>
+      </form>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+
+      <noscript>
+        <p class="noscript-note">
+          JavaScript is off, so the signup form can&rsquo;t run here &mdash; no problem.
+          Email <a href="mailto:info@knucklevalleywrestling.com">info@knucklevalleywrestling.com</a>
+          and we&rsquo;ll add you to the announcement list by hand.
+        </p>
+      </noscript>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p><a class="brand" href="#top">Knuckle Valley Wrestling</a></p>
+      <p>Dutton Armory &middot; 214 Armory Way, Dutton &middot; First Saturday of every month</p>
+      <p>&copy; <span id="year">2025</span> Knuckle Valley Wrestling. All rights reserved.</p>
+    </div>
+    <ul>
+      <li><a href="mailto:info@knucklevalleywrestling.com">Email us</a></li>
+      <li><a href="tel:+15555550134">Box office</a></li>
+      <li><a href="#top">Back to top</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Footer year ---------- */
+  try {
+    var yearEl = document.getElementById("year");
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  } catch (e) { /* leave fallback year in place */ }
+
+  /* ---------- Next show: first Saturday of the month ---------- */
+  function firstSaturday(year, month) {
+    var d = new Date(year, month, 1);
+    while (d.getDay() !== 6) { d.setDate(d.getDate() + 1); }
+    return d;
+  }
+  function nextShow(now) {
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var d = firstSaturday(now.getFullYear(), now.getMonth());
+    if (d < today) {
+      var nm = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+      d = firstSaturday(nm.getFullYear(), nm.getMonth());
+    }
+    return d;
+  }
+  try {
+    var dateEl = document.getElementById("show-date");
+    var awayEl = document.getElementById("show-away");
+    if (dateEl) {
+      var now = new Date();
+      var show = nextShow(now);
+      var fmt;
+      try {
+        fmt = new Intl.DateTimeFormat(undefined, {
+          weekday: "long", month: "long", day: "numeric", year: "numeric"
+        }).format(show);
+      } catch (e) {
+        fmt = show.toLocaleDateString();
+      }
+      dateEl.textContent = fmt;
+      if (awayEl) {
+        var todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        var diff = Math.round((show - todayMid) / 86400000);
+        if (diff <= 0) {
+          awayEl.textContent = "That\u2019s tonight \u2014 see you at the Armory!";
+        } else if (diff === 1) {
+          awayEl.textContent = "That\u2019s tomorrow night.";
+        } else {
+          awayEl.textContent = "That\u2019s in " + diff + " days.";
+        }
+      }
+    }
+  } catch (e) { /* keep the static "first Saturday of every month" text */ }
+
+  /* ---------- Mobile menu ---------- */
+  (function () {
+    var toggle = document.getElementById("menu-toggle");
+    var menu = document.getElementById("primary-menu");
+    var nav = document.getElementById("site-nav");
+    if (!toggle || !menu || !nav) return;
+
+    function isOpen() { return toggle.getAttribute("aria-expanded") === "true"; }
+    function setOpen(open) {
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) { menu.classList.add("open"); } else { menu.classList.remove("open"); }
+    }
+
+    toggle.addEventListener("click", function () { setOpen(!isOpen()); });
+
+    menu.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t && t.closest && t.closest("a")) setOpen(false);
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isOpen()) { setOpen(false); toggle.focus(); }
+    });
+
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      if (isOpen() && t && t.closest && !t.closest("#site-nav")) setOpen(false);
+    });
+
+    var mq = window.matchMedia("(min-width: 48em)");
+    var reset = function () { setOpen(false); };
+    if (mq.addEventListener) { mq.addEventListener("change", reset); }
+    else if (mq.addListener) { mq.addListener(reset); }
+  })();
+
+  /* ---------- Signup form ---------- */
+  (function () {
+    var form = document.getElementById("signup-form");
+    if (!form) return;
+    var email = document.getElementById("email");
+    var status = document.getElementById("form-status");
+    if (!email || !status) return;
+
+    var KEY = "kvw-signups";
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    function loadList() {
+      try {
+        var raw = window.localStorage.getItem(KEY);
+        var parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) { return []; }
+    }
+    function saveList(list) {
+      try { window.localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { /* storage unavailable; signup still confirmed for this visit */ }
+    }
+    function setStatus(msg, isError) {
+      status.textContent = msg;
+      status.classList.remove("error");
+      status.classList.remove("success");
+      if (msg) status.classList.add(isError ? "error" : "success");
+    }
+    function fail(msg) {
+      setStatus(msg, true);
+      email.setAttribute("aria-invalid", "true");
+      email.focus();
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var value = (email.value || "").trim();
+      email.value = value;
+
+      if (!value) {
+        fail("Please enter your email address.");
+        return;
+      }
+      if (value.length > 254 || !EMAIL_RE.test(value)) {
+        fail("That email address doesn\u2019t look right \u2014 check it and try again.");
+        return;
+      }
+
+      email.removeAttribute("aria-invalid");
+      var list = loadList();
+      var lower = value.toLowerCase();
+      if (list.indexOf(lower) !== -1) {
+        setStatus("You\u2019re already on the list \u2014 we\u2019ll be in touch before the next show!", false);
+        return;
+      }
+      list.push(lower);
+      saveList(list);
+      setStatus("You\u2019re on the list! We\u2019ll email you before the next show.", false);
+      form.reset();
+    });
+
+    email.addEventListener("input", function () {
+      email.removeAttribute("aria-invalid");
+      if (status.classList.contains("error")) setStatus("", false);
+    });
+  })();
+
+})();
+</script>
+</body>
+</html>

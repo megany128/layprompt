@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Vectorgrid is a time-series database for infrastructure teams: millions of metrics per second in, millisecond queries out. Request a demo.">
+<meta name="color-scheme" content="light dark">
+<title>Vectorgrid | Time-series database for infrastructure teams</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #14171f;
+    --muted: #4b5563;
+    --accent: #0b6e4f;
+    --accent-fg: #ffffff;
+    --border: #aab4c1;
+    --card: #f4f6f9;
+    --error: #b42318;
+    --focus: #1d4ed8;
+    --radius: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1116;
+      --fg: #e8ecf2;
+      --muted: #b4bcc8;
+      --accent: #3ddc97;
+      --accent-fg: #06140e;
+      --border: #6b7585;
+      --card: #161b22;
+      --error: #ff8a80;
+      --focus: #8ab4ff;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+  img, svg { max-width: 100%; }
+  section[id], footer[id] { scroll-margin-top: 1rem; }
+  .wrap {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+  h1, h2, h3 { line-height: 1.2; overflow-wrap: anywhere; }
+  h1 { font-size: clamp(2rem, 6vw, 3.4rem); margin: 0 0 1rem; letter-spacing: -0.02em; }
+  h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.2rem; margin: 0 0 .5rem; }
+  p { margin: 0 0 1rem; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  /* Skip link */
+  .skip-link {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+    width: auto;
+    height: auto;
+    z-index: 10;
+    padding: .6rem 1rem;
+    background: var(--bg);
+    color: var(--fg);
+    border: 2px solid var(--accent);
+    border-radius: var(--radius);
+  }
+
+  /* Header */
+  .site-header { border-bottom: 1px solid var(--border); }
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem 1rem;
+    padding: .5rem 0;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem .5rem;
+  }
+  .nav a:not(.btn) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 .6rem;
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .nav a:not(.btn):hover { text-decoration: underline; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: .65rem 1.25rem;
+    border: 2px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--accent-fg);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:disabled { opacity: .6; cursor: wait; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--fg);
+    border-color: var(--border);
+  }
+  .btn-ghost:hover { filter: none; background: var(--card); }
+
+  /* Hero */
+  .hero { padding: clamp(2.5rem, 8vw, 5.5rem) 0 clamp(2.5rem, 6vw, 4rem); }
+  .eyebrow {
+    margin: 0 0 1rem;
+    font-size: .85rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .lead { font-size: clamp(1.05rem, 2.5vw, 1.25rem); color: var(--muted); max-width: 40rem; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+  .cta-row .btn { flex: 1 1 12rem; }
+  @media (min-width: 560px) { .cta-row .btn { flex: 0 0 auto; } }
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+  }
+  .stats div {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+  }
+  .stats dt { font-size: 1.5rem; font-weight: 700; }
+  .stats dd { margin: 0; color: var(--muted); }
+  @media (min-width: 640px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Sections */
+  .section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; border-top: 1px solid var(--border); }
+  .section-intro { color: var(--muted); max-width: 40rem; }
+  .cards {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .cards li {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+  }
+  .cards p { margin: 0; color: var(--muted); }
+  @media (min-width: 760px) {
+    .cards { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .steps {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    counter-reset: step;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .steps li {
+    position: relative;
+    padding-left: 3rem;
+  }
+  .steps li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2.1rem;
+    height: 2.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--accent-fg);
+    font-weight: 700;
+  }
+  .steps p { margin: 0; color: var(--muted); }
+
+  /* Demo form */
+  .demo-layout { display: grid; gap: 2rem; }
+  @media (min-width: 860px) {
+    .demo-layout { grid-template-columns: 1fr 1.3fr; gap: 3rem; align-items: start; }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: clamp(1.25rem, 4vw, 2rem);
+  }
+  .form-grid { display: grid; gap: 1.1rem; }
+  .two-col { display: grid; gap: 1.1rem; }
+  @media (min-width: 560px) {
+    .two-col { grid-template-columns: 1fr 1fr; }
+  }
+  .field label, .fieldset-legend {
+    display: block;
+    font-weight: 600;
+    margin-bottom: .35rem;
+  }
+  .req { color: var(--error); }
+  .hint {
+    display: block;
+    font-size: .9rem;
+    color: var(--muted);
+    margin-top: .3rem;
+  }
+  .text-input {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: .6rem .75rem;
+    font: inherit;
+    font-size: 1rem; /* 16px minimum prevents iOS zoom on focus */
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  textarea.text-input { min-height: 7rem; resize: vertical; }
+  .text-input[aria-invalid="true"] {
+    border: 2px solid var(--error);
+    padding: calc(.6rem - 1px) calc(.75rem - 1px);
+  }
+  .field-error {
+    margin: .35rem 0 0;
+    color: var(--error);
+    font-weight: 600;
+    font-size: .95rem;
+  }
+  .char-count { text-align: right; }
+  .checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+  }
+  .checkbox-row input {
+    flex: 0 0 auto;
+    width: 1.35rem;
+    height: 1.35rem;
+    margin: .15rem 0 0;
+    accent-color: var(--accent);
+  }
+  .checkbox-row label { font-weight: 400; cursor: pointer; }
+  .checkbox-row[data-invalid="true"] label { color: var(--error); }
+  .form-actions { display: flex; flex-direction: column; gap: .75rem; }
+  .form-actions .btn { width: 100%; }
+  @media (min-width: 560px) {
+    .form-actions { flex-direction: row; align-items: center; justify-content: space-between; }
+    .form-actions .btn { width: auto; }
+  }
+  .error-summary {
+    border: 2px solid var(--error);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.25rem;
+    background: var(--bg);
+  }
+  .error-summary h3 { color: var(--error); }
+  .error-summary ul { margin: 0; padding-left: 1.25rem; }
+  .error-summary li { margin: .25rem 0; }
+  .form-status {
+    min-height: 1.5em;
+    margin: .75rem 0 0;
+    font-weight: 600;
+  }
+  .form-status[data-kind="error"] { color: var(--error); }
+
+  /* Honeypot: off-screen for people, present for bots */
+  .hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .success h2 { color: var(--accent); }
+  .notice {
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+  }
+
+  /* Footer */
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 0;
+    color: var(--muted);
+    font-size: .95rem;
+  }
+  .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; }
+
+  @media (prefers-contrast: more) {
+    :root { --border: currentColor; }
+  }
+  @media (forced-colors: active) {
+    .btn, .text-input, .card, .cards li, .stats div { border: 1px solid CanvasText; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#top">Vectorgrid</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#product">Product</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a class="btn" href="#demo">Request a demo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="eyebrow">Time-series database for infrastructure teams</p>
+      <h1 id="hero-title">Millions of metrics per second in. Millisecond queries out.</h1>
+      <p class="lead">Vectorgrid ingests your fleet's telemetry at full rate and answers the questions you get paged for in milliseconds, not minutes. Built for the SREs and staff engineers who keep the systems everything else depends on.</p>
+      <div class="cta-row">
+        <a class="btn" href="#demo">Request a demo</a>
+        <a class="btn btn-ghost" href="#product">See what it does</a>
+      </div>
+      <dl class="stats">
+        <div>
+          <dt>Millions</dt>
+          <dd>of metrics per second ingested</dd>
+        </div>
+        <div>
+          <dt>Milliseconds</dt>
+          <dd>to query the data you need during an incident</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="product" aria-labelledby="product-title">
+    <div class="wrap">
+      <h2 id="product-title">Built for the telemetry you can't afford to drop</h2>
+      <p class="section-intro">Vectorgrid is a time-series database designed around the two things infra teams need most: writes that keep up with production, and reads that come back before the next alert fires.</p>
+      <ul class="cards">
+        <li>
+          <h3>Ingest at line rate</h3>
+          <p>Sustained high-volume writes from every host, service and cluster, without falling behind when your fleet spikes.</p>
+        </li>
+        <li>
+          <h3>Queries in milliseconds</h3>
+          <p>Dashboards and ad-hoc investigation stay responsive while you are on call, not after you've made a coffee.</p>
+        </li>
+        <li>
+          <h3>Built for operators</h3>
+          <p>Designed for the people who own uptime: predictable performance, clear behavior under load, and no tuning ritual to stay fast.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">How it works</h2>
+      <p class="section-intro">Getting started is a short conversation, not a migration project.</p>
+      <ol class="steps">
+        <li>
+          <h3>Tell us about your fleet</h3>
+          <p>Share your rough metric volume, your query patterns and the incidents that keep you up at night.</p>
+        </li>
+        <li>
+          <h3>See it on your data</h3>
+          <p>We walk you through Vectorgrid against a workload shaped like yours, so you can judge the numbers yourself.</p>
+        </li>
+        <li>
+          <h3>Decide with evidence</h3>
+          <p>Bring your team in, pressure-test the answers, and move forward only if it holds up.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="demo" aria-labelledby="demo-title">
+    <div class="wrap demo-layout">
+      <div>
+        <h2 id="demo-title" tabindex="-1">Request a demo</h2>
+        <p class="section-intro">Tell us a little about your environment and we'll reach out to schedule a walkthrough with an engineer. We won't use your details for anything else.</p>
+        <p class="hint">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
+        <noscript>
+          <style>#form-panel { display: none; }</style>
+          <p class="notice" role="note">Demo requests need JavaScript to be turned on in your browser. Enable it and reload this page to request a demo.</p>
+        </noscript>
+      </div>
+
+      <div>
+        <div class="card" id="form-panel">
+          <div class="error-summary" id="error-summary" tabindex="-1" hidden>
+            <h3 id="error-summary-title">Please fix the following</h3>
+            <ul id="error-list"></ul>
+          </div>
+
+          <form id="demo-form" novalidate aria-labelledby="demo-title">
+            <div class="form-grid">
+
+              <div class="field">
+                <label for="f-name">Full name <span class="req" aria-hidden="true">*</span></label>
+                <input class="text-input" id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="f-name-error">
+                <p class="field-error" id="f-name-error" hidden></p>
+              </div>
+
+              <div class="two-col">
+                <div class="field">
+                  <label for="f-email">Work email <span class="req" aria-hidden="true">*</span></label>
+                  <input class="text-input" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" spellcheck="false" required aria-describedby="f-email-error">
+                  <p class="field-error" id="f-email-error" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="f-company">Company <span class="req" aria-hidden="true">*</span></label>
+                  <input class="text-input" id="f-company" name="company" type="text" autocomplete="organization" maxlength="120" required aria-describedby="f-company-error">
+                  <p class="field-error" id="f-company-error" hidden></p>
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div class="field">
+                  <label for="f-role">Your role <span class="req" aria-hidden="true">*</span></label>
+                  <select class="text-input" id="f-role" name="role" autocomplete="organization-title" required aria-describedby="f-role-error">
+                    <option value="">Choose one</option>
+                    <option value="sre">SRE / reliability engineer</option>
+                    <option value="staff">Staff or principal engineer</option>
+                    <option value="platform">Platform / infrastructure engineer</option>
+                    <option value="manager">Engineering manager or director</option>
+                    <option value="other">Other</option>
+                  </select>
+                  <p class="field-error" id="f-role-error" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="f-metrics">Metrics per second (optional)</label>
+                  <select class="text-input" id="f-metrics" name="metrics">
+                    <option value="">Not sure yet</option>
+                    <option value="under-100k">Under 100k</option>
+                    <option value="100k-1m">100k to 1M</option>
+                    <option value="1m-10m">1M to 10M</option>
+                    <option value="10m-plus">More than 10M</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="f-message">What are you trying to solve? (optional)</label>
+                <textarea class="text-input" id="f-message" name="message" maxlength="1000" rows="4" aria-describedby="f-message-hint message-count f-message-error"></textarea>
+                <p class="field-error" id="f-message-error" hidden></p>
+                <p class="hint char-count" id="message-count" aria-live="off">0 / 1000 characters</p>
+              </div>
+
+              <div class="field">
+                <div class="checkbox-row" id="consent-row">
+                  <input id="f-consent" name="consent" type="checkbox" required aria-describedby="f-consent-error">
+                  <label for="f-consent">I agree that Vectorgrid can contact me about this request. <span class="req" aria-hidden="true">*</span></label>
+                </div>
+                <p class="field-error" id="f-consent-error" hidden></p>
+              </div>
+
+              <div class="hp" aria-hidden="true">
+                <label for="f-website">Leave this field empty</label>
+                <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="form-actions">
+                <button class="btn" id="submit-btn" type="submit">Request demo</button>
+                <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="card success" id="form-success" tabindex="-1" hidden aria-live="polite">
+          <h2>Thanks<span id="success-name"></span>, we've got your request.</h2>
+          <p>An engineer will reach out to schedule your demo. Keep an eye on the email address you gave us.</p>
+          <button class="btn btn-ghost" id="reset-btn" type="button">Send another request</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Vectorgrid</span>
+    <span>Time-series database for infrastructure teams</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  // Where demo requests are POSTed as JSON. Leave empty to keep them in this
+  // browser's localStorage until an endpoint is configured.
+  var ENDPOINT = '';
+  var QUEUE_KEY = 'vectorgrid:demo-requests';
+  var TIMEOUT_MS = 15000;
+  var MESSAGE_MAX = 1000;
+
+  var form = document.getElementById('demo-form');
+  if (!form) return;
+
+  var errorSummary = document.getElementById('error-summary');
+  var errorList = document.getElementById('error-list');
+  var submitBtn = document.getElementById('submit-btn');
+  var formStatus = document.getElementById('form-status');
+  var formPanel = document.getElementById('form-panel');
+  var successPanel = document.getElementById('form-success');
+  var successName = document.getElementById('success-name');
+  var resetBtn = document.getElementById('reset-btn');
+  var demoTitle = document.getElementById('demo-title');
+  var messageEl = document.getElementById('f-message');
+  var counter = document.getElementById('message-count');
+  var honeypot = document.getElementById('f-website');
+
+  var busy = false;
+  var touched = {};
+
+  function isBlank(s) { return !s || !s.trim(); }
+
+  // Each field: id, label for the summary, and a validator returning an error string or ''.
+  var fields = [
+    { id: 'f-name', label: 'Full name', validate: function (v) {
+        if (isBlank(v)) return 'Enter your full name.';
+        if (v.length < 2) return 'Name must be at least 2 characters.';
+        if (v.length > 80) return 'Name must be 80 characters or fewer.';
+        return '';
+    } },
+    { id: 'f-email', label: 'Work email', validate: function (v) {
+        if (isBlank(v)) return 'Enter your work email address.';
+        if (v.length > 254) return 'Email must be 254 characters or fewer.';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Enter an email address like name@company.com.';
+        return '';
+    } },
+    { id: 'f-company', label: 'Company', validate: function (v) {
+        if (isBlank(v)) return 'Enter your company name.';
+        if (v.length > 120) return 'Company must be 120 characters or fewer.';
+        return '';
+    } },
+    { id: 'f-role', label: 'Your role', validate: function (v) {
+        return v ? '' : 'Choose your role.';
+    } },
+    { id: 'f-message', label: 'Message', validate: function (v) {
+        return v.length > MESSAGE_MAX ? 'Message must be ' + MESSAGE_MAX + ' characters or fewer.' : '';
+    } },
+    { id: 'f-consent', label: 'Consent', validate: function (checked) {
+        return checked ? '' : 'Tick the box so we can contact you about your request.';
+    } }
+  ];
+
+  function getEl(id) { return document.getElementById(id); }
+  function errEl(id) { return document.getElementById(id + '-error'); }
+
+  function valueOf(el) {
+    return el.type === 'checkbox' ? el.checked : el.value.trim();
+  }
+
+  function check(field) {
+    return field.validate(valueOf(getEl(field.id)));
+  }
+
+  function render(field, msg) {
+    var el = getEl(field.id);
+    var err = errEl(field.id);
+    el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    if (el.type === 'checkbox') {
+      el.closest('.checkbox-row').setAttribute('data-invalid', msg ? 'true' : 'false');
+    }
+    err.textContent = msg ? 'Error: ' + msg : '';
+    err.hidden = !msg;
+  }
+
+  function clearAllErrors() {
+    fields.forEach(function (f) { render(f, ''); });
+    touched = {};
+  }
+
+  function updateCount() {
+    counter.textContent = messageEl.value.length + ' / ' + MESSAGE_MAX + ' characters';
+  }
+
+  function hideSummary() {
+    errorSummary.hidden = true;
+    errorList.textContent = '';
+  }
+
+  function showSummary(problems) {
+    errorList.textContent = '';
+    problems.forEach(function (p) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '#' + p.field.id;
+      a.textContent = p.field.label + ': ' + p.msg;
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var target = getEl(p.field.id);
+        target.focus();
+      });
+      li.appendChild(a);
+      errorList.appendChild(li);
+    });
+    var count = problems.length;
+    document.getElementById('error-summary-title').textContent =
+      'Please fix ' + count + (count === 1 ? ' field' : ' fields');
+    errorSummary.hidden = false;
+    errorSummary.focus();
+  }
+
+  function validateAll() {
+    var problems = [];
+    fields.forEach(function (f) {
+      touched[f.id] = true;
+      var msg = check(f);
+      render(f, msg);
+      if (msg) problems.push({ field: f, msg: msg });
+    });
+    return problems;
+  }
+
+  function setBusy(on) {
+    busy = on;
+    submitBtn.disabled = on;
+    submitBtn.textContent = on ? 'Sending...' : 'Request demo';
+    form.setAttribute('aria-busy', on ? 'true' : 'false');
+  }
+
+  function announce(text, kind) {
+    formStatus.textContent = text;
+    formStatus.setAttribute('data-kind', kind || '');
+  }
+
+  function collect() {
+    return {
+      name: getEl('f-name').value.trim(),
+      email: getEl('f-email').value.trim(),
+      company: getEl('f-company').value.trim(),
+      role: getEl('f-role').value,
+      metrics: getEl('f-metrics').value,
+      message: messageEl.value.trim(),
+      submittedAt: new Date().toISOString()
+    };
+  }
+
+  function send(payload) {
+    if (ENDPOINT) {
+      var controller = typeof AbortController === 'function' ? new AbortController() : null;
+      var timer = setTimeout(function () { if (controller) controller.abort(); }, TIMEOUT_MS);
+      return fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        credentials: 'omit',
+        signal: controller ? controller.signal : undefined
+      }).then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+      }).finally(function () {
+        clearTimeout(timer);
+      });
+    }
+    // No endpoint configured: keep the request locally so it isn't silently lost.
+    return new Promise(function (resolve, reject) {
+      try {
+        var list;
+        try { list = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); } catch (_) { list = []; }
+        if (!Array.isArray(list)) list = [];
+        list.push(payload);
+        localStorage.setItem(QUEUE_KEY, JSON.stringify(list));
+        resolve();
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  function showSuccess(name) {
+    formPanel.hidden = true;
+    successName.textContent = name ? ', ' + name : '';
+    successPanel.hidden = false;
+    successPanel.focus();
+  }
+
+  // Live validation: after a field has been touched, keep its message current.
+  fields.forEach(function (f) {
+    var el = getEl(f.id);
+    var evt = el.type === 'checkbox' ? 'change' : 'blur';
+    el.addEventListener(evt, function () {
+      touched[f.id] = true;
+      render(f, check(f));
+    });
+    if (el.type !== 'checkbox') {
+      el.addEventListener('input', function () {
+        if (touched[f.id] || el.getAttribute('aria-invalid') === 'true') {
+          render(f, check(f));
+        }
+      });
+    }
+  });
+
+  messageEl.addEventListener('input', updateCount);
+  updateCount();
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+
+    // Honeypot: bots fill hidden fields. Pretend success without doing anything.
+    if (honeypot && honeypot.value) {
+      showSuccess('');
+      form.reset();
+      return;
+    }
+
+    var problems = validateAll();
+    if (problems.length) {
+      announce('', '');
+      showSummary(problems);
+      return;
+    }
+    hideSummary();
+    announce('Sending your request...', '');
+
+    var payload = collect();
+    setBusy(true);
+    send(payload).then(function () {
+      setBusy(false);
+      form.reset();
+      updateCount();
+      clearAllErrors();
+      announce('', '');
+      showSuccess(payload.name);
+    }, function () {
+      setBusy(false);
+      announce('Something went wrong sending your request. Please try again.', 'error');
+    });
+  });
+
+  resetBtn.addEventListener('click', function () {
+    successPanel.hidden = true;
+    formPanel.hidden = false;
+    announce('', '');
+    demoTitle.focus();
+  });
+})();
+</script>
+</body>
+</html>

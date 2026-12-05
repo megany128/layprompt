@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gutpunch Hot Sauce | Small Batch Heat</title>
+<meta name="description" content="Gutpunch small batch hot sauce. Five heat levels, from mild to the 1.2 million Scoville Carolina Reaper. Join our monthly wing challenge.">
+<style>
+  :root {
+    --ink: #1a0b07;
+    --ember: #d7261e;
+    --flame: #ff6b1a;
+    --gold: #ffc53d;
+    --cream: #fff4e3;
+    --panel: #2a120c;
+    --muted: #c9a99a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--ink);
+    color: var(--cream);
+    line-height: 1.6;
+  }
+  a { color: var(--gold); }
+  img, svg { max-width: 100%; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header */
+  header.site {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(26,11,7,0.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid #3d1d14;
+  }
+  header.site .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; gap: 12px;
+  }
+  .logo { font-weight: 900; font-size: 1.5rem; letter-spacing: -0.5px; color: var(--cream); text-decoration: none; }
+  .logo span { color: var(--flame); }
+  nav a {
+    color: var(--cream); text-decoration: none; margin-left: 18px;
+    font-weight: 600; font-size: 0.95rem;
+  }
+  nav a:hover { color: var(--gold); }
+  .cart-pill {
+    background: var(--flame); color: var(--ink) !important;
+    padding: 6px 12px; border-radius: 999px; margin-left: 18px;
+  }
+
+  /* Hero */
+  .hero {
+    background:
+      radial-gradient(circle at 80% 20%, rgba(255,107,26,0.35), transparent 55%),
+      radial-gradient(circle at 10% 90%, rgba(215,38,30,0.35), transparent 50%),
+      var(--ink);
+    padding: 100px 0 90px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    line-height: 1; margin: 0 0 16px; font-weight: 900; letter-spacing: -2px;
+  }
+  .hero h1 span { color: var(--flame); }
+  .hero p.lead { font-size: 1.25rem; color: var(--muted); max-width: 620px; margin: 0 auto 32px; }
+  .btn {
+    display: inline-block; border: 0; cursor: pointer; text-decoration: none;
+    background: var(--flame); color: var(--ink);
+    font-weight: 800; font-size: 1rem;
+    padding: 14px 26px; border-radius: 8px;
+    transition: transform .1s ease, background .2s ease;
+  }
+  .btn:hover { background: var(--gold); transform: translateY(-1px); }
+  .btn.ghost { background: transparent; color: var(--cream); border: 2px solid var(--cream); }
+  .btn.ghost:hover { background: var(--cream); color: var(--ink); }
+  .hero .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  section { padding: 80px 0; }
+  section h2 {
+    font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 900; margin: 0 0 10px; letter-spacing: -1px;
+  }
+  section .sub { color: var(--muted); margin: 0 0 40px; max-width: 640px; }
+
+  /* Heat levels */
+  .heat-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px;
+  }
+  .heat-card {
+    background: var(--panel); border: 1px solid #3d1d14; border-radius: 14px;
+    padding: 24px 20px; position: relative; overflow: hidden;
+  }
+  .heat-card .level {
+    font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: var(--muted);
+  }
+  .heat-card h3 { margin: 6px 0 4px; font-size: 1.4rem; }
+  .heat-card .scoville { color: var(--gold); font-weight: 700; font-size: 0.95rem; }
+  .heat-card .desc { font-size: 0.92rem; color: var(--muted); margin: 10px 0 16px; }
+  .meter { display: flex; gap: 4px; }
+  .meter i { flex: 1; height: 8px; border-radius: 4px; background: #3d1d14; }
+  .meter i.on { background: linear-gradient(90deg, var(--gold), var(--flame), var(--ember)); }
+  .heat-card.reaper { border-color: var(--ember); box-shadow: 0 0 30px rgba(215,38,30,0.25); }
+  .heat-card .tag {
+    position: absolute; top: 14px; right: 14px; background: var(--ember); color: var(--cream);
+    font-size: 0.7rem; font-weight: 800; padding: 3px 8px; border-radius: 4px; text-transform: uppercase;
+  }
+  .price { font-size: 1.6rem; font-weight: 900; margin: 16px 0 10px; }
+  .add-btn {
+    width: 100%; background: var(--cream); color: var(--ink); border: 0; border-radius: 8px;
+    padding: 10px; font-weight: 800; cursor: pointer; font-size: 0.95rem;
+  }
+  .add-btn:hover { background: var(--gold); }
+
+  /* Reaper callout */
+  .reaper-band {
+    background: linear-gradient(120deg, var(--ember), #7a0d09);
+    padding: 60px 0; text-align: center;
+  }
+  .reaper-band h2 { margin-bottom: 12px; }
+  .reaper-band p { max-width: 640px; margin: 0 auto; color: #ffe0d6; font-size: 1.1rem; }
+  .reaper-band .warn {
+    display: inline-block; margin-top: 18px; font-weight: 700; color: var(--gold);
+  }
+
+  /* Wing challenge */
+  .challenge { background: var(--panel); }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 48px; }
+  .step {
+    border-left: 4px solid var(--flame); padding: 8px 0 8px 16px;
+  }
+  .step b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+  .step span { color: var(--muted); font-size: 0.95rem; }
+
+  form.signup {
+    background: var(--ink); border: 1px solid #3d1d14; border-radius: 16px;
+    padding: 32px; max-width: 680px;
+  }
+  form.signup h3 { margin-top: 0; font-size: 1.5rem; }
+  .field { margin-bottom: 18px; }
+  .field label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 0.95rem; }
+  .field input[type="text"], .field input[type="email"], .field input[type="date"], .field select {
+    width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid #5a2c1f;
+    background: #1f0d08; color: var(--cream); font-size: 1rem; font-family: inherit;
+  }
+  .field input:focus, .field select:focus { outline: 2px solid var(--gold); border-color: transparent; }
+  .field .hint { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+  .field .err { color: #ff8a80; font-size: 0.85rem; margin-top: 4px; display: none; }
+  .field.invalid .err { display: block; }
+  .field.invalid input, .field.invalid select { border-color: #ff8a80; }
+
+  .check {
+    display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; cursor: pointer;
+    font-size: 0.95rem; color: var(--cream);
+  }
+  .check input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--flame); flex-shrink: 0; }
+  .check.invalid { color: #ff8a80; }
+
+  .waiver {
+    background: #1f0d08; border: 1px solid #5a2c1f; border-radius: 8px;
+    padding: 14px; height: 150px; overflow-y: auto; font-size: 0.85rem; color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .waiver h4 { margin: 0 0 6px; color: var(--cream); }
+  .waiver p { margin: 0 0 8px; }
+
+  .form-msg { margin-top: 16px; font-weight: 700; display: none; }
+  .form-msg.ok { display: block; color: var(--gold); }
+  .form-msg.bad { display: block; color: #ff8a80; }
+
+  /* Shop extras */
+  .shop-note { font-size: 0.9rem; color: var(--muted); margin-top: 22px; }
+
+  /* Festivals */
+  .festival-list { list-style: none; padding: 0; margin: 0; }
+  .festival-list li {
+    padding: 16px 0; border-bottom: 1px solid #3d1d14; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .festival-list li b { font-size: 1.05rem; }
+  .festival-list li span { color: var(--muted); }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; align-items: center; }
+  .about p { color: var(--muted); font-size: 1.05rem; }
+
+  footer {
+    border-top: 1px solid #3d1d14; padding: 36px 0; color: var(--muted); font-size: 0.9rem; text-align: center;
+  }
+  footer a { color: var(--muted); }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(120px);
+    background: var(--cream); color: var(--ink); padding: 12px 20px; border-radius: 10px;
+    font-weight: 700; transition: transform .3s ease; z-index: 50; box-shadow: 0 10px 30px rgba(0,0,0,.4);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 640px) {
+    nav a { margin-left: 12px; font-size: 0.85rem; }
+    form.signup { padding: 22px; }
+    .hero { padding: 70px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a href="#top" class="logo">GUT<span>PUNCH</span></a>
+    <nav>
+      <a href="#heat">Heat Levels</a>
+      <a href="#challenge">Wing Challenge</a>
+      <a href="#festivals">Festivals</a>
+      <a href="#about">About</a>
+      <a href="#shop" class="cart-pill" id="cartCount">Cart (0)</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap">
+      <h1>Small batch.<br><span>Real burn.</span></h1>
+      <p class="lead">Five heat levels, hand-bottled in small runs. From a flavorful kick to the Carolina Reaper at 1.2 million Scoville. Pick your poison.</p>
+      <div class="btns">
+        <a href="#shop" class="btn">Shop the Heat</a>
+        <a href="#challenge" class="btn ghost">Join the Wing Challenge</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="heat">
+    <div class="wrap">
+      <h2>Five levels. Pick your fight.</h2>
+      <p class="sub">Every sauce is made in small batches with real ingredients. Start low if you're new. Nobody respects a hero who skips the ladder.</p>
+      <div class="heat-grid" id="heatGrid"></div>
+    </div>
+  </section>
+
+  <div class="reaper-band">
+    <div class="wrap">
+      <h2>Carolina Reaper. 1,200,000 Scoville.</h2>
+      <p>Our hottest sauce is built on Carolina Reapers, one of the hottest peppers on earth. Small amounts only. Read the label, respect the bottle, and keep it away from eyes.</p>
+      <span class="warn">Not for the faint of gut.</span>
+    </div>
+  </div>
+
+  <section id="shop" style="padding-top:80px">
+    <div class="wrap">
+      <h2>Shop online</h2>
+      <p class="sub">Each bottle is $9. Ships within the continental US. Order online or find us at chili festivals.</p>
+      <div class="heat-grid" id="shopGrid"></div>
+      <p class="shop-note">Orders are confirmed by email. Checkout is handled outside this page.</p>
+    </div>
+  </section>
+
+  <section id="challenge" class="challenge">
+    <div class="wrap">
+      <h2>The Gutpunch Wing Challenge</h2>
+      <p class="sub">A monthly wing challenge for people who think they can take it. Sign the waiver, pick your level, and try to finish the plate. Film it. We'll share the best attempts.</p>
+
+      <div class="steps">
+        <div class="step"><b>1. Sign up</b><span>Register below and sign the waiver. You must be 18 or older.</span></div>
+        <div class="step"><b>2. Pick your level</b><span>Choose the sauce level you want to face. The top tier is the Reaper.</span></div>
+        <div class="step"><b>3. Eat the wings</b><span>Finish the plate in the time limit. Film yourself. Post it and tag us.</span></div>
+      </div>
+
+      <form class="signup" id="signupForm" novalidate>
+        <h3>Sign up for the wing challenge</h3>
+
+        <div class="field" id="fName">
+          <label for="name">Full name</label>
+          <input type="text" id="name" autocomplete="name" placeholder="Your name">
+          <div class="err">Please enter your full name.</div>
+        </div>
+
+        <div class="field" id="fEmail">
+          <label for="email">Email</label>
+          <input type="email" id="email" autocomplete="email" placeholder="you@example.com">
+          <div class="err">Please enter a valid email address.</div>
+        </div>
+
+        <div class="field" id="fDob">
+          <label for="dob">Date of birth</label>
+          <input type="date" id="dob">
+          <div class="hint">You must be 18 or older to take part.</div>
+          <div class="err">You must be 18 or older to sign up.</div>
+        </div>
+
+        <div class="field" id="fLevel">
+          <label for="level">Heat level</label>
+          <select id="level">
+            <option value="">Choose a level</option>
+            <option>Level 1: Mild</option>
+            <option>Level 2: Medium</option>
+            <option>Level 3: Hot</option>
+            <option>Level 4: Extra Hot</option>
+            <option>Level 5: Carolina Reaper</option>
+          </select>
+          <div class="err">Please choose a heat level.</div>
+        </div>
+
+        <div class="waiver" tabindex="0">
+          <h4>Release of Liability and Assumption of Risk</h4>
+          <p>I understand that the Gutpunch Wing Challenge involves eating extremely spicy food, including sauces made with Carolina Reaper peppers. I know this can cause burning, pain, vomiting, dehydration, allergic reaction, and other injuries, some of them serious or lasting.</p>
+          <p>I am voluntarily participating. I assume all risks of injury, illness, or property damage connected with the challenge. I release Gutpunch, its owners, staff, and event hosts from any claims arising from my participation, except where the law does not allow this.</p>
+          <p>I confirm that I am at least 18 years old, that I am not pregnant or medically advised against spicy food, and that I will stop if I feel unwell. I will seek medical care if symptoms are severe.</p>
+          <p>If I choose to film my attempt, I grant Gutpunch permission to share that footage on its website and social channels, with my first name only, unless I ask in writing for it to be removed.</p>
+        </div>
+
+        <label class="check" id="fWaiver">
+          <input type="checkbox" id="waiverAgree">
+          <span>I have read and agree to the waiver above.</span>
+        </label>
+        <div class="err" style="color:#ff8a80;font-size:0.85rem;margin:-8px 0 12px 30px;display:none" id="waiverErr">You must agree to the waiver to sign up.</div>
+
+        <label class="check">
+          <input type="checkbox" id="filmAgree">
+          <span>I agree to be filmed for the challenge (optional).</span>
+        </label>
+
+        <div class="field" id="fSig">
+          <label for="signature">Type your full name as your signature</label>
+          <input type="text" id="signature" placeholder="Type your name">
+          <div class="err">Please type your name as your signature.</div>
+        </div>
+
+        <button type="submit" class="btn" style="width:100%">Sign the waiver and join</button>
+        <div class="form-msg" id="formMsg" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="festivals">
+    <div class="wrap">
+      <h2>Find us at chili festivals</h2>
+      <p class="sub">We sell at chili festivals and pepper events. Come taste before you buy. Dates are added as they're confirmed.</p>
+      <ul class="festival-list">
+        <li><b>Dates to be announced</b><span>Check back or follow us for event updates.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="about" style="padding-top:40px">
+    <div class="wrap about-grid">
+      <div class="about">
+        <h2>Made in small batches</h2>
+        <p>Gutpunch is a small hot sauce operation. We cook each batch in small runs, tune the heat level by hand, and bottle it ourselves. Every sauce is meant to taste good first and burn second.</p>
+        <p>We're chili-heads running a chili-head brand. Our customers film themselves on the wing challenge, and we love seeing it.</p>
+      </div>
+      <div class="about">
+        <h2>Questions?</h2>
+        <p>Wholesale, festival booking, or general questions: <a href="mailto:hello@example.com">hello@example.com</a></p>
+        <p>Replace this address with your real contact email before launch.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; <span id="year"></span> Gutpunch Hot Sauce. Small batch, real burn.</p>
+    <p>Must be 18+ to join the wing challenge. Eat responsibly.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  (function () {
+    var SAUCES = [
+      { level: 1, name: "Mild", scoville: "2,500 SHU", bars: 1, desc: "Bright, fruity and friendly. A warm glow, no real sting." },
+      { level: 2, name: "Medium", scoville: "15,000 SHU", bars: 2, desc: "Smoky with a steady kick. Good on eggs, better on everything." },
+      { level: 3, name: "Hot", scoville: "50,000 SHU", bars: 3, desc: "Sharp heat that builds. For people who already like the burn." },
+      { level: 4, name: "Extra Hot", scoville: "250,000 SHU", bars: 4, desc: "Intense and lingering. Only with food and a plan." },
+      { level: 5, name: "Carolina Reaper", scoville: "1,200,000 SHU", bars: 5, desc: "Built on Carolina Reapers. Small amounts only. Not for the faint of gut.", reaper: true }
+    ];
+
+    var PRICE = 9;
+    var cart = 0;
+
+    function toast(msg) {
+      var t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(function () { t.classList.remove("show"); }, 2200);
+    }
+
+    function meter(n) {
+      var out = "";
+      for (var i = 1; i <= 5; i++) out += '<i class="' + (i <= n ? "on" : "") + '"></i>';
+      return '<div class="meter" aria-label="Heat ' + n + ' of 5">' + out + "</div>";
+    }
+
+    function cardHTML(s, withBuy) {
+      return (
+        '<div class="heat-card' + (s.reaper ? " reaper" : "") + '">' +
+          (s.reaper ? '<span class="tag">Hottest</span>' : "") +
+          '<div class="level">Level ' + s.level + " of 5</div>" +
+          "<h3>" + s.name + "</h3>" +
+          '<div class="scoville">' + s.scoville + "</div>" +
+          '<p class="desc">' + s.desc + "</p>" +
+          meter(s.bars) +
+          (withBuy
+            ? '<div class="price">$' + PRICE + '</div>' +
+              '<button class="add-btn" data-name="' + s.name + '">Add to cart</button>'
+            : "") +
+        "</div>"
+      );
+    }
+
+    document.getElementById("heatGrid").innerHTML = SAUCES.map(function (s) { return cardHTML(s, false); }).join("");
+    document.getElementById("shopGrid").innerHTML = SAUCES.map(function (s) { return cardHTML(s, true); }).join("");
+
+    document.getElementById("shopGrid").addEventListener("click", function (e) {
+      var btn = e.target.closest(".add-btn");
+      if (!btn) return;
+      cart += 1;
+      document.getElementById("cartCount").textContent = "Cart (" + cart + ")";
+      toast("Added " + btn.getAttribute("data-name") + " to your cart");
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Wing challenge signup: client-side validation only.
+    var form = document.getElementById("signupForm");
+
+    function setInvalid(id, bad) {
+      document.getElementById(id).classList.toggle("invalid", bad);
+    }
+
+    function isAdult(dobStr) {
+      if (!dobStr) return false;
+      var dob = new Date(dobStr + "T00:00:00");
+      if (isNaN(dob.getTime())) return false;
+      var today = new Date();
+      var age = today.getFullYear() - dob.getFullYear();
+      var m = today.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+      return age >= 18;
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = document.getElementById("name").value.trim();
+      var email = document.getElementById("email").value.trim();
+      var dob = document.getElementById("dob").value;
+      var level = document.getElementById("level").value;
+      var agreed = document.getElementById("waiverAgree").checked;
+      var sig = document.getElementById("signature").value.trim();
+      var filming = document.getElementById("filmAgree").checked;
+
+      var checks = {
+        fName: name.length >= 2,
+        fEmail: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),
+        fDob: isAdult(dob),
+        fLevel: level !== "",
+        fSig: sig.length >= 2 && sig.toLowerCase() === name.toLowerCase()
+      };
+
+      var ok = true;
+      Object.keys(checks).forEach(function (id) {
+        setInvalid(id, !checks[id]);
+        if (!checks[id]) ok = false;
+      });
+
+      var waiverErr = document.getElementById("waiverErr");
+      waiverErr.style.display = agreed ? "none" : "block";
+      if (!agreed) ok = false;
+
+      var msg = document.getElementById("formMsg");
+      if (!ok) {
+        msg.className = "form-msg bad";
+        msg.textContent = "Please fix the highlighted fields.";
+        return;
+      }
+
+      // No backend is connected. Store the signup locally so nothing is lost in this browser.
+      var entry = {
+        name: name, email: email, level: level, filming: filming,
+        signedAt: new Date().toISOString()
+      };
+      try {
+        var list = JSON.parse(localStorage.getItem("gutpunchWingSignups") || "[]");
+        list.push(entry);
+        localStorage.setItem("gutpunchWingSignups", JSON.stringify(list));
+      } catch (err) { /* storage may be disabled; ignore */ }
+
+      msg.className = "form-msg ok";
+      msg.textContent = "You're in, " + name.split(" ")[0] + ". Watch your inbox for the next challenge date. Good luck.";
+      form.reset();
+      toast("Waiver signed. See you at the table.");
+    });
+  })();
+</script>
+</body>
+</html>

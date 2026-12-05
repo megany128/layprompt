@@ -11,7 +11,7 @@ G = ROOT / "runs/grades" / tag / "plain"
 by_task = {}
 for f in G.glob("*/*/reward.json"):
     r = json.loads(f.read_text())
-    if r.get("built"): by_task.setdefault(f.parts[-2], []).append((f.parts[-3], r["reward"]))
+    if r.get("built") and not r.get("thin_page"): by_task.setdefault(f.parts[-2], []).append((f.parts[-3], r["reward"]))
 # Spread the pairs over score gaps: a third large (>= 0.2), a third medium (0.1 to 0.2), a third small (0.03 to 0.1).
 cands = []
 for task, ms in by_task.items():
@@ -60,7 +60,7 @@ textarea { width:100%; height:120px; font:13px ui-monospace, Menlo, monospace; p
 <p>Each pair shows two pages made from the same request. Use both for about 20 seconds as if on a phone: scroll, open the menu, tap the buttons, try the form. Pick the one that is <strong>better built</strong> (readable, nothing broken or cut off, everything works), not the one whose style you prefer.</p>
 <p class="soft" id="count"></p>
 <div id="stage"><div class="ask"><span class="soft">The request</span><br><span id="ask"></span></div>
-<div class="frames"><div class="frame"><iframe id="fa" title="Left page"></iframe><button id="ba">Left is better built</button></div><div class="frame"><iframe id="fb" title="Right page"></iframe><button id="bb">Right is better built</button></div></div>
+<div class="frames"><div class="frame"><iframe id="fa" title="Left page" sandbox="allow-scripts allow-forms"></iframe><button id="ba">Left is better built</button></div><div class="frame"><iframe id="fb" title="Right page" sandbox="allow-scripts allow-forms"></iframe><button id="bb">Right is better built</button></div></div>
 <div class="row"><button class="ghost" id="tie">Cannot tell</button><button class="ghost" id="back">Back one pair</button></div></div>
 <div id="done" hidden><p><strong>Done. Thank you.</strong> Copy the text below and paste it into the chat.</p><textarea id="out" readonly aria-label="Your picks"></textarea><div class="row"><button id="copy">Copy picks</button></div><p class="soft" id="copied" role="status"></p></div>
 </main><script>

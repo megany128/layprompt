@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>RATFINK · DIY PUNK LABEL &amp; ZINE</title>
+  <style>
+    /* ------------------------------------------------------------
+       RESET & BASE — raw, tactile, accessible
+       ------------------------------------------------------------ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --paper: #f5f0e8;
+      --ink: #1a1a1a;
+      --smudge: #3d3d3d;
+      --bleed: #b33a1f;
+      --tape: #e2d9c9;
+      --font-raw: 'Courier New', Courier, 'Lucida Sans Typewriter', monospace;
+      --font-ugly: 'Arial Black', 'Impact', 'Helvetica Neue', sans-serif;
+    }
+
+    html {
+      background: var(--paper);
+      background-image: 
+        radial-gradient(circle at 20% 30%, rgba(0,0,0,0.02) 0%, transparent 30%),
+        radial-gradient(circle at 90% 70%, rgba(0,0,0,0.03) 0%, transparent 40%),
+        repeating-linear-gradient(45deg, rgba(0,0,0,0.01) 0px, rgba(0,0,0,0.01) 2px, transparent 2px, transparent 6px);
+      font-family: var(--font-raw);
+      color: var(--ink);
+      line-height: 1.4;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 1.2rem 1rem 3rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      /* slight rotation for messy feel — but only on large screens */
+    }
+
+    @media (min-width: 720px) {
+      body {
+        padding: 2rem 2.5rem 4rem;
+      }
+    }
+
+    /* ------------------------------------------------------------
+       TYPOGRAPHY — torn, taped, xeroxed
+       ------------------------------------------------------------ */
+    h1, h2, h3 {
+      font-family: var(--font-ugly);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 0.95;
+      font-weight: 900;
+    }
+
+    h1 {
+      font-size: clamp(3.5rem, 18vw, 7rem);
+      color: var(--ink);
+      margin: 0.25rem 0 0.2rem;
+      transform: rotate(-1.2deg);
+      text-shadow: 3px 3px 0 rgba(0,0,0,0.08);
+      word-break: break-word;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 7vw, 2.8rem);
+      color: var(--bleed);
+      margin: 2rem 0 0.75rem;
+      border-bottom: 4px solid var(--ink);
+      padding-bottom: 0.15rem;
+      display: inline-block;
+      transform: rotate(0.6deg);
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      margin: 1.2rem 0 0.4rem;
+      color: var(--smudge);
+    }
+
+    p, li, label, input, button, .meta {
+      font-size: 1.05rem;
+    }
+
+    @media (max-width: 480px) {
+      p, li, label, input, button, .meta {
+        font-size: 0.98rem;
+      }
+    }
+
+    a {
+      color: var(--bleed);
+      text-decoration: underline wavy var(--bleed) 2px;
+      text-underline-offset: 4px;
+      font-weight: 700;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    a:hover, a:focus {
+      background: var(--bleed);
+      color: var(--paper);
+      text-decoration: none;
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--bleed);
+      outline-offset: 3px;
+    }
+
+    /* ------------------------------------------------------------
+       HEADER — stamped & stapled
+       ------------------------------------------------------------ */
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 6px double var(--ink);
+      padding-bottom: 1rem;
+      position: relative;
+    }
+
+    .masthead::after {
+      content: "⌁ est. basement ⌁";
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      color: var(--smudge);
+      opacity: 0.7;
+      display: block;
+      width: 100%;
+      margin-top: 0.25rem;
+    }
+
+    .tagline {
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--smudge);
+      border-left: 5px solid var(--bleed);
+      padding-left: 0.75rem;
+      transform: rotate(0.4deg);
+      max-width: 100%;
+    }
+
+    /* ------------------------------------------------------------
+       TAPE / STAPLE DECORATIVE BITS
+       ------------------------------------------------------------ */
+    .tape {
+      background: var(--tape);
+      padding: 0.15rem 1rem 0.25rem;
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--smudge);
+      border: 1px dashed var(--smudge);
+      margin: 0.2rem 0;
+      transform: rotate(-0.8deg);
+    }
+
+    .staple {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background: var(--smudge);
+      border-radius: 2px 4px 2px 4px;
+      margin: 0 0.3rem;
+      opacity: 0.7;
+      transform: rotate(15deg);
+    }
+
+    /* ------------------------------------------------------------
+       GRID / LAYOUT
+       ------------------------------------------------------------ */
+    .stack > * + * {
+      margin-top: 1.25rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem 2.5rem;
+      }
+    }
+
+    /* ------------------------------------------------------------
+       ZINE LIST / 7" LIST — messy columns
+       ------------------------------------------------------------ */
+    .catalog {
+      list-style: none;
+      padding: 0;
+    }
+
+    .catalog li {
+      padding: 0.6rem 0 0.6rem 0.8rem;
+      border-left: 5px solid var(--bleed);
+      margin-bottom: 0.5rem;
+      background: rgba(255,255,255,0.3);
+      transition: background 0.15s, border-color 0.15s;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.2rem 0.8rem;
+    }
+
+    .catalog li:hover {
+      background: rgba(200, 60, 30, 0.06);
+      border-left-color: var(--ink);
+    }
+
+    .catalog .title {
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .catalog .format {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      color: var(--smudge);
+      background: var(--tape);
+      padding: 0.1rem 0.6rem;
+      border-radius: 0;
+      border: 1px dotted var(--smudge);
+      white-space: nowrap;
+    }
+
+    /* ------------------------------------------------------------
+       MAILING LIST FORM — chunky, diy, accessible
+       ------------------------------------------------------------ */
+    .mailing {
+      background: #e9e1d4;
+      padding: 1.5rem 1.2rem 1.8rem;
+      border: 4px solid var(--ink);
+      box-shadow: 8px 8px 0 rgba(0,0,0,0.1);
+      margin: 2.5rem 0 1rem;
+      position: relative;
+      transform: rotate(0.2deg);
+    }
+
+    @media (min-width: 640px) {
+      .mailing {
+        padding: 2rem 2.5rem 2.2rem;
+      }
+    }
+
+    .mailing::before {
+      content: "📬 SHOW MAILING LIST";
+      display: block;
+      font-family: var(--font-ugly);
+      font-size: 1.6rem;
+      color: var(--bleed);
+      margin-bottom: 0.2rem;
+      letter-spacing: -0.01em;
+    }
+
+    .mailing p {
+      margin-bottom: 1.25rem;
+      font-size: 1rem;
+      max-width: 55ch;
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+      align-items: flex-end;
+    }
+
+    .form-group {
+      flex: 1 1 200px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .form-group label {
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      color: var(--smudge);
+    }
+
+    .form-group input {
+      font-family: var(--font-raw);
+      font-size: 1.1rem;
+      padding: 0.75rem 1rem;
+      border: 3px solid var(--ink);
+      background: #fefcf7;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.1s, box-shadow 0.1s;
+      width: 100%;
+      border-radius: 0;
+      appearance: none;
+    }
+
+    .form-group input:focus {
+      border-color: var(--bleed);
+      box-shadow: 0 0 0 4px rgba(179, 58, 31, 0.25);
+      background: #fff;
+    }
+
+    .form-group input:invalid:not(:placeholder-shown) {
+      border-color: #b33a1f;
+      background: #fff0ed;
+    }
+
+    .form-group input:valid:not(:placeholder-shown) {
+      border-color: #1a6b3b;
+      background: #f0fff4;
+    }
+
+    button[type="submit"] {
+      font-family: var(--font-ugly);
+      font-size: 1.3rem;
+      text-transform: uppercase;
+      background: var(--ink);
+      color: var(--paper);
+      border: 3px solid var(--ink);
+      padding: 0.75rem 2rem 0.7rem;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      transition: background 0.15s, color 0.15s, transform 0.1s;
+      box-shadow: 5px 5px 0 var(--bleed);
+      border-radius: 0;
+      line-height: 1;
+      flex: 0 0 auto;
+      align-self: flex-end;
+      width: 100%;
+    }
+
+    @media (min-width: 500px) {
+      button[type="submit"] {
+        width: auto;
+      }
+    }
+
+    button[type="submit"]:hover,
+    button[type="submit"]:focus-visible {
+      background: var(--bleed);
+      color: var(--ink);
+      border-color: var(--bleed);
+      box-shadow: 5px 5px 0 var(--ink);
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    button[type="submit"]:active {
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .form-feedback {
+      margin-top: 1.2rem;
+      font-weight: 700;
+      min-height: 2rem;
+      color: var(--bleed);
+      background: rgba(255,255,200,0.7);
+      padding: 0.1rem 0.5rem;
+      display: inline-block;
+      border-left: 6px solid var(--bleed);
+    }
+
+    .form-feedback:empty {
+      display: none;
+    }
+
+    .form-feedback.success {
+      color: #1a6b3b;
+      border-left-color: #1a6b3b;
+      background: #e6ffe6;
+    }
+
+    .form-feedback.error {
+      color: #b33a1f;
+      border-left-color: #b33a1f;
+      background: #ffe6e6;
+    }
+
+    /* ------------------------------------------------------------
+       SHOWS / EVENTS — all ages, basement vibes
+       ------------------------------------------------------------ */
+    .show-list {
+      list-style: none;
+      margin-top: 0.5rem;
+    }
+
+    .show-list li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.5rem 1rem;
+      padding: 0.8rem 0;
+      border-bottom: 2px dotted var(--smudge);
+    }
+
+    .show-list li:last-child {
+      border-bottom: none;
+    }
+
+    .show-date {
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.2rem 0.8rem;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .show-venue {
+      font-weight: 700;
+      color: var(--bleed);
+    }
+
+    .show-desc {
+      flex: 1 1 100%;
+      font-size: 0.95rem;
+      color: var(--smudge);
+      padding-left: 0.2rem;
+    }
+
+    @media (min-width: 600px) {
+      .show-desc {
+        flex: 1 1 auto;
+        padding-left: 1rem;
+      }
+    }
+
+    /* ------------------------------------------------------------
+       FOOTER — rubber stamp
+       ------------------------------------------------------------ */
+    footer {
+      margin-top: auto;
+      padding-top: 2.5rem;
+      border-top: 5px solid var(--ink);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+      color: var(--smudge);
+    }
+
+    footer span {
+      opacity: 0.8;
+      border: 2px solid var(--smudge);
+      padding: 0.1rem 0.7rem;
+      transform: rotate(-0.3deg);
+    }
+
+    /* ------------------------------------------------------------
+       ACCESSIBILITY & UTILS
+       ------------------------------------------------------------ */
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* high contrast mode support */
+    @media (forced-colors: active) {
+      .mailing {
+        border: 4px solid CanvasText;
+      }
+      button[type="submit"] {
+        border: 3px solid CanvasText;
+        background: ButtonFace;
+        color: ButtonText;
+      }
+    }
+
+    /* badass focus for keyboard */
+    :focus-visible {
+      outline: 4px solid var(--bleed);
+      outline-offset: 3px;
+      border-radius: 0;
+    }
+
+    /* print — keep it zine-friendly */
+    @media print {
+      body {
+        padding: 0.5in;
+        background: white;
+      }
+      .mailing {
+        box-shadow: none;
+        border: 2px solid black;
+      }
+      footer span {
+        border: 1px solid black;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MASTHEAD -------------------------------------------------->
+  <header class="masthead">
+    <div>
+      <h1>RATFINK</h1>
+      <div class="tagline">diy punk · basement label · zine</div>
+    </div>
+    <div class="tape" aria-hidden="true">📼 7" · zines · all ages</div>
+  </header>
+
+  <!-- MAIN CONTENT ---------------------------------------------->
+  <main class="stack">
+
+    <!-- INTRO -------------------------------------------------->
+    <section aria-labelledby="intro-heading">
+      <h2 id="intro-heading">WHO WE ARE</h2>
+      <p>
+        Ratfink is a DIY punk label and zine run out of a damp basement. 
+        We press 7&Prime; singles, photocopy zines, and put on all‑ages shows 
+        that your parents wouldn't approve of. No corporate sponsors, no 
+        bouncers, no bullshit. Just loud music and xeroxed pages.
+      </p>
+      <p style="margin-top:0.8rem;">
+        <span class="staple" aria-hidden="true"></span> 
+        <span class="staple" aria-hidden="true"></span> 
+        <span class="staple" aria-hidden="true"></span>
+      </p>
+    </section>
+
+    <!-- GRID: 7" + ZINES --------------------------------------->
+    <div class="grid-2">
+      <section aria-labelledby="singles-heading">
+        <h2 id="singles-heading">7&Prime; SINGLES</h2>
+        <ul class="catalog" role="list">
+          <li>
+            <span class="title">SNAKEPIT — <em>“No Permit”</em></span>
+            <span class="format">7&Prime; lathe</span>
+          </li>
+          <li>
+            <span class="title">CONCRETE SOCK — <em>“Basement Tapes Vol. 2”</em></span>
+            <span class="format">7&Prime; vinyl</span>
+          </li>
+          <li>
+            <span class="title">RATFINK COMP — <em>“All Ages, All Rages”</em></span>
+            <span class="format">7&Prime; comp</span>
+          </li>
+          <li>
+            <span class="title">MOLDY PEACHES — <em>“Fuzz &amp; Fury”</em></span>
+            <span class="format">7&Prime; lathe</span>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="zines-heading">
+        <h2 id="zines-heading">ZINES</h2>
+        <ul class="catalog" role="list">
+          <li>
+            <span class="title">RATFINK #7 — <em>“Squat or Rot”</em></span>
+            <span class="format">half‑size</span>
+          </li>
+          <li>
+            <span class="title">RATFINK #6 — <em>“Feedback Loop”</em></span>
+            <span class="format">quarter‑size</span>
+          </li>
+          <li>
+            <span class="title">BASEMENT NOISE — <em>Photo Zine</em></span>
+            <span class="format">full‑size</span>
+          </li>
+          <li>
+            <span class="title">RATFINK #5 — <em>“Cop Watch”</em></span>
+            <span class="format">half‑size</span>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- SHOWS -------------------------------------------------->
+    <section aria-labelledby="shows-heading">
+      <h2 id="shows-heading">UPCOMING SHOWS</h2>
+      <p style="margin-bottom:0.8rem;">
+        <span class="tape" aria-hidden="true">ALL AGES · BYOB · $5 NOTAFLOF</span>
+      </p>
+      <ul class="show-list" role="list">
+        <li>
+          <span class="show-date">FRI 04/12</span>
+          <span class="show-venue">THE BASEMENT</span>
+          <span class="show-desc">SNAKEPIT · CONCRETE SOCK · MOLDY PEACHES — 7pm doors, 7:30 noise</span>
+        </li>
+        <li>
+          <span class="show-date">SAT 04/13</span>
+          <span class="show-venue">VFW HALL</span>
+          <span class="show-desc">RATFINK ZINE RELEASE · 3 bands · potluck · all ages</span>
+        </li>
+        <li>
+          <span class="show-date">FRI 05/03</span>
+          <span class="show-venue">THE BASEMENT</span>
+          <span class="show-desc">SURPRISE GUEST · DOORS 8PM · $5 donation</span>
+        </li>
+        <li>
+          <span class="show-date">SAT 05/11</span>
+          <span class="show-venue">PARK PAVILION</span>
+          <span class="show-desc">OUTDOOR ALL‑AGES · FREE · bring your own everything</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- MAILING LIST FORM -------------------------------------->
+    <section class="mailing" aria-labelledby="mailing-heading">
+      <h2 id="mailing-heading" class="visually-hidden">Mailing list signup</h2>
+      <!-- the ::before on .mailing acts as visual heading, but we keep h2 for screen readers -->
+
+      <p>
+        Get on the list. We send one email per month with show dates, 
+        new releases, and zine updates. No spam, no sellouts.
+      </p>
+
+      <form id="mailing-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Your name (or alias)</label>
+            <input 
+              type="text" 
+              id="name" 
+              name="name" 
+              placeholder="e.g. Johnny Rotten" 
+              autocomplete="name"
+              aria-describedby="name-help"
+            >
+            <span id="name-help" class="visually-hidden">Optional — just so we know who you are.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email (required)</label>
+            <input 
+              type="email" 
+              id="email" 
+              name="email" 
+              placeholder="you@example.com" 
+              required 
+              autocomplete="email"
+              aria-describedby="email-help"
+            >
+            <span id="email-help" class="visually-hidden">We'll never share your email.</span>
+          </div>
+
+          <button type="submit" aria-label="Sign up for show mailing list">
+            SIGN ME UP
+          </button>
+        </div>
+
+        <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- FOOTER --------------------------------------------------->
+  <footer>
+    <span>RATFINK BASEMENT</span>
+    <span>NO BOSSES · NO MASTERS</span>
+    <span>EST. 2019</span>
+  </footer>
+
+  <!-- JAVASCRIPT ------------------------------------------------>
+  <script>
+    (function() {
+      'use strict';
+
+      // ----- DOM refs -----
+      const form = document.getElementById('mailing-form');
+      const nameInput = document.getElementById('name');
+      const emailInput = document.getElementById('email');
+      const feedback = document.getElementById('form-feedback');
+
+      // ----- state -----
+      let isSubmitting = false;   // simple flag to prevent double submit
+
+      // ----- helpers -----
+      function setFeedback(message, type = 'neutral') {
+        // type: 'success', 'error', or anything else for neutral
+        feedback.textContent = message;
+        feedback.className = 'form-feedback'; // reset
+        if (type === 'success') {
+          feedback.classList.add('success');
+        } else if (type === 'error') {
+          feedback.classList.add('error');
+        }
+      }
+
+      function clearFeedback() {
+        feedback.textContent = '';
+        feedback.className = 'form-feedback';
+      }
+
+      // simple but effective email validation (HTML5 style + extra length check)
+      function isValidEmail(email) {
+        if (!email || typeof email !== 'string') return false;
+        email = email.trim();
+        if (email.length < 5 || email.length > 254) return false;
+        // basic pattern: something@something.something
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        return re.test(email);
+      }
+
+      // ----- form submission -----
+      form.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        if (isSubmitting) {
+          setFeedback('Hold tight — already processing.', 'neutral');
+          return;
+        }
+
+        // clear previous messages
+        clearFeedback();
+
+        // get values
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim();
+
+        // ----- edge case: empty email -----
+        if (email === '') {
+          setFeedback('Please enter your email address.', 'error');
+          emailInput.focus();
+          return;
+        }
+
+        // ----- edge case: invalid email format -----
+        if (!isValidEmail(email)) {
+          setFeedback('That doesn\'t look like a valid email. Try again.', 'error');
+          emailInput.focus();
+          return;
+        }
+
+        // ----- edge case: email too long (already covered in isValidEmail, but double-check) -----
+        if (email.length > 254) {
+          setFeedback('Email is too long. Keep it under 254 characters.', 'error');
+          emailInput.focus();
+          return;
+        }
+
+        // ----- edge case: name too long (just in case) -----
+        if (name.length > 100) {
+          setFeedback('Name is too long — keep it under 100 characters.', 'error');
+          nameInput.focus();
+          return;
+        }
+
+        // ----- edge case: email with spaces (trimmed already, but double-check) -----
+        if (/\s/.test(email)) {
+          setFeedback('Email cannot contain spaces.', 'error');
+          emailInput.focus();
+          return;
+        }
+
+        // ----- ok, simulate success (client-side only, no network) -----
+        isSubmitting = true;
+
+        // disable button temporarily via flag; we don't have a ref but we can query it
+        const submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'SENDING...';
+        }
+
+        // Simulate async operation (no external request, just a tick)
+        setTimeout(function() {
+          // success message
+          setFeedback(`You're on the list${name ? ', ' + name : ''}! We'll hit you when shows are announced.`, 'success');
+
+          // reset form
+          form.reset();
+
+          // re-enable
+          isSubmitting = false;
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'SIGN ME UP';
+          }
+
+          // move focus to feedback for screen reader announcement
+          feedback.focus({ preventScroll: false });
+        }, 400); // small delay for feedback feel
+      });
+
+      // ----- inline blur validation (nice-to-have, doesn't block submit) -----
+      emailInput.addEventListener('blur', function() {
+        const email = emailInput.value.trim();
+        if (email === '') {
+          // don't complain if empty and not submitted yet
+          return;
+        }
+        if (!isValidEmail(email)) {
+          setFeedback('That email looks off — double-check?', 'error');
+        } else {
+          // clear error if it was about email
+          if (feedback.classList.contains('error') && feedback.textContent.includes('email')) {
+            clearFeedback();
+          }
+        }
+      });
+
+      // clear error when user starts typing again
+      emailInput.addEventListener('input', function() {
+        if (feedback.classList.contains('error')) {
+          clearFeedback();
+        }
+      });
+
+      nameInput.addEventListener('input', function() {
+        if (feedback.classList.contains('error') && feedback.textContent.includes('Name')) {
+          clearFeedback();
+        }
+      });
+
+      // ----- accessibility: make feedback focussable for SR -----
+      feedback.setAttribute('tabindex', '-1');
+      // ensure it doesn't show outline on click, only for keyboard
+      feedback.style.outline = 'none';
+      feedback.addEventListener('focus', function() {
+        feedback.style.outline = '4px solid #b33a1f';
+      });
+      feedback.addEventListener('blur', function() {
+        feedback.style.outline = 'none';
+      });
+
+      // ----- extra edge case: if form is reset externally -----
+      form.addEventListener('reset', function() {
+        clearFeedback();
+        isSubmitting = false;
+        const submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'SIGN ME UP';
+        }
+      });
+
+      // ----- handle weird autofill: sometimes email gets filled with whitespace -----
+      // already trimmed on submit, but we can also trim on blur
+      emailInput.addEventListener('change', function() {
+        emailInput.value = emailInput.value.trim();
+      });
+
+      // ----- prevent double-click on button (in addition to flag) -----
+      const submitButton = form.querySelector('button[type="submit"]');
+      if (submitButton) {
+        submitButton.addEventListener('click', function(e) {
+          // if already disabled, prevent
+          if (submitButton.disabled) {
+            e.preventDefault();
+          }
+        });
+      }
+
+      // ----- fallback for browsers without :focus-visible? not needed, but we have good outlines -----
+
+      // ----- console log for testing (not visible to users) -----
+      // console.log('Ratfink mailing list ready. Edge cases covered.');
+    })();
+  </script>
+</body>
+</html>

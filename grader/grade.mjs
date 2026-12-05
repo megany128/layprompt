@@ -178,32 +178,45 @@ async function legibility(page) {
   await ev(page, async () => { const h = document.documentElement.scrollHeight; for (let y = 0; y < h; y += innerHeight * 0.7) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 90)); } scrollTo(0, 0); await new Promise((r) => setTimeout(r, 500)); });
   const runs = await ev(page, () => { const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
     const rgba = (c) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = 'rgba(0,0,0,0)'; cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); const d = cv.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
-    const out = []; const W = document.documentElement.clientWidth;
+    const out = []; const W = document.documentElement.clientWidth, H = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
     for (const [el, own] of __textEls()) { if (!__vis(el)) continue; const op = __opacity(el); if (op < 0.05) continue; const c = getComputedStyle(el); const text = own.map((n) => n.nodeValue.trim()).join(' ');
       const fill = rgba(c.webkitTextFillColor || c.color); const rg = document.createRange(); rg.selectNodeContents(own[0]); const q = [...rg.getClientRects()].find((r) => r.width >= 4 && r.height >= 4); if (!q || q.right < 2 || q.left > W - 2) continue;
+      // Text nobody can see is not judged: parked above or below the page (a skip link before it is focused), or cut away entirely by a box that hides its overflow (a closed accordion).
+      if (q.bottom + scrollY < 2 || q.top + scrollY > H - 2) continue;
+      let cut = false; for (let a = el.parentElement; a && a !== document.documentElement && !cut; a = a.parentElement) { const ca = getComputedStyle(a); if (ca.overflowX === 'visible' && ca.overflowY === 'visible') continue; const b = a.getBoundingClientRect(); if (Math.min(q.right, b.right) - Math.max(q.left, b.left) < 3 || Math.min(q.bottom, b.bottom) - Math.max(q.top, b.top) < 3) cut = true; }
+      if (cut) continue;
       out.push({ t: text.slice(0, 28), n: text.length, size: parseFloat(c.fontSize), bold: +c.fontWeight >= 700, fg: fill, op, clipText: fill[3] < 0.5, x: q.left + scrollX, y: q.top + scrollY, w: Math.min(q.width, 180), h: q.height }); }
     return out; });
   const hide = await page.addStyleTag({ content: '*, *::before, *::after { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; -webkit-text-stroke-color: transparent !important; text-decoration-color: transparent !important; caret-color: transparent !important; transition: none !important; } ::placeholder { color: transparent !important; }' });
   await page.waitForTimeout(120);
   const png = await page.screenshot({ fullPage: true, scale: 'css' });
-  await hide.evaluate((n) => n.remove());
-  return page.evaluate(async ({ b64, runs }) => {
+  const LUM = `const lum = (r, g, b) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+    const med = (a) => { a.sort((x, y) => x - y); return a[Math.floor(a.length / 2)]; };
+    const ratioOf = (d, r) => { const R = [], G = [], B = []; for (let i = 0; i < d.length; i += 4 * 3) { R.push(d[i]); G.push(d[i + 1]); B.push(d[i + 2]); } const bg = [med(R), med(G), med(B)]; const a = r.fg[3] * r.op; const fg = [0, 1, 2].map((i) => r.fg[i] * a + bg[i] * (1 - a)); const L1 = lum(...fg), L2 = lum(...bg); return (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05); };`;
+  const need = (r) => ((r.size >= 24 || (r.size >= 18.66 && r.bold)) ? 3 : 4.5) - 0.05;
+  const first = await page.evaluate(`(async ({ b64, runs }) => { ${LUM}
     const img = new Image(); img.src = 'data:image/png;base64,' + b64; await img.decode();
     const cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height; const cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(img, 0, 0);
-    const lum = (r, g, b) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
-    const med = (a) => { a.sort((x, y) => x - y); return a[Math.floor(a.length / 2)]; };
-    let chars = 0, low = 0, tiny = 0, judged = 0; const lowEx = [], tinyEx = [];
-    for (const r of runs) { chars += r.n; if (r.size < 11) { tiny += r.n; if (tinyEx.length < 4) tinyEx.push(`${r.t} (${r.size}px)`); }
+    let chars = 0, tiny = 0, judged = 0; const tinyEx = [], ratios = [];
+    for (const [i, r] of runs.entries()) { chars += r.n; if (r.size < 11) { tiny += r.n; if (tinyEx.length < 4) tinyEx.push(r.t + ' (' + r.size + 'px)'); }
       if (r.clipText) continue; // text painted with a gradient: its own fill is not a single colour
       const x0 = Math.max(0, Math.floor(r.x)), y0 = Math.max(0, Math.floor(r.y)), w = Math.min(cv.width - x0, Math.ceil(r.w)), h = Math.min(cv.height - y0, Math.ceil(r.h)); if (w < 2 || h < 2) continue;
-      const d = cx.getImageData(x0, y0, w, h).data; const R = [], G = [], B = []; for (let i = 0; i < d.length; i += 4 * 3) { R.push(d[i]); G.push(d[i + 1]); B.push(d[i + 2]); }
-      const bg = [med(R), med(G), med(B)]; const a = r.fg[3] * r.op; const fg = [0, 1, 2].map((i) => r.fg[i] * a + bg[i] * (1 - a));
-      const L1 = lum(...fg), L2 = lum(...bg); const ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05); const large = r.size >= 24 || (r.size >= 18.66 && r.bold);
-      judged += r.n; if (ratio < (large ? 3 : 4.5) - 0.05) { low += r.n; if (lowEx.length < 5) lowEx.push(`${r.t} (${ratio.toFixed(2)}:1, ${r.size}px)`); } }
-    // Partial credit: 1 when no text fails, 0.5 when at most 5% of the characters fail, otherwise 0.
-    const grade = (bad, all) => (all ? (bad === 0 ? 1 : bad / all <= 0.05 ? 0.5 : 0) : null);
-    return { contrast_aa: grade(low, judged), no_tiny_text: grade(tiny, chars), low_contrast_share: judged ? low / judged : 0, tiny_text_share: chars ? tiny / chars : 0, judged_share: chars ? judged / chars : 0, low_contrast_examples: lowEx, tiny_examples: tinyEx };
-  }, { b64: png.toString('base64'), runs });
+      judged += r.n; ratios.push([i, ratioOf(cx.getImageData(x0, y0, w, h).data, r)]); }
+    return { chars, tiny, judged, tinyEx, ratios }; })(${JSON.stringify({ b64: png.toString('base64'), runs })})`);
+  // A second look at each failure, with the text brought to the middle of the screen: in the full-page picture a fixed bar
+  // (a sticky call to action, a cookie notice) can sit on top of text that is perfectly readable once scrolled to.
+  let low = 0, looked = 0; const lowEx = [];
+  for (const [i, ratio0] of first.ratios) { const r = runs[i]; let ratio = ratio0; if (ratio >= need(r)) continue;
+    if (looked++ < 24) { try { await page.evaluate((y) => scrollTo(0, y), Math.max(0, r.y - 400)); await page.waitForTimeout(50); const sy = await page.evaluate(() => scrollY);
+      const shot = await page.screenshot({ scale: 'css', clip: { x: Math.max(0, Math.floor(r.x)), y: Math.max(0, Math.floor(r.y - sy)), width: Math.max(2, Math.ceil(r.w)), height: Math.max(2, Math.ceil(r.h)) } });
+      const again = await page.evaluate(`(async ({ b64, r }) => { ${LUM} const img = new Image(); img.src = 'data:image/png;base64,' + b64; await img.decode(); const cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height; const cx = cv.getContext('2d'); cx.drawImage(img, 0, 0); return ratioOf(cx.getImageData(0, 0, cv.width, cv.height).data, r); })(${JSON.stringify({ b64: shot.toString('base64'), r })})`);
+      ratio = Math.max(ratio, again); } catch { /* keep the first reading */ } }
+    if (ratio < need(r)) { low += r.n; if (lowEx.length < 5) lowEx.push(`${r.t} (${ratio.toFixed(2)}:1, ${r.size}px)`); } }
+  await hide.evaluate((n) => n.remove()); await page.evaluate(() => scrollTo(0, 0));
+  // Partial credit: 1 when no text fails, 0.5 when at most 5% of the characters fail, otherwise 0.
+  const grade = (bad, all) => (all ? (bad === 0 ? 1 : bad / all <= 0.05 ? 0.5 : 0) : null);
+  const { chars, tiny, judged, tinyEx } = first;
+  return { contrast_aa: grade(low, judged), no_tiny_text: grade(tiny, chars), low_contrast_share: judged ? low / judged : 0, tiny_text_share: chars ? tiny / chars : 0, judged_share: chars ? judged / chars : 0, low_contrast_examples: lowEx, tiny_examples: tinyEx };
 }
 
 // What would move: CSS animations with movement keyframes, and slow transitions on movement properties.
@@ -422,7 +435,7 @@ const CATEGORIES = {
 };
 // Reported next to the score but not part of it: rules our sources disagree on or that are a matter of house style.
 const REPORTED = ['heading_order', 'no_transition_all', 'no_layout_keyframes', 'hover_gated', 'input_autocomplete', 'tap_44'];
-const MIN_WORDS = 120; // below this the page is not a website for the request, and scores 0
+const MIN_WORDS = 40;  // below this the page is not a website for the request, and scores 0
 const SPACING = '* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } p { margin-bottom: 2em !important; }'; // WCAG 1.4.12
 
 // Third argument: an optional needs file. {"form": true} means the request asked for a form, so a page without one fails that check instead of skipping it.

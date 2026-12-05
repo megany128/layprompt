@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RATFINK — DIY punk label &amp; zine, run out of a basement since 2011</title>
+<meta name="description" content="RATFINK: 7-inch singles, photocopied zines, all-ages basement shows. No sponsors, no algorithms, no cookies.">
+<style>
+:root{
+  --paper:#e9e3d3;
+  --paper2:#f5f0e1;
+  --ink:#171310;
+  --red:#c7331a;
+  --manila:#dcc9a0;
+  --tape:rgba(216,201,148,.55);
+  --disp:Impact,'Haettenschweiler','Arial Narrow','Franklin Gothic Medium',sans-serif;
+  --mono:'Courier New',Courier,monospace;
+  --scrawl:'Segoe Print','Bradley Hand','Brush Script MT',cursive;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--mono);overflow-x:hidden}
+::selection{background:var(--red);color:var(--paper2)}
+a{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px}
+a:hover{background:var(--ink);color:var(--paper2);text-decoration:none}
+:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+img,svg{display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+section{scroll-margin-top:24px}
+
+/* ---------- photocopier grain + registration marks ---------- */
+.grain{position:fixed;inset:0;z-index:250;pointer-events:none;mix-blend-mode:multiply;opacity:.07;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.reg{position:fixed;width:22px;height:22px;color:var(--ink);opacity:.4;z-index:60;pointer-events:none}
+.reg.tl{top:10px;left:10px}.reg.tr{top:10px;right:10px}
+.reg.bl{bottom:10px;left:10px}.reg.br{bottom:10px;right:10px}
+
+/* ---------- copier light sweep ---------- */
+.copier{position:fixed;inset:0;z-index:300;pointer-events:none;overflow:hidden}
+.copier::after{content:'';position:absolute;inset:0;background:#fff;opacity:0;animation:flash 1.2s ease-out .1s}
+.copier-bar{position:absolute;left:-10%;width:120%;height:22vh;top:-25vh;background:#fff;opacity:.45;filter:blur(14px);animation:sweep 1.2s ease-in-out .1s forwards}
+@keyframes sweep{to{top:120vh}}
+@keyframes flash{0%{opacity:0}40%{opacity:.14}100%{opacity:0}}
+
+/* ---------- masthead ---------- */
+.mast{border-bottom:3px double var(--ink);padding:12px 0;position:relative;z-index:5}
+.mast .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.mast-id{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.mast-id b{color:var(--red)}
+.mast nav{display:flex;gap:4px;flex-wrap:wrap}
+.mast nav a{font-size:12px;font-weight:700;letter-spacing:.12em;padding:4px 9px;text-decoration:none;border:2px solid transparent}
+.mast nav a:hover{background:var(--ink);color:var(--paper2);border-color:var(--ink)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:78px 14px 64px;text-align:center;cursor:crosshair;user-select:none;overflow:hidden}
+.logo{font-family:var(--disp);font-size:clamp(64px,15vw,170px);line-height:.9;font-weight:400;display:inline-block;margin-bottom:18px}
+.logo .L{display:inline-block;position:relative}
+.L1{transform:rotate(-2.5deg)}
+.L2{color:transparent;-webkit-text-stroke:.024em var(--ink);transform:rotate(2deg) translateY(5px)}
+@supports not (-webkit-text-stroke:1px black){.L2,.L5{color:var(--ink)}}
+.L3{background:var(--red);color:var(--paper2);padding:0 .05em;transform:rotate(-2deg);box-shadow:5px 5px 0 var(--ink)}
+.L4{transform:rotate(2.5deg) translateY(2px)}
+.L5{color:transparent;-webkit-text-stroke:.024em var(--ink);transform:rotate(3deg) translateY(-7px)}
+.L6{transform:rotate(182deg)}
+.L7{transform:rotate(1deg)}
+.logo .L:hover{animation:wig .3s ease-out}
+@keyframes wig{50%{transform:translateY(-8px) rotate(4deg) scale(1.07)}}
+.tm{font-size:.14em;vertical-align:super;text-decoration:line-through;font-family:var(--mono);font-weight:700}
+.nnote{font-family:var(--scrawl);font-size:14px;color:rgba(23,19,16,.6);transform:rotate(-2deg);margin-bottom:20px}
+.tagline{display:inline-block;background:var(--paper2);border:2px solid var(--ink);padding:9px 26px;transform:rotate(-1.2deg);box-shadow:4px 4px 0 var(--ink);font-weight:700;letter-spacing:.28em;font-size:13px;position:relative;margin-bottom:22px}
+.tagline .tape{top:-12px;left:22px}
+.subline{font-size:13px;letter-spacing:.08em;font-weight:700}
+.rstamp{position:absolute;right:5%;top:16%;border:3px solid var(--red);color:var(--red);font-family:var(--disp);font-size:19px;letter-spacing:.1em;padding:5px 13px;transform:rotate(9deg);mix-blend-mode:multiply;opacity:.9;line-height:1.1;filter:url(#inkrough);pointer-events:none}
+.rstamp2{position:absolute;left:5%;top:24%;transform:rotate(-11deg)}
+.stamp{width:120px;height:120px;color:var(--red);mix-blend-mode:multiply;opacity:.85;transform:rotate(-8deg);filter:url(#inkrough);pointer-events:none}
+.stamp svg{width:100%;height:100%}
+.stamphint{position:absolute;bottom:14px;left:0;right:0;font-size:11px;letter-spacing:.2em;opacity:.55;pointer-events:none}
+.clickstamp{position:absolute;width:124px;height:124px;color:var(--red);mix-blend-mode:multiply;pointer-events:none;transform:rotate(var(--r)) scale(var(--s));animation:slam .25s cubic-bezier(.2,1.4,.4,1);filter:url(#inkrough)}
+.clickstamp svg{width:100%;height:100%}
+.clickstamp.fadeout{transition:opacity .8s;opacity:0}
+@keyframes slam{0%{transform:scale(2) rotate(var(--r));opacity:0}55%{opacity:1}100%{transform:scale(var(--s)) rotate(var(--r));opacity:1}}
+
+/* ---------- ticker ---------- */
+.ticker{background:var(--ink);color:var(--paper2);overflow:hidden;padding:9px 0;font-weight:700;font-size:13px;letter-spacing:.12em}
+.tk{display:flex;width:max-content;animation:tick 30s linear infinite}
+.tk span{white-space:nowrap}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- section headers & dividers ---------- */
+.sect{padding:74px 0 30px;position:relative}
+.sect-head{position:relative;display:inline-block;transform:rotate(-1deg);margin-bottom:8px}
+.sect-head h2{font-family:var(--disp);font-weight:400;font-size:clamp(30px,5vw,44px);letter-spacing:.04em;background:var(--paper2);border:2px solid var(--ink);padding:2px 20px;box-shadow:5px 5px 0 var(--ink)}
+.secnum{position:absolute;top:-14px;left:-18px;background:var(--red);color:var(--paper2);font-size:11px;font-weight:700;letter-spacing:.2em;padding:3px 8px;transform:rotate(-6deg);z-index:2}
+.sect-head .tape{top:-10px;right:-20px;transform:rotate(6deg)}
+.secnote{display:block;margin-top:14px;font-size:12px;font-weight:700;letter-spacing:.18em;opacity:.75}
+.tape{position:absolute;width:86px;height:22px;background:var(--tape);transform:rotate(-5deg);box-shadow:0 1px 2px rgba(0,0,0,.15);opacity:.9}
+.div{width:min(620px,86%);height:14px;margin:44px auto 0;color:var(--ink);opacity:.8;display:block}
+.note{font-family:var(--scrawl);font-size:15px;color:rgba(23,19,16,.62);position:absolute;z-index:3}
+@media(max-width:940px){.note{display:none}}
+
+/* ---------- records ---------- */
+.crate{display:flex;flex-wrap:wrap;gap:44px 46px;justify-content:center;align-items:flex-start;margin-top:56px}
+.rec{width:232px;transform:rotate(var(--rot));position:relative}
+.rec:nth-child(2){margin-top:38px}
+.rec:nth-child(3){margin-top:12px}
+.rec:nth-child(4){margin-top:46px}
+.sleeve{position:relative;width:232px;height:232px;background:#efe9da;border:1px solid rgba(0,0,0,.28);box-shadow:6px 7px 0 rgba(23,19,16,.25)}
+.vinyl{position:absolute;inset:9px;z-index:1;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.rec:hover .vinyl,.rec.playing .vinyl{transform:translateX(58%)}
+.disc{width:100%;height:100%;border-radius:50%;position:relative;box-shadow:0 3px 8px rgba(0,0,0,.45);
+  background:repeating-radial-gradient(circle at 50% 50%,#14110e 0 1.5px,#232019 1.5px 3px)}
+.rec.playing .disc{animation:spin 1.9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dlabel{position:absolute;inset:27%;border-radius:50%;background:var(--lab);display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:8px 4px;font-family:var(--disp);font-size:12px;letter-spacing:.08em;text-align:center;color:var(--ink)}
+.dlabel::after{content:'';position:absolute;top:50%;left:50%;width:8px;height:8px;border-radius:50%;background:var(--paper);transform:translate(-50%,-50%);box-shadow:inset 0 0 2px rgba(0,0,0,.5)}
+.dlabel .rpm{font-size:9px;letter-spacing:.15em}
+.face{position:absolute;inset:0;z-index:2;border:1px solid rgba(0,0,0,.22);box-shadow:7px 7px 12px rgba(0,0,0,.16)}
+.art{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px;overflow:hidden}
+.catag{align-self:flex-start;font-size:10px;font-weight:700;border:1.5px solid currentColor;padding:2px 7px;letter-spacing:.16em}
+.bname{font-family:var(--disp);font-size:44px;line-height:.88;letter-spacing:.02em;transform:skewX(-4deg) rotate(-1deg)}
+.bstrip{background:var(--red);color:var(--paper2);font-size:10.5px;font-weight:700;letter-spacing:.05em;padding:5px 8px;transform:rotate(-1deg);align-self:flex-start}
+.art14{background:#d9d5c6}
+.art14::before{content:'';position:absolute;right:-34px;top:-34px;width:130px;height:130px;transform:rotate(8deg);
+  background:radial-gradient(circle,#171310 1.2px,transparent 1.3px);background-size:6px 6px}
+.art13{background:var(--manila)}
+.art13 .duct{position:absolute;left:-12%;right:-12%;top:47%;height:32px;background:rgba(158,158,150,.7);transform:rotate(-6deg);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.art12{background:#f1ecdf;align-items:center;text-align:center}
+.coffin{width:78px;height:102px;background:var(--ink);position:relative;margin:2px auto;
+  clip-path:polygon(50% 0,85% 14%,100% 45%,100% 100%,0 100%,0 45%,15% 14%)}
+.coffin::before{content:'';position:absolute;left:50%;top:26%;width:10px;height:46%;background:var(--paper2);transform:translateX(-50%)}
+.coffin::after{content:'';position:absolute;left:50%;top:38%;width:34px;height:10px;background:var(--paper2);transform:translateX(-50%)}
+.art11{background:var(--ink);color:var(--paper2);align-items:center;text-align:center}
+.ninev{font-family:var(--disp);font-size:92px;line-height:.8}
+.sticker45{position:absolute;top:10px;right:10px;width:46px;height:46px;border-radius:50%;background:var(--red);color:var(--paper2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;transform:rotate(10deg);text-align:center;line-height:1.1}
+.soldout{position:absolute;z-index:3;top:44%;left:50%;transform:translate(-50%,-50%) rotate(-14deg);border:4px solid var(--red);color:var(--red);font-family:var(--disp);font-size:29px;letter-spacing:.18em;padding:3px 14px;mix-blend-mode:multiply;opacity:.92;filter:url(#inkrough);pointer-events:none}
+.rec-meta{margin-top:16px}
+.cat{font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--red)}
+.rec-meta h3{font-family:var(--disp);font-weight:400;font-size:21px;letter-spacing:.03em;margin:3px 0 5px}
+.rec-meta p{font-size:12.5px;line-height:1.5;margin-bottom:12px}
+.rec-actions{display:flex;gap:10px;flex-wrap:wrap}
+.playbtn,.buybtn{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.1em;border:2px solid var(--ink);padding:8px 12px;cursor:pointer;background:var(--paper2);box-shadow:3px 3px 0 var(--ink);text-decoration:none;color:var(--ink)}
+.playbtn:hover,.buybtn:hover{background:var(--ink);color:var(--paper2)}
+.playbtn:active,.buybtn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.rec.playing .playbtn{background:var(--red);color:var(--paper2);border-color:var(--ink)}
+.order-note{max-width:620px;margin:46px auto 0;text-align:center;font-size:12.5px;line-height:1.7}
+.order-note b{letter-spacing:.08em}
+
+/* ---------- zine ---------- */
+.zstack{display:flex;justify-content:center;align-items:flex-end;margin-top:60px;padding-bottom:10px}
+.zcover{width:206px;height:282px;background:var(--paper2);border:1px solid rgba(0,0,0,.3);box-shadow:7px 9px 0 rgba(23,19,16,.25);position:relative;padding:16px;cursor:pointer;transition:transform .25s ease;transform-origin:bottom center}
+.zcover .staple{position:absolute;left:5px;width:15px;height:3px;background:#57534b}
+.zcover .s1{top:23%}.zcover .s2{top:74%}
+.zc1{transform:rotate(-7deg) translateX(34px);z-index:1}
+.zc2{transform:rotate(1.5deg) translateY(-14px) scale(1.07);z-index:2}
+.zc3{transform:rotate(6deg) translateX(-34px);z-index:1}
+.zcover:hover{transform:rotate(0) translateY(-22px) scale(1.1);z-index:6}
+.zmast{font-family:var(--disp);font-size:23px;letter-spacing:.06em;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.zword{font-size:11px;font-weight:700;letter-spacing:.5em;margin-top:2px}
+.znum{display:block;font-family:var(--disp);font-size:104px;line-height:.92;margin-top:6px}
+.znum.ht{background:radial-gradient(circle,#171310 1.3px,transparent 1.4px);background-size:5px 5px;-webkit-background-clip:text;background-clip:text;color:transparent}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){.znum.ht{color:var(--ink)}}
+.znum.stripe{background:repeating-linear-gradient(45deg,#171310 0 3px,transparent 3px 7px);-webkit-background-clip:text;background-clip:text;color:transparent}
+.znum.out{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.zc-foot{font-size:9.5px;font-weight:700;letter-spacing:.12em;line-height:1.6;margin-top:8px}
+.zcover .read{position:absolute;left:-1px;right:-1px;bottom:-1px;background:var(--ink);color:var(--paper2);text-align:center;font-size:11px;letter-spacing:.3em;padding:6px;transform:translateY(100%);transition:transform .25s}
+.zcover:hover .read{transform:none}
+.zcover .oop{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%) rotate(-12deg);border:3px solid var(--red);color:var(--red);font-family:var(--disp);font-size:15px;letter-spacing:.14em;padding:2px 8px;mix-blend-mode:multiply}
+.zine-note{max-width:600px;margin:36px auto 0;text-align:center;font-size:12.5px;line-height:1.7}
+
+/* ---------- shows ---------- */
+.shows-wrap{position:relative}
+.flyer{max-width:440px;margin:56px auto 8px;background:var(--paper2);border:2px solid var(--ink);padding:30px 26px 44px;transform:rotate(-1.3deg);box-shadow:8px 9px 0 rgba(23,19,16,.28);position:relative;text-align:center;
+  clip-path:polygon(0 0,100% 0,100% 93%,97% 95.5%,93.5% 93.5%,89% 96%,84% 94%,79% 97%,74% 94.5%,69% 96.5%,63% 94%,58% 97%,52% 94.5%,46% 96.5%,41% 94%,35.5% 97%,30% 94.5%,25% 96.5%,19% 94%,14% 96.5%,9% 93.5%,5% 96%,0 94%)}
+.flyer .tape{top:-11px;left:50%;transform:translateX(-50%) rotate(-3deg)}
+.fpres{font-size:11px;font-weight:700;letter-spacing:.34em;margin-bottom:6px}
+.fdate{font-size:13px;font-weight:700;letter-spacing:.18em;border-bottom:2px solid var(--ink);display:inline-block;padding-bottom:6px;margin-bottom:14px}
+.fb{font-family:var(--disp);font-weight:400;line-height:1.02}
+.f1{font-size:52px}
+.f2{font-size:34px;color:transparent;-webkit-text-stroke:2px var(--ink)}
+@supports not (-webkit-text-stroke:1px black){.f2{color:var(--ink)}}
+.f3{font-size:28px;color:var(--red)}
+.flystrip{background:var(--ink);color:var(--paper2);padding:9px;font-size:13px;font-weight:700;letter-spacing:.22em;margin:16px 0 12px}
+.flyloc{font-size:12px;line-height:1.6}
+.flyloc b{letter-spacing:.06em}
+.flyloc .tiny{opacity:.7;font-size:11px}
+.shows-list{max-width:660px;margin:44px auto 0}
+.srow{display:flex;gap:20px;padding:15px 4px;border-bottom:2px dashed rgba(23,19,16,.5);align-items:baseline}
+.sdate{font-family:var(--disp);font-size:19px;letter-spacing:.05em;min-width:118px;flex:none}
+.sbands{font-weight:700;font-size:14px;line-height:1.5}
+.snote{font-size:12px;opacity:.75;display:block;margin-top:2px;font-weight:400}
+.bookbox{max-width:660px;margin:34px auto 0;border:2px dashed var(--ink);padding:18px 20px;font-size:12.5px;line-height:1.7;background:var(--paper2)}
+.bookbox b{letter-spacing:.1em}
+
+/* ---------- mailing list ---------- */
+.lgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;margin-top:44px;align-items:start}
+.pitch h3{font-family:var(--disp);font-weight:400;font-size:28px;letter-spacing:.03em;line-height:1.1;margin-bottom:14px}
+.pitch p{font-size:13px;line-height:1.75;margin-bottom:12px}
+.fLabel{display:block;font-size:11px;font-weight:700;letter-spacing:.24em;margin:22px 0 4px}
+.mlinput{width:100%;background:transparent;border:none;border-bottom:3px solid var(--ink);font-family:var(--mono);font-size:19px;padding:8px 2px;letter-spacing:.03em;color:var(--ink)}
+.mlinput:focus{outline:none;border-color:var(--red)}
+.mlinput::placeholder{color:rgba(23,19,16,.35)}
+.fChecks{margin:18px 0 22px;display:flex;flex-direction:column;gap:10px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;font-weight:700;cursor:pointer;position:relative;line-height:1.4}
+.chk em{font-style:normal;font-weight:400;opacity:.65}
+.chk input{position:absolute;opacity:0;width:1px;height:1px}
+.chk .box{width:17px;height:17px;border:2px solid var(--ink);background:var(--paper2);flex:none;position:relative;top:1px}
+.chk input:checked + .box::after{content:'✕';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.chk input:focus-visible + .box{outline:2px dashed var(--red);outline-offset:2px}
+.chk.dim{opacity:.75}
+.chk.dim .box{background:#cfc7b3}
+.signbtn{font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:.18em;background:var(--paper2);border:3px solid var(--ink);padding:13px 28px;box-shadow:5px 5px 0 var(--ink);cursor:pointer}
+.signbtn:hover{background:var(--ink);color:var(--paper2)}
+.signbtn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.ferr{color:var(--red);font-weight:700;font-size:13px;margin-top:12px;min-height:1em}
+.ferr.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.fok{color:var(--ink);font-weight:700;font-size:13px;margin-top:6px}
+.fprivacy{font-size:11px;opacity:.65;margin-top:16px;line-height:1.6}
+.ledger{background:var(--paper2);border:2px solid var(--ink);box-shadow:9px 9px 0 rgba(23,19,16,.25);transform:rotate(1deg);position:relative}
+.ledger::before,.ledger::after{content:'';position:absolute;top:9px;width:13px;height:13px;border-radius:50%;background:var(--paper);box-shadow:inset 0 1px 3px rgba(0,0,0,.4)}
+.ledger::before{left:22%}.ledger::after{right:22%}
+.lhead{font-family:var(--disp);font-size:19px;letter-spacing:.14em;text-align:center;padding:22px 12px 10px;border-bottom:3px double var(--ink)}
+.lsheet{background:repeating-linear-gradient(transparent 0 25px,rgba(23,19,16,.16) 25px 26px);padding:10px 18px 14px;min-height:190px}
+.lsheet ul{list-style:none}
+.lsheet li{font-size:13px;line-height:26px;display:flex;gap:12px;align-items:baseline}
+.ld{color:var(--red);font-weight:700;flex:none}
+.le{word-break:break-all}
+.lp{font-size:11px;opacity:.7;margin-left:auto;flex:none}
+.typing .le::after{content:'█';color:var(--red);animation:blink .7s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lfoot{border-top:2px solid var(--ink);padding:9px 16px;font-size:10.5px;font-weight:700;letter-spacing:.14em;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ledstamp{position:absolute;top:4px;right:8px;border:3px solid var(--red);color:var(--red);font-family:var(--disp);font-size:22px;letter-spacing:.15em;padding:6px 14px;transform:rotate(12deg) scale(2);opacity:0;mix-blend-mode:multiply;filter:url(#inkrough);pointer-events:none}
+.ledstamp.on{animation:slam2 .32s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes slam2{0%{transform:rotate(12deg) scale(2.2);opacity:0}60%{opacity:.95}100%{transform:rotate(12deg) scale(1);opacity:.92}}
+
+/* ---------- footer ---------- */
+footer{margin-top:80px;border-top:3px double var(--ink);padding:44px 0 54px;text-align:center}
+.footbig{font-family:var(--disp);font-size:clamp(40px,8vw,84px);line-height:.95;margin-bottom:8px}
+.footscrawl{font-family:var(--scrawl);font-size:16px;color:rgba(23,19,16,.65);margin-bottom:26px;transform:rotate(-1.5deg)}
+.colophon{font-size:12px;line-height:1.9;max-width:640px;margin:0 auto}
+.colophon b{letter-spacing:.1em}
+
+/* ---------- now spinning chip ---------- */
+.nowspin{position:fixed;left:18px;bottom:18px;z-index:140;background:var(--ink);color:var(--paper2);padding:11px 15px;display:flex;gap:12px;align-items:center;box-shadow:4px 4px 0 rgba(0,0,0,.35);font-size:12px;font-weight:700;letter-spacing:.08em;transform:translateY(140px);transition:transform .3s ease;max-width:calc(100vw - 36px)}
+.nowspin.on{transform:translateY(0)}
+.ns-dot{width:9px;height:9px;border-radius:50%;background:var(--red);flex:none;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.nowspin button{font-family:var(--mono);font-size:11px;font-weight:700;background:var(--paper2);color:var(--ink);border:none;padding:5px 9px;cursor:pointer;letter-spacing:.1em}
+.nowspin button:hover{background:var(--red);color:var(--paper2)}
+
+/* ---------- zine reader modal ---------- */
+.modal{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.mback{position:absolute;inset:0;background:rgba(20,17,13,.74)}
+.mbox{position:relative;background:var(--paper2);border:2px solid var(--ink);box-shadow:10px 12px 0 rgba(0,0,0,.4);max-width:880px;width:100%;transform:rotate(-.5deg)}
+.mbar{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:2px solid var(--ink);padding:10px 14px;font-weight:700;font-size:11px;letter-spacing:.14em;flex-wrap:wrap}
+.mbar .mid{opacity:.65}
+.mbtns{display:flex;gap:8px}
+.mbtn{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;border:2px solid var(--ink);background:var(--paper2);color:var(--ink);padding:5px 10px;cursor:pointer}
+.mbtn:hover:not([disabled]){background:var(--ink);color:var(--paper2)}
+.mbtn[disabled]{opacity:.35;cursor:default}
+.spread{display:grid;grid-template-columns:1fr 1fr;transition:transform .12s;transform-origin:left center}
+.spread.turn{transform:perspective(1200px) rotateY(7deg)}
+.spread.single{grid-template-columns:1fr}
+.pg{padding:28px 32px;min-height:440px;font-size:13.5px;line-height:1.6;overflow:auto}
+.pg + .pg{border-left:1px solid rgba(23,19,16,.25);box-shadow:inset 16px 0 20px -16px rgba(0,0,0,.28)}
+.pgc{text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.zhead{font-family:var(--disp);font-weight:400;font-size:24px;line-height:1.05;margin-bottom:4px}
+.zkicker{font-size:9.5px;font-weight:700;letter-spacing:.3em;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:14px}
+.zp{margin-bottom:10px}
+.zn{padding-left:18px;text-indent:-18px;margin-bottom:7px}
+.zn b{letter-spacing:.04em}
+.zsig{margin-top:14px;font-weight:700;letter-spacing:.06em}
+.zrev{margin-bottom:13px}
+.zrev b{display:block;font-family:var(--disp);font-weight:400;font-size:17px;letter-spacing:.04em}
+.zrate{color:var(--red);font-weight:700;letter-spacing:.1em}
+.zphoto{border:2px dashed var(--ink);padding:18px 14px;text-align:center;font-size:12px;margin-bottom:14px;
+  background:repeating-linear-gradient(45deg,transparent 0 8px,rgba(23,19,16,.06) 8px 16px)}
+.zcoverbig{font-family:var(--disp);font-size:26px;letter-spacing:.06em;margin-bottom:2px}
+.znumread{font-family:var(--disp);font-size:96px;line-height:.9;margin:8px 0}
+.znumread.ht{background:radial-gradient(circle,#171310 1.3px,transparent 1.4px);background-size:5px 5px;-webkit-background-clip:text;background-clip:text;color:transparent}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){.znumread.ht{color:var(--ink)}}
+.ztag{display:inline-block;border:2px solid var(--ink);padding:5px 14px;font-weight:700;letter-spacing:.18em;font-size:11px;margin-top:12px}
+.zups{transform:rotate(180deg);display:inline-block}
+.cw{display:grid;grid-template-columns:repeat(8,22px);gap:2px;margin:12px 0}
+.cw i{width:22px;height:22px;border:1.5px solid var(--ink);background:var(--paper2);display:block}
+.cw i.b{background:var(--ink)}
+
+/* ---------- responsive ---------- */
+@media(max-width:760px){
+  .rstamp{position:static;display:inline-block;margin-top:20px;transform:rotate(-6deg)}
+  .rstamp2{display:none}
+  .crate{gap:38px 30px}
+  .rec:nth-child(n){margin-top:0}
+  .lgrid{grid-template-columns:1fr}
+  .spread{grid-template-columns:1fr}
+  .pg{min-height:0;max-height:56vh}
+  .pg + .pg{border-left:none;border-top:1px solid rgba(23,19,16,.25);box-shadow:inset 0 16px 20px -16px rgba(0,0,0,.28)}
+  .srow{flex-direction:column;gap:2px}
+  .zcover{width:172px;height:238px}
+  .zc1{transform:rotate(-7deg) translateX(22px)}
+  .zc3{transform:rotate(6deg) translateX(-22px)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .tk,.rec.playing .disc,.ns-dot,.typing .le::after{animation:none}
+  .copier{display:none}
+  .clickstamp,.ledstamp.on{animation:none;opacity:.9}
+  .clickstamp{transform:rotate(var(--r)) scale(var(--s))}
+  .ledstamp.on{transform:rotate(12deg) scale(1)}
+}
+</style>
+</head>
+<body>
+
+<!-- hidden svg assets: filters + stamp symbol + squiggle divider -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="inkrough"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter>
+  <symbol id="stampc" viewBox="0 0 124 124">
+    <circle cx="62" cy="62" r="58" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="62" cy="62" r="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path id="stArc" d="M62 62 m -50 0 a 50 50 0 1 1 100 0 a 50 50 0 1 1 -100 0" fill="none"/>
+    <text font-size="11.5" letter-spacing="2" font-family="Impact, sans-serif" fill="currentColor"><textPath href="#stArc" xlink:href="#stArc">RATFINK · RECORDS · ZINE · BASEMENT ·</textPath></text>
+    <text x="62" y="59" text-anchor="middle" font-family="Impact, sans-serif" font-size="15" fill="currentColor">ALL</text>
+    <text x="62" y="74" text-anchor="middle" font-family="Impact, sans-serif" font-size="15" fill="currentColor">AGES</text>
+  </symbol>
+  <symbol id="squig" viewBox="0 0 600 16">
+    <path d="M0 8 Q10 2 20 8 T40 8 T60 8 T80 8 T100 8 T120 8 T140 8 T160 8 T180 8 T200 8 T220 8 T240 8 T260 8 T280 8 T300 8 T320 8 T340 8 T360 8 T380 8 T400 8 T420 8 T440 8 T460 8 T480 8 T500 8 T520 8 T540 8 T560 8 T580 8 T600 8" fill="none" stroke="currentColor" stroke-width="2"/>
+  </symbol>
+  <symbol id="regc" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M12 0v24 M0 12h24" stroke="currentColor" stroke-width="1.4"/>
+  </symbol>
+</svg>
+
+<!-- copier light sweep on load -->
+<div class="copier" id="copier" aria-hidden="true"><div class="copier-bar"></div></div>
+<div class="grain" aria-hidden="true"></div>
+<svg class="reg tl" aria-hidden="true"><use href="#regc"/></svg>
+<svg class="reg tr" aria-hidden="true"><use href="#regc"/></svg>
+<svg class="reg bl" aria-hidden="true"><use href="#regc"/></svg>
+<svg class="reg br" aria-hidden="true"><use href="#regc"/></svg>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="mast-id">RATFINK <b>★</b> RECORDS &amp; ZINE — BASEMENT, USA — SINCE 2011</div>
+    <nav>
+      <a href="#releases">RELEASES</a>
+      <a href="#zine">ZINE</a>
+      <a href="#shows">SHOWS</a>
+      <a href="#list">THE LIST</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <h1 class="logo" aria-label="RATFINK">
+    <span class="L L1" aria-hidden="true">R</span><span class="L L2" aria-hidden="true">A</span><span class="L L3" aria-hidden="true">T</span><span class="L L4" aria-hidden="true">F</span><span class="L L5" aria-hidden="true">I</span><span class="L L6" aria-hidden="true">N</span><span class="L L7" aria-hidden="true">K</span><span class="tm" aria-hidden="true">TM</span>
+  </h1>
+  <div class="nnote">the N is fine. don't ask about the N.</div>
+  <div>
+    <div class="tagline"><span class="tape" aria-hidden="true"></span>DIY PUNK LABEL &amp; PHOTOCOPIED ZINE</div>
+  </div>
+  <p class="subline">7-INCH SINGLES · ZINES · ALL-AGES SHOWS · RUN OUT OF A BASEMENT SINCE 2011</p>
+
+  <div class="stamp rstamp2" aria-hidden="true"><svg viewBox="0 0 124 124"><use href="#stampc"/></svg></div>
+  <div class="rstamp" aria-hidden="true">PHOTOCOPIED<br>NOT DESIGNED</div>
+
+  <p class="stamphint">[ CLICK OR TAP ANYWHERE UP HERE — GET STAMPED ]</p>
+</section>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-hidden="true">
+  <div class="tk">
+    <span>ALL AGES&nbsp;///&nbsp;NO BARRIERS, NO BOUNCERS&nbsp;///&nbsp;7-INCHES OR NOTHING&nbsp;///&nbsp;PHOTOCOPY &amp; DISTRIBUTE&nbsp;///&nbsp;TRADES WELCOME&nbsp;///&nbsp;THE BASEMENT IS OPEN&nbsp;///&nbsp;BRING EARPLUGS, BRING FRIENDS&nbsp;///&nbsp;NO SPONSORS, NO ALGORITHMS&nbsp;///&nbsp;</span>
+    <span>ALL AGES&nbsp;///&nbsp;NO BARRIERS, NO BOUNCERS&nbsp;///&nbsp;7-INCHES OR NOTHING&nbsp;///&nbsp;PHOTOCOPY &amp; DISTRIBUTE&nbsp;///&nbsp;TRADES WELCOME&nbsp;///&nbsp;THE BASEMENT IS OPEN&nbsp;///&nbsp;BRING EARPLUGS, BRING FRIENDS&nbsp;///&nbsp;NO SPONSORS, NO ALGORITHMS&nbsp;///&nbsp;</span>
+  </div>
+</div>
+
+<!-- ============ RELEASES ============ -->
+<section class="sect" id="releases">
+  <div class="wrap" style="position:relative">
+    <div class="sect-head">
+      <span class="secnum">SEC. 01</span>
+      <span class="tape" aria-hidden="true"></span>
+      <h2>RELEASES</h2>
+      <span class="secnote">SMALL BATCHES · HAND-NUMBERED · 45 RPM · CLICK A RECORD — SOUND ON, IT'S SUPPOSED TO CRACKLE</span>
+    </div>
+    <span class="note" style="right:3%;top:34px;transform:rotate(4deg)">ask about distro — trades always →</span>
+
+    <div class="crate">
+
+      <article class="rec" data-cat="RATFINK-014" style="--rot:-2deg">
+        <div class="sleeve">
+          <div class="vinyl"><div class="disc"><div class="dlabel" style="--lab:#e8480c"><span>STATIC RIOT</span><span class="rpm">45 RPM</span></div></div></div>
+          <div class="face art art14">
+            <span class="catag">RATFINK-014</span>
+            <div class="bname">STATIC<br>RIOT</div>
+            <div class="bstrip">“DEAD AIR” b/w STATIC THEME</div>
+          </div>
+        </div>
+        <div class="rec-meta">
+          <span class="cat">RATFINK-014</span>
+          <h3>STATIC RIOT — “DEAD AIR”</h3>
+          <p>300 pressed · hand-stamped sleeves · 100 on orange vinyl (they call it “swirl”, it's paint)</p>
+          <div class="rec-actions">
+            <button class="playbtn" data-cat="RATFINK-014" data-title="STATIC RIOT — “DEAD AIR”">DROP NEEDLE</button>
+            <a class="buybtn" href="mailto:ratfink@dive.bar?subject=ORDER%3A%20RATFINK-014%20(DEAD%20AIR)">ORDER · $6</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="rec" data-cat="RATFINK-013" style="--rot:1.6deg">
+        <div class="sleeve">
+          <div class="vinyl"><div class="disc"><div class="dlabel" style="--lab:#dcc9a0"><span>THE STICKS</span><span class="rpm">45 RPM</span></div></div></div>
+          <div class="face art art13">
+            <span class="catag">RATFINK-013</span>
+            <div class="bname">THE<br>STICKS</div>
+            <div class="duct" aria-hidden="true"></div>
+            <div class="bstrip" style="background:var(--ink)">“DUCT TAPE ANTHEM” — 3 CHORDS, 1 IDEA</div>
+          </div>
+          <span class="soldout">SOLD OUT</span>
+        </div>
+        <div class="rec-meta">
+          <span class="cat">RATFINK-013</span>
+          <h3>THE STICKS — “DUCT TAPE ANTHEM”</h3>
+          <p>500 pressed, gone in 8 months. reprint? don't beg. hear it anyway — stealing music is punk, we checked.</p>
+          <div class="rec-actions">
+            <button class="playbtn" data-cat="RATFINK-013" data-title="THE STICKS — “DUCT TAPE ANTHEM”">DROP NEEDLE</button>
+            <a class="buybtn" href="mailto:ratfink@dive.bar?subject=TRADE%3A%20RATFINK-013">GONE — TRADE?</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="rec" data-cat="RATFINK-012" style="--rot:-1deg">
+        <div class="sleeve">
+          <div class="vinyl"><div class="disc"><div class="dlabel" style="--lab:#6b8f3f"><span>COFFIN FIT</span><span class="rpm">45 RPM</span></div></div></div>
+          <div class="face art art12">
+            <span class="catag" style="align-self:flex-start">RATFINK-012</span>
+            <div>
+              <div class="bname" style="font-size:30px;transform:skewX(-3deg)">COFFIN FIT</div>
+              <div class="coffin" aria-hidden="true"></div>
+            </div>
+            <div class="bstrip">“PALLBEARER BOOGIE” — SIDE A: BOOGIE · SIDE B: MORE BOOGIE</div>
+          </div>
+        </div>
+        <div class="rec-meta">
+          <span class="cat">RATFINK-012</span>
+          <h3>COFFIN FIT — “PALLBEARER BOOGIE”</h3>
+          <p>250 pressed · 50 on puke green (they look great, sorry) · sounds like a garage falling down a staircase, in a good way</p>
+          <div class="rec-actions">
+            <button class="playbtn" data-cat="RATFINK-012" data-title="COFFIN FIT — “PALLBEARER BOOGIE”">DROP NEEDLE</button>
+            <a class="buybtn" href="mailto:ratfink@dive.bar?subject=ORDER%3A%20RATFINK-012%20(PALLBEARER%20BOOGIE)">ORDER · $6</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="rec" data-cat="RATFINK-011" style="--rot:2.4deg">
+        <div class="sleeve">
+          <div class="vinyl"><div class="disc"><div class="dlabel" style="--lab:#c7331a"><span>NINE VOLT</span><span class="rpm">45 RPM</span></div></div></div>
+          <div class="face art art11">
+            <span class="catag" style="align-self:flex-start">RATFINK-011</span>
+            <div class="ninev">9V</div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:.14em">NINE VOLT — “ADAPTER” · PLAYS LOUD AT 45</div>
+            <span class="sticker45">SIDE A:<br>LOUD</span>
+          </div>
+        </div>
+        <div class="rec-meta">
+          <span class="cat">RATFINK-011</span>
+          <h3>NINE VOLT — “ADAPTER”</h3>
+          <p>first pressing · 400 · comes with a sticker and zero regrets · accidentally great at 33 RPM (doom!)</p>
+          <div class="rec-actions">
+            <button class="playbtn" data-cat="RATFINK-011" data-title="NINE VOLT — “ADAPTER”">DROP NEEDLE</button>
+            <a class="buybtn" href="mailto:ratfink@dive.bar?subject=ORDER%3A%20RATFINK-011%20(ADAPTER)">ORDER · $6</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="order-note"><b>ORDERING:</b> email us, send $6 postpaid by whatever money-app the kids abandoned last year, or well-hidden cash + a handwritten note to PO BOX 1140. <b>DISTRO:</b> write us — trades always welcome, no minimums, no invoices, we're not made of paperwork.</p>
+  </div>
+  <svg class="div" aria-hidden="true"><use href="#squig"/></svg>
+</section>
+
+<!-- ============ ZINE ============ -->
+<section class="sect" id="zine">
+  <div class="wrap" style="position:relative">
+    <div class="sect-head">
+      <span class="secnum">SEC. 02</span>
+      <span class="tape" aria-hidden="true"></span>
+      <h2>THE ZINE</h2>
+      <span class="secnote">PHOTOCOPIED · FOLDED · STAPLED BY HAND · CLICK A COVER TO READ</span>
+    </div>
+    <span class="note" style="left:2%;top:110px;transform:rotate(-5deg)">issue #10 exists only if you do</span>
+
+    <div class="zstack">
+      <div class="zcover zc1" data-z="z8" role="button" tabindex="0" aria-label="Read Ratfink Zine issue 8">
+        <i class="staple s1" aria-hidden="true"></i><i class="staple s2" aria-hidden="true"></i>
+        <div class="zmast">RATFINK</div>
+        <div class="zword">Z I N E</div>
+        <div class="znum stripe">#8</div>
+        <div class="zc-foot">THE CROSSWORD ISSUE<br>ANSWERS SOLD SEPARATELY (LOST)<br>56 PAGES · $3</div>
+        <div class="read">READ →</div>
+      </div>
+      <div class="zcover zc2" data-z="z9" role="button" tabindex="0" aria-label="Read Ratfink Zine issue 9">
+        <i class="staple s1" aria-hidden="true"></i><i class="staple s2" aria-hidden="true"></i>
+        <div class="zmast">RATFINK</div>
+        <div class="zword">Z I N E</div>
+        <div class="znum ht">#9</div>
+        <div class="zc-foot">64 PAGES OF COMPLAINTS<br>NEW! SPRING · $3 OR FREE AT SHOWS</div>
+        <div class="read">READ →</div>
+      </div>
+      <div class="zcover zc3" data-z="z7" role="button" tabindex="0" aria-label="Read Ratfink Zine issue 7">
+        <i class="staple s1" aria-hidden="true"></i><i class="staple s2" aria-hidden="true"></i>
+        <div class="zmast">RATFINK</div>
+        <div class="zword">Z I N E</div>
+        <div class="znum out">#7</div>
+        <div class="zc-foot">THE TOURING ISSUE<br>52 PAGES · PHOTOCOPIED</div>
+        <span class="oop">OUT OF PRINT</span>
+        <div class="read">READ →</div>
+      </div>
+    </div>
+
+    <p class="zine-note">Every issue is photocopied at the library when the clerk isn't looking (joking) (mostly), folded badly on purpose, and stapled with a stapler that has bitten three people. Read them here — the scanner is just a photocopier with a screen. <b>Trades:</b> mail us your zine, we'll mail you everything we've ever made. PO BOX 1140.</p>
+  </div>
+  <svg class="div" aria-hidden="true"><use href="#squig"/></svg>
+</section>
+
+<!-- ============ SHOWS ============ -->
+<section class="sect" id="shows">
+  <div class="wrap shows-wrap">
+    <div class="sect-head">
+      <span class="secnum">SEC. 03</span>
+      <span class="tape" aria-hidden="true"></span>
+      <h2>SHOWS</h2>
+      <span class="secnote">ALL AGES · ALWAYS · $5 · THE BASEMENT (CAPACITY: 60 SOULS + ONE DOG)</span>
+    </div>
+    <span class="note" style="right:4%;top:130px;transform:rotate(3deg)">if the cops come, it's a birthday party</span>
+
+    <div class="flyer">
+      <span class="tape" aria-hidden="true"></span>
+      <div class="fpres">RATFINK PRESENTS · A BASEMENT SHOW</div>
+      <div class="fdate">SAT · MARCH 22 · DOORS 7PM</div>
+      <div class="fb f1">THE STICKS</div>
+      <div class="fb f2">STATIC RIOT</div>
+      <div class="fb f3">NINE VOLT</div>
+      <div class="flystrip">ALL AGES · $5 · TAPE RELEASE SHOW</div>
+      <div class="flyloc"><b>THE BASEMENT</b> — address goes out on the mailing list, day of show.<br><span class="tiny">landlords &amp; cops read the internet. we don't post it. sign the list below ↓</span></div>
+    </div>
+
+    <div class="shows-list">
+      <div class="srow">
+        <span class="sdate">SAT MAR 22</span>
+        <span class="sbands">THE STICKS · STATIC RIOT · NINE VOLT<span class="snote">tape release! first 30 people get a sticker of a rat</span></span>
+      </div>
+      <div class="srow">
+        <span class="sdate">SAT APR 05</span>
+        <span class="sbands">COFFIN FIT · GUTTER PRESS · FLAT TIRE<span class="snote">benefit for the food-not-bombs chapter — bring a can, get a sticker</span></span>
+      </div>
+      <div class="srow">
+        <span class="sdate">SAT APR 19</span>
+        <span class="sbands">TAPEWORM U.S.A. (ON TOUR!) · THE STICKS · special guests<span class="snote">band from the coast, sleeping on our floor all week. come out, be nice</span></span>
+      </div>
+      <div class="srow">
+        <span class="sdate">SAT MAY 03</span>
+        <span class="sbands">BASEMENT PROM — ANNUAL<span class="snote">dress code: whatever. coronation at midnight. slow songs banned until 11:58pm</span></span>
+      </div>
+    </div>
+
+    <div class="bookbox">
+      <b>NO BOOKING FORMS. NO PRESS KITS.</b> Want to play the basement? Email a demo link and one honest sentence about your band. We listen to everything — even your cousin's ska band. (Especially your cousin's ska band.) → <a href="mailto:ratfink@dive.bar?subject=DEMO%3A%20my%20band">ratfink@dive.bar</a>
+    </div>
+  </div>
+  <svg class="div" aria-hidden="true"><use href="#squig"/></svg>
+</section>
+
+<!-- ============ MAILING LIST ============ -->
+<section class="sect" id="list">
+  <div class="wrap" style="position:relative">
+    <div class="sect-head">
+      <span class="secnum">SEC. 04</span>
+      <span class="tape" aria-hidden="true"></span>
+      <h2>THE MAILING LIST</h2>
+      <span class="secnote">CUT ALONG THE DASHED LINES · KEEP THIS COUPON · ONE EMAIL PER SHOW, THAT'S THE DEAL</span>
+    </div>
+    <span class="note" style="right:2%;top:36px;transform:rotate(-3deg)">no metrics. no mercy.</span>
+
+    <div class="lgrid">
+      <div class="pitch">
+        <h3>ONE EMAIL PER SHOW.<br>THAT'S THE WHOLE DEAL.</h3>
+        <p>The basement fits 60 people. When there's a show, people on this list know first: date, door time, and the address — which never goes on the internet, because landlords and cops read the internet too.</p>
+        <p>No spam, no “content”, no analytics. We genuinely don't know how many people opened the last email, and that's how we like it.</p>
+
+        <form id="mlForm" novalidate>
+          <label class="fLabel" for="mlEmail">YOUR EMAIL — IN PERMANENT INK</label>
+          <input class="mlinput" id="mlEmail" type="email" placeholder="you@somewhere.net" autocomplete="email">
+          <div class="fChecks">
+            <label class="chk dim"><input type="checkbox" checked disabled><span class="box" aria-hidden="true"></span><span>SHOW ALERTS <em>(that's the whole point)</em></span></label>
+            <label class="chk"><input type="checkbox" id="mlRel"><span class="box" aria-hidden="true"></span><span>NEW RELEASES TOO — max one a month</span></label>
+          </div>
+          <button type="submit" class="signbtn">SIGN THE LIST</button>
+          <p class="ferr" id="mlErr" role="alert"></p>
+          <p class="fok" id="mlOk" aria-live="polite"></p>
+          <p class="fprivacy">P.S. — the real ledger is a spiral notebook by the amp. This one keeps a copy in your browser so you feel seen. We can't lose, sell, or hack what we don't collect.</p>
+        </form>
+      </div>
+
+      <div class="ledger" id="ledger">
+        <div class="ledstamp" id="ledStamp" aria-hidden="true">YOU'RE IN</div>
+        <div class="lhead">SHOW ALERT LEDGER — VOL. 2</div>
+        <div class="lsheet">
+          <ul id="ledgerList">
+            <li><span class="ld">25.02.14</span><span class="le">ghoul@tombs.gov</span><span class="lp">[SHOWS]</span></li>
+            <li><span class="ld">25.01.30</span><span class="le">notacop@definitely.com</span><span class="lp">[SHOWS]</span></li>
+            <li><span class="ld">24.12.19</span><span class="le">punkrockmom@mail.net</span><span class="lp">[SHOWS+RECORDS]</span></li>
+          </ul>
+        </div>
+        <div class="lfoot"><span id="lcount"></span><span>± 137 more in the spiral notebook</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="footbig">COME TO A SHOW.</div>
+    <div class="footscrawl">that's it. that's the website.</div>
+    <p class="colophon">
+      RATFINK RECORDS &amp; ZINE · PO BOX 1140 · BASEMENT, USA · <a href="mailto:ratfink@dive.bar">ratfink@dive.bar</a><br>
+      No socials, no sponsors, no cookies (we can't afford cookies). This whole site is one file — view source, photocopy it, start your own label.<br>
+      <b>© MEANS COPY, RIGHT?</b> — set in Impact &amp; Courier because they were free. Press [X] to re-photocopy this page. <a href="#hero">↑ BACK TO THE TOP</a>
+    </p>
+  </div>
+</footer>
+
+<!-- now spinning chip -->
+<div class="nowspin" id="nowSpin" role="status">
+  <span class="ns-dot" aria-hidden="true"></span>
+  <span>NOW SPINNING: <span id="nsTxt"></span></span>
+  <button id="nsStop">LIFT NEEDLE ✕</button>
+</div>
+
+<!-- zine reader modal -->
+<div class="modal" id="zmodal" role="dialog" aria-modal="true" aria-label="Zine reader">
+  <div class="mback" id="zmBack"></div>
+  <div class="mbox">
+    <div class="mbar">
+      <span id="zmTitle"></span>
+      <span class="mid" id="zmPos"></span>
+      <span class="mbtns">
+        <button class="mbtn" id="zmPrev">&lt;&lt; PREV</button>
+        <button class="mbtn" id="zmNext">NEXT &gt;&gt;</button>
+        <button class="mbtn" id="zmClose">CLOSE ✕</button>
+      </span>
+    </div>
+    <div class="spread" id="zspread"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+
+/* ---------- fake crossword grid (broken on purpose) ---------- */
+var CW=(function(){
+  var m=["..X..X..",".X.X.X.X","..X..X..","X.X.X.X.","..X..X.."],h='<div class="cw">';
+  m.forEach(function(r){for(var i=0;i<r.length;i++){h+='<i'+(r[i]==='X'?' class="b"':'')+'></i>'}});
+  return h+'</div>';
+})();
+
+/* ---------- zine contents ---------- */
+var ZD={
+  z9:{label:"RATFINK ZINE · ISSUE #9 · SPRING",spreads:[
+    ['<div class="zkicker">RATFINK ZINE · A5 · FOLDED · STAPLED</div><div class="zcoverbig">RATFINK ZINE</div><div class="znumread ht">#9</div><div class="ztag">64 PAGES OF COMPLAINTS · $3 OR FREE AT SHOWS</div><p class="zp" style="margin-top:14px;max-width:340px">photocopied at 140% contrast. it&rsquo;s not a mistake, it&rsquo;s a style.</p>'],
+    ['<div class="zhead">THE BASEMENT IS A ROOM</div><div class="zkicker">EDITORIAL · BY THE MANAGEMENT</div><p class="zp">People keep asking when we&rsquo;re getting a &ldquo;real venue.&rdquo; Folks — the basement <i>is</i> the venue. It smells like damp concrete and cheap amps. The ceiling is exactly one crowd-surf too low. Somebody&rsquo;s dryer runs during the quiet songs and honestly? It keeps better time than half the bands we book.</p><p class="zp">Real venues have curfews, insurance, and a guy in a black shirt telling you where to stand. The basement has a bucket for coat check and a mom who makes nachos. We know which one we pick.</p><p class="zsig">See you Saturday. Bring earplugs. — THE MANAGEMENT</p>',
+     '<div class="zhead">HOUSE RULES</div><div class="zkicker">TAPED TO THE POLE BY THE STAIRS</div><p class="zn"><b>1.</b> ALL AGES MEANS ALL AGES. Bring your little brother. Bring your mom.</p><p class="zn"><b>2.</b> $5 COVER. Broke? Stack chairs after and you&rsquo;re in.</p><p class="zn"><b>3.</b> THE BANDS SPLIT THE DOOR. We keep $0. The amp repair fund keeps $0. (Send help.)</p><p class="zn"><b>4.</b> NO CROWD-SURFING INTO THE DRYER. We only had to make this rule once.</p><p class="zn"><b>5.</b> IF SOMEBODY SAYS STOP — STOP. The only rule that&rsquo;s really a rule.</p>'],
+    ['<div class="zhead">REVIEWS</div><div class="zkicker">RECORDS THAT CROSSED THE DESK</div><div class="zrev"><b>STATIC RIOT — &ldquo;Dead Air&rdquo; 7&rdquo;</b>Two minutes of static with a beat. Side B is somehow louder than side A, which shouldn&rsquo;t be possible. <span class="zrate">[4/5]</span></div><div class="zrev"><b>COFFIN FIT — &ldquo;Pallbearer Boogie&rdquo; 7&rdquo;</b>Sounds like a garage falling down a staircase. In a good way. <span class="zrate">[4/5]</span></div><div class="zrev"><b>NINE VOLT — &ldquo;Adapter&rdquo; 7&rdquo;</b>We played it at 33 by mistake and it became a doom record. Two records for the price of one. <span class="zrate">[5/5]</span></div><p class="zp" style="margin-top:12px"><b>FIXED THIS MONTH:</b> the desk, the door, the mood.</p>',
+     '<div class="zhead">SHOW DIARY</div><div class="zkicker">EXCERPTS · SPLAGHETTI-STAINED</div><p class="zp"><b>FEB 8 —</b> Nine Volt played. One amp caught fire (small fire). The crowd sang the rest a cappella. Best show of the year so far.</p><p class="zp"><b>JAN 25 —</b> Somebody&rsquo;s dad stagedove. He&rsquo;s fine. We ban nothing.</p><p class="zp" style="margin-top:14px"><b>THE DEMO BOX:</b> tapes received this month: 14. tapes we listened to: 14. tapes that ruled: 3. Send yours — the box is hungry.</p>'],
+    ['<div class="zkicker">THE BACK PAGE</div><p class="zp" style="margin-top:8px">RATFINK ZINE is photocopied, folded and stapled by hand because machines took enough from us already.</p><p class="zp"><b>TRADE:</b> send your zine to PO BOX 1140, get everything we&rsquo;ve ever made back. <b>ARGUE:</b> ratfink@dive.bar. <b>WANT ISSUE #10 TO EXIST?</b> Come to a show.</p><p class="zp">No ads. Never ads. If you see an ad in here, it&rsquo;s a prank and it&rsquo;s funny.</p><p class="zsig">— the end. (Flip it over and draw on the back.)</p>']
+  ]},
+  z8:{label:"RATFINK ZINE · ISSUE #8 · THE CROSSWORD ISSUE",spreads:[
+    ['<div class="zkicker">RATFINK ZINE · 56 PAGES</div><div class="zcoverbig">RATFINK ZINE</div><div class="znumread stripe">#8</div><div class="ztag">THE CROSSWORD ISSUE</div><p class="zp" style="margin-top:14px">answers sold separately. by which we mean: lost.</p>'],
+    ['<div class="zhead">SCREENPRINT A SHIRT WITH A FLYSWATTER &amp; A DREAM</div><div class="zkicker">WORKSHOP · NO BUDGET EDITION</div><p class="zn"><b>1.</b> Buy a picture frame at the thrift store. ($1. Do not haggle, that&rsquo;s someone&rsquo;s grandma.)</p><p class="zn"><b>2.</b> Stretch your mom&rsquo;s old curtains over it. Apologize later.</p><p class="zn"><b>3.</b> Draw your band logo on paper, cut it out, tape it to the frame. Congratulations, this is a &ldquo;screen&rdquo;.</p><p class="zn"><b>4.</b> Ink: one part acrylic paint, one part stubbornness.</p><p class="zn"><b>5.</b> Squeegee: an old library card. The credit card works too, it&rsquo;s maxed out anyway.</p><p class="zn"><b>6.</b> Pull once, hard, like you mean it. Ruin the first four shirts. Shirt #5 goes hard. Sell shirt #6 to your drummer.</p>',
+     '<div class="zhead">THE CROSSWORD</div><div class="zkicker">INTENTIONALLY BROKEN. LIKE EVERYTHING.</div>'+CW+'<p class="zn"><b>ACROSS —</b> 3. venue type we book (8). 5. what the door guy doesn&rsquo;t have here (5).</p><p class="zn"><b>DOWN —</b> 2. sounds better at 45 (9). 4. the only real rule (4).</p><p class="zp" style="margin-top:8px"><i>Solution printed in issue #9. We forgot. Too bad.</i></p>'],
+    ['<div class="zhead">TOP 5 BASEMENT SMELLS — RANKED</div><div class="zkicker">SCIENCE CORRESPONDENT</div><p class="zn"><b>1.</b> rain on warm amp tubes.</p><p class="zn"><b>2.</b> the good kind of sweat.</p><p class="zn"><b>3.</b> spray paint — somebody&rsquo;s making flyers again.</p><p class="zn"><b>4.</b> mystery. Always mystery.</p><p class="zn"><b>5.</b> the rug. We don&rsquo;t discuss the rug.</p>',
+     '<div class="zhead">LETTERS TO THE EDITOR</div><div class="zkicker">UNEDITED, OBVIOUSLY</div><p class="zp"><b>DEAR RATFINK:</b> your crossword ruined my week. — MEL, 15</p><p class="zp"><b>EDITOR:</b> that&rsquo;s the spirit. Issue #9 has no crossword. It has a confession.</p><p class="zp"><b>DEAR RATFINK:</b> I played your zine on my turntable at 45. Sounded better than half your releases. — DEREK</p><p class="zp"><b>EDITOR:</b> Derek, come to a show. We&rsquo;ll settle this over a soda.</p>'],
+    ['<div class="zkicker">THE BACK PAGE</div><p class="zp" style="margin-top:8px">Production note: this page got photocopied upside down. Rotate your phone. We&rsquo;re not reprinting it.</p><p class="zp"><span class="zups">thanks for reading. photocopy this for a friend. get weirder.</span></p><p class="zsig">— the end, allegedly</p>']
+  ]},
+  z7:{label:"RATFINK ZINE · ISSUE #7 · THE TOURING ISSUE (OUT OF PRINT)",spreads:[
+    ['<div class="zkicker">RATFINK ZINE · 52 PAGES</div><div class="zcoverbig">RATFINK ZINE</div><div class="znumread" style="color:transparent;-webkit-text-stroke:2px #171310">#7</div><div class="ztag">OUT OF PRINT — BUT THE PHOTOCOPIER REMEMBERS</div><p class="zp" style="margin-top:14px">the touring issue. read our copy. wash your eyes first.</p>'],
+    ['<div class="zhead">INTERVIEW: THE STICKS</div><div class="zkicker">CONDUCTED BY THE STAIRS, OVER ONE SHARED SODA</div><p class="zp"><b>Q: Your songs are 40 seconds long. Why?</b><br>A: Any longer and we&rsquo;d have to write a middle.</p><p class="zp"><b>Q: Is it true your bass only has three strings?</b><br>A: Two strings and a shoelace. Nobody notices.</p><p class="zp"><b>Q: What&rsquo;s next?</b><br>A: A 30-second song. Growth.</p>',
+     '<div class="zhead">WHY WE DON&rsquo;T PLAY BARS — A RANT</div><div class="zkicker">UNSOLICITED OPINION</div><p class="zp">Bars need you to sell tickets, ID your friends, and wrap it up by ten so the jukebox can play tribute-band rock to nobody.</p><p class="zp">Our basement needs you to carry one amp down the stairs. That&rsquo;s it. That&rsquo;s the whole toll.</p><p class="zp">See the difference? One of these things is a community and the other one has a two-drink minimum.</p><p class="zsig">— signed, the guy holding the other end of the amp</p>'],
+    ['<div class="zhead">COOKING FOR TOURING BANDS — RICE, FIVE WAYS</div><div class="zkicker">FOOD COLUMN · BASEMENT CUISINE</div><p class="zn"><b>1.</b> Rice + hot sauce.</p><p class="zn"><b>2.</b> Rice + salt. (Humble.)</p><p class="zn"><b>3.</b> Rice + the other hot sauce.</p><p class="zn"><b>4.</b> Rice. Just rice. Touring bands don&rsquo;t care — it&rsquo;s free and it&rsquo;s not a gas station.</p><p class="zn"><b>5.</b> Somebody&rsquo;s mom sends lasagna. Everyone cries a little.</p>',
+     '<div class="zhead">SHOW DIARY (EXCERPTS)</div><div class="zkicker">FILED FROM THE FLOOR</div><div class="zphoto">[ PHOTO DID NOT PHOTOCOPY — imagine: four drummers, one strobe light, zero regrets ]</div><p class="zp"><b>OCT 12 —</b> The power went out during the third song. The crowd sang the rest. The band swears we planned it. We didn&rsquo;t. (We might next time.)</p><p class="zp"><b>SEP 28 —</b> A touring band slept on our floor for a week and left a thank-you note taped to the dryer. Framing it.</p>'],
+    ['<div class="zkicker">THE BACK PAGE</div><p class="zp" style="margin-top:8px">Issue #7 is gone. If you own a copy, you are a museum. Photocopy it — that&rsquo;s what it&rsquo;s for.</p><p class="zp">Want #8 and #9? They exist. Ask us. Better: come to a show and take one, then argue with us about the crossword.</p><p class="zsig">— the end, for now</p>']
+  ]}
+};
+
+/* ---------- zine reader ---------- */
+var zKey=null,zIdx=0,zm=$("#zmodal"),sp=$("#zspread");
+function zRender(){
+  var iss=ZD[zKey],pgs=iss.spreads[zIdx];
+  sp.classList.toggle("single",pgs.length===1);
+  sp.innerHTML=pgs.map(function(p){return '<div class="pg'+(pgs.length===1?' pgc':'')+'">'+p+'</div>'}).join("");
+  $("#zmTitle").textContent=iss.label;
+  $("#zmPos").textContent="SHEET "+(zIdx+1)+"/"+iss.spreads.length;
+  $("#zmPrev").disabled=zIdx===0;
+  $("#zmNext").disabled=zIdx===iss.spreads.length-1;
+}
+function zOpen(k){zKey=k;zIdx=0;zRender();zm.classList.add("open");document.body.style.overflow="hidden";$("#zmClose").focus()}
+function zClose(){zm.classList.remove("open");document.body.style.overflow=""}
+function zGo(d){
+  var iss=ZD[zKey],n=zIdx+d;
+  if(n<0||n>=iss.spreads.length)return;
+  sp.classList.add("turn");
+  setTimeout(function(){zIdx=n;zRender();sp.classList.remove("turn")},130);
+}
+document.querySelectorAll(".zcover").forEach(function(c){
+  c.addEventListener("click",function(){zOpen(c.dataset.z)});
+  c.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();zOpen(c.dataset.z)}});
+});
+$("#zmBack").addEventListener("click",zClose);
+$("#zmClose").addEventListener("click",zClose);
+$("#zmPrev").addEventListener("click",function(){zGo(-1)});
+$("#zmNext").addEventListener("click",function(){zGo(1)});
+document.addEventListener("keydown",function(e){
+  if(!zm.classList.contains("open"))return;
+  if(e.key==="Escape")zClose();
+  if(e.key==="ArrowLeft")zGo(-1);
+  if(e.key==="ArrowRight")zGo(1);
+});
+
+/* ---------- synth lo-fi needle drop (WebAudio, all local) ---------- */
+var AudioCtl=(function(){
+  var BPM=172,E=60/BPM/2,LOOP=E*32;
+  var A=[110,164.81,220],G=[98,146.83,196],C=[130.81,196,261.63],PROG=[A,A,G,C];
+  var ctx=null,bus=null,comp=null,shaper=null,lp=null,timer=null,nextT=0,crackle=null,playing=null;
+  function init(){
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    comp=ctx.createDynamicsCompressor();comp.threshold.value=-20;comp.ratio.value=8;
+    var master=ctx.createGain();master.gain.value=.85;
+    comp.connect(master);master.connect(ctx.destination);
+    lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=3400;
+    shaper=ctx.createWaveShaper();
+    var n=1024,c=new Float32Array(n);
+    for(var i=0;i<n;i++){var x=i*2/n-1;c[i]=Math.tanh(3.5*x)}
+    shaper.curve=c;shaper.oversample="2x";
+    bus=ctx.createGain();bus.gain.value=1;
+    shaper.connect(lp);lp.connect(bus);bus.connect(comp);
+    var hiss=noise(2,false),hg=ctx.createGain(),hp=ctx.createBiquadFilter();
+    hg.gain.value=.012;hp.type="highpass";hp.frequency.value=1400;
+    hiss.connect(hp);hp.connect(hg);hg.connect(comp);hiss.start();
+  }
+  function noise(sec,spiky){
+    var len=Math.floor(ctx.sampleRate*sec),b=ctx.createBuffer(1,len,ctx.sampleRate),d=b.getChannelData(0),i;
+    if(spiky){for(var k=0;k<70;k++){var p=(Math.random()*len)|0,a=Math.random()*.5;for(var j=0;j<40&&p+j<len;j++)d[p+j]+=(Math.random()*2-1)*a*(1-j/40)}}
+    else{for(i=0;i<len;i++)d[i]=Math.random()*2-1}
+    var s=ctx.createBufferSource();s.buffer=b;return s;
+  }
+  function hit(t,f,vol,dur){
+    var g=ctx.createGain();
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(vol,t+.008);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    g.connect(shaper);
+    f.forEach(function(fr){var o=ctx.createOscillator();o.type="sawtooth";o.frequency.value=fr;o.detune.value=Math.random()*10-5;o.connect(g);o.start(t);o.stop(t+dur+.05)});
+  }
+  function kick(t){var o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(45,t+.08);g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g);g.connect(comp);o.start(t);o.stop(t+.14)}
+  function snare(t){var s=noise(.12,false),bp=ctx.createBiquadFilter(),g=ctx.createGain();bp.type="bandpass";bp.frequency.value=1900;bp.Q.value=.9;g.gain.setValueAtTime(.26,t);g.gain.exponentialRampToValueAtTime(.001,t+.1);s.connect(bp);bp.connect(g);g.connect(comp);s.start(t)}
+  function loop(t0){
+    for(var bar=0;bar<4;bar++){
+      var ch=PROG[bar];
+      for(var e=0;e<8;e++){
+        var t=t0+(bar*8+e)*E,vol=.5,dur=.13;
+        if(e===0){vol=.9;dur=.22}
+        if(e===4){vol=.72;dur=.18}
+        if(bar===3&&e===7){vol=.85;dur=.72}
+        hit(t,ch,vol,dur);
+      }
+      kick(t0+bar*8*E);kick(t0+(bar*8+4)*E);kick(t0+(bar*8+6)*E);
+      snare(t0+(bar*8+2)*E);snare(t0+(bar*8+6)*E);
+    }
+  }
+  function tick(){while(nextT<ctx.currentTime+1.6){loop(nextT);nextT+=LOOP}}
+  function needle(){
+    var t=ctx.currentTime,s=noise(.05,false),g=ctx.createGain(),hp=ctx.createBiquadFilter();
+    hp.type="highpass";hp.frequency.value=2500;
+    g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.06);
+    s.connect(hp);hp.connect(g);g.connect(comp);s.start(t);
+    var o=ctx.createOscillator(),og=ctx.createGain();
+    o.type="sine";o.frequency.setValueAtTime(70,t);o.frequency.exponentialRampToValueAtTime(40,t+.09);
+    og.gain.setValueAtTime(.5,t);og.gain.exponentialRampToValueAtTime(.001,t+.12);
+    o.connect(og);og.connect(comp);o.start(t);o.stop(t+.13);
+  }
+  function scratch(){
+    var t=ctx.currentTime,s=noise(.07,false),bp=ctx.createBiquadFilter(),g=ctx.createGain();
+    bp.type="bandpass";bp.frequency.value=3000;
+    g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.07);
+    s.connect(bp);bp.connect(g);g.connect(comp);s.start(t);
+  }
+  function stop(){
+    if(!ctx)return;
+    if(timer){clearInterval(timer);timer=null}
+    if(crackle){try{crackle.stop()}catch(e){}crackle=null}
+    if(playing)scratch();
+    bus.gain.setTargetAtTime(0,ctx.currentTime,.04);
+    playing=null;
+  }
+  function toggle(id){
+    if(!ctx)init();
+    if(ctx.state==="suspended")ctx.resume();
+    var was=playing;stop();
+    if(was===id)return null;
+    bus.gain.cancelScheduledValues(ctx.currentTime);
+    bus.gain.setValueAtTime(1,ctx.currentTime);
+    playing=id;needle();
+    crackle=noise(2,true);crackle.loop=true;
+    var cg=ctx.createGain();cg.gain.value=.5;
+    crackle.connect(cg);cg.connect(comp);crackle.start();
+    nextT=ctx.currentTime+.2;tick();
+    timer=setInterval(tick,400);
+    return id;
+  }
+  return{toggle:toggle,stop:stop,get playing(){return playing}};
+})();
+
+var nsTitle="";
+function refreshSpin(){
+  var cur=AudioCtl.playing;
+  document.querySelectorAll(".rec").forEach(function(r){
+    var on=cur!==null&&r.dataset.cat===cur;
+    r.classList.toggle("playing",on);
+    r.querySelector(".playbtn").textContent=on?"LIFT NEEDLE":"DROP NEEDLE";
+  });
+  var chip=$("#nowSpin");
+  if(cur){$("#nsTxt").textContent=cur+" — "+nsTitle+" — 45 RPM";chip.classList.add("on")}
+  else chip.classList.remove("on");
+}
+document.querySelectorAll(".playbtn").forEach(function(b){
+  b.addEventListener("click",function(){
+    nsTitle=b.dataset.title;
+    AudioCtl.toggle(b.dataset.cat);
+    refreshSpin();
+  });
+});
+$("#nsStop").addEventListener("click",function(){AudioCtl.stop();refreshSpin()});
+
+/* ---------- hero click stamps ---------- */
+var hero=$("#hero");
+hero.addEventListener("click",function(e){
+  if(e.target.closest("a,button,input,label"))return;
+  var r=hero.getBoundingClientRect(),s=document.createElement("div");
+  s.className="clickstamp";
+  s.style.left=(e.clientX-r.left-62)+"px";
+  s.style.top=(e.clientY-r.top-62)+"px";
+  s.style.setProperty("--r",(Math.random()*36-18).toFixed(1)+"deg");
+  s.style.setProperty("--s",(0.5+Math.random()*0.45).toFixed(2));
+  s.innerHTML='<svg viewBox="0 0 124 124" aria-hidden="true"><use href="#stampc"/></svg>';
+  hero.appendChild(s);
+  var all=hero.querySelectorAll(".clickstamp");
+  if(all.length>10)all[0].remove();
+  setTimeout(function(){s.classList.add("fadeout");setTimeout(function(){s.remove()},900)},7000);
+});
+
+/* ---------- mailing list ledger ---------- */
+var LSKEY="ratfink_ledger_v1",SEED=3;
+function loadL(){try{return JSON.parse(localStorage.getItem(LSKEY))||[]}catch(e){return[]}}
+function saveL(a){try{localStorage.setItem(LSKEY,JSON.stringify(a))}catch(e){}}
+function updateCount(){$("#lcount").textContent="ENTRIES ON THIS SHEET: "+(SEED+loadL().length)}
+function addEntry(mail,prefs,typed){
+  var li=document.createElement("li");
+  var d=new Date().toISOString().slice(0,10).replace(/-/g,".");
+  li.innerHTML='<span class="ld">'+d+'</span><span class="le"></span><span class="lp"></span>';
+  $("#ledgerList").appendChild(li);
+  var le=li.querySelector(".le"),lpn=li.querySelector(".lp");
+  if(!typed){le.textContent=mail;lpn.textContent=prefs;return}
+  li.classList.add("typing");
+  var i=0,iv=setInterval(function(){
+    le.textContent=mail.slice(0,++i);
+    if(i>=mail.length){clearInterval(iv);li.classList.remove("typing");lpn.textContent=prefs;updateCount();li.scrollIntoView({block:"nearest"})}
+  },40);
+}
+loadL().forEach(function(en){addEntry(en.m,en.p,false)});
+updateCount();
+
+var ERRS=[
+  "THAT'S NOT AN EMAIL. WE'VE SEEN EMAILS BEFORE.",
+  "THE MACHINE REJECTS THIS. TRY AGAIN. WE BELIEVE IN YOU.",
+  "TYPE IT LIKE YOU MEAN IT."
+];
+$("#mlForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var inp=$("#mlEmail"),err=$("#mlErr"),ok=$("#mlOk"),v=inp.value.trim();
+  err.textContent="";ok.textContent="";
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){
+    err.textContent=ERRS[Math.floor(Math.random()*ERRS.length)];
+    err.classList.remove("shake");void err.offsetWidth;err.classList.add("shake");
+    inp.focus();return;
+  }
+  var arr=loadL();
+  if(arr.some(function(en){return en.m.toLowerCase()===v.toLowerCase()})){
+    ok.textContent="you're already on the list. once is enough. we promise.";
+    return;
+  }
+  var prefs=$("#mlRel").checked?"[SHOWS+RECORDS]":"[SHOWS]";
+  arr.push({m:v,p:prefs});saveL(arr);
+  addEntry(v,prefs,true);
+  var st=$("#ledStamp");
+  st.classList.remove("on");void st.offsetWidth;st.classList.add("on");
+  ok.textContent="typed into the ledger. see you down the stairs.";
+  inp.value="";
+  $("#ledger").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+
+/* ---------- copier sweep: hide after load, replay on [X] ---------- */
+var copier=$("#copier");
+setTimeout(function(){copier.style.display="none"},1700);
+function photocopy(){
+  copier.style.display="block";
+  var bar=copier.querySelector(".copier-bar");
+  bar.style.animation="none";void bar.offsetWidth;bar.style.animation="";
+  setTimeout(function(){copier.style.display="none"},1500);
+}
+document.addEventListener("keydown",function(e){
+  if((e.key==="x"||e.key==="X")&&!e.metaKey&&!e.ctrlKey&&document.activeElement.tagName!=="INPUT")photocopy();
+});
+})();
+</script>
+</body>
+</html>

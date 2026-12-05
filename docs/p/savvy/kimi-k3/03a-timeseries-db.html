@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vectorgrid — The time-series database for infrastructure teams</title>
+<meta name="description" content="Vectorgrid ingests millions of metrics per second and returns queries in milliseconds. Built for staff engineers and SREs who get paged.">
+<meta name="theme-color" content="#0a0e13">
+<style>
+/* ============================================================
+   Vectorgrid landing page — single file, zero external requests
+   ============================================================ */
+
+/* ---------- Tokens & reset ---------- */
+:root {
+  color-scheme: dark;
+  --bg: #0a0e13;
+  --bg-soft: #0d121a;
+  --surface: #111827;
+  --border: #1f2c40;
+  --border-strong: #2e405c;
+  --text: #e9eff6;
+  --muted: #9fb0c3;
+  --faint: #7d8ea3;
+  --accent: #4ade80;
+  --accent-hover: #6fe89e;
+  --accent-soft: rgba(74, 222, 128, .12);
+  --ink-on-accent: #04140a;
+  --cyan: #67e8f9;
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, .1);
+  --danger-link: #fca5a5;
+  --focus: #7dd3fc;
+  --radius: 14px;
+  --header-h: 64px;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+/* Subtle "grid" brand backdrop, faded with a mask */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(148, 197, 255, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 197, 255, .05) 1px, transparent 1px);
+  background-size: 42px 42px;
+  -webkit-mask-image: radial-gradient(ellipse 100% 65% at 50% 0%, #000 25%, transparent 78%);
+          mask-image: radial-gradient(ellipse 100% 65% at 50% 0%, #000 25%, transparent 78%);
+}
+h1, h2, h3 { line-height: 1.15; letter-spacing: -.02em; overflow-wrap: break-word; }
+p { margin: 0 0 1rem; }
+svg { display: block; }
+a { color: var(--accent); }
+::selection { background: rgba(74, 222, 128, .3); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+section[id], main { scroll-margin-top: calc(var(--header-h) + 18px); }
+
+/* ---------- Utilities ---------- */
+.container { width: min(70rem, 100% - 2.5rem); margin-inline: auto; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%);
+  white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: 1rem; top: -6rem; z-index: 100;
+  background: var(--accent); color: var(--ink-on-accent);
+  padding: .65rem 1.1rem; border-radius: 10px;
+  font-weight: 700; text-decoration: none;
+  transition: top .15s ease;
+}
+.skip-link:focus { top: .75rem; }
+.eyebrow {
+  font-family: var(--mono); font-size: .78rem; font-weight: 600;
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 .9rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 2.75rem; padding: .7rem 1.4rem;
+  font: inherit; font-weight: 600; font-size: 1rem; text-decoration: none;
+  border: 1px solid transparent; border-radius: 10px; cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+}
+.btn-primary { background: var(--accent); color: var(--ink-on-accent); }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-primary:active { transform: translateY(1px); }
+.btn-ghost { background: rgba(255, 255, 255, .03); border-color: var(--border-strong); color: var(--text); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn[disabled] { opacity: .6; cursor: not-allowed; }
+
+/* ---------- Header & nav ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 60;
+  background: rgba(10, 14, 19, .82);
+  -webkit-backdrop-filter: blur(12px);
+          backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s ease;
+}
+.site-header.scrolled { border-bottom-color: var(--border); }
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: .25rem 1rem; min-height: var(--header-h);
+}
+.brand {
+  display: inline-flex; align-items: center; gap: .55rem; min-height: 44px;
+  color: var(--text); text-decoration: none; font-weight: 700; font-size: 1.15rem;
+}
+.brand svg { width: 26px; height: 26px; color: var(--accent); flex: none; }
+
+.nav-toggle {
+  display: none; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 10px;
+  background: transparent; border: 1px solid var(--border-strong);
+  color: var(--text); cursor: pointer;
+}
+.nav-toggle svg { width: 22px; height: 22px; }
+.nav-toggle .icon-close { display: none; }
+.nav-toggle[aria-expanded="true"] .icon-open { display: none; }
+.nav-toggle[aria-expanded="true"] .icon-close { display: block; }
+
+/* Mobile-first nav. With no JS, links simply wrap below the brand. */
+.primary-nav { flex: 1 1 100%; order: 3; }
+.primary-nav ul {
+  list-style: none; display: flex; flex-wrap: wrap; align-items: center;
+  gap: .1rem .25rem; margin: 0; padding: 0 0 .8rem;
+}
+.primary-nav a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  padding: .55rem .7rem; border-radius: 8px;
+  color: var(--muted); text-decoration: none; font-size: .95rem;
+}
+.primary-nav a:hover { color: var(--text); background: rgba(255, 255, 255, .05); }
+.primary-nav .nav-cta {
+  background: var(--accent); color: var(--ink-on-accent);
+  font-weight: 600; padding: .5rem 1rem; min-height: 2.5rem;
+}
+.primary-nav .nav-cta:hover { background: var(--accent-hover); color: var(--ink-on-accent); }
+
+/* JS-enhanced mobile nav: collapsible behind the toggle */
+@media (max-width: 47.99em) {
+  .js .nav-toggle { display: inline-flex; }
+  .js .primary-nav { display: none; }
+  .js .primary-nav.open { display: block; }
+  .js .primary-nav ul { flex-direction: column; align-items: stretch; gap: .15rem; padding: .4rem 0 1rem; }
+  .js .primary-nav a { padding: .75rem .9rem; font-size: 1.02rem; }
+  .js .primary-nav .nav-cta { justify-content: center; margin-top: .5rem; padding: .7rem 1rem; }
+}
+@media (min-width: 48em) {
+  .header-inner { flex-wrap: nowrap; }
+  .primary-nav { flex: 0 1 auto; order: 0; }
+  .primary-nav ul { padding: 0; flex-wrap: nowrap; gap: .15rem; }
+}
+
+/* ---------- Hero ---------- */
+.hero { padding: clamp(3rem, 8vw, 5.5rem) 0 clamp(2.5rem, 6vw, 4rem); }
+.hero-grid { display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 56em) { .hero-grid { grid-template-columns: 1.05fr .95fr; gap: 3rem; } }
+.hero h1 { font-size: clamp(2.15rem, 5.4vw, 3.7rem); margin: 0 0 1.1rem; }
+.gradient-text { color: var(--accent); }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .gradient-text {
+    background: linear-gradient(92deg, var(--accent) 20%, var(--cyan));
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+  }
+}
+.lede { color: var(--muted); font-size: clamp(1.05rem, 1.5vw, 1.22rem); max-width: 38rem; margin: 0 0 1.9rem; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+@media (max-width: 26em) { .hero-ctas .btn { width: 100%; } }
+
+/* Terminal card */
+.terminal-card {
+  margin: 0; background: var(--bg-soft);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, .4);
+}
+.terminal-bar {
+  display: flex; align-items: center; gap: .45rem;
+  padding: .75rem 1rem; border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, .03);
+}
+.terminal-bar .dot { width: 11px; height: 11px; border-radius: 50%; }
+.dot-r { background: #f87171; } .dot-y { background: #fbbf24; } .dot-g { background: #34d399; }
+.terminal-title { margin-left: .5rem; font-family: var(--mono); font-size: .76rem; color: var(--faint); }
+.terminal-card pre {
+  margin: 0; padding: 1.15rem 1.25rem 1.3rem;
+  font-family: var(--mono); font-size: .82rem; line-height: 1.75;
+  color: #c9d6e3; overflow-x: auto;
+}
+.tok-prompt, .tok-ok { color: var(--accent); }
+.tok-dim { color: var(--faint); }
+.tok-hl { color: var(--cyan); }
+.tok-cmd { color: #e9eff6; font-weight: 600; }
+
+/* Stats strip */
+.stats {
+  display: grid; grid-template-columns: 1fr; gap: 1px;
+  background: var(--border); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+}
+@media (min-width: 34em) { .stats { grid-template-columns: repeat(3, 1fr); } }
+.stats > div { background: var(--surface); padding: 1.1rem 1.3rem; }
+.stats dt {
+  font-family: var(--mono); font-size: .72rem; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--faint);
+}
+.stats dd { margin: .25rem 0 0; font-size: clamp(1.45rem, 2.6vw, 1.9rem); font-weight: 700; letter-spacing: -.01em; }
+.stats .unit { font-size: .85rem; font-weight: 500; color: var(--muted); margin-left: .25rem; }
+
+/* ---------- Social proof ---------- */
+.logos { padding: 1rem 0 .5rem; }
+.logos p {
+  text-align: center; font-family: var(--mono); font-size: .74rem;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--faint);
+  margin: 0 0 1.1rem;
+}
+.logos ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 2.4rem; margin: 0; padding: 0; }
+.logos li { font-family: var(--mono); font-weight: 600; font-size: .95rem; letter-spacing: .05em; color: #b7c5d6; white-space: nowrap; }
+
+/* ---------- Generic section ---------- */
+.section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+.section-head { max-width: 46rem; margin-bottom: clamp(2rem, 4.5vw, 3rem); }
+.section-head h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); margin: 0 0 .8rem; }
+.section-head p { color: var(--muted); font-size: 1.05rem; margin: 0; }
+
+/* ---------- Features ---------- */
+.features-grid { display: grid; gap: 1rem; }
+@media (min-width: 36em) { .features-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 62em) { .features-grid { grid-template-columns: repeat(3, 1fr); } }
+.feature-card {
+  background: linear-gradient(180deg, var(--surface), var(--bg-soft));
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.5rem; transition: border-color .2s ease, transform .2s ease;
+}
+.feature-card:hover { border-color: var(--border-strong); }
+@media (prefers-reduced-motion: no-preference) {
+  .feature-card:hover { transform: translateY(-3px); }
+}
+.feature-icon {
+  width: 44px; height: 44px; border-radius: 11px;
+  display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent); margin-bottom: 1rem;
+}
+.feature-icon svg { width: 22px; height: 22px; }
+.feature-card h3 { font-size: 1.07rem; margin: 0 0 .5rem; }
+.feature-card p { color: var(--muted); font-size: .95rem; margin: 0; }
+
+/* ---------- How it works ---------- */
+.steps { display: grid; gap: 1.25rem; }
+@media (min-width: 62em) { .steps { grid-template-columns: repeat(3, 1fr); } }
+.step {
+  display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.4rem;
+}
+.step-num {
+  font-family: var(--mono); font-size: .74rem; letter-spacing: .14em;
+  color: var(--accent); text-transform: uppercase; margin-bottom: .5rem;
+}
+.step h3 { margin: 0 0 .45rem; font-size: 1.05rem; }
+.step > p { color: var(--muted); font-size: .95rem; margin: 0 0 1rem; }
+.code-block {
+  margin: auto 0 0; background: var(--bg-soft);
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: .9rem 1rem; font-family: var(--mono);
+  font-size: .78rem; line-height: 1.7; color: #c9d6e3;
+  overflow-x: auto; white-space: pre;
+}
+.terminal-card pre:focus-visible,
+.code-block:focus-visible,
+.table-wrap:focus-visible { outline-offset: -3px; }
+
+/* ---------- Benchmarks ---------- */
+.table-wrap {
+  overflow-x: auto; border: 1px solid var(--border);
+  border-radius: var(--radius); background: var(--surface);
+}
+.bench-table { width: 100%; min-width: 40rem; border-collapse: collapse; font-size: .95rem; }
+.bench-table caption { text-align: left; padding: 1.1rem 1.25rem .3rem; color: var(--faint); font-size: .84rem; }
+.bench-table th, .bench-table td {
+  padding: .85rem 1.25rem; text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+.bench-table thead th {
+  font-family: var(--mono); font-size: .74rem; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--faint); font-weight: 600;
+}
+.bench-table tbody th { font-weight: 600; }
+.bench-table tbody tr:last-child th,
+.bench-table tbody tr:last-child td { border-bottom: 0; }
+.bench-table .vg { color: var(--accent); font-weight: 700; white-space: nowrap; }
+.bench-table .adv { font-family: var(--mono); font-size: .84rem; color: var(--cyan); white-space: nowrap; }
+.fine-print { font-size: .84rem; color: var(--faint); margin: .9rem 0 0; }
+
+/* ---------- Testimonials ---------- */
+.quotes { display: grid; gap: 1.25rem; }
+@media (min-width: 56em) { .quotes { grid-template-columns: 1fr 1fr; } }
+.quote-card {
+  margin: 0; background: var(--surface);
+  border: 1px solid var(--border); border-left: 3px solid var(--accent);
+  border-radius: var(--radius); padding: 1.6rem;
+}
+.quote-card p { font-size: 1.08rem; line-height: 1.6; margin: 0 0 1.1rem; }
+.quote-card footer { color: var(--muted); font-size: .9rem; }
+.quote-card footer strong { color: var(--text); font-weight: 600; }
+
+/* ---------- FAQ ---------- */
+.faq-list { display: grid; gap: .75rem; max-width: 50rem; }
+.faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.faq-item[open] { border-color: var(--border-strong); }
+.faq-item summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .95rem 1.2rem; font-weight: 600; font-size: 1rem; min-height: 44px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+"; flex: none; font-family: var(--mono);
+  font-size: 1.3rem; line-height: 1; color: var(--accent);
+}
+.faq-item[open] summary::after { content: "−"; }
+.faq-body { padding: 0 1.2rem 1.1rem; color: var(--muted); margin: 0; }
+
+/* ---------- Demo section & form ---------- */
+.demo-section {
+  border-top: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(74, 222, 128, .05), transparent 40%);
+}
+.demo-grid { display: grid; gap: 2.25rem; align-items: start; }
+@media (min-width: 56em) { .demo-grid { grid-template-columns: 1fr 1.05fr; gap: 3rem; } }
+.demo-points { list-style: none; margin: 1.6rem 0; padding: 0; display: grid; gap: .85rem; }
+.demo-points li { display: flex; gap: .7rem; align-items: flex-start; color: var(--muted); }
+.demo-points li::before {
+  content: "✓"; flex: none; width: 1.4rem; height: 1.4rem;
+  display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent);
+  border-radius: 50%; font-size: .8rem; font-weight: 700; margin-top: .15rem;
+}
+.demo-alt { color: var(--muted); font-size: .95rem; margin: 0; }
+.demo-alt a { color: var(--accent); }
+
+.form-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: clamp(1.25rem, 3vw, 2rem);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+}
+.form-card h3 { margin: 0 0 1.25rem; font-size: 1.2rem; }
+.field { margin-bottom: 1.05rem; }
+.field label { display: block; font-weight: 600; font-size: .93rem; margin-bottom: .4rem; }
+.req { color: var(--accent); }
+.field input, .field select, .field textarea {
+  width: 100%; font: inherit; font-size: 1rem; color: var(--text);
+  background: var(--bg-soft); border: 1px solid var(--border-strong);
+  border-radius: 10px; padding: .7rem .9rem; min-height: 2.75rem;
+}
+.field textarea { min-height: 6.5rem; resize: vertical; line-height: 1.5; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+.field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: var(--danger); }
+.hint { font-size: .82rem; color: var(--faint); margin: .4rem 0 0; }
+#message-count.warn { color: #fbbf24; }
+.field-error { font-size: .86rem; color: var(--danger); margin: .4rem 0 0; }
+.form-summary {
+  border: 1px solid var(--danger); background: var(--danger-soft);
+  border-radius: 10px; padding: .95rem 1.15rem; margin-bottom: 1.2rem;
+}
+.form-summary:focus { outline: none; }
+.form-summary p { margin: 0 0 .4rem; font-weight: 700; color: var(--danger); font-size: .95rem; }
+.form-summary ul { margin: 0; padding-left: 1.15rem; }
+.form-summary li { margin: .15rem 0; }
+.form-summary a { color: var(--danger-link); }
+.form-actions { margin-top: 1.25rem; }
+.form-actions .btn { width: 100%; }
+@media (min-width: 30em) { .form-actions .btn { width: auto; min-width: 12rem; } }
+.form-status { min-height: 1.3em; margin: .85rem 0 0; font-size: .88rem; color: var(--muted); }
+
+/* Honeypot: invisible to humans and assistive tech, irresistible to bots */
+.hp { position: absolute !important; left: -9999px !important; top: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.noscript-note {
+  border: 1px solid var(--border-strong); border-radius: 10px;
+  padding: .9rem 1.1rem; margin: 1rem 0 0;
+  color: var(--muted); font-size: .92rem;
+}
+
+.success-panel { text-align: center; padding: 1.25rem .25rem; }
+.success-icon {
+  width: 58px; height: 58px; margin: 0 auto 1.1rem;
+  border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent);
+}
+.success-icon svg { width: 28px; height: 28px; }
+.success-panel h3 { margin: 0 0 .6rem; font-size: 1.3rem; }
+.success-panel p { color: var(--muted); max-width: 26rem; margin: 0 auto 1.4rem; overflow-wrap: anywhere; }
+.success-panel .highlight { color: var(--text); font-weight: 600; }
+
+/* ---------- Footer ---------- */
+.site-footer { border-top: 1px solid var(--border); padding: 2.5rem 0 2rem; }
+.footer-inner { display: grid; gap: 1.4rem; }
+@media (min-width: 48em) { .footer-inner { grid-template-columns: 1fr auto; align-items: start; } }
+.footer-brand { display: flex; align-items: center; gap: .55rem; font-weight: 700; }
+.footer-brand svg { width: 22px; height: 22px; color: var(--accent); }
+.footer-tag { color: var(--muted); font-size: .9rem; margin: .4rem 0 0; }
+.footer-status {
+  display: flex; align-items: center; gap: .55rem;
+  color: var(--muted); font-size: .85rem; font-family: var(--mono);
+  margin: 1.1rem 0 0;
+}
+.status-dot {
+  width: 9px; height: 9px; border-radius: 50%; flex: none;
+  background: var(--accent); box-shadow: 0 0 0 4px rgba(74, 222, 128, .15);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .status-dot { animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(74, 222, 128, .18); }
+    50%      { box-shadow: 0 0 0 6px rgba(74, 222, 128, .05); }
+  }
+}
+.footer-right { display: grid; gap: .8rem; }
+@media (min-width: 48em) { .footer-right { justify-items: end; text-align: right; } }
+.footer-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin: 0; padding: 0; }
+.footer-nav a { display: inline-block; padding: .5rem 0; color: var(--muted); text-decoration: none; font-size: .92rem; }
+.footer-nav a:hover { color: var(--text); }
+.footer-legal { color: var(--faint); font-size: .84rem; margin: 0; }
+
+/* ---------- Scroll reveal (JS-gated; content visible without JS) ---------- */
+.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- Motion preferences ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* ---------- Forced colors (Windows High Contrast) ---------- */
+@media (forced-colors: active) {
+  .btn, .nav-toggle, .field input, .field select, .field textarea,
+  .feature-card, .form-card, .terminal-card, .faq-item, .quote-card,
+  .step, .table-wrap, .stats, .form-summary, .noscript-note {
+    border: 1px solid ButtonText;
+  }
+}
+
+/* ---------- Print ---------- */
+@media print {
+  body { background: #fff; color: #000; }
+  body::before, .site-header, .hero-ctas, .footer-nav, .form-card { display: none !important; }
+  .section, .hero { padding: 1.2rem 0; }
+  a { color: #000; }
+  .terminal-card pre, .code-block { white-space: pre-wrap; border: 1px solid #999; color: #000; background: #fff; }
+  .terminal-card, .feature-card, .step, .quote-card, .faq-item, .table-wrap, .stats { box-shadow: none; background: #fff; color: #000; border-color: #999; }
+  .stats dt, .bench-table caption, .lede, .section-head p, .feature-card p, .step > p, .quote-card footer, .faq-body, .fine-print, .footer-tag, .footer-status, .footer-legal { color: #333; }
+  .bench-table .vg, .bench-table .adv, .tok-prompt, .tok-ok, .tok-dim, .tok-hl, .tok-cmd { color: #000; }
+}
+</style>
+</head>
+<body id="top">
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Vectorgrid — back to top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+        <rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/>
+        <path d="M3.5 9.2h17M3.5 14.8h17M9.2 3.5v17M14.8 3.5v17"/>
+      </svg>
+      <span>Vectorgrid</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18"/>
+      </svg>
+    </button>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#benchmarks">Benchmarks</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a class="nav-cta" href="#demo">Request a demo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- ===================== Hero ===================== -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Time-series database for infrastructure</p>
+          <h1 id="hero-heading">Millions of metrics in. <span class="gradient-text">Milliseconds out.</span></h1>
+          <p class="lede">Vectorgrid is the time-series engine built for the people who get paged. Ingest at full throttle, query at any cardinality, and alert before your users notice — without a PhD in capacity planning.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#demo">Request a demo</a>
+            <a class="btn btn-ghost" href="#how">See how it works</a>
+          </div>
+        </div>
+
+        <figure class="terminal-card">
+          <div class="terminal-bar" aria-hidden="true">
+            <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+            <span class="terminal-title">vgrid — prod-us-east-1</span>
+          </div>
+          <pre tabindex="0" role="region" aria-label="Terminal example: streaming 12.4 million samples per second and running a p99 latency query that returns in 8 milliseconds"><code><span class="tok-prompt">$</span> <span class="tok-cmd">vgrid ingest --config prod.yaml</span>
+<span class="tok-ok">✓ streaming</span> 12,400,000 samples/s <span class="tok-dim">·</span> 0 dropped <span class="tok-dim">·</span> p99 ack 3.1 ms
+
+<span class="tok-dim"># p99 API latency, 30s buckets, last hour</span>
+<span class="tok-prompt">&gt;</span> <span class="tok-cmd">SELECT p99(http_latency_ms)</span>
+    <span class="tok-cmd">FROM</span> metrics
+    <span class="tok-cmd">WHERE</span> service = 'checkout'
+      <span class="tok-cmd">AND</span> region = 'us-east-1'
+    <span class="tok-cmd">SINCE</span> now() - 1h <span class="tok-cmd">GROUP BY</span> 30s;
+
+<span class="tok-ok">42 rows</span> <span class="tok-dim">in</span> <span class="tok-hl">8 ms</span></code></pre>
+        </figure>
+      </div>
+
+      <dl class="stats">
+        <div>
+          <dt>Sustained ingest, per node</dt>
+          <dd>12.4M<span class="unit">samples/s</span></dd>
+        </div>
+        <div>
+          <dt>p99 query latency</dt>
+          <dd>8<span class="unit">ms</span></dd>
+        </div>
+        <div>
+          <dt>Compression ratio</dt>
+          <dd>30:1<span class="unit">typical</span></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ===================== Social proof ===================== -->
+  <section class="logos reveal" aria-label="Customers">
+    <div class="container">
+      <p>Trusted by on-call teams at</p>
+      <ul>
+        <li>Helios Systems</li>
+        <li>Northwind</li>
+        <li>Craftbase</li>
+        <li>Lumen Grid</li>
+        <li>Orbital</li>
+        <li>Packetline</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== Features ===================== -->
+  <section class="section" id="features" aria-labelledby="features-heading">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Why Vectorgrid</p>
+        <h2 id="features-heading">Built for the write-heavy, query-hungry reality of infra</h2>
+        <p>Most databases wilt under metrics workloads. Vectorgrid was designed for them — from the storage engine up.</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9m0 0L8.5 8.5M12 12l3.5-3.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          </div>
+          <h3>Write-heavy by design</h3>
+          <p>An LSM storage engine purpose-built for metrics: 12M+ samples/sec per node, tolerant of out-of-order writes, late data, and bursty scrape intervals.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 21 21"/></svg>
+          </div>
+          <h3>Vectorized query engine</h3>
+          <p>Columnar execution scans billions of points in milliseconds. PromQL-compatible out of the box, so every dashboard and alert you have keeps working.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12H4m3.5-3L5 12l2.5 3M14 12h6m-3.5-3L19 12l-2.5 3"/></svg>
+          </div>
+          <h3>30:1 compression</h3>
+          <p>Delta-of-delta timestamps and XOR-encoded values shrink a billion samples to about 11&nbsp;GB. Retention stops being a budget meeting.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5" cy="5" r="1.6"/><circle cx="12" cy="7.5" r="1.6"/><circle cx="19" cy="5" r="1.6"/><circle cx="7.5" cy="13.5" r="1.6"/><circle cx="15" cy="14.5" r="1.6"/><circle cx="19" cy="19" r="1.6"/><circle cx="5" cy="19" r="1.6"/></svg>
+          </div>
+          <h3>High cardinality, no drama</h3>
+          <p>Tens of millions of active series per cluster with per-tenant guardrails. One runaway label set gets isolated — your cluster stays up.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>
+          </div>
+          <h3>Alerts that fire on time</h3>
+          <p>Streaming rule evaluation with sub-second detection, routed natively to PagerDuty, Slack, and webhooks. No more alert lag during incidents.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+          </div>
+          <h3>Automatic rollups</h3>
+          <p>Downsampling and retention tiers keep one-second resolution hot for days and decade-long history cheap. Manage it with policies, not cron jobs.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== How it works ===================== -->
+  <section class="section" id="how" aria-labelledby="how-heading">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-heading">From agent to answer in three steps</h2>
+        <p>No sidecars, no ceremony. Point your existing exporters at Vectorgrid and start querying.</p>
+      </div>
+
+      <div class="steps">
+        <article class="step reveal">
+          <p class="step-num">Step 01</p>
+          <h3>Instrument</h3>
+          <p>Scrape with our agent or push directly — OpenMetrics, Prometheus remote-write, and line protocol all accepted.</p>
+          <pre class="code-block" tabindex="0" role="region" aria-label="Agent configuration example"><code><span class="tok-dim"># vectorgrid-agent.yaml</span>
+scrape:
+  - job: node
+    interval: 1s
+  - job: envoy
+    interval: 1s
+remote_write: https://vgrid:9200</code></pre>
+        </article>
+
+        <article class="step reveal">
+          <p class="step-num">Step 02</p>
+          <h3>Ingest</h3>
+          <p>Writes are acknowledged in single-digit milliseconds and replicated before the ACK leaves the building.</p>
+          <pre class="code-block" tabindex="0" role="region" aria-label="Line protocol example"><code><span class="tok-dim"># line protocol</span>
+http_latency_ms{
+  service="checkout",
+  region="us-east-1"
+} 4.2 1735689600</code></pre>
+        </article>
+
+        <article class="step reveal">
+          <p class="step-num">Step 03</p>
+          <h3>Query &amp; alert</h3>
+          <p>PromQL when you want familiarity, VQL when you want horsepower. Alerts evaluate as data lands.</p>
+          <pre class="code-block" tabindex="0" role="region" aria-label="Alert rule example"><code><span class="tok-dim"># alert rule</span>
+alert: HighP99Latency
+expr: p99(http_latency_ms)[5m] &gt; 250
+for: 2m
+route: pagerduty:sre</code></pre>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Benchmarks ===================== -->
+  <section class="section" id="benchmarks" aria-labelledby="bench-heading">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Benchmarks</p>
+        <h2 id="bench-heading">Faster where it matters</h2>
+        <p>Same hardware, same dataset, different decade of storage-engine design.</p>
+      </div>
+
+      <div class="table-wrap reveal" tabindex="0" role="region" aria-label="Benchmark comparison table — scroll horizontally if needed">
+        <table class="bench-table">
+          <caption>Vectorgrid 2.4 vs. a widely used open-source TSDB — single node, 32 vCPU / 128&nbsp;GB RAM, NVMe. Dataset: 10B samples, 2M active series.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Metric</th>
+              <th scope="col">Vectorgrid</th>
+              <th scope="col">Legacy OSS TSDB</th>
+              <th scope="col">Advantage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Sustained ingest</th>
+              <td class="vg">12.4M samples/s</td>
+              <td>1.9M samples/s</td>
+              <td class="adv">6.5× faster</td>
+            </tr>
+            <tr>
+              <th scope="row">p99 query latency — 1h window</th>
+              <td class="vg">8 ms</td>
+              <td>210 ms</td>
+              <td class="adv">26× faster</td>
+            </tr>
+            <tr>
+              <th scope="row">p99 query latency — 30d window</th>
+              <td class="vg">240 ms</td>
+              <td>6.1 s</td>
+              <td class="adv">25× faster</td>
+            </tr>
+            <tr>
+              <th scope="row">Storage per 1B samples</th>
+              <td class="vg">11 GB</td>
+              <td>330 GB</td>
+              <td class="adv">30× smaller</td>
+            </tr>
+            <tr>
+              <th scope="row">Cold-start recovery</th>
+              <td class="vg">40 s</td>
+              <td>18 min</td>
+              <td class="adv">27× faster</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine-print">Internal benchmark, June 2025, reproducible with <code>vgrid bench</code> on the same dataset. Your mileage may vary — bring your own workload to the demo.</p>
+    </div>
+  </section>
+
+  <!-- ===================== Testimonials ===================== -->
+  <section class="section" aria-labelledby="quotes-heading">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">From the pager trenches</p>
+        <h2 id="quotes-heading">Teams that sleep through the night</h2>
+      </div>
+      <div class="quotes">
+        <blockquote class="quote-card reveal">
+          <p>“We replaced a three-system metrics stack with Vectorgrid. Our p99 dashboard latency went from ‘go get coffee’ to ‘already on screen’ — and the storage bill dropped 70%.”</p>
+          <footer><strong>Priya Raghavan</strong> · Staff SRE, Helios Systems</footer>
+        </blockquote>
+        <blockquote class="quote-card reveal">
+          <p>“First database that has ever made our cardinality problems boring. During our last incident, Vectorgrid was the only part of the stack I didn’t have to think about.”</p>
+          <footer><strong>Marcus Chen</strong> · Principal Engineer, Orbital</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="section" id="faq" aria-labelledby="faq-heading">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-heading">Questions SREs actually ask</h2>
+      </div>
+
+      <div class="faq-list reveal">
+        <details class="faq-item">
+          <summary>How is Vectorgrid deployed?</summary>
+          <p class="faq-body">However you like it: a single static binary, a Kubernetes operator, or our managed cloud. Most teams start with the operator and are ingesting within an afternoon.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is it really PromQL-compatible?</summary>
+          <p class="faq-body">Yes. Vectorgrid speaks PromQL and the Prometheus remote-write protocol, so your Grafana dashboards, recording rules, and existing exporters work unchanged. We also ship VQL for workloads that outgrow PromQL.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What happens when cardinality explodes?</summary>
+          <p class="faq-body">Nothing dramatic. The index is built for tens of millions of active series per cluster, with per-tenant guardrails and backpressure instead of throttling cliffs. A runaway label set gets isolated and reported — it doesn’t take your cluster down.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does pricing work?</summary>
+          <p class="faq-body">Self-hosted is licensed per node, with an unlimited-cardinality community tier for non-production use. Managed cloud is usage-based on samples ingested and retention. No per-metric pricing, ever.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can we migrate from Prometheus, InfluxDB, or M3?</summary>
+          <p class="faq-body">Yes — dual-write mode mirrors your existing remote-write traffic while backfill tooling imports history. Most migrations run in parallel for a week, then cut over with a config change.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Demo request ===================== -->
+  <section class="section demo-section" id="demo" aria-labelledby="demo-heading">
+    <div class="container">
+      <div class="demo-grid">
+        <div class="reveal">
+          <p class="eyebrow">Request a demo</p>
+          <h2 id="demo-heading">See it on your data</h2>
+          <p class="lede" style="margin-bottom:0">Thirty minutes, your workload, our engineers. We’ll bring a cluster; you bring the ugliest query you have.</p>
+          <ul class="demo-points">
+            <li>Live ingest at 10M+ samples/s on your data shape</li>
+            <li>Cardinality stress-test — bring your worst label sets</li>
+            <li>Migration plan from Prometheus, InfluxDB, or M3 in the first call</li>
+            <li>Proof-of-concept cluster within one week</li>
+          </ul>
+          <p class="demo-alt">Prefer email? Write to <a href="mailto:demo@vectorgrid.io">demo@vectorgrid.io</a> — a human replies within one business day.</p>
+        </div>
+
+        <div class="form-card reveal">
+          <h3>Tell us where to reach you</h3>
+
+          <form id="demo-form" action="#demo" method="get">
+            <div class="form-summary" id="form-summary" role="alert" tabindex="-1" hidden>
+              <p>There’s a problem with your request:</p>
+              <ul></ul>
+            </div>
+
+            <div class="field">
+              <label for="name">Full name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="name" name="name" autocomplete="name" maxlength="100" required aria-describedby="name-error">
+              <p class="field-error" id="name-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="email">Work email <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" inputmode="email" autocomplete="email" maxlength="120" required aria-describedby="email-hint email-error">
+              <p class="hint" id="email-hint">Used only to schedule your demo. No newsletters, ever.</p>
+              <p class="field-error" id="email-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="company">Company <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="company" name="company" autocomplete="organization" maxlength="120" required aria-describedby="company-error">
+              <p class="field-error" id="company-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="volume">Current metrics volume <span style="font-weight:400;color:var(--faint)">(optional)</span></label>
+              <select id="volume" name="volume">
+                <option value="">Select a range…</option>
+                <option value="under-100k">Under 100K samples/sec</option>
+                <option value="100k-1m">100K–1M samples/sec</option>
+                <option value="1m-10m">1M–10M samples/sec</option>
+                <option value="over-10m">Over 10M samples/sec</option>
+                <option value="unknown">Not sure yet</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="message">What should we dig into? <span style="font-weight:400;color:var(--faint)">(optional)</span></label>
+              <textarea id="message" name="message" rows="5" maxlength="1000" aria-describedby="message-hint message-error"></textarea>
+              <p class="hint" id="message-hint"><span id="message-count">1,000 characters left</span></p>
+              <p class="field-error" id="message-error" hidden></p>
+            </div>
+
+            <!-- Spam trap: hidden from humans and assistive tech -->
+            <div class="hp" aria-hidden="true">
+              <label for="hp-website">Leave this field empty</label>
+              <input type="text" id="hp-website" name="hp-website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" id="submit-btn"><span class="btn-label">Request my demo</span></button>
+            </div>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="success-panel" id="form-success" hidden>
+            <div class="success-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg>
+            </div>
+            <h3 id="success-heading" tabindex="-1">Request received</h3>
+            <p>Thanks, <span class="highlight" id="success-name"></span> — we’ll reach out at <span class="highlight" id="success-email"></span> within one business day to schedule your technical deep dive.</p>
+            <button class="btn btn-ghost" type="button" id="again-btn">Submit another request</button>
+          </div>
+
+          <noscript>
+            <p class="noscript-note">JavaScript is disabled, so this form can’t submit in-page. Email <a href="mailto:demo@vectorgrid.io">demo@vectorgrid.io</a> and we’ll set up your demo.</p>
+          </noscript>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== Footer ===================== -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer-brand" style="margin:0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/>
+          <path d="M3.5 9.2h17M3.5 14.8h17M9.2 3.5v17M14.8 3.5v17"/>
+        </svg>
+        Vectorgrid
+      </p>
+      <p class="footer-tag">The time-series engine for people on call.</p>
+      <p class="footer-status"><span class="status-dot" aria-hidden="true"></span>All systems operational</p>
+    </div>
+    <div class="footer-right">
+      <nav class="footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#benchmarks">Benchmarks</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#demo">Request a demo</a></li>
+        </ul>
+      </nav>
+      <p class="footer-legal">© <span id="year">2025</span> Vectorgrid Systems, Inc. · No cookies. No trackers. No external requests.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var doc = document;
+  doc.documentElement.classList.add('js');
+
+  var reduceMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function prefersReducedMotion() { return reduceMotionMQ.matches; }
+
+  /* closest() helper with a fallback loop for older engines */
+  function closestEl(node, selector) {
+    while (node && node !== doc.documentElement.parentNode) {
+      if (node.nodeType === 1 && typeof node.matches === 'function' && node.matches(selector)) return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  /* ---------- Footer year ---------- */
+  var yearEl = doc.getElementById('year');
+  if (yearEl) {
+    var now = new Date().getFullYear();
+    if (now > 2025) yearEl.textContent = String(now);
+  }
+
+  /* ---------- Sticky header shadow ---------- */
+  var header = doc.querySelector('.site-header');
+  if (header) {
+    var onScroll = function () {
+      header.classList.toggle('scrolled', window.scrollY > 8);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* ---------- Mobile navigation ---------- */
+  var navToggle = doc.querySelector('.nav-toggle');
+  var primaryNav = doc.getElementById('primary-nav');
+
+  if (navToggle && primaryNav) {
+    var navIsOpen = function () { return primaryNav.classList.contains('open'); };
+    var setNavOpen = function (open) {
+      primaryNav.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+
+    navToggle.addEventListener('click', function () { setNavOpen(!navIsOpen()); });
+
+    doc.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && navIsOpen()) {
+        setNavOpen(false);
+        navToggle.focus();
+      }
+    });
+
+    primaryNav.addEventListener('click', function (e) {
+      if (closestEl(e.target, 'a')) setNavOpen(false);
+    });
+
+    doc.addEventListener('click', function (e) {
+      if (navIsOpen() && !closestEl(e.target, '.site-header')) setNavOpen(false);
+    });
+
+    var desktopMQ = window.matchMedia('(min-width: 48em)');
+    var onDesktopChange = function (e) { if (e.matches) setNavOpen(false); };
+    if (desktopMQ.addEventListener) desktopMQ.addEventListener('change', onDesktopChange);
+    else if (desktopMQ.addListener) desktopMQ.addListener(onDesktopChange);
+  }
+
+  /* ---------- Scroll reveal (progressive enhancement) ---------- */
+  var revealEls = Array.prototype.slice.call(doc.querySelectorAll('.reveal'));
+  if (revealEls.length) {
+    if (!('IntersectionObserver' in window) || prefersReducedMotion()) {
+      revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+      revealEls.forEach(function (el) { io.observe(el); });
+    }
+  }
+
+  /* ---------- Demo request form ---------- */
+  var form = doc.getElementById('demo-form');
+  if (!form) return;
+
+  /* JS takes over validation; without JS the browser's native rules still apply */
+  form.noValidate = true;
+
+  var nameInput    = doc.getElementById('name');
+  var emailInput   = doc.getElementById('email');
+  var companyInput = doc.getElementById('company');
+  var messageInput = doc.getElementById('message');
+  var honeypot     = doc.getElementById('hp-website');
+  var submitBtn    = doc.getElementById('submit-btn');
+  var submitLabel  = submitBtn ? submitBtn.querySelector('.btn-label') : null;
+  var statusEl     = doc.getElementById('form-status');
+  var summary      = doc.getElementById('form-summary');
+  var summaryList  = summary ? summary.querySelector('ul') : null;
+  var successPanel = doc.getElementById('form-success');
+  var successHead  = doc.getElementById('success-heading');
+  var successName  = doc.getElementById('success-name');
+  var successEmail = doc.getElementById('success-email');
+  var againBtn     = doc.getElementById('again-btn');
+  var msgCount     = doc.getElementById('message-count');
+
+  if (!nameInput || !emailInput || !companyInput || !messageInput || !submitBtn) return;
+
+  var MSG_MAX = 1000;
+  var EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/;
+  var validated = [nameInput, emailInput, companyInput, messageInput];
+  var sending = false;
+
+  /* Character counter for the message field */
+  function updateCount() {
+    if (!msgCount) return;
+    var remaining = MSG_MAX - messageInput.value.length;
+    msgCount.textContent = remaining.toLocaleString() + ' character' + (remaining === 1 ? '' : 's') + ' left';
+    msgCount.classList.toggle('warn', remaining <= 100);
+  }
+  messageInput.addEventListener('input', updateCount);
+  updateCount();
+
+  function setFieldError(field, message) {
+    var err = doc.getElementById(field.id + '-error');
+    if (!err) return;
+    if (message) {
+      err.textContent = message;
+      err.hidden = false;
+      field.setAttribute('aria-invalid', 'true');
+    } else {
+      err.textContent = '';
+      err.hidden = true;
+      field.removeAttribute('aria-invalid');
+    }
+  }
+
+  function validateField(field) {
+    var value = field.value.trim();
+    var message = '';
+    switch (field.id) {
+      case 'name':
+        if (!value) message = 'Enter your full name.';
+        else if (value.length < 2) message = 'Name must be at least 2 characters.';
+        break;
+      case 'email':
+        if (!value) message = 'Enter your work email.';
+        else if (value.length > 120 || !EMAIL_RE.test(value)) message = 'That email doesn’t look right — it should look like you@company.com.';
+        break;
+      case 'company':
+        if (!value) message = 'Enter your company or organization.';
+        break;
+      case 'message':
+        if (field.value.length > MSG_MAX) message = 'Keep your message under ' + MSG_MAX.toLocaleString() + ' characters.';
+        break;
+    }
+    setFieldError(field, message);
+    return message;
+  }
+
+  validated.forEach(function (field) {
+    field.addEventListener('blur', function () { validateField(field); });
+    field.addEventListener('input', function () {
+      if (field.getAttribute('aria-invalid') === 'true') validateField(field);
+    });
+  });
+
+  function hideSummary() {
+    if (!summary) return;
+    summary.hidden = true;
+    if (summaryList) summaryList.innerHTML = '';
+  }
+
+  function showSummary(errors) {
+    if (!summary || !summaryList) return;
+    summaryList.innerHTML = '';
+    errors.forEach(function (item) {
+      var li = doc.createElement('li');
+      var link = doc.createElement('a');
+      link.href = '#' + item.field.id;
+      link.textContent = item.message;
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        item.field.focus();
+      });
+      li.appendChild(link);
+      summaryList.appendChild(li);
+    });
+    summary.hidden = false;
+    summary.focus();
+  }
+
+  function succeed() {
+    /* textContent only — user input is never injected as HTML */
+    successName.textContent = nameInput.value.trim();
+    successEmail.textContent = emailInput.value.trim();
+    form.hidden = true;
+    successPanel.hidden = false;
+    if (statusEl) statusEl.textContent = '';
+    successHead.focus();
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sending) return; /* guard against double submission */
+
+    var errors = [];
+    validated.forEach(function (field) {
+      var message = validateField(field);
+      if (message) errors.push({ field: field, message: message });
+    });
+
+    if (errors.length) {
+      if (statusEl) statusEl.textContent = '';
+      showSummary(errors);
+      return;
+    }
+    hideSummary();
+
+    /* Honeypot: silently accept so bots think they won */
+    if (honeypot && honeypot.value) { succeed(); return; }
+
+    sending = true;
+    submitBtn.disabled = true;
+    if (submitLabel) submitLabel.textContent = 'Sending…';
+    if (statusEl) statusEl.textContent = 'Sending your request…';
+
+    /* Simulated round-trip; replace with a fetch() to your endpoint in production */
+    window.setTimeout(function () {
+      sending = false;
+      submitBtn.disabled = false;
+      if (submitLabel) submitLabel.textContent = 'Request my demo';
+      succeed();
+    }, 1100);
+  });
+
+  if (againBtn) {
+    againBtn.addEventListener('click', function () {
+      form.reset();
+      validated.forEach(function (field) { setFieldError(field, ''); });
+      hideSummary();
+      updateCount();
+      if (statusEl) statusEl.textContent = '';
+      if (honeypot) honeypot.value = '';
+      successPanel.hidden = true;
+      form.hidden = false;
+      nameInput.focus();
+    });
+  }
+})();
+</script>
+</body>
+</html>

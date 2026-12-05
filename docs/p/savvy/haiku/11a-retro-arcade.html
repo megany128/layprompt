@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ghost Level: 85 arcade cabinets from 1978 to 1996 and 22 pinball tables. $14 cover, free play, beer and pizza by the slice, and a Friday night tournament.">
+  <title>Ghost Level Arcade</title>
+  <style>
+    :root {
+      --bg: #120c1f;
+      --panel: #1d1533;
+      --panel-2: #2a1f47;
+      --text: #f5f0e6;
+      --muted: #c9c0d9;          /* contrast on --bg and --panel is above 7:1 */
+      --accent: #ffd23f;         /* yellow: buttons, headings */
+      --accent-ink: #120c1f;
+      --cyan: #5ef2ff;
+      --danger: #ff9b8f;
+      --ok: #8dffb0;
+      --radius: 14px;
+      --focus: 3px solid var(--cyan);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
+    img, svg { max-width: 100%; display: block; }
+    a { color: var(--cyan); }
+    h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
+    h1 { font-size: clamp(2.2rem, 8vw, 4.2rem); color: var(--accent); letter-spacing: .02em; }
+    h2 { font-size: clamp(1.6rem, 5vw, 2.4rem); color: var(--accent); }
+    h3 { font-size: 1.25rem; color: var(--text); }
+    p { margin: 0 0 1em; }
+
+    :focus-visible { outline: var(--focus); outline-offset: 3px; }
+
+    .skip-link {
+      position: absolute; left: 1rem; top: -100px;
+      background: var(--accent); color: var(--accent-ink);
+      padding: .75rem 1rem; border-radius: 8px; font-weight: 700; z-index: 10;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    .wrap { width: min(1100px, 100% - 2rem); margin-inline: auto; }
+    section { padding: 3.5rem 0; border-top: 1px solid var(--panel-2); }
+
+    /* Header and nav */
+    header.site {
+      padding: 1rem 0;
+      background: var(--panel);
+      border-bottom: 1px solid var(--panel-2);
+    }
+    .brand { font-weight: 800; font-size: 1.2rem; color: var(--accent); text-decoration: none; }
+    nav ul {
+      list-style: none; margin: .6rem 0 0; padding: 0;
+      display: flex; flex-wrap: wrap; gap: .25rem .5rem;
+    }
+    nav a {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 0 .75rem;
+      color: var(--text); text-decoration: none; border-radius: 999px;
+    }
+    nav a:hover, nav a:focus-visible { background: var(--panel-2); }
+
+    /* Hero */
+    .hero { padding: 4rem 0 3rem; }
+    .hero p.lead { font-size: 1.2rem; color: var(--muted); max-width: 40rem; }
+    .age-notice {
+      display: inline-block; margin: 1rem 0 1.5rem; padding: .6rem 1rem;
+      border-radius: 999px; background: var(--panel-2); border: 1px solid var(--accent);
+      color: var(--text); font-weight: 600;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: .7rem 1.25rem; margin: .25rem .25rem .25rem 0;
+      border-radius: 10px; border: 2px solid var(--accent);
+      background: var(--accent); color: var(--accent-ink);
+      font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .btn:disabled { opacity: .6; cursor: not-allowed; }
+    .btn.secondary { background: transparent; color: var(--accent); }
+
+    /* Cards */
+    .grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .grid.two { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 900px) { .grid.three { grid-template-columns: repeat(3, 1fr); } }
+    .card {
+      background: var(--panel); border: 1px solid var(--panel-2);
+      border-radius: var(--radius); padding: 1.25rem;
+    }
+    .stat { font-size: 2.6rem; font-weight: 800; color: var(--accent); line-height: 1; margin-bottom: .25rem; }
+    .muted { color: var(--muted); }
+
+    /* Price */
+    .price { font-size: 3rem; font-weight: 800; color: var(--accent); line-height: 1; }
+
+    /* Tournament */
+    .tournament-box {
+      display: grid; gap: 1.5rem;
+    }
+    @media (min-width: 900px) { .tournament-box { grid-template-columns: 1fr 1.1fr; } }
+    .meter { width: 100%; height: 18px; margin: .5rem 0 .25rem; accent-color: var(--accent); }
+    .when { font-size: 1.2rem; font-weight: 700; color: var(--cyan); }
+
+    form { display: grid; gap: 1rem; }
+    .field { display: grid; gap: .35rem; }
+    label, legend { font-weight: 700; }
+    .hint { font-size: .9rem; color: var(--muted); font-weight: 400; }
+    input[type="text"], input[type="email"], input[type="tel"], select {
+      width: 100%; min-height: 48px; padding: .6rem .8rem;
+      font: inherit; font-size: 16px; /* 16px prevents iOS zoom on focus */
+      color: var(--text); background: var(--bg);
+      border: 2px solid #4a3c6e; border-radius: 10px;
+    }
+    input:focus-visible, select:focus-visible { border-color: var(--cyan); outline: var(--focus); outline-offset: 2px; }
+    input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--danger); }
+    .error { color: var(--danger); font-weight: 600; font-size: .95rem; margin: 0; }
+    .error[hidden] { display: none; }
+    .error-summary {
+      border: 2px solid var(--danger); border-radius: 10px; padding: .9rem 1rem;
+      background: #3a1a2a; color: var(--text);
+    }
+    .error-summary[hidden] { display: none; }
+    .error-summary ul { margin: .4rem 0 0 1.2rem; padding: 0; }
+    .error-summary a { color: var(--danger); }
+    fieldset {
+      border: 2px solid #4a3c6e; border-radius: 10px; padding: 1rem; margin: 0;
+      display: grid; gap: 1rem;
+    }
+    fieldset[hidden] { display: none; }
+    .check { display: flex; gap: .6rem; align-items: flex-start; font-weight: 400; }
+    .check input { width: 24px; height: 24px; margin-top: .15rem; flex: none; accent-color: var(--accent); }
+    .status {
+      padding: .9rem 1rem; border-radius: 10px; font-weight: 600;
+      background: var(--panel-2);
+    }
+    .status.ok { color: var(--ok); }
+    .status.bad { color: var(--danger); }
+    .status[hidden] { display: none; }
+    .divider { border: 0; border-top: 1px dashed #4a3c6e; margin: 1.5rem 0; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius); }
+    table { width: 100%; border-collapse: collapse; background: var(--panel); }
+    caption { text-align: left; padding: .5rem 0; color: var(--muted); }
+    th, td { padding: .75rem; text-align: left; border-bottom: 1px solid var(--panel-2); }
+    th { color: var(--accent); font-weight: 700; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    footer { padding: 2rem 0 3rem; color: var(--muted); font-size: .95rem; }
+
+    .noscript {
+      background: #3a1a2a; padding: 1rem; text-align: center; border-bottom: 1px solid var(--danger);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <noscript>
+    <div class="noscript">This site needs JavaScript for the tournament signup. You can still see the arcade info above, or call us to sign up.</div>
+  </noscript>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="#top">Ghost Level Arcade</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#visit">Visit</a></li>
+          <li><a href="#cabinets">Cabinets</a></li>
+          <li><a href="#pinball">Pinball</a></li>
+          <li><a href="#scores">High scores</a></li>
+          <li><a href="#tournament">Friday tournament</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero wrap" id="top">
+      <h1>Ghost Level Arcade</h1>
+      <p class="lead">85 cabinets from 1978 to 1996, 22 pinball tables, and free play all night once you're in. Bring your friends, your kids, and your quarters-era nostalgia.</p>
+      <p id="age-notice" class="age-notice" role="status"></p>
+      <div>
+        <a class="btn" href="#tournament">Sign up for Friday</a>
+        <a class="btn secondary" href="#visit">See the details</a>
+      </div>
+    </div>
+
+    <section id="visit">
+      <div class="wrap">
+        <h2>Visit</h2>
+        <div class="grid three">
+          <article class="card">
+            <h3>$14 cover</h3>
+            <div class="price" aria-label="Fourteen dollars">$14</div>
+            <p class="muted">Pay at the door. Once you're in, every cabinet and pinball table is free play.</p>
+          </article>
+          <article class="card">
+            <h3>Beer and pizza</h3>
+            <p>Pizza by the slice and cold beer. Beer is for 21+ guests.</p>
+          </article>
+          <article class="card">
+            <h3>Who can come in</h3>
+            <p><strong>Before 8 PM:</strong> all ages welcome, kids included.</p>
+            <p><strong>After 8 PM:</strong> 21+ only. Have a valid ID ready.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cabinets">
+      <div class="wrap">
+        <h2>85 cabinets, 1978 to 1996</h2>
+        <p class="muted">From the first wave of video games to the last big arcade years, all on the floor and all free play once you've paid the cover.</p>
+        <div class="grid three">
+          <article class="card">
+            <h3>1978 to 1984</h3>
+            <p>The early classics that started it all.</p>
+          </article>
+          <article class="card">
+            <h3>1985 to 1990</h3>
+            <p>The golden age: color, sound, and quarters in every pocket.</p>
+          </article>
+          <article class="card">
+            <h3>1991 to 1996</h3>
+            <p>The late era, with bigger screens and faster games.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pinball">
+      <div class="wrap">
+        <h2>22 pinball tables</h2>
+        <p class="muted">Pinball is part of the floor, not an extra. Every table is free play with your cover.</p>
+      </div>
+    </section>
+
+    <section id="scores">
+      <div class="wrap">
+        <h2>High score board</h2>
+        <p class="muted">Top scores across the floor. Beat one, and you're on the wall.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Top scores</caption>
+            <thead>
+              <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Game</th>
+                <th scope="col">Player</th>
+                <th scope="col" class="num">Score</th>
+                <th scope="col">Date</th>
+              </tr>
+            </thead>
+            <tbody id="score-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tournament">
+      <div class="wrap tournament-box">
+        <div>
+          <h2>Friday night tournament</h2>
+          <p id="t-when" class="when"></p>
+          <p class="muted">Free to enter with your cover. Players under 18 need a parent or guardian's contact details. Players under 21 can join before 8 PM only.</p>
+          <p id="t-count" class="status" role="status" aria-live="polite"></p>
+          <progress id="t-meter" class="meter" max="32" value="0" aria-label="Tournament spots filled"></progress>
+          <p id="t-storage-note" class="error" hidden>Your browser is blocking saved data, so signups can't be stored on this device. Please ask at the front desk.</p>
+        </div>
+
+        <div>
+          <form id="signup-form" novalidate>
+            <div id="form-errors" class="error-summary" tabindex="-1" hidden>
+              <strong>Please fix these:</strong>
+              <ul id="form-errors-list"></ul>
+            </div>
+
+            <div class="field">
+              <label for="name">Player name</label>
+              <input type="text" id="name" name="name" autocomplete="name" maxlength="80" required aria-describedby="name-hint err-name">
+              <span id="name-hint" class="hint">As you'd like it on the board.</span>
+              <p id="err-name" class="error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="120" required aria-describedby="err-email">
+              <p id="err-email" class="error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone <span class="hint">(optional)</span></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="25" aria-describedby="err-phone">
+              <p id="err-phone" class="error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="ageGroup">Age group</label>
+              <select id="ageGroup" name="ageGroup" required aria-describedby="err-ageGroup">
+                <option value="">Choose one</option>
+                <option value="under18">Under 18</option>
+                <option value="18to20">18 to 20</option>
+                <option value="21plus">21 or older</option>
+              </select>
+              <p id="err-ageGroup" class="error" hidden></p>
+            </div>
+
+            <fieldset id="guardian-fields" hidden>
+              <legend>Parent or guardian</legend>
+              <div class="field">
+                <label for="guardian">Guardian name</label>
+                <input type="text" id="guardian" name="guardian" autocomplete="off" maxlength="80" aria-describedby="err-guardian">
+                <p id="err-guardian" class="error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="guardianPhone">Guardian phone</label>
+                <input type="tel" id="guardianPhone" name="guardianPhone" autocomplete="off" inputmode="tel" maxlength="25" aria-describedby="err-guardianPhone">
+                <p id="err-guardianPhone" class="error" hidden></p>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label class="check" for="agree">
+                <input type="checkbox" id="agree" name="agree" aria-describedby="err-agree">
+                <span>I agree to the house rules and understand the cover charge.</span>
+              </label>
+              <p id="err-agree" class="error" hidden></p>
+            </div>
+
+            <div>
+              <button type="submit" class="btn" id="submit-btn">Sign up for Friday</button>
+            </div>
+            <p id="signup-status" class="status" role="status" aria-live="polite" hidden></p>
+          </form>
+
+          <hr class="divider">
+
+          <form id="cancel-form" novalidate>
+            <h3>Cancel a signup</h3>
+            <div class="field">
+              <label for="cancel-email">Email you signed up with</label>
+              <input type="email" id="cancel-email" name="cancel-email" autocomplete="email" inputmode="email" maxlength="120" aria-describedby="err-cancel">
+              <p id="err-cancel" class="error" hidden></p>
+            </div>
+            <div>
+              <button type="submit" class="btn secondary">Cancel my spot</button>
+            </div>
+            <p id="cancel-status" class="status" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Ghost Level Arcade. Must be 21+ after 8 PM. Please play responsibly.</p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    // ---- Settings (edit these) -------------------------------------------
+    var CONFIG = {
+      capacity: 32,          // spots per Friday tournament
+      tournamentDay: 5,      // 0 = Sunday ... 5 = Friday
+      tournamentHour: 19,    // 19 = 7:00 PM start. CONFIRM the real start time.
+      tournamentMinute: 0,
+      cutoffHour: 20,        // 8 PM: the arcade is 21+ at or after this hour
+      storageKey: 'ghostlevel-tournament-v1',
+      // High scores: add entries as { game, player, score, date } (date as 'YYYY-MM-DD').
+      highScores: []
+    };
+
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    function $(id) { return document.getElementById(id); }
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+    function validPhone(s) {
+      if (!/^[+\d\s().-]+$/.test(s)) return false;
+      var digits = s.replace(/\D/g, '');
+      return digits.length >= 7 && digits.length <= 15;
+    }
+
+    // ---- Dates -----------------------------------------------------------
+    // The next tournament that hasn't started yet.
+    function nextTournament(now) {
+      var daysAhead = (CONFIG.tournamentDay - now.getDay() + 7) % 7;
+      var t = new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysAhead,
+                       CONFIG.tournamentHour, CONFIG.tournamentMinute, 0, 0);
+      if (t <= now) t.setDate(t.getDate() + 7);
+      return t;
+    }
+    function tournamentId(d) {
+      return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    }
+
+    // ---- Storage (falls back to memory if the browser blocks it) ----------
+    var storageOk = true;
+    var signups = [];
+    try {
+      var raw = localStorage.getItem(CONFIG.storageKey);
+      var parsed = raw ? JSON.parse(raw) : [];
+      signups = Array.isArray(parsed) ? parsed : [];
+    } catch (err) {
+      storageOk = false;
+      signups = [];
+    }
+
+    function persist() {
+      try {
+        localStorage.setItem(CONFIG.storageKey, JSON.stringify(signups));
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    // NOTE: this page has no server. Signups are saved in this browser only.
+    // To reach the arcade, replace persist() with a POST to your backend.
+
+    function signupsFor(tid) {
+      return signups.filter(function (s) { return s.tid === tid; });
+    }
+
+    // ---- Age notice ------------------------------------------------------
+    function renderAgeNotice() {
+      var h = new Date().getHours();
+      $('age-notice').textContent = h >= CONFIG.cutoffHour
+        ? "It's after 8 PM: the arcade is 21+ only. Have your ID ready."
+        : 'Before 8 PM: all ages welcome. After 8 PM: 21+ only.';
+    }
+
+    // ---- Tournament status ------------------------------------------------
+    function renderTournament() {
+      var t = nextTournament(new Date());
+      var tid = tournamentId(t);
+      var list = signupsFor(tid);
+      var filled = Math.min(list.length, CONFIG.capacity);
+      var waitlist = Math.max(0, list.length - CONFIG.capacity);
+      var left = CONFIG.capacity - filled;
+
+      $('t-when').textContent =
+        t.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) +
+        ' at ' + t.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+
+      $('t-count').textContent = left > 0
+        ? left + ' of ' + CONFIG.capacity + ' spots left'
+        : 'Full. ' + waitlist + ' on the waitlist. Sign up to join it.';
+
+      var meter = $('t-meter');
+      meter.max = CONFIG.capacity;
+      meter.value = filled;
+
+      $('t-storage-note').hidden = storageOk;
+    }
+
+    // ---- High scores -----------------------------------------------------
+    function renderScores() {
+      var body = $('score-body');
+      body.textContent = '';
+      var scores = CONFIG.highScores.slice().sort(function (a, b) { return b.score - a.score; });
+
+      if (scores.length === 0) {
+        var tr = document.createElement('tr');
+        var td = document.createElement('td');
+        td.colSpan = 5;
+        td.className = 'muted';
+        td.textContent = 'No scores yet. Set the first one tonight.';
+        tr.appendChild(td);
+        body.appendChild(tr);
+        return;
+      }
+
+      scores.forEach(function (s, i) {
+        var tr = document.createElement('tr');
+        [String(i + 1), s.game, s.player, Number(s.score).toLocaleString('en-US'), s.date].forEach(function (text, col) {
+          var td = document.createElement('td');
+          td.textContent = text;
+          if (col === 3) td.className = 'num';
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+    }
+
+    // ---- Error helpers ---------------------------------------------------
+    var FIELDS = ['name', 'email', 'phone', 'ageGroup', 'guardian', 'guardianPhone', 'agree'];
+
+    function setFieldError(id, message) {
+      var p = $('err-' + id);
+      var input = $(id);
+      if (message) {
+        p.textContent = message;
+        p.hidden = false;
+        input.setAttribute('aria-invalid', 'true');
+      } else {
+        p.textContent = '';
+        p.hidden = true;
+        input.removeAttribute('aria-invalid');
+      }
+    }
+
+    function clearErrors(prefix) {
+      FIELDS.forEach(function (id) { setFieldError(id, ''); });
+      $(prefix + '-errors') && ($(prefix + '-errors').hidden = true);
+    }
+
+    function showSummary(errs) {
+      var list = $('form-errors-list');
+      list.textContent = '';
+      Object.keys(errs).forEach(function (id) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = '#' + id;
+        a.textContent = errs[id];
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          $(id).focus();
+        });
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+      $('form-errors').hidden = false;
+      $('form-errors').focus();
+    }
+
+    function showStatus(id, message, good) {
+      var el = $(id);
+      el.textContent = message;
+      el.className = 'status ' + (good ? 'ok' : 'bad');
+      el.hidden = false;
+    }
+
+    // ---- Age-group UI ----------------------------------------------------
+    function syncGuardianFields() {
+      var under18 = $('ageGroup').value === 'under18';
+      $('guardian-fields').hidden = !under18;
+      if (!under18) {
+        setFieldError('guardian', '');
+        setFieldError('guardianPhone', '');
+      }
+    }
+    $('ageGroup').addEventListener('change', function () {
+      syncGuardianFields();
+      setFieldError('ageGroup', '');
+    });
+
+    // ---- Validation ------------------------------------------------------
+    function validate(v) {
+      var errs = {};
+      var name = v.name.trim();
+      var email = v.email.trim();
+      var phone = v.phone.trim();
+
+      if (!name) {
+        errs.name = 'Enter your name.';
+      } else if (name.length < 2 || name.length > 60 || !/\p{L}/u.test(name)) {
+        errs.name = 'Use 2 to 60 characters, with at least one letter.';
+      }
+
+      if (!email) {
+        errs.email = 'Enter your email so we can reach you.';
+      } else if (email.length > 120 || !EMAIL_RE.test(email)) {
+        errs.email = 'Enter a valid email, like name@example.com.';
+      }
+
+      if (phone && !validPhone(phone)) {
+        errs.phone = 'Enter 7 to 15 digits, or leave this blank.';
+      }
+
+      if (!v.ageGroup) {
+        errs.ageGroup = 'Choose an age group.';
+      } else if (v.ageGroup !== '21plus' && CONFIG.tournamentHour >= CONFIG.cutoffHour) {
+        errs.ageGroup = 'This tournament starts after 8 PM, when the arcade is 21+ only.';
+      } else if (v.ageGroup === 'under18') {
+        if (!v.guardian.trim()) errs.guardian = "Enter a parent or guardian's name.";
+        if (!v.guardianPhone.trim()) {
+          errs.guardianPhone = "Enter a parent or guardian's phone number.";
+        } else if (!validPhone(v.guardianPhone.trim())) {
+          errs.guardianPhone = 'Enter 7 to 15 digits for the guardian phone.';
+        }
+      }
+
+      if (!v.agree) errs.agree = 'Please agree to the house rules.';
+      return errs;
+    }
+
+    function readForm() {
+      return {
+        name: $('name').value,
+        email: $('email').value,
+        phone: $('phone').value,
+        ageGroup: $('ageGroup').value,
+        guardian: $('guardian').value,
+        guardianPhone: $('guardianPhone').value,
+        agree: $('agree').checked
+      };
+    }
+
+    // ---- Signup ----------------------------------------------------------
+    $('signup-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      $('signup-status').hidden = true;
+      FIELDS.forEach(function (id) { setFieldError(id, ''); });
+      $('form-errors').hidden = true;
+
+      var v = readForm();
+      var errs = validate(v);
+      if (Object.keys(errs).length) {
+        Object.keys(errs).forEach(function (id) { setFieldError(id, errs[id]); });
+        showSummary(errs);
+        return;
+      }
+
+      var t = nextTournament(new Date());
+      var tid = tournamentId(t);
+      var email = v.email.trim().toLowerCase();
+
+      if (signupsFor(tid).some(function (s) { return s.email === email; })) {
+        setFieldError('email', 'This email is already signed up for this Friday. Use "Cancel a signup" below to change it.');
+        showSummary({ email: 'This email is already signed up for this Friday.' });
+        return;
+      }
+
+      var entry = {
+        tid: tid,
+        name: v.name.trim(),
+        email: email,
+        phone: v.phone.trim(),
+        ageGroup: v.ageGroup,
+        guardian: v.ageGroup === 'under18' ? v.guardian.trim() : '',
+        guardianPhone: v.ageGroup === 'under18' ? v.guardianPhone.trim() : '',
+        createdAt: Date.now()
+      };
+
+      signups.push(entry);
+      if (!persist()) {
+        signups.pop();
+        storageOk = false;
+        renderTournament();
+        showStatus('signup-status', "We couldn't save your signup on this device. Please ask at the front desk.", false);
+        return;
+      }
+
+      var position = signupsFor(tid).indexOf(entry); // 0-based, in order of signup
+      if (position < CONFIG.capacity) {
+        showStatus('signup-status', "You're in! You're spot " + (position + 1) + ' of ' + CONFIG.capacity + '.', true);
+      } else {
+        showStatus('signup-status', 'This Friday is full. You are #' + (position - CONFIG.capacity + 1) + ' on the waitlist.', true);
+      }
+
+      $('signup-form').reset();
+      syncGuardianFields();
+      renderTournament();
+      $('signup-status').focus && $('signup-status').setAttribute('tabindex', '-1');
+      $('signup-status').focus();
+    });
+
+    // ---- Cancel ----------------------------------------------------------
+    $('cancel-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      $('cancel-status').hidden = true;
+      setFieldError('cancel', '');
+      var email = $('cancel-email').value.trim().toLowerCase();
+
+      if (!email || email.length > 120 || !EMAIL_RE.test(email)) {
+        $('err-cancel').textContent = 'Enter the email you signed up with.';
+        $('err-cancel').hidden = false;
+        $('cancel-email').setAttribute('aria-invalid', 'true');
+        $('cancel-email').focus();
+        return;
+      }
+
+      var tid = tournamentId(nextTournament(new Date()));
+      var index = -1;
+      for (var i = 0; i < signups.length; i++) {
+        if (signups[i].tid === tid && signups[i].email === email) { index = i; break; }
+      }
+
+      if (index === -1) {
+        $('err-cancel').textContent = 'No signup found for that email this Friday.';
+        $('err-cancel').hidden = false;
+        $('cancel-email').setAttribute('aria-invalid', 'true');
+        $('cancel-email').focus();
+        return;
+      }
+
+      signups.splice(index, 1);
+      if (!persist()) {
+        showStatus('cancel-status', "We couldn't update your signup on this device. Please ask at the front desk.", false);
+        return;
+      }
+      $('cancel-email').value = '';
+      $('cancel-email').removeAttribute('aria-invalid');
+      showStatus('cancel-status', 'Your signup is cancelled and the spot is open.', true);
+      renderTournament();
+    });
+
+    $('cancel-email').addEventListener('input', function () {
+      setFieldError('cancel', '');
+      $('cancel-email').removeAttribute('aria-invalid');
+    });
+
+    // ---- Start -----------------------------------------------------------
+    function refresh() {
+      renderAgeNotice();
+      renderTournament();
+    }
+    renderScores();
+    syncGuardianFields();
+    refresh();
+    // Keep the age notice and "next Friday" current if the page stays open.
+    setInterval(refresh, 60 * 1000);
+  })();
+  </script>
+</body>
+</html>

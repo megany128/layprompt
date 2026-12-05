@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ghost Level — Free-Play Arcade Bar · 85 Cabinets, 22 Pinball Tables, One Cover</title>
+<meta name="description" content="Ghost Level: 85 arcade cabinets from 1978–1996 and 22 pinball tables, all free play for a $14 cover. Friday night tournaments. Pizza by the slice. 21+ after 8PM.">
+<style>
+/* ============ GHOST LEVEL — DESIGN SYSTEM ============ */
+:root{
+  --ink:#0b0912;
+  --panel:#141021;
+  --panel2:#1b1430;
+  --line:#2c2444;
+  --cream:#f2e9d4;
+  --dim:#b6accb;
+  --green:#4dff88;
+  --magenta:#ff3d8f;
+  --cyan:#3fe0ff;
+  --amber:#ffc247;
+  --red:#ff5040;
+  --display:'Impact','Haettenschweiler','Franklin Gothic Bold','Arial Black',sans-serif;
+  --mono:ui-monospace,'Cascadia Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+  --body:Georgia,'Times New Roman',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);
+  background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:22px 22px;
+  color:var(--cream);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+::selection{background:var(--magenta);color:#000}
+a{color:var(--cyan)}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{scroll-margin-top:84px}
+
+/* ---- CRT overlays ---- */
+.crt-scan,.crt-noise,.crt-vig{position:fixed;inset:0;pointer-events:none}
+.crt-scan{z-index:9990;background:repeating-linear-gradient(0deg,rgba(0,0,0,.20) 0 1px,transparent 1px 3px);opacity:.5}
+.crt-noise{z-index:9991;inset:-60%;opacity:.05;
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/></filter><rect width="140" height="140" filter="url(%23n)"/></svg>');
+  animation:grain 1.2s steps(4) infinite}
+.crt-vig{z-index:9992;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.5) 100%)}
+@keyframes grain{
+  0%{transform:translate(0,0)}25%{transform:translate(-2%,1%)}
+  50%{transform:translate(1%,-2%)}75%{transform:translate(-1%,2%)}100%{transform:translate(2%,-1%)}
+}
+
+/* ---- type helpers ---- */
+.mono{font-family:var(--mono)}
+.kicker{font-family:var(--mono);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--green);margin-bottom:.9rem}
+.kicker b{color:var(--magenta)}
+.sec-title{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.02em;
+  font-size:clamp(2.2rem,5.4vw,3.9rem);line-height:1.02;color:var(--cream);
+  text-shadow:2px 0 rgba(255,61,143,.55),-2px 0 rgba(63,224,255,.5)}
+.lede{max-width:60ch;color:var(--dim);margin-top:1rem}
+.lm{display:block;overflow:hidden;padding-bottom:.08em}
+.lm>span{display:block;transform:translateY(115%);transition:transform .85s cubic-bezier(.16,.84,.26,1)}
+.in .lm:nth-child(2)>span{transition-delay:.12s}
+.in .lm>span{transform:none}
+
+/* reveals */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---- buttons / chips ---- */
+.btn{display:inline-block;font-family:var(--mono);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--amber);color:#180d00;border:2px solid #000;padding:.85rem 1.35rem;cursor:pointer;
+  text-decoration:none;box-shadow:4px 4px 0 #000;transition:transform .12s,box-shadow .12s,background .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000;background:#ffd066}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 #000}
+.btn.ghosty{background:transparent;color:var(--cyan);border-color:var(--cyan);box-shadow:4px 4px 0 rgba(63,224,255,.35)}
+.btn.ghosty:hover{background:rgba(63,224,255,.1);box-shadow:6px 6px 0 rgba(63,224,255,.35)}
+.btn.pinky{background:var(--magenta);color:#fff;box-shadow:4px 4px 0 #000}
+.btn.pinky:hover{background:#ff5aa2}
+:is(a,button,input,select,textarea):focus-visible{outline:2px dashed var(--amber);outline-offset:3px}
+
+/* ---- header ---- */
+header{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(11,9,18,.96);border-bottom:2px solid var(--line);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.6)}
+.hd{display:flex;align-items:center;gap:18px;padding:.7rem 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--cream);flex:0 0 auto}
+.brand .word{font-family:var(--display);font-size:1.35rem;letter-spacing:.05em;text-transform:uppercase;
+  text-shadow:2px 0 rgba(255,61,143,.6),-2px 0 rgba(63,224,255,.6)}
+nav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+  text-decoration:none;padding:.5rem .7rem;white-space:nowrap;border:1px solid transparent;transition:.2s}
+nav a:hover{color:var(--green);border-color:var(--line);background:rgba(77,255,136,.05)}
+.hd .btn{padding:.55rem .9rem;font-size:.72rem;flex:0 0 auto}
+.age-chip{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:#ffb4ab;border:1px solid var(--red);
+  padding:.3rem .5rem;white-space:nowrap;flex:0 0 auto;background:rgba(255,80,64,.08)}
+.ghost{image-rendering:pixelated;position:relative;animation:float 4.2s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(242,233,212,.35))}
+@keyframes float{50%{transform:translateY(-11px)}}
+.ghostpx{position:absolute;top:0;left:0;background:transparent}
+
+/* ---- attract screen ---- */
+.attract{padding:132px 0 0;position:relative;min-height:96vh;display:flex;flex-direction:column}
+.attract-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:44px;align-items:start;flex:1}
+.boot-tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.3em;color:var(--magenta);text-transform:uppercase;margin-bottom:1rem}
+.logo-xl{font-family:var(--display);text-transform:uppercase;font-size:clamp(3.4rem,9.5vw,7.4rem);line-height:.92;color:var(--cream);
+  animation:jitter 6s infinite}
+.logo-xl .l2{color:transparent;-webkit-text-stroke:2px var(--green);text-shadow:0 0 26px rgba(77,255,136,.35)}
+@keyframes jitter{
+  0%,93%,100%{text-shadow:3px 0 rgba(255,61,143,.6),-3px 0 rgba(63,224,255,.55)}
+  94%{text-shadow:-3px 1px rgba(255,61,143,.7),3px -1px rgba(63,224,255,.7)}
+  96%{text-shadow:5px 0 rgba(255,61,143,.5),-5px 0 rgba(63,224,255,.5)}
+}
+.attract-sub{margin-top:1.1rem;color:var(--dim);max-width:52ch;font-size:1.06rem}
+.attract-sub strong{color:var(--cream)}
+.bootbox{margin-top:1.8rem;border:2px solid var(--line);background:#050409;padding:1rem 1.2rem;
+  font-family:var(--mono);font-size:.8rem;line-height:1.9;color:var(--green);min-height:240px;position:relative;box-shadow:inset 0 0 40px rgba(77,255,136,.05)}
+.bootbox::before{content:"SYS://FRONT-DESK";position:absolute;top:-.68em;left:12px;background:var(--ink);padding:0 .5em;color:var(--dim);font-size:.62rem;letter-spacing:.2em}
+.caret{display:inline-block;width:.6em;height:1.05em;background:var(--green);vertical-align:text-bottom;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.press-start{margin-top:1.6rem;font-family:var(--mono);letter-spacing:.2em;font-size:.85rem;text-transform:uppercase}
+.press-start .blink{color:var(--amber);animation:blink 1.1s steps(2) infinite}
+.press-start a{color:var(--cyan);text-decoration:none;border-bottom:2px solid var(--cyan)}
+.hero-ghost{position:absolute;right:-10px;top:110px;opacity:.9;z-index:-1}
+
+/* HUD panel */
+.hud{border:2px solid var(--green);background:#050409;padding:1.4rem 1.5rem;position:relative;
+  box-shadow:0 0 0 6px #050409,0 0 0 8px var(--line),0 18px 50px rgba(0,0,0,.6),inset 0 0 60px rgba(77,255,136,.06)}
+.hud .hud-k{font-family:var(--mono);font-size:.66rem;letter-spacing:.28em;color:var(--dim);text-transform:uppercase}
+.hud h2{font-family:var(--display);text-transform:uppercase;font-size:1.6rem;letter-spacing:.03em;color:var(--amber);margin:.3rem 0 1rem}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1.1rem}
+.cd div{border:1px solid var(--line);background:var(--panel);text-align:center;padding:.7rem .2rem .5rem}
+.cd b{display:block;font-family:var(--mono);font-size:clamp(1.3rem,2.6vw,1.9rem);color:var(--green);font-weight:600;text-shadow:0 0 12px rgba(77,255,136,.5)}
+.cd span{font-family:var(--mono);font-size:.56rem;letter-spacing:.24em;color:var(--dim)}
+.hud-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;
+  border-top:1px dashed var(--line);padding:.7rem 0;color:var(--dim)}
+.hud-row b{color:var(--cream);text-transform:uppercase}
+.hud-row .wk{color:var(--magenta)}
+.slotsbar{height:12px;border:1px solid var(--line);background:#000;margin:.4rem 0 1.1rem;position:relative;overflow:hidden}
+.slotsbar i{position:absolute;inset:0;width:56%;background:repeating-linear-gradient(-45deg,var(--amber) 0 8px,#a86f00 8px 16px);transition:width .8s ease}
+.status-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);margin-right:.45rem;animation:blink 2s steps(2) infinite}
+.status-dot.off{background:var(--red);box-shadow:0 0 10px var(--red)}
+.hud .btn{width:100%;text-align:center;margin-top:.4rem}
+.live-banner{display:none;font-family:var(--mono);color:#000;background:var(--red);text-align:center;padding:.5rem;letter-spacing:.2em;font-size:.8rem;animation:blink 1.4s steps(2) infinite}
+
+/* ---- ticker ---- */
+.ticker{overflow:hidden;border-block:2px solid var(--line);background:#000;margin-top:60px}
+.ticker.tilt{transform:rotate(-1.2deg) scale(1.02)}
+.ticker-track{display:flex;width:max-content;animation:tick 32s linear infinite}
+.ticker.rev .ticker-track{animation-direction:reverse}
+.ticker span{font-family:var(--mono);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);
+  padding:.75rem 0;white-space:nowrap}
+.ticker em{font-style:normal;color:var(--cyan);padding:0 1.2rem}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---- floor / roster ---- */
+.sec{padding:96px 0}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:2rem 0 1.6rem}
+.chip{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+  background:var(--panel);border:2px solid var(--line);padding:.55rem .95rem;cursor:pointer;transition:.18s}
+.chip:hover{color:var(--cream);border-color:var(--cyan);transform:translateY(-2px)}
+.chip.on{background:var(--cream);color:#111;border-color:var(--cream);box-shadow:3px 3px 0 var(--magenta)}
+.grid-cabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}
+.cab{border:2px solid var(--line);background:var(--panel);transition:transform .2s,border-color .2s,box-shadow .2s;position:relative}
+.cab:hover{transform:translateY(-5px) rotate(-.5deg);box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.cab .marq{font-family:var(--display);text-transform:uppercase;font-size:1.02rem;letter-spacing:.04em;line-height:1.1;
+  padding:.65rem .8rem;color:#000;min-height:3.2rem;display:flex;align-items:center}
+.cab[data-era="G"] .marq{background:var(--amber)} .cab[data-era="G"]:hover{border-color:var(--amber)}
+.cab[data-era="M"] .marq{background:var(--cyan)}  .cab[data-era="M"]:hover{border-color:var(--cyan)}
+.cab[data-era="C"] .marq{background:var(--magenta);color:#fff}.cab[data-era="C"]:hover{border-color:var(--magenta)}
+.cab[data-era="P"] .marq{background:var(--green)} .cab[data-era="P"]:hover{border-color:var(--green)}
+.cab .screen{height:110px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,rgba(77,255,136,.25),transparent 70%),#050409}
+.cab[data-era="C"] .screen{background:radial-gradient(ellipse at 50% 120%,rgba(255,61,143,.3),transparent 70%),#050409}
+.cab[data-era="M"] .screen{background:radial-gradient(ellipse at 50% 120%,rgba(63,224,255,.28),transparent 70%),#050409}
+.cab[data-era="P"] .screen{background:radial-gradient(ellipse at 50% 120%,rgba(255,194,71,.28),transparent 70%),#050409}
+.cab .screen::before{content:attr(data-yr);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:1.5rem;letter-spacing:.3em;color:rgba(242,233,212,.75);text-shadow:0 0 16px currentColor}
+.cab .screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 2px,transparent 2px 4px)}
+.cab .sweep{position:absolute;left:0;right:0;top:-30%;height:26%;background:linear-gradient(180deg,transparent,rgba(255,255,255,.14),transparent);opacity:0}
+.cab:hover .sweep{opacity:1;animation:sweep 1s linear infinite}
+@keyframes sweep{to{top:110%}}
+.cab .meta{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+  padding:.6rem .8rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.cab .meta b{color:var(--green);font-weight:400}
+.cab.mystery{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.6rem;padding:1.4rem;border-style:dashed;border-color:var(--magenta);background:rgba(255,61,143,.05)}
+.cab.mystery h3{font-family:var(--display);font-size:1.5rem;text-transform:uppercase;color:var(--magenta)}
+.cab.mystery p{font-size:.9rem;color:var(--dim)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:1.4rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.legend i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
+
+/* ---- pinball shelf ---- */
+.shelf-wrap{position:relative;margin-top:2rem}
+.shelf{display:flex;gap:16px;overflow-x:auto;padding:14px 4px 24px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.shelf::-webkit-scrollbar{height:8px}.shelf::-webkit-scrollbar-thumb{background:var(--line)}
+.glass{flex:0 0 200px;scroll-snap-align:start;border:2px solid var(--line);background:#050409;transition:transform .2s,border-color .2s}
+.glass:hover{transform:translateY(-6px) rotate(.6deg);border-color:var(--green)}
+.glass .bg{height:96px;display:flex;align-items:flex-end;padding:.6rem;
+  background:linear-gradient(160deg,rgba(255,194,71,.5),rgba(255,61,143,.35) 55%,rgba(63,224,255,.25));position:relative;overflow:hidden}
+.glass:nth-child(3n) .bg{background:linear-gradient(160deg,rgba(63,224,255,.5),rgba(77,255,136,.3) 55%,rgba(255,61,143,.2))}
+.glass:nth-child(3n+2) .bg{background:linear-gradient(160deg,rgba(255,61,143,.5),rgba(255,194,71,.3) 55%,rgba(77,255,136,.2))}
+.glass .bg::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 2px,transparent 2px 4px)}
+.glass .bg b{font-family:var(--display);text-transform:uppercase;font-size:1.05rem;line-height:1;color:#0a0612;position:relative;z-index:1;text-shadow:1px 1px 0 rgba(255,255,255,.4)}
+.glass .pm{font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;color:var(--dim);padding:.55rem .6rem;display:flex;justify-content:space-between;text-transform:uppercase}
+.glass .pm i{font-style:normal;color:var(--green)}
+.shelf-btns{position:absolute;top:0;right:0;display:flex;gap:8px}
+.shelf-btns button{width:38px;height:38px;border:2px solid var(--line);background:var(--panel);color:var(--amber);font-size:1.1rem;cursor:pointer;font-family:var(--mono)}
+.shelf-btns button:hover{border-color:var(--amber);background:#000}
+
+/* ---- the deal (sticky 2 col) ---- */
+.deal-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.deal-sticky{position:sticky;top:110px}
+.price-tag{font-family:var(--display);font-size:clamp(5rem,12vw,9rem);line-height:.9;color:var(--amber);text-shadow:4px 4px 0 rgba(255,61,143,.4)}
+.price-tag small{font-size:.28em;color:var(--dim);display:block;letter-spacing:.06em}
+.stat-row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:2rem;max-width:380px}
+.stat{border:2px solid var(--line);background:var(--panel);padding:.9rem 1rem}
+.stat b{display:block;font-family:var(--mono);font-size:1.7rem;color:var(--green);font-weight:600}
+.stat span{font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;color:var(--dim);text-transform:uppercase}
+.deal-list{display:flex;flex-direction:column;gap:14px}
+.deal-item{display:grid;grid-template-columns:64px 1fr;gap:18px;border:2px solid var(--line);background:var(--panel);padding:1.3rem 1.4rem;transition:transform .2s,border-color .2s}
+.deal-item:hover{transform:translateX(8px);border-color:var(--cyan)}
+.deal-item .num{font-family:var(--display);font-size:2rem;color:var(--magenta);line-height:1}
+.deal-item h3{font-family:var(--display);text-transform:uppercase;font-size:1.2rem;letter-spacing:.04em;margin-bottom:.3rem}
+.deal-item p{color:var(--dim);font-size:.95rem}
+.deal-item p b{color:var(--cream)}
+
+/* ---- scoreboard ---- */
+.board-sec{background:#040308;border-block:2px solid var(--line)}
+.board-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:1.8rem 0 1rem}
+.btab{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;padding:.5rem .85rem;background:transparent;border:1px solid var(--line);color:var(--dim);cursor:pointer;text-transform:uppercase;transition:.15s}
+.btab:hover{color:var(--green);border-color:var(--green)}
+.btab.on{background:var(--green);color:#000;border-color:var(--green);font-weight:700}
+.scoreboard{width:100%;border-collapse:collapse;font-family:var(--mono);background:#000;border:2px solid var(--green);box-shadow:0 0 40px rgba(77,255,136,.12),inset 0 0 60px rgba(77,255,136,.05)}
+.scoreboard th{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);text-align:left;padding:.8rem 1rem;border-bottom:1px solid var(--line)}
+.scoreboard td{padding:.85rem 1rem;border-bottom:1px dashed rgba(77,255,136,.18);color:var(--green);font-size:.92rem;text-shadow:0 0 8px rgba(77,255,136,.4)}
+.scoreboard tr:last-child td{border-bottom:none}
+.scoreboard td.rk{color:var(--amber);width:70px}
+.scoreboard td.ini{width:110px;letter-spacing:.3em}
+.scoreboard td.sc{font-size:1.05rem}
+.scoreboard td.dt{color:var(--dim);text-align:right;width:100px}
+.scoreboard tr.flash td{animation:rowflash 1.6s ease}
+@keyframes rowflash{0%,30%{background:rgba(77,255,136,.3);color:#fff}100%{background:transparent}}
+.board-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:start;margin-top:1rem}
+.claim{border:2px solid var(--line);background:var(--panel);padding:1.6rem}
+.claim h3{font-family:var(--display);text-transform:uppercase;font-size:1.35rem;color:var(--cyan);margin-bottom:.4rem}
+.claim p{color:var(--dim);font-size:.9rem;margin-bottom:1.2rem}
+.f{margin-bottom:1rem}
+.f label{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:.4rem}
+.f input,.f select,.f textarea{width:100%;background:#050409;border:2px solid var(--line);color:var(--cream);
+  font-family:var(--mono);font-size:.9rem;padding:.7rem .8rem;transition:border-color .2s}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--amber);outline:none}
+.f input.bad{border-color:var(--red);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-msg{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;margin-top:.8rem;min-height:1.2em}
+.form-msg.ok{color:var(--green)} .form-msg.err{color:var(--red)}
+.house-rule{margin-top:1.2rem;padding-top:1rem;border-top:1px dashed var(--line);font-family:var(--mono);font-size:.66rem;color:var(--dim);letter-spacing:.06em;line-height:1.9}
+.house-rule b{color:var(--amber)}
+
+/* ---- tournament ---- */
+.tourney{position:relative;overflow:hidden}
+.tourney::before{content:"FRIDAY";position:absolute;top:20px;right:-40px;font-family:var(--display);font-size:clamp(8rem,22vw,16rem);
+  color:transparent;-webkit-text-stroke:1px rgba(255,61,143,.18);pointer-events:none;line-height:1}
+.tourney-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start;position:relative}
+.sched{margin-top:2rem;border:2px solid var(--line)}
+.sched-row{display:grid;grid-template-columns:120px 1fr auto;gap:14px;align-items:center;padding:1rem 1.2rem;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;background:var(--panel)}
+.sched-row:last-child{border-bottom:none}
+.sched-row .d{color:var(--amber);font-weight:700;text-transform:uppercase}
+.sched-row .g{color:var(--cream)}
+.sched-row .tag{font-size:.6rem;letter-spacing:.2em;padding:.3rem .6rem;border:1px solid var(--line);color:var(--dim);text-transform:uppercase}
+.sched-row.this{background:rgba(255,61,143,.1);border-left:6px solid var(--magenta)}
+.sched-row.this .tag{border-color:var(--magenta);color:var(--magenta);animation:blink 1.6s steps(2) infinite}
+.t-info{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:1.6rem}
+.t-info div{border:1px solid var(--line);padding:1rem 1.1rem;background:rgba(0,0,0,.3)}
+.t-info b{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.22em;color:var(--green);text-transform:uppercase;margin-bottom:.4rem}
+.t-info p{font-size:.9rem;color:var(--dim)}
+.signup{border:2px solid var(--amber);background:#0d0a16;padding:1.8rem;box-shadow:8px 8px 0 rgba(255,194,71,.15)}
+.signup h3{font-family:var(--display);text-transform:uppercase;font-size:1.7rem;color:var(--amber);letter-spacing:.03em}
+.signup .sub{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;color:var(--dim);text-transform:uppercase;margin:.3rem 0 1.3rem}
+.signup .sub b{color:var(--green)}
+.check{display:flex;gap:10px;align-items:flex-start;font-family:var(--mono);font-size:.7rem;color:var(--dim);letter-spacing:.04em;margin:.2rem 0 1rem}
+.check input{width:auto;margin-top:3px;accent-color:var(--amber)}
+.yourein{display:none;text-align:center;padding:1.5rem 0}
+.yourein h4{font-family:var(--display);font-size:2rem;text-transform:uppercase;color:var(--green);text-shadow:0 0 20px rgba(77,255,136,.5)}
+.yourein p{font-family:var(--mono);font-size:.78rem;color:var(--dim);margin:.8rem 0 1.4rem;letter-spacing:.06em}
+.linkish{background:none;border:none;color:var(--red);font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;cursor:pointer;text-decoration:underline}
+
+/* ---- ticket overlay ---- */
+.ticket-overlay{position:fixed;inset:0;z-index:9999;background:rgba(5,4,9,.92);display:none;align-items:center;justify-content:center;padding:24px}
+.ticket-overlay.show{display:flex}
+.ticket{max-width:480px;width:100%;background:var(--cream);color:#141021;border:3px solid #000;padding:2rem 2.2rem;position:relative;
+  box-shadow:0 0 0 6px var(--cream),0 0 0 9px var(--magenta),0 30px 80px rgba(0,0,0,.8);animation:ticketin .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes ticketin{from{transform:scale(.7) rotate(-4deg);opacity:0}}
+.ticket h3{font-family:var(--display);text-transform:uppercase;font-size:2.1rem;line-height:1;color:#c81e5f}
+.ticket .rows{margin:1.2rem 0;border-top:2px dashed #141021;padding-top:1rem;font-family:var(--mono);font-size:.8rem;letter-spacing:.06em}
+.ticket .rows div{display:flex;justify-content:space-between;padding:.3rem 0}
+.ticket .rows b{text-transform:uppercase}
+.ticket small{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;display:block;color:#5a5070;text-transform:uppercase}
+.ticket .btn{margin-top:1.2rem;width:100%;text-align:center}
+.ticket .stamp{position:absolute;top:14px;right:16px;font-family:var(--display);font-size:.8rem;color:#0a7a3c;border:2px solid #0a7a3c;padding:.2rem .5rem;transform:rotate(8deg);letter-spacing:.1em}
+
+/* ---- eats ---- */
+.eats-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:2.2rem}
+.menu{border:2px solid var(--line);background:var(--panel);position:relative}
+.menu h3{font-family:var(--display);text-transform:uppercase;font-size:1.5rem;letter-spacing:.04em;padding:1rem 1.4rem;border-bottom:2px solid var(--line);background:#000;color:var(--amber)}
+.menu.pizza h3{color:var(--magenta)}
+.menu ul{list-style:none;padding:.6rem 0}
+.menu li{display:flex;justify-content:space-between;gap:16px;padding:.85rem 1.4rem;border-bottom:1px dashed var(--line);align-items:baseline}
+.menu li:last-child{border-bottom:none}
+.menu li .nm{font-family:var(--mono);font-size:.82rem;letter-spacing:.06em;color:var(--cream);text-transform:uppercase}
+.menu li .nm small{display:block;color:var(--dim);text-transform:none;letter-spacing:0;font-size:.78rem;font-family:var(--body);margin-top:.15rem}
+.menu li .pr{font-family:var(--mono);color:var(--green);white-space:nowrap}
+.menu .hot{background:rgba(255,61,143,.08)}
+.menu .hot .nm{color:var(--magenta)}
+.eats-note{margin-top:1.4rem;border:2px dashed var(--amber);padding:1.1rem 1.4rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;color:var(--dim);line-height:1.9}
+.eats-note b{color:var(--amber)}
+
+/* ---- visit / info ---- */
+.visit-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin-top:2.2rem;align-items:start}
+.info-card{border:2px solid var(--line);background:var(--panel);padding:1.6rem}
+.info-card h3{font-family:var(--display);text-transform:uppercase;font-size:1.3rem;letter-spacing:.04em;margin-bottom:1rem;color:var(--cyan)}
+.hours{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:.76rem;letter-spacing:.06em}
+.hours td{padding:.5rem 0;border-bottom:1px dashed var(--line);color:var(--dim)}
+.hours td:last-child{text-align:right;color:var(--cream)}
+.hours tr.fri td{color:var(--magenta);font-weight:700}
+.hours .tag{font-size:.56rem;border:1px solid var(--magenta);color:var(--magenta);padding:.15rem .4rem;letter-spacing:.18em;margin-left:.5rem}
+.addr{font-family:var(--mono);font-size:.8rem;line-height:2;color:var(--dim);letter-spacing:.04em}
+.addr b{color:var(--cream);display:block;font-size:.95rem}
+.age-panel{grid-column:1/-1;border:2px solid var(--red);background:rgba(255,80,64,.06);padding:1.6rem 1.8rem;display:grid;grid-template-columns:auto 1fr 1fr;gap:26px;align-items:center}
+.age-panel .big{font-family:var(--display);font-size:3rem;color:var(--red);line-height:1;text-shadow:0 0 20px rgba(255,80,64,.5)}
+.age-panel h4{font-family:var(--mono);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--amber);margin-bottom:.4rem}
+.age-panel p{font-size:.92rem;color:var(--dim)}
+.age-panel p b{color:var(--cream)}
+.faq{margin-top:2.6rem;border-top:2px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;background:none;border:none;color:var(--cream);font-family:var(--mono);font-size:.86rem;letter-spacing:.08em;text-transform:uppercase;
+  text-align:left;padding:1.15rem .4rem;cursor:pointer;display:flex;justify-content:space-between;gap:16px;transition:color .2s}
+.faq-q:hover{color:var(--green)}
+.faq-q .pm{color:var(--magenta);font-size:1.1rem;transition:transform .3s}
+.faq-item.open .faq-q .pm{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-a p{padding:0 .4rem 1.2rem;color:var(--dim);max-width:70ch;font-size:.95rem}
+.faq-a b{color:var(--cream)}
+
+/* ---- footer ---- */
+footer{border-top:2px solid var(--line);background:#050409;padding:70px 0 34px;margin-top:40px;position:relative;overflow:hidden}
+.foot-title{font-family:var(--display);text-transform:uppercase;font-size:clamp(3rem,10vw,7.5rem);line-height:.95;color:transparent;
+  -webkit-text-stroke:1px rgba(242,233,212,.22);margin-bottom:2.4rem;white-space:nowrap}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:30px;margin-bottom:3rem}
+.foot-grid h5{font-family:var(--mono);font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--green);margin-bottom:1rem}
+.foot-grid p,.foot-grid a{font-family:var(--mono);font-size:.74rem;color:var(--dim);letter-spacing:.04em;line-height:2.1;text-decoration:none;display:block}
+.foot-grid a:hover{color:var(--amber)}
+.foot-quote{color:var(--dim);font-family:var(--body);font-style:italic;font-size:1rem;max-width:34ch}
+.foot-bar{border-top:1px dashed var(--line);padding-top:1.4rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;color:#5a5070;text-transform:uppercase}
+
+/* ---- responsive ---- */
+@media(max-width:960px){
+  .attract-grid,.deal-grid,.board-grid,.tourney-grid{grid-template-columns:1fr}
+  .deal-sticky{position:static}
+  .visit-grid{grid-template-columns:1fr}
+  .age-panel{grid-template-columns:1fr}
+  .hero-ghost{display:none}
+  .eats-grid{grid-template-columns:1fr}
+  .hd nav{order:3;width:100%}
+  .hd{flex-wrap:wrap}
+}
+@media(max-width:600px){
+  .age-chip{display:none}
+  .cd b{font-size:1.2rem}
+  .sched-row{grid-template-columns:1fr;gap:6px}
+}
+
+/* ---- reduced motion ---- */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+  .lm>span{transform:none}
+  .caret{opacity:1}
+  .ticker-track{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="crt-scan" aria-hidden="true"></div>
+<div class="crt-noise" aria-hidden="true"></div>
+<div class="crt-vig" aria-hidden="true"></div>
+
+<!-- ============ HEADER ============ -->
+<header id="hdr">
+  <div class="wrap hd">
+    <a class="brand" href="#top">
+      <span class="ghost" data-px="2" aria-hidden="true"></span>
+      <span class="word">Ghost Level</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#floor">The Floor</a>
+      <a href="#pinball">Pinball</a>
+      <a href="#deal">How It Works</a>
+      <a href="#scores">High Scores</a>
+      <a href="#friday">Friday Fights</a>
+      <a href="#eats">Slice &amp; Tap</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <span class="age-chip">21+ AFTER 8PM</span>
+    <a class="btn pinky" href="#signup">Enter Friday</a>
+  </div>
+</header>
+
+<!-- ============ ATTRACT MODE ============ -->
+<section class="attract" id="top">
+  <div class="ghost hero-ghost" data-px="9" aria-hidden="true"></div>
+  <div class="wrap attract-grid">
+    <div>
+      <p class="boot-tag">// ATTRACT MODE — NO QUARTERS REQUIRED</p>
+      <h1 class="logo-xl">Ghost<br><span class="l2">Level</span></h1>
+      <p class="attract-sub">The secret floor the machines never told you about. <strong>85 cabinets from 1978 to 1996</strong> and <strong>22 pinball tables</strong>, every one of them set to free play. One cover, unlimited credits, zero token economy.</p>
+      <div class="bootbox" aria-label="System boot log">
+        <div id="bootlog"></div><span class="caret" aria-hidden="true"></span>
+      </div>
+      <p class="press-start"><span class="blink">▶ PRESS START</span> &nbsp;—&nbsp; <a href="#signup">enter this Friday's bracket</a> or <a href="#floor">walk the floor first</a></p>
+    </div>
+    <aside class="hud" aria-label="Tournament status">
+      <p class="hud-k">Next tournament · Friday</p>
+      <h2 id="hudTitle">Friday Night Fights</h2>
+      <div class="live-banner" id="liveBanner">● TOURNAMENT LIVE ON THE FLOOR ●</div>
+      <div class="cd" id="cd">
+        <div><b id="cdD">00</b><span>DAYS</span></div>
+        <div><b id="cdH">00</b><span>HRS</span></div>
+        <div><b id="cdM">00</b><span>MIN</span></div>
+        <div><b id="cdS">00</b><span>SEC</span></div>
+      </div>
+      <div class="hud-row"><span>THIS WEEK'S GAME</span><b class="wk" id="wkGame">—</b></div>
+      <div class="hud-row"><span>BRACKET SLOTS</span><b id="slotTxt">21 / 48 LEFT</b></div>
+      <div class="slotsbar" aria-hidden="true"><i id="slotBar"></i></div>
+      <a class="btn" href="#signup">Sign Up — It's Free With Cover</a>
+      <div class="hud-row" style="border-top:none;padding-top:.9rem"><span><span class="status-dot" id="openDot"></span><b id="openTxt">CHECKING FLOOR STATUS…</b></span></div>
+    </aside>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tick1"></div>
+  </div>
+</section>
+
+<!-- ============ THE FLOOR ============ -->
+<section class="sec" id="floor">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kicker">01 <b>//</b> THE FLOOR</p>
+      <h2 class="sec-title"><span class="lm"><span>Eighty-Five Cabinets,</span></span><span class="lm"><span>Zero Coin Slots.</span></span></h2>
+      <p class="lede">Everything here shipped between 1978 and 1996. We restored the CRTs, rebuilt the controls, and gutted the coin doors — the only thing you'll insert all night is yourself. The floor is sorted by era, and it reshuffles monthly, so the lineup below is the permanent spine of the collection.</p>
+    </div>
+    <div class="filters rv" role="tablist" aria-label="Filter machines by era">
+      <button class="chip on" data-f="ALL">★ Whole Floor · 107</button>
+      <button class="chip" data-f="G">Golden Age ’78–’84</button>
+      <button class="chip" data-f="M">Neon Mid ’85–’91</button>
+      <button class="chip" data-f="C">Combat Years ’92–’96</button>
+      <button class="chip" data-f="P">Pinball Wall · 22</button>
+    </div>
+    <div class="grid-cabs rv" id="cabGrid"></div>
+    <div class="legend rv">
+      <span><i style="background:var(--amber)"></i>’78–’84</span>
+      <span><i style="background:var(--cyan)"></i>’85–’91</span>
+      <span><i style="background:var(--magenta)"></i>’92–’96</span>
+      <span><i style="background:var(--green)"></i>Pinball</span>
+      <span>· All machines free play · CRTs serviced weekly · Bring your own quarter for nostalgia only</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PINBALL ============ -->
+<section class="sec board-sec" id="pinball" style="padding-top:80px;padding-bottom:80px">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kicker">02 <b>//</b> THE PINBALL WALL</p>
+      <h2 class="sec-title"><span class="lm"><span>Twenty-Two Tables,</span></span><span class="lm"><span>Zero Tilt Warnings You'll Earn.</span></span></h2>
+      <p class="lede">Flipper machines from the solid-state golden run — Williams, Bally, Data East — leveled, waxed, and set to free play like everything else. They line the back wall under the blacklight. Drag the shelf.</p>
+    </div>
+    <div class="shelf-wrap rv">
+      <div class="shelf-btns">
+        <button id="shL" aria-label="Scroll pinball shelf left">‹</button>
+        <button id="shR" aria-label="Scroll pinball shelf right">›</button>
+      </div>
+      <div class="shelf" id="shelf"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE DEAL ============ -->
+<section class="sec" id="deal">
+  <div class="wrap deal-grid">
+    <div class="deal-sticky rv">
+      <p class="kicker">03 <b>//</b> THE DEAL</p>
+      <div class="price-tag">$14<small>cover · every credit included · play until close</small></div>
+      <div class="stat-row">
+        <div class="stat"><b data-n="85">0</b><span>Cabinets</span></div>
+        <div class="stat"><b data-n="22">0</b><span>Pinball Tables</span></div>
+        <div class="stat"><b data-n="18">0</b><span>Years of History</span></div>
+        <div class="stat"><b data-n="0">0</b><span>Quarters Needed</span></div>
+      </div>
+    </div>
+    <div class="deal-list">
+      <div class="deal-item rv"><span class="num">01</span><div><h3>Pay Once, Play Everything</h3><p>Fourteen dollars at the door gets you <b>unlimited plays on all 107 machines</b> until close. No tokens, no swipe cards, no "premium" cabinets behind glass.</p></div></div>
+      <div class="deal-item rv"><span class="num">02</span><div><h3>The Quarters Stay Home</h3><p>Every machine is converted to free play. We kept two original coin doors on the wall as memorabilia — <b>they are not a hint.</b></p></div></div>
+      <div class="deal-item rv"><span class="num">03</span><div><h3>All Ages Until 8PM</h3><p>Bring the kid who has never held a joystick. Staff will teach anyone the Galaga dual-fighter trick. <b>Kids' slice and root beer on tap</b> before the sun goes down.</p></div></div>
+      <div class="deal-item rv"><span class="num">04</span><div><h3>21+ After 8PM</h3><p>At eight the lights drop and the taps open. <b>Photo ID at the door, wristband on the floor.</b> The floor clears politely at 7:50 — under-21 players get a re-entry stamp for a daytime visit.</p></div></div>
+      <div class="deal-item rv"><span class="num">05</span><div><h3>Hand-Stamp Re-Entry</h3><p>Smoked out? Pizza run? Forgot your jacket in the car? <b>The stamp gets you back in</b> same night, no second cover.</p></div></div>
+      <div class="deal-item rv"><span class="num">06</span><div><h3>Lids On The Floor</h3><p>Beer rides in <b>capped cups only</b> past the bar rail. Forty-year-old circuit boards have earned that much respect.</p></div></div>
+      <div class="deal-item rv"><span class="num">07</span><div><h3>Leave Your Score Up</h3><p>Beat the board? <b>Don't reset it.</b> Flag the front desk, we photograph the screen, and you go on the wall in the high-score section below.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HIGH SCORES ============ -->
+<section class="sec board-sec" id="scores">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kicker">04 <b>//</b> THE BOARD</p>
+      <h2 class="sec-title"><span class="lm"><span>High Scores.</span></span><span class="lm"><span>Verified On The Glass.</span></span></h2>
+      <p class="lede">The current leaders, photographed at the machine by a human being. Some of these have stood since the '90s. Knock one down and your three initials go up in green.</p>
+    </div>
+    <div class="board-grid rv">
+      <div>
+        <div class="board-tabs" id="boardTabs" role="tablist" aria-label="Choose a game"></div>
+        <table class="scoreboard">
+          <thead><tr><th>Rank</th><th>Ini</th><th id="unitTh">Score</th><th style="text-align:right">Set</th></tr></thead>
+          <tbody id="boardBody"></tbody>
+        </table>
+        <p class="mono" style="font-size:.64rem;letter-spacing:.14em;color:var(--dim);margin-top:.9rem">* NBA JAM tracks points in a single game · STREET FIGHTER II tracks perfect rounds in one session</p>
+      </div>
+      <form class="claim" id="claimForm" novalidate>
+        <h3>Claim A Score</h3>
+        <p>Set it on the machine tonight, then log it here. Front desk will verify the screen photo before it sticks.</p>
+        <div class="f"><label for="cfGame">Machine</label>
+          <select id="cfGame" required></select></div>
+        <div class="f-row">
+          <div class="f"><label for="cfIni">Initials (3)</label>
+            <input id="cfIni" maxlength="3" placeholder="AAA" required autocomplete="off"></div>
+          <div class="f"><label for="cfScore" id="cfScoreLbl">Score</label>
+            <input id="cfScore" type="number" min="1" placeholder="999999" required></div>
+        </div>
+        <button class="btn ghosty" type="submit" style="width:100%;text-align:center">Submit To The Board</button>
+        <p class="form-msg" id="claimMsg" role="status"></p>
+        <div class="house-rule"><b>HOUSE RULES:</b> score must be set during a paid visit · no emulation, no home ports, no stories · tie goes to the older entry · staff scores don't post.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FRIDAY TOURNAMENT ============ -->
+<section class="sec tourney" id="friday">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kicker">05 <b>//</b> FRIDAY NIGHT FIGHTS</p>
+      <h2 class="sec-title"><span class="lm"><span>Every Friday. One Game.</span></span><span class="lm"><span>Forty-Eight Players. One Wall.</span></span></h2>
+      <p class="lede">The tournament rotates through the collection — fighters, sports, shooters, occasionally a pinball shootout. Doors at 7, brackets at 8 sharp. Entry is free with your cover. Winners get a bar tab, a photo on the wall, and their initials burned into the trophy cabinet's brass plate.</p>
+    </div>
+    <div class="tourney-grid">
+      <div class="rv">
+        <div class="t-info">
+          <div><b>Format</b><p>Double elimination on the actual cabinet. Qualifiers run on two machines; finals on one, with the crowd gathered like it's 1993.</p></div>
+          <div><b>Entry</b><p>Free with your $14 cover. Sign up online below or at the desk until 7:45PM Friday.</p></div>
+          <div><b>Prizes</b><p>$50 bar tab (21+) or $50 in arcade credit swag, plus the plate. Champ picks next month's game from the floor.</p></div>
+          <div><b>House Settings</b><p>Tournament settings only: no dip-switch mercy, 3 lives where applicable, hardest canonical difficulty. Winners leave their score up.</p></div>
+        </div>
+        <h3 class="mono" style="font-size:.7rem;letter-spacing:.26em;color:var(--amber);margin:2.2rem 0 .8rem;text-transform:uppercase">The Next Four Fridays</h3>
+        <div class="sched" id="sched"></div>
+      </div>
+
+      <form class="signup rv" id="signupForm" novalidate>
+        <div id="signupFields">
+          <h3>Enter The Bracket</h3>
+          <p class="sub" id="signupSub">FRIDAY · <b id="suGame">—</b> · <b id="suSlots">21 SLOTS LEFT</b></p>
+          <div class="f"><label for="suTag">Player Tag (initials on the board)</label>
+            <input id="suTag" maxlength="4" placeholder="e.g. ACE" required autocomplete="off"></div>
+          <div class="f"><label for="suName">Real Name</label>
+            <input id="suName" placeholder="Who's showing up" required autocomplete="name"></div>
+          <div class="f"><label for="suEmail">Email (for the bracket sheet)</label>
+            <input id="suEmail" type="email" placeholder="you@example.com" required autocomplete="email"></div>
+          <div class="f"><label for="suDiv">Division</label>
+            <select id="suDiv" required>
+              <option value="ROOKIE">Rookie — I've never won anything</option>
+              <option value="VETERAN">Veteran — I grew up on this</option>
+              <option value="CHAOS">Chaos — just put me in</option>
+            </select></div>
+          <label class="check"><input type="checkbox" id="suRules" required> I read the house rules: show up by 7:45PM, one player per tag, and losers buy the winner a slice.</label>
+          <button class="btn" type="submit" style="width:100%;text-align:center">Insert Player 2 — Sign Me Up</button>
+          <p class="form-msg" id="suMsg" role="status"></p>
+        </div>
+        <div class="yourein" id="yourein">
+          <h4>You're In.</h4>
+          <p id="yrTxt">SEED #28 · SHOW YOUR TICKET AT THE DESK BY 7:45PM FRIDAY</p>
+          <button class="btn ghosty" type="button" id="showTicket">Show My Ticket</button><br><br>
+          <button class="linkish" type="button" id="cancelEntry">cancel my entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EATS ============ -->
+<section class="sec" id="eats">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kicker">06 <b>//</b> SLICE &amp; TAP</p>
+      <h2 class="sec-title"><span class="lm"><span>Pizza By The Slice,</span></span><span class="lm"><span>Beer By The Pint.</span></span></h2>
+      <p class="lede">The counter sits mid-floor, between the fighting games and the pinball wall, exactly where it should be. Kitchen till midnight, slice window till 2AM on Fridays. Everything is one-hand food — we designed the menu around joysticks.</p>
+    </div>
+    <div class="eats-grid">
+      <div class="menu pizza rv">
+        <h3>The Slice Counter</h3>
+        <ul>
+          <li><span class="nm">Cheese Slice<small>New York style, cut big, warmed on the deck</small></span><span class="pr">$3.50</span></li>
+          <li><span class="nm">Pepperoni Slice<small>Cup-and-char pepperoni, the good kind</small></span><span class="pr">$4.00</span></li>
+          <li class="hot"><span class="nm">"The 1CC" — Ghost Pepper Diavola<small>One-credit-clear hot. Finish it and the slice is free. Nobody has.</small></span><span class="pr">$4.50</span></li>
+          <li><span class="nm">Whole Pie (cheese / pep)<small>Feeds a 4-player Gauntlet party</small></span><span class="pr">$22 / $26</span></li>
+          <li><span class="nm">Kids Slice + Capri Sun<small>All-ages hours only, comes with a wax-paper ghost</small></span><span class="pr">$5.00</span></li>
+          <li><span class="nm">Coffee, Pop, Root Beer On Tap<small>The root beer gets the same tap handle respect as the IPA</small></span><span class="pr">$2–4</span></li>
+        </ul>
+      </div>
+      <div class="menu rv">
+        <h3>The Tap Wall · 21+</h3>
+        <ul>
+          <li><span class="nm">Tap 1 — Local Lager<small>Rotating brewery from down the avenue</small></span><span class="pr">$7 / $24 pitch</span></li>
+          <li><span class="nm">Tap 2 — West Coast IPA<small>For people who defend on defense</small></span><span class="pr">$7 / $24 pitch</span></li>
+          <li><span class="nm">Tap 3 — Amber / Brown<small>The 1986 of beers</small></span><span class="pr">$7 / $24 pitch</span></li>
+          <li><span class="nm">Tap 4 — Cider (dry)<small>Gluten-free, zero mercy</small></span><span class="pr">$8 / $26 pitch</span></li>
+          <li><span class="nm">Two bottles of wine, canned cocktails<small>For the designated spectator</small></span><span class="pr">$9</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="eats-note rv"><b>THE 8PM LINE:</b> the taps open when the floor goes 21+. Before 8, it's all-ages with soft drinks and the kids' slice deal. Wristbands are checked at the counter, not at your table — order easy, play hard.</div>
+  </div>
+</section>
+
+<div class="ticker tilt rev" aria-hidden="true"><div class="ticker-track" id="tick2"></div></div>
+
+<!-- ============ VISIT ============ -->
+<section class="sec" id="visit">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kicker">07 <b>//</b> FIND THE LEVEL</p>
+      <h2 class="sec-title"><span class="lm"><span>Hours, Doors</span></span><span class="lm"><span>&amp; The Fine Print.</span></span></h2>
+    </div>
+    <div class="visit-grid">
+      <div class="info-card rv">
+        <h3>Hours</h3>
+        <table class="hours">
+          <tr><td>MON — THU</td><td>4PM — MIDNIGHT</td></tr>
+          <tr class="fri"><td>FRI<span class="tag">TOURNIGHT</span></td><td>4PM — 2AM</td></tr>
+          <tr><td>SAT</td><td>NOON — 2AM</td></tr>
+          <tr><td>SUN</td><td>NOON — 10PM</td></tr>
+        </table>
+        <p class="mono" style="font-size:.66rem;color:var(--dim);margin-top:1rem;letter-spacing:.08em">ALL-AGES UNTIL 8PM EVERY NIGHT · KITCHEN TIL MIDNIGHT · SLICE WINDOW TIL 2AM FRI/SAT</p>
+      </div>
+      <div class="info-card rv">
+        <h3>Where</h3>
+        <p class="addr">
+          <b>GHOST LEVEL</b>
+          409 Phantom Row<br>
+          Old Mill District, 2nd floor<br>
+          (follow the neon Pac-Ball above the laundromat)<br><br>
+          <b>DOOR</b> (555) 014-1978<br>
+          <b>MAIL</b> frontdesk@ghostlevel.example
+        </p>
+        <p class="mono" style="font-size:.66rem;color:var(--dim);margin-top:1rem;letter-spacing:.08em">FREE LOT BEHIND THE BUILDING AFTER 6PM · STEP-FREE RAMP AT THE SIDE DOOR</p>
+      </div>
+      <div class="info-card rv">
+        <h3>Private Events</h3>
+        <p style="color:var(--dim);font-size:.95rem">Rent the whole floor for birthdays, team outings, and "we miss the '90s" corporate nights. Sunday mornings are open for all-ages private bookings; Friday nights are sacred.</p>
+        <p class="mono" style="font-size:.7rem;letter-spacing:.1em;color:var(--green);margin-top:1rem">FROM $450 · 3 HOURS · 40 GUESTS · PIZZA PACKAGE EXTRA</p>
+        <a class="btn ghosty" href="mailto:frontdesk@ghostlevel.example" style="margin-top:1.2rem;font-size:.7rem">Email The Desk</a>
+      </div>
+      <div class="age-panel rv">
+        <span class="big">21+</span>
+        <div><h4>Before 8PM — All Ages</h4><p>Kids welcome with a grown-up. Staff run free "first cabinet" intros for anyone under twelve. Half-price cover for under-18s.</p></div>
+        <div><h4>After 8PM — Adults Only</h4><p><b>Valid photo ID required at the door, no exceptions, no "my mom said it's fine."</b> Wristband issued at entry. Under-21 players still on the floor at 7:50 get a re-entry stamp good for any daytime visit.</p></div>
+      </div>
+    </div>
+
+    <div class="faq rv">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Do the machines really not take quarters? <span class="pm">+</span></button>
+        <div class="faq-a"><p>Really. All 85 cabinets and all 22 tables run free play once you're through the door. <b>Your $14 cover is your credit, forever, that night.</b> The only quarters in the building are framed on the wall near the restrooms.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Can I bring my kids? <span class="pm">+</span></button>
+        <div class="faq-a"><p><b>Yes, any night before 8PM.</b> We keep a stack of booster stools for the cocktail cabinets and staff who love teaching kids their parents' games. At 8PM the floor turns 21+ — plan the handoff.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Can I reserve a specific cabinet? <span class="pm">+</span></button>
+        <div class="faq-a"><p>Floor is first-come, but it's huge — waits are rare outside Friday. <b>Tournament machines get cordoned from 6PM on Fridays.</b> Private rentals get the whole floor reserved, obviously.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Outside food? <span class="pm">+</span></button>
+        <div class="faq-a"><p>Nothing from outside except <b>birthday cake</b> (tell the desk when you arrive and we'll plate it). The slice counter exists precisely so you never need to leave mid-session.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">What happens to my high score? <span class="pm">+</span></button>
+        <div class="faq-a"><p>Scores stay on the machine's own memory — <b>these are original boards, and we never wipe them.</b> If you top the house board, flag the desk; we photograph the screen and you go up on the site and the wall.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Is there parking? Is it accessible? <span class="pm">+</span></button>
+        <div class="faq-a"><p>Free lot behind the building after 6PM, street parking before. <b>Side-door ramp, elevator to the second floor, accessible restroom,</b> and we keep the floor's sound system turned down a notch on weekday afternoons for sensitive ears.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <p class="foot-title" aria-hidden="true">GHOST LEVEL</p>
+    <div class="foot-grid">
+      <div>
+        <h5>The Pitch</h5>
+        <p class="foot-quote">"The arcade your memory insists existed — 85 cabinets, 22 tables, one cover, and a ghost in the machine who owes you a rematch."</p>
+      </div>
+      <div>
+        <h5>Hours</h5>
+        <p>MON–THU · 4PM–12AM<br>FRI · 4PM–2AM<br>SAT · 12PM–2AM<br>SUN · 12PM–10PM</p>
+      </div>
+      <div>
+        <h5>Find Us</h5>
+        <p>409 Phantom Row<br>Old Mill District, 2nd floor<br>(555) 014-1978<br>frontdesk@ghostlevel.example</p>
+      </div>
+      <div>
+        <h5>Shortcuts</h5>
+        <a href="#signup">Friday Tournament Sign-Up</a>
+        <a href="#scores">Claim A High Score</a>
+        <a href="#floor">Machine Roster</a>
+        <a href="#visit">Private Events</a>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <span>© GHOST LEVEL · MACHINES 1978–1996 · EST. ON PURE NOSTALGIA</span>
+      <span>NO QUARTERS WERE HARMED · 21+ AFTER 8PM · GAME OVER? INSERT NOTHING, IT'S FREE PLAY</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ TICKET OVERLAY ============ -->
+<div class="ticket-overlay" id="ticketOverlay" role="dialog" aria-modal="true" aria-label="Tournament entry ticket">
+  <div class="ticket">
+    <span class="stamp">CONFIRMED</span>
+    <h3>Player Entry</h3>
+    <div class="rows">
+      <div><span>PLAYER</span><b id="tkTag">—</b></div>
+      <div><span>SEED</span><b id="tkSeed">—</b></div>
+      <div><span>EVENT</span><b id="tkGame">FRIDAY NIGHT FIGHTS</b></div>
+      <div><span>WHEN</span><b id="tkWhen">FRIDAY · DOORS 7PM · BRACKETS 8PM</b></div>
+      <div><span>DIVISION</span><b id="tkDiv">—</b></div>
+    </div>
+    <small>SHOW THIS SCREEN AT THE FRONT DESK BY 7:45PM · ENTRY IS FREE WITH YOUR COVER · LOSERS BUY SLICE</small>
+    <button class="btn" id="tkClose" type="button">See You Friday</button>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(s,c){return (c||document).querySelector(s)}
+function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v));}catch(e){return null}}
+
+/* ---------- ghost pixel sprite ---------- */
+var GH1=[
+"...WWWWWWW...",
+"..WWWWWWWWW..",
+".WWWWWWWWWWW.",
+".WBBBWWWBBBW.",
+".WBWBBWBWBBW.",
+"WWWWWWWWWWWWW",
+"WWWWWWWWWWWWW",
+"WWWWWWWWWWWWW",
+"WWWWWWWWWWWWW",
+".WWWWWWWWWWW.",
+".WW.WWW.WW.W."
+];
+var GH2=[
+"...WWWWWWW...",
+"..WWWWWWWWW..",
+".WWWWWWWWWWW.",
+".WBBBWWWBBBW.",
+".WBWBBWBWBBW.",
+"WWWWWWWWWWWWW",
+"WWWWWWWWWWWWW",
+"WWWWWWWWWWWWW",
+"WWWWWWWWWWWWW",
+".WWWWWWWWWWW.",
+"W.WW.WWW.WWW."
+];
+var ghostCols={W:"#f2e9d4",B:"#141021"};
+function paintGhost(el,map,px){
+  var s=[];
+  map.forEach(function(row,y){
+    for(var x=0;x<row.length;x++){
+      var ch=row[x];
+      if(ch!==".") s.push((x*px)+"px "+(y*px)+"px 0 "+ghostCols[ch]);
+    }
+  });
+  var inner=el.querySelector(".ghostpx");
+  if(!inner){inner=document.createElement("i");inner.className="ghostpx";el.appendChild(inner);}
+  inner.style.width=px+"px";inner.style.height=px+"px";
+  inner.style.boxShadow=s.join(",");
+  el.style.width=(map[0].length*px)+"px";
+  el.style.height=(map.length*px)+"px";
+}
+$$(".ghost").forEach(function(g){
+  var px=+g.dataset.px||6;
+  paintGhost(g,GH1,px);
+  if(!REDUCED){var f=0;setInterval(function(){f=1-f;paintGhost(g,f?GH2:GH1,px);},420);}
+});
+
+/* ---------- boot sequence ---------- */
+var bootLines=[
+"> GHOST LEVEL BIOS v8.5 .............. OK",
+"> SCANNING FLOOR: 85 CABINETS (1978-1996) .... FOUND",
+"> SCANNING ALLEY: 22 PINBALL TABLES ......... FOUND",
+"> COIN DOORS ............ DISABLED. FREE PLAY ON.",
+"> COVER CHARGE ........... $14 = UNLIMITED CREDITS",
+"> SLICE COUNTER + TAP WALL .......... ARMED",
+"> AGE GATE ........ ALL AGES TIL 8PM / 21+ AFTER",
+"> LOADING FRIDAY NIGHT TOURNAMENT ......... READY"
+];
+var bl=$("#bootlog");
+if(REDUCED){bl.innerHTML=bootLines.join("<br>");}
+else{
+  var li=0,ci=0;
+  (function type(){
+    if(li>=bootLines.length)return;
+    var line=bootLines[li];
+    ci++;
+    var done=bootLines.slice(0,li).join("<br>");
+    bl.innerHTML=done+(done?"<br>":"")+line.slice(0,ci);
+    if(ci>=line.length){li++;ci=0;setTimeout(type,160);}else{setTimeout(type,11);}
+  })();
+}
+
+/* ---------- tickers ---------- */
+var tickTxt="NO QUARTERS NEEDED <em>★</em> 85 CABINETS 1978-1996 <em>★</em> 22 PINBALL TABLES <em>★</em> $14 COVER = FREE PLAY ALL NIGHT <em>★</em> FRIDAY TOURNAMENT 8PM <em>★</em> PIZZA BY THE SLICE <em>★</em> BEER ON TAP <em>★</em> ALL AGES TIL 8 · 21+ AFTER <em>★</em> ";
+function fillTicker(id){var el=$(id);if(!el)return;var s="<span>"+tickTxt+"</span><span aria-hidden='true'>"+tickTxt+"</span>";el.innerHTML=s+s;}
+fillTicker("#tick1");fillTicker("#tick2");
+
+/* ---------- header shadow ---------- */
+window.addEventListener("scroll",function(){$("#hdr").classList.toggle("scrolled",window.scrollY>10);},{passive:true});
+
+/* ---------- machine data ---------- */
+var CABS=[
+["Space Invaders",1978,"G","UPRIGHT","SHOOTER"],
+["Asteroids",1979,"G","UPRIGHT","VECTOR"],
+["Missile Command",1980,"G","UPRIGHT","TRACKBALL"],
+["Battlezone",1980,"G","PERISCOPE","VECTOR"],
+["Pac-Man",1980,"G","UPRIGHT","MAZE"],
+["Centipede",1981,"G","COCKTAIL","TRACKBALL"],
+["Donkey Kong",1981,"G","UPRIGHT","PLATFORM"],
+["Frogger",1981,"G","UPRIGHT","ACTION"],
+["Galaga",1981,"G","UPRIGHT","SHOOTER"],
+["Defender",1981,"G","UPRIGHT","SHOOTER"],
+["Tempest",1981,"G","SPINNER","VECTOR"],
+["Ms. Pac-Man",1982,"G","MINI-UPRIGHT","MAZE"],
+["Dig Dug",1982,"G","UPRIGHT","ACTION"],
+["Joust",1982,"G","COCKTAIL","ACTION"],
+["Q*bert",1982,"G","UPRIGHT","PUZZLE"],
+["Pole Position",1982,"G","SIT-DOWN","RACING"],
+["Dragon's Lair",1983,"G","UPRIGHT","LASERDISC"],
+["Spy Hunter",1983,"G","SIT-DOWN","RACING"],
+["Punch-Out!!",1984,"G","UPRIGHT","FIGHTER"],
+["Gauntlet",1985,"M","4-PLAYER","DUNGEON"],
+["Out Run",1986,"M","DELUXE SIT-IN","RACING"],
+["After Burner II",1987,"M","SWIVEL COCKPIT","FLIGHT"],
+["Double Dragon",1987,"M","UPRIGHT","BEAT-EM-UP"],
+["TMNT: Turtles In Time",1991,"M","4-PLAYER","BEAT-EM-UP"],
+["The Simpsons Arcade",1991,"M","4-PLAYER","BEAT-EM-UP"],
+["Street Fighter II: Champion Edition",1992,"C","UPRIGHT","FIGHTER"],
+["NBA Jam",1993,"C","UPRIGHT","SPORTS"],
+["Mortal Kombat II",1993,"C","UPRIGHT","FIGHTER"],
+["Virtua Fighter",1993,"C","SIT-DOWN","FIGHTER"],
+["Daytona USA",1994,"C","TWIN SIT-IN","RACING"],
+["Tekken 2",1996,"C","UPRIGHT","FIGHTER"],
+["Area 51",1996,"C","LIGHT-GUN","SHOOTER"],
+["Marvel Super Heroes vs. Street Fighter",1996,"C","UPRIGHT","FIGHTER"]
+];
+var PINS=[
+["Black Knight",1980,"WILLIAMS"],["Firepower",1980,"WILLIAMS"],
+["Comet",1985,"WILLIAMS"],["Pin*Bot",1986,"WILLIAMS"],
+["High Speed",1986,"WILLIAMS"],["Taxi",1988,"WILLIAMS"],
+["Banzai Run",1988,"WILLIAMS"],["Earthshaker!",1989,"WILLIAMS"],
+["Whirlwind",1990,"WILLIAMS"],["FunHouse",1990,"WILLIAMS"],
+["Bride of Pin*Bot",1991,"WILLIAMS"],["Terminator 2",1991,"WILLIAMS"],
+["The Party Zone",1991,"WILLIAMS"],["The Addams Family",1992,"BALLY"],
+["Creature from the Black Lagoon",1992,"BALLY"],["Fish Tales",1992,"WILLIAMS"],
+["Twilight Zone",1993,"BALLY"],["Indiana Jones",1993,"WILLIAMS"],
+["Star Trek: TNG",1993,"WILLIAMS"],["White Water",1993,"WILLIAMS"],
+["The Shadow",1994,"BALLY"],["Attack from Mars",1995,"BALLY"]
+];
+var cabGrid=$("#cabGrid");
+function cabCard(m){
+  return '<article class="cab" data-era="'+m[2]+'">'+
+    '<div class="marq">'+m[0]+'</div>'+
+    '<div class="screen" data-yr="'+m[1]+'"><span class="sweep"></span></div>'+
+    '<div class="meta"><b>'+m[4]+'</b><span>'+m[3]+' · '+m[1]+'</span></div>'+
+  '</article>';
+}
+function pinCard(p){
+  return '<article class="glass" data-era="P"><div class="bg"><b>'+p[0]+'</b></div><div class="pm"><span>'+p[2]+'</span><i>'+p[1]+'</i></div></article>';
+}
+function renderFloor(f){
+  var html="";
+  if(f==="P"){
+    PINS.forEach(function(p){html+=pinCard(p);});
+  }else{
+    var list=CABS.filter(function(m){return f==="ALL"||m[2]===f;});
+    list.forEach(function(m){html+=cabCard(m);});
+  }
+  var rest=107-33-22; // named vs floor total
+  html+='<div class="cab mystery"><h3>+ '+((f==="P")?0:rest)+' More<br>In Rotation</h3><p>The floor shuffles monthly. Ask the front desk what woke up this week — deep cuts, oddities, and one machine we refuse to explain.</p></div>';
+  cabGrid.innerHTML=html;
+}
+renderFloor("ALL");
+$$(".chip").forEach(function(ch){
+  ch.addEventListener("click",function(){
+    $$(".chip").forEach(function(c){c.classList.remove("on");});
+    ch.classList.add("on");
+    renderFloor(ch.dataset.f);
+  });
+});
+
+/* pinball shelf */
+var shelf=$("#shelf");
+shelf.innerHTML=PINS.map(pinCard).join("");
+$("#shL").addEventListener("click",function(){shelf.scrollBy({left:-260,behavior:REDUCED?"auto":"smooth"});});
+$("#shR").addEventListener("click",function(){shelf.scrollBy({left:260,behavior:REDUCED?"auto":"smooth"});});
+
+/* ---------- reveals + counters ---------- */
+function countUp(el){
+  var t=+el.dataset.n;
+  if(REDUCED||t===0){el.textContent=t;return;}
+  var dur=1100,s=performance.now();
+  (function f(n){var p=Math.min(1,(n-s)/dur);el.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f);})(s);
+}
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add("in");
+        $$("[data-n]",e.target).forEach(countUp);
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.16});
+  $$(".rv").forEach(function(el){io.observe(el);});
+}else{
+  $$(".rv").forEach(function(el){el.classList.add("in");});
+  $$("[data-n]").forEach(countUp);
+}
+
+/* ---------- open status ---------- */
+(function(){
+  var n=new Date(),d=n.getDay(),h=n.getHours()+n.getMinutes()/60;
+  var o,c;
+  if(d===5){o=16;c=26;}else if(d===6){o=12;c=26;}else if(d===0){o=12;c=22;}else{o=16;c=24;}
+  var open=((d===6||d===0)&&h<2)||(h>=o&&h<c);
+  var dot=$("#openDot"),txt=$("#openTxt");
+  if(open){dot.classList.remove("off");txt.textContent="OPEN NOW · CLOSES "+(c===26?"2AM":(c===24?"MIDNIGHT":c+"PM"));}
+  else if(h<o){dot.classList.add("off");txt.textContent="DOORS OPEN AT "+(o===12?"NOON":"4PM")+" TODAY";}
+  else{dot.classList.add("off");txt.textContent="CLOSED · GHOSTS STILL PLAYING";}
+})();
+
+/* ---------- tournament dates ---------- */
+var ROTATION=["NBA JAM · TOURNAMENT EDITION","STREET FIGHTER II: CHAMPION EDITION","MS. PAC-MAN · MARATHON","GALAGA · DUAL FIGHTER RULES","MORTAL KOMBAT II","DAYTONA USA · 8-PLAYER ROTATION","TEKKEN 2","ATTACK FROM MARS · PINBALL SHOOTOUT"];
+function weekNum(d){var t=new Date(d);t.setHours(0,0,0,0);t.setDate(t.getDate()+3-((t.getDay()+6)%7));var w1=new Date(t.getFullYear(),0,4);return 1+Math.round(((t-w1)/864e5-3+((w1.getDay()+6)%7))/7);}
+function nextFriday(){
+  var now=new Date(),d=new Date(now);d.setHours(19,0,0,0);
+  var add=(5-d.getDay()+7)%7;
+  if(add===0&&now.getTime()>=d.getTime())add=7;
+  d.setDate(d.getDate()+add);return d;
+}
+var target=nextFriday();
+var wkGame=ROTATION[weekNum(target)%ROTATION.length];
+$("#wkGame").textContent=wkGame;
+$("#suGame").textContent=wkGame;
+(function(){
+  var n=new Date();
+  var live=(n.getDay()===5&&n.getHours()>=19)||(n.getDay()===6&&n.getHours()<1);
+  if(live){$("#liveBanner").style.display="block";$("#hudTitle").textContent="HAPPENING NOW";}
+  var fmt=function(d){return d.toLocaleDateString("en-US",{month:"short",day:"numeric"}).toUpperCase();};
+  var html="";
+  for(var i=0;i<4;i++){
+    var dt=new Date(target);dt.setDate(dt.getDate()+7*i);
+    var g=ROTATION[weekNum(dt)%ROTATION.length];
+    html+='<div class="sched-row'+(i===0?" this":"")+'"><span class="d">FRI '+fmt(dt)+'</span><span class="g">'+g+'</span><span class="tag">'+(i===0?"THIS WEEK":"OPEN")+'</span></div>';
+  }
+  $("#sched").innerHTML=html;
+})();
+
+/* countdown */
+function pad(x){return (x<10?"0":"")+x;}
+function tickCd(){
+  var now=Date.now(),diff=target.getTime()-now;
+  if(diff<0)diff=0;
+  var s=Math.floor(diff/1000);
+  $("#cdD").textContent=pad(Math.floor(s/86400));
+  $("#cdH").textContent=pad(Math.floor(s/3600)%24);
+  $("#cdM").textContent=pad(Math.floor(s/60)%60);
+  $("#cdS").textContent=pad(s%60);
+}
+tickCd();setInterval(tickCd,1000);
+
+/* ---------- slots + entry state ---------- */
+var CAP=48,BASE=27;
+var entry=store("gl_entry");
+function filledCount(){return BASE+(entry?1:0);}
+function refreshSlots(){
+  var left=CAP-filledCount();
+  $("#slotTxt").textContent=left+" / "+CAP+" LEFT";
+  $("#slotBar").style.width=Math.round(filledCount()/CAP*100)+"%";
+  $("#suSlots").textContent=left+" SLOTS LEFT";
+}
+function fillTicket(e){
+  $("#tkTag").textContent=(e.tag||"—").toUpperCase();
+  $("#tkSeed").textContent="#"+e.seed+" OF "+CAP;
+  $("#tkGame").textContent=wkGame;
+  $("#tkDiv").textContent=e.div||"—";
+  $("#tkWhen").textContent=target.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"}).toUpperCase()+" · DOORS 7PM";
+  $("#yrTxt").textContent="SEED #"+e.seed+" · "+(e.tag||"").toUpperCase()+" · SHOW YOUR TICKET AT THE DESK BY 7:45PM FRIDAY";
+}
+function showEntryUI(){
+  if(entry){$("#signupFields").style.display="none";$("#yourein").style.display="block";}
+  else{$("#signupFields").style.display="block";$("#yourein").style.display="none";}
+}
+refreshSlots();showEntryUI();
+$("#showTicket").addEventListener("click",function(){if(entry)fillTicket(entry);$("#ticketOverlay").classList.add("show");});
+$("#tkClose").addEventListener("click",function(){$("#ticketOverlay").classList.remove("show");});
+$("#ticketOverlay").addEventListener("click",function(e){if(e.target===this)this.classList.remove("show");});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("#ticketOverlay").classList.remove("show");});
+$("#cancelEntry").addEventListener("click",function(){
+  entry=null;store("gl_entry",null);localStorage.removeItem("gl_entry");
+  refreshSlots();showEntryUI();
+});
+
+$("#signupForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var msg=$("#suMsg");msg.className="form-msg";msg.textContent="";
+  var tag=$("#suTag"),name=$("#suName"),email=$("#suEmail"),rules=$("#suRules");
+  [tag,name,email].forEach(function(i){i.classList.remove("bad");});
+  var ok=true;
+  if(!/^[A-Za-z0-9 .'-]{2,4}$/.test(tag.value.trim())){tag.classList.add("bad");ok=false;}
+  if(name.value.trim().length<2){name.classList.add("bad");ok=false;}
+  if(!/^\S+@\S+\.\S+$/.test(email.value.trim())){email.classList.add("bad");ok=false;}
+  if(!rules.checked){ok=false;msg.textContent="> ERROR: ACCEPT THE HOUSE RULES TO ENTER";msg.classList.add("err");return;}
+  if(!ok){msg.textContent="> ERROR: FIX THE HIGHLIGHTED FIELDS";msg.classList.add("err");return;}
+  entry={tag:tag.value.trim().toUpperCase(),name:name.value.trim(),email:email.value.trim(),div:$("#suDiv").value,seed:filledCount()+1,ts:Date.now()};
+  store("gl_entry",entry);
+  refreshSlots();showEntryUI();fillTicket(entry);
+  $("#ticketOverlay").classList.add("show");
+});
+
+/* ---------- high score board ---------- */
+var GAMES={
+ "MS. PAC-MAN":{unit:"SCORE",rows:[["TGM",921440,"AUG 12"],["VNS",688910,"JUL 03"],["KAT",514200,"JUN 28"],["RED",498760,"JUN 14"],["DOK",377020,"MAY 30"]]},
+ "GALAGA":{unit:"SCORE",rows:[["ACE",1240380,"AUG 09"],["MZK",986540,"JUL 22"],["BEN",741200,"JUL 01"],["ORA",622980,"JUN 19"],["JUN",510440,"JUN 02"]]},
+ "DONKEY KONG":{unit:"SCORE",rows:[["HAN",874300,"AUG 15"],["PLM",651800,"JUL 27"],["SKR",540200,"JUL 08"],["WES",402100,"JUN 21"],["IDA",311800,"MAY 25"]]},
+ "STREET FIGHTER II":{unit:"PERFECT ROUNDS",rows:[["GOU",9,"AUG 14"],["CAM",8,"AUG 02"],["DEE",8,"JUL 19"],["VEG",7,"JUL 06"],["SAG",6,"JUN 23"]]},
+ "NBA JAM":{unit:"POINTS, 1 GAME",rows:[["MJJ",412,"AUG 11"],["DUX",388,"JUL 31"],["REX",301,"JUL 12"],["OWL",287,"JUN 26"],["ZAP",240,"JUN 05"]]},
+ "TEMPEST":{unit:"SCORE",rows:[["ZYG",1833210,"AUG 05"],["QUB",1420880,"JUL 17"],["NEO",1100340,"JUL 02"],["FAY",987220,"JUN 20"],["LUX",745100,"MAY 31"]]},
+ "ATTACK FROM MARS":{unit:"PINBALL SCORE",rows:[["UFO",98744310,"AUG 13"],["ZED",74200890,"JUL 24"],["IRA",60119400,"JUL 02"],["NYX",51228730,"JUN 16"],["KOB",40211900,"MAY 29"]]}
+};
+var userScores=store("gl_scores")||{};
+var curGame=Object.keys(GAMES)[0];
+var tabs=$("#boardTabs"),sel=$("#cfGame");
+Object.keys(GAMES).forEach(function(g){
+  var b=document.createElement("button");
+  b.type="button";b.className="btab"+(g===curGame?" on":"");b.textContent=g;
+  b.addEventListener("click",function(){curGame=g;$$(".btab").forEach(function(x){x.classList.remove("on");});b.classList.add("on");renderBoard();});
+  tabs.appendChild(b);
+  var o=document.createElement("option");o.value=g;o.textContent=g;sel.appendChild(o);
+});
+function combined(g){
+  var rows=GAMES[g].rows.slice();
+  (userScores[g]||[]).forEach(function(r){rows.push([r[0],r[1],r[2],true]);});
+  rows.sort(function(a,b){return b[1]-a[1];});
+  return rows.slice(0,6);
+}
+function renderBoard(flash){
+  var rows=combined(curGame);
+  $("#unitTh").textContent=GAMES[curGame].unit;
+  var html="";
+  rows.forEach(function(r,i){
+    var isFlash=flash&&r[3]&&r[1]===flash.score&&r[0]===flash.ini;
+    html+='<tr'+(isFlash?' class="flash"':'')+'><td class="rk">'+(i===0?"★ 1ST":(i+1)+"TH")+'</td><td class="ini">'+r[0]+'</td><td class="sc">'+r[1].toLocaleString()+'</td><td class="dt">'+r[2]+'</td></tr>';
+  });
+  $("#boardBody").innerHTML=html;
+}
+renderBoard();
+$("#claimForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var msg=$("#claimMsg");msg.className="form-msg";
+  var ini=$("#cfIni"),sc=$("#cfScore");
+  ini.classList.remove("bad");sc.classList.remove("bad");
+  var I=ini.value.trim().toUpperCase();
+  if(!/^[A-Z]{1,3}$/.test(I)){ini.classList.add("bad");msg.textContent="> ERROR: 1-3 LETTERS ONLY. CLASSIC RULES.";msg.classList.add("err");return;}
+  var S=parseInt(sc.value,10);
+  if(!(S>0)){sc.classList.add("bad");msg.textContent="> ERROR: THE MACHINE DOESN'T LIE. ENTER A REAL SCORE.";msg.classList.add("err");return;}
+  ini.value=I;
+  var d=new Date().toLocaleDateString("en-US",{month:"short",day:"2-digit"}).toUpperCase();
+  userScores[curGame]=userScores[curGame]||[];
+  userScores[curGame].push([I,S,d]);
+  store("gl_scores",userScores);
+  renderBoard({ini:I,score:S});
+  msg.textContent="> SCORE LOGGED. FRONT DESK WILL VERIFY THE SCREEN PHOTO — IF IT HOLDS, YOU'RE ON THE WALL.";
+  msg.classList.add("ok");
+  sc.value="";ini.value="";
+});
+$("#cfGame").addEventListener("change",function(){curGame=this.value;$$(".btab").forEach(function(x){x.classList.toggle("on",x.textContent===curGame);});renderBoard();});
+
+/* ---------- FAQ accordion ---------- */
+$$(".faq-q").forEach(function(q){
+  q.addEventListener("click",function(){
+    var item=q.parentElement,a=$(".faq-a",item),open=item.classList.contains("open");
+    $$(".faq-item").forEach(function(f){f.classList.remove("open");$(".faq-a",f).style.maxHeight=null;$(".faq-q",f).setAttribute("aria-expanded","false");});
+    if(!open){item.classList.add("open");a.style.maxHeight=a.scrollHeight+"px";q.setAttribute("aria-expanded","true");}
+  });
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>MUDHOG MAYHEM · MONSTER TRUCK RALLY</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Impact', 'Arial Black', 'Franklin Gothic Heavy', sans-serif;
+            background: #0b0b0b;
+            color: #f5f5f5;
+            line-height: 1.2;
+            overflow-x: hidden;
+        }
+
+        /* ENGINE REV TEXTURE — subtle dirt & noise */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100" height="100" filter="url(%23noise)" opacity="0.06"/></svg>');
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* TYPOGRAPHY — LOUD, OVERSIZED, CHUNKY */
+        h1, h2, h3 {
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3.5rem, 12vw, 7rem);
+            line-height: 0.9;
+            text-shadow: 6px 6px 0 #cc2a00, 12px 12px 0 #000000;
+            color: #ffd400;
+            transform: rotate(-1deg);
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            display: block;
+            color: #ff4d00;
+            text-shadow: 5px 5px 0 #000000;
+            font-size: 1.2em;
+            line-height: 0.8;
+            letter-spacing: -3px;
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: #ff4d00;
+            display: inline-block;
+            padding: 0.5rem 2rem;
+            transform: skew(-8deg) rotate(1deg);
+            color: #0b0b0b;
+            text-transform: uppercase;
+            box-shadow: 6px 6px 0 #000;
+            margin-bottom: 2rem;
+            border: 3px solid #f5f5f5;
+        }
+
+        /* HERO — FULL THROTTLE */
+        .hero {
+            background: radial-gradient(circle at 20% 30%, #2c2c2c, #0b0b0b 80%);
+            padding: 3rem 0 4rem;
+            border-bottom: 12px solid #ffd400;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "⚡⚡⚡";
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            font-size: 3rem;
+            color: #ffd400;
+            opacity: 0.2;
+            white-space: nowrap;
+            width: 100%;
+            text-align: center;
+            letter-spacing: 30px;
+        }
+
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+            justify-content: space-between;
+        }
+
+        .hero-text {
+            flex: 1 1 400px;
+        }
+
+        .hero-img {
+            flex: 1 1 300px;
+            text-align: center;
+            font-size: 8rem;
+            line-height: 1;
+            filter: drop-shadow(8px 8px 0 #000);
+            transform: rotate(3deg);
+            background: #1a1a1a;
+            padding: 1rem 0;
+            border: 8px solid #ff4d00;
+            border-radius: 24px;
+            box-shadow: 15px 15px 0 #000000;
+        }
+
+        /* TICKET BADGE */
+        .ticket-badge {
+            display: inline-flex;
+            gap: 1.5rem;
+            background: #1e1e1e;
+            padding: 0.8rem 2rem;
+            border-radius: 100px;
+            border: 3px solid #ffd400;
+            font-size: 1.8rem;
+            font-weight: 900;
+            box-shadow: 0 0 0 4px #000;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .ticket-badge span {
+            color: #ffd400;
+        }
+
+        .ticket-badge small {
+            font-size: 1rem;
+            color: #aaa;
+            align-self: flex-end;
+            margin-left: 5px;
+        }
+
+        /* SECTION STYLES */
+        section {
+            padding: 4rem 0;
+            border-bottom: 6px solid #2a2a2a;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            color: #ffd400;
+            text-shadow: 4px 4px 0 #ff4d00, 8px 8px 0 #000;
+            margin-bottom: 2.5rem;
+            transform: skew(-2deg);
+            display: inline-block;
+            border-left: 12px solid #ff4d00;
+            padding-left: 1rem;
+        }
+
+        /* CARDS / GRID */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: #111;
+            border: 4px solid #2e2e2e;
+            border-radius: 20px;
+            padding: 2rem 1.5rem;
+            transition: 0.180s ease;
+            box-shadow: 0 0 0 0 #ff4d00;
+            position: relative;
+        }
+
+        .card:hover {
+            border-color: #ff4d00;
+            transform: translateY(-6px);
+            box-shadow: 12px 12px 0 #ff4d00, 0 0 0 2px #ffd400;
+        }
+
+        .card h3 {
+            font-size: 2rem;
+            color: #ffd400;
+            margin-bottom: 0.75rem;
+            text-shadow: 3px 3px 0 #000;
+        }
+
+        .card p {
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+            color: #ccc;
+            font-size: 1.2rem;
+            line-height: 1.4;
+        }
+
+        .card .emoji-big {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 0.5rem;
+            filter: drop-shadow(3px 3px 0 #000);
+        }
+
+        /* SCHEDULE */
+        .schedule-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            font-family: 'Arial', sans-serif;
+            font-weight: 900;
+            font-size: 1.5rem;
+        }
+
+        .schedule-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            background: #1a1a1a;
+            padding: 1rem 2rem;
+            border-radius: 40px;
+            border-left: 12px solid #ff4d00;
+            flex-wrap: wrap;
+        }
+
+        .schedule-item .date {
+            color: #ffd400;
+            min-width: 160px;
+        }
+
+        .schedule-item .desc {
+            color: #ddd;
+            font-size: 1.2rem;
+        }
+
+        /* QUESTION FORM — WORKING */
+        .form-section {
+            background: #111;
+            border: 8px solid #ff4d00;
+            border-radius: 40px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+            box-shadow: 15px 15px 0 #000000;
+            transform: rotate(0.5deg);
+        }
+
+        .form-section h2 {
+            font-size: 2.8rem;
+            color: #ffd400;
+            text-shadow: 4px 4px 0 #ff4d00;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-section p {
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+            color: #aaa;
+            margin-bottom: 2rem;
+            font-size: 1.2rem;
+        }
+
+        .question-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 700px;
+        }
+
+        .form-row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-row label {
+            font-size: 1.3rem;
+            color: #ffd400;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .form-row input,
+        .form-row textarea {
+            background: #1e1e1e;
+            border: 4px solid #2e2e2e;
+            padding: 1rem 1.5rem;
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #f5f5f5;
+            border-radius: 20px;
+            outline: none;
+            transition: 0.15s;
+        }
+
+        .form-row input:focus,
+        .form-row textarea:focus {
+            border-color: #ffd400;
+            background: #252525;
+            box-shadow: 0 0 0 4px #ff4d0033;
+        }
+
+        .form-row textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: #ff4d00;
+            border: 6px solid #ffd400;
+            color: #0b0b0b;
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            padding: 0.8rem 2rem;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: 0.1s;
+            letter-spacing: 3px;
+            box-shadow: 8px 8px 0 #000;
+            align-self: flex-start;
+            margin-top: 0.5rem;
+        }
+
+        .submit-btn:hover {
+            background: #ffd400;
+            border-color: #ff4d00;
+            transform: translate(-3px, -3px);
+            box-shadow: 12px 12px 0 #000;
+        }
+
+        .submit-btn:active {
+            transform: translate(6px, 6px);
+            box-shadow: 2px 2px 0 #000;
+        }
+
+        .form-feedback {
+            margin-top: 1.5rem;
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+            font-size: 1.4rem;
+            color: #ffd400;
+            background: #1e1e1e;
+            padding: 1rem 2rem;
+            border-radius: 20px;
+            border-left: 12px solid #ff4d00;
+            display: none;
+        }
+
+        .form-feedback.show {
+            display: block;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 3rem 0;
+            text-align: center;
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+            color: #666;
+            border-top: 6px solid #ffd400;
+            font-size: 1.1rem;
+        }
+
+        footer .mudhog {
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            font-size: 2rem;
+            color: #ff4d00;
+            letter-spacing: 4px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 700px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .section-title {
+                font-size: 2.4rem;
+            }
+            .form-section {
+                padding: 1.5rem;
+            }
+            .form-section h2 {
+                font-size: 2rem;
+            }
+            .submit-btn {
+                font-size: 1.6rem;
+                width: 100%;
+                text-align: center;
+            }
+            .schedule-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.3rem;
+            }
+            .hero-img {
+                font-size: 5rem;
+            }
+        }
+
+        /* DIRT SPLATTER ACCENT */
+        .accent-dirt {
+            display: inline-block;
+            background: #ff4d00;
+            color: #000;
+            padding: 0.2rem 0.8rem;
+            transform: rotate(-2deg);
+            font-size: 1.8rem;
+            border: 3px solid #ffd400;
+        }
+
+        .monster-icon {
+            font-size: 1.8rem;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+
+        <!-- HERO -->
+        <header class="hero">
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <h1>
+                        MUDHOG
+                        <span>MAYHEM</span>
+                    </h1>
+                    <div class="tagline">🏁 MONSTER TRUCK RALLY 🏁</div>
+                    <div class="ticket-badge">
+                        <div>ADULTS <span>$18</span></div>
+                        <div>KIDS <span>$9</span></div>
+                    </div>
+                </div>
+                <div class="hero-img">
+                    🚛💨
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main>
+
+            <!-- THREE WEEKENDS -->
+            <section>
+                <h2 class="section-title">⚡ THREE WEEKENDS ⚡</h2>
+                <div class="grid-3">
+                    <div class="card">
+                        <span class="emoji-big">📅</span>
+                        <h3>WEEKEND 1</h3>
+                        <p>JUNE 14–16<br>PIT PARTY FRIDAY 5PM</p>
+                    </div>
+                    <div class="card">
+                        <span class="emoji-big">📅</span>
+                        <h3>WEEKEND 2</h3>
+                        <p>JULY 12–14<br>FREESTYLE SATURDAY NIGHT</p>
+                    </div>
+                    <div class="card">
+                        <span class="emoji-big">📅</span>
+                        <h3>WEEKEND 3</h3>
+                        <p>AUGUST 9–11<br>CAR CRUSHING CHAMPIONSHIP</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WHAT GOES DOWN -->
+            <section>
+                <h2 class="section-title">🔥 THE MAYHEM 🔥</h2>
+                <div class="grid-3">
+                    <div class="card">
+                        <span class="emoji-big">🚚💥</span>
+                        <h3>12 TRUCKS</h3>
+                        <p>MEGA MUDHOGS, GIANT TIRES, 1500HP ENGINES. SMELL THE NITRO.</p>
+                    </div>
+                    <div class="card">
+                        <span class="emoji-big">🚗💥</span>
+                        <h3>CAR CRUSHING</h3>
+                        <p>STACKED CARS, PURE STEEL, AND A WHOLE LOT OF NOISE.</p>
+                    </div>
+                    <div class="card">
+                        <span class="emoji-big">🤸💨</span>
+                        <h3>FREESTYLE JUMPS</h3>
+                        <p>40-FOOT AIR, BACKFLIPS, AND INSANE SAVES. HOLD ON!</p>
+                    </div>
+                    <div class="card">
+                        <span class="emoji-big">🧑‍🔧🎉</span>
+                        <h3>PIT PARTY</h3>
+                        <p>MEET THE DRIVERS, GET AUTOGRAPHS, SNAP A PHOTO WITH THE TRUCKS.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCHEDULE / INFO -->
+            <section>
+                <h2 class="section-title">📢 GATE INFO</h2>
+                <div class="schedule-list">
+                    <div class="schedule-item">
+                        <span class="date">FRIDAY 5–9PM</span>
+                        <span class="desc">PIT PARTY + QUALIFYING</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span class="date">SATURDAY 2–10PM</span>
+                        <span class="desc">FREESTYLE + CAR CRUSH</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span class="date">SUNDAY 12–6PM</span>
+                        <span class="desc">FINALS + KIDS PIT PARTY</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span class="date">🎟️ TICKETS</span>
+                        <span class="desc">$18 ADULTS / $9 KIDS (12 & UNDER FREE? no—just $9)</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- QUESTION FORM — WORKING -->
+            <div class="form-section">
+                <h2>❓ GOT A QUESTION? ASK THE PIT CREW</h2>
+                <p>We’ll get back to you with a roar. Fill it out, hit send.</p>
+
+                <form class="question-form" id="mudhogForm">
+                    <div class="form-row">
+                        <label for="name">YOUR NAME</label>
+                        <input type="text" id="name" name="name" placeholder="e.g. Dirt Reynolds" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="email">EMAIL</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="question">YOUR QUESTION</label>
+                        <textarea id="question" name="question" placeholder="What time do gates open? Can I bring my own earplugs? Is the pit party for kids?" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">REV IT ➤</button>
+                </form>
+
+                <div class="form-feedback" id="formFeedback">
+                    🔥 THANKS! YOUR QUESTION JUST GOT THE CHECKERED FLAG. WE’LL HIT YOU BACK SOON.
+                </div>
+            </div>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer>
+            <div class="mudhog">MUDHOG MAYHEM</div>
+            <p style="margin-top: 1rem;">TRI-COUNTY FAIRGROUNDS · 3 WEEKENDS EVERY SUMMER · 12 TRUCKS · FAMILIES & GEARHEADS</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem; color: #444;">© 2025 MUDHOG MAYHEM — ALL NOISE RESERVED.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        (function() {
+            const form = document.getElementById('mudhogForm');
+            const feedback = document.getElementById('formFeedback');
+
+            // WORKING QUESTION FORM — prevents reload, shows confirmation, resets.
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // Get values (optional — just for validation)
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const question = document.getElementById('question').value.trim();
+
+                if (!name || !email || !question) {
+                    // If any field is empty (shouldn't happen due to required, but just in case)
+                    alert('Fill out every field, gearhead!');
+                    return;
+                }
+
+                // Show feedback (engine-style)
+                feedback.classList.add('show');
+                feedback.textContent = `🔥 THANKS ${name.toUpperCase()}! YOUR QUESTION JUST GOT THE CHECKERED FLAG. WE’LL HIT YOU BACK SOON.`;
+
+                // Reset form
+                form.reset();
+
+                // Hide feedback after 7 seconds (but keep it visible for a bit)
+                setTimeout(() => {
+                    feedback.classList.remove('show');
+                }, 7000);
+            });
+
+            // Optional: Add small interaction — engine rev sound simulation on button hover (visual only)
+            const submitBtn = document.querySelector('.submit-btn');
+            submitBtn.addEventListener('mouseenter', () => {
+                // purely visual — no audio
+            });
+        })();
+    </script>
+</body>
+</html>

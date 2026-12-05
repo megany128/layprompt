@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knuckle Valley Wrestling | First Saturday Every Month</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;700&display=swap');
+</style>
+<style>
+  :root {
+    --bg: #0a0a0c;
+    --surface: #121218;
+    --card: #181820;
+    --gold: #e6b33c;
+    --gold-dim: #b08a2a;
+    --red: #c92a2a;
+    --text: #f2f2f5;
+    --text-dim: #a0a0ab;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+
+  /* Background texture */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.015) 40px,
+      rgba(255,255,255,0.015) 41px
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Typography */
+  h1, h2, h3 { font-family: 'Bebas Neue', 'Impact', sans-serif; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1; }
+
+  /* Header / Hero */
+  header {
+    position: relative;
+    z-index: 1;
+    padding: 120px 24px 80px;
+    text-align: center;
+    background: radial-gradient(circle at 50% 30%, #1a0f00 0%, #0a0a0c 70%);
+  }
+
+  .logo-ring {
+    width: 140px; height: 140px;
+    margin: 0 auto 28px;
+    position: relative;
+  }
+
+  .logo-ring svg {
+    width: 100%; height: 100%;
+    filter: drop-shadow(0 0 20px rgba(230,179,60,0.25));
+  }
+
+  header h1 {
+    font-size: clamp(3.2rem, 10vw, 7rem);
+    color: var(--text);
+    text-shadow: 0 4px 30px rgba(0,0,0,0.8), 0 0 60px rgba(230,179,60,0.15);
+    margin-bottom: 8px;
+  }
+
+  header .tagline {
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  header .sub {
+    color: var(--text-dim);
+    max-width: 520px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+  }
+
+  /* Section layout */
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 120px;
+  }
+
+  section { margin-bottom: 100px; }
+
+  .section-label {
+    display: inline-block;
+    color: var(--gold-dim);
+    letter-spacing: 0.2em;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: var(--text);
+    margin-bottom: 28px;
+    position: relative;
+    display: inline-block;
+  }
+
+  h2::after {
+    content: "";
+    display: block;
+    height: 4px;
+    width: 60px;
+    background: linear-gradient(90deg, var(--gold), var(--red));
+    border-radius: 2px;
+    margin-top: 10px;
+  }
+
+  /* Event card */
+  .event-card {
+    background: linear-gradient(135deg, var(--card) 0%, #0f0e14 100%);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 36px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+
+  .event-card .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .meta {
+    border-left: 3px solid var(--gold);
+    padding-left: 16px;
+  }
+
+  .meta h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .meta p {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+  }
+
+  /* Matches */
+  .match-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .match-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 32px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .match-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(230,179,60,0.08);
+    border-color: rgba(230,179,60,0.25);
+  }
+
+  .match-card h3 {
+    font-size: 1.5rem;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .match-card .badge {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 4px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .match-card p {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+  }
+
+  /* Tickets */
+  .tickets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+
+  .ticket-card {
+    background: linear-gradient(160deg, var(--surface) 0%, #0f0e14 100%);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ticket-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--red));
+  }
+
+  .ticket-card h3 {
+    font-size: 1.2rem;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .ticket-card .price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.2rem;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .ticket-card p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background 0.2s ease, transform 0.15s ease;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: linear-gradient(90deg, var(--gold), var(--gold-dim));
+    color: #0a0a0c;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+    transform: translateY(-2px);
+  }
+
+  /* Audience */
+  .audience {
+    background: linear-gradient(135deg, #0f0e14 0%, #16121a 100%);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 80px 24px;
+    text-align: center;
+  }
+
+  .audience h2 { justify-content: center; }
+  .audience h2::after { margin-left: auto; margin-right: auto; }
+
+  .audience p {
+    max-width: 640px;
+    margin: 0 auto;
+    color: var(--text-dim);
+    font-size: 1.05rem;
+  }
+
+  /* Signup */
+  .signup-form {
+    max-width: 480px;
+    margin: 32px auto 0;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .signup-form input[type="email"] {
+    flex: 1 1 260px;
+    padding: 14px 16px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.03);
+    color: var(--text);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .signup-form input[type="email"]:focus {
+    border-color: var(--gold);
+  }
+
+  .signup-form button {
+    flex: 0 0 auto;
+  }
+
+  .form-msg {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    min-height: 1.3em;
+    color: var(--gold);
+  }
+
+  /* Footer */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 48px 24px;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+  }
+
+  footer .logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    color: var(--text);
+    font-size: 1.4rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 640px) {
+    .signup-form { flex-direction: column; }
+    .signup-form button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-ring" aria-label="Knuckle Valley Wrestling Logo">
+    <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ringGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#e6b33c" />
+          <stop offset="100%" stop-color="#b08a2a" />
+        </linearGradient>
+        <filter id="glow">
+          <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#e6b33c" flood-opacity="0.6"/>
+        </filter>
+      </defs>
+      <circle cx="70" cy="70" r="62" fill="none" stroke="#e6b33c" stroke-width="3" opacity="0.15"/>
+      <circle cx="70" cy="70" r="54" fill="none" stroke="url(#ringGrad)" stroke-width="4"/>
+      <circle cx="70" cy="70" r="46" fill="none" stroke="#e6b33c" stroke-width="2" opacity="0.3"/>
+      <text x="70" y="76" text-anchor="middle" fill="#f2f2f5" font-family="'Bebas Neue', sans-serif" font-size="42" letter-spacing="6" filter="url(#glow)">KVW</text>
+    </svg>
+  </div>
+  <p class="tagline">Indie Pro Wrestling</p>
+  <h1>Knuckle Valley Wrestling</h1>
+  <p class="sub">Live the first Saturday of every month at the Dutton Armory. 600 seats of pure chaos—tag teams, cage matches, and title fights for families and die-hards alike.</p>
+</header>
+
+<main>
+  <section aria-label="Event Details">
+    <span class="section-label">The Show</span>
+    <h2>First Saturday. Every Month.</h2>
+    <div class="event-card">
+      <p>Knuckle Valley Wrestling brings the fight home to the Dutton Armory on the first Saturday of every month. Inside those 600 seats, you’ll find families grabbing popcorn next to the die-hard regulars who never miss a bell.</p>
+      <div class="meta-grid">
+        <div class="meta">
+          <h4>When</h4>
+          <p>First Saturday of every month<br/>Doors open 6:00 PM</p>
+        </div>
+        <div class="meta">
+          <h4>Where</h4>
+          <p>Dutton Armory<br/>600 seats</p>
+        </div>
+        <div class="meta">
+          <h4>Vibe</h4>
+          <p>Families & die-hards. Loud, proud, and loyal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Match Types">
+    <span class="section-label">Inside the Ring</span>
+    <h2>Tag Teams. Cage Matches. Title Fights.</h2>
+    <div class="match-grid">
+      <article class="match-card">
+        <h3>Tag Team Warfare</h3>
+        <span class="badge">Always on the card</span>
+        <p>Two-on-two chaos with quick tags, blindside strikes, and double-team devastation. Every partner is a liability—until they’re your only hope.</p>
+      </article>
+      <article class="match-card">
+        <h3>Cage Matches</h3>
+        <span class="badge">No escape</span>
+        <p>The steel closes in. Rivalries don’t end until one wrestler climbs out or collapses inside. Expect blood, bravery, and broken limits.</p>
+      </article>
+      <article class="match-card">
+        <h3>Title Fights</h3>
+        <span class="badge">Main event</span>
+        <p>The belts are on the line. Champions defend. Challengers burn for gold. When the referee raises the hand, a new legend starts.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-label="Tickets">
+    <span class="section-label">Get In</span>
+    <h2>Tickets</h2>
+    <div class="tickets">
+      <div class="ticket-card">
+        <h3>General</h3>
+        <div class="price">$15</div>
+        <p>Great view from anywhere in the house. Bring the family and make noise.</p>
+        <a href="#" class="btn btn-primary">Buy Tickets</a>
+      </div>
+      <div class="ticket-card">
+        <h3>Ringside</h3>
+        <div class="price">$30</div>
+        <p>Close enough to feel the impact. Limited seats—grab them fast.</p>
+        <a href="#" class="btn btn-primary">Buy Tickets</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="audience" aria-label="Audience">
+  <h2>Families & Die-Hards</h2>
+  <p>We’re built for the fans who chant every name and the ones who just want a great Saturday night out. Kids high-five wrestlers after matches. Regulars bring signs, energy, and loyalty. Come once and you’ll understand why people keep coming back.</p>
+</section>
+
+<section aria-label="Email Signup">
+  <span class="section-label">Stay Updated</span>
+  <h2>Show Announcements</h2>
+  <form class="signup-form" onsubmit="event.preventDefault(); handleSignup(this);">
+    <input type="email" placeholder="Enter your email" required aria-label="Email for announcements" />
+    <button type="submit" class="btn btn-primary">Get Updates</button>
+  </form>
+  <p class="form-msg" id="formMsg"></p>
+</section>
+
+<footer>
+  <div class="logo-text">KNUCKLE VALLEY WRESTLING</div>
+  <p>Live. First Saturday. Every Month. Dutton Armory — 600 Seats.</p>
+</footer>
+
+<script>
+  function handleSignup(form) {
+    const msg = document.getElementById('formMsg');
+    const email = form.querySelector('input[type="email"]').value;
+    if (email && email.indexOf('@') > -1) {
+      msg.textContent = "You're on the list. See you at the Armory.";
+      form.reset();
+      setTimeout(() => msg.textContent = '', 4000);
+    } else {
+      msg.textContent = "Please enter a valid email.";
+    }
+  }
+</script>
+
+</body>
+</html>

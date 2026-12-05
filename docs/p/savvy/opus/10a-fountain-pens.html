@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wren &amp; Aldous: handmade ebonite fountain pens</title>
+<meta name="description" content="Fountain pens turned by hand from ebonite. About 300 a year, each numbered, with the nib ground to your handwriting. £480 to £2,200. Join the waiting list.">
+<style>
+  :root {
+    --ink: #1d1a17;
+    --ink-soft: #4a433c;
+    --paper: #f7f3ec;
+    --paper-deep: #ece5d8;
+    --accent: #7a2e1f;      /* contrast 8.6:1 on paper */
+    --accent-dark: #5c2116;
+    --line: #cfc5b4;
+    --error: #a3200f;       /* contrast 6.4:1 on paper */
+    --ok: #2f5a2a;
+    --focus: #1f4fa8;
+    --radius: 6px;
+    --max: 68rem;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+  img, svg { max-width: 100%; height: auto; display: block; }
+  a { color: var(--accent); text-underline-offset: 0.18em; }
+  a:hover { color: var(--accent-dark); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+  .skip {
+    position: absolute; left: 0.5rem; top: -4rem;
+    background: var(--ink); color: #fff; padding: 0.75rem 1rem; z-index: 100;
+    border-radius: var(--radius); text-decoration: none;
+  }
+  .skip:focus { top: 0.5rem; color: #fff; }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+
+  header.site {
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+  }
+  header.site .wrap {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 0.5rem 1.5rem; padding-top: 0.9rem; padding-bottom: 0.9rem;
+  }
+  .brand {
+    font-size: 1.35rem; letter-spacing: 0.02em; color: var(--ink); text-decoration: none; font-weight: 600;
+  }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+  nav a {
+    display: inline-block; padding: 0.6rem 0.1rem; min-height: 44px;
+    color: var(--ink); text-decoration: none; font-size: 1rem;
+  }
+  nav a:hover { text-decoration: underline; }
+
+  h1, h2, h3 { line-height: 1.2; font-weight: 600; margin: 0 0 0.75rem; }
+  h1 { font-size: clamp(2rem, 6vw, 3.25rem); letter-spacing: -0.01em; }
+  h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+  h3 { font-size: 1.25rem; }
+  p { margin: 0 0 1rem; }
+
+  .hero { padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(2rem, 5vw, 3.5rem); }
+  .hero .wrap { display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 52rem) { .hero .wrap { grid-template-columns: 1.15fr 0.85fr; } }
+  .lede { font-size: clamp(1.15rem, 2.4vw, 1.35rem); color: var(--ink-soft); max-width: 36rem; }
+
+  .facts {
+    list-style: none; padding: 0; margin: 1.5rem 0 2rem;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.75rem;
+  }
+  .facts li {
+    border-top: 2px solid var(--ink); padding-top: 0.5rem; font-size: 1rem; color: var(--ink-soft);
+  }
+  .facts strong { display: block; font-size: 1.3rem; color: var(--ink); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: 0.75rem 1.4rem;
+    background: var(--accent); color: #fff; border: 2px solid var(--accent);
+    border-radius: var(--radius); font: inherit; font-size: 1.05rem; font-weight: 600;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+  .btn[disabled] { opacity: 0.6; cursor: not-allowed; }
+  .btn.secondary { background: transparent; color: var(--accent); }
+  .btn.secondary:hover { background: var(--paper-deep); color: var(--accent-dark); }
+
+  .pen-art { max-width: 26rem; margin: 0 auto; width: 100%; }
+
+  section { padding: clamp(2.5rem, 6vw, 4rem) 0; }
+  section.alt { background: var(--paper-deep); }
+  .measure { max-width: 40rem; }
+
+  .steps { list-style: none; counter-reset: s; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1.5rem; }
+  @media (min-width: 46rem) { .steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 64rem) { .steps { grid-template-columns: repeat(4, 1fr); } }
+  .steps li { counter-increment: s; }
+  .steps li::before {
+    content: counter(s); display: inline-flex; align-items: center; justify-content: center;
+    width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 2px solid var(--accent);
+    color: var(--accent); font-weight: 600; margin-bottom: 0.6rem;
+  }
+  .steps p { color: var(--ink-soft); font-size: 1.02rem; }
+
+  .two { display: grid; gap: 2rem; }
+  @media (min-width: 52rem) { .two { grid-template-columns: 1fr 1fr; } }
+
+  dl.faq dt { font-weight: 600; margin-top: 1.25rem; }
+  dl.faq dd { margin: 0.25rem 0 0; color: var(--ink-soft); }
+
+  /* Form */
+  .form-card {
+    background: #fffdf9; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: clamp(1.25rem, 4vw, 2rem); max-width: 40rem;
+  }
+  .field { margin-bottom: 1.25rem; }
+  .field > label, fieldset legend { display: block; font-weight: 600; margin-bottom: 0.3rem; font-size: 1.02rem; }
+  .hint { display: block; font-size: 0.95rem; color: var(--ink-soft); margin-bottom: 0.4rem; }
+  .req { color: var(--error); font-weight: 400; font-size: 0.95rem; }
+  input[type=text], input[type=email], select, textarea {
+    width: 100%; font: inherit; font-size: 1rem; /* 16px+ stops iOS zoom */
+    color: var(--ink); background: #fff;
+    border: 2px solid #8a7f70; border-radius: var(--radius);
+    padding: 0.7rem 0.75rem; min-height: 48px;
+  }
+  textarea { min-height: 7rem; resize: vertical; }
+  select { appearance: auto; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { border-color: var(--focus); }
+  [aria-invalid="true"] { border-color: var(--error) !important; }
+  .error { color: var(--error); font-size: 0.97rem; margin: 0.35rem 0 0; font-weight: 600; }
+  .error:empty { display: none; }
+  .error::before { content: "⚠ "; }
+  .error:empty::before { content: ""; }
+  fieldset { border: 0; padding: 0; margin: 0 0 1.25rem; min-width: 0; }
+  .choices { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+  .choice { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; font-size: 1rem; cursor: pointer; }
+  .choice input { width: 1.3rem; height: 1.3rem; margin: 0; accent-color: var(--accent); flex: none; }
+  .counter { font-size: 0.9rem; color: var(--ink-soft); text-align: right; margin-top: 0.25rem; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+  .summary-box {
+    border: 2px solid var(--error); border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 1.5rem; background: #fff6f4;
+  }
+  .summary-box h3 { color: var(--error); font-size: 1.1rem; }
+  .summary-box ul { margin: 0; padding-left: 1.25rem; }
+
+  .done {
+    border: 2px solid var(--ok); border-radius: var(--radius); padding: clamp(1.25rem, 4vw, 2rem); background: #f4faf2; max-width: 40rem;
+  }
+  .done h3 { color: var(--ok); }
+  .done pre {
+    white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 0.92rem; background: #fff; border: 1px solid var(--line); padding: 0.85rem; border-radius: var(--radius);
+    max-height: 18rem; overflow: auto;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+  .status { font-size: 0.97rem; min-height: 1.5em; margin-top: 0.5rem; }
+
+  footer { border-top: 1px solid var(--line); padding: 2rem 0 2.5rem; font-size: 0.97rem; color: var(--ink-soft); }
+
+  [hidden] { display: none !important; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  @media (forced-colors: active) {
+    .btn { border: 2px solid ButtonText; }
+    .steps li::before { border-color: CanvasText; }
+  }
+  @media print {
+    nav, .skip, #join form { display: none; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Wren and Aldous, back to top">Wren &amp; Aldous</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#pens">The pens</a></li>
+        <li><a href="#nib">Your nib</a></li>
+        <li><a href="#questions">Questions</a></li>
+        <li><a href="#join">Waiting list</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <h1>Fountain pens turned by hand, with a nib ground to your writing.</h1>
+        <p class="lede">We make each pen on a lathe from ebonite, number it, and grind the nib to suit the way you write. We make about 300 a year, for collectors and for people who write a lot.</p>
+        <ul class="facts" aria-label="At a glance">
+          <li><strong>£480–£2,200</strong>per pen</li>
+          <li><strong>About 14 weeks</strong>current wait</li>
+          <li><strong>About 300</strong>made each year</li>
+          <li><strong>Numbered</strong>every pen</li>
+        </ul>
+        <a class="btn" href="#join">Join the waiting list</a>
+      </div>
+      <div class="pen-art" aria-hidden="true">
+        <svg viewBox="0 0 400 200" role="presentation" focusable="false">
+          <defs>
+            <linearGradient id="eb" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#4b3a2e"/>
+              <stop offset="0.45" stop-color="#2a201a"/>
+              <stop offset="1" stop-color="#140f0c"/>
+            </linearGradient>
+          </defs>
+          <g transform="rotate(-14 200 100)">
+            <rect x="40" y="82" width="190" height="36" rx="16" fill="url(#eb)"/>
+            <rect x="222" y="85" width="80" height="30" rx="6" fill="url(#eb)"/>
+            <rect x="214" y="82" width="10" height="36" fill="#b08d57"/>
+            <path d="M302 88 L360 100 L302 112 Z" fill="#c9a86a"/>
+            <line x1="312" y1="100" x2="356" y2="100" stroke="#6e5530" stroke-width="1.5"/>
+            <circle cx="322" cy="100" r="2.5" fill="#6e5530"/>
+            <rect x="70" y="76" width="110" height="5" rx="2.5" fill="#b08d57"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <section id="pens" class="alt" aria-labelledby="pens-h">
+    <div class="wrap">
+      <h2 id="pens-h">How a pen is made</h2>
+      <p class="measure">There's no production line. One pen at a time goes on the lathe, from the raw rod of ebonite to the finished pen.</p>
+      <ol class="steps">
+        <li>
+          <h3>Turned from ebonite</h3>
+          <p>Ebonite is hardened rubber. It's warm in the hand, and it's been used for fountain pens for well over a century. We cut every body and cap from solid rod on the lathe.</p>
+        </li>
+        <li>
+          <h3>Finished by hand</h3>
+          <p>The pen is shaped, fitted and polished by hand at the bench. No two are quite alike.</p>
+        </li>
+        <li>
+          <h3>Numbered</h3>
+          <p>Every pen gets its own number, so you'll always know which one is yours.</p>
+        </li>
+        <li>
+          <h3>Nib ground for you</h3>
+          <p>Last of all, we grind the nib to suit your handwriting, so it writes the way you do from the very first page.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="nib" aria-labelledby="nib-h">
+    <div class="wrap two">
+      <div>
+        <h2 id="nib-h">A nib that suits your hand</h2>
+        <p>A factory nib is made for an average writer. Your writing is your own: how you hold the pen, how hard you press, how much you slant, and whether you write with your left hand or your right.</p>
+        <p>When your pen's turn comes, we ask about how you write and use your answers to grind the nib. When you join the list you can tell us a little now, and we'll ask for the rest later.</p>
+      </div>
+      <div>
+        <h2>Prices and waiting time</h2>
+        <p>Pens cost <strong>£480 to £2,200</strong>. The price depends on the model and the finish.</p>
+        <p>The wait is currently <strong>about 14 weeks</strong>. We only make about 300 pens a year, and each one takes time.</p>
+        <p>Joining the waiting list is free and doesn't commit you to buying anything.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions" class="alt" aria-labelledby="q-h">
+    <div class="wrap measure">
+      <h2 id="q-h">Questions</h2>
+      <dl class="faq">
+        <dt>Do I pay when I join the waiting list?</dt>
+        <dd>No. Joining is free. We'll write to you to talk about your pen before anything is agreed.</dd>
+        <dt>Why is there a wait?</dt>
+        <dd>Every pen is turned and finished by hand, and every nib is ground for its buyer. We make about 300 a year, and the wait is currently about 14 weeks.</dd>
+        <dt>I write with my left hand. Is that a problem?</dt>
+        <dd>Not at all. That's exactly the kind of thing we grind the nib for. Just tell us on the form.</dd>
+        <dt>What is ebonite?</dt>
+        <dd>Ebonite is natural rubber hardened with sulphur. It's a traditional material for fountain pens, warm to hold and easy to turn on a lathe.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="join" aria-labelledby="join-h">
+    <div class="wrap">
+      <h2 id="join-h">Join the waiting list</h2>
+      <p class="measure">Leave your details and we'll write to you to confirm your place. Only your name and email are required.</p>
+
+      <div id="error-summary" class="summary-box" role="alert" tabindex="-1" hidden>
+        <h3>Please check the form</h3>
+        <ul id="error-list"></ul>
+      </div>
+
+      <!-- Without JavaScript the form falls back to opening the visitor's email app. -->
+      <form id="waitlist" class="form-card" action="mailto:hello@wrenandaldous.example?subject=Waiting%20list" method="post" enctype="text/plain" novalidate>
+        <div class="field">
+          <label for="name">Your name <span class="req">(required)</span></label>
+          <input type="text" id="name" name="name" autocomplete="name" maxlength="120" required aria-describedby="name-err">
+          <p class="error" id="name-err" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address <span class="req">(required)</span></label>
+          <span class="hint" id="email-hint">We'll only use this to write to you about your pen.</span>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" required aria-describedby="email-hint email-err">
+          <p class="error" id="email-err" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="country">Country</label>
+          <input type="text" id="country" name="country" autocomplete="country-name" maxlength="80">
+        </div>
+
+        <div class="field">
+          <label for="budget">Price range you have in mind</label>
+          <select id="budget" name="budget">
+            <option value="">Not sure yet</option>
+            <option value="£480–£800">£480–£800</option>
+            <option value="£800–£1,400">£800–£1,400</option>
+            <option value="£1,400–£2,200">£1,400–£2,200</option>
+          </select>
+        </div>
+
+        <fieldset>
+          <legend>Which hand do you write with?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="hand" value="Right"> Right</label>
+            <label class="choice"><input type="radio" name="hand" value="Left"> Left</label>
+            <label class="choice"><input type="radio" name="hand" value="Both"> Both</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="notes">How do you write?</label>
+          <span class="hint" id="notes-hint">Optional. For example: how you hold the pen, whether you press hard, if you like a fine or broad line, or what you mostly write.</span>
+          <textarea id="notes" name="notes" maxlength="1000" aria-describedby="notes-hint notes-count"></textarea>
+          <div class="counter" id="notes-count" aria-live="off">0 of 1000 characters</div>
+        </div>
+
+        <div class="hp" aria-hidden="true">
+          <label for="website">Leave this empty</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button type="submit" class="btn" id="submit-btn">Join the waiting list</button>
+      </form>
+
+      <div id="done" class="done" tabindex="-1" hidden>
+        <h3 id="done-h">One more step: send us your details</h3>
+        <p>Your details are ready below. Press <strong>Send by email</strong> to open your email app with them filled in, then send it. You're on the list once we've received it, and we'll reply to confirm your place.</p>
+        <p>If your email app doesn't open, copy the details and send them to <a id="done-addr" href="mailto:hello@wrenandaldous.example">hello@wrenandaldous.example</a>.</p>
+        <pre id="done-text"></pre>
+        <div class="actions">
+          <a class="btn" id="mail-link" href="#">Send by email</a>
+          <button type="button" class="btn secondary" id="copy-btn">Copy details</button>
+          <button type="button" class="btn secondary" id="edit-btn">Change details</button>
+        </div>
+        <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Wren &amp; Aldous</strong>. Fountain pens turned by hand from ebonite.</p>
+    <p>Email: <a href="mailto:hello@wrenandaldous.example">hello@wrenandaldous.example</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  // Set this to the workshop's real address before going live.
+  var WORKSHOP_EMAIL = "hello@wrenandaldous.example";
+
+  var form = document.getElementById("waitlist");
+  var nameEl = document.getElementById("name");
+  var emailEl = document.getElementById("email");
+  var notesEl = document.getElementById("notes");
+  var countEl = document.getElementById("notes-count");
+  var summary = document.getElementById("error-summary");
+  var list = document.getElementById("error-list");
+  var done = document.getElementById("done");
+  var doneText = document.getElementById("done-text");
+  var mailLink = document.getElementById("mail-link");
+  var copyBtn = document.getElementById("copy-btn");
+  var editBtn = document.getElementById("edit-btn");
+  var copyStatus = document.getElementById("copy-status");
+  var submitBtn = document.getElementById("submit-btn");
+  var MAX_NOTES = 1000;
+
+  // Keep the visible addresses in sync with the constant.
+  form.setAttribute("action", "mailto:" + WORKSHOP_EMAIL + "?subject=Waiting%20list");
+  Array.prototype.forEach.call(document.querySelectorAll('a[href^="mailto:"]'), function (a) {
+    a.href = "mailto:" + WORKSHOP_EMAIL;
+    a.textContent = WORKSHOP_EMAIL;
+  });
+
+  function clean(s) {
+    // Trim, collapse runs of whitespace, and drop control characters.
+    return String(s || "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+      .replace(/[ \t]+/g, " ").trim();
+  }
+
+  // A practical check: something@something.tld, no spaces, one @.
+  var EMAIL_RE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+
+  function validate() {
+    var errors = [];
+    var name = clean(nameEl.value);
+    var email = clean(emailEl.value).replace(/\s+/g, "");
+
+    if (!name) errors.push({ el: nameEl, msg: "Please enter your name." });
+    else if (name.length > 120) errors.push({ el: nameEl, msg: "Please keep your name under 120 characters." });
+
+    if (!email) errors.push({ el: emailEl, msg: "Please enter your email address." });
+    else if (email.length > 254 || !EMAIL_RE.test(email) || /\.\./.test(email))
+      errors.push({ el: emailEl, msg: "Please enter an email address like name@example.com." });
+
+    return errors;
+  }
+
+  function setError(el, msg) {
+    var err = document.getElementById(el.id + "-err");
+    if (msg) { el.setAttribute("aria-invalid", "true"); }
+    else { el.removeAttribute("aria-invalid"); }
+    if (err) err.textContent = msg || "";
+  }
+
+  function clearErrors() {
+    setError(nameEl, ""); setError(emailEl, "");
+    list.innerHTML = ""; summary.hidden = true;
+  }
+
+  function showErrors(errors) {
+    clearErrors();
+    errors.forEach(function (e) {
+      setError(e.el, e.msg);
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = "#" + e.el.id;
+      a.textContent = e.msg;
+      a.addEventListener("click", function (ev) { ev.preventDefault(); e.el.focus(); });
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    summary.hidden = false;
+    summary.focus();
+  }
+
+  // Re-check a field once the person leaves it, but only after they've typed something
+  // or after a failed submit, so we don't nag on the way in.
+  var attempted = false;
+  [nameEl, emailEl].forEach(function (el) {
+    el.addEventListener("blur", function () {
+      if (!attempted && !el.value) return;
+      var errs = validate().filter(function (e) { return e.el === el; });
+      setError(el, errs.length ? errs[0].msg : "");
+    });
+    el.addEventListener("input", function () {
+      if (el.getAttribute("aria-invalid") === "true") {
+        var errs = validate().filter(function (e) { return e.el === el; });
+        if (!errs.length) setError(el, "");
+      }
+    });
+  });
+
+  function updateCount() {
+    var n = notesEl.value.length;
+    countEl.textContent = n + " of " + MAX_NOTES + " characters";
+  }
+  notesEl.addEventListener("input", updateCount);
+  updateCount();
+
+  function buildMessage() {
+    var hand = form.querySelector('input[name="hand"]:checked');
+    var lines = [
+      "Please add me to the Wren & Aldous waiting list.",
+      "",
+      "Name: " + clean(nameEl.value),
+      "Email: " + clean(emailEl.value).replace(/\s+/g, ""),
+      "Country: " + (clean(form.country.value) || "Not given"),
+      "Price range: " + (form.budget.value || "Not sure yet"),
+      "Writing hand: " + (hand ? hand.value : "Not given")
+    ];
+    var notes = String(notesEl.value || "").replace(/\r\n?/g, "\n").trim().slice(0, MAX_NOTES);
+    lines.push("", "How I write:", notes || "Not given");
+    return lines.join("\n");
+  }
+
+  var busy = false;
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (busy) return;
+    attempted = true;
+
+    // Bots fill the hidden field; quietly ignore those submissions.
+    if (form.website.value) return;
+
+    var errors = validate();
+    if (errors.length) { showErrors(errors); return; }
+
+    busy = true;
+    submitBtn.disabled = true;
+    clearErrors();
+
+    var body = buildMessage();
+    doneText.textContent = body;
+    mailLink.href = "mailto:" + WORKSHOP_EMAIL +
+      "?subject=" + encodeURIComponent("Waiting list: " + clean(nameEl.value).slice(0, 60)) +
+      "&body=" + encodeURIComponent(body);
+    copyStatus.textContent = "";
+
+    form.hidden = true;
+    done.hidden = false;
+    done.focus();
+    busy = false;
+    submitBtn.disabled = false;
+  });
+
+  editBtn.addEventListener("click", function () {
+    done.hidden = true;
+    form.hidden = false;
+    nameEl.focus();
+  });
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  copyBtn.addEventListener("click", function () {
+    var text = doneText.textContent;
+    function success() { copyStatus.textContent = "Copied. Paste the details into an email to " + WORKSHOP_EMAIL + "."; }
+    function failure() { copyStatus.textContent = "Couldn't copy automatically. Please select the text above and copy it."; }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(success, function () { fallbackCopy(text) ? success() : failure(); });
+    } else {
+      fallbackCopy(text) ? success() : failure();
+    }
+  });
+})();
+</script>
+</body>
+</html>

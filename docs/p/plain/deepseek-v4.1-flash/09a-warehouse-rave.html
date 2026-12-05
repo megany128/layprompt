@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUBSTRATA · warehouse club night</title>
+  <style>
+    /* reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0b0d10;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #e6e9f0;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* warehouse concrete texture (pure CSS) */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(20, 24, 30, 0.85) 0%, #0b0d10 100%),
+        repeating-linear-gradient(45deg, #1e222a 0px, #1e222a 2px, #15191f 2px, #15191f 6px);
+      background-blend-mode: overlay;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    /* header / logo */
+    .logo-area {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid #2e3440;
+      padding-bottom: 1.2rem;
+    }
+
+    .logo {
+      font-size: 3.8rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: #f0f4fe;
+      line-height: 1;
+      text-shadow: 0 0 12px rgba(120, 180, 255, 0.3);
+      word-break: break-word;
+    }
+
+    .subhead {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4em;
+      color: #8695a8;
+      margin-top: 0.5rem;
+      font-weight: 400;
+      border-left: 3px solid #3e5a8a;
+      padding-left: 1rem;
+    }
+
+    /* info grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1.5rem;
+      background: rgba(12, 15, 20, 0.75);
+      backdrop-filter: blur(2px);
+      border: 1px solid #262e3a;
+      border-radius: 16px;
+      padding: 1.8rem 1.8rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 15px 25px -10px rgba(0, 0, 0, 0.8);
+    }
+
+    .info-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .info-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #7d8ca3;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+
+    .info-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #f0f4fe;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.2rem 0.5rem;
+    }
+
+    .info-value small {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #a7b7cc;
+      margin-left: 0.3rem;
+    }
+
+    .highlight-badge {
+      background: #1f3855;
+      color: #b7d0f0;
+      padding: 0.1rem 0.6rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      display: inline-block;
+      border: 1px solid #2e4b70;
+    }
+
+    /* lineup section (dynamic) */
+    .lineup-section {
+      background: #0f1219;
+      border: 1px solid #242c38;
+      border-radius: 20px;
+      padding: 2rem 1.8rem;
+      margin-bottom: 2.5rem;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.6);
+      transition: border-color 0.2s;
+    }
+
+    .lineup-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .lineup-header h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #eef3fc;
+    }
+
+    .lineup-header h2 span {
+      color: #87a9d4;
+      font-weight: 400;
+    }
+
+    .lineup-date-badge {
+      background: #1b212b;
+      border-radius: 200px;
+      padding: 0.3rem 1.2rem;
+      font-size: 0.9rem;
+      border: 1px solid #3b4557;
+      color: #bdccdf;
+    }
+
+    .lineup-placeholder {
+      color: #95a5bb;
+      font-style: italic;
+      padding: 2rem 1rem;
+      text-align: center;
+      background: #0a0d12;
+      border-radius: 16px;
+      border: 1px dashed #2e3b4b;
+      font-size: 1.2rem;
+      letter-spacing: 0.02em;
+    }
+
+    .lineup-placeholder strong {
+      color: #c6d9f0;
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    /* email signup card */
+    .email-card {
+      background: #11161e;
+      border: 1px solid #2c3543;
+      border-radius: 20px;
+      padding: 2rem 2rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      box-shadow: 0 10px 18px -8px rgba(0, 0, 0, 0.7);
+    }
+
+    .email-text h3 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #f0f5ff;
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.01em;
+    }
+
+    .email-text p {
+      color: #9aaec7;
+      font-size: 1rem;
+      max-width: 450px;
+    }
+
+    .email-form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      flex: 1 1 280px;
+    }
+
+    .email-form input {
+      flex: 1 1 220px;
+      background: #05070a;
+      border: 1px solid #2e3b4c;
+      border-radius: 60px;
+      padding: 0.9rem 1.5rem;
+      font-size: 1rem;
+      color: #eef3fc;
+      outline: none;
+      transition: border 0.2s, box-shadow 0.2s;
+      font-family: inherit;
+    }
+
+    .email-form input:focus {
+      border-color: #5b7ca8;
+      box-shadow: 0 0 0 3px rgba(70, 120, 200, 0.2);
+    }
+
+    .email-form button {
+      background: #1e3f66;
+      border: none;
+      border-radius: 60px;
+      padding: 0.9rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      font-family: inherit;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      border: 1px solid #345b88;
+    }
+
+    .email-form button:hover {
+      background: #264f7a;
+      border-color: #4c7eb3;
+    }
+
+    .email-form button:active {
+      transform: scale(0.97);
+    }
+
+    .form-message {
+      width: 100%;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+      min-height: 1.4rem;
+      color: #90c0f0;
+      font-weight: 400;
+      padding-left: 0.5rem;
+    }
+
+    /* rules / capacity row */
+    .rules-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(9, 12, 17, 0.8);
+      border-radius: 16px;
+      padding: 1.2rem 2rem;
+      border: 1px solid #232c38;
+      color: #a3b6cf;
+      font-size: 0.95rem;
+    }
+
+    .rules-row .rule-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .rules-row .rule-item strong {
+      color: #e1ecfe;
+    }
+
+    .dot-divider {
+      width: 6px;
+      height: 6px;
+      background: #3a4c64;
+      border-radius: 50%;
+      display: inline-block;
+      margin: 0 0.5rem;
+    }
+
+    /* footer */
+    .footer {
+      margin-top: 3rem;
+      font-size: 0.8rem;
+      color: #5b6c83;
+      text-align: center;
+      border-top: 1px solid #1e2631;
+      padding-top: 1.8rem;
+      letter-spacing: 0.03em;
+    }
+
+    /* responsive */
+    @media (max-width: 650px) {
+      .logo {
+        font-size: 2.6rem;
+      }
+      .info-value {
+        font-size: 1.3rem;
+      }
+      .email-card {
+        padding: 1.5rem;
+      }
+      .rules-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+      }
+      .wrapper {
+        padding: 1.5rem 1rem 3rem;
+      }
+      .info-grid {
+        gap: 1rem;
+        padding: 1.2rem;
+      }
+    }
+
+    /* accessible hidden */
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- header -->
+    <div class="logo-area">
+      <div class="logo">SUBSTRATA</div>
+      <div class="subhead">warehouse · techno · drum & bass</div>
+    </div>
+
+    <!-- key details grid -->
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="info-label">schedule</span>
+        <span class="info-value">Last Friday <small>every month</small></span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">time</span>
+        <span class="info-value">11pm – 6am</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">rooms</span>
+        <span class="info-value">3 <small>techno / dnb / hybrid</small></span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">capacity</span>
+        <span class="info-value">800 <small>heads</small></span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">advance tickets</span>
+        <span class="info-value">£12</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">lineup drop</span>
+        <span class="info-value">1 week before</span>
+      </div>
+    </div>
+
+    <!-- lineup section (dynamic) -->
+    <div class="lineup-section" id="lineupSection">
+      <div class="lineup-header">
+        <h2>next lineup <span>—</span></h2>
+        <div class="lineup-date-badge" id="nextEventDate">last friday</div>
+      </div>
+      <div id="lineupContent" class="lineup-placeholder">
+        <strong>Lineup announced 1 week before.</strong> sign up below to get it first.
+      </div>
+    </div>
+
+    <!-- email signup -->
+    <div class="email-card">
+      <div class="email-text">
+        <h3>Get the lineup by email</h3>
+        <p>Be the first to know. Lineup drops exactly 7 days before each event.</p>
+      </div>
+      <form class="email-form" id="signupForm" novalidate>
+        <label for="emailInput" class="visually-hidden">Email address</label>
+        <input type="email" id="emailInput" placeholder="your@email.com" autocomplete="email" required>
+        <button type="submit" id="signupBtn">notify me</button>
+        <div class="form-message" id="formMessage"></div>
+      </form>
+    </div>
+
+    <!-- extra rules / info -->
+    <div class="rules-row">
+      <div class="rule-item">
+        <span>🔞</span> <strong>18+ only</strong> <span class="dot-divider"></span> ID required
+      </div>
+      <div class="rule-item">
+        <span>🎧</span> mostly students & clubbers in their 20s
+      </div>
+      <div class="rule-item">
+        <span>🏭</span> warehouse location · announced via email
+      </div>
+    </div>
+
+    <div class="footer">
+      SUBSTRATA · warehouse series · last friday monthly · 11pm–6am
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // --------------------------------------------------------------
+      // 1. compute next "last friday of the month" (event date)
+      // --------------------------------------------------------------
+      function getLastFridayOfMonth(year, month) {
+        // month: 0 = jan, 11 = dec
+        const lastDay = new Date(year, month + 1, 0); // last day of month
+        const dayOfWeek = lastDay.getDay(); // 0 = sunday, 5 = friday
+        const diff = (dayOfWeek + 2) % 7; // days to subtract to get friday? simpler:
+        // we want last friday. If lastDay is friday (5) -> 0 offset.
+        // If lastDay is saturday (6) -> friday is 1 day before (6-1=5? offset 1)
+        // Better: daysToSubtract = (dayOfWeek + 2) % 7? let's test:
+        // friday =5 => (5+2)%7=0 -> good
+        // saturday=6 => (8)%7=1 -> good (subtract 1)
+        // sunday=0 => (2)%7=2 -> subtract 2 (friday before)
+        // monday=1 => (3)%7=3 -> subtract 3
+        // tuesday=2 => (4)%7=4
+        // wednesday=3 => (5)%7=5
+        // thursday=4 => (6)%7=6
+        const daysToSubtract = (dayOfWeek + 2) % 7;
+        const lastFriday = new Date(year, month, lastDay.getDate() - daysToSubtract);
+        return lastFriday;
+      }
+
+      function getNextEventDate() {
+        const today = new Date();
+        const currentYear = today.getFullYear();
+        const currentMonth = today.getMonth();
+
+        // try current month's last friday
+        let lastFridayCurrent = getLastFridayOfMonth(currentYear, currentMonth);
+        // set to 23:59:59 to compare as date
+        const todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+        if (lastFridayCurrent >= todayMidnight) {
+          return lastFridayCurrent;
+        }
+
+        // otherwise next month
+        let nextMonth = currentMonth + 1;
+        let nextYear = currentYear;
+        if (nextMonth > 11) {
+          nextMonth = 0;
+          nextYear++;
+        }
+        return getLastFridayOfMonth(nextYear, nextMonth);
+      }
+
+      // format date as "Friday 28 Feb 2025"
+      function formatEventDate(date) {
+        const options = { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' };
+        return date.toLocaleDateString('en-GB', options);
+      }
+
+      // check if lineup should be revealed (1 week before event => event date - 7 days)
+      function isLineupRevealed(eventDate) {
+        const revealDate = new Date(eventDate);
+        revealDate.setDate(eventDate.getDate() - 7);
+        revealDate.setHours(0, 0, 0, 0);
+        const today = new Date();
+        const todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        return todayMidnight >= revealDate;
+      }
+
+      // --------------------------------------------------------------
+      // 2. lineup data (fictional artists)
+      // --------------------------------------------------------------
+      const lineupData = {
+        rooms: [
+          {
+            name: 'ROOM 1 · TECHNO',
+            artists: ['KØDE', 'Vera Lux', 'Null Object', 'Marla S.']
+          },
+          {
+            name: 'ROOM 2 · DRUM & BASS',
+            artists: ['Sable', 'Ruckus & Bolt', 'Nova MC', 'Onyx']
+          },
+          {
+            name: 'ROOM 3 · HYBRID',
+            artists: ['Substrata Allstars', 'Bassline Ritual', 'Sonic Sculptor']
+          }
+        ]
+      };
+
+      // render lineup inside #lineupContent
+      function renderLineup(eventDate) {
+        const container = document.getElementById('lineupContent');
+        if (!container) return;
+
+        const revealed = isLineupRevealed(eventDate);
+
+        if (!revealed) {
+          container.innerHTML = `
+            <strong>Lineup announced 1 week before.</strong> sign up below to get it first.
+          `;
+          container.className = 'lineup-placeholder';
+          return;
+        }
+
+        // build lineup HTML
+        let html = '<div style="display: flex; flex-direction: column; gap: 1.8rem;">';
+        lineupData.rooms.forEach(room => {
+          html += `
+            <div>
+              <div style="font-size: 0.85rem; letter-spacing: 0.18em; text-transform: uppercase; color: #7f9ac0; margin-bottom: 0.6rem; font-weight: 500;">${room.name}</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.6rem 1.8rem; align-items: baseline;">
+          `;
+          room.artists.forEach(artist => {
+            html += `<span style="font-size: 1.5rem; font-weight: 600; color: #e3ecfe; text-shadow: 0 0 8px rgba(80,130,200,0.3);">${artist}</span>`;
+          });
+          html += `</div></div>`;
+        });
+        html += `</div>`;
+
+        container.className = ''; // remove placeholder class
+        container.innerHTML = html;
+      }
+
+      // update page with next event date & lineup
+      function refreshLineup() {
+        const nextEvent = getNextEventDate();
+        const dateBadge = document.getElementById('nextEventDate');
+        if (dateBadge) {
+          dateBadge.textContent = formatEventDate(nextEvent);
+        }
+        renderLineup(nextEvent);
+      }
+
+      // --------------------------------------------------------------
+      // 3. email signup handling (mock, stores in localStorage)
+      // --------------------------------------------------------------
+      const form = document.getElementById('signupForm');
+      const emailInput = document.getElementById('emailInput');
+      const formMessage = document.getElementById('formMessage');
+
+      function showMessage(text, isError = false) {
+        formMessage.textContent = text;
+        formMessage.style.color = isError ? '#f09a8c' : '#90c0f0';
+      }
+
+      // load saved emails from localStorage
+      function getSavedEmails() {
+        try {
+          const stored = localStorage.getItem('substrata_emails');
+          return stored ? JSON.parse(stored) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveEmail(email) {
+        const emails = getSavedEmails();
+        if (!emails.includes(email)) {
+          emails.push(email);
+          localStorage.setItem('substrata_emails', JSON.stringify(emails));
+          return true;
+        }
+        return false; // already exists
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = emailInput.value.trim();
+
+        if (!email) {
+          showMessage('Please enter your email address.', true);
+          return;
+        }
+
+        if (!email.includes('@') || !email.includes('.') || email.length < 5) {
+          showMessage('Please enter a valid email address.', true);
+          return;
+        }
+
+        const isNew = saveEmail(email);
+        if (isNew) {
+          showMessage(`✓ You're on the list. Lineup will be sent to ${email} one week before the event.`);
+          emailInput.value = '';
+        } else {
+          showMessage(`✓ You're already on the list. We'll email ${email} when the lineup drops.`);
+        }
+
+        // reset error style after a while (optional)
+        setTimeout(() => {
+          // keep the message visible, but if error then maybe leave
+        }, 100);
+      });
+
+      // also handle the case where localStorage already has emails -> maybe show subtle hint? not needed.
+      // pre-fill nothing.
+
+      // --------------------------------------------------------------
+      // 4. init
+      // --------------------------------------------------------------
+      refreshLineup();
+
+      // re-check at midnight? (just for demo, we can set an interval every hour, but that's fine)
+      // if page stays open, update lineup at midnight (we'll just add a tiny interval for demo)
+      setInterval(() => {
+        refreshLineup();
+      }, 3600000); // every hour
+
+      // also patch if date changes while page open – not critical
+    })();
+  </script>
+</body>
+</html>

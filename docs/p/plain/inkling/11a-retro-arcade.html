@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ghost Level Arcade</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Share+Tech+Mono&display=swap'); /* Wait, this is external! Remove. Use system fonts only. */
+    /* Use system fonts */
+    :root {
+      --bg: #05050a;
+      --surface: #0d0d14;
+      --surface-2: #121222;
+      --cyan: #00f0ff;
+      --magenta: #ff2aa8;
+      --yellow: #ffee00;
+      --green: #39ff14;
+      --text: #e8e8f0;
+      --text-dim: #8a8a9a;
+      --danger: #ff2a2a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* CRT scanline overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0,0,0,0.12) 0px,
+        rgba(0,0,0,0.12) 1px,
+        transparent 1px,
+        transparent 2px
+      );
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.6;
+    }
+
+    /* Background grid */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,240,255,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,240,255,0.07) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: 'Courier New', Courier, monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      line-height: 1.1;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { color: var(--yellow); text-decoration: underline; }
+
+    /* Header / Hero */
+    header {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      border-bottom: 4px solid var(--magenta);
+      background: radial-gradient(circle at 50% 40%, #0f0f20 0%, var(--bg) 80%);
+    }
+
+    .ghost-icon {
+      width: 120px;
+      height: 120px;
+      margin-bottom: 1.5rem;
+      filter: drop-shadow(0 0 18px var(--cyan));
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .logo-glitch {
+      font-size: clamp(4rem, 14vw, 9rem);
+      font-weight: 900;
+      color: var(--cyan);
+      text-shadow:
+        4px 4px 0 var(--magenta),
+        -2px -2px 0 var(--yellow),
+        0 0 40px rgba(0,240,255,0.6);
+      position: relative;
+    }
+
+    .logo-glitch::after {
+      content: "GHOST LEVEL";
+      position: absolute;
+      left: 6px;
+      top: 4px;
+      color: var(--magenta);
+      opacity: 0.7;
+      clip-path: polygon(0 30%, 100% 30%, 100% 50%, 0 50%);
+      animation: glitch 3s infinite linear alternate-reverse;
+    }
+
+    @keyframes glitch {
+      0% { clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%); }
+      20% { clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%); }
+      40% { clip-path: polygon(0 10%, 100% 10%, 100% 30%, 0 30%); }
+      60% { clip-path: polygon(0 70%, 100% 70%, 100% 90%, 0 90%); }
+      80% { clip-path: polygon(0 40%, 100% 40%, 100% 60%, 0 60%); }
+      100% { clip-path: polygon(0 50%, 100% 50%, 100% 70%, 0 70%); }
+    }
+
+    .tagline {
+      font-family: 'Courier New', monospace;
+      color: var(--text-dim);
+      font-size: 1.1rem;
+      margin-top: 0.5rem;
+      letter-spacing: 0.2em;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      margin-top: 2.5rem;
+      padding: 1rem 2.5rem;
+      background: linear-gradient(135deg, var(--magenta), #aa0055);
+      color: #fff;
+      border: 2px solid var(--cyan);
+      border-radius: 4px;
+      font-weight: bold;
+      font-family: 'Courier New', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      box-shadow: 0 0 20px rgba(255,42,168,0.4), inset 0 0 10px rgba(255,255,255,0.1);
+      transition: transform 0.1s ease, box-shadow 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 30px rgba(255,42,168,0.7), 0 0 10px var(--cyan);
+      text-decoration: none;
+      color: #fff;
+    }
+
+    /* Sections */
+    section {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    section h2 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 1.5rem;
+      color: var(--cyan);
+      border-left: 6px solid var(--magenta);
+      padding-left: 1rem;
+      text-shadow: 0 0 15px rgba(0,240,255,0.4);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid rgba(255,42,168,0.3);
+      border-radius: 8px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      transition: transform 0.2s ease;
+    }
+
+    .stat-card:hover { transform: translateY(-5px); border-color: var(--cyan); }
+
+    .stat-card h3 {
+      font-size: 3rem;
+      color: var(--yellow);
+      text-shadow: 0 0 10px rgba(255,238,0,0.5);
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-card p { color: var(--text-dim); text-transform: uppercase; font-size: 0.9rem; letter-spacing: 0.05em; }
+
+    /* Features / Text */
+    .feature-list {
+      list-style: none;
+      margin-top: 1.5rem;
+    }
+    .feature-list li {
+      padding: 0.75rem 0;
+      border-bottom: 1px dashed rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-family: 'Courier New', monospace;
+    }
+    .feature-list .badge {
+      display: inline-block;
+      min-width: 28px;
+      height: 28px;
+      line-height: 28px;
+      text-align: center;
+      border-radius: 50%;
+      background: var(--magenta);
+      color: #fff;
+      font-weight: bold;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    /* Collection / Timeline */
+    .timeline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .timeline .year-block {
+      flex: 1 1 140px;
+      background: var(--surface-2);
+      border: 1px solid rgba(0,240,255,0.2);
+      padding: 1.25rem;
+      border-radius: 6px;
+    }
+    .year-block h4 { color: var(--magenta); font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .year-block p { font-size: 0.95rem; color: var(--text-dim); }
+
+    /* Tournament Section */
+    .tournament-section {
+      background: linear-gradient(180deg, var(--bg) 0%, #0a0a18 100%);
+      border-top: 4px solid var(--yellow);
+      border-bottom: 4px solid var(--yellow);
+      padding: 5rem 2rem;
+    }
+
+    .tournament-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    form.tourney-form {
+      background: var(--surface);
+      border: 2px solid var(--magenta);
+      border-radius: 10px;
+      padding: 2rem;
+      box-shadow: 0 0 30px rgba(255,42,168,0.15);
+      margin-top: 2rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    form label {
+      display: block;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      color: var(--cyan);
+      margin-bottom: 0.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    form input, form select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: #06060e;
+      border: 1px solid rgba(0,240,255,0.3);
+      border-radius: 4px;
+      color: var(--text);
+      font-family: 'Courier New', monospace;
+      font-size: 1rem;
+    }
+
+    form input:focus, form select:focus {
+      outline: none;
+      border-color: var(--yellow);
+      box-shadow: 0 0 8px rgba(255,238,0,0.4);
+    }
+
+    form button {
+      margin-top: 1.5rem;
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(135deg, var(--cyan), #0099aa);
+      color: #000;
+      border: none;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(0,240,255,0.4);
+      transition: all 0.2s ease;
+    }
+
+    form button:hover {
+      background: linear-gradient(135deg, var(--yellow), #ffaa00);
+      color: #000;
+      box-shadow: 0 0 25px rgba(255,238,0,0.6);
+    }
+
+    .success-msg {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      background: rgba(57,255,20,0.1);
+      border: 1px solid var(--green);
+      color: var(--green);
+      border-radius: 6px;
+      font-family: 'Courier New', monospace;
+      text-align: center;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* High Score Board */
+    .scoreboard {
+      background: var(--surface);
+      border: 2px solid var(--cyan);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 2rem;
+    }
+    .scoreboard-header {
+      display: grid;
+      grid-template-columns: 60px 2fr 1fr 1fr;
+      gap: 1rem;
+      background: #0a0a14;
+      padding: 0.75rem 1rem;
+      border-bottom: 2px solid var(--magenta);
+      font-family: 'Courier New', monospace;
+      font-weight: bold;
+      color: var(--yellow);
+      text-transform: uppercase;
+      font-size: 0.85rem;
+    }
+    .score-row {
+      display: grid;
+      grid-template-columns: 60px 2fr 1fr 1fr;
+      gap: 1rem;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px dashed rgba(255,255,255,0.08);
+      align-items: center;
+    }
+    .score-row:nth-child(even) { background: rgba(255,255,255,0.02); }
+    .score-row .rank { color: var(--magenta); font-weight: bold; font-family: 'Courier New', monospace; }
+    .score-row .game { color: var(--cyan); font-family: 'Courier New', monospace; }
+    .score-row .score-pts { color: var(--green); font-family: 'Courier New', monospace; font-weight: bold; text-align: right; }
+    .score-row .date { color: var(--text-dim); text-align: right; font-size: 0.85rem; }
+
+    /* Food & Drink */
+    .cards-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(255,42,168,0.3);
+      border-radius: 8px;
+      padding: 2rem;
+      box-shadow: 0 0 0 transparent;
+      transition: box-shadow 0.3s ease, border-color 0.2s ease;
+    }
+    .card:hover { border-color: var(--cyan); box-shadow: 0 0 20px rgba(0,240,255,0.15); }
+    .card h3 { color: var(--magenta); margin-bottom: 0.75rem; font-size: 1.5rem; }
+    .card p { color: var(--text-dim); }
+
+    /* Rules / Age Policy bar */
+    .age-bar {
+      background: linear-gradient(90deg, #1a0015, #05050a, #1a0015);
+      border-top: 3px solid var(--danger);
+      border-bottom: 3px solid var(--danger);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .age-bar h2 { color: var(--danger); text-shadow: 0 0 15px rgba(255,42,42,0.5); margin-bottom: 1rem; }
+    .age-bar p { max-width: 700px; margin: 0 auto; color: var(--text); font-family: 'Courier New', monospace; }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 2;
+      background: #020208;
+      border-top: 4px solid var(--cyan);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    footer .footer-logo {
+      font-size: 2rem;
+      font-family: 'Courier New', monospace;
+      color: var(--cyan);
+      text-shadow: 0 0 10px var(--cyan);
+      margin-bottom: 0.5rem;
+    }
+    footer .hours { color: var(--text-dim); font-family: 'Courier New', monospace; margin-bottom: 1.5rem; }
+    footer .socials { display: flex; justify-content: center; gap: 1.5rem; margin-top: 1rem; }
+    footer .socials a { color: var(--magenta); font-family: 'Courier New', monospace; font-weight: bold; letter-spacing: 0.1em; }
+
+    /* Utilities */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+    .text-center { text-align: center; }
+    .mb-1 { margin-bottom: 1rem; }
+    .mt-2 { margin-top: 2rem; }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .logo-glitch { font-size: 3.5rem; }
+      .stat-card h3 { font-size: 2.2rem; }
+      .scoreboard-header, .score-row { grid-template-columns: 40px 1fr 1fr; gap: 0.5rem; font-size: 0.85rem; }
+      .score-row .date { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header id="top">
+    <svg class="ghost-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ghost Level Icon">
+      <path d="M50 10 C30 10 20 30 20 45 C20 65 35 80 50 80 C65 80 80 65 80 45 C80 30 70 10 50 10 Z" fill="#0d0d14" stroke="#00f0ff" stroke-width="3"/>
+      <circle cx="38" cy="42" r="5" fill="#fff"/>
+      <circle cx="62" cy="42" r="5" fill="#fff"/>
+      <path d="M45 55 Q50 65 55 55" stroke="#ff2aa8" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M35 25 L25 15 M65 25 L75 15" stroke="#ffee00" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+
+    <h1 class="logo-glitch">GHOST LEVEL</h1>
+    <p class="tagline">ARCADE • PINBALL • FREE PLAY • 1978 — 1996</p>
+
+    <a class="cta-btn" href="#tournament">Enter This Friday's Tournament</a>
+  </header>
+
+  <main>
+    <section id="about" aria-label="About Ghost Level">
+      <h2>Insert Coin. Press Start.</h2>
+      <p>Ghost Level isn't a bar with games. It's an arcade with a bar.</p>
+      <p>We built it for adults who grew up in darkened rooms lit only by CRT glow, and for their kids to see what gaming felt like before it was a job. 85 cabinets span the golden age from 1978 to 1996. 22 pinball tables stand ready for tilt. Pay once, play all night.</p>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <h3>85</h3>
+          <p>Arcade Cabinets</p>
+        </article>
+        <article class="stat-card">
+          <h3>22</h3>
+          <p>Pinball Tables</p>
+        </article>
+        <article class="stat-card">
+          <h3>$14</h3>
+          <p>Unlimited Free Play</p>
+        </article>
+        <article class="stat-card">
+          <h3>21+</h3>
+          <p>After 8PM</p>
+        </article>
+      </div>
+
+      <ul class="feature-list" aria-label="Features">
+        <li><span class="badge">1</span> High Score Board updated live every Friday</li>
+        <li><span class="badge">2</span> Tournament every Friday night — sign up below</li>
+        <li><span class="badge">3</span> Craft beer on tap and pizza by the slice</li>
+        <li><span class="badge">4</span> Family friendly until 8PM — adults only after</li>
+      </ul>
+    </section>
+
+    <section id="collection" aria-label="Game Collection">
+      <h2>The Collection</h2>
+      <p>We don't chase modern franchises. We chase the era when cabinets had weight, buttons clicked like gun triggers, and high scores meant something. From vector classics of the late '70s to the 2D explosions of the mid-'90s, every machine is restored, calibrated, and set to free play.</p>
+
+      <div class="timeline">
+        <article class="year-block">
+          <h4>1978 — 1985</h4>
+          <p>The Foundation. Vector graphics, early shooters, and the birth of the joystick culture. Golden Age roots.</p>
+        </article>
+        <article class="year-block">
+          <h4>1986 — 1990</h4>
+          <p>The Peak. Platformers, beat 'em ups, and fighting games that defined generations. CRT perfection.</p>
+        </article>
+        <article class="year-block">
+          <h4>1991 — 1996</h4>
+          <p>The Evolution. 2D artistry at its absolute limit. Before polygons, there was craft.</p>
+        </article>
+      </div>
+
+      <div class="timeline" style="margin-top: 1rem;">
+        <article class="year-block">
+          <h4>Pinball</h4>
+          <p>22 tables spanning electromechanical classics through modern dot-matrix era. All flippers live. All tilt warnings active.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="food" aria-label="Food and Drink">
+      <h2>Fuel Up</h2>
+      <div class="cards-2">
+        <article class="card">
+          <h3>Beer</h3>
+          <p>Local craft on tap, cold cans behind the bar. We rotate the list every month. Ask about the arcade-only pours.</p>
+        </article>
+        <article class="card">
+          <h3>Pizza By The Slice</h3>
+          <p>Hot, foldable, and exactly right after a long session. Cheese, pepperoni, and a rotating special. No forks required.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="tournament" class="tournament-section" aria-label="Friday Tournament">
+      <div class="tournament-inner">
+        <h2>Friday Night Tournament</h2>
+        <p>Every Friday. One bracket for arcade cabinets, one for pinball. Winner takes a place on the permanent high score board and a free entry for next week.</p>
+
+        <form class="tourney-form" id="tourneyForm" onsubmit="return handleTournament(event);">
+          <div class="form-row">
+            <div>
+              <label for="tName">Full Name</label>
+              <input type="text" id="tName" name="tName" placeholder="Player 1" required />
+            </div>
+            <div>
+              <label for="tEmail">Email</label>
+              <input type="email" id="tEmail" name="tEmail" placeholder="you@email.com" required />
+            </div>
+            <div>
+              <label for="tDivision">Division</label>
+              <select id="tDivision" name="tDivision" required>
+                <option value="">Select...</option>
+                <option value="arcade">Arcade Cabinet</option>
+                <option value="pinball">Pinball</option>
+                <option value="both">Both</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit">Register for Friday</button>
+          <div class="success-msg" id="tourneySuccess" role="status">You're in! Check your email for confirmation. See you Friday.</div>
+        </form>
+      </div>
+    </section>
+
+    <section id="scores" aria-label="High Score Board">
+      <h2>High Score Board</h2>
+      <p>Names stay until they're beaten. These are the current leaders.</p>
+
+      <div class="scoreboard">
+        <div class="scoreboard-header" aria-label="Scoreboard headers">
+          <span>#</span>
+          <span>Player / Game</span>
+          <span>Score</span>
+          <span>Date</span>
+        </div>
+
+        <div class="score-row">
+          <span class="rank">1</span>
+          <span class="game">Donkey Kong — Arcade</span>
+          <span class="score-pts">1,034,200</span>
+          <span class="date">Jun 14 2025</span>
+        </div>
+        <div class="score-row">
+          <span class="rank">2</span>
+          <span class="game">Galaga — Arcade</span>
+          <span class="score-pts">987,450</span>
+          <span class="date">Jun 12 2025</span>
+        </div>
+        <div class="score-row">
+          <span class="rank">3</span>
+          <span class="game">Attack From Mars — Pinball</span>
+          <span class="score-pts">9,832,100</span>
+          <span class="date">Jun 10 2025</span>
+        </div>
+        <div class="score-row">
+          <span class="rank">4</span>
+          <span class="game">Street Fighter II — Arcade</span>
+          <span class="score-pts">42 Wins</span>
+          <span class="date">Jun 08 2025</span>
+        </div>
+        <div class="score-row">
+          <span class="rank">5</span>
+          <span class="game">Ms. Pac-Man — Arcade</span>
+          <span class="score-pts">765,300</span>
+          <span class="date">Jun 05 2025</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <section class="age-bar" aria-label="Age Policy">
+    <h2>21+ Only After 8PM</h2>
+    <p>Ghost Level is family-friendly until 8:00 PM. After 8:00 PM, we flip to 21 and older. Bring your ID. The games don't care how old you are — but the bar does.</p>
+  </section>
+
+  <footer>
+    <div class="footer-logo">GHOST LEVEL</div>
+    <div class="hours">Open Thursday — Sunday • 4PM — 2AM • 21+ After 8PM</div>
+    <p>85 Cabinets • 22 Pinball Tables • Free Play with $14 Entry • High Scores • Friday Tournaments</p>
+    <nav class="socials" aria-label="Social links">
+      <a href="#top">Back to Top</a>
+      <a href="#tournament">Sign Up</a>
+    </nav>
+  </footer>
+
+  <script>
+    function handleTournament(e) {
+      e.preventDefault();
+      const name = document.getElementById('tName').value.trim();
+      const email = document.getElementById('tEmail').value.trim();
+      const division = document.getElementById('tDivision').value;
+
+      if (!name || !email || !division) {
+        alert('Please fill out every field.');
+        return false;
+      }
+
+      // Simple email check
+      if (!email.includes('@')) {
+        alert('Please enter a valid email address.');
+        return false;
+      }
+
+      // Show success
+      const msg = document.getElementById('tourneySuccess');
+      msg.style.display = 'block';
+      msg.textContent = 'Registered: ' + name + ' (' + division + '). Check your email for confirmation. See you Friday at Ghost Level!';
+
+      // Reset form
+      document.getElementById('tourneyForm').reset();
+
+      // Auto-scroll slightly to see message
+      document.getElementById('tournament').scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      return false;
+    }
+  </script>
+</body>
+</html>

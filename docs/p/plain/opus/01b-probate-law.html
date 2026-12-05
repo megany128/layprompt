@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hargreave &amp; Lowe | Wills, estates and probate</title>
+<meta name="description" content="Hargreave & Lowe helps local families with wills, estates and probate. We have been in the same town for ninety years. Ask for an appointment online.">
+<style>
+  :root {
+    --ink: #1f2a33;
+    --muted: #4a5763;
+    --paper: #fbfaf7;
+    --panel: #f1eee7;
+    --line: #d9d3c7;
+    --accent: #2f4f4a;
+    --accent-dark: #1f3632;
+    --error: #a12b1f;
+    --ok: #24603a;
+    --focus: #c98a1b;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  h1, h2, h3 { line-height: 1.25; font-weight: normal; color: var(--accent-dark); }
+  h1 { font-size: clamp(2rem, 5vw, 2.9rem); margin: 0 0 .5em; }
+  h2 { font-size: clamp(1.6rem, 3.5vw, 2.1rem); margin: 0 0 .6em; }
+  h3 { font-size: 1.3rem; margin: 0 0 .4em; }
+  p { margin: 0 0 1em; }
+  a { color: var(--accent); }
+  a:hover { color: var(--accent-dark); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  .skip {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--accent-dark); color: #fff; padding: .6em 1em; z-index: 10;
+  }
+  .skip:focus { left: 1em; top: 1em; }
+
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+  .narrow { max-width: 44rem; }
+
+  /* Header */
+  header.site {
+    border-bottom: 1px solid var(--line);
+    background: #fff;
+  }
+  header.site .wrap {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: .75rem 2rem; padding-top: 1rem; padding-bottom: 1rem;
+  }
+  .brand { text-decoration: none; color: var(--accent-dark); }
+  .brand strong { display: block; font-size: 1.5rem; font-weight: normal; letter-spacing: .02em; }
+  .brand span { display: block; font-size: .95rem; color: var(--muted); }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+  nav a { text-decoration: none; font-size: 1rem; padding: .25em 0; }
+  nav a:hover { text-decoration: underline; }
+
+  /* Hero */
+  .hero { padding: 3.5rem 0 3rem; background: var(--panel); border-bottom: 1px solid var(--line); }
+  .hero p.lead { font-size: 1.25rem; color: var(--muted); max-width: 40rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+  .btn {
+    display: inline-block; font: inherit; font-size: 1.05rem;
+    padding: .7em 1.3em; border-radius: 4px; border: 2px solid var(--accent);
+    background: var(--accent); color: #fff; text-decoration: none; cursor: pointer;
+  }
+  .btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+  .btn.secondary { background: transparent; color: var(--accent); }
+  .btn.secondary:hover { background: #fff; color: var(--accent-dark); }
+
+  section { padding: 3.25rem 0; }
+  section + section { border-top: 1px solid var(--line); }
+
+  /* Services */
+  .cards { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin-top: 1.5rem; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 1.5rem; }
+  .card ul { margin: .5em 0 0; padding-left: 1.2em; }
+  .card li { margin-bottom: .35em; }
+
+  /* Bereavement note */
+  .gentle { background: var(--panel); }
+  .gentle ol { padding-left: 1.3em; }
+  .gentle li { margin-bottom: .6em; }
+
+  /* About */
+  .two { display: grid; gap: 2rem; grid-template-columns: 1fr; }
+  @media (min-width: 52rem) { .two { grid-template-columns: 3fr 2fr; } }
+  .aside { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 1.5rem; align-self: start; }
+  .aside ul { margin: 0; padding-left: 1.2em; }
+  .aside li { margin-bottom: .5em; }
+
+  /* Form */
+  .appt { background: var(--panel); }
+  form { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 1.5rem; margin-top: 1.5rem; }
+  fieldset { border: 0; padding: 0; margin: 0 0 1.5rem; }
+  legend { font-size: 1.15rem; color: var(--accent-dark); margin-bottom: .5rem; padding: 0; }
+  .field { margin-bottom: 1.15rem; }
+  label { display: block; font-weight: bold; font-family: Arial, Helvetica, sans-serif; font-size: 1rem; margin-bottom: .3rem; }
+  .hint { display: block; font-family: Arial, Helvetica, sans-serif; font-size: .95rem; color: var(--muted); margin: -.15rem 0 .35rem; }
+  .opt { font-weight: normal; color: var(--muted); }
+  input[type=text], input[type=email], input[type=tel], select, textarea {
+    width: 100%; max-width: 32rem; font: inherit; font-size: 1.05rem;
+    padding: .55em .65em; border: 2px solid #8b949c; border-radius: 4px; background: #fff; color: var(--ink);
+  }
+  textarea { max-width: 100%; min-height: 8rem; resize: vertical; }
+  .choices label { font-weight: normal; display: flex; align-items: flex-start; gap: .6rem; margin-bottom: .5rem; cursor: pointer; }
+  .choices input { width: 1.25rem; height: 1.25rem; margin-top: .2rem; flex: none; accent-color: var(--accent); }
+  .invalid { border-color: var(--error) !important; }
+  .err { display: block; color: var(--error); font-family: Arial, Helvetica, sans-serif; font-size: .98rem; font-weight: bold; margin-bottom: .3rem; }
+  .err:empty { display: none; }
+  .summary {
+    border: 3px solid var(--error); padding: 1rem 1.25rem; margin-bottom: 1.5rem; border-radius: 4px; background: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .summary h3 { color: var(--error); font-family: Georgia, serif; }
+  .summary ul { margin: 0; padding-left: 1.2em; }
+  .summary a { color: var(--error); font-weight: bold; }
+  .notice {
+    border-left: 5px solid var(--accent); background: #f6f8f7; padding: .9rem 1.1rem; margin: 0 0 1.5rem;
+    font-size: 1rem;
+  }
+  .done {
+    border: 3px solid var(--ok); background: #fff; padding: 1.5rem; border-radius: 6px; margin-top: 1.5rem;
+  }
+  .done h3 { color: var(--ok); }
+  .done pre {
+    white-space: pre-wrap; font-family: Arial, Helvetica, sans-serif; font-size: .98rem;
+    background: var(--panel); padding: 1rem; border-radius: 4px; margin: 0 0 1em;
+  }
+  [hidden] { display: none !important; }
+
+  /* Contact + footer */
+  .contact-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .contact-grid h3 { margin-bottom: .2em; }
+  footer { background: var(--accent-dark); color: #e8ece9; padding: 2rem 0; font-size: 1rem; }
+  footer a { color: #fff; }
+  footer p { margin: 0 0 .6em; }
+
+  @media print {
+    header.site nav, .actions, .appt form, .skip { display: none !important; }
+    body { background: #fff; font-size: 12pt; }
+    section { padding: 1rem 0; }
+    footer { background: #fff; color: #000; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top" id="top">
+      <strong>Hargreave &amp; Lowe</strong>
+      <span>Wills, estates and probate</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#help">How we help</a></li>
+        <li><a href="#someone-died">If someone has died</a></li>
+        <li><a href="#about">About us</a></li>
+        <li><a href="#appointment">Ask for an appointment</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Help with wills, estates and probate, from people who know your town</h1>
+      <p class="lead">We are Hargreave &amp; Lowe. We help local families plan ahead and sort things out after someone dies. We have been here for ninety years.</p>
+      <div class="actions">
+        <a class="btn" href="#appointment">Ask for an appointment</a>
+        <a class="btn secondary" href="#contact">Call or visit us</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="help" aria-labelledby="help-h">
+    <div class="wrap">
+      <h2 id="help-h">How we can help</h2>
+      <p class="narrow">We do three things, and we do them every day.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>Making a will</h3>
+          <p>A will says who gets what you leave behind, and who will deal with it.</p>
+          <ul>
+            <li>Writing your first will</li>
+            <li>Updating a will after marriage, divorce, a new child or a move</li>
+            <li>Choosing who will look after your children</li>
+            <li>Keeping your will safe</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Dealing with an estate</h3>
+          <p>An estate is everything a person owned when they died: money, a house, belongings, and any debts.</p>
+          <ul>
+            <li>Finding out what there is and what is owed</li>
+            <li>Paying debts and any tax due</li>
+            <li>Sharing out what is left, as the will says</li>
+            <li>Helping when there is no will</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Probate</h3>
+          <p>Probate is the legal permission to deal with someone's estate. Banks and others often ask to see it.</p>
+          <ul>
+            <li>Telling you whether you need it</li>
+            <li>Filling in and sending the forms</li>
+            <li>Doing the whole job for you, or just the parts you want help with</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="someone-died" class="gentle" aria-labelledby="died-h">
+    <div class="wrap narrow">
+      <h2 id="died-h">If someone close to you has died</h2>
+      <p>We are sorry. You do not need to know the legal words, and you do not need to have everything sorted out before you speak to us.</p>
+      <p>If you can, bring or gather these. If you can't find something, that's all right. We can help you look.</p>
+      <ol>
+        <li>The death certificate, or a copy.</li>
+        <li>The will, if there is one. If you think we wrote it, we may already hold it. Just ask.</li>
+        <li>Any recent letters from banks, pension providers or insurers.</li>
+        <li>Details of any home or land they owned.</li>
+      </ol>
+      <p><a href="#appointment">Ask for an appointment</a>, or <a href="#contact">call us</a> if you would rather talk.</p>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="wrap two">
+      <div>
+        <h2 id="about-h">About us</h2>
+        <p>Hargreave &amp; Lowe has been in the same town for ninety years. Many of the families we help today first came to us a generation or two ago.</p>
+        <p>We only do wills, estates and probate. Because that is all we do, we know it well.</p>
+        <p>We explain things in plain words. If we use a legal term, we will tell you what it means. You can ask us anything, as many times as you need.</p>
+      </div>
+      <div class="aside">
+        <h3>What to expect</h3>
+        <ul>
+          <li>You tell us what's happening, in your own words.</li>
+          <li>We tell you what needs doing, and what it will involve.</li>
+          <li>We keep you up to date as things move along.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="appointment" class="appt" aria-labelledby="appt-h">
+    <div class="wrap narrow">
+      <h2 id="appt-h">Ask for an appointment</h2>
+      <p>Fill in this form and we will get back to you to find a time. This is a request, not a booked appointment. We will confirm the time with you.</p>
+      <p>If it's urgent, please <a href="#contact">phone us</a> instead.</p>
+
+      <form id="appt-form" novalidate>
+        <div class="notice">
+          <strong>How this form works:</strong> when you press the button at the bottom, your email program will open with a message to us already written. You then press <em>Send</em> in your email program. Nothing is sent until you do that.
+        </div>
+
+        <div id="error-summary" class="summary" role="alert" tabindex="-1" hidden>
+          <h3>Please check the form</h3>
+          <ul id="error-list"></ul>
+        </div>
+
+        <fieldset>
+          <legend>About you</legend>
+          <div class="field">
+            <label for="name">Your name</label>
+            <span class="err" id="name-err"></span>
+            <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-err">
+          </div>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <span class="hint" id="phone-hint">We need a phone number or an email address, so we can reach you.</span>
+            <span class="err" id="phone-err"></span>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" aria-describedby="phone-hint phone-err">
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <span class="err" id="email-err"></span>
+            <input type="email" id="email" name="email" autocomplete="email" aria-describedby="phone-hint email-err">
+          </div>
+          <div class="field">
+            <label for="contact-by">How should we get in touch?</label>
+            <select id="contact-by" name="contact-by">
+              <option value="Phone">Phone me</option>
+              <option value="Email">Email me</option>
+              <option value="Either">Either is fine</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>What it's about</legend>
+          <span class="err" id="topic-err"></span>
+          <div class="choices" role="radiogroup" aria-describedby="topic-err" id="topic-group">
+            <label><input type="radio" name="topic" value="Making or changing a will"> Making or changing a will</label>
+            <label><input type="radio" name="topic" value="Someone has died / dealing with an estate"> Someone has died and I need help with their estate</label>
+            <label><input type="radio" name="topic" value="Probate"> Probate</label>
+            <label><input type="radio" name="topic" value="Not sure / something else"> I'm not sure, or it's something else</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>When suits you <span class="opt">(optional)</span></legend>
+          <div class="choices">
+            <label><input type="checkbox" name="when" value="Weekday mornings"> Weekday mornings</label>
+            <label><input type="checkbox" name="when" value="Weekday afternoons"> Weekday afternoons</label>
+          </div>
+          <div class="field">
+            <label for="when-notes">Anything else about timing <span class="opt">(optional)</span></label>
+            <span class="hint" id="when-hint">For example: "Not Tuesdays", or "I'd like a home visit".</span>
+            <input type="text" id="when-notes" name="when-notes" aria-describedby="when-hint">
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="message">Tell us a little more <span class="opt">(optional)</span></label>
+          <span class="hint" id="msg-hint">A sentence or two is enough. Please don't include bank details or account numbers.</span>
+          <textarea id="message" name="message" aria-describedby="msg-hint"></textarea>
+        </div>
+
+        <button type="submit" class="btn">Write my request email</button>
+      </form>
+
+      <div id="done" class="done" role="status" tabindex="-1" hidden>
+        <h3>Nearly done: please press Send</h3>
+        <p>Your email program should now be open with your request in it. <strong>Press <em>Send</em> there to send it to us.</strong></p>
+        <p>If no email opened, you can copy the text below into an email to <a id="done-email-link" href="#"><span class="firm-email"></span></a>, or <a href="#contact">phone us</a>.</p>
+        <pre id="done-text"></pre>
+        <p><button type="button" class="btn secondary" id="copy-btn">Copy the text</button> <span id="copy-msg" role="status"></span></p>
+        <p><a href="#appointment" id="edit-link">Change my request</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <h2 id="contact-h">Contact us</h2>
+      <div class="contact-grid">
+        <div>
+          <h3>Phone</h3>
+          <p><a href="tel:" id="phone-link"><span class="firm-phone"></span></a></p>
+        </div>
+        <div>
+          <h3>Email</h3>
+          <p><a href="mailto:" id="email-link"><span class="firm-email"></span></a></p>
+        </div>
+        <div>
+          <h3>Visit us</h3>
+          <p class="firm-address"></p>
+        </div>
+        <div>
+          <h3>Opening hours</h3>
+          <p class="firm-hours"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Hargreave &amp; Lowe</strong>. Wills, estates and probate for local families for ninety years.</p>
+    <p>The information on this site is general. It is not legal advice for your situation. Please speak to us about that.</p>
+    <p>&copy; <span id="year"></span> Hargreave &amp; Lowe</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---- Firm details: fill these in before publishing ---- */
+  var FIRM = {
+    phone: "[Phone number]",
+    phoneDial: "",                 // digits only for the tel: link, e.g. "01234567890"
+    email: "[Email address]",      // appointment requests are addressed here
+    address: "[Street address]\n[Town]\n[Postcode]",
+    hours: "[Days and opening times]"
+  };
+  /* ------------------------------------------------------- */
+
+  function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+  function setLines(el, text) {
+    el.textContent = "";
+    text.split("\n").forEach(function (line, i) {
+      if (i) el.appendChild(document.createElement("br"));
+      el.appendChild(document.createTextNode(line));
+    });
+  }
+
+  each(".firm-phone", function (el) { el.textContent = FIRM.phone; });
+  each(".firm-email", function (el) { el.textContent = FIRM.email; });
+  each(".firm-address", function (el) { setLines(el, FIRM.address); });
+  each(".firm-hours", function (el) { setLines(el, FIRM.hours); });
+  if (FIRM.phoneDial) document.getElementById("phone-link").href = "tel:" + FIRM.phoneDial;
+  document.getElementById("email-link").href = "mailto:" + FIRM.email;
+  document.getElementById("done-email-link").href = "mailto:" + FIRM.email;
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  var form = document.getElementById("appt-form");
+  var summary = document.getElementById("error-summary");
+  var list = document.getElementById("error-list");
+  var done = document.getElementById("done");
+
+  function val(id) { return document.getElementById(id).value.trim(); }
+  function setErr(id, inputId, msg) {
+    document.getElementById(id).textContent = msg || "";
+    if (inputId) {
+      var input = document.getElementById(inputId);
+      input.classList.toggle("invalid", !!msg);
+      if (msg) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
+    }
+  }
+
+  function validate() {
+    var errors = [];
+    var name = val("name"), phone = val("phone"), email = val("email");
+    var topic = form.querySelector("input[name=topic]:checked");
+
+    setErr("name-err", "name", "");
+    setErr("phone-err", "phone", "");
+    setErr("email-err", "email", "");
+    setErr("topic-err", null, "");
+
+    if (!name) {
+      setErr("name-err", "name", "Please enter your name.");
+      errors.push(["name", "Please enter your name."]);
+    }
+    if (!phone && !email) {
+      var m = "Please give us a phone number or an email address.";
+      setErr("phone-err", "phone", m);
+      document.getElementById("email").classList.add("invalid");
+      errors.push(["phone", m]);
+    } else {
+      if (phone && phone.replace(/\D/g, "").length < 7) {
+        setErr("phone-err", "phone", "This phone number looks too short. Please check it.");
+        errors.push(["phone", "This phone number looks too short. Please check it."]);
+      }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setErr("email-err", "email", "This email address doesn't look right. It should be like name@example.com.");
+        errors.push(["email", "This email address doesn't look right."]);
+      }
+    }
+    if (!topic) {
+      setErr("topic-err", null, "Please choose what it's about.");
+      errors.push(["topic-group", "Please choose what it's about."]);
+    }
+    return errors;
+  }
+
+  function buildText() {
+    var topic = form.querySelector("input[name=topic]:checked");
+    var when = Array.prototype.map.call(form.querySelectorAll("input[name=when]:checked"), function (c) { return c.value; });
+    var lines = [
+      "Appointment request",
+      "",
+      "Name: " + val("name"),
+      "Phone: " + (val("phone") || "(not given)"),
+      "Email: " + (val("email") || "(not given)"),
+      "Best way to reach me: " + document.getElementById("contact-by").value,
+      "About: " + (topic ? topic.value : ""),
+      "Times that suit me: " + (when.length ? when.join(", ") : "(not given)")
+    ];
+    if (val("when-notes")) lines.push("Timing notes: " + val("when-notes"));
+    if (val("message")) { lines.push("", "More details:", val("message")); }
+    return lines.join("\n");
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var errors = validate();
+    list.innerHTML = "";
+    if (errors.length) {
+      errors.forEach(function (er) {
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.href = "#" + er[0];
+        a.textContent = er[1];
+        a.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          var t = document.getElementById(er[0]);
+          if (er[0] === "topic-group") t = t.querySelector("input");
+          t.focus();
+        });
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+      summary.hidden = false;
+      summary.focus();
+      return;
+    }
+    summary.hidden = true;
+
+    var text = buildText();
+    document.getElementById("done-text").textContent = text;
+    var subject = "Appointment request from " + val("name");
+    var href = "mailto:" + encodeURIComponent(FIRM.email) +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(text);
+
+    form.hidden = true;
+    done.hidden = false;
+    done.focus();
+    window.location.href = href;
+  });
+
+  document.getElementById("edit-link").addEventListener("click", function (e) {
+    e.preventDefault();
+    done.hidden = true;
+    form.hidden = false;
+    document.getElementById("name").focus();
+  });
+
+  document.getElementById("copy-btn").addEventListener("click", function () {
+    var msg = document.getElementById("copy-msg");
+    var text = document.getElementById("done-text").textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        msg.textContent = "Copied.";
+      }, function () {
+        msg.textContent = "Couldn't copy. Please select the text and copy it yourself.";
+      });
+    } else {
+      msg.textContent = "Please select the text above and copy it yourself.";
+    }
+  });
+})();
+</script>
+</body>
+</html>

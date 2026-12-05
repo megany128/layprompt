@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pip & Pop — Birthday Party Boxes for Kids</title>
+<style>
+  :root {
+    --coral: #ff6f61;
+    --coral-dark: #e85a50;
+    --mint: #6ee7b7;
+    --mint-dark: #4bc896;
+    --sun: #ffe066;
+    --sky: #87ceeb;
+    --lavender: #c8a2e8;
+    --ink: #2d3436;
+    --paper: #fffdf7;
+    --shadow: rgba(45,52,54,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Segoe UI", "Comic Sans MS", "Marker Felt", "Helvetica Neue", Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Decorative blobs */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .blob-1 { width: 360px; height: 360px; background: var(--mint); top: -80px; left: -100px; }
+  .blob-2 { width: 300px; height: 300px; background: var(--lavender); bottom: 120px; right: -80px; }
+  .blob-3 { width: 260px; height: 260px; background: var(--sun); top: 45%; left: 50%; transform: translate(-50%, -50%); }
+
+  /* Layout */
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    padding: 100px 20px 80px;
+  }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: clamp(3rem, 10vw, 5.5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .logo span { display: inline-block; }
+  .logo .pip { color: var(--coral); }
+  .logo .and { color: var(--mint-dark); font-size: 0.6em; vertical-align: middle; margin: 0 6px; }
+  .logo .pop { color: var(--lavender); }
+  .subtitle {
+    margin-top: 18px;
+    font-size: 1.25rem;
+    color: #555;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .tag {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--coral), var(--sun));
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    box-shadow: 0 6px 18px rgba(255,111,97,0.25);
+  }
+
+  /* Sections */
+  section { margin-bottom: 100px; }
+
+  h2 {
+    font-size: clamp(1.9rem, 5vw, 2.8rem);
+    margin-bottom: 12px;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .section-sub {
+    color: #666;
+    margin-bottom: 36px;
+    font-size: 1.05rem;
+  }
+
+  /* Cards grid */
+  .grid {
+    display: grid;
+    gap: 24px;
+  }
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 900px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+  /* Card */
+  .card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 12px 30px var(--shadow);
+    border: 2px solid #f5f0e6;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(45,52,54,0.10);
+  }
+  .card h3 {
+    font-size: 1.35rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .emoji { font-size: 1.6rem; line-height: 1; }
+
+  /* What's inside */
+  .inside-list {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .inside-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: #fff9f4;
+  }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+  }
+
+  /* Theme cards */
+  .theme-card { text-align: center; }
+  .theme-card h3 { justify-content: center; }
+  .theme-card p { color: #555; font-size: 0.95rem; }
+
+  /* Order form */
+  .form-box {
+    background: linear-gradient(180deg, #fff, #fdf6f0);
+    border-radius: 28px;
+    padding: 36px;
+    box-shadow: 0 14px 34px var(--shadow);
+    border: 2px solid #f5ede4;
+  }
+  .form-row {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  @media (min-width: 640px) { .form-row.two { grid-template-columns: 1fr 1fr; } }
+
+  label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    color: #444;
+  }
+  input, select, textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 2px solid #eaddcf;
+    font-family: inherit;
+    font-size: 1rem;
+    background: #fff;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--coral);
+    box-shadow: 0 0 0 4px rgba(255,111,97,0.12);
+  }
+  textarea { min-height: 120px; resize: vertical; }
+
+  button[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    padding: 16px 28px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--coral), var(--sun));
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(255,111,97,0.25);
+    transition: transform 0.1s ease, box-shadow 0.2s ease;
+  }
+  button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(255,111,97,0.35);
+  }
+
+  /* Success message */
+  .success {
+    display: none;
+    margin-top: 20px;
+    padding: 16px 20px;
+    border-radius: 16px;
+    background: var(--mint);
+    color: #1a3a2a;
+    font-weight: 700;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 60px 20px 40px;
+    color: #777;
+    font-size: 0.9rem;
+  }
+
+  /* Small decorative shapes */
+  .squiggle {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--mint), var(--lavender));
+    position: absolute;
+    top: -18px; right: -18px;
+    opacity: 0.55;
+    z-index: 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="blob blob-1" aria-hidden="true"></div>
+<div class="blob blob-2" aria-hidden="true"></div>
+<div class="blob blob-3" aria-hidden="true"></div>
+
+<div class="wrap">
+
+<header>
+  <a href="#" class="logo" aria-label="Pip and Pop home">
+    <span class="pip">Pip</span> <span class="and">&</span> <span class="pop">Pop</span>
+  </a>
+  <p class="subtitle">
+    Birthday party boxes made for little dreamers aged 4 to 8. Balloons, games, decorations, a cake topper — and all the fun, delivered.
+  </p>
+  <span class="tag">Pick a theme. We pack the magic.</span>
+</header>
+
+<main>
+  <!-- What's inside -->
+  <section aria-label="What's inside each box">
+    <h2>What’s in the box</h2>
+    <p class="section-sub">Everything you need for a cheerful celebration, neatly packed and ready to go.</p>
+
+    <div class="grid">
+      <article class="card">
+        <h3><span class="emoji" aria-hidden="true">🎈</span> Balloons</h3>
+        <p>Bright, cheerful balloons in your chosen theme colors — ready for the ceiling or the party table.</p>
+        <ul class="inside-list">
+          <li><span class="dot" style="background:var(--coral)"></span> Latex + foil mix</li>
+          <li><span class="dot" style="background:var(--sun)"></span> Themed colors included</li>
+          <li><span class="dot" style="background:var(--lavender)"></span> Ribbon and small weights</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3><span class="emoji" aria-hidden="true">🎲</span> Party Games</h3>
+        <p>Simple, engaging games that work for ages 4–8 so everyone can join in without fuss.</p>
+        <ul class="inside-list">
+          <li><span class="dot" style="background:var(--mint)"></span> Ready-to-play game cards</li>
+          <li><span class="dot" style="background:var(--sky)"></span> Small prizes included</li>
+          <li><span class="dot" style="background:var(--sun)"></span> No extra supplies needed</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3><span class="emoji" aria-hidden="true">🎉</span> Decorations</h3>
+        <p>Banners, table accents, and themed touches to turn any room into the party zone.</p>
+        <ul class="inside-list">
+          <li><span class="dot" style="background:var(--lavender)"></span> Banner + table confetti</li>
+          <li><span class="dot" style="background:var(--coral)"></span> Themed cutouts</li>
+          <li><span class="dot" style="background:var(--mint)"></span> Easy setup instructions</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3><span class="emoji" aria-hidden="true">🍰</span> Cake Topper</h3>
+        <p>A themed topper to make the birthday cake the hero of the table in seconds.</p>
+        <ul class="inside-list">
+          <li><span class="dot" style="background:var(--sun)"></span> Food-safe topper stick</li>
+          <li><span class="dot" style="background:var(--coral)"></span> Matches your theme</li>
+          <li><span class="dot" style="background:var(--lavender)"></span> Keepsake quality</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- Themes -->
+  <section aria-label="Party themes">
+    <h2>Pick a theme</h2>
+    <p class="section-sub">Choose the world your little one wants to play in. Each box is matched to the theme.</p>
+
+    <div class="grid grid-3">
+      <article class="card theme-card">
+        <div class="squiggle" aria-hidden="true"></div>
+        <h3><span class="emoji" aria-hidden="true">🦕</span> Dinosaurs</h3>
+        <p>Roar-some greens, earthy tones, and friendly dino details for an adventure party.</p>
+      </article>
+
+      <article class="card theme-card">
+        <div class="squiggle" aria-hidden="true" style="background: linear-gradient(135deg, var(--lavender), var(--sky));"></div>
+        <h3><span class="emoji" aria-hidden="true">🚀</span> Space</h3>
+        <p>Stars, planets, and cosmic colors for little astronauts ready for takeoff.</p>
+      </article>
+
+      <article class="card theme-card">
+        <div class="squiggle" aria-hidden="true" style="background: linear-gradient(135deg, var(--mint), var(--sun));"></div>
+        <h3><span class="emoji" aria-hidden="true">🧜‍♀️</span> Mermaids</h3>
+        <p>Under-the-sea shimmer, ocean blues, and sparkling details for a magical splash.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Order form -->
+  <section aria-label="Send an order request">
+    <h2>Send an order request</h2>
+    <p class="section-sub">Fill this in and I’ll get back to you quickly to confirm details, timing, and the theme.</p>
+
+    <form class="form-box" id="orderForm" novalidate>
+      <div class="form-row two">
+        <div>
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" placeholder="Parent or guardian" required />
+        </div>
+        <div>
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="hello@example.com" required />
+        </div>
+      </div>
+
+      <div class="form-row two">
+        <div>
+          <label for="childName">Child’s name</label>
+          <input type="text" id="childName" name="childName" placeholder="The birthday kid" required />
+        </div>
+        <div>
+          <label for="age">Age</label>
+          <select id="age" name="age" required>
+            <option value="" disabled selected>Choose age</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row two">
+        <div>
+          <label for="theme">Theme</label>
+          <select id="theme" name="theme" required>
+            <option value="" disabled selected>Choose a theme</option>
+            <option value="dinosaurs">Dinosaurs 🦕</option>
+            <option value="space">Space 🚀</option>
+            <option value="mermaids">Mermaids 🧜‍♀️</option>
+            <option value="other">Something else (tell me!)</option>
+          </select>
+        </div>
+        <div>
+          <label for="partyDate">Party date (approx)</label>
+          <input type="text" id="partyDate" name="partyDate" placeholder="e.g., August 12" />
+        </div>
+      </div>
+
+      <div>
+        <label for="message">Extra details or questions</label>
+        <textarea id="message" name="message" placeholder="How many guests? Color preferences? Any allergies or special requests?"></textarea>
+      </div>
+
+      <button type="submit">
+        <span>Send request</span>
+        <span aria-hidden="true">✉️</span>
+      </button>
+
+      <p class="success" id="successMsg" role="status">
+        Thanks! I’ll reply within a day to confirm your Pip & Pop box.
+      </p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>© Pip & Pop — Birthday party boxes for kids aged 4 to 8.</p>
+  <p style="margin-top: 8px;">Hand-packed with balloons, games, decorations, and a cake topper.</p>
+</footer>
+
+</div>
+
+<script>
+  (function() {
+    const form = document.getElementById('orderForm');
+    const success = document.getElementById('successMsg');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const theme = document.getElementById('theme').value;
+
+      // Simple validation
+      if (!name || !email || !theme) {
+        alert('Please fill in your name, email, and theme.');
+        return;
+      }
+
+      // Show confirmation
+      success.style.display = 'block';
+      form.reset();
+
+      // Auto-scroll to message
+      success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  })();
+</script>
+
+</body>
+</html>

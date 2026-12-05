@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghost Level | Free-play arcade, 85 cabinets and 22 pinball tables</title>
+<meta name="description" content="Ghost Level is a free-play arcade: 85 cabinets from 1978 to 1996 and 22 pinball tables for one $14 ticket. Friday night tournaments, beer, and pizza by the slice.">
+<style>
+  :root {
+    --bg: #0e0c1d;
+    --bg-deep: #090814;
+    --panel: #17142b;
+    --line: #2e2954;
+    --text: #f1ebdc;
+    --muted: #aaa4c6;
+    --pink: #ff4d7e;
+    --cyan: #35e3d3;
+    --yellow: #ffd447;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --wrap: 1120px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* faint CRT scanlines over the whole page */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,.13) 2px 3px);
+  }
+
+  h1, h2, h3, p { margin: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+  .wrap { width: min(100% - 40px, var(--wrap)); margin-inline: auto; }
+  .skip {
+    position: absolute; left: -9999px; top: 8px;
+    background: var(--yellow); color: #111; padding: 10px 14px; z-index: 200; font-weight: 700;
+  }
+  .skip:focus { left: 8px; }
+
+  /* ---------- header ---------- */
+  .top {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(14,12,29,.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top .wrap {
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    min-height: 64px;
+  }
+  .logo {
+    font-family: var(--mono); font-weight: 800; letter-spacing: .14em;
+    text-decoration: none; font-size: 17px; white-space: nowrap;
+    text-shadow: 2px 0 0 rgba(255,77,126,.7), -2px 0 0 rgba(53,227,211,.7);
+  }
+  .nav { display: flex; align-items: center; gap: 26px; }
+  .nav a.link {
+    font-family: var(--mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase;
+    text-decoration: none; color: var(--muted); padding: 8px 0;
+  }
+  .nav a.link:hover { color: var(--text); }
+  @media (max-width: 860px) { .nav a.link { display: none; } }
+
+  .btn {
+    display: inline-block;
+    font-family: var(--mono); font-weight: 800; font-size: 15px;
+    letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+    padding: 14px 22px; border: 2px solid var(--yellow);
+    background: var(--yellow); color: #14110a;
+    box-shadow: 5px 5px 0 var(--pink);
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover { transform: translate(-2px,-2px); box-shadow: 7px 7px 0 var(--pink); }
+  .btn:active { transform: translate(3px,3px); box-shadow: 2px 2px 0 var(--pink); }
+  .btn.small { padding: 9px 14px; font-size: 13px; box-shadow: 3px 3px 0 var(--pink); }
+  .btn.ghost {
+    background: transparent; color: var(--text); border-color: var(--line); box-shadow: none;
+  }
+  .btn.ghost:hover { border-color: var(--cyan); color: var(--cyan); transform: none; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    padding: clamp(56px, 9vw, 110px) 0 0;
+    background:
+      radial-gradient(900px 480px at 85% 0%, rgba(255,77,126,.2), transparent 65%),
+      radial-gradient(700px 420px at 0% 60%, rgba(53,227,211,.13), transparent 65%),
+      var(--bg-deep);
+  }
+  .coin {
+    font-family: var(--mono); font-size: 14px; letter-spacing: .2em; text-transform: uppercase;
+    display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 26px;
+  }
+  .coin s { color: var(--muted); text-decoration-color: var(--pink); text-decoration-thickness: 2px; }
+  .coin b { color: var(--yellow); animation: blink 1.4s steps(1) infinite; }
+  @keyframes blink { 60% { opacity: .25; } }
+
+  .title {
+    position: relative;
+    font-family: var(--mono); font-weight: 800; text-transform: uppercase;
+    font-size: clamp(54px, 13.2vw, 176px);
+    line-height: .86; letter-spacing: -.045em;
+    color: var(--text);
+    text-shadow: 4px 0 0 rgba(255,77,126,.85), -4px 0 0 rgba(53,227,211,.85);
+  }
+  .title span { display: block; }
+  /* the "ghost": a faint echo of the title, drifting behind it */
+  .title::after {
+    content: "GHOST\A LEVEL";
+    white-space: pre;
+    position: absolute; left: 0; top: 0;
+    color: transparent; -webkit-text-stroke: 1px rgba(241,235,220,.3);
+    text-shadow: none;
+    transform: translate(.11em, .1em);
+    animation: drift 7s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  @keyframes drift {
+    from { transform: translate(.11em, .1em); opacity: .9; }
+    to   { transform: translate(.2em, .16em); opacity: .35; }
+  }
+
+  .hero-copy {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: end;
+    margin-top: clamp(40px, 6vw, 72px);
+  }
+  .hero-copy p.lead { font-size: clamp(20px, 2.3vw, 27px); line-height: 1.35; max-width: 24ch; font-weight: 600; }
+  .hero-copy .side { color: var(--muted); max-width: 40ch; }
+  .hero-copy .actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
+  @media (max-width: 760px) { .hero-copy { grid-template-columns: 1fr; gap: 24px; } }
+
+  .stats {
+    margin-top: clamp(48px, 7vw, 84px);
+    border-top: 1px solid var(--line);
+    display: grid; grid-template-columns: repeat(4, 1fr);
+  }
+  .stat { padding: 26px 20px 30px 0; }
+  .stat + .stat { border-left: 1px solid var(--line); padding-left: 24px; }
+  .stat .n {
+    font-family: var(--mono); font-weight: 800; font-size: clamp(30px, 4.6vw, 54px);
+    line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums;
+  }
+  .stat:nth-child(1) .n { color: var(--cyan); }
+  .stat:nth-child(2) .n { color: var(--pink); }
+  .stat:nth-child(4) .n { color: var(--yellow); }
+  .stat .l { color: var(--muted); font-size: 15px; margin-top: 8px; }
+  @media (max-width: 700px) {
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat { padding: 20px 12px 22px 0; }
+    .stat + .stat { padding-left: 18px; }
+    .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+
+  /* ---------- shared section bits ---------- */
+  section { padding: clamp(64px, 9vw, 116px) 0; }
+  .kicker {
+    font-family: var(--mono); font-size: 13px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--cyan); margin-bottom: 14px;
+  }
+  h2 {
+    font-family: var(--mono); font-weight: 800; text-transform: uppercase;
+    font-size: clamp(32px, 5vw, 58px); line-height: 1; letter-spacing: -.035em;
+    max-width: 16ch; text-wrap: balance;
+  }
+  .intro { color: var(--muted); max-width: 56ch; margin-top: 18px; font-size: 18px; }
+
+  /* ---------- the floor ---------- */
+  .eras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+  .era {
+    background: var(--panel); border: 1px solid var(--line);
+    padding: 26px 24px 28px; border-top: 4px solid var(--c);
+  }
+  .era .years { font-family: var(--mono); font-weight: 800; font-size: 24px; color: var(--c); letter-spacing: -.02em; }
+  .era h3 { font-size: 19px; margin: 8px 0 8px; }
+  .era p { color: var(--muted); font-size: 16px; }
+  @media (max-width: 820px) { .eras { grid-template-columns: 1fr; } }
+
+  .pinball {
+    margin-top: 20px; padding: 28px 24px;
+    border: 1px dashed var(--line);
+    display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center;
+  }
+  .pinball .big { font-family: var(--mono); font-weight: 800; font-size: clamp(48px, 7vw, 84px); line-height: 1; color: var(--pink); }
+  .pinball h3 { font-size: 21px; margin-bottom: 4px; }
+  .pinball p { color: var(--muted); }
+  @media (max-width: 520px) { .pinball { grid-template-columns: 1fr; gap: 10px; } }
+
+  /* ---------- entry ---------- */
+  .entry { background: var(--bg-deep); border-block: 1px solid var(--line); }
+  .entry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+  @media (max-width: 820px) { .entry-grid { grid-template-columns: 1fr; } }
+  .ticket {
+    background: var(--yellow); color: #17130a;
+    padding: 34px 32px; position: relative;
+    box-shadow: 10px 10px 0 var(--pink);
+    transform: rotate(-1.5deg);
+  }
+  .ticket::before, .ticket::after {
+    content: ""; position: absolute; top: 50%; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--bg-deep); transform: translateY(-50%);
+  }
+  .ticket::before { left: -13px; } .ticket::after { right: -13px; }
+  .ticket .t-top { font-family: var(--mono); font-size: 13px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; }
+  .ticket .price { font-family: var(--mono); font-weight: 800; font-size: clamp(84px, 13vw, 150px); line-height: .95; letter-spacing: -.06em; }
+  .ticket .t-bot { border-top: 2px dashed rgba(23,19,10,.5); margin-top: 14px; padding-top: 14px; font-weight: 600; }
+  .steps { list-style: none; padding: 0; margin: 30px 0 0; counter-reset: s; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 6px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .steps li::before { content: counter(s) "UP"; font-family: var(--mono); font-weight: 800; font-size: 14px; color: var(--pink); padding-top: 3px; }
+  .steps strong { display: block; }
+  .steps span { color: var(--muted); font-size: 16px; }
+
+  /* ---------- high scores ---------- */
+  .board-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 6vw, 72px); align-items: start; }
+  @media (max-width: 880px) { .board-grid { grid-template-columns: 1fr; } }
+  .board {
+    background: #05040c; border: 2px solid var(--line); border-radius: 14px;
+    padding: 24px clamp(14px, 3vw, 30px) 20px;
+    box-shadow: inset 0 0 60px rgba(53,227,211,.09), 0 0 0 6px var(--panel);
+    font-family: var(--mono);
+  }
+  .board caption {
+    font-weight: 800; letter-spacing: .24em; color: var(--yellow); padding-bottom: 14px; font-size: 15px;
+    text-shadow: 0 0 12px rgba(255,212,71,.55);
+  }
+  .board table { width: 100%; border-collapse: collapse; font-size: clamp(13px, 1.7vw, 17px); }
+  .board th {
+    text-align: left; font-size: 11px; letter-spacing: .18em; color: var(--muted); font-weight: 500;
+    padding: 0 8px 10px; border-bottom: 1px solid var(--line);
+  }
+  .board td { padding: 11px 8px; border-bottom: 1px solid rgba(46,41,84,.55); font-variant-numeric: tabular-nums; }
+  .board tr:last-child td { border-bottom: 0; }
+  .board td.rank { color: var(--muted); width: 3.2em; }
+  .board td.ini { color: var(--cyan); font-weight: 800; letter-spacing: .14em; text-shadow: 0 0 10px rgba(53,227,211,.5); }
+  .board td.score, .board th.score { text-align: right; }
+  .board td.score { color: var(--text); font-weight: 700; }
+  .board tr:first-child td.ini, .board tbody tr:first-child td.score { color: var(--pink); text-shadow: 0 0 10px rgba(255,77,126,.55); }
+  .board .foot { margin-top: 14px; font-size: 12px; letter-spacing: .16em; color: var(--muted); text-align: center; }
+  .board .foot i { font-style: normal; color: var(--yellow); animation: blink 1.4s steps(1) infinite; }
+
+  /* ---------- tournament ---------- */
+  .tourney {
+    background:
+      radial-gradient(700px 400px at 100% 0%, rgba(255,212,71,.12), transparent 65%),
+      var(--bg-deep);
+    border-block: 1px solid var(--line);
+  }
+  .t-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 72px); align-items: start; }
+  @media (max-width: 880px) { .t-grid { grid-template-columns: 1fr; } }
+  .next {
+    margin-top: 30px; padding: 20px 22px; border-left: 4px solid var(--yellow); background: var(--panel);
+  }
+  .next .lbl { font-family: var(--mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  .next .date { font-family: var(--mono); font-weight: 800; font-size: clamp(22px, 3vw, 30px); color: var(--yellow); margin-top: 4px; }
+  .facts { list-style: none; padding: 0; margin: 26px 0 0; }
+  .facts li { padding: 10px 0 10px 26px; position: relative; color: var(--muted); }
+  .facts li::before { content: "▸"; position: absolute; left: 0; color: var(--pink); }
+  .facts strong { color: var(--text); }
+
+  form, .done {
+    background: var(--panel); border: 1px solid var(--line); padding: clamp(22px, 3.4vw, 36px);
+  }
+  form h3, .done h3 { font-family: var(--mono); text-transform: uppercase; letter-spacing: .04em; font-size: 22px; margin-bottom: 20px; }
+  .field { margin-bottom: 20px; }
+  label { display: block; font-weight: 600; margin-bottom: 7px; font-size: 16px; }
+  .hint { display: block; color: var(--muted); font-size: 14px; font-weight: 400; margin-top: 2px; }
+  input, select {
+    width: 100%; font: inherit; color: var(--text);
+    background: var(--bg-deep); border: 2px solid var(--line); border-radius: 0;
+    padding: 13px 14px; min-height: 52px;
+  }
+  select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 22px) 22px, calc(100% - 16px) 22px; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 44px; }
+  input:focus, select:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(53,227,211,.25); }
+  input[aria-invalid="true"] { border-color: var(--pink); }
+  #initials {
+    font-family: var(--mono); font-weight: 800; font-size: 34px; text-transform: uppercase;
+    letter-spacing: .5em; text-align: center; width: 200px; padding-left: calc(14px + .5em);
+    color: var(--cyan);
+  }
+  .err { color: #ff8fab; font-size: 14px; margin-top: 6px; min-height: 0; }
+  form .btn { width: 100%; margin-top: 6px; }
+  .fine { color: var(--muted); font-size: 14px; margin-top: 18px; }
+
+  .done { border-color: var(--cyan); text-align: center; }
+  .done .ready { font-family: var(--mono); font-size: 13px; letter-spacing: .24em; color: var(--cyan); }
+  .done .who {
+    font-family: var(--mono); font-weight: 800; font-size: clamp(60px, 10vw, 96px); line-height: 1.1;
+    letter-spacing: .14em; color: var(--yellow); text-shadow: 0 0 24px rgba(255,212,71,.45); margin: 8px 0;
+    padding-left: .14em;
+  }
+  .done p { color: var(--muted); max-width: 36ch; margin: 0 auto 22px; }
+  .done p strong { color: var(--text); }
+  [hidden] { display: none !important; }
+
+  /* ---------- food + families ---------- */
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 820px) { .duo { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); padding: clamp(26px, 4vw, 44px); }
+  .card h2 { font-size: clamp(28px, 3.6vw, 42px); }
+  .card p { color: var(--muted); margin-top: 16px; max-width: 46ch; }
+  .card.kids { border-color: var(--cyan); }
+  .card.kids .kicker { color: var(--yellow); }
+  .clock { display: grid; grid-template-columns: 1fr 1fr; margin-top: 26px; border: 1px solid var(--line); font-family: var(--mono); }
+  .clock div { padding: 16px; }
+  .clock div + div { border-left: 1px solid var(--line); background: rgba(255,77,126,.1); }
+  .clock .when { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .clock .who2 { font-weight: 800; font-size: 20px; margin-top: 4px; }
+  .clock div + div .who2 { color: var(--pink); }
+
+  /* ---------- visit / footer ---------- */
+  .visit { background: var(--bg-deep); border-top: 1px solid var(--line); }
+  .v-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 44px; }
+  @media (max-width: 760px) { .v-grid { grid-template-columns: 1fr; gap: 26px; } }
+  .v-grid h3 { font-family: var(--mono); font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--cyan); margin-bottom: 10px; font-weight: 500; }
+  .v-grid p { color: var(--muted); }
+  .v-grid p strong { color: var(--text); }
+  footer { padding: 30px 0 46px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; background: var(--bg-deep); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer .mono { font-family: var(--mono); letter-spacing: .14em; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Ghost Level, back to top">GHOST LEVEL</a>
+    <nav class="nav" aria-label="Main">
+      <a class="link" href="#floor">The floor</a>
+      <a class="link" href="#scores">High scores</a>
+      <a class="link" href="#food">Beer &amp; pizza</a>
+      <a class="link" href="#visit">Visit</a>
+      <a class="btn small" href="#tournament">Friday sign-up</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <div class="hero" id="top">
+    <div class="wrap">
+      <p class="coin"><s>Insert coin</s> <b>Free play</b></p>
+      <h1 class="title"><span>Ghost</span><span>Level</span></h1>
+
+      <div class="hero-copy">
+        <p class="lead">Every game you grew up on. One ticket. No quarters.</p>
+        <div class="side">
+          <p>Pay $14 at the door and all 85 cabinets and 22 pinball tables are yours for as long as you stay. Bring the kids and show them how it's done.</p>
+          <div class="actions">
+            <a class="btn" href="#tournament">Join Friday's tournament</a>
+            <a class="btn ghost" href="#visit">Plan your visit</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="n">85</div><div class="l">arcade cabinets</div></div>
+        <div class="stat"><div class="n">22</div><div class="l">pinball tables</div></div>
+        <div class="stat"><div class="n">1978–96</div><div class="l">the years we cover</div></div>
+        <div class="stat"><div class="n">$14</div><div class="l">to get in, then it's all free</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THE FLOOR -->
+  <section id="floor">
+    <div class="wrap">
+      <p class="kicker">The floor</p>
+      <h2>Eighteen years of arcade, under one roof</h2>
+      <p class="intro">Original cabinets from 1978 through 1996, with the real sticks, real buttons and real CRT glow. Nothing here takes a coin.</p>
+
+      <div class="eras">
+        <article class="era" style="--c: var(--cyan)">
+          <div class="years">1978–1983</div>
+          <h3>The golden age</h3>
+          <p>Alien waves, mazes, ladders and vector lines. One joystick, one button, and a score that never quite feels high enough.</p>
+        </article>
+        <article class="era" style="--c: var(--pink)">
+          <div class="years">1984–1990</div>
+          <h3>Side by side</h3>
+          <p>Brawlers, run-and-guns and four-player cabinets built for friends shouting at the same screen.</p>
+        </article>
+        <article class="era" style="--c: var(--yellow)">
+          <div class="years">1991–1996</div>
+          <h3>Winner stays on</h3>
+          <p>One-on-one fighters, sit-down racers and light guns. The games that used to have a line of quarters on the glass.</p>
+        </article>
+      </div>
+
+      <div class="pinball">
+        <div class="big">22</div>
+        <div>
+          <h3>Pinball tables, all on free play</h3>
+          <p>Lose the ball, hit start, go again. Nobody's counting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENTRY -->
+  <section class="entry" id="entry">
+    <div class="wrap entry-grid">
+      <div class="ticket" aria-label="Entry is 14 dollars">
+        <div class="t-top">Ghost Level · Admit one</div>
+        <div class="price">$14</div>
+        <div class="t-bot">Every cabinet. Every pinball table. Unlimited plays.</div>
+      </div>
+      <div>
+        <p class="kicker">How it works</p>
+        <h2>Pay once, play everything</h2>
+        <ol class="steps">
+          <li><div><strong>Pay $14 at the door</strong><span>That's your entry. There's nothing else to buy for the games.</span></div></li>
+          <li><div><strong>Walk up and press start</strong><span>All 107 machines are set to free play. No coins, no tokens, no cards.</span></div></li>
+          <li><div><strong>Keep going</strong><span>Play as many games as you like, as many times as you like.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGH SCORES -->
+  <section id="scores">
+    <div class="wrap board-grid">
+      <div>
+        <p class="kicker">High score board</p>
+        <h2>Three letters. Bragging rights.</h2>
+        <p class="intro">Beat a house record and your initials go up on the board. They stay there until somebody takes them down.</p>
+      </div>
+      <div class="board">
+        <table>
+          <caption>HIGH SCORES</caption>
+          <thead>
+            <tr><th scope="col">Rank</th><th scope="col">Name</th><th scope="col">Game</th><th scope="col" class="score">Score</th></tr>
+          </thead>
+          <tbody id="scoreRows"></tbody>
+        </table>
+        <div class="foot">YOUR INITIALS HERE <i>_</i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOURNAMENT -->
+  <section class="tourney" id="tournament">
+    <div class="wrap t-grid">
+      <div>
+        <p class="kicker">Every Friday night</p>
+        <h2>The Friday tournament</h2>
+        <p class="intro">Once a week the floor gets competitive. Put your name down here and we'll have a spot waiting for you.</p>
+
+        <div class="next">
+          <div class="lbl">Next tournament</div>
+          <div class="date" id="nextDate">This Friday night</div>
+        </div>
+
+        <ul class="facts">
+          <li><strong>Sign up below.</strong> It takes about a minute.</li>
+          <li><strong>$14 entry applies</strong> as on any other night.</li>
+          <li><strong>Ghost Level is 21+ after 8pm.</strong> Bring valid ID.</li>
+        </ul>
+      </div>
+
+      <div>
+        <form id="signup" novalidate>
+          <h3>Sign up to play</h3>
+
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="nameErr">
+            <div class="err" id="nameErr" role="alert"></div>
+          </div>
+
+          <div class="field">
+            <label for="email">Email
+              <span class="hint">So we can reach you if anything changes.</span>
+            </label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="emailErr">
+            <div class="err" id="emailErr" role="alert"></div>
+          </div>
+
+          <div class="field">
+            <label for="initials">Your initials
+              <span class="hint">Three letters, the way they'd go on the board.</span>
+            </label>
+            <input id="initials" name="initials" type="text" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AAA" required aria-describedby="initialsErr">
+            <div class="err" id="initialsErr" role="alert"></div>
+          </div>
+
+          <div class="field">
+            <label for="friday">Which Friday?</label>
+            <select id="friday" name="friday"></select>
+          </div>
+
+          <button class="btn" type="submit">Put me in</button>
+          <p class="fine">Ghost Level is 21+ after 8pm. You'll need ID at the door.</p>
+        </form>
+
+        <div class="done" id="done" hidden tabindex="-1" aria-live="polite">
+          <div class="ready">PLAYER READY</div>
+          <div class="who" id="doneInitials">AAA</div>
+          <h3>You're signed up</h3>
+          <p><strong id="doneName"></strong>, you're down for the tournament on <strong id="doneDate"></strong>. See you on the floor.</p>
+          <button class="btn ghost" type="button" id="again">Sign up another player</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOD + FAMILIES -->
+  <section id="food">
+    <div class="wrap duo">
+      <div class="card">
+        <p class="kicker">Beer &amp; pizza</p>
+        <h2>A slice in one hand</h2>
+        <p>Cold beer and pizza by the slice, served right here so you never have to leave mid-run. Grab one between games and get back to it.</p>
+      </div>
+      <div class="card kids">
+        <p class="kicker">Bring the kids</p>
+        <h2>You grew up on these. Their turn.</h2>
+        <p>All ages are welcome until 8pm, so come early and hand down the classics. After 8pm the floor is adults only.</p>
+        <div class="clock">
+          <div><div class="when">Until 8pm</div><div class="who2">All ages</div></div>
+          <div><div class="when">After 8pm</div><div class="who2">21+ only</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <p class="kicker">Visit</p>
+      <h2>Come play</h2>
+      <div class="v-grid">
+        <div>
+          <h3>Find us</h3>
+          <!-- TODO: replace with the real address -->
+          <p><strong>Ghost Level</strong><br>[Street address]<br>[City, State ZIP]</p>
+        </div>
+        <div>
+          <h3>Hours</h3>
+          <!-- TODO: replace with the real opening hours -->
+          <p>[Opening hours]<br><strong>21+ only after 8pm</strong>, every night.<br>Tournament every Friday night.</p>
+        </div>
+        <div>
+          <h3>Entry</h3>
+          <p><strong>$14 per person.</strong><br>All games on free play.<br>Beer and pizza sold separately.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">GHOST LEVEL</span>
+    <span>85 cabinets · 22 pinball tables · free play</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ------------------------------------------------------------------
+     HIGH SCORES — sample data. Replace with the real board.
+     ------------------------------------------------------------------ */
+  var SCORES = [
+    { initials: "MAY", game: "Galaga",             score: 1284350 },
+    { initials: "JRT", game: "Robotron: 2084",     score: 912775 },
+    { initials: "KIM", game: "Ms. Pac-Man",        score: 388140 },
+    { initials: "DOC", game: "Defender",           score: 301250 },
+    { initials: "ZED", game: "Donkey Kong",        score: 214600 },
+    { initials: "LUX", game: "The Addams Family (pinball)", score: 186440910 }
+  ];
+
+  var rows = document.getElementById("scoreRows");
+  var suffix = ["1ST", "2ND", "3RD", "4TH", "5TH", "6TH", "7TH", "8TH", "9TH", "10TH"];
+  SCORES.forEach(function (s, i) {
+    var tr = document.createElement("tr");
+    [["rank", suffix[i] || (i + 1) + "TH"], ["ini", s.initials], ["game", s.game], ["score", s.score.toLocaleString("en-US")]]
+      .forEach(function (c) {
+        var td = document.createElement("td");
+        td.className = c[0];
+        td.textContent = c[1];
+        tr.appendChild(td);
+      });
+    rows.appendChild(tr);
+  });
+
+  /* ------------------------------------------------------------------
+     UPCOMING FRIDAYS
+     ------------------------------------------------------------------ */
+  function upcomingFridays(count) {
+    var out = [];
+    var d = new Date();
+    d.setHours(12, 0, 0, 0);
+    d.setDate(d.getDate() + ((5 - d.getDay() + 7) % 7)); // today if it's Friday
+    for (var i = 0; i < count; i++) {
+      out.push(new Date(d));
+      d.setDate(d.getDate() + 7);
+    }
+    return out;
+  }
+  function longDate(d) {
+    return d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+  }
+  function isoDate(d) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  var fridays = upcomingFridays(4);
+  var select = document.getElementById("friday");
+  fridays.forEach(function (d, i) {
+    var o = document.createElement("option");
+    o.value = isoDate(d);
+    o.textContent = longDate(d) + (i === 0 ? " (next up)" : "");
+    o.dataset.label = longDate(d);
+    select.appendChild(o);
+  });
+  document.getElementById("nextDate").textContent = longDate(fridays[0]) + ", at night";
+
+  /* ------------------------------------------------------------------
+     SIGN-UP FORM
+     ------------------------------------------------------------------ */
+  var form = document.getElementById("signup");
+  var done = document.getElementById("done");
+  var fName = document.getElementById("name");
+  var fEmail = document.getElementById("email");
+  var fInit = document.getElementById("initials");
+
+  fInit.addEventListener("input", function () {
+    fInit.value = fInit.value.replace(/[^a-zA-Z]/g, "").toUpperCase().slice(0, 3);
+  });
+
+  function setErr(input, msg) {
+    document.getElementById(input.id + "Err").textContent = msg;
+    if (msg) input.setAttribute("aria-invalid", "true");
+    else input.removeAttribute("aria-invalid");
+    return !msg;
+  }
+
+  function validate() {
+    var ok = true, first = null;
+    function check(input, msg) {
+      if (!setErr(input, msg)) { ok = false; first = first || input; }
+    }
+    check(fName, fName.value.trim() ? "" : "Tell us your name so we can call you up.");
+    check(fEmail, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fEmail.value.trim()) ? "" : "Enter an email address like name@example.com.");
+    check(fInit, /^[A-Z]{3}$/.test(fInit.value) ? "" : "Enter exactly three letters.");
+    if (first) first.focus();
+    return ok;
+  }
+
+  [fName, fEmail, fInit].forEach(function (el) {
+    el.addEventListener("input", function () {
+      if (el.hasAttribute("aria-invalid")) setErr(el, "");
+    });
+  });
+
+  /* TODO: this is where sign-ups need to be sent to you.
+     Right now the entry is only saved in the visitor's own browser.
+     Replace the body of this function with a request to your form
+     service or server so the entries actually reach Ghost Level. */
+  function submitSignup(entry) {
+    try {
+      var key = "ghostlevel.signups";
+      var list = JSON.parse(localStorage.getItem(key) || "[]");
+      list.push(entry);
+      localStorage.setItem(key, JSON.stringify(list));
+    } catch (e) { /* storage unavailable; nothing else to do offline */ }
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!validate()) return;
+
+    var opt = select.options[select.selectedIndex];
+    var entry = {
+      name: fName.value.trim(),
+      email: fEmail.value.trim(),
+      initials: fInit.value,
+      friday: select.value,
+      submittedAt: new Date().toISOString()
+    };
+    submitSignup(entry);
+
+    document.getElementById("doneInitials").textContent = entry.initials;
+    document.getElementById("doneName").textContent = entry.name;
+    document.getElementById("doneDate").textContent = opt.dataset.label;
+    form.hidden = true;
+    done.hidden = false;
+    done.focus();
+  });
+
+  document.getElementById("again").addEventListener("click", function () {
+    form.reset();
+    done.hidden = true;
+    form.hidden = false;
+    fName.focus();
+  });
+})();
+</script>
+</body>
+</html>

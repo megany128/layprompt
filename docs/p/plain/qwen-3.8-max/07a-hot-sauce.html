@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GUTPUNCH — Small-Batch Hot Sauce · 1.2M SHU · $9 a Bottle</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌶️</text></svg>">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ink:#1c0e09;
+  --ink2:#2a1610;
+  --paper:#f4e7cd;
+  --paper2:#ecdbb8;
+  --red:#d8231b;
+  --red-deep:#8f130c;
+  --orange:#ef7816;
+  --yellow:#e8a41c;
+  --ember:#ff9b2e;
+  --display:'Haettenschweiler','Impact','Franklin Gothic Medium','Arial Narrow',sans-serif;
+  --body:Georgia,'Times New Roman',serif;
+  --mono:'Courier New',ui-monospace,Menlo,monospace;
+  --accent:#e8a41c;
+  --shadow:8px 8px 0 rgba(28,14,9,.92);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body);
+  background:var(--paper);
+  color:var(--ink);
+  font-size:17px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+::selection{background:var(--red);color:var(--paper)}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+section{scroll-margin-top:92px;position:relative}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.015em}
+.mono{font-family:var(--mono)}
+.wrap{max-width:1220px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+
+/* grain overlay */
+.noise{position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+/* halftone dots */
+.halftone{background-image:radial-gradient(rgba(28,14,9,.10) 1.1px,transparent 1.1px);background-size:12px 12px}
+
+/* ============ TOP TICKER ============ */
+.ticker{background:var(--red);color:var(--paper);border-bottom:3px solid var(--ink);overflow:hidden;font-family:var(--mono);font-size:13px;letter-spacing:.08em}
+.ticker .mq-track{display:flex;width:max-content;animation:mq 26s linear infinite;padding:7px 0}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq-seg{display:flex;gap:2.6rem;padding-right:2.6rem;white-space:nowrap}
+.mq-seg b{color:var(--yellow)}
+
+/* ============ NAV ============ */
+.nav{position:sticky;top:0;z-index:900;background:var(--paper);border-bottom:3px solid var(--ink);transition:box-shadow .3s}
+.nav.scrolled{box-shadow:0 6px 0 rgba(28,14,9,.15)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px clamp(18px,4vw,48px);max-width:1400px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .fl{width:30px;height:34px}
+.logo span{font-family:var(--display);font-size:30px;letter-spacing:.03em}
+.nav-links{display:flex;gap:22px;font-family:var(--mono);font-size:12.5px;letter-spacing:.1em}
+.nav-links a{text-decoration:none;padding:6px 2px;border-bottom:2px solid transparent;transition:.2s}
+.nav-links a:hover{border-color:var(--red);color:var(--red)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.cart-btn{position:relative;font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;background:var(--ink);color:var(--paper);border:2px solid var(--ink);padding:9px 14px;text-transform:uppercase}
+.cart-btn:hover{background:var(--red);border-color:var(--red)}
+.cart-count{display:inline-block;min-width:22px;background:var(--red);color:var(--paper);border-radius:50%;padding:1px 4px;margin-left:6px;font-weight:bold}
+.cart-btn:hover .cart-count{background:var(--ink)}
+.cart-count.bump{animation:bump .4s}
+@keyframes bump{40%{transform:scale(1.55) rotate(8deg)}}
+.burger{display:none;background:none;border:2px solid var(--ink);width:42px;height:40px;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger i{display:block;width:20px;height:3px;background:var(--ink)}
+
+/* mobile menu */
+.mmenu{position:fixed;inset:0;z-index:940;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transform:translateY(-102%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+body.menu-open .mmenu{transform:none}
+.mmenu a{font-family:var(--display);font-size:clamp(34px,8vw,54px);text-decoration:none;letter-spacing:.02em;padding:4px 0}
+.mmenu a:hover{color:var(--red)}
+.mmenu .x{position:absolute;top:20px;right:24px;background:none;border:2px solid var(--paper);color:var(--paper);font-family:var(--mono);padding:8px 14px}
+
+/* ============ HERO ============ */
+.hero{background:var(--paper);overflow:hidden;border-bottom:3px solid var(--ink)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 420px at 74% 34%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 70%);transition:background .8s;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(40px,7vh,80px) 0 clamp(46px,7vh,84px);position:relative}
+.kicker{font-family:var(--mono);font-size:12.5px;letter-spacing:.18em;color:var(--red-deep);text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.kicker::before{content:"";width:34px;height:3px;background:var(--red)}
+.hero h1{font-size:clamp(52px,8.4vw,118px);color:var(--ink)}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line>span{display:block;transform:translateY(110%);animation:rise .85s cubic-bezier(.2,.9,.25,1) forwards}
+.hero h1 .l2>span{animation-delay:.14s;color:var(--red);text-shadow:4px 4px 0 rgba(28,14,9,.9)}
+@keyframes rise{to{transform:none}}
+.lede{max-width:46ch;margin:22px 0 26px;font-size:17.5px}
+.lede b{color:var(--red-deep)}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;font-family:var(--display);font-size:19px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;background:var(--red);color:var(--paper);border:3px solid var(--ink);padding:12px 22px;box-shadow:6px 6px 0 var(--ink);transition:transform .18s,box-shadow .18s,background .18s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.btn.ghost{background:var(--paper);color:var(--ink)}
+.btn.ghost:hover{background:var(--yellow)}
+.btn.wide{width:100%;text-align:center}
+.fact-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.fact-chips span{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;border:2px solid var(--ink);padding:6px 11px;background:var(--paper2)}
+.fact-chips span:nth-child(odd){transform:rotate(-1.2deg)}
+.fact-chips span:nth-child(even){transform:rotate(1deg)}
+
+/* gauge */
+.gauge-card{background:var(--paper);border:3px solid var(--ink);box-shadow:var(--shadow);padding:18px 20px 22px;position:relative;transform:rotate(.6deg)}
+.gauge-card::before{content:"";position:absolute;inset:6px;border:1px dashed rgba(28,14,9,.35);pointer-events:none}
+.gauge-head{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--red-deep);display:flex;justify-content:space-between;margin-bottom:6px}
+.blink{animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+.gauge{width:100%;height:auto}
+.zone{stroke-width:20;transition:stroke-width .3s}
+.zone.active{stroke-width:27}
+.gtick{font-family:var(--mono);font-size:11px;fill:var(--ink)}
+#needleG{transform-box:view-box;transform-origin:170px 180px;transition:transform .85s cubic-bezier(.3,1.5,.4,1)}
+.readout{text-align:center;margin-top:2px}
+.shu{font-family:var(--mono);font-size:clamp(30px,3.4vw,42px);font-weight:bold;letter-spacing:.04em;color:var(--red);line-height:1}
+.shu small{font-size:13px;color:var(--ink);letter-spacing:.2em}
+#lvlName{font-size:clamp(24px,2.6vw,32px);margin:8px 0 2px}
+#lvlPeppers{font-size:12px;letter-spacing:.12em;color:var(--red-deep);text-transform:uppercase}
+.verdict{font-style:italic;font-size:15.5px;margin-top:6px;min-height:1.6em}
+.swap{animation:swap .45s}
+@keyframes swap{0%{opacity:0;transform:translateY(8px)}100%{opacity:1}}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px}
+.chip{border:2.5px solid var(--ink);background:var(--paper2);padding:7px 4px 6px;font-family:var(--mono);text-align:center;transition:.2s;line-height:1.15}
+.chip .cN{display:block;font-weight:bold;font-size:14px}
+.chip .cName{display:block;font-size:8.5px;letter-spacing:.05em;margin-top:2px;text-transform:uppercase}
+.chip:hover{transform:translateY(-3px)}
+.chip.active{background:var(--accent);color:var(--paper);border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.embers{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.embers i{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;background:var(--ember);opacity:0;animation:rise-ember linear infinite}
+@keyframes rise-ember{0%{transform:translateY(0) scale(1);opacity:0}12%{opacity:.85}100%{transform:translateY(-420px) translateX(24px) scale(.2);opacity:0}}
+
+/* ============ SECTION SCAFFOLD ============ */
+.sec{padding:clamp(64px,9vh,110px) 0}
+.sec-head{margin-bottom:clamp(30px,5vh,54px)}
+.sec-kicker{font-family:var(--mono);font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.sec-title{font-size:clamp(38px,6vw,76px)}
+.sec-sub{max-width:60ch;margin-top:14px;font-size:16.5px}
+.dark{background:var(--ink);color:var(--paper)}
+.dark .sec-kicker{color:var(--ember)}
+.dark .btn{box-shadow:6px 6px 0 rgba(0,0,0,.55)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(28px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.25,1)}
+.d1{transition-delay:.08s!important}.d2{transition-delay:.16s!important}.d3{transition-delay:.24s!important}.d4{transition-delay:.32s!important}.d5{transition-delay:.4s!important}
+
+/* ============ LINEUP / SHELF ============ */
+#lineup{border-bottom:3px solid var(--ink)}
+.shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.6vw,22px);position:relative;padding-bottom:26px}
+.shelf::after{content:"";position:absolute;left:-2%;right:-2%;bottom:0;height:14px;background:var(--ink);box-shadow:0 8px 0 rgba(28,14,9,.18)}
+.card{background:#fbf2df;border:3px solid var(--ink);padding:16px 14px 18px;position:relative;transform:rotate(var(--tilt,0deg));transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column;gap:8px}
+.card:hover{transform:rotate(0deg) translateY(-10px);box-shadow:8px 12px 0 rgba(28,14,9,.85);z-index:3}
+.card .heat{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.14em;color:var(--red-deep)}
+.flames{display:flex;gap:2px}
+.flames svg{width:13px;height:15px}
+.card .bottle{width:min(112px,72%);margin:2px auto 4px;filter:drop-shadow(4px 5px 0 rgba(28,14,9,.25));transition:transform .3s}
+.card:hover .bottle{transform:translateY(-6px) rotate(-2deg)}
+.card h3{font-size:21px;text-align:center;letter-spacing:.03em}
+.card .peppers{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;text-align:center;color:var(--red-deep)}
+.card .notes{font-size:13.8px;line-height:1.5;font-style:italic;text-align:center;flex-grow:1}
+.card-foot{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);border-top:2px dashed rgba(28,14,9,.35);padding-top:8px}
+.card-foot .shu-v{font-size:11.5px;letter-spacing:.06em}
+.card-foot .price{font-family:var(--display);font-size:27px;color:var(--red)}
+.add{font-family:var(--display);font-size:15.5px;letter-spacing:.06em;background:var(--ink);color:var(--paper);border:2.5px solid var(--ink);padding:9px 6px;width:100%;transition:.2s;text-transform:uppercase}
+.add:hover{background:var(--red);border-color:var(--red)}
+.card.flag{border-color:var(--red-deep);background:#fbeed3}
+.card.flag::before{content:"★ THE NAMESAKE ★";position:absolute;top:-13px;left:50%;transform:translateX(-50%) rotate(-2deg);background:var(--red);color:var(--paper);font-family:var(--mono);font-size:10px;letter-spacing:.14em;padding:4px 10px;border:2px solid var(--ink);white-space:nowrap}
+.bN{font-family:var(--display);font-size:23px;fill:var(--ink)}
+.bS{font-family:var(--mono);font-size:8.4px;letter-spacing:1.4px;fill:var(--red-deep);font-weight:bold}
+.bT{font-family:var(--mono);font-size:7.6px;letter-spacing:.6px;fill:var(--ink)}
+.lineup-note{margin-top:34px;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;display:flex;gap:26px;flex-wrap:wrap;color:var(--red-deep)}
+
+/* ============ MARQUEE BAND ============ */
+.band{overflow:hidden;border-block:3px solid var(--ink);font-family:var(--display);font-size:clamp(20px,3vw,32px);letter-spacing:.06em;text-transform:uppercase;padding:10px 0}
+.band .mq-track{display:flex;width:max-content;animation:mq 20s linear infinite}
+.band.rev .mq-track{animation-direction:reverse}
+.band.yellow{background:var(--yellow);color:var(--ink)}
+.band.red{background:var(--red);color:var(--paper)}
+
+/* ============ HEAT LAB ============ */
+#lab{background:var(--ink)}
+#lab::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(244,231,205,.05) 1px,transparent 1px);background-size:14px 14px;pointer-events:none}
+.stat-row{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:clamp(36px,6vh,60px)}
+.stat{border:2px solid rgba(244,231,205,.4);padding:18px 14px;text-align:center;position:relative;background:rgba(244,231,205,.04)}
+.stat b{display:block;font-family:var(--display);font-size:clamp(28px,3.4vw,46px);color:var(--ember);letter-spacing:.02em}
+.stat span{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--paper)}
+.chart{border:3px solid var(--paper);padding:clamp(18px,3vw,34px);background:rgba(244,231,205,.03);box-shadow:10px 10px 0 rgba(0,0,0,.45)}
+.chart-note{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ember);margin-bottom:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.crow{display:grid;grid-template-columns:210px 1fr;gap:14px;align-items:center;margin-bottom:13px}
+.crow .rlab{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(244,231,205,.75);text-align:right}
+.crow.ours .rlab{color:var(--paper);font-weight:bold}
+.crow.ours .rlab::before{content:"GP ";color:var(--red)}
+.track{position:relative;height:26px}
+.bar{position:absolute;inset:0 auto 0 0;width:0;background:var(--c,rgba(244,231,205,.3));transition:width 1.1s cubic-bezier(.25,.9,.3,1)}
+.chart.in .bar{width:var(--w)}
+.bar.over{background:repeating-linear-gradient(-45deg,var(--red) 0 10px,#3c1410 10px 20px)}
+.bval{position:absolute;left:calc(var(--w) + 10px);top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:rgba(244,231,205,.85);opacity:0;transition:opacity .5s .8s;white-space:nowrap}
+.chart.in .bval{opacity:1}
+.flag-ceil{display:inline-block;background:var(--red);color:var(--paper);font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;padding:2px 7px;margin-left:8px;vertical-align:middle}
+
+/* ============ PROCESS (sticky 2-col) ============ */
+.proc-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,70px);align-items:start}
+.proc-stick{position:sticky;top:110px;display:flex;justify-content:center}
+.proc-art{position:relative;width:min(300px,80%)}
+.proc-art .bottle{filter:drop-shadow(10px 12px 0 rgba(28,14,9,.2))}
+.stamp-rot{position:absolute;width:150px;height:150px;top:-36px;right:-58px;animation:spin 20s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.batch-log{margin-top:26px;border:2.5px solid var(--ink);background:var(--paper2);padding:12px 14px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;line-height:1.8;transform:rotate(-1.4deg)}
+.batch-log b{color:var(--red-deep)}
+.step{border-top:3px solid var(--ink);padding:26px 0 30px;display:grid;grid-template-columns:86px 1fr;gap:18px}
+.step:last-child{border-bottom:3px solid var(--ink)}
+.step .num{font-family:var(--display);font-size:56px;color:var(--red);line-height:1;text-shadow:3px 3px 0 rgba(28,14,9,.2)}
+.step h3{font-size:27px;margin-bottom:8px}
+.step p{max-width:52ch;font-size:16px}
+
+/* ============ HAZARD ============ */
+.hazard{height:16px;background:repeating-linear-gradient(-45deg,var(--ink) 0 16px,var(--yellow) 16px 32px);border-block:3px solid var(--ink)}
+
+/* ============ WING CHALLENGE ============ */
+#challenge{background:radial-gradient(900px 500px at 20% 0%,#3a120c,#1c0e09 70%)}
+.ch-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(26px,4vw,58px);align-items:start}
+.rules{border:3px solid var(--paper);padding:clamp(18px,3vw,30px);background:rgba(0,0,0,.28);box-shadow:10px 10px 0 rgba(0,0,0,.5)}
+.rules h3{font-size:25px;color:var(--yellow);margin-bottom:14px;letter-spacing:.04em}
+.rule{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:11px 0;border-bottom:1px dashed rgba(244,231,205,.3);font-size:15px}
+.rule:last-child{border-bottom:0}
+.rule b{font-family:var(--mono);color:var(--red);font-size:15px}
+.count-box{margin:26px 0 0;border:3px solid var(--red);padding:18px 20px;background:rgba(216,35,27,.09)}
+.count-box .cb-lab{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;color:var(--ember);text-transform:uppercase;margin-bottom:10px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+.cd div{background:var(--ink);border:2px solid rgba(244,231,205,.5);padding:10px 4px}
+.cd b{display:block;font-family:var(--display);font-size:clamp(26px,3vw,40px);color:var(--paper)}
+.cd span{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--yellow)}
+.lb{margin-top:26px}
+.lb h3{font-size:21px;color:var(--paper);margin-bottom:10px}
+.lb-row{display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;padding:9px 12px;border:1px solid rgba(244,231,205,.25);margin-bottom:7px;letter-spacing:.04em}
+.lb-row em{color:var(--yellow);font-style:normal}
+.burnlist h3{font-size:21px;color:var(--paper);margin:24px 0 10px}
+#burnList{list-style:none;font-family:var(--mono);font-size:12.5px;letter-spacing:.05em}
+#burnList li{padding:7px 12px;border-left:4px solid var(--red);background:rgba(244,231,205,.05);margin-bottom:6px}
+#burnList li.you{border-left-color:var(--yellow);background:rgba(232,164,28,.16);animation:swap .5s}
+/* waiver form */
+.waiver{background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:12px 12px 0 rgba(0,0,0,.55);padding:clamp(20px,3vw,34px);position:relative;transform:rotate(-.5deg)}
+.waiver::before{content:"FORM GP-5 · MANDATORY";position:absolute;top:-14px;right:22px;background:var(--yellow);border:2.5px solid var(--ink);font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;padding:4px 12px;transform:rotate(2deg)}
+.waiver h3{font-size:clamp(26px,3vw,34px);margin-bottom:4px}
+.waiver .wsub{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--red-deep);text-transform:uppercase;margin-bottom:18px}
+.waiver .legal{font-family:var(--mono);font-size:11px;line-height:1.7;border:2px dashed rgba(28,14,9,.5);padding:12px 14px;margin-bottom:18px;color:#3a2418}
+.field{margin-bottom:14px}
+.field label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:5px;color:var(--ink2)}
+.field input,.field select{width:100%;border:2.5px solid var(--ink);background:#fff8ea;padding:11px 12px;font-family:var(--mono);font-size:14px;color:var(--ink);transition:.2s}
+.field input:focus,.field select:focus{outline:none;border-color:var(--red);box-shadow:4px 4px 0 rgba(216,35,27,.35)}
+.field.err input{border-color:var(--red);background:#ffe3de}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;margin-bottom:11px;font-family:var(--mono);line-height:1.5}
+.check input{width:19px;height:19px;margin-top:2px;accent-color:var(--red);flex:none}
+.check.err{color:var(--red)}
+.sig-line{border-top:2px solid var(--ink);margin-top:6px;padding-top:10px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.waiver.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-7px) rotate(-.5deg)}40%,80%{transform:translateX(7px) rotate(-.5deg)}}
+/* ticket */
+.ticket{border:3px dashed var(--ink);background:#fff8ea;padding:22px;position:relative;text-align:center}
+.ticket .tstamp{display:inline-block;font-family:var(--display);font-size:30px;letter-spacing:.06em;color:var(--red);border:4px solid var(--red);padding:6px 18px;transform:rotate(-7deg);margin-bottom:16px;animation:stampIn .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stampIn{0%{transform:rotate(-7deg) scale(2.4);opacity:0}100%{transform:rotate(-7deg) scale(1);opacity:1}}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-family:var(--mono);font-size:12.5px;text-align:left;max-width:400px;margin:0 auto 14px;letter-spacing:.05em}
+.ticket dt{color:var(--red-deep);text-transform:uppercase;font-size:10.5px;padding-top:2px}
+.ticket dd{border-bottom:1px dotted rgba(28,14,9,.4)}
+.ticket p{font-style:italic;font-size:14px}
+
+/* ============ WALL OF FLAME ============ */
+.flame-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,24px)}
+.clip{border:3px solid var(--paper);background:#0e0603;position:relative;overflow:hidden;cursor:pointer;box-shadow:8px 8px 0 rgba(0,0,0,.5)}
+.clip .thumb{aspect-ratio:16/10;position:relative;overflow:hidden}
+.thumb-art{position:absolute;inset:0;background:radial-gradient(140% 120% at 50% 110%, var(--glow,#d8231b) 0%, #38100a 48%, #0e0603 100%);animation:kenburns 15s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.14) translate(-2%,2%)}}
+.thumb-art svg{position:absolute;left:50%;bottom:-14%;transform:translateX(-50%);width:64%;opacity:.5;transition:.4s}
+.clip:hover .thumb-art svg{opacity:.85;transform:translateX(-50%) scale(1.08)}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play i{width:58px;height:58px;border:3px solid var(--paper);border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.35);transition:.25s}
+.play i::after{content:"";border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent var(--paper);margin-left:4px}
+.clip:hover .play i{transform:scale(1.14);background:var(--red);border-color:var(--red)}
+.dur{position:absolute;right:10px;bottom:10px;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:11px;padding:2px 8px;border:1px solid rgba(244,231,205,.4)}
+.views{position:absolute;left:10px;top:10px;background:var(--red);color:var(--paper);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;padding:3px 9px}
+.clip-info{padding:12px 14px 14px;background:#140905}
+.clip-info b{font-family:var(--display);font-size:18px;letter-spacing:.04em;display:block}
+.clip-info span{font-family:var(--mono);font-size:11px;color:var(--ember);letter-spacing:.08em}
+.clip.submit{border-style:dashed;background:transparent;display:grid;place-items:center;text-align:center;padding:30px;box-shadow:none}
+.clip.submit b{font-family:var(--display);font-size:clamp(24px,2.6vw,34px);color:var(--yellow)}
+.clip.submit p{font-family:var(--mono);font-size:12px;letter-spacing:.1em;margin-top:10px;color:rgba(244,231,205,.8)}
+.clip.submit .tag{color:var(--red);font-weight:bold;font-size:15px}
+
+/* ============ FESTIVALS ============ */
+.fest-row{display:grid;grid-template-columns:120px 1fr auto;gap:clamp(14px,3vw,34px);align-items:center;border-top:3px solid var(--ink);padding:20px 6px;transition:background .2s,padding-left .2s}
+.fest-row:last-of-type{border-bottom:3px solid var(--ink)}
+.fest-row:hover{background:var(--paper2);padding-left:16px}
+.fdate{font-family:var(--mono);text-align:center;border:2.5px solid var(--ink);background:var(--paper);padding:6px 4px;line-height:1.1}
+.fdate b{display:block;font-family:var(--display);font-size:30px;color:var(--red)}
+.fdate span{font-size:11px;letter-spacing:.2em}
+.finfo h3{font-size:clamp(21px,2.6vw,29px)}
+.finfo p{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-top:3px}
+.fstamp{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;border:2px solid var(--red-deep);color:var(--red-deep);padding:6px 12px;transform:rotate(-2deg);white-space:nowrap;background:var(--paper)}
+.webstore{margin-top:34px;border:3px solid var(--ink);background:var(--yellow);padding:clamp(18px,3vw,30px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;box-shadow:var(--shadow)}
+.webstore h3{font-size:clamp(23px,3vw,33px)}
+.webstore p{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;margin-top:4px}
+
+/* ============ FOOTER ============ */
+footer{background:#120804;color:var(--paper);border-top:6px solid var(--red);overflow:hidden}
+.foot-word{font-family:var(--display);font-size:clamp(70px,15vw,220px);line-height:1;text-align:center;color:transparent;-webkit-text-stroke:2px rgba(244,231,205,.22);letter-spacing:.02em;padding:44px 0 10px;user-select:none;white-space:nowrap}
+.foot-grid{display:grid;grid-template-columns:1.3fr .7fr .9fr;gap:clamp(24px,4vw,60px);padding:34px 0 46px}
+.foot-grid h4{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ember);margin-bottom:14px}
+.nl{display:flex;margin-top:10px}
+.nl input{flex:1;border:2.5px solid var(--paper);background:transparent;color:var(--paper);font-family:var(--mono);font-size:13.5px;padding:12px 14px;min-width:0}
+.nl input:focus{outline:none;border-color:var(--yellow)}
+.nl button{background:var(--red);color:var(--paper);border:2.5px solid var(--paper);border-left:none;font-family:var(--display);font-size:17px;letter-spacing:.06em;padding:0 20px}
+.nl button:hover{background:var(--yellow);color:var(--ink)}
+.foot-grid ul{list-style:none;font-family:var(--mono);font-size:13px}
+.foot-grid ul li{margin-bottom:9px}
+.foot-grid ul a{text-decoration:none;border-bottom:1px solid transparent}
+.foot-grid ul a:hover{color:var(--yellow);border-color:var(--yellow)}
+.legal-txt{border-top:1px solid rgba(244,231,205,.2);padding:20px 0 30px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:rgba(244,231,205,.55);line-height:1.9}
+
+/* ============ CART DRAWER ============ */
+#overlay{position:fixed;inset:0;background:rgba(18,8,4,.62);z-index:950;opacity:0;pointer-events:none;transition:opacity .35s}
+#overlay.on{opacity:1;pointer-events:auto}
+#cartDrawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);background:var(--paper);border-left:4px solid var(--ink);z-index:1000;transform:translateX(103%);transition:transform .45s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column}
+#cartDrawer.open{transform:none}
+.cart-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:3px solid var(--ink);background:var(--red);color:var(--paper)}
+.cart-head h3{font-size:25px;letter-spacing:.04em}
+.cart-head button{background:none;border:2px solid var(--paper);color:var(--paper);width:34px;height:34px;font-size:18px;line-height:1}
+#cartItems{flex:1;overflow:auto;padding:18px 20px}
+.c-item{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;border:2.5px solid var(--ink);background:#fbf2df;padding:10px 12px;margin-bottom:12px}
+.c-item .swatch{width:44px;height:56px;border:2px solid var(--ink);position:relative;overflow:hidden}
+.c-item .swatch i{position:absolute;inset:14px 12px 0;background:var(--sc)}
+.c-item .swatch::before{content:"";position:absolute;top:4px;left:14px;right:14px;height:10px;background:var(--ink)}
+.c-item h5{font-family:var(--display);font-size:17px;letter-spacing:.03em}
+.c-item .mono{font-size:11px;color:var(--red-deep)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:26px;height:26px;border:2px solid var(--ink);background:var(--paper2);font-family:var(--mono);font-weight:bold}
+.qty button:hover{background:var(--yellow)}
+.cart-empty{text-align:center;font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--ink2);padding:50px 10px}
+.cart-empty .pep{font-size:44px;margin-bottom:12px}
+.sticker{margin:0 20px;border:2px dashed var(--ink);padding:10px 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em}
+.sticker .sbar{height:8px;background:var(--paper2);border:1.5px solid var(--ink);margin-top:7px}
+.sticker .sfill{height:100%;background:var(--red);width:0;transition:width .5s}
+.cart-foot{padding:16px 20px 22px;border-top:3px solid var(--ink);background:var(--paper2)}
+.cart-foot .sub{display:flex;justify-content:space-between;font-family:var(--mono);font-size:15px;margin-bottom:14px;letter-spacing:.06em}
+.cart-foot .sub b{font-family:var(--display);font-size:26px;color:var(--red)}
+.order-done{text-align:center;padding:40px 22px;font-family:var(--mono)}
+.order-done .tstamp{display:inline-block;font-family:var(--display);font-size:26px;color:var(--red);border:4px solid var(--red);padding:6px 16px;transform:rotate(-6deg);margin-bottom:18px;letter-spacing:.05em}
+.order-done p{font-size:12.5px;letter-spacing:.06em;line-height:1.9}
+
+/* toasts */
+#toasts{position:fixed;left:18px;bottom:18px;z-index:1200;display:flex;flex-direction:column;gap:10px}
+.toast{background:var(--ink);color:var(--paper);border:2.5px solid var(--paper);font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;padding:12px 18px;box-shadow:5px 5px 0 rgba(0,0,0,.4);animation:toastIn .35s cubic-bezier(.2,1.4,.4,1);max-width:320px}
+.toast.red{background:var(--red)}
+@keyframes toastIn{from{transform:translateY(20px);opacity:0}}
+.toast.out{opacity:0;transform:translateY(10px);transition:.4s}
+
+:focus-visible{outline:3px dashed var(--red);outline-offset:3px}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1080px){
+  .shelf{grid-template-columns:repeat(3,1fr)}
+  .stat-row{grid-template-columns:repeat(3,1fr)}
+  .crow{grid-template-columns:150px 1fr}
+}
+@media(max-width:920px){
+  .hero-grid,.ch-grid,.proc-grid{grid-template-columns:1fr}
+  .proc-stick{position:static;margin-bottom:20px}
+  .flame-grid{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none}
+  .burger{display:flex}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .shelf{grid-template-columns:repeat(2,1fr)}
+  .shelf::after{display:none}
+  .stat-row{grid-template-columns:repeat(2,1fr)}
+  .flame-grid{grid-template-columns:1fr}
+  .fest-row{grid-template-columns:86px 1fr}
+  .fstamp{display:none}
+  .crow{grid-template-columns:1fr;gap:5px}
+  .crow .rlab{text-align:left}
+  .f2{grid-template-columns:1fr}
+}
+
+/* ============ REDUCED MOTION ============ */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+  .thumb-art{animation:none}
+  .stamp-rot{animation:none}
+  .hero h1 .line>span{transform:none;animation:none}
+}
+</style>
+</head>
+<body>
+<div class="noise" aria-hidden="true"></div>
+
+<!-- TOP TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="mq-track">
+    <div class="mq-seg"><span>⚠ BATCH Nº047 SHIPPING NOW</span><span>✺ EVERY BOTTLE <b>$9</b></span><span>✺ PEAK HEAT: <b>1,200,000 SHU</b> — CAROLINA REAPER</span><span>✺ MONTHLY WING CHALLENGE — <b>WAIVER REQUIRED</b></span><span>✺ CATCH US AT CHILI FESTIVALS NATIONWIDE</span></div>
+    <div class="mq-seg"><span>⚠ BATCH Nº047 SHIPPING NOW</span><span>✺ EVERY BOTTLE <b>$9</b></span><span>✺ PEAK HEAT: <b>1,200,000 SHU</b> — CAROLINA REAPER</span><span>✺ MONTHLY WING CHALLENGE — <b>WAIVER REQUIRED</b></span><span>✺ CATCH US AT CHILI FESTIVALS NATIONWIDE</span></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top" aria-label="Gutpunch home">
+      <svg class="fl" viewBox="0 0 30 34" aria-hidden="true"><path d="M15 1c6 8 11 12 11 20a11 11 0 0 1-22 0C4 13 9 9 15 1z" fill="#d8231b" stroke="#1c0e09" stroke-width="2.4"/><path d="M15 13c3 4 5.5 6 5.5 10a5.5 5.5 0 0 1-11 0c0-4 2.5-6 5.5-10z" fill="#e8a41c"/></svg>
+      <span>GUTPUNCH</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#lineup">THE FIVE</a>
+      <a href="#lab">HEAT LAB</a>
+      <a href="#process">PROCESS</a>
+      <a href="#challenge">WING CHALLENGE</a>
+      <a href="#flame">WALL OF FLAME</a>
+      <a href="#festivals">FIND US</a>
+    </nav>
+    <div class="nav-right">
+      <button class="cart-btn" id="cartBtn" aria-label="Open cart">STASH<span class="cart-count" id="cartCount">0</span></button>
+      <button class="burger" id="burger" aria-label="Open menu"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<nav class="mmenu" id="mmenu" aria-label="Mobile">
+  <button class="x" id="mmenuX">CLOSE ✕</button>
+  <a href="#lineup">THE FIVE</a><a href="#lab">HEAT LAB</a><a href="#process">PROCESS</a><a href="#challenge">WING CHALLENGE</a><a href="#flame">WALL OF FLAME</a><a href="#festivals">FIND US</a>
+</nav>
+
+<main id="top">
+<!-- ============ HERO ============ -->
+<section class="hero halftone">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">Batch Nº047 · Fresh off the filler · 96 bottles · $9 flat</p>
+      <h1>
+        <span class="line"><span>Tastes like dinner.</span></span>
+        <span class="line l2"><span class="decode" data-text="Hits like a Gutpunch.">Hits like a Gutpunch.</span></span>
+      </h1>
+      <p class="lede">Five small-batch sauces fermented for 21 days and capped by hand — from a jalapeño morning-starter all the way up to a <b>Carolina Reaper ceiling of 1,200,000 Scoville units</b>. Sold online, poured at chili festivals, and survived on camera.</p>
+      <div class="cta-row">
+        <a class="btn" href="#lineup">Shop the five — $9</a>
+        <a class="btn ghost" href="#challenge">Sign the wing waiver</a>
+      </div>
+      <div class="fact-chips" aria-label="Quick facts">
+        <span>$9 FLAT · ALWAYS</span><span>1.2M SHU CEILING</span><span>96-BOTTLE BATCHES</span><span>WAIVER-GATED Nº5</span>
+      </div>
+    </div>
+
+    <div class="gauge-card reveal">
+      <div class="embers" id="heroEmbers" aria-hidden="true"></div>
+      <div class="gauge-head"><span>SCOVILLE METER — LIVE</span><span class="blink">●</span></div>
+      <svg class="gauge" viewBox="0 0 340 214" aria-hidden="true">
+        <path class="zone" data-z="1" d="M50 180 A120 120 0 0 1 72.9 109.5" stroke="#e8a41c" fill="none"/>
+        <path class="zone" data-z="2" d="M72.9 109.5 A120 120 0 0 1 132.9 65.9" stroke="#ef7816" fill="none"/>
+        <path class="zone" data-z="3" d="M132.9 65.9 A120 120 0 0 1 207.1 65.9" stroke="#e04818" fill="none"/>
+        <path class="zone" data-z="4" d="M207.1 65.9 A120 120 0 0 1 267.1 109.5" stroke="#c21f14" fill="none"/>
+        <path class="zone" data-z="5" d="M267.1 109.5 A120 120 0 0 1 290 180" stroke="#7d0f0c" fill="none"/>
+        <line x1="85" y1="118" x2="60.8" y2="100.6" stroke="#f4e7cd" stroke-width="3"/>
+        <line x1="137.6" y1="80.1" x2="128.3" y2="51.6" stroke="#f4e7cd" stroke-width="3"/>
+        <line x1="202.4" y1="80.1" x2="211.7" y2="51.6" stroke="#f4e7cd" stroke-width="3"/>
+        <line x1="255" y1="118" x2="279.2" y2="100.6" stroke="#f4e7cd" stroke-width="3"/>
+        <text class="gtick" x="30" y="200" text-anchor="middle">0</text>
+        <text class="gtick" x="60" y="64" text-anchor="middle">300K</text>
+        <text class="gtick" x="170" y="28" text-anchor="middle">600K</text>
+        <text class="gtick" x="280" y="64" text-anchor="middle">900K</text>
+        <text class="gtick" x="311" y="200" text-anchor="middle">1.2M</text>
+        <text class="gtick" x="170" y="52" text-anchor="middle" style="letter-spacing:.2em;font-size:9px">SCOVILLE HEAT UNITS</text>
+        <g id="needleG"><polygon points="170,62 163,184 177,184" fill="#1c0e09"/></g>
+        <circle cx="170" cy="180" r="15" fill="#1c0e09"/>
+        <circle cx="170" cy="180" r="6.5" fill="#d8231b"/>
+      </svg>
+      <div class="readout" aria-live="polite">
+        <div class="shu"><span id="shuNum">4,500</span> <small>SHU</small></div>
+        <h3 id="lvlName">Nº1 — Warm Welcome</h3>
+        <p id="lvlPeppers" class="mono">Jalapeño · Roasted Garlic · Lime</p>
+        <p id="lvlVerdict" class="verdict">Puts everything on the table — safely.</p>
+      </div>
+      <div class="chips" id="chips" role="tablist" aria-label="Heat levels"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LINEUP ============ -->
+<section class="sec" id="lineup">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">// 02 — The Shelf</p>
+      <h2 class="sec-title decode" data-text="Five levels. One price.">Five levels. One price.</h2>
+      <p class="sec-sub">Every bottle is <b>$9</b>, 5 oz, wax-capped, and numbered by batch. Start where your ego starts.</p>
+    </div>
+    <div class="shelf" id="shelf"></div>
+    <div class="lineup-note reveal">
+      <span>✺ 96 BOTTLES PER BATCH</span><span>✺ FERMENTED 21 DAYS</span><span>✺ SHIPS IN 48H</span><span>✺ Nº5: WAIVER STRONGLY ADVISED</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HEAT LAB ============ -->
+<section class="sec dark" id="lab">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">// 03 — The Scoville Lab</p>
+      <h2 class="sec-title decode" data-text="Where you land on the ladder">Where you land on the ladder</h2>
+      <p class="sec-sub" style="color:rgba(244,231,205,.75)">The whole pepper kingdom, measured. Our five, in context, against the things your friends brag about.</p>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat reveal"><b><span data-count="1200000">0</span></b><span>Peak SHU — Nº5 Reaper</span></div>
+      <div class="stat reveal d1"><b><span data-count="96">0</span></b><span>Bottles per batch</span></div>
+      <div class="stat reveal d2"><b><span data-count="21">0</span></b><span>Days fermented</span></div>
+      <div class="stat reveal d3"><b><span data-count="1283" data-live="waivers">0</span></b><span>Waivers signed</span></div>
+      <div class="stat reveal d4"><b><span data-count="0">0</span></b><span>Bottles returned</span></div>
+    </div>
+
+    <div class="chart" id="chart">
+      <div class="chart-note"><span>HEAT INDEX · LINEAR SCALE</span><span>THE JALAPEÑO IS DOING ITS BEST</span></div>
+      <div class="crow ours"><span class="rlab">Nº1 Warm Welcome</span><div class="track"><div class="bar" style="--w:2%;--c:#e8a41c"></div><span class="bval">4,500</span></div></div>
+      <div class="crow"><span class="rlab">Jalapeño</span><div class="track"><div class="bar" style="--w:2%"></div><span class="bval">8,000</span></div></div>
+      <div class="crow"><span class="rlab">Cayenne</span><div class="track"><div class="bar" style="--w:3.3%"></div><span class="bval">40,000</span></div></div>
+      <div class="crow ours"><span class="rlab">Nº2 Front Porch Fire</span><div class="track"><div class="bar" style="--w:7.1%;--c:#ef7816"></div><span class="bval">85,000</span></div></div>
+      <div class="crow"><span class="rlab">Habanero</span><div class="track"><div class="bar" style="--w:29.2%"></div><span class="bval">350,000</span></div></div>
+      <div class="crow ours"><span class="rlab">Nº3 Elbow Off the Table</span><div class="track"><div class="bar" style="--w:33.3%;--c:#e04818"></div><span class="bval">400,000</span></div></div>
+      <div class="crow ours"><span class="rlab">Nº4 Second Thoughts</span><div class="track"><div class="bar" style="--w:75%;--c:#c21f14"></div><span class="bval">900,000</span></div></div>
+      <div class="crow"><span class="rlab">Ghost Pepper</span><div class="track"><div class="bar" style="--w:83.3%"></div><span class="bval">1,000,000</span></div></div>
+      <div class="crow ours"><span class="rlab">Nº5 The Gutpunch</span><div class="track"><div class="bar" style="--w:100%;--c:#7d0f0c"></div><span class="bval">1,200,000<span class="flag-ceil">THE CEILING</span></span></div></div>
+      <div class="crow"><span class="rlab">Pure Capsaicin</span><div class="track"><div class="bar over" style="--w:100%"></div><span class="bval">16,000,000 — ×13 OFF CHART</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="sec halftone" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">// 04 — The Slow Burn</p>
+      <h2 class="sec-title decode" data-text="Made 96 bottles at a time">Made 96 bottles at a time</h2>
+    </div>
+    <div class="proc-grid">
+      <div class="proc-stick">
+        <div class="proc-art reveal">
+          <div id="procBottle"></div>
+          <svg class="stamp-rot" viewBox="0 0 150 150" aria-hidden="true">
+            <defs><path id="circ" d="M75,75 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"/></defs>
+            <circle cx="75" cy="75" r="73" fill="#d8231b" stroke="#1c0e09" stroke-width="3"/>
+            <circle cx="75" cy="75" r="44" fill="none" stroke="#f4e7cd" stroke-width="2" stroke-dasharray="4 5"/>
+            <text fill="#f4e7cd" font-family="'Courier New',monospace" font-size="12.5" letter-spacing="2.5"><textPath href="#circ">SMALL BATCH ★ HAND CAPPED ★ 96 BOTTLES ★ NO SHORTCUTS ★</textPath></text>
+            <text x="75" y="84" text-anchor="middle" font-family="Impact,'Arial Narrow',sans-serif" font-size="26" fill="#f4e7cd">Nº47</text>
+          </svg>
+          <div class="batch-log">
+            <b>BATCH LOG — Nº047</b><br>
+            KETTLED 04.18 · CAPPED 05.02<br>
+            REAPER COUNT: 212 PEPPERS<br>
+            SOLD OUT 05.05 · NEXT KETTLE: <b>Nº048</b>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="step reveal"><div class="num">01</div><div><h3>Sourced by handshake</h3><p>Reapers, scorpions and ghosts from a short list of twelve pepper farms we visit every harvest. If we can't shake the grower's hand, it doesn't go in the bottle.</p></div></div>
+        <div class="step reveal"><div class="num">02</div><div><h3>Fermented 21 days</h3><p>Mash goes into barrels with salt and time. Twenty-one days until it smells like trouble and tastes like depth. No extracts, no shortcuts, no capsaicin spiking.</p></div></div>
+        <div class="step reveal"><div class="num">03</div><div><h3>One kettle, ninety-six bottles</h3><p>Every run is a single kettle blended by taste, filled by hand, and numbered on the label. When a batch sells out, it's gone until the next one ripens.</p></div></div>
+        <div class="step reveal"><div class="num">04</div><div><h3>Wax-capped &amp; shipped in 48h</h3><p>Dipped cap, taped box, a sticker sheet for the brave. Festivals get first pour — whatever's left goes to the webstore.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard" aria-hidden="true"></div>
+
+<!-- ============ WING CHALLENGE ============ -->
+<section class="sec dark" id="challenge">
+  <div class="embers" id="chalEmbers" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">// 05 — Monthly Wing Challenge</p>
+      <h2 class="sec-title decode" data-text="Ten wings. One waiver.">Ten wings. One waiver.</h2>
+      <p class="sec-sub" style="color:rgba(244,231,205,.75)">Once a month we glaze ten wings in nothing but <b style="color:var(--ember)">Nº5 Carolina Reaper</b>, hand you a plate and a pen, and see what happens next. It happens on camera. It always happens on camera.</p>
+    </div>
+
+    <div class="band yellow rev" style="margin:-10px 0 40px;border-color:var(--paper)">
+      <div class="mq-track">
+        <div class="mq-seg"><span>SIGN THE WAIVER ✺ EAT TEN WINGS ✺ NO MILK FOR TEN MINUTES ✺ GET PINNED TO THE WALL ✺</span></div>
+        <div class="mq-seg"><span>SIGN THE WAIVER ✺ EAT TEN WINGS ✺ NO MILK FOR TEN MINUTES ✺ GET PINNED TO THE WALL ✺</span></div>
+      </div>
+    </div>
+
+    <div class="ch-grid">
+      <div>
+        <div class="rules reveal">
+          <h3>Rules of the ring</h3>
+          <div class="rule"><b>01</b><span>Ten wings, one glaze: 100% Nº5 Gutpunch, 1.2 million SHU. No mixing, no diluting, no mercy.</span></div>
+          <div class="rule"><b>02</b><span>No water, no ranch, no ducking out. Milk is available for purchase and emotional support.</span></div>
+          <div class="rule"><b>03</b><span>Ten full minutes of afterburn before your first sip. We keep time. We are not nice.</span></div>
+          <div class="rule"><b>04</b><span>Waiver signed before the wings touch the plate — right here on this page.</span></div>
+          <div class="rule"><b>05</b><span>Camera on. Finishers get pinned to the Wall of Flame with their time and tear count.</span></div>
+        </div>
+
+        <div class="count-box reveal d1">
+          <div class="cb-lab">Next gauntlet night · <span id="gauntletLabel">—</span></div>
+          <div class="cd" aria-live="off">
+            <div><b id="cdD">00</b><span>DAYS</span></div>
+            <div><b id="cdH">00</b><span>HRS</span></div>
+            <div><b id="cdM">00</b><span>MIN</span></div>
+            <div><b id="cdS">00</b><span>SEC</span></div>
+          </div>
+        </div>
+
+        <div class="lb reveal d2">
+          <h3>Fastest clean plates</h3>
+          <div class="lb-row"><span>DUKE R. — TULSA, OK</span><em>3:42</em></div>
+          <div class="lb-row"><span>ANGIE P. — AUSTIN, TX</span><em>4:05</em></div>
+          <div class="lb-row"><span>BIG MIKE — CHICAGO, IL</span><em>4:31 · MILK ×2</em></div>
+        </div>
+
+        <div class="burnlist reveal d3">
+          <h3>This month's burn list</h3>
+          <ul id="burnList">
+            <li>RAY T. — TULSA, OK</li>
+            <li>JESS M. — AUSTIN, TX</li>
+            <li>MARCO V. — SAN JOSE, CA</li>
+            <li>TINY D. — CHICAGO, IL</li>
+            <li>BETH K. — COLUMBUS, OH</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- WAIVER -->
+      <div class="waiver reveal d1" id="waiverWrap">
+        <form id="waiverForm" novalidate>
+          <h3>Official Wing Waiver</h3>
+          <p class="wsub">Monthly Gauntlet · Form GP-5 · Read it. Mean it.</p>
+          <div class="legal">By signing below, I acknowledge that the Gutpunch Monthly Wing Challenge features sauce made with CAROLINA REAPER PEPPERS rating up to 1,200,000 Scoville Heat Units. I understand the burn is real, the milk is extra, the camera is rolling, and that bravado is not a defense. I participate voluntarily, with full taste buds and questionable judgment.</div>
+          <div class="f2">
+            <div class="field"><label for="wName">Full name *</label><input id="wName" type="text" placeholder="e.g. Sam Scoville" autocomplete="name"></div>
+            <div class="field"><label for="wEmail">Email *</label><input id="wEmail" type="email" placeholder="you@brave.com" autocomplete="email"></div>
+          </div>
+          <div class="f2">
+            <div class="field"><label for="wCity">City &amp; state</label><input id="wCity" type="text" placeholder="Austin, TX"></div>
+            <div class="field"><label for="wExp">Heat experience</label>
+              <select id="wExp">
+                <option>First-timer (bless you)</option>
+                <option>Seasoned chili-head</option>
+                <option>Reaper veteran</option>
+                <option>I have nothing left to prove</option>
+              </select>
+            </div>
+          </div>
+          <div class="check" id="chk1w"><input type="checkbox" id="chk1"><label for="chk1">I accept full responsibility for my hubris, my heat tolerance estimates, and anything I say on camera between minute 1 and minute 10. *</label></div>
+          <div class="check" id="chk2w"><input type="checkbox" id="chk2"><label for="chk2">I understand the rules: ten wings, no water, no ranch, ten minutes of afterburn. *</label></div>
+          <div class="check"><input type="checkbox" id="chk3"><label for="chk3">Pre-order one (1) celebratory milk for immediate deployment. (+$2, highly recommended)</label></div>
+          <div class="field" style="margin-top:16px"><label for="wSig">Signature — type your full name *</label><input id="wSig" type="text" placeholder="Your name, typed in ink" autocomplete="off"></div>
+          <div class="sig-line"><span>X — Signed electronically</span><span id="wDate">—</span></div>
+          <div style="margin-top:18px"><button type="submit" class="btn wide">Sign &amp; claim my wings</button></div>
+        </form>
+
+        <div class="ticket" id="ticket" hidden>
+          <div class="tstamp">CLEARED TO BURN</div>
+          <dl>
+            <dt>Challenger</dt><dd id="tName">—</dd>
+            <dt>Ticket Nº</dt><dd id="tNum">—</dd>
+            <dt>Gauntlet</dt><dd id="tDate">—</dd>
+            <dt>Heat level</dt><dd>Nº5 · CAROLINA REAPER · 1,200,000 SHU</dd>
+            <dt>Milk</dt><dd id="tMilk">—</dd>
+            <dt>Signed</dt><dd id="tSig">—</dd>
+          </dl>
+          <p>Admit one (regret included). Save this page — bring this energy. We bring the wings.</p>
+          <p class="mono" style="margin-top:12px;font-size:11px;letter-spacing:.1em">#GUTPUNCHED · CAMERAS WILL BE ROLLING</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WALL OF FLAME ============ -->
+<section class="sec dark" id="flame" style="background:#140905">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">// 06 — The Wall of Flame</p>
+      <h2 class="sec-title decode" data-text="Chili-heads on camera">Chili-heads on camera</h2>
+      <p class="sec-sub" style="color:rgba(244,231,205,.7)">Real customers. Real bottles. Reactions filmed at kitchen tables, tailgates and festival booths across the country. Tag <b style="color:var(--yellow)">#GUTPUNCHED</b> to get pinned here.</p>
+    </div>
+    <div class="flame-grid" id="flameGrid"></div>
+  </div>
+</section>
+
+<!-- ============ FESTIVALS ============ -->
+<section class="sec halftone" id="festivals">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">// 07 — Catch the Cart</p>
+      <h2 class="sec-title decode" data-text="Online &amp; on the festival circuit">Online &amp; on the festival circuit</h2>
+      <p class="sec-sub">The webstore never closes. The cart travels. Come taste the ladder in person — pours free, bottles $9, waiver table always staffed.</p>
+    </div>
+    <div id="festList"></div>
+    <div class="webstore reveal">
+      <div>
+        <h3>Or: never leave the couch</h3>
+        <p>GUTPUNCH.COM · SHIPS IN 48H · STICKER SHEET IN EVERY BOX · FLAT $9, FIVE FOR $42</p>
+      </div>
+      <a class="btn" href="#lineup" style="background:var(--ink)">Go grab a bottle</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="foot-word" aria-hidden="true">GUTPUNCH</div>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="reveal">
+        <h4>The Burn Bulletin</h4>
+        <p style="font-size:14.5px;color:rgba(244,231,205,.8)">Batch drops, festival dates, and next gauntlet-night invites. One email a month, zero mercy.</p>
+        <form class="nl" id="nlForm">
+          <input type="email" id="nlEmail" placeholder="your@email.com" aria-label="Email for newsletter" required>
+          <button type="submit">SIGN UP</button>
+        </form>
+        <p class="mono" id="nlDone" hidden style="color:var(--yellow);font-size:12px;letter-spacing:.1em;margin-top:12px">✺ YOU'RE ON THE LIST. PREHEAT YOUR INBOX.</p>
+      </div>
+      <div class="reveal d1">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#lineup">The Five Sauces</a></li>
+          <li><a href="#lab">Scoville Lab</a></li>
+          <li><a href="#challenge">Wing Challenge</a></li>
+          <li><a href="#flame">Wall of Flame</a></li>
+          <li><a href="#festivals">Find Us</a></li>
+        </ul>
+      </div>
+      <div class="reveal d2">
+        <h4>The Fine Print</h4>
+        <ul>
+          <li><a href="#">Shipping &amp; returns (unopened only)</a></li>
+          <li><a href="#">Waiver terms — Form GP-5</a></li>
+          <li><a href="#">Wholesale &amp; festival bookings</a></li>
+          <li><a href="#">Press kit &amp; label art</a></li>
+          <li><a href="#">hello@gutpunch.example</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal-txt">
+      ⚠ CONTAINS ACTUAL PEPPERS. SAUCES Nº4 AND Nº5 ARE GENUINELY HOT — TASTE FIRST, POUR SECOND. CHALLENGE PARTICIPANTS EAT AT THEIR OWN RISK AND ON THEIR OWN CAMERA. KEEP OUT OF REACH OF PEOPLE WHO SAY "I LOVE SPICY" BUT ORDER MILD.<br>
+      © <span id="yr">2025</span> GUTPUNCH SAUCE CO. · SMALL BATCH SINCE BATCH Nº001 · BOTTLED BY HAND, REGRETTED BY MANY.
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div id="overlay"></div>
+<aside id="cartDrawer" aria-hidden="true" aria-label="Shopping cart">
+  <div class="cart-head"><h3>YOUR STASH</h3><button id="cartClose" aria-label="Close cart">✕</button></div>
+  <div id="cartItems"></div>
+  <div class="sticker"><span id="stickerMsg">ADD $27 FOR A FREE STICKER SHEET</span><div class="sbar"><div class="sfill" id="sfill"></div></div></div>
+  <div class="cart-foot">
+    <div class="sub"><span>SUBTOTAL</span><b id="cartSub">$0</b></div>
+    <button class="btn wide" id="checkout">Punch it — checkout</button>
+  </div>
+</aside>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var $ = function(s,c){return (c||document).querySelector(s)};
+var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+/* ---------- DATA ---------- */
+var LEVELS = [
+ {n:1,name:"Warm Welcome",tag:"THE DOOR OPENER",peppers:"Jalapeño · Roasted Garlic · Lime",shu:4500,color:"#e8a41c",heat:1,
+  notes:"Bright, grassy, garlic-forward. The one that goes on eggs every morning and lets you pretend it's mild.",
+  verdict:"Puts everything on the table — safely."},
+ {n:2,name:"Front Porch Fire",tag:"SWEET THEN SNEAKY",peppers:"Habanero · Mango · Mustard Seed",shu:85000,color:"#ef7816",heat:2,
+  notes:"Sweet mango up front, habanero glow on the exit. Front-porch approved; family dinner questionable.",
+  verdict:"A glow that follows you to dessert."},
+ {n:3,name:"Elbow Off the Table",tag:"THE CREEPER",peppers:"Scorpion · Charred Tomato · Onion",shu:400000,color:"#e04818",heat:3,
+  notes:"Charred tomato and scorpion. Deep, savory heat that creeps in quietly, then sits down next to you.",
+  verdict:"Conversation drops to a whisper."},
+ {n:4,name:"Second Thoughts",tag:"SLOW FUSE",peppers:"Ghost Pepper · Black Garlic · Molasses",shu:900000,color:"#c21f14",heat:4,
+  notes:"Black garlic, molasses, ghost pepper. A slow fuse, a big blast, and zero apologies in the batch log.",
+  verdict:"You begin negotiating with yourself."},
+ {n:5,name:"The Gutpunch",tag:"★ THE NAMESAKE ★",peppers:"Carolina Reaper · Smoked Cherry · Cider Vinegar",shu:1200000,color:"#7d0f0c",heat:5,flag:true,
+  notes:"Carolina Reaper and smoked cherry. Fruit for two seconds — then the punch. Our name. Our warning.",
+  verdict:"Milk. Waiver. Cameras. In that order."}
+];
+function shuShort(v){ return v>=1e6 ? (v/1e6).toFixed(1).replace(".0","")+"M" : Math.round(v/1000)+"K"; }
+
+/* ---------- BOTTLE SVG ---------- */
+function bottleSVG(l){
+  return '<svg class="bottle" viewBox="0 0 120 252" role="img" aria-label="'+l.name+' hot sauce bottle">'
+  +'<rect x="45" y="6" width="34" height="30" rx="5" fill="#231410"/>'
+  +'<rect x="50" y="34" width="24" height="34" fill="'+l.color+'"/>'
+  +'<path d="M50 66 L74 66 Q96 74 96 104 L96 214 Q96 240 68 240 L56 240 Q28 240 28 214 L28 104 Q28 74 50 66 Z" fill="'+l.color+'" stroke="#231410" stroke-width="3"/>'
+  +'<rect x="35" y="110" width="7" height="106" rx="3.5" fill="rgba(255,255,255,.3)"/>'
+  +'<rect x="33" y="122" width="58" height="92" rx="5" fill="#f4e7cd" stroke="#231410" stroke-width="3"/>'
+  +'<text x="62" y="147" text-anchor="middle" class="bN">Nº'+l.n+'</text>'
+  +'<path d="M62 152 c8 8 10 13 10 19 a10 10 0 0 1 -20 0 c0-6 2-11 10-19z" fill="'+l.color+'" stroke="#231410" stroke-width="2.5"/>'
+  +'<text x="62" y="198" text-anchor="middle" class="bS">GUTPUNCH</text>'
+  +'<text x="62" y="209" text-anchor="middle" class="bT">'+shuShort(l.shu)+' SHU · 5 OZ</text>'
+  +'</svg>';
+}
+$("#procBottle").innerHTML = bottleSVG(LEVELS[4]);
+
+/* ---------- FLAME ICON ---------- */
+function flameIcon(on){
+  return '<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M10 1c4 5.5 7 8.5 7 13.5a7 7 0 0 1-14 0C3 9.5 6 6.5 10 1z" fill="'+(on?"#d8231b":"none")+'" stroke="#8f130c" stroke-width="2"/></svg>';
+}
+
+/* ---------- LINEUP CARDS ---------- */
+var tilts = [-1.6,1.2,-0.8,1.4,-1.2];
+$("#shelf").innerHTML = LEVELS.map(function(l,i){
+  var flames = ""; for(var f=1;f<=5;f++){ flames += flameIcon(f<=l.heat); }
+  return '<article class="card reveal d'+(i+1)+' '+(l.flag?"flag":"")+'" style="--tilt:'+tilts[i]+'deg">'
+   +'<div class="heat mono"><span>Nº'+l.n+' · '+l.tag+'</span><span class="flames">'+flames+'</span></div>'
+   +bottleSVG(l)
+   +'<h3>'+l.name+'</h3>'
+   +'<p class="peppers mono">'+l.peppers+'</p>'
+   +'<p class="notes">'+l.notes+'</p>'
+   +'<div class="card-foot"><span class="shu-v">'+l.shu.toLocaleString()+' SHU</span><span class="price">$9</span></div>'
+   +'<button class="add" data-id="'+l.n+'">'+(l.flag?"Add — if you dare":"Add to stash")+'</button>'
+   +'</article>';
+}).join("");
+
+/* ---------- WALL OF FLAME ---------- */
+var CLIPS = [
+ {u:"@ScovilleSam", t:"Level 5, no milk, no cuts", d:"0:58", v:"412K", g:"#d8231b"},
+ {u:"@MildManneredMo", t:"First-timer vs. The Gutpunch", d:"2:03", v:"508K", g:"#7d0f0c"},
+ {u:"@WingMamaATX", t:"Fed the whole table Nº3", d:"1:24", v:"96K", g:"#e04818"},
+ {u:"@ReaperRandy", t:"Signed the waiver instantly", d:"0:41", v:"233K", g:"#c21f14"},
+ {u:"@TheChiliChicas", t:"Double dare, double dip", d:"1:12", v:"67K", g:"#ef7816"}
+];
+var flameBig = '<svg viewBox="0 0 100 120" aria-hidden="true"><path d="M50 4c18 24 34 38 34 66a34 34 0 0 1-68 0C16 42 32 28 50 4z" fill="rgba(244,231,205,.35)"/><path d="M50 44c9 12 17 20 17 34a17 17 0 0 1-34 0c0-14 8-22 17-34z" fill="rgba(28,14,9,.55)"/></svg>';
+var grid = $("#flameGrid");
+grid.innerHTML = CLIPS.map(function(c,i){
+  return '<figure class="clip reveal d'+((i%3)+1)+'" tabindex="0" role="button" aria-label="Play clip: '+c.t+' by '+c.u+'">'
+   +'<div class="thumb" style="--glow:'+c.g+'"><div class="thumb-art">'+flameBig+'</div>'
+   +'<span class="views">▲ '+c.v+' VIEWS</span><div class="play"><i></i></div><span class="dur">'+c.d+'</span></div>'
+   +'<figcaption class="clip-info"><b>'+c.u+'</b><span>'+c.t+' · #GUTPUNCHED</span></figcaption></figure>';
+}).join("")
++'<div class="clip submit reveal d3"><div><b>YOUR FACE<br>HERE</b><p>FILM THE ATTEMPT.<br>SURVIVE THE BURN.<br>TAG <span class="tag">#GUTPUNCHED</span><br>AND GET PINNED.</p></div></div>';
+
+/* ---------- FESTIVALS ---------- */
+var FESTS = [
+ {d:"14–15",m:"JUN",n:"Austin Scoville Street Fair",p:"Austin, TX · Booth 23",s:"Nº048 DEBUT"},
+ {d:"11–12",m:"JUL",n:"Heat &amp; Eat Fest",p:"Nashville, TN · Booth 7",s:"TRAVELING WING RING"},
+ {d:"02",m:"AUG",n:"Pepper Picker Festival",p:"Portland, OR · Demo Table",s:"POUR &amp; TASTE"},
+ {d:"20–21",m:"SEP",n:"National Fiery Foods Expo",p:"Louisville, KY · Booth 112",s:"THE BIG ONE"},
+ {d:"18",m:"OCT",n:"Reaper Rally",p:"Savannah, GA · Lot TBA",s:"NEW STOP"}
+];
+$("#festList").innerHTML = FESTS.map(function(f,i){
+  return '<div class="fest-row reveal d'+((i%3)+1)+'"><div class="fdate"><b>'+f.d+'</b><span>'+f.m+'</span></div>'
+  +'<div class="finfo"><h3>'+f.n+'</h3><p>'+f.p+'</p></div><span class="fstamp">'+f.s+'</span></div>';
+}).join("");
+
+/* ---------- SCRAMBLE DECODE ---------- */
+var CHARS = "#%&?!*<>0123456789";
+function decode(el){
+  var final = el.dataset.text || el.textContent;
+  if(REDUCED){ el.textContent = final; return; }
+  var frame = 0, total = Math.max(16, final.length*1.4);
+  (function step(){
+    frame++;
+    var progress = Math.floor(final.length*(frame/total)), out = "";
+    for(var i=0;i<final.length;i++){
+      if(final[i]===" "){ out+=" "; continue; }
+      out += i<progress ? final[i] : CHARS[Math.floor(Math.random()*CHARS.length)];
+    }
+    el.textContent = out;
+    if(frame<total) setTimeout(step,28); else el.textContent = final;
+  })();
+}
+
+/* ---------- COUNTERS ---------- */
+function runCounter(el){
+  var target = +el.dataset.count;
+  if(REDUCED){ el.textContent = target.toLocaleString(); return; }
+  var t0 = null, dur = 1400;
+  function tick(t){
+    if(!t0) t0 = t;
+    var p = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-p,3);
+    el.textContent = Math.round(target*e).toLocaleString();
+    if(p<1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ---------- OBSERVERS ---------- */
+var seen = new WeakSet();
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(!en.isIntersecting || seen.has(en.target)) return;
+    seen.add(en.target);
+    var el = en.target;
+    if(el.classList.contains("reveal")) el.classList.add("in");
+    if(el.classList.contains("decode")) decode(el);
+    $$("[data-count]", el.parentElement===null?el:el).forEach(function(){});
+    if(el.hasAttribute("data-count")) runCounter(el);
+    if(el.id==="chart") el.classList.add("in");
+    io.unobserve(el);
+  });
+},{threshold:.18});
+$$(".reveal").forEach(function(el){ io.observe(el); });
+$$(".decode").forEach(function(el){ io.observe(el); });
+$$("[data-count]").forEach(function(el){ io.observe(el); });
+io.observe($("#chart"));
+
+/* ---------- GAUGE ---------- */
+var chipsEl = $("#chips");
+chipsEl.innerHTML = LEVELS.map(function(l){
+  return '<button class="chip" role="tab" data-l="'+(l.n-1)+'" aria-selected="false"><span class="cN">0'+l.n+'</span><span class="cName">'+l.name+'</span></button>';
+}).join("");
+var currentSHU = 0, shuAnim = null, currentLvl = -1;
+function setLevel(i, instant){
+  if(i===currentLvl) return;
+  currentLvl = i;
+  var l = LEVELS[i];
+  document.documentElement.style.setProperty("--accent", l.color);
+  $$(".chip",chipsEl).forEach(function(c,j){ c.classList.toggle("active",j===i); c.setAttribute("aria-selected",j===i); c.style.background = j===i?l.color:""; });
+  $$(".zone").forEach(function(z){ z.classList.toggle("active", +z.dataset.z === l.n); });
+  var deg = -72 + 36*i;
+  $("#needleG").style.transform = "rotate("+deg+"deg)";
+  var nameEl=$("#lvlName"), pepEl=$("#lvlPeppers"), verEl=$("#lvlVerdict");
+  nameEl.textContent = "Nº"+l.n+" — "+l.name;
+  pepEl.textContent = l.peppers;
+  verEl.textContent = "“"+l.verdict+"”";
+  [nameEl,pepEl,verEl].forEach(function(e){ e.classList.remove("swap"); void e.offsetWidth; e.classList.add("swap"); });
+  // tween SHU
+  var numEl = $("#shuNum");
+  if(shuAnim) cancelAnimationFrame(shuAnim);
+  if(REDUCED || instant){ currentSHU = l.shu; numEl.textContent = l.shu.toLocaleString(); return; }
+  var from = currentSHU, t0 = null, dur = 700;
+  function tick(t){
+    if(!t0) t0=t;
+    var p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
+    currentSHU = Math.round(from+(l.shu-from)*e);
+    numEl.textContent = currentSHU.toLocaleString();
+    if(p<1) shuAnim = requestAnimationFrame(tick);
+  }
+  shuAnim = requestAnimationFrame(tick);
+}
+chipsEl.addEventListener("click", function(e){
+  var c = e.target.closest(".chip"); if(c) setLevel(+c.dataset.l);
+});
+setTimeout(function(){ setLevel(4); }, 500);
+setTimeout(function(){ setLevel(0); }, 1900);
+
+/* ---------- EMBERS ---------- */
+function spawnEmbers(host, count){
+  if(REDUCED || !host) return;
+  for(var i=0;i<count;i++){
+    var s = document.createElement("i");
+    s.style.left = (5+Math.random()*90)+"%";
+    s.style.animationDuration = (5+Math.random()*6)+"s";
+    s.style.animationDelay = (Math.random()*8)+"s";
+    s.style.width = s.style.height = (4+Math.random()*4)+"px";
+    host.appendChild(s);
+  }
+}
+spawnEmbers($("#heroEmbers"),9);
+spawnEmbers($("#chalEmbers"),12);
+
+/* ---------- NAV ---------- */
+window.addEventListener("scroll", function(){ $("#nav").classList.toggle("scrolled", window.scrollY>10); },{passive:true});
+$("#burger").addEventListener("click", function(){ document.body.classList.add("menu-open"); });
+$("#mmenuX").addEventListener("click", function(){ document.body.classList.remove("menu-open"); });
+$$(".mmenu a").forEach(function(a){ a.addEventListener("click", function(){ document.body.classList.remove("menu-open"); }); });
+$("#yr").textContent = new Date().getFullYear();
+
+/* ---------- TOASTS ---------- */
+function toast(msg, red){
+  var t = document.createElement("div");
+  t.className = "toast"+(red?" red":"");
+  t.textContent = msg;
+  $("#toasts").appendChild(t);
+  setTimeout(function(){ t.classList.add("out"); setTimeout(function(){ t.remove(); },450); }, 3200);
+}
+
+/* ---------- CART ---------- */
+var cart = {};
+var drawer = $("#cartDrawer"), overlay = $("#overlay");
+function openCart(){ drawer.classList.add("open"); drawer.setAttribute("aria-hidden","false"); overlay.classList.add("on"); }
+function closeCart(){ drawer.classList.remove("open"); drawer.setAttribute("aria-hidden","true"); overlay.classList.remove("on"); }
+$("#cartBtn").addEventListener("click", openCart);
+$("#cartClose").addEventListener("click", closeCart);
+overlay.addEventListener("click", closeCart);
+document.addEventListener("keydown", function(e){ if(e.key==="Escape"){ closeCart(); document.body.classList.remove("menu-open"); } });
+
+function renderCart(){
+  var box = $("#cartItems"), keys = Object.keys(cart), qty=0, sub=0;
+  if(!keys.length){
+    box.innerHTML = '<div class="cart-empty"><div class="pep">🌶️</div>YOUR STASH IS EMPTY.<br>THAT IS A SAFETY CONCERN.</div>';
+  } else {
+    box.innerHTML = keys.map(function(k){
+      var l = LEVELS[k-1], q = cart[k]; qty+=q; sub+=q*9;
+      return '<div class="c-item"><div class="swatch" style="--sc:'+l.color+'"><i></i></div>'
+      +'<div><h5>Nº'+l.n+' — '+l.name+'</h5><span class="mono">'+l.shu.toLocaleString()+' SHU · $9 EA</span></div>'
+      +'<div class="qty"><button data-act="dec" data-id="'+k+'" aria-label="Remove one">−</button><span class="mono">'+q+'</span><button data-act="inc" data-id="'+k+'" aria-label="Add one">+</button></div></div>';
+    }).join("");
+  }
+  $("#cartCount").textContent = qty;
+  $("#cartSub").textContent = "$"+sub;
+  var pct = Math.min(100, sub/27*100);
+  $("#sfill").style.width = pct+"%";
+  $("#stickerMsg").textContent = sub>=27 ? "✺ FREE STICKER SHEET UNLOCKED ✺" : "ADD $"+(27-sub)+" MORE FOR A FREE STICKER SHEET";
+}
+document.addEventListener("click", function(e){
+  var add = e.target.closest(".add");
+  if(add){
+    var id = +add.dataset.id;
+    cart[id] = (cart[id]||0)+1;
+    var cc = $("#cartCount"); cc.classList.remove("bump"); void cc.offsetWidth; cc.classList.add("bump");
+    renderCart();
+    toast("Nº"+id+" "+LEVELS[id-1].name.toUpperCase()+" ADDED — $9"+(LEVELS[id-1].flag?" · BRAVE.":""), LEVELS[id-1].flag);
+    return;
+  }
+  var qb = e.target.closest("[data-act]");
+  if(qb){
+    var qid = +qb.dataset.id;
+    if(qb.dataset.act==="inc") cart[qid]++;
+    else { cart[qid]--; if(cart[qid]<=0) delete cart[qid]; }
+    renderCart();
+    return;
+  }
+  var clip = e.target.closest(".clip:not(.submit)");
+  if(clip){
+    toast("▶ PREVIEW BLOCKED — FULL CLIPS LIVE ON #GUTPUNCHED");
+  }
+});
+$("#checkout").addEventListener("click", function(){
+  var keys = Object.keys(cart), n=0;
+  keys.forEach(function(k){ n+=cart[k]; });
+  if(!n){ toast("STASH IS EMPTY. FIX THAT."); return; }
+  var orderNo = "GP-"+Math.floor(1000+Math.random()*9000);
+  $("#cartItems").innerHTML = '<div class="order-done"><div class="tstamp">ORDER PUNCHED IN</div><p>ORDER Nº '+orderNo+'<br>'+n+' BOTTLE'+(n>1?"S":"")+' · $'+(n*9)+'.00<br>SHIPS IN 48H · WAX-CAPPED BY HAND<br><br>CONFIRMATION HEADING TO YOUR INBOX.<br>HYDRATION HEADING TO YOUR FRIDGE.</p></div>';
+  cart = {}; renderCart();
+  $("#cartCount").textContent = n;
+  toast("ORDER "+orderNo+" CONFIRMED — THE BURN SHIPS IN 48H", true);
+});
+renderCart();
+
+/* ---------- COUNTDOWN ---------- */
+var MONTHS=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+function nextGauntlet(){
+  var now = new Date();
+  var d = new Date(now.getFullYear(), now.getMonth(), 1);
+  while(d.getDay()!==5) d.setDate(d.getDate()+1);
+  d.setHours(19,0,0,0);
+  if(d <= now){
+    d = new Date(now.getFullYear(), now.getMonth()+1, 1);
+    while(d.getDay()!==5) d.setDate(d.getDate()+1);
+    d.setHours(19,0,0,0);
+  }
+  return d;
+}
+var gauntlet = nextGauntlet();
+$("#gauntletLabel").textContent = "FRI "+MONTHS[gauntlet.getMonth()]+" "+String(gauntlet.getDate()).padStart(2,"0")+" · 7:00 PM";
+function pad(n){ return String(n).padStart(2,"0"); }
+function tickCD(){
+  var diff = gauntlet - new Date();
+  if(diff<0){ gauntlet = nextGauntlet(); diff = gauntlet - new Date(); }
+  $("#cdD").textContent = pad(Math.floor(diff/864e5));
+  $("#cdH").textContent = pad(Math.floor(diff/36e5)%24);
+  $("#cdM").textContent = pad(Math.floor(diff/6e4)%60);
+  $("#cdS").textContent = pad(Math.floor(diff/1e3)%60);
+}
+tickCD(); setInterval(tickCD,1000);
+
+/* ---------- WAIVER ---------- */
+var today = new Date();
+$("#wDate").textContent = "DATE: "+MONTHS[today.getMonth()]+" "+today.getDate()+", "+today.getFullYear();
+var waiverCount = 1283;
+$("#waiverForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var ok = true;
+  var name = $("#wName").value.trim(), email = $("#wEmail").value.trim(), sig = $("#wSig").value.trim();
+  function mark(cond, el){ el.classList.toggle("err", !cond); if(!cond) ok=false; }
+  mark(name.length>=2, $("#wName").parentElement);
+  mark(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email), $("#wEmail").parentElement);
+  mark(sig.length>=2, $("#wSig").parentElement);
+  mark($("#chk1").checked, $("#chk1w"));
+  mark($("#chk2").checked, $("#chk2w"));
+  var w = $("#waiverWrap");
+  if(!ok){
+    w.classList.remove("shake"); void w.offsetWidth; w.classList.add("shake");
+    toast("MISSING INK — CHECK THE STARRED FIELDS.");
+    return;
+  }
+  waiverCount++;
+  $$('[data-live="waivers"]').forEach(function(el){ el.textContent = waiverCount.toLocaleString(); });
+  var num = "GP-WNG-"+(4700+waiverCount);
+  $("#tName").textContent = name.toUpperCase();
+  $("#tNum").textContent = num;
+  $("#tDate").textContent = "FRI "+MONTHS[gauntlet.getMonth()]+" "+gauntlet.getDate()+", 7:00 PM";
+  $("#tMilk").textContent = $("#chk3").checked ? "PRE-ORDERED · ONE (1) COLD" : "NONE — RESPECT / CONCERN";
+  $("#tSig").textContent = sig.toUpperCase()+" · "+$("#wDate").textContent.replace("DATE: ","");
+  $("#waiverForm").hidden = true;
+  $("#ticket").hidden = false;
+  var li = document.createElement("li");
+  li.className = "you";
+  var city = $("#wCity").value.trim();
+  li.textContent = name.toUpperCase()+" — "+(city?city.toUpperCase():"THE INTERNET")+" · YOU'RE IN";
+  $("#burnList").prepend(li);
+  toast("WAIVER SIGNED. SEE YOU AT THE RING, "+name.split(" ")[0].toUpperCase()+".", true);
+});
+
+/* ---------- NEWSLETTER ---------- */
+$("#nlForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var v = $("#nlEmail").value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ toast("THAT EMAIL LOOKS MILD. TRY AGAIN."); return; }
+  $("#nlForm").hidden = true;
+  $("#nlDone").hidden = false;
+  toast("SUBSCRIBED TO THE BURN BULLETIN ✺", true);
+});
+})();
+</script>
+</body>
+</html>

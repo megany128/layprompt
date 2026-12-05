@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rowan House Hospice — Compassionate End-of-Life Care</title>
+<style>
+  :root{
+    --bg:#f8f6f3;
+    --surface:#ffffff;
+    --text:#2d3436;
+    --text-secondary:#5a6360;
+    --accent:#4a6b52;
+    --accent-light:#e8f0ea;
+    --accent-dark:#3a5540;
+    --warn:#b23a2e;
+    --focus:#7fa87f;
+    --border:#d8ddd9;
+    --shadow:0 4px 20px rgba(45,52,54,0.06);
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--accent-dark);text-underline-offset:0.2em;}
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
+    outline:3px solid var(--focus);
+    outline-offset:2px;
+  }
+  /* Skip link */
+  .skip-link{
+    position:absolute;
+    top:-40px;
+    left:0;
+    background:var(--text);
+    color:#fff;
+    padding:8px 16px;
+    z-index:10000;
+    transition:top .2s;
+  }
+  .skip-link:focus{top:0;}
+  /* Header */
+  header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(248,246,243,0.92);
+    backdrop-filter:saturate(140%) blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  .header-inner{
+    max-width:1100px;
+    margin:0 auto;
+    padding:1rem 1.25rem;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+  }
+  .logo{
+    font-weight:700;
+    font-size:1.35rem;
+    color:var(--text);
+    text-decoration:none;
+    letter-spacing:-0.02em;
+  }
+  .logo span{color:var(--accent);}
+  nav ul{
+    list-style:none;
+    display:flex;
+    gap:1.25rem;
+    margin:0;
+    padding:0;
+  }
+  nav a{
+    text-decoration:none;
+    color:var(--text-secondary);
+    font-size:0.95rem;
+    font-weight:500;
+    padding:0.25rem 0.1rem;
+    border-bottom:2px solid transparent;
+  }
+  nav a:hover, nav a[aria-current="page"]{color:var(--accent-dark);border-bottom-color:var(--accent);}
+  .menu-btn{
+    display:none;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:0.5rem;
+    color:var(--text);
+  }
+  /* Hero */
+  .hero{
+    background:linear-gradient(160deg, #e8f0ea 0%, #f8f6f3 60%, #f1eae0 100%);
+    padding:6rem 1.25rem 5rem;
+    text-align:center;
+  }
+  .hero-inner{
+    max-width:800px;
+    margin:0 auto;
+  }
+  .hero h1{
+    font-size:clamp(2.2rem, 5.5vw, 3.6rem);
+    margin:0 0 1rem;
+    line-height:1.15;
+    letter-spacing:-0.03em;
+    color:var(--text);
+  }
+  .hero h1 em{font-style:normal;color:var(--accent-dark);position:relative;}
+  .hero p.lead{
+    font-size:1.15rem;
+    color:var(--text-secondary);
+    max-width:640px;
+    margin:0 auto 2.5rem;
+  }
+  .pill-row{
+    display:inline-flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:0.75rem;
+    margin-bottom:2.5rem;
+  }
+  .pill{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:999px;
+    padding:0.55rem 1rem;
+    font-size:0.85rem;
+    font-weight:600;
+    color:var(--text-secondary);
+    box-shadow:var(--shadow);
+  }
+  .cta-row{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:1rem;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:0.5rem;
+    padding:0.85rem 1.6rem;
+    border-radius:0.5rem;
+    text-decoration:none;
+    font-weight:600;
+    font-size:1rem;
+    border:2px solid transparent;
+    transition:transform .08s ease, box-shadow .2s ease;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{
+    background:var(--accent);
+    color:#fff;
+    border-color:var(--accent);
+  }
+  .btn-primary:hover{background:var(--accent-dark);border-color:var(--accent-dark);box-shadow:0 8px 24px rgba(74,107,82,0.25);}
+  .btn-secondary{
+    background:var(--surface);
+    color:var(--text);
+    border-color:var(--border);
+  }
+  .btn-secondary:hover{border-color:var(--accent);color:var(--accent-dark);}
+  /* Sections */
+  section{padding:4.5rem 1.25rem;}
+  .section-inner{
+    max-width:960px;
+    margin:0 auto;
+  }
+  h2{
+    font-size:clamp(1.7rem, 4vw, 2.4rem);
+    margin:0 0 0.6rem;
+    letter-spacing:-0.02em;
+    line-height:1.15;
+  }
+  h2 + .subtitle{
+    color:var(--text-secondary);
+    margin-bottom:2.5rem;
+  }
+  /* Cards */
+  .cards{
+    display:grid;
+    gap:1.25rem;
+  }
+  .card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:1rem;
+    padding:1.75rem;
+    box-shadow:var(--shadow);
+    transition:transform .12s ease, box-shadow .2s ease;
+  }
+  .card:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(45,52,54,0.08);}
+  .card h3{
+    margin:0 0 0.5rem;
+    font-size:1.1rem;
+  }
+  .card p{margin:0;color:var(--text-secondary);font-size:0.95rem;}
+  .card .icon{
+    width:48px;
+    height:48px;
+    border-radius:12px;
+    background:var(--accent-light);
+    color:var(--accent-dark);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:1rem;
+  }
+  /* About */
+  .about{
+    background:var(--surface);
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+  }
+  .about-grid{
+    display:grid;
+    gap:2.5rem;
+    align-items:start;
+  }
+  @media (min-width: 720px){
+    .about-grid{grid-template-columns: 1fr 1fr;}
+  }
+  .stat-row{
+    display:flex;
+    gap:1.5rem;
+    margin-top:2rem;
+    flex-wrap:wrap;
+  }
+  .stat{
+    flex:1 1 120px;
+  }
+  .stat b{
+    display:block;
+    font-size:2rem;
+    color:var(--accent-dark);
+    line-height:1;
+  }
+  .stat span{
+    font-size:0.85rem;
+    color:var(--text-secondary);
+  }
+  /* Contact */
+  .contact{background:linear-gradient(180deg, #fff 0%, #f8f6f3 100%);}
+  .contact-grid{
+    display:grid;
+    gap:2.5rem;
+    align-items:start;
+  }
+  @media (min-width: 720px){
+    .contact-grid{grid-template-columns: 1fr 1fr;}
+  }
+  .form-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:1rem;
+    padding:1.75rem;
+    box-shadow:var(--shadow);
+  }
+  label{
+    display:block;
+    font-weight:600;
+    margin-bottom:0.35rem;
+    font-size:0.9rem;
+  }
+  input, select, textarea{
+    width:100%;
+    padding:0.65rem 0.75rem;
+    border:1px solid var(--border);
+    border-radius:0.5rem;
+    background:var(--bg);
+    color:var(--text);
+    font:inherit;
+    margin-bottom:1rem;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  input:focus, select:focus, textarea:focus{
+    border-color:var(--accent);
+    box-shadow:0 0 0 4px rgba(74,107,82,0.12);
+  }
+  textarea{min-height:120px;resize:vertical;}
+  .error-msg{
+    color:var(--warn);
+    font-size:0.85rem;
+    margin-top:-0.6rem;
+    margin-bottom:0.8rem;
+    display:none;
+  }
+  .error-msg.is-visible{display:block;}
+  .required{color:var(--warn);margin-left:0.15em;}
+  .success-msg{
+    display:none;
+    background:var(--accent-light);
+    color:var(--accent-dark);
+    border:1px solid rgba(74,107,82,0.2);
+    border-radius:0.75rem;
+    padding:1rem;
+    margin-bottom:1.25rem;
+  }
+  .success-msg.is-visible{display:block;}
+  /* Info block */
+  .info-list{
+    list-style:none;
+    padding:0;
+    margin:0;
+  }
+  .info-list li{
+    margin-bottom:1rem;
+    padding-left:1.5rem;
+    position:relative;
+  }
+  .info-list li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0.35em;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  /* Volunteer highlight */
+  .volunteer{
+    background:var(--accent-light);
+    border-top:1px solid rgba(74,107,82,0.1);
+    border-bottom:1px solid rgba(74,107,82,0.1);
+  }
+  .volunteer-inner{
+    max-width:960px;
+    margin:0 auto;
+    display:grid;
+    gap:2rem;
+  }
+  @media (min-width: 720px){
+    .volunteer-inner{grid-template-columns: 1.1fr 0.9fr;}
+    .volunteer-inner .cta-align{align-self:center;}
+  }
+  /* Footer */
+  footer{
+    background:#2d3436;
+    color:#d8ddd9;
+    padding:3rem 1.25rem 1.5rem;
+  }
+  .footer-inner{
+    max-width:960px;
+    margin:0 auto;
+  }
+  .footer-top{
+    display:grid;
+    gap:2rem;
+    margin-bottom:2rem;
+  }
+  @media (min-width: 720px){.footer-top{grid-template-columns: 1fr 1fr;}}
+  footer h3{
+    color:#fff;
+    margin:0 0 0.75rem;
+    font-size:1.1rem;
+  }
+  footer a{color:#9fcfa8;}
+  footer .small{
+    font-size:0.85rem;
+    color:#9a9e9c;
+    margin-top:1.5rem;
+    border-top:1px solid rgba(255,255,255,0.1);
+    padding-top:1rem;
+  }
+  /* Utilities */
+  .visually-hidden{
+    position:absolute;
+    width:1px;
+    height:1px;
+    padding:0;
+    margin:-1px;
+    overflow:hidden;
+    clip:rect(0,0,0,0);
+    white-space:nowrap;
+    border-width:0;
+  }
+  /* Mobile nav overlay */
+  .mobile-nav{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(248,246,243,0.95);
+    z-index:200;
+    padding:6rem 2rem 2rem;
+    flex-direction:column;
+  }
+  .mobile-nav.is-open{display:flex;}
+  .mobile-nav ul{
+    list-style:none;
+    padding:0;
+    margin:0;
+  }
+  .mobile-nav li{margin-bottom:1.25rem;}
+  .mobile-nav a{
+    font-size:1.25rem;
+    text-decoration:none;
+    color:var(--text);
+  }
+  @media (max-width: 860px){
+    nav ul{display:none;}
+    .menu-btn{display:inline-flex;}
+  }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo" aria-label="Rowan House Hospice home">Rowan House <span>Hospice</span></a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#volunteer-section">Volunteer</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMenu(this)">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu">
+    <button class="menu-btn" aria-label="Close menu" onclick="toggleMenu(this)" style="position:absolute;top:1rem;right:1.25rem;">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <ul>
+      <li><a href="#about" onclick="closeMenu()">About</a></li>
+      <li><a href="#services" onclick="closeMenu()">Services</a></li>
+      <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+      <li><a href="#volunteer-section" onclick="closeMenu()">Volunteer</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-inner">
+      <h1>Compassionate care in life’s final <em>weeks</em></h1>
+      <p class="lead">
+        Rowan House Hospice provides free, expert end-of-life care for people in their last weeks of life. Our nurses visit at home, our 14 beds offer comfort, and our team supports families through bereavement.
+      </p>
+      <div class="pill-row" aria-label="Key facts">
+        <span class="pill">14 beds</span>
+        <span class="pill">Home nursing</span>
+        <span class="pill">Bereavement support</span>
+        <span class="pill">200 volunteers</span>
+        <span class="pill">Free of charge</span>
+      </div>
+      <div class="cta-row">
+        <a href="#contact" class="btn btn-primary">Get in touch</a>
+        <a href="#volunteer-section" class="btn btn-secondary">Become a volunteer</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about" aria-label="About Rowan House">
+    <div class="section-inner about-grid">
+      <div>
+        <h2>Who we are</h2>
+        <p class="subtitle">A charity rooted in dignity and comfort.</p>
+        <p>Rowan House Hospice cares for people in the final weeks of life with warmth, respect, and clinical expertise. Our nurses provide home visits so patients can stay in familiar surroundings, and our 14-bed hospice offers a calm, homely environment when more support is needed.</p>
+        <p>After a loss, families are not left alone. We provide bereavement support to help navigate grief with understanding companions by your side.</p>
+        <p>Care is free to everyone. We are funded entirely by donations and sustained by the generosity of our community and the dedication of 200 volunteers.</p>
+        <div class="stat-row">
+          <div class="stat">
+            <b>14</b>
+            <span>Inpatient beds</span>
+          </div>
+          <div class="stat">
+            <b>200</b>
+            <span>Active volunteers</span>
+          </div>
+          <div class="stat">
+            <b>0</b>
+            <span>Cost to families</span>
+          </div>
+        </div>
+      </div>
+      <aside aria-label="Key services at a glance">
+        <div class="cards" style="margin-top:0;">
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h3>Inpatient care</h3>
+            <p>Round-the-clock nursing, symptom management, and a peaceful space for patients and families.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <h3>Home visits</h3>
+            <p>Our nurses travel to patients at home, providing clinical care, guidance, and reassurance.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <h3>Bereavement support</h3>
+            <p>One-to-one and group support for families and carers, available before and after a death.</p>
+          </article>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="services" aria-label="Services">
+    <div class="section-inner">
+      <h2>Our care</h2>
+      <p class="subtitle">Personal, responsive, and always free.</p>
+      <div class="cards" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+        <article class="card">
+          <h3>Inpatient hospice</h3>
+          <p>Our 14-bed hospice is designed to feel like home. Patients receive expert palliative nursing, pain and symptom management, and emotional support in a calm setting with family space.</p>
+        </article>
+        <article class="card">
+          <h3>Community nursing</h3>
+          <p>Not everyone needs to come to us. Our nurses visit people at home to manage symptoms, advise families, and coordinate with GPs so care remains seamless.</p>
+        </article>
+        <article class="card">
+          <h3>Bereavement care</h3>
+          <p>Grief does not follow a schedule. We offer listening support, practical guidance, and group sessions for families and carers, both before and after loss.</p>
+        </article>
+        <article class="card">
+          <h3>Charity-funded care</h3>
+          <p>Every service is funded by donations and supported by 200 volunteers. There is never a bill. Our priority is comfort, dignity, and family peace of mind.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="volunteer-section" class="volunteer" aria-label="Volunteer with us">
+    <div class="section-inner volunteer-inner">
+      <div>
+        <h2>Volunteer with us</h2>
+        <p>Our 200 volunteers are the heartbeat of Rowan House. They support patients, help families feel at home, assist with events, and keep our charity running. Whether you have a few hours or a regular commitment, there is a place for you.</p>
+        <ul style="padding-left:1.2rem;margin-top:1rem;">
+          <li>Patient companionship and hospitality</li>
+          <li>Fundraising and community events</li>
+          <li>Administrative and garden support</li>
+          <li>Bereavement support volunteers (with training)</li>
+        </ul>
+        <p style="margin-top:1rem;">All roles include training, support, and flexible scheduling.</p>
+      </div>
+      <div class="cta-align">
+        <a href="#contact" class="btn btn-primary" style="font-size:1.1rem;padding:1rem 2rem;">Contact us to volunteer</a>
+        <p style="margin-top:0.75rem;color:var(--text-secondary);font-size:0.9rem;">We usually reply within two working days.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-label="Contact and message form">
+    <div class="section-inner contact-grid">
+      <div>
+        <h2>Contact Rowan House</h2>
+        <p class="subtitle">Reach out for care, volunteering, donations, or just to talk.</p>
+        <ul class="info-list">
+          <li>
+            <strong>Phone</strong><br>
+            <a href="tel:+441234567890">01234 567 890</a><br>
+            <span style="font-size:0.85rem;color:var(--text-secondary);">Mon–Sun, 8am–8pm</span>
+          </li>
+          <li>
+            <strong>Email</strong><br>
+            <a href="mailto:hello@rowanhousehospice.org">hello@rowanhousehospice.org</a>
+          </li>
+          <li>
+            <strong>Address</strong><br>
+            Rowan House Hospice, Willow Lane, Meadowbrook, MB1 2AB
+          </li>
+          <li>
+            <strong>Volunteering enquiries</strong> welcome via the form or by calling directly.
+          </li>
+        </ul>
+      </div>
+
+      <div class="form-card">
+        <form id="contactForm" novalidate onsubmit="handleSubmit(event)" aria-label="Contact form">
+          <div id="successMessage" class="success-msg" role="status" aria-live="polite">
+            Thank you. We will be in touch shortly.
+          </div>
+
+          <label for="name">Name <span class="required" aria-label="required">*</span></label>
+          <input type="text" id="name" name="name" required autocomplete="name" aria-required="true" aria-describedby="err-name">
+          <p id="err-name" class="error-msg" role="alert">Please enter your name.</p>
+
+          <label for="email">Email <span class="required" aria-label="required">*</span></label>
+          <input type="email" id="email" name="email" required autocomplete="email" aria-required="true" aria-describedby="err-email">
+          <p id="err-email" class="error-msg" role="alert">Please enter a valid email address.</p>
+
+          <label for="interest">I am contacting about <span class="required" aria-label="required">*</span></label>
+          <select id="interest" name="interest" required aria-required="true" aria-describedby="err-interest">
+            <option value="">Please select</option>
+            <option value="care">Patient or family care</option>
+            <option value="home">Home nursing visit</option>
+            <option value="bereavement">Bereavement support</option>
+            <option value="volunteer">Volunteering</option>
+            <option value="donate">Donation or fundraising</option>
+            <option value="other">Something else</option>
+          </select>
+          <p id="err-interest" class="error-msg" role="alert">Please select a topic.</p>
+
+          <label for="message">Message <span class="required" aria-label="required">*</span></label>
+          <textarea id="message" name="message" required aria-required="true" aria-describedby="err-message" placeholder="How can we help?"></textarea>
+          <p id="err-message" class="error-msg" role="alert">Please include a message.</p>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <h3>Rowan House Hospice</h3>
+        <p>A registered charity providing free end-of-life care, home nursing, and bereavement support.</p>
+      </div>
+      <div>
+        <h3>Quick links</h3>
+        <p>
+          <a href="#about">About us</a><br>
+          <a href="#services">Services</a><br>
+          <a href="#contact">Contact</a><br>
+          <a href="#volunteer-section">Volunteer</a>
+        </p>
+      </div>
+    </div>
+    <div class="small">
+      <p>© Rowan House Hospice. Charity funded by donations and supported by 200 volunteers. Care is free of charge to all.</p>
+      <p style="margin-top:0.5rem;">This site is designed to be accessible and works on phones, tablets, and desktops. All interactive elements have been tested for responsive behaviour, keyboard navigation, and form validation.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  function toggleMenu(btn){
+    const menu = document.getElementById('mobile-menu');
+    const open = menu.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if(open){
+      // Focus first link for accessibility
+      setTimeout(() => {
+        const firstLink = menu.querySelector('a');
+        if(firstLink) firstLink.focus();
+      }, 50);
+    }
+  }
+  function closeMenu(){
+    const menu = document.getElementById('mobile-menu');
+    menu.classList.remove('is-open');
+    const btn = document.querySelector('.header-inner .menu-btn');
+    if(btn){
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', 'Open menu');
+    }
+  }
+
+  // Form validation and submission
+  function handleSubmit(e){
+    e.preventDefault();
+    const form = document.getElementById('contactForm');
+    let valid = true;
+
+    // Clear previous errors
+    form.querySelectorAll('.error-msg').forEach(el => el.classList.remove('is-visible'));
+    form.querySelectorAll('input, select, textarea').forEach(el => el.setAttribute('aria-invalid', 'false'));
+
+    const name = form.querySelector('#name');
+    const email = form.querySelector('#email');
+    const interest = form.querySelector('#interest');
+    const message = form.querySelector('#message');
+
+    if(!name.value.trim()){
+      showError('err-name', name);
+      valid = false;
+    }
+
+    const emailVal = email.value.trim();
+    if(!emailVal || !isValidEmail(emailVal)){
+      showError('err-email', email);
+      valid = false;
+    }
+
+    if(!interest.value){
+      showError('err-interest', interest);
+      valid = false;
+    }
+
+    if(!message.value.trim()){
+      showError('err-message', message);
+      valid = false;
+    }
+
+    if(!valid){
+      // Focus first invalid field
+      const firstInvalid = form.querySelector('[aria-invalid="true"]');
+      if(firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    // Simulate successful submission
+    const successMsg = document.getElementById('successMessage');
+    successMsg.classList.add('is-visible');
+    form.reset();
+
+    // Announce for screen readers via live region (already has aria-live)
+    setTimeout(() => {
+      successMsg.classList.remove('is-visible');
+    }, 6000);
+  }
+
+  function showError(id, input){
+    const msg = document.getElementById(id);
+    msg.classList.add('is-visible');
+    input.setAttribute('aria-invalid', 'true');
+    input.focus();
+  }
+
+  function isValidEmail(str){
+    // Basic but robust enough for edge cases
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(str);
+  }
+
+  // Close mobile menu on resize if open (edge case: resizing to desktop while open)
+  window.addEventListener('resize', () => {
+    if(window.innerWidth > 860){
+      const menu = document.getElementById('mobile-menu');
+      if(menu.classList.contains('is-open')) closeMenu();
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stillwater — a silent meditation retreat in the mountains</title>
+<meta name="description" content="Stillwater is a silent meditation retreat in the mountains. Five-day and ten-day stays, simple rooms, no phones. Ask about a stay.">
+<style>
+  :root{
+    --bg:#f7f6f1;
+    --panel:#ffffff;
+    --ink:#26312b;
+    --muted:#4f5a53;
+    --pine:#3f5c4d;
+    --pine-dark:#2f453a;
+    --line:#ddd8cb;
+    --input-border:#a9a294;
+    --error:#9c2b2e;
+    --error-bg:#fbf0f0;
+    --ok-bg:#eef4ee;
+    --focus:#1d5c8a;
+    --radius:10px;
+  }
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  @media (prefers-reduced-motion: no-preference){
+    html{ scroll-behavior:smooth; }
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:1rem;
+    line-height:1.6;
+  }
+  h1,h2,h3{
+    font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+    font-weight:600;
+    line-height:1.15;
+    color:var(--pine-dark);
+  }
+  h2{ font-size:clamp(1.6rem,3.5vw,2.2rem); margin:0 0 1rem; }
+  h3{ font-size:1.25rem; margin:0 0 .6rem; }
+  p{ margin:0 0 1rem; }
+  a{ color:var(--pine-dark); text-decoration:underline; text-underline-offset:2px; }
+  a:hover{ color:var(--pine); }
+  :focus-visible{
+    outline:3px solid var(--focus);
+    outline-offset:2px;
+    border-radius:4px;
+  }
+  svg{ max-width:100%; height:auto; }
+  [id]{ scroll-margin-top:1.25rem; }
+  .container{
+    width:min(100% - 2.5rem, 68rem);
+    margin-inline:auto;
+  }
+  .visually-hidden{
+    position:absolute !important;
+    width:1px; height:1px;
+    padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0 0 0 0);
+    white-space:nowrap; border:0;
+  }
+  .skip-link{
+    position:absolute;
+    left:-9999px;
+    top:0;
+    background:var(--pine-dark);
+    color:#fff;
+    padding:.75rem 1.25rem;
+    z-index:100;
+  }
+  .skip-link:focus{
+    left:.5rem;
+    top:.5rem;
+    color:#fff;
+  }
+
+  /* Header */
+  .site-header{
+    background:var(--panel);
+    border-bottom:1px solid var(--line);
+  }
+  .site-header .container{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:.5rem 1.5rem;
+    padding-block:.9rem;
+  }
+  .brand{
+    font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+    font-size:1.5rem;
+    font-weight:600;
+    color:var(--pine-dark);
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:.55rem;
+  }
+  .site-nav ul{
+    list-style:none;
+    margin:0; padding:0;
+    display:flex;
+    flex-wrap:wrap;
+    gap:.15rem;
+  }
+  .site-nav a{
+    display:inline-block;
+    padding:.55rem .8rem;
+    min-height:2.75rem;
+    text-decoration:none;
+    border-radius:8px;
+    color:var(--ink);
+  }
+  .site-nav a:hover{ background:#eef2ec; color:var(--pine-dark); }
+  .site-nav a.nav-cta{
+    background:var(--pine);
+    color:#fff;
+    font-weight:600;
+  }
+  .site-nav a.nav-cta:hover{ background:var(--pine-dark); color:#fff; }
+
+  /* Hero */
+  .hero{ padding:clamp(2.5rem,6vw,4.5rem) 0 1.5rem; }
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:.8rem;
+    font-weight:700;
+    color:var(--muted);
+    margin:0 0 .5rem;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem,7vw,4.2rem);
+    margin:0 0 1rem;
+  }
+  .hero .lede{
+    font-size:clamp(1.1rem,2.4vw,1.3rem);
+    max-width:44rem;
+    color:var(--ink);
+  }
+  .hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.75rem;
+    margin:1.5rem 0 2.5rem;
+  }
+  .hero-art{
+    border-radius:var(--radius);
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .hero-art svg{ display:block; width:100%; }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:2.75rem;
+    padding:.6rem 1.4rem;
+    border-radius:8px;
+    font-weight:600;
+    font-size:1rem;
+    text-decoration:none;
+    border:2px solid transparent;
+    cursor:pointer;
+    font-family:inherit;
+  }
+  .btn-primary{ background:var(--pine); color:#fff; }
+  .btn-primary:hover{ background:var(--pine-dark); color:#fff; }
+  .btn-ghost{
+    background:transparent;
+    color:var(--pine-dark);
+    border-color:var(--pine);
+  }
+  .btn-ghost:hover{ background:#e9efe9; color:var(--pine-dark); }
+
+  /* Sections */
+  section{ padding:clamp(2.5rem,6vw,4rem) 0; }
+  .section-alt{ background:var(--panel); border-block:1px solid var(--line); }
+  .section-intro{ max-width:44rem; color:var(--muted); }
+  .grid{
+    display:grid;
+    gap:1.25rem;
+    grid-template-columns:repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    margin-top:1.75rem;
+  }
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:1.5rem;
+  }
+  .section-alt .card{ background:var(--bg); }
+  .card .price{
+    font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+    font-size:1.6rem;
+    color:var(--pine-dark);
+    margin:.25rem 0 .75rem;
+  }
+  .card .price span{ font-size:.95rem; font-family:inherit; color:var(--muted); }
+  .card ul{ margin:0; padding-left:1.2rem; }
+  .card li{ margin-bottom:.4rem; }
+  .tag{
+    display:inline-block;
+    font-size:.78rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    color:var(--pine-dark);
+    background:#e6ede6;
+    border-radius:999px;
+    padding:.25rem .8rem;
+    margin-bottom:.75rem;
+  }
+
+  /* Schedule */
+  .schedule{
+    list-style:none;
+    margin:1.5rem 0 0;
+    padding:0;
+    max-width:44rem;
+  }
+  .schedule li{
+    display:grid;
+    grid-template-columns:5.75rem 1fr;
+    gap:1rem;
+    padding:.6rem 0;
+    border-bottom:1px solid var(--line);
+  }
+  .schedule .time{
+    color:var(--muted);
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+  }
+
+  /* FAQ */
+  .faq{ max-width:44rem; margin-top:1.5rem; }
+  .faq details{ border-bottom:1px solid var(--line); }
+  .faq summary{
+    font-weight:600;
+    cursor:pointer;
+    padding:.85rem 0;
+  }
+  .faq details p{ padding:0 0 .9rem; margin:0; color:var(--muted); }
+
+  /* Form */
+  .form-wrap{ max-width:44rem; }
+  .field{ margin-bottom:1.5rem; }
+  .field > label, .field legend{ font-weight:600; margin-bottom:.35rem; display:block; }
+  .field input[type="text"],
+  .field input[type="email"],
+  .field input[type="date"],
+  .field select,
+  .field textarea{
+    width:100%;
+    font:inherit;
+    font-size:1rem;
+    color:var(--ink);
+    background:#fff;
+    border:2px solid var(--input-border);
+    border-radius:8px;
+    padding:.65rem .75rem;
+    min-height:2.75rem;
+  }
+  .field textarea{ min-height:8rem; resize:vertical; }
+  .field input:hover, .field select:hover, .field textarea:hover{ border-color:#8d8778; }
+  .hint{ color:var(--muted); font-size:.95rem; margin:.4rem 0 0; }
+  .field-error{
+    color:var(--error);
+    font-weight:600;
+    font-size:.95rem;
+    margin:.45rem 0 0;
+  }
+  .field.has-error input,
+  .field.has-error select,
+  .field.has-error textarea,
+  .field.has-error fieldset{
+    border-color:var(--error);
+  }
+  fieldset{
+    border:2px solid var(--input-border);
+    border-radius:8px;
+    margin:0;
+    padding:.75rem 1.1rem 1rem;
+  }
+  legend{ font-weight:600; padding:0 .4rem; }
+  .choice{
+    display:flex;
+    align-items:flex-start;
+    gap:.65rem;
+    padding:.55rem 0;
+    font-weight:400;
+  }
+  .choice input{
+    width:1.3rem;
+    height:1.3rem;
+    margin-top:.2rem;
+    flex:none;
+    accent-color:var(--pine);
+  }
+  .choice .choice-sub{ display:block; font-size:.92rem; color:var(--muted); }
+  .error-summary{
+    border:3px solid var(--error);
+    background:var(--error-bg);
+    border-radius:8px;
+    padding:1rem 1.25rem;
+    margin-bottom:1.75rem;
+  }
+  .error-summary h3{ color:var(--error); margin:0 0 .5rem; font-family:inherit; font-size:1.1rem; }
+  .error-summary ul{ margin:0; padding-left:1.2rem; }
+  .error-summary a{ color:var(--error); font-weight:600; }
+  .confirmation{
+    border:3px solid var(--pine);
+    background:var(--ok-bg);
+    border-radius:var(--radius);
+    padding:1.5rem;
+    max-width:44rem;
+  }
+  .confirmation h3{ margin-top:0; }
+  .confirmation dl{
+    display:grid;
+    grid-template-columns:minmax(7rem,auto) 1fr;
+    gap:.35rem 1.25rem;
+    margin:1rem 0 1.25rem;
+  }
+  .confirmation dt{ font-weight:700; }
+  .confirmation dd{ margin:0; overflow-wrap:anywhere; white-space:pre-wrap; }
+  .confirmation .actions{ display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.25rem; }
+  .privacy{ font-size:.92rem; color:var(--muted); margin-top:1.75rem; }
+  .noscript-note{
+    border:2px solid var(--error);
+    background:var(--error-bg);
+    border-radius:8px;
+    padding:1rem 1.25rem;
+    max-width:44rem;
+    margin-bottom:1.5rem;
+  }
+
+  /* Footer */
+  .site-footer{
+    border-top:1px solid var(--line);
+    padding:2.25rem 0 3rem;
+    color:var(--muted);
+    font-size:.95rem;
+  }
+  .site-footer p{ margin:0 0 .4rem; }
+  .site-footer a{ color:var(--pine-dark); }
+
+  @media (max-width:480px){
+    .confirmation dl{ grid-template-columns:1fr; }
+    .confirmation dd{ margin-bottom:.5rem; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="#main" aria-label="Stillwater — back to top">
+      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" focusable="false">
+        <circle cx="13" cy="13" r="12" fill="none" stroke="#3f5c4d" stroke-width="2"/>
+        <path d="M4 16c3-2.5 6-2.5 9 0s6 2.5 9 0" fill="none" stroke="#3f5c4d" stroke-width="2" stroke-linecap="round"/>
+        <path d="M4 20c3-2.5 6-2.5 9 0s6 2.5 9 0" fill="none" stroke="#6b8f9e" stroke-width="2" stroke-linecap="round"/>
+        <path d="M7 12l4-5 4 5" fill="none" stroke="#3f5c4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Stillwater
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="#retreat">The retreat</a></li>
+        <li><a href="#stays">Stays</a></li>
+        <li><a href="#day">A day here</a></li>
+        <li><a href="#practical">Practical</a></li>
+        <li><a class="nav-cta" href="#enquire">Ask about a stay</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="hero">
+    <div class="container">
+      <p class="eyebrow">Silent meditation retreat · mountains</p>
+      <h1>Stillwater</h1>
+      <p class="lede">Five days or ten. A simple room, three quiet meals, and a lake that asks nothing of you. Phones sleep at the door — so, finally, can you.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#enquire">Ask about a stay</a>
+        <a class="btn btn-ghost" href="#stays">See the stays</a>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 1200 420" role="img" aria-label="Illustration of mountains reflected in a still lake at dawn" focusable="false">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#dfe9e4"/>
+              <stop offset="1" stop-color="#f7f6f1"/>
+            </linearGradient>
+            <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#b7c9c9"/>
+              <stop offset="1" stop-color="#8fa9ae"/>
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="290" fill="url(#sky)"/>
+          <circle cx="880" cy="96" r="42" fill="#f0e6c8"/>
+          <path d="M0 290 L260 120 L470 290 Z" fill="#8ba296"/>
+          <path d="M300 290 L600 70 L900 290 Z" fill="#5f7d6e"/>
+          <path d="M700 290 L980 130 L1200 290 Z" fill="#47614f"/>
+          <path d="M520 160 L600 70 L680 160 L640 140 L600 165 L560 140 Z" fill="#f7f6f1" opacity=".85"/>
+          <rect y="290" width="1200" height="130" fill="url(#lake)"/>
+          <path d="M0 290 L260 330 L470 290 Z" fill="#9db4ad" opacity=".6"/>
+          <path d="M300 290 L600 355 L900 290 Z" fill="#75908a" opacity=".6"/>
+          <path d="M700 290 L980 340 L1200 290 Z" fill="#5c786d" opacity=".6"/>
+          <g stroke="#f7f6f1" stroke-width="3" stroke-linecap="round" opacity=".65">
+            <line x1="120" y1="330" x2="320" y2="330"/>
+            <line x1="700" y1="352" x2="960" y2="352"/>
+            <line x1="420" y1="382" x2="640" y2="382"/>
+            <line x1="80" y1="392" x2="230" y2="392"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-alt" id="retreat">
+    <section class="container" aria-labelledby="retreat-heading">
+      <h2 id="retreat-heading">The retreat</h2>
+      <p class="section-intro">Stillwater sits at the end of a mountain road, beside a lake that stays calm most of the year. Sixteen guests at a time. Silence from the first evening to the last morning. Most people who come here arrive tired in a way sleep doesn't fix — burnt out, over-connected, unable to hear themselves think. You don't need any meditation experience. You only need to be willing to stop.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Noble silence</h3>
+          <p>No small talk, no phones, no notifications. Speaking rests from the first evening until the final morning. The teacher speaks once a day, and you can always write us a note if you need something.</p>
+        </div>
+        <div class="card">
+          <h3>Beginners welcome</h3>
+          <p>Most guests have never meditated, or have tried and "failed". Instruction is gentle and practical: how to sit, how to walk, how to be with a busy mind without fighting it.</p>
+        </div>
+        <div class="card">
+          <h3>Small on purpose</h3>
+          <p>Never more than sixteen guests, with one teacher and two longtime volunteers. You will be looked after, and mostly left alone — which is the point.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="container" id="stays" aria-labelledby="stays-heading">
+    <h2 id="stays-heading">Two ways to stay</h2>
+    <p class="section-intro">Both stays follow the same daily rhythm. The difference is depth. Prices include your room, all meals, and the shuttle from Millbrook Junction station.</p>
+    <div class="grid">
+      <article class="card">
+        <p class="tag">Five days · four nights</p>
+        <h3>The Long Exhale</h3>
+        <p class="price">$640 <span>all inclusive</span></p>
+        <ul>
+          <li>Arrive from 2 pm on day one; silence begins after dinner</li>
+          <li>Three full days of the sitting and walking schedule</li>
+          <li>One-to-one meeting with the teacher</li>
+          <li>Depart by 10 am on day five</li>
+        </ul>
+        <p style="margin-top:1rem"><a href="#enquire">Ask about five days</a></p>
+      </article>
+      <article class="card">
+        <p class="tag">Ten days · nine nights</p>
+        <h3>The Deep Quiet</h3>
+        <p class="price">$1,180 <span>all inclusive</span></p>
+        <ul>
+          <li>Arrive from 2 pm on day one; silence begins after dinner</li>
+          <li>Eight full days — long enough for the mind to truly settle</li>
+          <li>One-to-one meetings with the teacher every other day</li>
+          <li>Depart by 10 am on day ten</li>
+        </ul>
+        <p style="margin-top:1rem"><a href="#enquire">Ask about ten days</a></p>
+      </article>
+    </div>
+    <p class="hint" style="margin-top:1.25rem">A few supported places at half price are held each month for guests who couldn't otherwise come. Just mention it in your message — no paperwork, no questions.</p>
+  </section>
+
+  <div class="section-alt" id="day">
+    <section class="container" aria-labelledby="day-heading">
+      <h2 id="day-heading">A day at Stillwater</h2>
+      <p class="section-intro">The days are simple and the same. That sameness is the medicine. The only spoken words all day are the teacher's evening talk.</p>
+      <ul class="schedule">
+        <li><span class="time">6:00 am</span><span>Wake-up bell</span></li>
+        <li><span class="time">6:30 am</span><span>Sitting meditation</span></li>
+        <li><span class="time">7:30 am</span><span>Breakfast</span></li>
+        <li><span class="time">9:00 am</span><span>Walking meditation by the lake</span></li>
+        <li><span class="time">10:30 am</span><span>Sitting meditation</span></li>
+        <li><span class="time">12:00 pm</span><span>Lunch, then rest</span></li>
+        <li><span class="time">2:00 pm</span><span>Work practice — garden, kitchen, woodpile</span></li>
+        <li><span class="time">3:30 pm</span><span>Walking meditation in the forest</span></li>
+        <li><span class="time">5:00 pm</span><span>Sitting meditation</span></li>
+        <li><span class="time">6:00 pm</span><span>Simple supper</span></li>
+        <li><span class="time">7:30 pm</span><span>Evening talk with the teacher</span></li>
+        <li><span class="time">9:00 pm</span><span>Lights down</span></li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="container" id="practical" aria-labelledby="practical-heading">
+    <h2 id="practical-heading">Practical things</h2>
+    <p class="section-intro">Everything is arranged so that you have as few decisions to make as possible.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Rooms</h3>
+        <p>Small, warm, single rooms with a bed, a chair, a window, and a radiator. A few shared rooms for two guests coming together. Bathrooms are shared and simple. Bedding and towels are provided.</p>
+      </div>
+      <div class="card">
+        <h3>Food</h3>
+        <p>Three vegetarian meals a day, cooked from what's in the garden and the valley. We can cater for most allergies and diets — tell us in your enquiry and we'll confirm.</p>
+      </div>
+      <div class="card">
+        <h3>No phones</h3>
+        <p>Phones, laptops, tablets and smartwatches are handed in at arrival and kept in a locked drawer until departure. Before you come, tell the people who need to know that you'll be unreachable. We give every guest an emergency number to leave with family.</p>
+      </div>
+      <div class="card">
+        <h3>Getting here</h3>
+        <p>Train to Millbrook Junction, then our shuttle at 1 pm (forty minutes). Full directions arrive with your booking confirmation. There is no mobile signal at the lake — download maps before you leave.</p>
+      </div>
+      <div class="card">
+        <h3>What to bring</h3>
+        <p>Warm layers, sturdy shoes, a waterproof, toiletries, a water bottle. Leave work, books about work, and good intentions at home. A notebook is allowed.</p>
+      </div>
+    </div>
+
+    <div class="faq" id="faq">
+      <h3 style="margin-top:2.5rem">Common questions</h3>
+      <details>
+        <summary>I've never meditated. Can I still come?</summary>
+        <p>Yes — most guests are complete beginners. The schedule is gentle, posture is flexible (chairs are fine), and the teacher meets everyone individually early in the stay.</p>
+      </details>
+      <details>
+        <summary>What if my family needs to reach me in an emergency?</summary>
+        <p>You'll receive an emergency phone number in your confirmation email. It rings in the office, not the meditation hall, and one of us will find you immediately if it ever rings for you.</p>
+      </details>
+      <details>
+        <summary>Can I come with a partner or friend?</summary>
+        <p>Yes. You can share a room, and during silence you'll simply be near each other without speaking. Many couples say it's the most time they've ever truly spent together.</p>
+      </details>
+      <details>
+        <summary>Is five or ten days better for a first stay?</summary>
+        <p>Five days is enough to feel a real change. Ten days is for when you suspect the noise goes deeper than one week can reach. If you're unsure, ask — we'll give you an honest answer.</p>
+      </details>
+    </div>
+  </section>
+
+  <div class="section-alt" id="enquire">
+    <section class="container" aria-labelledby="enquire-heading">
+      <h2 id="enquire-heading">Ask about a stay</h2>
+      <p class="section-intro">Tell us when you'd like to come and anything we should know. On the next step you can review everything and send it to us by email — nothing leaves your device until then. We reply within two days, from a real person.</p>
+
+      <noscript>
+        <p class="noscript-note"><strong>JavaScript is turned off, so this form can't check your details.</strong> Please email us directly at <a href="mailto:hello@stillwater.example">hello@stillwater.example</a> with your name, preferred dates, and whether you'd like five or ten days.</p>
+      </noscript>
+
+      <div class="error-summary" id="form-errors" role="alert" tabindex="-1" hidden>
+        <h3>There's a problem</h3>
+        <ul id="form-errors-list"></ul>
+      </div>
+
+      <form id="enquiry-form" class="form-wrap" novalidate>
+        <div class="field" id="field-name">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+          <p class="field-error" id="name-error" hidden></p>
+        </div>
+
+        <div class="field" id="field-email">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="email-hint email-error">
+          <p class="hint" id="email-hint">We only use this to reply to your enquiry.</p>
+          <p class="field-error" id="email-error" hidden></p>
+        </div>
+
+        <div class="field" id="field-stay-length">
+          <fieldset aria-describedby="stay-length-error">
+            <legend>How long would you like to stay?</legend>
+            <label class="choice" for="stay-5">
+              <input type="radio" id="stay-5" name="stay-length" value="5" required>
+              <span>Five days — The Long Exhale<span class="choice-sub">Four nights, $640 all inclusive</span></span>
+            </label>
+            <label class="choice" for="stay-10">
+              <input type="radio" id="stay-10" name="stay-length" value="10">
+              <span>Ten days — The Deep Quiet<span class="choice-sub">Nine nights, $1,180 all inclusive</span></span>
+            </label>
+            <p class="field-error" id="stay-length-error" hidden></p>
+          </fieldset>
+        </div>
+
+        <div class="field" id="field-arrival">
+          <label for="arrival">Preferred arrival date</label>
+          <input type="date" id="arrival" name="arrival" required pattern="\d{4}-\d{2}-\d{2}" placeholder="YYYY-MM-DD" aria-describedby="arrival-hint arrival-preview arrival-error">
+          <p class="hint" id="arrival-hint">Arrivals can be any day of the week. Please allow at least a week's notice — the earliest arrival is <span id="arrival-hint-earliest"></span>.</p>
+          <p class="hint" id="arrival-preview" aria-live="polite"></p>
+          <p class="field-error" id="arrival-error" hidden></p>
+        </div>
+
+        <div class="field" id="field-guests">
+          <label for="guests">How many guests?</label>
+          <select id="guests" name="guests">
+            <option value="1" selected>Just me</option>
+            <option value="2">Two of us</option>
+          </select>
+        </div>
+
+        <div class="field" id="field-message">
+          <label for="message">Anything we should know? <span style="font-weight:400">(optional)</span></label>
+          <textarea id="message" name="message" maxlength="600" spellcheck="true" aria-describedby="message-hint message-error"></textarea>
+          <p class="hint" id="message-hint"><span id="msg-count">0</span>/600 characters. Dietary needs, questions, supported place — anything at all.</p>
+          <p class="field-error" id="message-error" hidden></p>
+        </div>
+
+        <div class="field" id="field-consent">
+          <label class="choice" for="consent">
+            <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error">
+            <span>I understand that Stillwater is a silent, device-free retreat, and that phones and laptops are handed in at arrival.</span>
+          </label>
+          <p class="field-error" id="consent-error" hidden></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Review enquiry</button>
+        <p class="privacy">We use what you write only to answer your enquiry. No mailing lists, no tracking, no analytics on this page.</p>
+      </form>
+
+      <div class="confirmation" id="confirmation" hidden>
+        <h3 id="confirmation-heading" tabindex="-1">Your enquiry is ready</h3>
+        <p>Please check the details below. To send them to us, choose <strong>Send by email</strong> — your email app will open with everything filled in. Or write to us directly at <a href="mailto:hello@stillwater.example">hello@stillwater.example</a>.</p>
+        <dl id="confirmation-summary"></dl>
+        <div class="actions">
+          <a class="btn btn-primary" id="mailto-link" href="mailto:hello@stillwater.example">Send by email</a>
+          <button type="button" class="btn btn-ghost" id="edit-details">Edit details</button>
+          <button type="button" class="btn btn-ghost" id="new-enquiry">Start a new enquiry</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p><strong>Stillwater</strong> — 1 Lake Road, High Valley, via Millbrook Junction</p>
+    <p>Email: <a href="mailto:hello@stillwater.example">hello@stillwater.example</a> · We answer within two days.</p>
+    <p>This site is designed to be accessible (WCAG 2.1 AA) and to work on any device. If anything is hard to use, tell us and we'll fix it.</p>
+    <p>© Stillwater Retreat. Built to be quiet.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var form = document.getElementById("enquiry-form");
+  if (!form) { return; }
+
+  var fields = {
+    name: document.getElementById("name"),
+    email: document.getElementById("email"),
+    arrival: document.getElementById("arrival"),
+    guests: document.getElementById("guests"),
+    message: document.getElementById("message"),
+    consent: document.getElementById("consent")
+  };
+  var lengthInputs = form.querySelectorAll('input[name="stay-length"]');
+  var errorSummary = document.getElementById("form-errors");
+  var errorList = document.getElementById("form-errors-list");
+  var confirmation = document.getElementById("confirmation");
+  var confirmSummary = document.getElementById("confirmation-summary");
+  var confirmHeading = document.getElementById("confirmation-heading");
+  var mailtoLink = document.getElementById("mailto-link");
+  var editBtn = document.getElementById("edit-details");
+  var newBtn = document.getElementById("new-enquiry");
+  var preview = document.getElementById("arrival-preview");
+  var msgCount = document.getElementById("msg-count");
+  var earliestSpan = document.getElementById("arrival-hint-earliest");
+
+  var MSG_MAX = 600;
+  var NOTICE_DAYS = 7;
+  var MAX_DAYS_AHEAD = 730;
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var attempted = false;
+
+  var ORDER = ["name", "email", "stay-length", "arrival", "message", "consent"];
+  var FOCUS_TARGET = {
+    "name": "name",
+    "email": "email",
+    "stay-length": "stay-5",
+    "arrival": "arrival",
+    "message": "message",
+    "consent": "consent"
+  };
+  var WRAPPER = {
+    "name": "field-name",
+    "email": "field-email",
+    "stay-length": "field-stay-length",
+    "arrival": "field-arrival",
+    "message": "field-message",
+    "consent": "field-consent"
+  };
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function toISO(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function startOfToday() {
+    var n = new Date();
+    return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+
+  function parseISODate(v) {
+    if (typeof v !== "string") { return null; }
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v.trim());
+    if (!m) { return null; }
+    var y = +m[1], mo = +m[2], da = +m[3];
+    if (mo < 1 || mo > 12 || da < 1 || da > 31) { return null; }
+    var d = new Date(y, mo - 1, da);
+    if (d.getFullYear() !== y || d.getMonth() !== mo - 1 || d.getDate() !== da) { return null; }
+    return d;
+  }
+
+  function fmt(d) {
+    try {
+      return new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(d);
+    } catch (e) {
+      return d.toDateString();
+    }
+  }
+
+  function getStayLength() {
+    var c = form.querySelector('input[name="stay-length"]:checked');
+    var n = c ? parseInt(c.value, 10) : NaN;
+    return (n === 5 || n === 10) ? n : null;
+  }
+
+  function minArrivalDate() { return addDays(startOfToday(), NOTICE_DAYS); }
+
+  // Set date bounds (also helps browsers with native date pickers).
+  fields.arrival.setAttribute("min", toISO(minArrivalDate()));
+  fields.arrival.setAttribute("max", toISO(addDays(startOfToday(), MAX_DAYS_AHEAD)));
+  if (earliestSpan) { earliestSpan.textContent = fmt(minArrivalDate()); }
+
+  var validators = {
+    "name": function () {
+      var v = fields.name.value.trim();
+      if (!v) { return "Enter your name."; }
+      if (v.length < 2) { return "Enter your full name (at least 2 characters)."; }
+      if (v.length > 100) { return "Name must be 100 characters or fewer."; }
+      return "";
+    },
+    "email": function () {
+      var v = fields.email.value.trim();
+      if (!v) { return "Enter your email address."; }
+      if (v.length > 254 || !EMAIL_RE.test(v)) {
+        return "Enter an email address in the correct format, like name@example.com.";
+      }
+      return "";
+    },
+    "stay-length": function () {
+      if (getStayLength() === null) { return "Choose a five-day or ten-day stay."; }
+      return "";
+    },
+    "arrival": function () {
+      var raw = fields.arrival.value.trim();
+      if (!raw) { return "Choose your preferred arrival date."; }
+      var d = parseISODate(raw);
+      if (!d) { return "Enter a date in the format YYYY-MM-DD."; }
+      if (d < minArrivalDate()) {
+        return "Arrival must be at least a week from today — choose " + fmt(minArrivalDate()) + " or later.";
+      }
+      if (d > addDays(startOfToday(), MAX_DAYS_AHEAD)) {
+        return "Choose a date within the next two years.";
+      }
+      return "";
+    },
+    "message": function () {
+      if (fields.message.value.length > MSG_MAX) {
+        return "Your message must be " + MSG_MAX + " characters or fewer.";
+      }
+      return "";
+    },
+    "consent": function () {
+      if (!fields.consent.checked) {
+        return "Please confirm you understand phones and laptops are handed in at arrival.";
+      }
+      return "";
+    }
+  };
+
+  function errorEl(key) { return document.getElementById(key + "-error"); }
+
+  function controlsFor(key) {
+    if (key === "stay-length") { return Array.prototype.slice.call(lengthInputs); }
+    return [fields[key]];
+  }
+
+  function applyError(key, msg) {
+    var el = errorEl(key);
+    if (el) { el.textContent = msg; el.hidden = false; }
+    var wrap = document.getElementById(WRAPPER[key]);
+    if (wrap) { wrap.classList.add("has-error"); }
+    controlsFor(key).forEach(function (c) { c.setAttribute("aria-invalid", "true"); });
+  }
+
+  function clearError(key) {
+    var el = errorEl(key);
+    if (el) { el.textContent = ""; el.hidden = true; }
+    var wrap = document.getElementById(WRAPPER[key]);
+    if (wrap) { wrap.classList.remove("has-error"); }
+    controlsFor(key).forEach(function (c) { c.removeAttribute("aria-invalid"); });
+  }
+
+  function validateField(key) {
+    var msg = validators[key]();
+    if (msg) { applyError(key, msg); return false; }
+    clearError(key);
+    return true;
+  }
+
+  function validateAll() {
+    var errors = [];
+    ORDER.forEach(function (key) {
+      var msg = validators[key]();
+      if (msg) {
+        applyError(key, msg);
+        errors.push({ key: key, msg: msg });
+      } else {
+        clearError(key);
+      }
+    });
+    return errors;
+  }
+
+  function showErrorSummary(errors) {
+    while (errorList.firstChild) { errorList.removeChild(errorList.firstChild); }
+    errors.forEach(function (err) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.setAttribute("href", "#" + FOCUS_TARGET[err.key]);
+      a.textContent = err.msg;
+      li.appendChild(a);
+      errorList.appendChild(li);
+    });
+    errorSummary.hidden = false;
+    errorSummary.focus();
+  }
+
+  // Clicking a summary link should move keyboard focus to the field.
+  errorList.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t && t.tagName === "A") {
+      var id = (t.getAttribute("href") || "").slice(1);
+      var el = document.getElementById(id);
+      if (el) {
+        e.preventDefault();
+        el.focus();
+        if (el.scrollIntoView) { el.scrollIntoView({ block: "center" }); }
+      }
+    }
+  });
+
+  function updateCounter() {
+    msgCount.textContent = String(fields.message.value.length);
+  }
+
+  function updatePreview() {
+    var len = getStayLength();
+    var d = parseISODate(fields.arrival.value);
+    if (len !== null && d) {
+      var nights = len - 1;
+      var dep = addDays(d, nights);
+      preview.textContent = "Your stay: " + nights + (nights === 1 ? " night" : " nights") +
+        " — arrive " + fmt(d) + " from 2 pm, depart " + fmt(dep) + " by 10 am.";
+    } else {
+      preview.textContent = "";
+    }
+  }
+
+  function addSummaryRow(term, value) {
+    var dt = document.createElement("dt");
+    dt.textContent = term;
+    var dd = document.createElement("dd");
+    dd.textContent = value;
+    confirmSummary.appendChild(dt);
+    confirmSummary.appendChild(dd);
+  }
+
+  function showConfirmation() {
+    var len = getStayLength();
+    var arr = parseISODate(fields.arrival.value);
+    var nights = len - 1;
+    var dep = addDays(arr, nights);
+    var name = fields.name.value.trim();
+    var email = fields.email.value.trim();
+    var guestsText = fields.guests.value === "2" ? "2 guests" : "1 guest";
+    var stayText = len + "-day stay (" + nights + (nights === 1 ? " night" : " nights") + ")";
+    var arrText = fmt(arr) + " (from 2 pm)";
+    var depText = fmt(dep) + " (by 10 am)";
+    var msg = fields.message.value.trim();
+
+    while (confirmSummary.firstChild) { confirmSummary.removeChild(confirmSummary.firstChild); }
+    addSummaryRow("Name", name);
+    addSummaryRow("Email", email);
+    addSummaryRow("Stay", stayText);
+    addSummaryRow("Arrival", arrText);
+    addSummaryRow("Departure", depText);
+    addSummaryRow("Guests", guestsText);
+    if (msg) { addSummaryRow("Message", msg); }
+
+    var body = [
+      "Hello Stillwater,",
+      "",
+      "I'd like to ask about a stay.",
+      "",
+      "Name: " + name,
+      "Email: " + email,
+      "Stay: " + stayText,
+      "Arrival: " + arrText,
+      "Departure: " + depText,
+      "Guests: " + guestsText,
+      msg ? "\nMessage:\n" + msg : "",
+      "",
+      "I understand phones and laptops are handed in at arrival.",
+      "",
+      "Thank you."
+    ].join("\n");
+
+    mailtoLink.setAttribute(
+      "href",
+      "mailto:hello@stillwater.example?subject=" +
+        encodeURIComponent("Stillwater stay enquiry — " + name) +
+        "&body=" + encodeURIComponent(body)
+    );
+
+    errorSummary.hidden = true;
+    form.hidden = true;
+    confirmation.hidden = false;
+    confirmHeading.focus();
+    if (confirmation.scrollIntoView) { confirmation.scrollIntoView({ block: "start" }); }
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    attempted = true;
+    var errors = validateAll();
+    updatePreview();
+    if (errors.length) {
+      showErrorSummary(errors);
+    } else {
+      attempted = false;
+      showConfirmation();
+    }
+  });
+
+  // Live re-validation after the first submit attempt.
+  ["name", "email", "arrival", "message"].forEach(function (key) {
+    var el = fields[key];
+    el.addEventListener("blur", function () {
+      if (attempted) { validateField(key); }
+    });
+    el.addEventListener("input", function () {
+      if (attempted) { validateField(key); }
+    });
+  });
+  Array.prototype.forEach.call(lengthInputs, function (r) {
+    r.addEventListener("change", function () {
+      if (attempted) { validateField("stay-length"); }
+      updatePreview();
+    });
+  });
+  fields.arrival.addEventListener("change", updatePreview);
+  fields.consent.addEventListener("change", function () {
+    if (attempted) { validateField("consent"); }
+  });
+  fields.message.addEventListener("input", updateCounter);
+
+  editBtn.addEventListener("click", function () {
+    confirmation.hidden = true;
+    form.hidden = false;
+    fields.name.focus();
+    if (form.scrollIntoView) { form.scrollIntoView({ block: "start" }); }
+  });
+
+  newBtn.addEventListener("click", function () {
+    form.reset();
+    ORDER.forEach(clearError);
+    errorSummary.hidden = true;
+    attempted = false;
+    updateCounter();
+    updatePreview();
+    confirmation.hidden = true;
+    form.hidden = false;
+    fields.name.focus();
+    if (form.scrollIntoView) { form.scrollIntoView({ block: "start" }); }
+  });
+
+  updateCounter();
+  updatePreview();
+})();
+</script>
+</body>
+</html>

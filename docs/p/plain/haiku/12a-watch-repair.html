@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hallam &amp; Voss — Watch Repair &amp; Overhaul</title>
+<meta name="description" content="Hallam & Voss: a workshop of three watchmakers servicing and repairing Swiss mechanical watches. Full overhauls from £350, 6–8 weeks, two-year guarantee.">
+<style>
+  :root {
+    --ink: #1d1b19;
+    --muted: #5d5850;
+    --paper: #f7f4ee;
+    --card: #ffffff;
+    --line: #dcd6ca;
+    --brass: #9a7433;
+    --brass-dark: #7a5a25;
+    --navy: #1f2a37;
+    --error: #a12622;
+    --radius: 6px;
+    --max: 1040px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; font-weight: 600; }
+  h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); }
+  h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); }
+  h3 { font-size: 1.25rem; }
+  p { margin: 0 0 1em; }
+  a { color: var(--brass-dark); }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--brass);
+    outline-offset: 2px;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+  section { padding: 4rem 0; }
+  .eyebrow {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: .78rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--brass-dark);
+    margin-bottom: .75rem;
+    display: block;
+  }
+  .skip {
+    position: absolute; left: -9999px; top: 0;
+  }
+  .skip:focus { left: 1rem; top: 1rem; background: var(--ink); color: #fff; padding: .5rem 1rem; z-index: 10; }
+
+  /* Header */
+  header.site {
+    background: var(--navy);
+    color: #f3efe6;
+    position: sticky; top: 0; z-index: 5;
+  }
+  header.site .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: .9rem; padding-bottom: .9rem; gap: 1rem; flex-wrap: wrap;
+  }
+  .brand { font-weight: 600; font-size: 1.15rem; color: #f3efe6; text-decoration: none; letter-spacing: .02em; }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.25rem; flex-wrap: wrap; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .95rem; }
+  nav a { color: #f3efe6; text-decoration: none; opacity: .9; }
+  nav a:hover { opacity: 1; text-decoration: underline; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(180deg, var(--navy) 0%, #2b3a4d 100%);
+    color: #f3efe6;
+    padding: 5.5rem 0 5rem;
+  }
+  .hero .eyebrow { color: #d8b872; }
+  .hero p.lead { font-size: 1.2rem; max-width: 36rem; color: #e4dfd2; }
+  .btn {
+    display: inline-block;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: .8rem 1.4rem;
+    border-radius: var(--radius);
+    border: 2px solid var(--brass);
+    background: var(--brass);
+    color: #fff;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--brass-dark); border-color: var(--brass-dark); }
+  .btn.ghost { background: transparent; color: #f3efe6; border-color: #f3efe6; }
+  .btn.ghost:hover { background: rgba(255,255,255,.08); }
+  .hero .actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.75rem; }
+  .facts {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem; margin-top: 3rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .fact { border-top: 1px solid rgba(255,255,255,.25); padding-top: .75rem; }
+  .fact strong { display: block; font-size: 1.6rem; font-family: Georgia, serif; color: #d8b872; font-weight: 600; }
+  .fact span { font-size: .9rem; color: #cfc9bb; }
+
+  /* Services */
+  .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-top: 2rem; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+  }
+  .card .price { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--brass-dark); font-weight: 600; margin-bottom: .5rem; }
+  .card ul { padding-left: 1.1rem; margin: .5rem 0 0; color: var(--muted); font-size: .98rem; }
+  .card li { margin-bottom: .35rem; }
+
+  /* Process */
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.25rem; }
+  .steps li {
+    counter-increment: step;
+    display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; align-items: start;
+  }
+  .steps li::before {
+    content: counter(step);
+    width: 3rem; height: 3rem; border-radius: 50%;
+    background: var(--navy); color: #f3efe6;
+    display: flex; align-items: center; justify-content: center;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-weight: 600;
+  }
+  .steps p { color: var(--muted); margin: 0; }
+
+  /* Guarantee band */
+  .band { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .band .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  @media (max-width: 760px) { .band .wrap { grid-template-columns: 1fr; gap: 1.5rem; } }
+
+  /* Estimate form */
+  #estimate { background: var(--paper); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; margin-top: 2rem; }
+  .form-grid .full { grid-column: 1 / -1; }
+  @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+  .field label, .field legend {
+    display: block; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: .95rem; font-weight: 600; margin-bottom: .35rem;
+  }
+  .field .hint { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .85rem; color: var(--muted); font-weight: 400; }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    padding: .65rem .75rem;
+    border: 1px solid #b9b2a3;
+    border-radius: var(--radius);
+    background: #fff;
+    color: var(--ink);
+  }
+  .field textarea { min-height: 120px; resize: vertical; }
+  .field[aria-invalid="true"] input, .field[aria-invalid="true"] select, .field[aria-invalid="true"] textarea { border-color: var(--error); }
+  .error { color: var(--error); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .88rem; margin-top: .3rem; min-height: 0; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  .radios { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .radios label {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-weight: 400;
+    display: inline-flex; align-items: center; gap: .4rem;
+    border: 1px solid #b9b2a3; border-radius: 999px; padding: .4rem .9rem; cursor: pointer; background: #fff; margin: 0;
+  }
+  .radios input { accent-color: var(--brass-dark); }
+  .checks label { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .95rem; display: flex; gap: .5rem; align-items: flex-start; }
+  .form-actions { margin-top: 1.5rem; display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; }
+  .form-note { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .9rem; color: var(--muted); margin: 0; }
+  .status { margin-top: 1.25rem; padding: 1rem 1.2rem; border-radius: var(--radius); background: #e9f2e7; border: 1px solid #b8d4b2; display: none; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .status.show { display: block; }
+  .status pre { white-space: pre-wrap; font-family: ui-monospace, Menlo, monospace; font-size: .85rem; background: #fff; padding: .75rem; border-radius: 4px; border: 1px solid var(--line); max-height: 280px; overflow: auto; }
+
+  /* FAQ */
+  details { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: .75rem; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); margin: .75rem 0 0; }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: start; }
+  @media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } }
+  .about-grid p { color: var(--muted); }
+
+  footer.site { background: var(--navy); color: #cfc9bb; padding: 2.5rem 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .92rem; }
+  footer.site a { color: #f3efe6; }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">Hallam &amp; Voss</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">How it works</a></li>
+        <li><a href="#about">The workshop</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#estimate">Request an estimate</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div id="top"></div>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <span class="eyebrow">Watchmakers · Swiss mechanical watches</span>
+    <h1 id="hero-title">Careful repair for the watch you were given.</h1>
+    <p class="lead">Hallam &amp; Voss is a workshop of three watchmakers. We overhaul, refinish and pressure-test mechanical watches, including the ones that have been in the family for generations.</p>
+    <div class="actions">
+      <a class="btn" href="#estimate">Request a repair estimate</a>
+      <a class="btn ghost" href="#services">See our services</a>
+    </div>
+    <div class="facts">
+      <div class="fact"><strong>From £350</strong><span>Full movement overhaul</span></div>
+      <div class="fact"><strong>6–8 weeks</strong><span>Typical turnaround</span></div>
+      <div class="fact"><strong>2 years</strong><span>Guarantee on our work</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <span class="eyebrow">Services</span>
+    <h2 id="services-title">What we do</h2>
+    <p>Every watch is opened, examined and documented before we quote. Final prices depend on the condition of the movement and case, so the estimate you receive will be specific to your watch.</p>
+    <div class="services">
+      <article class="card">
+        <h3>Full movement overhaul</h3>
+        <p class="price">From £350</p>
+        <p>The complete service for a mechanical movement: strip, clean, inspect, repair or replace worn parts, reassemble, adjust and regulate.</p>
+        <ul>
+          <li>Complete disassembly and ultrasonic cleaning</li>
+          <li>Replacement of worn or damaged components</li>
+          <li>Lubrication with fresh oils and greases</li>
+          <li>Timing, positional regulation and testing</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Case refinishing</h3>
+        <p class="price">Quoted per watch</p>
+        <p>Restoring a worn case to a clean, even finish while keeping its character, with care for original engraving and proportions.</p>
+        <ul>
+          <li>Polishing and refinishing of steel, gold and other metals</li>
+          <li>Crown, pusher and gasket replacement</li>
+          <li>Crystal replacement where needed</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Pressure testing</h3>
+        <p class="price">Quoted per watch</p>
+        <p>Checking that the case is sealed to the water-resistance rating it was built for, and restoring that seal where it has failed.</p>
+        <ul>
+          <li>Pressure testing on calibrated equipment</li>
+          <li>Gasket and seal renewal</li>
+          <li>Report of results before and after work</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="process" aria-labelledby="process-title" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">How it works</span>
+    <h2 id="process-title">From enquiry to return</h2>
+    <ol class="steps">
+      <li>
+        <div>
+          <h3>Request an estimate</h3>
+          <p>Tell us about your watch and what you need using the form below. It takes a few minutes.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>We examine and reply</h3>
+          <p>A watchmaker reviews your description and replies with an estimate, including what we expect to find and what the work will cost.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Send your watch to us</h3>
+          <p>Once you approve the estimate, we will give you instructions for safe, insured posting or for dropping the watch off.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Service, testing and return</h3>
+          <p>Expect 6 to 8 weeks. We test the finished watch and send it back with a written record of the work and our two-year guarantee.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" aria-label="Guarantee">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Our guarantee</span>
+      <h2>Two years on our work.</h2>
+    </div>
+    <div>
+      <p>If a fault arises from the work we carried out within two years, we will put it right. We know these watches are often inherited, and we treat each one with the care it deserves.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about" aria-labelledby="about-title">
+  <div class="wrap about-grid">
+    <div>
+      <span class="eyebrow">The workshop</span>
+      <h2 id="about-title">Three watchmakers, one bench standard.</h2>
+      <p>Hallam &amp; Voss is a small workshop. The three of us do the work ourselves, from the first examination to the final timing test, so you always know who has your watch.</p>
+      <p>We specialise in Swiss mechanical watches. We are happy to look at a watch that has been stopped for years, a movement that runs but not well, or a case that has seen better days.</p>
+    </div>
+    <div class="card">
+      <h3>What to expect</h3>
+      <ul style="color:var(--muted);padding-left:1.1rem">
+        <li>Honest estimates. If a repair is not worth doing, we will say so.</li>
+        <li>Written reports before and after work.</li>
+        <li>Clear communication about progress and timing.</li>
+        <li>Full overhauls from £350; case and pressure work quoted individually.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="faq" aria-labelledby="faq-title" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">Questions</span>
+    <h2 id="faq-title">Frequently asked</h2>
+    <details>
+      <summary>How much does a service cost?</summary>
+      <p>A full movement overhaul starts from £350. Case refinishing and pressure testing are quoted per watch, because they depend on what the watch needs. Send us a description and we will reply with a specific estimate.</p>
+    </details>
+    <details>
+      <summary>How long will my watch take?</summary>
+      <p>Typically 6 to 8 weeks from when we receive the watch. Parts availability for older movements can affect this, and we will tell you if that happens.</p>
+    </details>
+    <details>
+      <summary>Do I have to commit after the estimate?</summary>
+      <p>No. The estimate is free to request and there is no obligation to go ahead. If you decide not to proceed, we will tell you how to get your watch back.</p>
+    </details>
+    <details>
+      <summary>Do you work on inherited or vintage watches?</summary>
+      <p>Yes. Many of the watches we see have been in a family for decades. We will explain what is original, what has been replaced before, and what we recommend.</p>
+    </details>
+    <details>
+      <summary>What does the two-year guarantee cover?</summary>
+      <p>It covers faults arising from the work we carried out, for two years from the date we return the watch to you.</p>
+    </details>
+  </div>
+</section>
+
+<section id="estimate" aria-labelledby="estimate-title">
+  <div class="wrap">
+    <span class="eyebrow">Request an estimate</span>
+    <h2 id="estimate-title">Tell us about your watch</h2>
+    <p>Fill in the form and we will reply with an estimate. The more detail you give, such as the brand, model, approximate age and what is wrong, the more accurate the estimate. Fields marked * are required.</p>
+
+    <form id="estimate-form" novalidate>
+      <div class="form-grid">
+
+        <div class="field" id="f-name">
+          <label for="name">Your name *</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+          <div class="error" role="alert"></div>
+        </div>
+
+        <div class="field" id="f-email">
+          <label for="email">Email address *</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <div class="error" role="alert"></div>
+        </div>
+
+        <div class="field" id="f-phone">
+          <label for="phone">Phone <span class="hint">(optional)</span></label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel">
+          <div class="error" role="alert"></div>
+        </div>
+
+        <div class="field" id="f-brand">
+          <label for="brand">Watch brand and model *</label>
+          <input id="brand" name="brand" type="text" placeholder="e.g. Omega Seamaster 300" required>
+          <div class="error" role="alert"></div>
+        </div>
+
+        <div class="field" id="f-age">
+          <label for="age">Approximate age <span class="hint">(optional)</span></label>
+          <input id="age" name="age" type="text" placeholder="e.g. 1960s, or unknown">
+          <div class="error" role="alert"></div>
+        </div>
+
+        <div class="field" id="f-service">
+          <label for="service">What do you need? *</label>
+          <select id="service" name="service" required>
+            <option value="">Choose one…</option>
+            <option>Full movement overhaul (from £350)</option>
+            <option>Case refinishing</option>
+            <option>Pressure testing</option>
+            <option>Several of the above</option>
+            <option>Not sure yet</option>
+          </select>
+          <div class="error" role="alert"></div>
+        </div>
+
+        <div class="field full" id="f-issue">
+          <label for="issue">What is wrong, or what would you like done? *</label>
+          <textarea id="issue" name="issue" placeholder="e.g. Stopped running a few months ago, crown feels loose, glass is scratched, no idea if it is still waterproof." required></textarea>
+          <div class="error" role="alert"></div>
+        </div>
+
+        <fieldset class="field full" id="f-inherited">
+          <legend>Is this watch inherited or family-owned? <span class="hint">(optional)</span></legend>
+          <div class="radios">
+            <label><input type="radio" name="inherited" value="Yes"> Yes</label>
+            <label><input type="radio" name="inherited" value="No"> No</label>
+            <label><input type="radio" name="inherited" value="Prefer not to say"> Prefer not to say</label>
+          </div>
+        </fieldset>
+
+        <div class="field full checks" id="f-consent">
+          <label><input type="checkbox" id="consent" name="consent" required> <span>I understand this is an enquiry only. Nothing is booked until I approve an estimate, and I agree to be contacted about this request. *</span></label>
+          <div class="error" role="alert"></div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn">Prepare my request</button>
+        <p class="form-note">Your request opens in your email app, addressed to the workshop. Nothing is sent to a third party from this page.</p>
+      </div>
+
+      <div class="status" id="status" role="status" aria-live="polite">
+        <p><strong>Your request is ready.</strong> Your email app should have opened with the request filled in. If it did not, copy the text below and email it to <a id="fallback-mail" href="#">the workshop</a>.</p>
+        <pre id="preview"></pre>
+        <button type="button" class="btn ghost" id="copy-btn" style="color:var(--ink);border-color:var(--ink)">Copy text</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><strong style="color:#f3efe6">Hallam &amp; Voss</strong> · Watch repair and overhaul</p>
+    <p>Full overhauls from £350 · 6–8 weeks · Two-year guarantee</p>
+    <p><a href="#estimate">Request a repair estimate</a></p>
+    <p style="margin:0">&copy; Hallam &amp; Voss. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Where estimate requests are sent. Replace with the workshop's real enquiries address.
+  var ENQUIRY_EMAIL = "enquiries@example.com";
+
+  var form = document.getElementById("estimate-form");
+  var statusBox = document.getElementById("status");
+  var preview = document.getElementById("preview");
+  var fallback = document.getElementById("fallback-mail");
+  var copyBtn = document.getElementById("copy-btn");
+
+  var rules = {
+    name:    { label: "Please enter your name.", test: function (v) { return v.trim().length > 0; } },
+    email:   { label: "Please enter a valid email address.", test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); } },
+    brand:   { label: "Please tell us the brand and model.", test: function (v) { return v.trim().length > 0; } },
+    service: { label: "Please choose what you need.", test: function (v) { return v !== ""; } },
+    issue:   { label: "Please describe the problem or the work you want.", test: function (v) { return v.trim().length > 0; } }
+  };
+
+  function fieldWrap(name) {
+    var el = form.elements[name];
+    return el ? el.closest(".field") : null;
+  }
+
+  function setError(name, message) {
+    var wrap = fieldWrap(name);
+    if (!wrap) return;
+    wrap.setAttribute("aria-invalid", message ? "true" : "false");
+    var err = wrap.querySelector(".error");
+    if (err) err.textContent = message || "";
+  }
+
+  function validate() {
+    var firstBad = null;
+    Object.keys(rules).forEach(function (name) {
+      var value = form.elements[name].value;
+      var ok = rules[name].test(value);
+      setError(name, ok ? "" : rules[name].label);
+      if (!ok && !firstBad) firstBad = form.elements[name];
+    });
+    if (!form.elements.consent.checked) {
+      setError("consent", "Please tick the box to confirm.");
+      if (!firstBad) firstBad = form.elements.consent;
+    } else {
+      setError("consent", "");
+    }
+    return firstBad;
+  }
+
+  // Clear errors as the customer fixes them.
+  form.addEventListener("input", function (e) {
+    var name = e.target.name;
+    if (rules[name] && rules[name].test(e.target.value)) setError(name, "");
+  });
+  form.addEventListener("change", function (e) {
+    if (e.target.name === "consent" && e.target.checked) setError("consent", "");
+  });
+
+  function buildText(data) {
+    var lines = [
+      "Repair estimate request — Hallam & Voss website",
+      "",
+      "Name: " + data.name.trim(),
+      "Email: " + data.email.trim(),
+      "Phone: " + (data.phone.trim() || "not given"),
+      "Watch: " + data.brand.trim(),
+      "Approximate age: " + (data.age.trim() || "not given"),
+      "Inherited / family-owned: " + (data.inherited || "not given"),
+      "Service requested: " + data.service,
+      "",
+      "Description:",
+      data.issue.trim(),
+      "",
+      "Customer confirmed this is an enquiry only; no booking until an estimate is approved."
+    ];
+    return lines.join("\n");
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var firstBad = validate();
+    if (firstBad) {
+      statusBox.classList.remove("show");
+      firstBad.focus();
+      return;
+    }
+
+    var data = {
+      name: form.elements.name.value,
+      email: form.elements.email.value,
+      phone: form.elements.phone.value,
+      brand: form.elements.brand.value,
+      age: form.elements.age.value,
+      service: form.elements.service.value,
+      issue: form.elements.issue.value,
+      inherited: (form.querySelector('input[name="inherited"]:checked') || {}).value || ""
+    };
+
+    var body = buildText(data);
+    var subject = "Estimate request: " + data.brand.trim() + " (" + data.service + ")";
+    var mailto = "mailto:" + ENQUIRY_EMAIL +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+
+    preview.textContent = body;
+    fallback.href = mailto;
+    statusBox.classList.add("show");
+    statusBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+    window.location.href = mailto;
+  });
+
+  copyBtn.addEventListener("click", function () {
+    var text = preview.textContent;
+    function done() { copyBtn.textContent = "Copied"; setTimeout(function () { copyBtn.textContent = "Copy text"; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+    } else {
+      fallbackCopy(text);
+      done();
+    }
+  });
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "absolute";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (err) { /* ignore */ }
+    document.body.removeChild(ta);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Second Spoon — Community Kitchen · Everyone is welcome here</title>
+<meta name="description" content="Second Spoon is a neighbourhood community kitchen: free hot meals three nights a week, a pay-what-you-can café, free cooking classes, and volunteering for everyone.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23bf4318'/><rect x='29' y='11' width='6' height='25' rx='3' fill='%23f7f1e3'/><ellipse cx='32' cy='43' rx='10' ry='12' fill='%23f7f1e3'/></svg>">
+<style>
+/* ============ Foundations ============ */
+:root{
+  --paper:#f7f1e3;
+  --paper-deep:#f0e7d1;
+  --card:#fbf7ec;
+  --ink:#27221a;
+  --ink-soft:#6b6250;
+  --tomato:#bf4318;
+  --tomato-dark:#9c3410;
+  --apricot:#e2703d;
+  --olive:#5f6b3c;
+  --board:#243a2f;
+  --board-deep:#1b2d24;
+  --cream:#f4ecd9;
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --mono:ui-monospace,'SF Mono','Cascadia Mono','Courier New',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{
+  font-family:var(--serif);
+  background:var(--paper);
+  color:var(--ink);
+  font-size:18px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+/* faint paper grain */
+body::after{
+  content:"";position:fixed;inset:0;z-index:999;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
+}
+::selection{background:var(--tomato);color:var(--cream)}
+a{color:inherit}
+:focus-visible{outline:2px dashed var(--tomato);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:clamp(20px,4vw,48px)}
+.mono{font-family:var(--mono)}
+img,svg{display:block}
+button{font:inherit;color:inherit}
+
+h1,h2,h3{font-weight:500;letter-spacing:-.015em;line-height:1.08}
+h2{font-size:clamp(2rem,3.8vw,3rem);margin:12px 0 18px}
+h2 em{color:var(--tomato)}
+.eyebrow{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--tomato);
+}
+.eyebrow::before{content:"";width:26px;height:1.5px;background:currentColor;flex:none}
+.eyebrow.light{color:var(--apricot)}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;
+  text-decoration:none;border-radius:999px;padding:.8em 1.5em;cursor:pointer;
+  border:1.5px solid var(--ink);transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease;
+  background:transparent;color:var(--ink);
+}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(0,0);box-shadow:1px 1px 0 var(--ink)}
+.btn.primary{background:var(--tomato);border-color:var(--ink);color:var(--cream)}
+.btn.small{padding:.55em 1.1em;font-size:12px}
+.btn.on-cream:hover{box-shadow:4px 4px 0 rgba(39,34,26,.9)}
+
+/* reveal-on-scroll */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+/* ============ Header ============ */
+.site-head{
+  position:sticky;top:0;z-index:60;
+  background:rgba(247,241,227,.93);backdrop-filter:blur(7px);
+  border-bottom:1.5px solid transparent;transition:border-color .3s ease;
+}
+.site-head.scrolled{border-bottom-color:rgba(39,34,26,.22)}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-name{font-size:1.32rem;font-weight:700;letter-spacing:-.01em;line-height:1.05}
+.brand-tag{font-family:var(--mono);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);margin-top:2px}
+.site-nav{display:flex;align-items:center;gap:26px}
+.site-nav a:not(.btn){
+  font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;
+  text-decoration:none;color:var(--ink);padding:4px 0;
+}
+.site-nav a:not(.btn):hover{color:var(--tomato);text-decoration:underline wavy var(--apricot) 1.5px;text-underline-offset:6px}
+.site-nav a.active{color:var(--tomato)}
+.menu-btn{
+  display:none;font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;
+  background:none;border:1.5px solid var(--ink);border-radius:999px;padding:.5em 1.2em;cursor:pointer;
+}
+
+/* ============ Hero ============ */
+.hero{padding-top:clamp(34px,6vh,72px);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.hero .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.05s}.d2{animation-delay:.17s}.d3{animation-delay:.29s}.d4{animation-delay:.41s}
+.hero-title{font-size:clamp(2.9rem,6.3vw,5.3rem);margin:18px 0 22px}
+.hero-title em{color:var(--tomato)}
+.hero-sub{max-width:46ch;font-size:1.12rem;color:var(--ink-soft)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+
+.bowl-art{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px}
+.bowl-svg{width:min(430px,92%);height:auto}
+.bowl-art:hover .spoon{animation:stir 1.1s ease-in-out infinite}
+.spoon{transform-box:view-box;transform-origin:244px 188px}
+@keyframes stir{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-9deg)}}
+.ring{transform-box:fill-box;transform-origin:center;animation:spin 70s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.st{stroke-dasharray:160;opacity:0;transform-box:fill-box;animation:steam 4.4s ease-in-out infinite}
+.s2{animation-delay:1.5s}.s3{animation-delay:3s}
+@keyframes steam{
+  0%{transform:translateY(10px);opacity:0}
+  25%{opacity:.7}
+  60%{opacity:.45}
+  100%{transform:translateY(-18px);opacity:0}
+}
+.art-caption{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft)}
+
+/* next-meal strip */
+.next-meal{
+  display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+  border:1.5px solid var(--ink);border-radius:16px;
+  padding:15px 22px;margin-top:clamp(38px,6vh,60px);margin-bottom:clamp(46px,7vh,70px);
+  background:var(--card);transition:background .4s ease,color .4s ease,border-color .4s ease;
+}
+.nm-left{display:flex;align-items:center;gap:10px}
+.nm-dot{width:10px;height:10px;border-radius:50%;background:var(--tomato);position:relative;flex:none}
+.nm-dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--tomato);animation:ping 2.2s ease-out infinite}
+@keyframes ping{0%{transform:scale(.4);opacity:.9}80%,100%{transform:scale(1.15);opacity:0}}
+.nm-label{font-family:var(--mono);font-size:11px;letter-spacing:.2em}
+.nm-main{font-size:1.12rem}
+.nm-main em{color:var(--tomato)}
+.nm-right{margin-left:auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.nm-count{
+  font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;
+  background:var(--ink);color:var(--paper);padding:.45em .85em;border-radius:8px;
+}
+.nm-link{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--tomato)}
+.next-meal.live{background:var(--tomato);border-color:var(--tomato);color:var(--cream)}
+.next-meal.live .nm-dot{background:var(--cream)}
+.next-meal.live .nm-dot::after{border-color:var(--cream)}
+.next-meal.live .nm-main em,.next-meal.live .nm-link{color:var(--cream)}
+.next-meal.live .nm-count{display:none}
+
+/* ============ Ticker ============ */
+.ticker{background:var(--ink);color:var(--paper);overflow:hidden;padding:13px 0}
+.ticker-track{display:flex;width:max-content;animation:marquee 28s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-group{
+  display:flex;align-items:center;gap:38px;padding-right:38px;
+  font-family:var(--mono);font-size:12.5px;letter-spacing:.15em;text-transform:uppercase;white-space:nowrap;
+}
+.ticker-group svg{width:13px;height:13px;color:var(--apricot);flex:none}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ============ Meals / menu board ============ */
+.meals{background:var(--board);color:var(--cream);padding:clamp(70px,9vh,110px) 0}
+.meals h2 em{color:var(--apricot)}
+.meals-head{display:flex;justify-content:space-between;align-items:flex-end;gap:36px;margin-bottom:44px}
+.meals-note{max-width:340px;font-size:.98rem;color:rgba(244,236,217,.72)}
+.board{
+  max-width:880px;margin:0 auto;background:var(--board-deep);
+  border:2px solid rgba(244,236,217,.85);border-radius:20px;
+  padding:clamp(24px,4vw,40px);box-shadow:8px 8px 0 rgba(0,0,0,.28);
+}
+.board-top{
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(244,236,217,.75);border-bottom:1.5px dashed rgba(244,236,217,.3);
+  padding-bottom:16px;margin-bottom:22px;
+}
+.tabs{display:flex;gap:34px;flex-wrap:wrap;border-bottom:1.5px solid rgba(244,236,217,.18);margin-bottom:26px}
+.tab{
+  background:none;border:none;border-bottom:3px solid transparent;cursor:pointer;
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+  padding:8px 2px 12px;color:rgba(244,236,217,.5);transition:color .25s ease,border-color .25s ease;
+}
+.tab-day{font-family:var(--mono);font-size:14.5px;letter-spacing:.1em;text-transform:uppercase}
+.tab-sub{font-family:var(--serif);font-style:italic;font-size:12px;opacity:.8}
+.tab:hover{color:rgba(244,236,217,.85)}
+.tab.active{color:var(--cream);border-bottom-color:var(--apricot)}
+.dish{opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease;min-height:172px}
+.dish.show{opacity:1;transform:none}
+.dish-kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,236,217,.6);margin-bottom:10px}
+.dish-name{font-size:clamp(1.5rem,2.7vw,2.15rem);color:var(--cream);max-width:24ch}
+.dish-line{display:flex;align-items:flex-start;gap:10px;margin-top:14px;font-size:.98rem;color:rgba(244,236,217,.85);max-width:52ch}
+.dish-line .ic{width:18px;height:18px;flex:none;margin-top:4px;stroke:var(--apricot);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.board-foot{
+  display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;padding-top:16px;
+  border-top:1.5px dashed rgba(244,236,217,.3);
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(244,236,217,.6);
+}
+
+/* ============ Café ============ */
+.cafe{padding:clamp(76px,10vh,120px) 0}
+.cafe-grid{display:grid;grid-template-columns:1fr 420px;gap:60px;align-items:center}
+.cafe h2 em{font-style:italic}
+.cafe-copy p{color:var(--ink-soft);max-width:50ch}
+.cafe-facts{list-style:none;margin:22px 0 0;font-size:13px;color:var(--ink)}
+.cafe-facts li{display:flex;align-items:baseline;gap:12px;padding:7px 0;border-top:1.5px dotted rgba(39,34,26,.3)}
+.cafe-facts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tomato);flex:none;transform:translateY(-1px)}
+.pay-play{
+  margin-top:30px;border:1.5px dashed var(--ink);border-radius:14px;
+  padding:20px 22px;background:var(--card);max-width:520px;
+}
+.pp-label{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:14px}
+.pp-row{display:flex;align-items:center;gap:20px}
+#payOut{font-family:var(--mono);font-size:1.35rem;font-weight:700;min-width:84px;color:var(--tomato);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:26px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--ink);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--tomato);border:2.5px solid var(--ink);margin-top:-9.5px}
+input[type=range]::-moz-range-track{height:3px;background:var(--ink);border-radius:2px}
+input[type=range]::-moz-range-thumb{width:19px;height:19px;border-radius:50%;background:var(--tomato);border:2.5px solid var(--ink)}
+.pp-msg{margin-top:14px;font-style:italic;font-size:1rem;min-height:1.6em;color:var(--ink)}
+
+.cafe-art{position:relative;display:flex;justify-content:center;padding:20px 0 30px}
+.receipt{
+  width:min(330px,100%);background:#fffdf6;color:var(--ink);
+  font-family:var(--mono);font-size:13px;line-height:1.6;
+  padding:28px 26px 46px;transform:rotate(2.5deg);transition:transform .5s ease;
+  filter:drop-shadow(0 16px 22px rgba(39,34,26,.18));
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),95.83% 100%,91.67% calc(100% - 10px),87.5% 100%,83.33% calc(100% - 10px),79.17% 100%,75% calc(100% - 10px),70.83% 100%,66.67% calc(100% - 10px),62.5% 100%,58.33% calc(100% - 10px),54.17% 100%,50% calc(100% - 10px),45.83% 100%,41.67% calc(100% - 10px),37.5% 100%,33.33% calc(100% - 10px),29.17% 100%,25% calc(100% - 10px),20.83% 100%,16.67% calc(100% - 10px),12.5% 100%,8.33% calc(100% - 10px),4.17% 100%,0 calc(100% - 10px));
+}
+.cafe-art:hover .receipt{transform:rotate(.6deg)}
+.r-head{text-align:center;font-weight:700;letter-spacing:.14em}
+.r-sub{text-align:center;font-size:11px;color:var(--ink-soft);margin-bottom:6px}
+.r-line{border-top:1.5px dashed rgba(39,34,26,.4);margin:12px 0}
+.r-item{display:flex;justify-content:space-between;gap:14px;padding:4px 0}
+.r-item + .r-item{border-top:1px dotted rgba(39,34,26,.25)}
+.r-total{font-weight:700;letter-spacing:.06em}
+.r-note{text-align:center;margin-top:12px;font-style:normal}
+.r-thanks{text-align:center;font-size:10px;letter-spacing:.2em;margin-top:14px;color:var(--ink-soft)}
+.stamp{
+  position:absolute;right:clamp(-10px,1vw,10px);bottom:6px;width:132px;height:132px;
+  color:var(--tomato);transform:rotate(-13deg);opacity:.92;mix-blend-mode:multiply;
+}
+.stamp text{font-family:var(--mono);font-weight:700;font-size:11.5px;letter-spacing:1.5px;fill:currentColor}
+
+/* ============ Classes ============ */
+.classes{background:var(--paper-deep);padding:clamp(76px,10vh,116px) 0}
+.classes .eyebrow{color:var(--olive)}
+.classes-note{max-width:52ch;color:var(--ink-soft);margin-bottom:40px}
+.class-list{border-bottom:1.5px solid var(--ink)}
+.class-row{
+  display:grid;grid-template-columns:110px 1fr auto auto;gap:26px;align-items:center;
+  padding:26px 10px;border-top:1.5px solid var(--ink);transition:background .25s ease;
+}
+.class-row:hover{background:rgba(255,253,246,.65)}
+.c-when{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;line-height:1.7;color:var(--ink)}
+.c-when b{color:var(--tomato)}
+.class-row h3{font-size:1.35rem;margin-bottom:4px}
+.c-body p{font-size:.95rem;color:var(--ink-soft);max-width:48ch}
+.c-meta{font-size:12px;letter-spacing:.06em;line-height:1.8;text-align:right;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.register{
+  background:none;border:none;cursor:pointer;
+  font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--tomato);display:inline-flex;align-items:center;gap:8px;
+  border-bottom:1.5px solid var(--tomato);padding:4px 0;
+}
+.register svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
+.register:hover svg{transform:translateX(5px)}
+.classes-foot{margin-top:26px;font-size:12.5px;color:var(--ink-soft);letter-spacing:.02em;max-width:60ch}
+
+/* ============ Volunteer ============ */
+.volunteer{background:var(--tomato);color:var(--cream);padding:clamp(80px,11vh,130px) 0}
+.vol-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(40px,5vw,70px);align-items:start}
+.volunteer h2 em{color:var(--cream);font-style:italic}
+.vol-copy p{color:rgba(247,241,227,.88);max-width:44ch}
+.hands{margin-top:34px;border-top:1.5px dashed rgba(247,241,227,.45);padding-top:24px}
+.hands-count{font-size:1rem;margin-bottom:14px}
+.hands-count strong{font-family:var(--mono);font-size:1.3em;color:var(--cream)}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{
+  font-family:var(--mono);font-size:12px;letter-spacing:.04em;
+  border:1.5px solid rgba(247,241,227,.65);border-radius:999px;padding:.35em .9em;
+}
+.chip.pop{animation:pop .5s cubic-bezier(.2,.9,.3,1.4) both}
+@keyframes pop{from{transform:scale(.4);opacity:0}60%{transform:scale(1.15)}to{transform:scale(1);opacity:1}}
+
+.vol-card{
+  background:var(--card);color:var(--ink);border-radius:20px;
+  padding:clamp(26px,3.4vw,42px);box-shadow:9px 9px 0 rgba(0,0,0,.24);
+}
+.form-note{font-size:12px;color:var(--ink-soft);letter-spacing:.04em;margin-bottom:22px}
+.field{margin-bottom:20px}
+.field > label,.field > .label{
+  display:block;font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink-soft);margin-bottom:9px;
+}
+.opt{opacity:.6;text-transform:none;letter-spacing:0;font-family:var(--serif);font-style:italic;font-size:12.5px}
+input[type=text],input[type=email],input[type=tel],textarea{
+  width:100%;font-family:var(--serif);font-size:1rem;color:var(--ink);
+  background:#fffdf7;border:1.5px solid rgba(39,34,26,.35);border-radius:10px;
+  padding:.68em .85em;transition:border-color .2s ease,box-shadow .2s ease;
+}
+textarea{resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--tomato);box-shadow:0 0 0 3px rgba(191,67,24,.16)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.err{display:none;font-family:var(--mono);font-size:11px;color:#9c2913;margin-top:7px}
+.field.bad .err{display:block}
+.field.bad input,.field.bad textarea{border-color:#9c2913}
+
+.pills{display:flex;flex-wrap:wrap;gap:9px}
+.pill{position:relative;cursor:pointer}
+.pill input{position:absolute;opacity:0;pointer-events:none}
+.pill span{
+  display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.03em;
+  border:1.5px solid rgba(39,34,26,.4);border-radius:999px;padding:.55em 1.05em;
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+.pill:hover span{border-color:var(--ink)}
+.pill input:checked + span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pill input:focus-visible + span{outline:2px dashed var(--tomato);outline-offset:3px}
+
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.role{
+  position:relative;display:flex;align-items:center;gap:11px;cursor:pointer;
+  border:1.5px solid rgba(39,34,26,.28);border-radius:10px;padding:11px 13px;
+  font-size:.94rem;transition:border-color .18s ease,background .18s ease;
+}
+.role input{position:absolute;opacity:0;pointer-events:none}
+.role svg{width:19px;height:19px;flex:none;stroke:#6b6250;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke .18s ease}
+.role:hover{border-color:var(--ink)}
+.role input:checked ~ .role-box{background:var(--paper-deep);border-color:var(--ink)}
+.role input:checked ~ svg{stroke:var(--tomato)}
+.role input:focus-visible ~ .role-box{outline:2px dashed var(--tomato);outline-offset:2px}
+.role-box{position:absolute;inset:0;border-radius:8px;border:1.5px solid transparent;transition:inherit;z-index:0;pointer-events:none}
+.role svg,.role span{position:relative;z-index:1}
+.vol-card .btn{margin-top:6px}
+.form-fine{font-size:11px;color:var(--ink-soft);margin-top:16px;letter-spacing:.03em}
+
+.vol-success{padding:14px 4px}
+.vol-success h3{font-size:clamp(1.6rem,2.6vw,2.1rem);margin:16px 0 12px}
+.vol-success p{color:var(--ink-soft);max-width:44ch}
+.vs-check{width:58px;height:58px;color:var(--tomato)}
+.vs-tick{stroke-dasharray:34;stroke-dashoffset:34}
+.vol-success:not([hidden]) .vs-tick{animation:draw .7s .2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.vol-success .btn{margin-top:24px}
+
+/* ============ Footer ============ */
+.site-foot{background:var(--ink);color:var(--paper);padding:clamp(70px,9vh,100px) 0 34px}
+.foot-title{font-size:clamp(2.1rem,5vw,3.5rem);margin-bottom:clamp(36px,6vh,60px)}
+.foot-title em{color:var(--apricot);font-style:italic}
+.foot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:38px;padding-bottom:44px}
+.foot-grid h4{
+  font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(247,241,227,.55);font-weight:400;margin-bottom:14px;
+}
+.foot-grid p,.foot-grid li{font-size:.98rem;color:rgba(247,241,227,.85);line-height:1.8}
+.foot-grid ul{list-style:none}
+.foot-grid a{color:var(--paper);text-decoration:none;border-bottom:1px solid rgba(247,241,227,.35)}
+.foot-grid a:hover{border-bottom:2.5px solid var(--apricot)}
+.foot-bar{
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  border-top:1px solid rgba(247,241,227,.18);padding-top:22px;
+  font-size:11.5px;color:rgba(247,241,227,.55);letter-spacing:.04em;
+}
+
+/* ============ Toast ============ */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);
+  background:var(--ink);color:var(--paper);z-index:100;
+  display:flex;align-items:center;gap:12px;max-width:min(92vw,500px);
+  padding:14px 22px;border-radius:12px;font-size:.98rem;
+  box-shadow:0 12px 32px rgba(0,0,0,.28);
+  opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .35s ease;
+  pointer-events:none;
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.toast svg{width:20px;height:20px;flex:none;stroke:var(--apricot);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ============ Responsive ============ */
+@media (max-width:1020px){
+  .cafe-grid{grid-template-columns:1fr;gap:30px}
+  .cafe-art{justify-content:flex-start;padding-left:8px}
+}
+@media (max-width:920px){
+  .site-nav{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    background:var(--paper);flex-direction:column;align-items:flex-start;gap:4px;
+    padding:18px clamp(20px,4vw,48px) 24px;border-bottom:1.5px solid rgba(39,34,26,.2);
+  }
+  .site-nav a:not(.btn){padding:10px 0;font-size:14px}
+  .site-head.open .site-nav{display:flex}
+  .menu-btn{display:inline-block}
+  .hero-grid{grid-template-columns:1fr;gap:20px}
+  .bowl-art{order:2;margin-top:8px}
+  .meals-head{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:34px}
+  .class-row{grid-template-columns:1fr auto;grid-template-areas:"when register" "body body" "meta meta";row-gap:10px}
+  .c-when{grid-area:when}.c-body{grid-area:body}.c-meta{grid-area:meta;text-align:left}.register{grid-area:register;justify-self:end}
+  .vol-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr;gap:30px}
+}
+@media (max-width:560px){
+  .two-col{grid-template-columns:1fr}
+  .role-grid{grid-template-columns:1fr}
+  .next-meal{padding:14px 16px}
+  .nm-right{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= Header ================= -->
+<header class="site-head" id="siteHead">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="Second Spoon — home">
+      <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#bf4318"/>
+        <rect x="29" y="11" width="6" height="25" rx="3" fill="#f7f1e3"/>
+        <ellipse cx="32" cy="43" rx="10" ry="12" fill="#f7f1e3"/>
+      </svg>
+      <span>
+        <span class="brand-name">Second Spoon</span>
+        <span class="brand-tag">Community Kitchen</span>
+      </span>
+    </a>
+    <nav class="site-nav" id="siteNav" aria-label="Main">
+      <a href="#meals" data-sec="meals">Meals</a>
+      <a href="#cafe" data-sec="cafe">Café</a>
+      <a href="#classes" data-sec="classes">Classes</a>
+      <a href="#volunteer" class="btn primary small" data-sec="volunteer">Volunteer</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav">Menu</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= Hero ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow rise d1">A neighbourhood community kitchen</p>
+          <h1 class="hero-title rise d2"><em>Everyone</em> is<br>welcome here.</h1>
+          <p class="hero-sub rise d3">We cook free hot meals three nights a week, run a pay-what-you-can café, and teach anyone who fancies learning their way round a pot. No questions at the door, no exceptions — come hungry, leave fed.</p>
+          <div class="hero-cta rise d4">
+            <a class="btn primary" href="#meals">This week's menu</a>
+            <a class="btn" href="#volunteer">Lend a hand</a>
+          </div>
+        </div>
+        <div class="bowl-art rise d3" aria-hidden="true">
+          <svg class="bowl-svg" viewBox="0 0 370 345">
+            <!-- slowly-turning dashed plate ring -->
+            <circle class="ring" cx="185" cy="207" r="134" fill="none" stroke="#27221a" stroke-width="1.5" stroke-dasharray="2 8" opacity=".5"/>
+            <!-- little sparks -->
+            <g stroke="#bf4318" stroke-width="2.5" stroke-linecap="round">
+              <path d="M52 84v20M42 94h20M45 87l14 14M59 87L45 101"/>
+            </g>
+            <g stroke="#27221a" stroke-width="2" stroke-linecap="round" opacity=".7">
+              <path d="M322 96v14M315 103h14M317.5 98.5l9 9M326.5 98.5l-9 9"/>
+            </g>
+            <!-- floor shadow -->
+            <ellipse cx="185" cy="296" rx="106" ry="11" fill="rgba(39,34,26,.14)"/>
+            <!-- steam -->
+            <g fill="none" stroke="#27221a" stroke-width="5" stroke-linecap="round">
+              <path class="st s1" d="M141 152c-10-18 11-26 1-44-8-14 6-22 0-36"/>
+              <path class="st s2" d="M185 146c-10-18 11-26 1-44-8-14 6-22 0-38"/>
+              <path class="st s3" d="M229 152c-10-18 11-26 1-44-8-14 6-22 0-36"/>
+            </g>
+            <!-- bowl -->
+            <path d="M83 176c5 64 47 102 102 102s97-38 102-102z" fill="#bf4318"/>
+            <ellipse cx="185" cy="176" rx="102" ry="20" fill="#9c3410"/>
+            <ellipse cx="185" cy="176" rx="88" ry="15" fill="#e2703d"/>
+            <rect x="160" y="278" width="50" height="16" rx="7" fill="#bf4318"/>
+            <!-- spoon (stirs on hover) -->
+            <g class="spoon">
+              <g transform="rotate(24 244 150)">
+                <rect x="238" y="52" width="12" height="122" rx="6" fill="#27221a"/>
+                <ellipse cx="244" cy="182" rx="21" ry="26" fill="#27221a"/>
+              </g>
+            </g>
+          </svg>
+          <span class="art-caption">Est. 2019 · The big pot</span>
+        </div>
+      </div>
+
+      <!-- live next-meal strip -->
+      <div class="next-meal rise d4" id="nextMeal" aria-live="off">
+        <div class="nm-left">
+          <span class="nm-dot" aria-hidden="true"></span>
+          <span class="nm-label" id="nmLabel">Next hot meal</span>
+        </div>
+        <p class="nm-main">
+          <strong id="nmDay">Thursday</strong>&nbsp;<span id="nmTime">6:00 pm</span>
+          <span aria-hidden="true">—</span> <em id="nmDish">Pie night</em>
+        </p>
+        <div class="nm-right">
+          <span class="nm-count" id="nmCount">…</span>
+          <a class="nm-link" href="#meals">The board</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Ticker ================= -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack">
+      <div class="ticker-group">
+        <span>Free hot meals — Tue · Thu · Sat</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>
+        <span>Pay what you can — or not</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>
+        <span>No questions asked, ever</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>
+        <span>Vegan &amp; gluten-free, always</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>
+        <span>Free cooking classes</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>
+        <span>Kids welcome</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Meals / menu board ================= -->
+  <section class="meals" id="meals">
+    <div class="wrap">
+      <div class="meals-head reveal">
+        <div>
+          <p class="eyebrow light">Hot meals</p>
+          <h2>The menu <em>board</em></h2>
+        </div>
+        <p class="meals-note">Three nights a week, 6:00–7:30 pm. Drop in, take away, or stay for seconds.Menus shift with the seasons and whatever our surplus growers bring us — that's the fun of it.</p>
+      </div>
+
+      <div class="board reveal">
+        <div class="board-top">
+          <span>This week at Second Spoon</span>
+          <span>6:00 – 7:30 pm · until the pots are empty</span>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Meal nights" id="boardTabs"></div>
+        <div class="dish" id="boardDish" role="tabpanel"></div>
+        <div class="board-foot">
+          <span>Takeaway boxes free</span>
+          <span>Seconds encouraged</span>
+          <span>Vegan + gluten-free at every meal</span>
+          <span>No ID, no queue-jumping</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Café ================= -->
+  <section class="cafe" id="cafe">
+    <div class="wrap cafe-grid">
+      <div class="cafe-copy reveal">
+        <p class="eyebrow">The café</p>
+        <h2>Pay what you can.<br><em>Or don't.</em> Seriously.</h2>
+        <p>The café is open Monday to Saturday, 9 till 3 — coffee, toasties, soup of the day, and whatever the bakers brought. If you can chip in, lovely: it keeps the lights on and someone else fed. If you can't, you're still our guest. Nobody's counting.</p>
+        <ul class="cafe-facts mono">
+          <li>Monday – Saturday · 9 am – 3 pm</li>
+          <li>Flat white, tea, toasties, soup, cake</li>
+          <li>Spare change lives in the jar by the till — take some if you need it</li>
+        </ul>
+        <div class="pay-play">
+          <p class="pp-label">Wondering what to pay? Have a play:</p>
+          <div class="pp-row">
+            <output id="payOut" for="payRange">£3.00</output>
+            <input type="range" id="payRange" min="0" max="10" step="0.5" value="3" aria-label="Try an example payment amount">
+          </div>
+          <p class="pp-msg" id="payMsg"></p>
+        </div>
+      </div>
+
+      <div class="cafe-art reveal">
+        <div class="receipt" aria-label="An illustrative café receipt where every price says: pay what you can">
+          <p class="r-head">SECOND SPOON CAFÉ</p>
+          <p class="r-sub">14 Salt Lane · till 03</p>
+          <div class="r-line"></div>
+          <p class="r-item"><span>Flat white</span><span>your call</span></p>
+          <p class="r-item"><span>Soup &amp; fresh bread</span><span>your call</span></p>
+          <p class="r-item"><span>Cheese toastie</span><span>your call</span></p>
+          <p class="r-item"><span>Slice of cake</span><span>your call</span></p>
+          <div class="r-line"></div>
+          <p class="r-item r-total"><span>TOTAL</span><span>pay what you can</span></p>
+          <div class="r-line"></div>
+          <p class="r-note">If you can't, you're still our guest.<br>Sit down. Eat.</p>
+          <p class="r-thanks">THANK YOU · SEE YOU TOMORROW</p>
+        </div>
+        <svg class="stamp" viewBox="0 0 130 130" aria-hidden="true">
+          <defs>
+            <path id="stampArc" d="M65 18a47 47 0 1 1 -0.01 0" fill="none"/>
+          </defs>
+          <circle cx="65" cy="65" r="61" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="65" cy="65" r="34" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <text><textPath href="#stampArc">EVERYONE EATS · NO ONE TURNED AWAY ·</textPath></text>
+          <path d="M65 47v22" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="65" cy="77" rx="6.5" ry="8.5" fill="currentColor"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Classes ================= -->
+  <section class="classes" id="classes">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Cooking classes</p>
+        <h2>Free classes. <em>You eat what you make.</em></h2>
+        <p class="classes-note">Small groups, all levels — from "I burn toast" to "I am the toast". You'll leave with full stomachs and the recipe. Under-12s welcome with a grown-up.</p>
+      </div>
+
+      <div class="class-list reveal">
+        <article class="class-row">
+          <div class="c-when mono"><b>Sat</b><br>monthly</div>
+          <div class="c-body">
+            <h3>Knife skills &amp; zero-waste cooking</h3>
+            <p>Bring a blunt knife, leave with sharp habits. We use every stem, leaf and peel — dinner included, waste not.</p>
+          </div>
+          <div class="c-meta mono">10:00 – 12:30<br>6 places left</div>
+          <button class="register" data-class="Knife skills &amp; zero-waste cooking">Register
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg>
+          </button>
+        </article>
+
+        <article class="class-row">
+          <div class="c-when mono"><b>Sat</b><br>monthly</div>
+          <div class="c-body">
+            <h3>Bread from scratch</h3>
+            <p>Flour, water, salt, time. You knead it (sorry). Take your loaf home warm and feel unbearably smug about it.</p>
+          </div>
+          <div class="c-meta mono">10:00 – 13:00<br>4 places left</div>
+          <button class="register" data-class="Bread from scratch">Register
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg>
+          </button>
+        </article>
+
+        <article class="class-row">
+          <div class="c-when mono"><b>Thu</b><br>monthly</div>
+          <div class="c-body">
+            <h3>Five-ingredient dinners</h3>
+            <p>Cheap, fast, genuinely delicious — built for people whose fridge currently holds three things and hope.</p>
+          </div>
+          <div class="c-meta mono">15:00 – 17:00<br>8 places left</div>
+          <button class="register" data-class="Five-ingredient dinners">Register
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg>
+          </button>
+        </article>
+      </div>
+
+      <p class="classes-foot mono reveal">Registering uses the same form as volunteering — one form, less admin, more cooking.</p>
+    </div>
+  </section>
+
+  <!-- ================= Volunteer ================= -->
+  <section class="volunteer" id="volunteer">
+    <div class="wrap vol-grid">
+      <div class="vol-copy reveal">
+        <p class="eyebrow light">Volunteer</p>
+        <h2>Lend a hand —<br><em>we'll put a spoon in it.</em></h2>
+        <p>No experience needed. If you can stir, carry, wash, smile, or stack chairs, you're qualified. Pick your nights below and Maria, our volunteer coordinator, will be in touch before your first shift.</p>
+        <div class="hands">
+          <p class="hands-count"><strong id="handsCount">7</strong> neighbours are on the roster this week:</p>
+          <div class="chips" id="chips"></div>
+        </div>
+      </div>
+
+      <div class="vol-card reveal">
+        <form id="volForm" novalidate>
+          <p class="form-note mono">One form, two minutes, warm hands guaranteed.</p>
+
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input type="text" id="f-name" autocomplete="name" placeholder="e.g. Aoife Brennan">
+            <p class="err" aria-live="polite"></p>
+          </div>
+
+          <div class="two-col">
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input type="email" id="f-email" autocomplete="email" placeholder="you@somewhere.org">
+              <p class="err" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone <span class="opt">(optional)</span></label>
+              <input type="tel" id="f-phone" autocomplete="tel" placeholder="07…">
+              <p class="err" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="field days">
+            <span class="label">When could you help?</span>
+            <div class="pills">
+              <label class="pill"><input type="checkbox" name="when" value="Tuesday evening"><span>Tuesday evening</span></label>
+              <label class="pill"><input type="checkbox" name="when" value="Thursday evening"><span>Thursday evening</span></label>
+              <label class="pill"><input type="checkbox" name="when" value="Saturday evening"><span>Saturday evening</span></label>
+              <label class="pill"><input type="checkbox" name="when" value="Weekday daytime (café)"><span>Weekday daytime (café)</span></label>
+            </div>
+            <p class="err" aria-live="polite"></p>
+          </div>
+
+          <div class="field roles">
+            <span class="label">What takes your fancy?</span>
+            <div class="role-grid">
+              <label class="role">
+                <input type="checkbox" name="role" value="Cooking &amp; prep">
+                <span class="role-box"></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v6"/><path d="M12 8.5c-3.6 0-5.8 2.9-5.8 6S9 20.5 12 20.5s5.8-2.9 5.8-6-2.2-6-5.8-6z"/><path d="M9.6 12c.9 2.2.9 4.6 0 6.8M14.4 12c-.9 2.2-.9 4.6 0 6.8"/></svg>
+                <span>Cooking &amp; prep</span>
+              </label>
+              <label class="role">
+                <input type="checkbox" name="role" value="Serving &amp; welcoming">
+                <span class="role-box"></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5h16"/><path d="M6.5 16.5a5.5 5.5 0 0 1 11 0"/><circle cx="12" cy="9.2" r="1.4"/></svg>
+                <span>Serving &amp; welcoming</span>
+              </label>
+              <label class="role">
+                <input type="checkbox" name="role" value="Washing up">
+                <span class="role-box"></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5S6 10.5 6 14.2a6 6 0 0 0 12 0c0-3.7-6-10.7-6-10.7z"/><path d="M9.4 14a2.7 2.7 0 0 0 1.9 2.5"/></svg>
+                <span>Washing up</span>
+              </label>
+              <label class="role">
+                <input type="checkbox" name="role" value="Food rescue &amp; shopping">
+                <span class="role-box"></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.5h15l-1.8 9a2 2 0 0 1-2 1.6H8.3a2 2 0 0 1-2-1.6l-1.8-9z"/><path d="M9 9.5 12 4l3 5.5"/><path d="M9.7 12.5l.5 4M14.3 12.5l-.5 4"/></svg>
+                <span>Food rescue &amp; shopping</span>
+              </label>
+              <label class="role">
+                <input type="checkbox" name="role" value="Join a cooking class" id="interest-class">
+                <span class="role-box"></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5c-2-1.5-5-2-8-2v15c3 0 6 .5 8 2 2-1.5 5-2 8-2v-15c-3 0-6 .5-8 2z"/><path d="M12 5.5v15"/></svg>
+                <span>Join a class</span>
+              </label>
+              <label class="role">
+                <input type="checkbox" name="role" value="Teach a class">
+                <span class="role-box"></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.2A3.3 3.3 0 0 1 8.6 3.8a4.6 4.6 0 0 1 6.8 0 3.3 3.3 0 0 1 1.1 6.4V15h-9v-4.8z"/><path d="M7.5 15h9v3.2a1.3 1.3 0 0 1-1.3 1.3H8.8a1.3 1.3 0 0 1-1.3-1.3V15z"/></svg>
+                <span>Teach a class</span>
+              </label>
+            </div>
+            <p class="err" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="f-notes">Anything we should know? <span class="opt">(optional)</span></label>
+            <textarea id="f-notes" rows="3" placeholder="Allergies, expertise, a joke for the noticeboard…"></textarea>
+            <p class="err" aria-live="polite"></p>
+          </div>
+
+          <button class="btn primary on-cream" type="submit">Put me on the roster</button>
+          <p class="form-fine mono">We'll only use your details to organise shifts. No newsletters, no nonsense.</p>
+        </form>
+
+        <div class="vol-success" id="volSuccess" hidden>
+          <svg class="vs-check" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="3"/>
+            <path class="vs-tick" d="M21 33.5l7.5 7.5L44 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3 id="vsTitle">You're in!</h3>
+          <p id="vsBody"></p>
+          <button class="btn on-cream" id="vsAgain" type="button">Sign up someone else</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= Footer ================= -->
+<footer class="site-foot">
+  <div class="wrap">
+    <h2 class="foot-title reveal">See you at the <em>table</em>.</h2>
+    <div class="foot-grid reveal">
+      <div>
+        <h4>Find us</h4>
+        <p>14 Salt Lane<br>Old Brewery Yard<br>(behind the bakery — follow the smell)</p>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <ul>
+          <li>Hot meals — Tue, Thu, Sat · 6:00–7:30 pm</li>
+          <li>Café — Mon–Sat · 9 am–3 pm</li>
+          <li>Classes — most Saturdays</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Say hello</h4>
+        <p>
+          <a href="mailto:hello@secondspoon.org">hello@secondspoon.org</a><br>
+          <a href="tel:+441632960417">01632 960 417</a><br>
+          <span>Instagram: @secondspoon</span>
+        </p>
+      </div>
+    </div>
+    <div class="foot-bar mono">
+      <span>© <span id="yr"></span> Second Spoon Community Kitchen</span>
+      <span>Run by neighbours, for neighbours. Everyone is welcome here — no exceptions.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= Toast ================= -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8"/><ellipse cx="12" cy="16" rx="4.5" ry="5.5"/></svg>
+  <span id="toastMsg"></span>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  const $  = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+
+  /* ---------- data ---------- */
+  const MEALS = [
+    { day:2, name:'Tuesday', title:'Slow-cooker night',
+      dish:'Chicken & chickpea korma, saffron rice, cucumber salad',
+      veg:'Coconut & squash korma — vegan, and honestly the better one',
+      pud:'rice pudding & jam' },
+    { day:4, name:'Thursday', title:'Pie night',
+      dish:'Beef & ale pie, buttery mash, peas, proper gravy',
+      veg:'Leek, mushroom & potato pie — vegan & gluten-free',
+      pud:'stewed apples & custard' },
+    { day:6, name:'Saturday', title:'Soup & bread night',
+      dish:'Roast tomato & white bean soup, fresh bread, cheese bits',
+      veg:'The soup is already vegan — lucky you',
+      pud:'whatever the bakers brought' }
+  ];
+  const DAYNAMES = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const pad = n => String(n).padStart(2,'0');
+  const LEAF = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 18.5C5.5 9.5 12 4.5 19.5 4.5c0 8-5 15-14 14z"/><path d="M5.5 18.5c3-5 6.5-8 10-10"/></svg>';
+  const BOWLIC = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11h15a7.5 7.5 0 0 1-15 0z"/><path d="M9.5 19h5"/></svg>';
+
+  /* ---------- menu board tabs ---------- */
+  const tabsEl = $('#boardTabs'), dishEl = $('#boardDish');
+  let selected = 0;
+
+  function selectMeal(i){
+    selected = i;
+    $$('.tab').forEach((t,j)=>{
+      t.classList.toggle('active', j===i);
+      t.setAttribute('aria-selected', j===i);
+    });
+    const m = MEALS[i];
+    dishEl.classList.remove('show');
+    void dishEl.offsetWidth; /* restart the fade */
+    dishEl.innerHTML =
+      '<p class="dish-kicker mono">6:00 – 7:30 pm · ' + m.name + '</p>' +
+      '<h3 class="dish-name">' + m.dish + '</h3>' +
+      '<p class="dish-line">' + LEAF + '<span>' + m.veg + '</span></p>' +
+      '<p class="dish-line">' + BOWLIC + '<span>Pudding: ' + m.pud + '</span></p>';
+    dishEl.classList.add('show');
+  }
+
+  MEALS.forEach((m,i)=>{
+    const b = document.createElement('button');
+    b.className = 'tab';
+    b.setAttribute('role','tab');
+    b.innerHTML = '<span class="tab-day">' + m.name + '</span><span class="tab-sub">' + m.title + '</span>';
+    b.addEventListener('click', ()=>selectMeal(i));
+    tabsEl.appendChild(b);
+  });
+
+  /* ---------- next-meal countdown ---------- */
+  const nm = {
+    box:$('#nextMeal'), label:$('#nmLabel'), day:$('#nmDay'),
+    time:$('#nmTime'), dish:$('#nmDish'), count:$('#nmCount')
+  };
+  const mealOn = d => MEALS.find(m => m.day === d);
+
+  function updateNext(){
+    const now = new Date();
+    const mins = now.getHours()*60 + now.getMinutes();
+    const tonight = mealOn(now.getDay());
+
+    if (tonight && mins >= 1080 && mins < 1170){        /* 18:00–19:30 */
+      nm.box.classList.add('live');
+      nm.label.textContent = 'Serving now';
+      nm.day.textContent  = tonight.title;
+      nm.time.textContent = 'until 7:30 pm';
+      nm.dish.textContent = 'the pots are on — come in, bring a friend';
+      return;
+    }
+    nm.box.classList.remove('live');
+
+    let at = null, mm = null;
+    for (let i=0; i<8 && !at; i++){
+      const dt = new Date(now);
+      dt.setDate(now.getDate()+i);
+      dt.setHours(18,0,0,0);
+      const m = mealOn(dt.getDay());
+      if (m && dt > now){ at = dt; mm = m; }
+    }
+    const s = Math.floor((at - now)/1000);
+    const dd = Math.floor(s/86400), hh = Math.floor(s%86400/3600),
+          mi = Math.floor(s%3600/60), ss = s%60;
+    nm.day.textContent  = dd===0 ? 'Tonight' : dd===1 ? 'Tomorrow' : DAYNAMES[at.getDay()];
+    nm.time.textContent = '6:00 pm';
+    nm.dish.textContent = mm.title;
+    nm.count.textContent = 'in ' + (dd>0 ? dd+'d ' : '') + pad(hh)+'h '+pad(mi)+'m '+pad(ss)+'s';
+  }
+  updateNext();
+  setInterval(updateNext, 1000);
+
+  /* open the board on whichever night is coming up */
+  const now0 = new Date();
+  const upcoming = MEALS.find(m => m.day > now0.getDay()) || MEALS[0];
+  const tonightIsMealNight = mealOn(now0.getDay()) &&
+    (now0.getHours()*60+now0.getMinutes()) < 1170;
+  selectMeal(tonightIsMealNight ? MEALS.indexOf(mealOn(now0.getDay())) : MEALS.indexOf(upcoming));
+
+  /* ---------- ticker: duplicate the group for a seamless loop ---------- */
+  const tt = $('#tickerTrack');
+  if (tt) tt.appendChild(tt.firstElementChild.cloneNode(true));
+
+  /* ---------- café pay-what-you-can slider ---------- */
+  const payMsgs = [
+    [0,   "Nothing at all — genuinely fine. Come in, sit down, eat."],
+    [0.5, "A coin in the jar. Every little helps, truly."],
+    [2,   "Covers your coffee. You keep us brewing."],
+    [3.5, "Covers yours and chips in for a neighbour's soup."],
+    [6,   "That's lunch for someone who couldn't pay today. Thank you."],
+    [8.5, "You've just bought tomorrow's bread for the toasties. Legend."]
+  ];
+  const payRange = $('#payRange'), payOut = $('#payOut'), payMsg = $('#payMsg');
+  function updatePay(){
+    const v = parseFloat(payRange.value);
+    payOut.textContent = '£' + v.toFixed(2);
+    let msg = payMsgs[0][1];
+    payMsgs.forEach(([t,m])=>{ if (v >= t) msg = m; });
+    payMsg.textContent = msg;
+  }
+  payRange.addEventListener('input', updatePay);
+  updatePay();
+
+  /* ---------- toast ---------- */
+  let toastTimer;
+  function toast(msg){
+    const t = $('#toast');
+    $('#toastMsg').textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>t.classList.remove('show'), 4200);
+  }
+
+  /* ---------- class registration ---------- */
+  $$('.register').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const cls = btn.dataset.class;
+      $('#interest-class').checked = true;
+      const note = $('#f-notes');
+      if (!note.value.includes(cls)){
+        note.value = (note.value ? note.value + ' ' : '') +
+          'I\'d like to join the class: "' + cls + '".';
+      }
+      document.getElementById('volunteer').scrollIntoView({behavior:'smooth'});
+      setTimeout(()=>$('#f-name').focus({preventScroll:true}), 650);
+      toast('Noted — tell us who you are below and we\'ll save you a spot.');
+    });
+  });
+
+  /* ---------- volunteer roster (kept in this browser) ---------- */
+  const SEED = ['Amara','Declan','Rosa','Yi Wen','Tom','Priya','Sam'];
+  const KEY  = 'second-spoon-roster';
+  const loadRoster = () => {
+    try { return JSON.parse(localStorage.getItem(KEY) || '[]'); }
+    catch(e){ return []; }
+  };
+  function renderChips(popLast){
+    const extra = loadRoster();
+    $('#handsCount').textContent = SEED.length + extra.length;
+    const box = $('#chips');
+    box.innerHTML = '';
+    const names = SEED.concat(extra.map(s => s.name.trim().split(/\s+/)[0]));
+    names.forEach((n,i)=>{
+      const c = document.createElement('span');
+      c.className = 'chip' + (popLast && i === names.length-1 ? ' pop' : '');
+      c.textContent = n;
+      box.appendChild(c);
+    });
+  }
+  renderChips(false);
+
+  /* ---------- form ---------- */
+  const form = $('#volForm');
+  const setErr = (input, msg) => {
+    const f = input.closest('.field');
+    f.classList.add('bad');
+    const e = f.querySelector('.err');
+    if (e) e.textContent = msg;
+  };
+  form.querySelectorAll('input, textarea').forEach(el=>{
+    el.addEventListener('input', ()=>el.closest('.field').classList.remove('bad'));
+  });
+  form.querySelectorAll('.pill input, .role input').forEach(el=>{
+    el.addEventListener('change', ()=>el.closest('.field').classList.remove('bad'));
+  });
+
+  const joinList = a =>
+    a.length <= 1 ? a.join('') :
+    a.length === 2 ? a[0] + ' and ' + a[1] :
+    a.slice(0,-1).join(', ') + ' and ' + a[a.length-1];
+
+  form.addEventListener('submit', e=>{
+    e.preventDefault();
+    form.querySelectorAll('.field.bad').forEach(f=>f.classList.remove('bad'));
+
+    const name  = $('#f-name'), email = $('#f-email');
+    const days  = $$('.pill input:checked').map(i=>i.value);
+    let ok = true;
+
+    if (name.value.trim().length < 2){
+      setErr(name, 'Tell us your name — even just a first name.'); ok = false;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())){
+      setErr(email, 'That email doesn\'t look quite right.'); ok = false;
+    }
+    if (!days.length){
+      setErr($('.pills input'), 'Pick at least one time that suits you.'); ok = false;
+    }
+    if (!ok){ toast('A couple of fields need a look before we can ladle you in.'); return; }
+
+    const signup = {
+      name: name.value.trim(),
+      email: email.value.trim(),
+      days,
+      roles: $$('.role input:checked').map(i=>i.value),
+      note: $('#f-notes').value.trim(),
+      at: Date.now()
+    };
+    const roster = loadRoster();
+    roster.push(signup);
+    try { localStorage.setItem(KEY, JSON.stringify(roster)); } catch(err){}
+
+    const first = signup.name.split(/\s+/)[0];
+    $('#vsTitle').textContent = 'You\'re in, ' + first + '!';
+    $('#vsBody').innerHTML =
+      'You\'re on the roster for <strong>' + joinList(days) + '</strong>. ' +
+      'Maria will be in touch before your first shift — and yes, volunteers eat first.';
+    form.hidden = true;
+    const success = $('#volSuccess');
+    success.hidden = false;
+    renderChips(true);
+    toast('You\'re on the roster, ' + first + '. Bring an apron if you have one.');
+  });
+
+  $('#vsAgain').addEventListener('click', ()=>{
+    $('#volSuccess').hidden = true;
+    form.reset();
+    form.hidden = false;
+    $('#f-name').focus();
+  });
+
+  /* ---------- header, mobile menu, active links ---------- */
+  const head = $('#siteHead'), menuBtn = $('#menuBtn');
+  window.addEventListener('scroll', ()=>head.classList.toggle('scrolled', scrollY > 8), {passive:true});
+  head.classList.toggle('scrolled', scrollY > 8);
+
+  menuBtn.addEventListener('click', ()=>{
+    const open = head.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  $$('.site-nav a').forEach(a=>{
+    a.addEventListener('click', ()=>{
+      head.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+    });
+  });
+
+  const navLinks = $$('.site-nav a[data-sec]');
+  const secObserver = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if (en.isIntersecting){
+        navLinks.forEach(a=>a.classList.toggle('active', a.dataset.sec === en.target.id));
+      }
+    });
+  }, {rootMargin:'-40% 0px -55% 0px'});
+  ['meals','cafe','classes','volunteer'].forEach(id=>{
+    const el = document.getElementById(id);
+    if (el) secObserver.observe(el);
+  });
+
+  /* ---------- reveal on scroll ---------- */
+  const revObserver = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if (en.isIntersecting){
+        en.target.classList.add('in');
+        revObserver.unobserve(en.target);
+      }
+    });
+  }, {threshold:.12});
+  $$('.reveal').forEach(el=>revObserver.observe(el));
+
+  /* ---------- misc ---------- */
+  $('#yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

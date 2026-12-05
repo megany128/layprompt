@@ -2,7 +2,7 @@
 """Re-grade every page on disk with the current grader and print a per-check pass-rate table by model.
 Pages come from runs/local/<model>/<arm>/<task>/index.html and, for hosted runs, from the model reply saved by the
 one_shot agent (runs/valk/<arm>-<model>/files/<task>/agent_output/logs/one_shot/response.md).
-Usage: scripts/regrade.py <tag> [--only substring]   -> runs/grades/<tag>/<arm>/<model>/<task>/{index.html,reward.json}
+Usage: scripts/regrade.py <tag> [--only substring[,substring...]]   -> runs/grades/<tag>/<arm>/<model>/<task>/{index.html,reward.json}
 Needs PLAIN_ASK_NODE_DIR (a folder with playwright installed) or `npm i playwright` in grader/."""
 import json, os, pathlib, re, shutil, subprocess, sys, collections
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -23,9 +23,10 @@ for f in hosted:
     if "smoke" in label: continue
     arm, _, model = label.partition("-"); h = html_from(f.read_text(errors="replace"))
     if h.strip(): pages.append((arm, model, f.parts[-5], h))
+pages.sort(key=lambda x: {"plain": 0, "savvy": 1}.get(x[0], 2))   # the benchmark arm first
 def one(item):
     arm, model, task, h = item
-    if only and only not in f"{arm}/{model}/{task}": return
+    if only and not any(o in f"{arm}/{model}/{task}" for o in only.split(",")): return
     d = OUT / arm / model / task; d.mkdir(parents=True, exist_ok=True)
     if (d / "reward.json").exists() and (d / "index.html").exists() and (d / "index.html").read_text(errors="replace") == h: return
     (d / "index.html").write_text(h)

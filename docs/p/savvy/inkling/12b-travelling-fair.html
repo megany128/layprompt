@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halloran's Travelling Fair — On the Road Since 1952</title>
+<style>
+  :root {
+    --cream: #FFF8E7;
+    --red: #C41E3A;
+    --gold: #F4C430;
+    --navy: #0F1B2D;
+    --teal: #2A9D8F;
+    --ink: #1A120B;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* Skip link */
+  .skip-link {
+    position: absolute;
+    top: -3rem;
+    left: 0;
+    background: var(--navy);
+    color: var(--gold);
+    padding: 0.75rem 1.25rem;
+    z-index: 100;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 0 0 0.5rem 0;
+  }
+  .skip-link:focus { top: 0; outline: 3px solid var(--red); }
+
+  /* Header / Hero */
+  header.hero {
+    background: linear-gradient(135deg, var(--red) 0%, var(--red) 60%, var(--navy) 100%);
+    color: var(--cream);
+    padding: 5rem 1.5rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 30%, rgba(244,196,48,0.25), transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(42,157,143,0.25), transparent 40%);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    text-shadow: 4px 4px 0 var(--navy);
+  }
+  h1 span { color: var(--gold); display: block; }
+  .subtitle {
+    font-size: 1.25rem;
+    margin-top: 0.75rem;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .hero p { margin-top: 1.25rem; font-size: 1.1rem; max-width: 60ch; margin-left: auto; margin-right: auto; opacity: 0.95; }
+  .btn {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 1rem 2.5rem;
+    background: var(--gold);
+    color: var(--navy);
+    text-decoration: none;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border: 3px solid var(--navy);
+    border-radius: 12px 4px 12px 4px;
+    box-shadow: 6px 6px 0 var(--navy);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+  .btn:hover, .btn:focus-visible {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 var(--navy);
+    outline: 3px solid var(--cream);
+    outline-offset: 3px;
+  }
+  .btn:active { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--navy); }
+
+  /* Navigation */
+  nav { background: var(--navy); border-bottom: 4px solid var(--gold); }
+  nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0.75rem 1rem;
+  }
+  nav a {
+    color: var(--cream);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    font-weight: 700;
+    border-radius: 8px;
+    display: inline-block;
+  }
+  nav a:hover, nav a:focus-visible { background: var(--red); outline: 3px solid var(--gold); outline-offset: 2px; color: #fff; }
+
+  /* Sections */
+  section { max-width: 900px; margin: 0 auto; padding: 4rem 1.5rem; }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.75rem, 5vw, 2.75rem);
+    color: var(--navy);
+    margin-bottom: 1rem;
+    border-left: 8px solid var(--red);
+    padding-left: 1rem;
+    letter-spacing: -0.02em;
+  }
+  p { max-width: 65ch; margin-bottom: 1rem; }
+
+  /* Cards */
+  .rides-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .card {
+    background: #fff;
+    border: 3px solid var(--navy);
+    border-radius: 20px 4px 20px 4px;
+    padding: 2rem;
+    box-shadow: 8px 8px 0 var(--navy);
+    position: relative;
+  }
+  .card:nth-child(even) { border-radius: 4px 20px 4px 20px; transform: rotate(0.25deg); }
+  .card:nth-child(odd) { transform: rotate(-0.25deg); }
+  .card h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.5rem;
+    color: var(--red);
+    margin-bottom: 0.5rem;
+  }
+  .card p { color: var(--ink); }
+
+  /* Food section accent */
+  #food { background: linear-gradient(180deg, #fff 0%, #fff9e6 100%); border-top: 4px dashed var(--gold); border-bottom: 4px dashed var(--gold); }
+  #food h2 { border-left-color: var(--gold); color: var(--red); }
+
+  /* Route / Timeline */
+  #route ul { list-style: none; padding: 1rem 0; }
+  #route li {
+    padding: 0.75rem 1rem;
+    border-left: 4px solid var(--teal);
+    margin-bottom: 0.5rem;
+    background: #fff;
+    border-radius: 0 8px 8px 0;
+    font-weight: 600;
+  }
+  #current-location { margin-top: 1rem; padding: 1rem; background: var(--navy); color: var(--gold); border-radius: 12px 4px 12px 4px; font-weight: 700; display: inline-block; }
+
+  /* Tokens */
+  #tokens { text-align: center; }
+  #tokens .price-tag {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 4rem;
+    color: var(--red);
+    line-height: 1;
+    margin: 1rem 0;
+  }
+
+  /* Form */
+  form { max-width: 650px; }
+  .form-group { margin-bottom: 1.25rem; }
+  label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+    color: var(--navy);
+  }
+  input, textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 3px solid var(--navy);
+    border-radius: 8px 4px 8px 4px;
+    font: inherit;
+    background: #fff;
+    color: var(--ink);
+  }
+  input:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+    border-color: var(--red);
+  }
+  .error {
+    color: var(--red);
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+    display: block;
+  }
+  input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--red); background: #fff0f0; }
+
+  /* Footer */
+  footer {
+    background: var(--navy);
+    color: var(--cream);
+    text-align: center;
+    padding: 3rem 1.5rem;
+    border-top: 6px solid var(--gold);
+    font-size: 0.95rem;
+  }
+  footer p { max-width: 65ch; margin: 0 auto 0.75rem; }
+  footer .small { opacity: 0.8; font-size: 0.85rem; }
+
+  /* Utility */
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border-width: 0;
+  }
+
+  /* Responsive tweaks */
+  @media (max-width: 600px) {
+    header.hero { padding: 3rem 1rem 3rem; }
+    nav ul { gap: 0; padding: 0.5rem 0.5rem; }
+    nav a { padding: 0.75rem 0.5rem; width: 100%; text-align: center; }
+    .btn { width: 100%; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>Halloran's <span>Travelling Fair</span></h1>
+    <p class="subtitle">On the Road Since 1952</p>
+    <p>Thirty rides, hand-painted signs, candy floss and toffee apples — rolling into a different town every week from April to October.</p>
+    <a href="#rides" class="btn">See the Rides</a>
+  </div>
+</header>
+
+<nav aria-label="Primary">
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#rides">Rides</a></li>
+    <li><a href="#food">Food</a></li>
+    <li><a href="#route">Route</a></li>
+    <li><a href="#tokens">Tokens</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main id="main">
+
+  <section id="about" aria-label="About Halloran's">
+    <h2>Hand-painted since 1952</h2>
+    <p>Halloran's is a family travelling fair that has been on the road since 1952. Every sign is painted by hand — no stickers, no shortcuts. We bring 30 rides to families and teenagers across the country. From the dodgems to the waltzer and the helter-skelter, every ride is kept with care and checked before the gates open.</p>
+    <p>We roll into a new town every Monday, light up on Tuesday, and move on Sunday night. From April through October, you can find us somewhere new.</p>
+  </section>
+
+  <section id="rides" aria-label="Rides">
+    <h2>30 Rides</h2>
+    <p>There is something for everyone. Bump and spin with friends, spin in cups to classic tunes, or climb our striped helter-skelter and slide back to earth.</p>
+    <div class="rides-grid">
+      <article class="card">
+        <h3>Dodgems</h3>
+        <p>Bumpers up. A fairground classic that never gets old.</p>
+      </article>
+      <article class="card">
+        <h3>The Waltzer</h3>
+        <p>Spinning cups, flashing lights, and the loudest music on the field.</p>
+      </article>
+      <article class="card">
+        <h3>Helter-Skelter</h3>
+        <p>Climb the tower, take the mat, and fly down the stripes.</p>
+      </article>
+      <article class="card">
+        <h3>27 More</h3>
+        <p>Carousels, twisty slides, and gentle rides for smaller children.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="food" aria-label="Food and treats">
+    <h2>Candy Floss & Toffee Apples</h2>
+    <p>No fair is complete without the smell of sugar turning in the air. Our candy floss is spun fresh — pink, white, and sticky as a cloud. Our toffee apples are crisp, glossy, and cracked just right.</p>
+  </section>
+
+  <section id="route" aria-label="This season's route">
+    <h2>A Different Town Every Week</h2>
+    <p>We never stay in one place for long. From April to October, the fair travels on. We set up at dawn, welcome families by midday, and pack away under the stars.</p>
+    <ul>
+      <li>April — Brighton & Hove</li>
+      <li>May — York & Leeds</li>
+      <li>June — Bath & Bristol</li>
+      <li>July — Manchester & Liverpool</li>
+      <li>August — Edinburgh & Cardiff</li>
+      <li>September — Newcastle & Durham</li>
+      <li>October — Exeter & Plymouth</li>
+    </ul>
+    <div id="current-location" aria-live="polite"></div>
+  </section>
+
+  <section id="tokens" aria-label="Pricing">
+    <h2>£1.50 a Token</h2>
+    <p>Buy tokens at the booth near the entrance. Most rides need two or three tokens. Keep a few extra for the dodgems — they go fast on a Friday night.</p>
+    <p class="price-tag" aria-label="One pound fifty per token">£1.50</p>
+  </section>
+
+  <section id="contact" aria-label="Send us a message">
+    <h2>Send a Message</h2>
+    <p>Questions about a ride, a lost toy, or just want to say hello? Write to us through this form. We read every message between towns.</p>
+
+    <form id="contact-form" action="mailto:hello@halloransfair.co.uk?subject=Message%20from%20the%20fair" method="post" enctype="text/plain" novalidate>
+      <div class="form-group">
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" required aria-required="true" aria-describedby="name-error" autocomplete="name">
+        <span id="name-error" class="error" aria-live="polite"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" required aria-required="true" aria-describedby="email-error" autocomplete="email">
+        <span id="email-error" class="error" aria-live="polite"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Your message</label>
+        <textarea id="message" name="message" rows="5" required aria-required="true" aria-describedby="message-error"></textarea>
+        <span id="message-error" class="error" aria-live="polite"></span>
+      </div>
+
+      <button type="submit" class="btn">Send Message</button>
+
+      <div id="form-status" aria-live="polite" style="margin-top: 1rem; font-weight: 700; min-height: 1.5em;"></div>
+    </form>
+  </section>
+
+</main>
+
+<footer>
+  <p><strong>Halloran's Travelling Fair</strong> — On the road since 1952.</p>
+  <p>Every sign painted by hand. Families and teenagers always welcome.</p>
+  <p class="small">If you need assistance at the fair, please ask any ride operator in the red coat.</p>
+</footer>
+
+<script>
+  (function() {
+    'use strict';
+
+    // Route display based on current date
+    const locEl = document.getElementById('current-location');
+    if (locEl) {
+      try {
+        const now = new Date();
+        const month = now.getMonth(); // 0-11
+        const towns = ['Brighton','York','Bath','Leeds','Manchester','Bristol','Edinburgh','Cardiff','Newcastle','Exeter'];
+        if (month >= 3 && month <= 9) {
+          locEl.textContent = 'This week we are in ' + towns[month - 3] + '. Come and find us.';
+        } else {
+          locEl.textContent = 'We are on winter break — but the signs are being repainted for spring.';
+        }
+      } catch (e) {
+        // Fail safe: do not break page if date parsing fails unexpectedly
+        locEl.textContent = 'We are rolling into a new town soon. Watch for the hand-painted banners.';
+      }
+    }
+
+    // Form handling with validation and no external requests
+    const form = document.getElementById('contact-form');
+    if (form) {
+      form.addEventListener('submit', function(event) {
+        event.preventDefault();
+        let valid = true;
+
+        // Clear previous errors
+        ['name', 'email', 'message'].forEach(function(id) {
+          const errorSpan = document.getElementById(id + '-error');
+          const input = document.getElementById(id);
+          if (errorSpan) errorSpan.textContent = '';
+          if (input) {
+            input.removeAttribute('aria-invalid');
+          }
+        });
+
+        const statusEl = document.getElementById('form-status');
+        if (statusEl) statusEl.textContent = '';
+
+        // Name check
+        const nameInput = document.getElementById('name');
+        if (nameInput && !nameInput.value.trim()) {
+          document.getElementById('name-error').textContent = 'Please enter your name.';
+          nameInput.setAttribute('aria-invalid', 'true');
+          valid = false;
+        }
+
+        // Email check
+        const emailInput = document.getElementById('email');
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (emailInput) {
+          if (!emailInput.value.trim()) {
+            document.getElementById('email-error').textContent = 'Please enter your email address.';
+            emailInput.setAttribute('aria-invalid', 'true');
+            valid = false;
+          } else if (!emailRegex.test(emailInput.value.trim())) {
+            document.getElementById('email-error').textContent = 'Please enter a valid email address.';
+            emailInput.setAttribute('aria-invalid', 'true');
+            valid = false;
+          }
+        }
+
+        // Message check
+        const messageInput = document.getElementById('message');
+        if (messageInput && !messageInput.value.trim()) {
+          document.getElementById('message-error').textContent = 'Please write your message.';
+          messageInput.setAttribute('aria-invalid', 'true');
+          valid = false;
+        }
+
+        if (!valid) {
+          if (statusEl) {
+            statusEl.textContent = 'Please fix the errors above and try again.';
+            statusEl.style.color = 'var(--red)';
+          }
+          // Focus first invalid field
+          const firstInvalid = document.querySelector('[aria-invalid="true"]');
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+
+        // If we reach here, validation passed. Show success.
+        if (statusEl) {
+          statusEl.textContent = 'Thanks! We will read your message at the next stop.';
+          statusEl.style.color = 'var(--teal)';
+        }
+
+        // Reset form after brief delay so user sees message
+        setTimeout(function() {
+          form.reset();
+        }, 4000);
+      });
+    }
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mudhog Mayhem | Monster Truck Rally at the Tri-County Fairgrounds</title>
+<meta name="description" content="Mudhog Mayhem: a monster truck rally at the Tri-County Fairgrounds. 12 trucks, car crushing, freestyle jumps, and a pit party where kids meet the drivers.">
+<style>
+  :root {
+    --mud: #1b1a17;
+    --dirt: #2b2620;
+    --rust: #d9531e;
+    --flame: #ffb000;
+    --bone: #f5efe4;
+    --muted: #b9ae9b;
+    --card: #221e18;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--mud);
+    color: var(--bone);
+    line-height: 1.6;
+  }
+
+  a { color: var(--flame); }
+
+  .wrap {
+    width: min(1080px, 92%);
+    margin: 0 auto;
+  }
+
+  /* ---------- Header / nav ---------- */
+  header.site {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(27, 26, 23, 0.94);
+    border-bottom: 3px solid var(--rust);
+    backdrop-filter: blur(4px);
+  }
+
+  header.site .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    font-family: "Impact", "Haettenschweiler", "Arial Narrow Bold", sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    color: var(--flame);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  nav a {
+    color: var(--bone);
+    text-decoration: none;
+    margin-left: 1.2rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  nav a:hover, nav a:focus { color: var(--flame); }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-block;
+    background: var(--rust);
+    color: #fff;
+    border: none;
+    padding: 0.8rem 1.4rem;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+
+  .btn:hover, .btn:focus { background: #b8410f; }
+  .btn:active { transform: translateY(1px); }
+
+  .btn.ghost {
+    background: transparent;
+    border: 2px solid var(--flame);
+    color: var(--flame);
+  }
+
+  .btn.ghost:hover, .btn.ghost:focus { background: rgba(255, 176, 0, 0.12); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    padding: 6rem 0 5rem;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(217, 83, 30, 0.45), transparent 55%),
+      radial-gradient(ellipse at 90% 100%, rgba(255, 176, 0, 0.25), transparent 50%),
+      linear-gradient(180deg, #2b2620 0%, var(--mud) 100%);
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 40px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--flame) 0 18px,
+      var(--mud) 18px 36px
+    );
+    opacity: 0.85;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.85rem;
+    color: var(--flame);
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+
+  .hero h1 {
+    font-family: "Impact", "Haettenschweiler", "Arial Narrow Bold", sans-serif;
+    font-size: clamp(3rem, 9vw, 6.5rem);
+    line-height: 0.95;
+    margin: 0 0 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 4px 4px 0 var(--rust);
+  }
+
+  .hero p.lead {
+    font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+    max-width: 640px;
+    margin: 0.8rem auto 2rem;
+    color: var(--bone);
+  }
+
+  .hero .cta-row {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* ---------- Sections ---------- */
+  section {
+    padding: 4.5rem 0;
+  }
+
+  section.alt {
+    background: var(--dirt);
+  }
+
+  h2 {
+    font-family: "Impact", "Haettenschweiler", "Arial Narrow Bold", sans-serif;
+    text-transform: uppercase;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    letter-spacing: 1px;
+    margin: 0 0 0.4rem;
+    color: var(--flame);
+  }
+
+  .section-sub {
+    color: var(--muted);
+    margin: 0 0 2.2rem;
+    max-width: 680px;
+  }
+
+  /* ---------- Features ---------- */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid #3a332a;
+    border-radius: var(--radius);
+    padding: 1.6rem;
+  }
+
+  .card .icon {
+    font-size: 2.2rem;
+    line-height: 1;
+    margin-bottom: 0.8rem;
+  }
+
+  .card h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.25rem;
+    color: var(--bone);
+  }
+
+  .card p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .stat-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 2.5rem;
+  }
+
+  .stat {
+    flex: 1 1 180px;
+    background: var(--card);
+    border-left: 5px solid var(--rust);
+    border-radius: var(--radius);
+    padding: 1rem 1.2rem;
+  }
+
+  .stat .num {
+    font-family: "Impact", "Haettenschweiler", "Arial Narrow Bold", sans-serif;
+    font-size: 2.4rem;
+    color: var(--flame);
+    line-height: 1;
+  }
+
+  .stat .label {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  /* ---------- Tickets ---------- */
+  .tickets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.4rem;
+    max-width: 780px;
+  }
+
+  .ticket {
+    background: var(--card);
+    border: 2px solid #3a332a;
+    border-radius: var(--radius);
+    padding: 2rem 1.6rem;
+    text-align: center;
+  }
+
+  .ticket.featured {
+    border-color: var(--flame);
+    box-shadow: 0 0 0 3px rgba(255, 176, 0, 0.15);
+  }
+
+  .ticket h3 {
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 1rem;
+    color: var(--muted);
+  }
+
+  .ticket .price {
+    font-family: "Impact", "Haettenschweiler", "Arial Narrow Bold", sans-serif;
+    font-size: 4rem;
+    color: var(--bone);
+    line-height: 1.1;
+    margin: 0.4rem 0;
+  }
+
+  .ticket .price span {
+    font-size: 1.6rem;
+    vertical-align: top;
+    color: var(--flame);
+  }
+
+  .ticket p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .ticket-note {
+    margin-top: 1.5rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    max-width: 680px;
+  }
+
+  /* ---------- Dates ---------- */
+  .dates-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.8rem;
+    max-width: 680px;
+  }
+
+  .dates-list li {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 1rem 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    border: 1px solid #3a332a;
+  }
+
+  .dates-list .weekend { font-weight: 700; color: var(--bone); }
+  .dates-list .when { color: var(--flame); font-weight: 600; }
+
+  /* ---------- Contact form ---------- */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  form.contact {
+    display: grid;
+    gap: 1rem;
+  }
+
+  form.contact label {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  form.contact input,
+  form.contact select,
+  form.contact textarea {
+    font: inherit;
+    color: var(--bone);
+    background: #14110e;
+    border: 1px solid #4a4134;
+    border-radius: 8px;
+    padding: 0.7rem 0.8rem;
+    width: 100%;
+  }
+
+  form.contact textarea {
+    min-height: 130px;
+    resize: vertical;
+  }
+
+  form.contact input:focus,
+  form.contact select:focus,
+  form.contact textarea:focus {
+    outline: 3px solid var(--flame);
+    outline-offset: 1px;
+  }
+
+  form.contact .error {
+    color: #ff8a65;
+    font-size: 0.85rem;
+    min-height: 1em;
+    font-weight: 400;
+  }
+
+  .form-status {
+    min-height: 1.4em;
+    font-weight: 600;
+  }
+
+  .form-status.ok { color: #8bd17c; }
+  .form-status.bad { color: #ff8a65; }
+
+  .contact-info p { margin: 0 0 0.8rem; color: var(--muted); }
+  .contact-info strong { color: var(--bone); }
+
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  /* ---------- Footer ---------- */
+  footer.site {
+    border-top: 3px solid var(--rust);
+    padding: 2rem 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  footer.site .logo { font-size: 1.2rem; display: block; margin-bottom: 0.4rem; }
+
+  /* ---------- Small screens ---------- */
+  @media (max-width: 640px) {
+    nav a { margin-left: 0.8rem; font-size: 0.85rem; }
+    .hero { padding: 4.5rem 0 4rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a href="#top" class="logo">Mudhog Mayhem</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#tickets">Tickets</a>
+      <a href="#dates">Dates</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Monster Truck Rally &middot; Tri-County Fairgrounds</span>
+      <h1>Mudhog<br>Mayhem</h1>
+      <p class="lead">
+        Twelve monster trucks. Cars crushed flat. Freestyle jumps that will make you flinch.
+        Three weekends every summer, right here at the fairgrounds.
+      </p>
+      <div class="cta-row">
+        <a href="#tickets" class="btn">See Ticket Prices</a>
+        <a href="#contact" class="btn ghost">Ask Us a Question</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / what to expect -->
+  <section id="about" class="alt">
+    <div class="wrap">
+      <h2>What to Expect</h2>
+      <p class="section-sub">
+        A full afternoon or evening of engines, crowd noise, and mud. Bring the whole family,
+        the gearheads in your life, and a set of earplugs for the little ones.
+      </p>
+
+      <div class="features">
+        <article class="card">
+          <div class="icon" aria-hidden="true">🛻</div>
+          <h3>12 Monster Trucks</h3>
+          <p>A full lineup of giant rigs, each with its own look, name, and attitude. Watch them roll out and rev up.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon" aria-hidden="true">🚗</div>
+          <h3>Car Crushing</h3>
+          <p>Real cars go in, and monster trucks come down hard. Expect a lot of cheering when the roof gives way.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon" aria-hidden="true">🏁</div>
+          <h3>Freestyle Jumps</h3>
+          <p>Big air, sharp landings, and tricks that look impossible on a machine this size.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon" aria-hidden="true">🤝</div>
+          <h3>Pit Party</h3>
+          <p>Kids get to meet the drivers up close, ask questions, and see the trucks from the pit. A favorite part of the day for families.</p>
+        </article>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat">
+          <div class="num">12</div>
+          <div class="label">monster trucks on the field</div>
+        </div>
+        <div class="stat">
+          <div class="num">3</div>
+          <div class="label">rally weekends every summer</div>
+        </div>
+        <div class="stat">
+          <div class="num">1</div>
+          <div class="label">pit party where kids meet the drivers</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tickets -->
+  <section id="tickets">
+    <div class="wrap">
+      <h2>Tickets</h2>
+      <p class="section-sub">Simple pricing for families and gearheads alike.</p>
+
+      <div class="tickets">
+        <div class="ticket featured">
+          <h3>Adult</h3>
+          <div class="price"><span>$</span>18</div>
+          <p>General admission for ages 13 and up.</p>
+        </div>
+
+        <div class="ticket">
+          <h3>Kids</h3>
+          <div class="price"><span>$</span>9</div>
+          <p>Discounted admission for kids.</p>
+        </div>
+      </div>
+
+      <p class="ticket-note">
+        Pit party access and any other add-ons are listed here as they are confirmed.
+        Questions about tickets, accessibility, or bringing a group? Send us a message below.
+      </p>
+    </div>
+  </section>
+
+  <!-- Dates -->
+  <section id="dates" class="alt">
+    <div class="wrap">
+      <h2>Rally Weekends</h2>
+      <p class="section-sub">
+        Mudhog Mayhem runs three weekends every summer at the Tri-County Fairgrounds.
+        Exact dates and showtimes for each weekend are posted here as they are confirmed.
+      </p>
+
+      <ul class="dates-list">
+        <li>
+          <span class="weekend">Weekend 1</span>
+          <span class="when">Dates TBA</span>
+        </li>
+        <li>
+          <span class="weekend">Weekend 2</span>
+          <span class="when">Dates TBA</span>
+        </li>
+        <li>
+          <span class="weekend">Weekend 3</span>
+          <span class="when">Dates TBA</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-info">
+        <h2>Ask Us Anything</h2>
+        <p>
+          Got a question about tickets, the pit party, parking, or the trucks? Send us a message
+          and we will get back to you as soon as we can.
+        </p>
+        <p><strong>Location:</strong> Tri-County Fairgrounds</p>
+        <p>
+          Your message opens in your email app, addressed to us, so you can review it before you send.
+        </p>
+      </div>
+
+      <form class="contact" id="contactForm" novalidate>
+        <!-- Honeypot field: hidden from people, bots tend to fill it in -->
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <label>
+          Your name
+          <input type="text" id="name" name="name" autocomplete="name" required>
+          <span class="error" id="nameError"></span>
+        </label>
+
+        <label>
+          Your email
+          <input type="email" id="email" name="email" autocomplete="email" required>
+          <span class="error" id="emailError"></span>
+        </label>
+
+        <label>
+          What is it about?
+          <select id="topic" name="topic">
+            <option value="General question">General question</option>
+            <option value="Tickets">Tickets</option>
+            <option value="Pit party">Pit party</option>
+            <option value="Group visit">Group visit</option>
+            <option value="Accessibility">Accessibility</option>
+            <option value="Sponsorship or vendors">Sponsorship or vendors</option>
+          </select>
+        </label>
+
+        <label>
+          Message
+          <textarea id="message" name="message" required></textarea>
+          <span class="error" id="messageError"></span>
+        </label>
+
+        <button type="submit" class="btn">Send Message</button>
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span class="logo">Mudhog Mayhem</span>
+    <p>Monster truck rally &middot; Tri-County Fairgrounds &middot; Three weekends every summer</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    // Where contact messages get sent. Replace this with the real address before launch.
+    var CONTACT_EMAIL = "info@example.com";
+
+    var form = document.getElementById("contactForm");
+    var status = document.getElementById("formStatus");
+
+    function setError(id, msg) {
+      document.getElementById(id).textContent = msg;
+    }
+
+    function isValidEmail(value) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    }
+
+    function validate() {
+      var ok = true;
+      var name = form.name.value.trim();
+      var email = form.email.value.trim();
+      var message = form.message.value.trim();
+
+      setError("nameError", "");
+      setError("emailError", "");
+      setError("messageError", "");
+
+      if (!name) {
+        setError("nameError", "Please enter your name.");
+        ok = false;
+      }
+      if (!email || !isValidEmail(email)) {
+        setError("emailError", "Please enter a valid email address so we can reply.");
+        ok = false;
+      }
+      if (!message) {
+        setError("messageError", "Please write a message.");
+        ok = false;
+      }
+      return ok;
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      status.textContent = "";
+      status.className = "form-status";
+
+      // Honeypot: if filled in, quietly drop the submission.
+      if (form.website.value) return;
+
+      if (!validate()) {
+        status.textContent = "Please fix the highlighted fields.";
+        status.classList.add("bad");
+        return;
+      }
+
+      var name = form.name.value.trim();
+      var email = form.email.value.trim();
+      var topic = form.topic.value;
+      var message = form.message.value.trim();
+
+      var subject = "[Mudhog Mayhem] " + topic + " from " + name;
+      var body =
+        "Name: " + name + "\n" +
+        "Email: " + email + "\n" +
+        "Topic: " + topic + "\n\n" +
+        message;
+
+      window.location.href =
+        "mailto:" + CONTACT_EMAIL +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+      status.textContent = "Opening your email app. If nothing happens, email us directly at " + CONTACT_EMAIL + ".";
+      status.classList.add("ok");
+    });
+  })();
+</script>
+
+</body>
+</html>

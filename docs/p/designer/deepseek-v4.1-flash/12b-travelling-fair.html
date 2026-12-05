@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Halloran's Travelling Fair · Since 1952</title>
+  <style>
+    /* ---------- RESET & BASE ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #1e0b0b; /* deep night fairground */
+      background-image: 
+        radial-gradient(circle at 10% 20%, #3f1a1a 0%, transparent 30%),
+        radial-gradient(circle at 90% 70%, #4a2b1a 0%, transparent 40%),
+        repeating-linear-gradient(45deg, #2a1414 0px, #2a1414 2px, #211010 2px, #211010 6px);
+      font-family: 'Segoe UI', 'Arial', 'Helvetica', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.5rem 1.5rem 3rem;
+      min-height: 100vh;
+      color: #f5e7d3;
+    }
+
+    /* MAIN CARD — like a big hand-painted fairground board */
+    .fair-board {
+      max-width: 1100px;
+      width: 100%;
+      background: #fcf3e0;
+      background-image: 
+        linear-gradient(145deg, #fff5e6 0%, #f7e9d7 100%),
+        radial-gradient(circle at 30% 40%, #ffe9c7 0%, transparent 70%);
+      border: 8px solid #c0392b;
+      border-radius: 50px 50px 30px 30px;
+      box-shadow: 
+        0 20px 30px rgba(0, 0, 0, 0.8),
+        inset 0 0 0 4px #e6b800,
+        inset 0 0 0 8px #b33e2e;
+      padding: 2.5rem 2rem 2rem;
+      position: relative;
+      transform: rotate(0.2deg);
+      transition: transform 0.2s ease;
+    }
+
+    .fair-board:hover {
+      transform: rotate(0deg);
+    }
+
+    /* hand-painted squiggles & stripes */
+    .fair-board::before {
+      content: "";
+      position: absolute;
+      top: -16px;
+      left: 20px;
+      right: 20px;
+      height: 24px;
+      background: repeating-linear-gradient(90deg, #e6b800 0px, #e6b800 16px, #c0392b 16px, #c0392b 32px);
+      border-radius: 30px 30px 0 0;
+      opacity: 0.75;
+      filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.3));
+    }
+
+    /* HEADER with retro style */
+    .header {
+      text-align: center;
+      margin-bottom: 1.8rem;
+      position: relative;
+    }
+
+    .header h1 {
+      font-size: clamp(2.6rem, 10vw, 5rem);
+      font-weight: 900;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #b33e2e;
+      text-shadow: 
+        4px 4px 0 #e6b800,
+        8px 8px 0 rgba(0, 0, 0, 0.2);
+      font-family: 'Impact', 'Arial Black', 'Franklin Gothic Heavy', sans-serif;
+      transform: rotate(-1.2deg);
+      line-height: 1.1;
+      margin-bottom: 0.3rem;
+      word-break: break-word;
+    }
+
+    .header .since {
+      display: inline-block;
+      background: #2c3e50;
+      color: #ffd966;
+      font-size: 1.4rem;
+      font-weight: bold;
+      padding: 0.4rem 2rem;
+      border-radius: 60px;
+      transform: rotate(1.5deg) translateY(-5px);
+      box-shadow: 5px 5px 0 #b33e2e;
+      letter-spacing: 2px;
+      border: 2px dashed #e6b800;
+      margin-top: 0.2rem;
+    }
+
+    .header .tagline {
+      margin-top: 1rem;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #3e2a1f;
+      background: #ffdfa7;
+      display: inline-block;
+      padding: 0.4rem 1.8rem;
+      border-radius: 40px;
+      transform: rotate(-0.8deg);
+      border: 3px solid #c0392b;
+      box-shadow: 3px 3px 0 #8b4513;
+      font-style: italic;
+    }
+
+    /* RIDES SECTION — loud and proud */
+    .rides-showcase {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem 2rem;
+      margin: 2.5rem 0 1.8rem;
+      background: #d9b382;
+      background-image: repeating-linear-gradient(45deg, #c49a6c 0px, #c49a6c 8px, #dbb68c 8px, #dbb68c 16px);
+      padding: 1.8rem 1rem;
+      border-radius: 100px 20px 100px 20px;
+      border: 5px dashed #5d2e1c;
+      box-shadow: inset 0 0 20px #ac8b64, 0 10px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .ride-item {
+      font-family: 'Courier New', 'Courier', monospace;
+      font-weight: 900;
+      font-size: 1.3rem;
+      background: #fef9e8;
+      color: #2c1a0e;
+      padding: 0.6rem 1.2rem;
+      border-radius: 30px 8px 30px 8px;
+      transform: rotate(var(--rot, 0deg));
+      box-shadow: 4px 4px 0 #8b3e2e, 0 0 0 2px #e6b800;
+      border: 2px solid #a1321f;
+      letter-spacing: 1px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .ride-item span {
+      font-size: 1.8rem;
+      margin-right: 0.2rem;
+      filter: drop-shadow(2px 2px 0 #b33e2e);
+    }
+
+    /* TOKEN PRICE & TREATS banner */
+    .token-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem 2rem;
+      background: #e6b800;
+      background: linear-gradient(145deg, #ffd966, #e6b800);
+      padding: 1rem 2rem;
+      border-radius: 80px 20px 80px 20px;
+      border: 6px solid #c0392b;
+      margin: 2rem 0 1.5rem;
+      box-shadow: 0 10px 0 #7a2e1f, 0 12px 20px black;
+    }
+
+    .token-price {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #2c1a0e;
+      text-shadow: 2px 2px 0 #fff2c0;
+      font-family: 'Impact', 'Arial Black', sans-serif;
+      letter-spacing: 1px;
+    }
+
+    .token-price small {
+      font-size: 1.2rem;
+      font-weight: bold;
+      background: #b33e2e;
+      color: #ffd966;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      margin-left: 0.6rem;
+      text-shadow: none;
+      display: inline-block;
+      transform: rotate(2deg);
+    }
+
+    .treats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.5rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #2c1a0e;
+    }
+
+    .treats span {
+      background: #fcf3e0;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      border: 3px solid #b33e2e;
+      box-shadow: 3px 3px 0 #5d2e1c;
+      transform: rotate(-1deg);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    /* CONTACT FORM — old-school ticket booth */
+    .contact-section {
+      background: #3d1f15;
+      background-image: radial-gradient(circle at 20% 30%, #5c3323 2px, transparent 2px), 
+                        radial-gradient(circle at 80% 70%, #784e38 2px, transparent 2px);
+      background-size: 40px 40px;
+      padding: 2rem 1.8rem;
+      border-radius: 70px 20px 70px 20px;
+      border: 6px solid #e6b800;
+      box-shadow: inset 0 0 30px #1e0b0b, 0 15px 20px black;
+      margin-top: 2.5rem;
+    }
+
+    .contact-section h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: #ffd966;
+      text-shadow: 4px 4px 0 #b33e2e, 6px 6px 0 black;
+      font-family: 'Impact', 'Arial Black', sans-serif;
+      letter-spacing: 2px;
+      transform: rotate(-1deg);
+      margin-bottom: 1.8rem;
+      word-break: break-word;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-weight: 800;
+      color: #ffd966;
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+      text-shadow: 2px 2px 0 #3d1f15;
+      letter-spacing: 0.5px;
+      transform: rotate(-0.5deg);
+    }
+
+    input, textarea, select {
+      background: #fef9e8;
+      border: 4px solid #b33e2e;
+      border-radius: 30px 10px 30px 10px;
+      padding: 1rem 1.2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      font-family: 'Courier New', 'Courier', monospace;
+      color: #2c1a0e;
+      box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.3), 4px 4px 0 #5d2e1c;
+      transition: 0.1s ease;
+      width: 100%;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #e6b800;
+      box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.4), 6px 6px 0 #b33e2e;
+      background: #fffae9;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .form-group.full-width button {
+      justify-self: center;
+      width: fit-content;
+      margin-top: 1.5rem;
+    }
+
+    .submit-btn {
+      background: #b33e2e;
+      background: linear-gradient(145deg, #c0392b, #922b1f);
+      border: none;
+      border-radius: 60px;
+      padding: 1.2rem 3.5rem;
+      font-size: 1.8rem;
+      font-weight: 900;
+      font-family: 'Impact', 'Arial Black', sans-serif;
+      letter-spacing: 3px;
+      color: #ffd966;
+      text-shadow: 3px 3px 0 #3d1f15;
+      border: 5px solid #e6b800;
+      box-shadow: 0 10px 0 #4d1a0f, 0 12px 20px black;
+      cursor: pointer;
+      transition: 0.08s linear;
+      transform: rotate(-1deg);
+      width: fit-content;
+      margin: 0 auto;
+    }
+
+    .submit-btn:active {
+      transform: translateY(6px) rotate(-0.5deg);
+      box-shadow: 0 4px 0 #4d1a0f, 0 8px 15px black;
+    }
+
+    /* FORM FEEDBACK */
+    .form-message {
+      text-align: center;
+      font-size: 1.4rem;
+      font-weight: bold;
+      margin-top: 1.2rem;
+      padding: 0.8rem;
+      border-radius: 40px;
+      background: #2c1a0e;
+      color: #ffd966;
+      border: 3px dashed #e6b800;
+      display: none;
+    }
+
+    .form-message.show {
+      display: block;
+      animation: wobble 0.4s ease;
+    }
+
+    @keyframes wobble {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(3deg); }
+      75% { transform: rotate(-3deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* FOOTER */
+    .fair-footer {
+      margin-top: 2.5rem;
+      text-align: center;
+      font-size: 1rem;
+      color: #7a5e4e;
+      font-weight: 600;
+      letter-spacing: 1px;
+      background: #e6d3bd;
+      padding: 0.8rem;
+      border-radius: 30px;
+      border: 3px dotted #b33e2e;
+      transform: rotate(0.3deg);
+    }
+
+    .fair-footer strong {
+      color: #b33e2e;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 700px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .header h1 {
+        font-size: 2.4rem;
+        letter-spacing: 2px;
+      }
+
+      .token-banner {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.8rem;
+      }
+
+      .rides-showcase {
+        gap: 0.8rem 1rem;
+      }
+
+      .ride-item {
+        font-size: 1rem;
+        padding: 0.4rem 1rem;
+      }
+
+      .submit-btn {
+        font-size: 1.5rem;
+        padding: 1rem 1.8rem;
+      }
+
+      .contact-section {
+        padding: 1.5rem 1rem;
+      }
+
+      .fair-board {
+        padding: 1.5rem 1rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .header .since {
+        font-size: 1rem;
+        padding: 0.3rem 1rem;
+      }
+      .token-price {
+        font-size: 1.4rem;
+      }
+    }
+
+    /* a few hand-painted accents */
+    .doodle {
+      display: inline-block;
+      filter: drop-shadow(2px 2px 0 #b33e2e);
+    }
+  </style>
+</head>
+<body>
+  <div class="fair-board">
+    <!-- HEADER -->
+    <header class="header">
+      <h1>HALLORAN'S<br>TRAVELLING FAIR</h1>
+      <div class="since">★ SINCE 1952 ★</div>
+      <div class="tagline">GAUDY · LOUD · HAND-PAINTED</div>
+    </header>
+
+    <!-- RIDES & ATTRACTIONS -->
+    <div class="rides-showcase">
+      <div class="ride-item" style="--rot:-3deg;"><span>🎡</span> DODGEMS</div>
+      <div class="ride-item" style="--rot:2deg;"><span>🎠</span> WALTZER</div>
+      <div class="ride-item" style="--rot:-1.5deg;"><span>🎢</span> HELTER-SKELTER</div>
+      <div class="ride-item" style="--rot:4deg;"><span>🍭</span> CANDY FLOSS</div>
+      <div class="ride-item" style="--rot:-2deg;"><span>🍎</span> TOFFEE APPLES</div>
+    </div>
+
+    <!-- TOKEN PRICE & EXTRAS -->
+    <div class="token-banner">
+      <div class="token-price">
+        £1.50 <small>PER TOKEN</small>
+      </div>
+      <div class="treats">
+        <span>🍬 CANDY FLOSS</span>
+        <span>🍏 TOFFEE APPLES</span>
+      </div>
+    </div>
+
+    <!-- CONTACT FORM -->
+    <section class="contact-section">
+      <h2>📮 DROP US A LINE</h2>
+      <form id="contactForm" action="#" method="post">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="name">YOUR NAME</label>
+            <input type="text" id="name" name="name" placeholder="e.g. Billy Butlin" required>
+          </div>
+          <div class="form-group">
+            <label for="email">EMAIL</label>
+            <input type="email" id="email" name="email" placeholder="you@fairground.com" required>
+          </div>
+          <div class="form-group full-width">
+            <label for="subject">SUBJECT</label>
+            <select id="subject" name="subject">
+              <option value="general">General enquiry</option>
+              <option value="booking">Book the fair</option>
+              <option value="rides">Ride tokens & prices</option>
+              <option value="jobs">Work with us</option>
+              <option value="other">Something else</option>
+            </select>
+          </div>
+          <div class="form-group full-width">
+            <label for="message">MESSAGE</label>
+            <textarea id="message" name="message" placeholder="Tell us which town you're in, or ask about our rides…" required></textarea>
+          </div>
+          <div class="form-group full-width">
+            <button type="submit" class="submit-btn">SEND IT ➔</button>
+          </div>
+        </div>
+        <div id="formMessage" class="form-message"></div>
+      </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="fair-footer">
+      <strong>Halloran's Travelling Fair</strong> · A different town every week, April to October<br>
+      Every sign painted by hand · Est. 1952
+    </footer>
+  </div>
+
+  <!-- INLINE JAVASCRIPT -->
+  <script>
+    (function() {
+      const form = document.getElementById('contactForm');
+      const formMessage = document.getElementById('formMessage');
+
+      function showMessage(text, isError = false) {
+        formMessage.textContent = text;
+        formMessage.style.background = isError ? '#5d1a1a' : '#2c1a0e';
+        formMessage.style.color = isError ? '#ffb3b3' : '#ffd966';
+        formMessage.classList.add('show');
+
+        // auto-hide after 6 seconds
+        clearTimeout(formMessage.hideTimeout);
+        formMessage.hideTimeout = setTimeout(() => {
+          formMessage.classList.remove('show');
+        }, 6000);
+      }
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // basic validation
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const message = document.getElementById('message').value.trim();
+
+        if (!name || !email || !message) {
+          showMessage('⚠️ Fill in your name, email and message, please!', true);
+          return;
+        }
+
+        if (!email.includes('@') || !email.includes('.')) {
+          showMessage('⚠️ That email looks a bit dodgy — try again?', true);
+          return;
+        }
+
+        // simulate successful submission (no network)
+        showMessage('✓ Thanks, ' + name.split(' ')[0] + '! We\'ll get back to you from the road. 🎪', false);
+        form.reset();
+
+        // optional: reset select to default
+        document.getElementById('subject').selectedIndex = 0;
+      });
+
+      // hand-painted extra: tiny confetti-like wobble on ride items (just for fun)
+      const rideItems = document.querySelectorAll('.ride-item');
+      rideItems.forEach((item, index) => {
+        item.addEventListener('mouseenter', function() {
+          this.style.transform = 'rotate(0deg) scale(1.05)';
+          this.style.transition = '0.1s';
+        });
+        item.addEventListener('mouseleave', function() {
+          const rot = this.style.getPropertyValue('--rot') || (index % 2 === 0 ? '2deg' : '-2deg');
+          this.style.transform = `rotate(${rot}) scale(1)`;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

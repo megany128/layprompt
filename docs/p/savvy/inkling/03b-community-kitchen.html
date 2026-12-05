@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Second Spoon — Community Kitchen</title>
+  <meta name="description" content="Second Spoon is a welcoming community kitchen serving free hot meals, cooking classes, and a pay-what-you-can cafe. Everyone is welcome. Volunteer with us." />
+  <style>
+    /* CSS Reset & Base */
+    :root {
+      --color-cream: #FDF8F0;
+      --color-paper: #FFF9F0;
+      --color-ink: #2D2420;
+      --color-ink-soft: #5A4F48;
+      --color-terracotta: #C45D3A;
+      --color-terracotta-dark: #9A4628;
+      --color-sage: #6B8F71;
+      --color-sage-dark: #456B47;
+      --color-warm: #D9A066;
+      --color-error: #B32424;
+      --radius: 14px;
+      --shadow: 0 8px 30px rgba(45,36,32,0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, "Noto Sans", sans-serif;
+      background-color: var(--color-cream);
+      color: var(--color-ink);
+      line-height: 1.65;
+      font-size: 1.05rem;
+      overflow-x: hidden;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      top: -3rem;
+      left: 1rem;
+      background: var(--color-ink);
+      color: var(--color-cream);
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      z-index: 10000;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* Layout helpers */
+    .container { max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; }
+    .section { padding-block: 4.5rem; }
+
+    /* Typography */
+    h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; font-weight: 800; }
+    h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); }
+    h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin-bottom: 1.25rem; color: var(--color-ink); }
+    h3 { font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--color-ink); }
+    p { max-width: 65ch; }
+
+    /* Header / Nav */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(253,248,240,0.92);
+      backdrop-filter: blur(10px) saturate(120%);
+      border-bottom: 1px solid rgba(45,36,32,0.08);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 1rem;
+      gap: 1rem;
+    }
+    .logo {
+      font-weight: 900;
+      font-size: 1.3rem;
+      color: var(--color-ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: -0.03em;
+    }
+    .logo-mark {
+      width: 2.2rem; height: 2.2rem;
+      background: var(--color-terracotta);
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--color-ink-soft);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.25rem 0.1rem;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s;
+    }
+    nav a:hover, nav a:focus { border-bottom-color: var(--color-terracotta); color: var(--color-ink); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(165deg, #F5E6D0 0%, #FDF8F0 60%);
+      border-bottom: 1px solid rgba(45,36,32,0.06);
+      padding-block: 7rem 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 30%, rgba(196,93,58,0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(107,143,113,0.10) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; }
+    .hero h1 {
+      max-width: 14ch;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 .accent { color: var(--color-terracotta); }
+    .hero p { font-size: 1.15rem; color: var(--color-ink-soft); margin-bottom: 2rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: 50px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 2px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--color-terracotta);
+      color: #fff;
+    }
+    .btn-primary:hover, .btn-primary:focus {
+      background: var(--color-terracotta-dark);
+      box-shadow: 0 12px 28px rgba(154,70,40,0.25);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--color-ink);
+      border-color: var(--color-ink);
+    }
+    .btn-secondary:hover, .btn-secondary:focus {
+      background: var(--color-ink);
+      color: var(--color-cream);
+    }
+
+    /* Cards */
+    .cards {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+      margin-top: 3rem;
+    }
+    .card {
+      background: var(--color-paper);
+      border: 1px solid rgba(45,36,32,0.06);
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .card-icon {
+      width: 3rem; height: 3rem;
+      background: var(--color-terracotta);
+      color: #fff;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    /* Volunteer form */
+    .form-grid {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    }
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: var(--color-ink);
+      font-size: 0.95rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      border: 2px solid rgba(45,36,32,0.12);
+      background: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--color-ink);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--color-terracotta);
+      box-shadow: 0 0 0 4px rgba(196,93,58,0.15);
+    }
+    textarea { min-height: 8rem; resize: vertical; }
+    .form-row { display: flex; flex-direction: column; }
+    .error-message {
+      color: var(--color-error);
+      font-size: 0.85rem;
+      margin-top: 0.25rem;
+      font-weight: 600;
+      display: none;
+    }
+    .error-message.visible { display: block; }
+    input.invalid, select.invalid, textarea.invalid { border-color: var(--color-error); }
+
+    /* Sections */
+    .section-alt { background: #F5EDE3; }
+    .section-dark { background: var(--color-ink); color: var(--color-cream); }
+    .section-dark h2 { color: var(--color-cream); }
+
+    /* Welcome / Values */
+    .values { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); margin-top: 2.5rem; }
+    .value { background: #fff; padding: 1.5rem; border-radius: var(--radius); border: 1px solid rgba(45,36,32,0.06); box-shadow: var(--shadow); }
+    .value h3 { color: var(--color-terracotta); }
+
+    /* Footer */
+    footer { padding-block: 3rem; border-top: 1px solid rgba(45,36,32,0.08); }
+    footer p { color: var(--color-ink-soft); font-size: 0.9rem; }
+    footer .links { display: flex; gap: 1.25rem; flex-wrap: wrap; margin-top: 0.75rem; }
+    footer a { color: var(--color-ink-soft); text-decoration: underline; text-underline-offset: 0.15em; }
+    footer a:hover, footer a:focus { color: var(--color-ink); }
+
+    /* Utilities */
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0);
+      white-space: nowrap; border-width: 0;
+    }
+    .text-center { text-align: center; }
+    .mt-2 { margin-top: 2rem; }
+
+    /* Mobile menu (simple toggle) */
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 2px solid var(--color-ink);
+      border-radius: 8px;
+      padding: 0.4rem;
+      cursor: pointer;
+    }
+    @media (max-width: 720px) {
+      .menu-btn { display: inline-flex; }
+      nav ul {
+        position: fixed;
+        inset: 0;
+        background: rgba(253,248,240,0.98);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2.5rem;
+        transform: translateY(-100%);
+        transition: transform 0.3s ease;
+        pointer-events: none;
+        z-index: 800;
+      }
+      nav ul.open { transform: translateY(0); pointer-events: auto; }
+      nav a { font-size: 1.25rem; }
+    }
+
+    /* Focus visible */
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--color-terracotta);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* Print */
+    @media print {
+      .site-header { position: static; }
+      .btn { border: 2px solid #000; color: #000; background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="Second Spoon home">
+        <span class="logo-mark" aria-hidden="true"></span>
+        Second Spoon
+      </a>
+
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" onclick="toggleMenu(this)" type="button">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+
+      <nav id="main-nav" aria-label="Primary">
+        <ul id="nav-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#volunteer">Volunteer</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-label="Welcome">
+      <div class="container hero-inner">
+        <h1>Everyone is welcome at <span class="accent">Second Spoon</span>.</h1>
+        <p>A community kitchen serving free hot meals three nights a week, running cooking classes, and offering a pay-what-you-can café. Come in, sit down, share a table.</p>
+        <a href="#volunteer" class="btn btn-primary" aria-label="Sign up to volunteer">Volunteer with us</a>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-label="About Second Spoon">
+      <div class="container">
+        <h2>What we do</h2>
+        <p>Second Spoon is a neighbourhood kitchen rooted in care, dignity, and good food. We believe a shared meal can build connection, reduce isolation, and make our community stronger.</p>
+
+        <div class="cards" aria-label="Programs">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🍲</div>
+            <h3>Free hot meals</h3>
+            <p>We serve nourishing dinners three nights a week. No ID, no questions asked—just a warm seat and a hot plate.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">👩‍🍳</div>
+            <h3>Cooking classes</h3>
+            <p>Hands-on classes for all ages and skill levels. Learn practical techniques, budget-friendly recipes, and food safety.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">☕</div>
+            <h3>Pay-what-you-can café</h3>
+            <p>Our daytime café offers coffee, baked goods, and simple lunches. Pay what you can—no one is turned away for lack of funds.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="programs" aria-label="Programs and schedule">
+      <div class="container">
+        <h2>How to visit</h2>
+        <div class="values">
+          <article class="value">
+            <h3>Free meals</h3>
+            <p><strong>Monday, Wednesday, Friday</strong> — 5:30 PM to 8:00 PM.<br />
+            Doors open at 5:00 PM. Vegetarian options available.</p>
+          </article>
+          <article class="value">
+            <h3>Cooking classes</h3>
+            <p><strong>Tuesday evenings</strong> — 6:00 PM to 8:30 PM.<br />
+            Sign-ups open one week in advance. All supplies provided.</p>
+          </article>
+          <article class="value">
+            <h3>Café hours</h3>
+            <p><strong>Tuesday to Saturday</strong> — 9:00 AM to 3:00 PM.<br />
+            Sliding scale suggested donation. Kids eat free.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="volunteer" aria-label="Volunteer sign-up">
+      <div class="container">
+        <h2>Become a volunteer</h2>
+        <p>We run on community. Whether you can chop vegetables, serve meals, teach a class, or help with cleanup, there is a place for you here.</p>
+
+        <form id="volunteer-form" onsubmit="handleVolunteerSubmit(event)" novalidate aria-label="Volunteer application">
+          <div class="form-grid">
+            <div class="form-row">
+              <label for="name">Full name <span aria-label="required" title="Required field">*</span></label>
+              <input type="text" id="name" name="name" autocomplete="name" required aria-required="true" />
+              <span class="error-message" id="error-name" role="alert"></span>
+            </div>
+
+            <div class="form-row">
+              <label for="email">Email address <span aria-label="required" title="Required field">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" required aria-required="true" />
+              <span class="error-message" id="error-email" role="alert"></span>
+            </div>
+
+            <div class="form-row">
+              <label for="phone">Phone (optional)</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" aria-required="false" />
+            </div>
+
+            <div class="form-row">
+              <label for="availability">When can you help? <span aria-label="required" title="Required field">*</span></label>
+              <select id="availability" name="availability" required aria-required="true">
+                <option value="" disabled selected>Select an option</option>
+                <option value="evenings">Evenings (free meals)</option>
+                <option value="mornings">Mornings (café / prep)</option>
+                <option value="weekends">Weekends (events)</option>
+                <option value="flexible">Flexible</option>
+              </select>
+              <span class="error-message" id="error-availability" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-row" style="margin-top: 0.5rem;">
+            <label for="skills">Skills or interests</label>
+            <textarea id="skills" name="skills" placeholder="Cooking, cleaning, teaching, driving, languages, etc." aria-required="false"></textarea>
+          </div>
+
+          <div class="mt-2">
+            <button type="submit" class="btn btn-primary" id="submit-btn" aria-label="Submit volunteer application">Sign up to volunteer</button>
+            <p id="form-status" role="status" aria-live="polite" style="margin-top:1rem; font-weight:700; color: var(--color-sage-dark); display:none;">Thanks for signing up! We'll contact you within two days.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section-dark" id="contact" aria-label="Contact information">
+      <div class="container">
+        <h2>Find us</h2>
+        <p>Second Spoon Community Kitchen<br />
+        142 Maple Street<br />
+        Open to everyone. No barriers.</p>
+        <p style="margin-top:0.75rem; color: #D9C8A8;">Email: <a href="mailto:hello@secondspoon.org" style="color:#fff; text-decoration:underline;">hello@secondspoon.org</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container">
+      <p><strong>Second Spoon</strong> — A community kitchen in our neighbourhood.</p>
+      <div class="links">
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#volunteer">Volunteer</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p style="margin-top:0.5rem;">Built with care. Everyone is welcome.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle with ARIA updates
+    function toggleMenu(btn) {
+      const nav = document.getElementById('nav-list');
+      const expanded = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      btn.setAttribute('aria-label', expanded ? 'Close menu' : 'Open menu');
+      // Lock body scroll when open
+      document.body.style.overflow = expanded ? 'hidden' : '';
+    }
+
+    // Close menu when clicking a link
+    document.querySelectorAll('#nav-list a').forEach(link => {
+      link.addEventListener('click', () => {
+        const btn = document.querySelector('.menu-btn');
+        const nav = document.getElementById('nav-list');
+        nav.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', 'Open menu');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // Form validation and submission
+    function handleVolunteerSubmit(e) {
+      e.preventDefault();
+      let isValid = true;
+
+      // Helper: set error
+      function setError(id, msg) {
+        const msgEl = document.getElementById('error-' + id);
+        const input = document.getElementById(id);
+        msgEl.textContent = msg;
+        msgEl.classList.add('visible');
+        input.classList.add('invalid');
+        input.setAttribute('aria-invalid', 'true');
+        isValid = false;
+      }
+      // Helper: clear error
+      function clearError(id) {
+        const msgEl = document.getElementById('error-' + id);
+        const input = document.getElementById(id);
+        msgEl.textContent = '';
+        msgEl.classList.remove('visible');
+        input.classList.remove('invalid');
+        input.setAttribute('aria-invalid', 'false');
+      }
+
+      const fields = ['name', 'email', 'availability'];
+      fields.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el.value.trim()) {
+          setError(id, 'Please fill in this field.');
+        } else if (id === 'email') {
+          // Simple but robust email check
+          const emailVal = el.value.trim();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+            setError(id, 'Please enter a valid email address.');
+          } else {
+            clearError(id);
+          }
+        } else {
+          clearError(id);
+        }
+      });
+
+      // Edge case: phone validation if filled but wrong format (optional, warn only)
+      const phoneEl = document.getElementById('phone');
+      const phoneVal = phoneEl.value.trim();
+      if (phoneVal) {
+        // Only allow digits, spaces, dashes, parentheses, plus
+        if (!/^[0-9\s\-\+\(\)]+$/.test(phoneVal)) {
+          // Not a hard error, just a gentle visual note (optional)
+          // We'll keep it simple and not block.
+        }
+      }
+
+      if (!isValid) {
+        // Focus first invalid field for accessibility
+        const firstInvalid = document.querySelector('.invalid');
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      // Success state
+      document.getElementById('submit-btn').textContent = 'Signed up!';
+      document.getElementById('submit-btn').disabled = true;
+      document.getElementById('form-status').style.display = 'block';
+      document.getElementById('form-status').focus({ preventScroll: true });
+
+      // Reset after a delay for user to read confirmation
+      setTimeout(() => {
+        const form = document.getElementById('volunteer-form');
+        form.reset();
+        document.getElementById('submit-btn').textContent = 'Sign up to volunteer';
+        document.getElementById('submit-btn').disabled = false;
+        document.getElementById('form-status').style.display = 'none';
+        fields.forEach(id => clearError(id));
+      }, 5000);
+    }
+
+    // Real-time error clearing on input
+    ['name', 'email', 'availability'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', () => {
+          const msgEl = document.getElementById('error-' + id);
+          if (el.value.trim()) {
+            msgEl.classList.remove('visible');
+            el.classList.remove('invalid');
+            el.setAttribute('aria-invalid', 'false');
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

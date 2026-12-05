@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lindqvist Field — Architecture Studio, Oslo &amp; Edinburgh</title>
+<meta name="description" content="Lindqvist Field is an architecture studio of nine drawing houses, small museums and school buildings across Norway and Scotland. Two national awards.">
+<style>
+/* ============ RESET / TOKENS ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:#f3efe6;
+  --paper2:#ebe5d6;
+  --paper3:#e3dccb;
+  --ink:#181611;
+  --ink2:#4e473a;
+  --mute:#8a8272;
+  --line:#d3cbb9;
+  --line2:#b9b09c;
+  --acc:#bf4526;
+  --acc2:#8e2f14;
+  --dark:#14120d;
+  --dark2:#1d1a13;
+  --dline:#37321f;
+  --dtext:#e9e3d3;
+  --dmute:#9a927c;
+  --serif:"Big Caslon","Didot","Bodoni MT","Playfair Display",Georgia,"Times New Roman",serif;
+  --mono:"SFMono-Regular",ui-monospace,"Cascadia Mono","Roboto Mono",Menlo,Consolas,"Courier New",monospace;
+  --sans:-apple-system,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+html{scroll-padding-top:92px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--acc);color:var(--paper)}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+ul,ol{list-style:none}
+.mono{font-family:var(--mono)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+
+.skip{position:fixed;top:-60px;left:16px;z-index:400;background:var(--ink);color:var(--paper);padding:10px 16px;font-family:var(--mono);font-size:12px;transition:top .2s}
+.skip:focus{top:12px}
+
+/* grain */
+.grain{position:fixed;inset:0;z-index:300;pointer-events:none;opacity:.055;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+/* ============ HEADER ============ */
+.hd{position:fixed;top:0;left:0;right:0;z-index:200;height:66px;display:flex;align-items:center;
+  padding:0 clamp(18px,4vw,48px);transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+.hd.sc{background:rgba(243,239,230,.92);border-bottom-color:var(--line);backdrop-filter:blur(6px)}
+.hd__in{width:100%;display:flex;align-items:baseline;justify-content:space-between;gap:24px}
+.hd__mark{font-family:var(--serif);font-size:21px;letter-spacing:.01em;white-space:nowrap}
+.hd__mark em{font-style:italic;color:var(--acc)}
+.hd__nav{display:flex;gap:clamp(14px,2.4vw,32px)}
+.hd__nav a{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);position:relative;padding:4px 0}
+.hd__nav a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,0,1)}
+.hd__nav a:hover::after,.hd__nav a.on::after{transform:scaleX(1)}
+.hd__nav a.on{color:var(--ink)}
+.hd__clock{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hd__clock b{color:var(--acc);font-weight:400}
+.hd__cta{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--ink);padding:9px 16px;background:transparent;transition:background .25s,color .25s;white-space:nowrap}
+.hd__cta:hover{background:var(--ink);color:var(--paper)}
+@media(max-width:960px){.hd__clock{display:none}}
+@media(max-width:680px){.hd__nav{display:none}.hd__in{justify-content:space-between}}
+
+/* ============ HERO SHEET ============ */
+.hero{padding:118px 0 64px;position:relative}
+.hero__grid{display:grid;grid-template-columns:minmax(380px,5fr) 7fr;gap:clamp(28px,4vw,64px);align-items:stretch}
+.hero__lead{display:flex;flex-direction:column;justify-content:center;padding-top:8px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:26px;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--acc)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,6.4vw,5.6rem);line-height:.98;letter-spacing:-.015em}
+h1 .lm{display:block;overflow:hidden;padding-bottom:.06em}
+h1 .lm > span{display:block;transform:translateY(112%);transition:transform 1s cubic-bezier(.2,.7,.1,1) calc(var(--i)*.1s + .25s)}
+body.loaded h1 .lm > span{transform:none}
+h1 .it{font-style:italic;font-size:.42em;color:var(--acc);letter-spacing:.02em;margin-top:.35em}
+.hero__sub{margin:26px 0 34px;max-width:44ch;color:var(--ink2);font-size:16.5px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:15px 24px;border:1px solid var(--ink);cursor:pointer;transition:background .25s,color .25s,box-shadow .25s,transform .25s;background:transparent}
+.btn--acc{background:var(--acc);border-color:var(--acc);color:#fdf9f0}
+.btn--acc:hover{background:var(--acc2);border-color:var(--acc2);box-shadow:5px 5px 0 rgba(24,22,17,.22);transform:translate(-2px,-2px)}
+.btn--ghost:hover{background:var(--ink);color:var(--paper);box-shadow:5px 5px 0 rgba(191,69,38,.35);transform:translate(-2px,-2px)}
+.hero__ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero__stats{margin-top:40px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:flex;gap:8px;flex-wrap:wrap}
+.hero__stats i{font-style:normal;color:var(--acc)}
+
+/* the drawing sheet */
+.sheet{position:relative;background:var(--paper2);border:1px solid var(--line2);box-shadow:10px 10px 0 rgba(24,22,17,.06);display:flex;flex-direction:column;min-height:520px}
+.sheet__bar{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line2);font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}
+.sheet__bar b{color:var(--acc);font-weight:400}
+.sheet__cnv{position:relative;flex:1;padding:clamp(14px,2.5vw,30px);overflow:hidden}
+.sheet__cnv svg{width:100%;height:auto}
+.sheet__tb{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line2);font-family:var(--mono)}
+.tb-cell{padding:10px 14px;border-right:1px solid var(--line2);font-size:12px;letter-spacing:.06em}
+.tb-cell:last-child{border-right:0}
+.tb-cell small{display:block;font-size:8.5px;letter-spacing:.22em;color:var(--mute);text-transform:uppercase;margin-bottom:3px}
+.tb-cell .acc-v{color:var(--acc)}
+/* corner ticks */
+.tick{position:absolute;width:14px;height:14px;border-color:var(--acc);border-style:solid;border-width:0;z-index:3}
+.tick.tl{top:8px;left:8px;border-top-width:1px;border-left-width:1px}
+.tick.tr{top:8px;right:8px;border-top-width:1px;border-right-width:1px}
+.tick.bl{bottom:8px;left:8px;border-bottom-width:1px;border-left-width:1px}
+.tick.br{bottom:8px;right:8px;border-bottom-width:1px;border-right-width:1px}
+/* crosshair */
+.xv,.xh{position:absolute;background:var(--acc);opacity:0;pointer-events:none;transition:opacity .25s;z-index:2}
+.xv{top:0;bottom:0;width:1px}
+.xh{left:0;right:0;height:1px}
+.sheet.xh-on .xv,.sheet.xh-on .xh{opacity:.55}
+.coords{position:absolute;left:16px;bottom:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--acc);opacity:0;transition:opacity .25s;pointer-events:none;z-index:2}
+.sheet.xh-on .coords{opacity:1}
+/* red stamp */
+.stamp{position:absolute;top:22px;right:26px;z-index:4;font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--acc);border:2px solid var(--acc);padding:7px 12px;transform:rotate(-7deg) scale(1.35);opacity:0;background:rgba(243,239,230,.6)}
+body.loaded .stamp{animation:stampIn .45s cubic-bezier(.2,1.4,.4,1) 1.6s forwards}
+@keyframes stampIn{to{opacity:.92;transform:rotate(-7deg) scale(1)}}
+
+/* SVG drawing anim */
+.d{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-dasharray:1;stroke-dashoffset:1}
+.d.thin{stroke-width:1;opacity:.85}
+.d.a{stroke:var(--acc);stroke-width:1.8}
+.st{font-family:var(--mono);fill:var(--ink);opacity:0;transition:opacity .6s ease var(--d,0s)}
+.st.a{fill:var(--acc)}
+body.loaded .sheet .d,body.loaded .sheet .pd .d{stroke-dashoffset:0;transition:stroke-dashoffset 1.5s cubic-bezier(.5,0,.2,1) var(--d,0s)}
+body.loaded .sheet .st{opacity:1}
+.pd .d{stroke:var(--ink);stroke-width:1.6}
+.pd .d.a{stroke:var(--acc)}
+.pd .st{font-size:10px}
+
+@media(max-width:1020px){.hero__grid{grid-template-columns:1fr}.sheet{min-height:auto}}
+@media(max-width:640px){.sheet__tb{grid-template-columns:repeat(3,1fr)}.tb-cell{border-bottom:1px solid var(--line2)}}
+
+/* ============ TICKER ============ */
+.ticker{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--ink);color:var(--paper);overflow:hidden}
+.ticker__track{display:flex;width:max-content;animation:tick 30s linear infinite}
+.ticker:hover .ticker__track{animation-play-state:paused}
+.ticker__track span{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;padding:13px 0;white-space:nowrap}
+.ticker__track i{font-style:normal;color:var(--acc);padding:0 22px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ============ SECTION FURNITURE ============ */
+section{padding:clamp(72px,9vw,128px) 0}
+.sec-head{display:flex;align-items:baseline;gap:22px;margin-bottom:clamp(36px,5vw,64px);flex-wrap:wrap}
+.sec-no{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--acc)}
+.sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.2vw,3.4rem);letter-spacing:-.01em;line-height:1.05}
+.sec-head .rule{flex:1;height:1px;background:var(--line2);min-width:60px;transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.7,0,1) .2s}
+.sec-head.in .rule{transform:scaleX(1)}
+.sec-note{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);width:100%}
+
+/* reveal */
+[data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .85s ease var(--d,0s),transform .85s cubic-bezier(.2,.7,0,1) var(--d,0s)}
+[data-reveal].in{opacity:1;transform:none}
+
+/* ============ WORK ============ */
+.proj{display:grid;grid-template-columns:86px 1.05fr 1fr 250px;gap:clamp(20px,3vw,44px);padding:clamp(30px,4vw,52px) 0;border-top:1px solid var(--line2);align-items:center;position:relative;transition:background .35s}
+.proj:last-child{border-bottom:1px solid var(--line2)}
+.proj:hover{background:linear-gradient(90deg,transparent,rgba(191,69,38,.045) 30%,rgba(191,69,38,.045) 70%,transparent)}
+.proj__idx{font-family:var(--serif);font-size:clamp(2.2rem,3.6vw,3.4rem);color:var(--line2);line-height:1;transition:color .35s}
+.proj__idx sup{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--mute);margin-left:6px}
+.proj:hover .proj__idx{color:var(--acc)}
+.proj__draw{border:1px solid var(--line2);background:var(--paper2);padding:14px;position:relative;transition:transform .5s cubic-bezier(.2,.7,0,1),box-shadow .5s}
+.proj:hover .proj__draw{transform:translateY(-5px);box-shadow:7px 7px 0 rgba(24,22,17,.08)}
+.proj__draw figcaption{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;color:var(--mute);text-transform:uppercase;display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid var(--line)}
+.pd{transition:none}
+.proj.in .pd .d{stroke-dashoffset:0;transition:stroke-dashoffset 1.3s cubic-bezier(.5,0,.2,1) var(--d,0s)}
+.proj.in .pd .st{opacity:1}
+.proj__body h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,2.4vw,2.1rem);line-height:1.12;margin-bottom:10px}
+.proj__body h3 span{display:inline-block;border-bottom:1px solid transparent;transition:border-color .3s}
+.proj:hover .proj__body h3 span{border-color:var(--acc)}
+.proj__body p{color:var(--ink2);font-size:15px;max-width:46ch}
+.proj__award{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);border:1px solid var(--acc);padding:6px 12px}
+.proj__meta{font-family:var(--mono);font-size:11px;letter-spacing:.1em}
+.proj__meta div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dotted var(--line2)}
+.proj__meta dt{color:var(--mute);text-transform:uppercase;font-size:9.5px;letter-spacing:.2em;padding-top:2px}
+.proj__meta dd{text-align:right;color:var(--ink)}
+.proj__meta .live{color:var(--acc)}
+@media(max-width:980px){
+  .proj{grid-template-columns:1fr;gap:18px}
+  .proj__idx{order:-1;font-size:2rem}
+}
+
+/* ============ STUDIO ============ */
+#studio{background:var(--paper)}
+.studio{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,80px);align-items:start}
+.studio__left{position:sticky;top:104px}
+.studio__left h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,3.6vw,3rem);line-height:1.1;margin:14px 0 22px}
+.studio__left p{color:var(--ink2);max-width:40ch}
+.facts{display:grid;grid-template-columns:1fr 1fr;margin-top:34px;border:1px solid var(--line2);background:var(--paper2)}
+.facts div{padding:16px 18px;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.facts div:nth-child(2n){border-right:0}
+.facts div:nth-last-child(-n+2){border-bottom:0}
+.facts b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,2.6vw,2.2rem);color:var(--acc)}
+.facts small{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.studio__right > * + *{margin-top:clamp(36px,5vw,60px)}
+.studio__right h3{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink2);display:flex;gap:14px;align-items:center;margin-bottom:20px}
+.studio__right h3::after{content:"";flex:1;height:1px;background:var(--line2)}
+.about p{color:var(--ink2);font-size:16.5px;max-width:64ch}
+.about p + p{margin-top:14px}
+.about p b{color:var(--ink);font-weight:600}
+
+/* team grid of nine */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line2);border:1px solid var(--line2)}
+.tm{background:var(--paper);padding:18px 16px 15px;position:relative;overflow:hidden;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;transition:background .35s}
+.tm::before{content:attr(data-i);position:absolute;top:10px;right:12px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--mute)}
+.tm .mono-gram{font-family:var(--serif);font-size:30px;line-height:1;color:var(--ink);transition:transform .45s cubic-bezier(.2,.7,0,1),color .35s}
+.tm .who b{display:block;font-size:13.5px;font-weight:600;letter-spacing:.01em}
+.tm .who span{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.tm:hover{background:var(--ink);color:var(--paper)}
+.tm:hover .mono-gram{color:var(--acc);transform:translateY(-4px)}
+.tm:hover .who span{color:var(--dmute)}
+.tm:hover::before{color:var(--acc)}
+
+/* tenets */
+.tenets li{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:20px 0;border-bottom:1px dotted var(--line2)}
+.tenets li:last-child{border-bottom:0}
+.tenets .n{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--acc);padding-top:5px}
+.tenets b{font-family:var(--serif);font-weight:400;font-size:20px;display:block;margin-bottom:4px}
+.tenets p{color:var(--ink2);font-size:14.5px;max-width:56ch}
+@media(max-width:980px){.studio{grid-template-columns:1fr}.studio__left{position:static}}
+@media(max-width:560px){.team{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr 1fr}}
+
+/* ============ AWARDS (dark ledger) ============ */
+#awards{background:var(--dark);color:var(--dtext)}
+#awards .sec-head h2{color:var(--dtext)}
+#awards .sec-no{color:var(--acc)}
+#awards .rule{background:var(--dline)}
+.ledger{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px;letter-spacing:.05em}
+.ledger th{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--dmute);text-align:left;padding:12px 16px;border-bottom:1px solid var(--dline);font-weight:400}
+.ledger td{padding:16px;border-bottom:1px solid var(--dline);vertical-align:top}
+.ledger tr{transition:background .3s}
+.ledger tbody tr:hover{background:var(--dark2)}
+.ledger .yr{color:var(--dmute);width:70px}
+.ledger .pj{font-family:var(--serif);font-size:17px;letter-spacing:0;color:var(--dtext)}
+.res{display:inline-block;padding:4px 10px;border:1px solid;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.res.won{color:var(--acc);border-color:var(--acc)}
+.res.sh{color:var(--dmute);border-color:var(--dline)}
+.jury{margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:1fr minmax(280px,560px) 1fr;align-items:center}
+.jury blockquote{grid-column:2;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.35;text-align:center}
+.jury blockquote::before{content:"“";color:var(--acc);font-size:1.4em}
+.jury blockquote::after{content:"”";color:var(--acc);font-size:1.4em}
+.jury cite{grid-column:2;text-align:center;display:block;margin-top:18px;font-family:var(--mono);font-style:normal;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dmute)}
+.ledger-wrap{overflow-x:auto}
+@media(max-width:760px){.ledger .hide-s{display:none}.jury{grid-template-columns:1fr}.jury blockquote,.jury cite{grid-column:1;text-align:left}}
+
+/* ============ NOTES ============ */
+#notes{background:var(--paper)}
+.notes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,36px);align-items:start}
+.note{background:var(--paper2);border:1px solid var(--line2);padding:26px 24px 22px;position:relative;box-shadow:6px 8px 0 rgba(24,22,17,.07);transition:transform .5s cubic-bezier(.2,.7,0,1),box-shadow .5s}
+.note:nth-child(1){transform:rotate(-1.6deg)}
+.note:nth-child(2){transform:rotate(.9deg) translateY(16px)}
+.note:nth-child(3){transform:rotate(-.7deg)}
+.note:hover{transform:rotate(0) translateY(-6px);box-shadow:10px 14px 0 rgba(24,22,17,.1)}
+.note::before{content:"";position:absolute;top:-10px;left:50%;width:74px;height:20px;transform:translateX(-50%) rotate(-2deg);background:rgba(191,69,38,.28);border:1px solid rgba(191,69,38,.35)}
+.note .date{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
+.note h3{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.2;margin-bottom:10px}
+.note p{font-size:14px;color:var(--ink2)}
+.note .more{display:inline-block;margin-top:16px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--acc);padding-bottom:2px}
+@media(max-width:860px){.notes-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}.note:nth-child(2){transform:rotate(.9deg)}}
+
+/* ============ CONTACT ============ */
+#contact{border-top:1px solid var(--line2)}
+.contact{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,80px);align-items:start}
+.c-info h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,3.8vw,3.1rem);line-height:1.08;margin:14px 0 18px}
+.c-info h2 em{font-style:italic;color:var(--acc)}
+.c-info > p{color:var(--ink2);max-width:42ch;margin-bottom:30px}
+.office{border:1px solid var(--line2);background:var(--paper2);padding:18px 20px;margin-bottom:14px;display:grid;grid-template-columns:1fr auto;gap:4px 16px}
+.office b{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+.office .cl{font-family:var(--mono);font-size:11px;color:var(--acc);letter-spacing:.1em;font-variant-numeric:tabular-nums;justify-self:end}
+.office address{font-style:normal;font-size:14px;color:var(--ink2);grid-column:1/-1}
+.mail-link{font-family:var(--mono);font-size:13px;letter-spacing:.08em;display:inline-block;margin:6px 0 26px;border-bottom:1px solid var(--acc);padding-bottom:3px;transition:color .3s}
+.mail-link:hover{color:var(--acc)}
+.avail{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);border-left:2px solid var(--acc);padding-left:14px;line-height:2}
+
+/* form, styled as a title-block */
+.qform{border:1px solid var(--ink);background:var(--paper2);box-shadow:12px 12px 0 rgba(24,22,17,.08);position:relative}
+.qform__hd{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--ink);font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;background:var(--ink);color:var(--paper)}
+.qform__hd b{color:var(--acc);font-weight:400}
+.qform__bd{padding:clamp(20px,3vw,34px)}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 28px}
+.field{display:flex;flex-direction:column;gap:8px;position:relative}
+.field.full{grid-column:1/-1}
+.field label{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2)}
+.field label i{font-style:normal;color:var(--acc)}
+.field input,.field select,.field textarea{background:transparent;border:0;border-bottom:1px solid var(--line2);padding:10px 2px;font-size:15.5px;color:var(--ink);border-radius:0;transition:border-color .3s,background .3s;outline:none}
+.field textarea{resize:vertical;min-height:118px;line-height:1.55}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--acc);background:rgba(191,69,38,.04)}
+.field select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:26px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23181611' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 4px center}
+.field .err{display:none;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--acc)}
+.field.bad input,.field.bad textarea,.field.bad select{border-color:var(--acc)}
+.field.bad .err{display:block}
+.field.bad{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}60%{transform:translateX(4px)}}
+.qform__ft{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:0 clamp(20px,3vw,34px) clamp(22px,3vw,32px)}
+.qform__ft small{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase;line-height:1.9;max-width:34ch}
+.btn--send{min-width:220px;justify-content:center}
+.btn--send[disabled]{opacity:.7;cursor:wait}
+/* success */
+.done{display:none;padding:clamp(30px,5vw,56px) clamp(20px,3vw,40px);text-align:center}
+.done.show{display:block}
+.done .big-stamp{display:inline-block;font-family:var(--mono);font-size:clamp(18px,3vw,26px);letter-spacing:.3em;text-transform:uppercase;color:var(--acc);border:3px double var(--acc);padding:16px 26px;transform:rotate(-5deg);animation:stampIn .5s cubic-bezier(.2,1.5,.4,1) both}
+.done h3{font-family:var(--serif);font-weight:400;font-size:26px;margin:26px 0 10px}
+.done p{color:var(--ink2);max-width:44ch;margin:0 auto 8px}
+.done .ref{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--ink);margin:18px 0 26px}
+.done .again{background:none;border:none;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);cursor:pointer;border-bottom:1px solid var(--acc);padding-bottom:2px}
+
+@media(max-width:980px){.contact{grid-template-columns:1fr}.f-grid{grid-template-columns:1fr}}
+
+/* ============ FOOTER ============ */
+footer{background:var(--dark);color:var(--dtext);padding:clamp(56px,8vw,96px) 0 34px;border-top:3px solid var(--acc)}
+.ft__mark{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,8vw,6.4rem);line-height:1;letter-spacing:-.01em;margin-bottom:clamp(36px,6vw,64px)}
+.ft__mark em{font-style:italic;color:var(--acc)}
+.ft__cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;padding-bottom:44px;border-bottom:1px solid var(--dline)}
+.ft__cols h4{font-family:var(--mono);font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--dmute);margin-bottom:16px;font-weight:400}
+.ft__cols p,.ft__cols a{font-size:13.5px;color:var(--dtext);line-height:1.9;display:block}
+.ft__cols a:hover{color:var(--acc)}
+.ft__bot{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding-top:26px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dmute)}
+.ft__bot a{color:var(--dtext);border:1px solid var(--dline);padding:9px 16px;transition:border-color .3s,color .3s}
+.ft__bot a:hover{border-color:var(--acc);color:var(--acc)}
+@media(max-width:860px){.ft__cols{grid-template-columns:1fr 1fr}}
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+  .ticker__track{animation:none;width:auto}
+  [data-reveal]{opacity:1;transform:none}
+  h1 .lm > span{transform:none}
+  .d{stroke-dasharray:none;stroke-dashoffset:0}
+  .st{opacity:1}
+  .sec-head .rule{transform:scaleX(1)}
+  .stamp{opacity:.92;transform:rotate(-7deg)}
+  .note:nth-child(n){transform:none}
+}
+</style>
+<noscript><style>[data-reveal]{opacity:1;transform:none}h1 .lm>span{transform:none}.d{stroke-dasharray:none;stroke-dashoffset:0}.st{opacity:1}.sec-head .rule{transform:scaleX(1)}.stamp{opacity:.92;transform:rotate(-7deg)}</style></noscript>
+</head>
+<body id="top">
+<a class="skip" href="#contact">Skip to project enquiry</a>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ================= HEADER ================= -->
+<header class="hd" id="hd">
+  <div class="hd__in">
+    <a href="#top" class="hd__mark">Lindqvist <em>Field</em></a>
+    <nav class="hd__nav" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#studio">Studio</a>
+      <a href="#awards">Recognition</a>
+      <a href="#notes">Notes</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p class="hd__clock" aria-hidden="true">OSLO <b class="clock" data-tz="Europe/Oslo">--:--:--</b>&nbsp;&nbsp;EDIN <b class="clock" data-tz="Europe/London">--:--:--</b></p>
+    <a class="hd__cta" href="#contact">Start a project</a>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO / DRAWING SHEET ================= -->
+<section class="hero" aria-label="Introduction">
+  <div class="wrap hero__grid">
+    <div class="hero__lead">
+      <p class="eyebrow" data-scramble>Architecture · Oslo 59.91° N — Edinburgh 55.95° N</p>
+      <h1>
+        <span class="lm"><span style="--i:0">Lindqvist</span></span>
+        <span class="lm"><span style="--i:1">Field</span></span>
+        <span class="lm"><span class="--i:2" class="it" style="font-style:italic">Arkitekter — est. 2016</span></span>
+      </h1>
+      <p class="hero__sub">A studio of nine drawing houses, small museums and school buildings across Norway and Scotland. Quiet, durable architecture — measured twice, built once.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--acc" href="#contact">Write to us about a project ↘</a>
+        <a class="btn btn--ghost" href="#work">Selected work</a>
+      </div>
+      <p class="hero__stats">27 built works <i>/</i> 2 national awards <i>/</i> 2 coastlines <i>/</i> 9 of us</p>
+    </div>
+
+    <div class="sheet" id="sheet">
+      <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
+      <div class="sheet__bar"><span>Lindqvist Field — <b>Drawn Works</b></span><span>Sheet A-101</span></div>
+      <div class="sheet__cnv">
+        <div class="xv" id="xv"></div><div class="xh" id="xh"></div>
+        <p class="coords" id="coords" aria-hidden="true">X 0 · Y 0 mm</p>
+        <p class="stamp">Issued for review · Rev 03</p>
+        <svg viewBox="0 0 920 540" role="img" aria-label="Architectural elevation drawing of a gabled longhouse with dimensions">
+          <!-- ground -->
+          <path class="d" pathLength="1" style="--d:.1s" d="M20 470 H900"/>
+          <path class="d thin" pathLength="1" style="--d:.9s" d="M30 480l8 8M52 480l8 8M74 480l8 8M96 480l8 8M118 480l8 8M140 480l8 8M162 480l8 8M184 480l8 8M206 480l8 8M228 480l8 8M250 480l8 8M272 480l8 8M294 480l8 8M316 480l8 8M338 480l8 8M360 480l8 8M382 480l8 8M404 480l8 8M426 480l8 8M448 480l8 8M470 480l8 8M492 480l8 8M514 480l8 8M536 480l8 8M558 480l8 8M580 480l8 8M602 480l8 8M624 480l8 8M646 480l8 8M668 480l8 8M690 480l8 8M712 480l8 8M734 480l8 8M756 480l8 8M778 480l8 8M800 480l8 8M822 480l8 8M844 480l8 8M866 480l8 8"/>
+          <!-- main volume -->
+          <path class="d" pathLength="1" style="--d:.3s" d="M183 334 L420 205 L657 334"/>
+          <path class="d" pathLength="1" style="--d:.5s" d="M200 470 V325 M640 470 V325"/>
+          <!-- chimney -->
+          <path class="d" pathLength="1" style="--d:.85s" d="M545 257 V212 H583 V236"/>
+          <!-- door + windows -->
+          <path class="d" pathLength="1" style="--d:1.0s" d="M248 470 V368 H300 V470"/>
+          <circle class="d a" pathLength="1" style="--d:1.7s" cx="291" cy="422" r="2.4"/>
+          <path class="d" pathLength="1" style="--d:1.1s" d="M330 420 V364 H376 V420 Z M353 364 V420 M330 392 H376"/>
+          <path class="d" pathLength="1" style="--d:1.2s" d="M420 420 V364 H466 V420 Z M443 364 V420 M420 392 H466"/>
+          <path class="d" pathLength="1" style="--d:1.3s" d="M510 420 V364 H556 V420 Z M533 364 V420 M510 392 H556"/>
+          <path class="d thin" pathLength="1" style="--d:1.4s" d="M326 428 H560"/>
+          <!-- annex -->
+          <path class="d" pathLength="1" style="--d:.65s" d="M640 470 V368 H800 V470"/>
+          <path class="d" pathLength="1" style="--d:.75s" d="M632 362 H810 M632 362 V368 M810 362 V368"/>
+          <path class="d" pathLength="1" style="--d:1.45s" d="M700 470 V396 H734 V470"/>
+          <!-- birch + person -->
+          <path class="d thin" pathLength="1" style="--d:1.5s" d="M120 470 V300 M120 330 L104 312 M120 360 L136 342 M120 392 L106 378 M120 306 L130 292"/>
+          <path class="d thin" pathLength="1" style="--d:1.6s" d="M172 434 a8 8 0 1 1 16 0 a8 8 0 1 1 -16 0 M180 442 V462 M180 462 l-9 14 M180 462 l9 14 M172 450 h16"/>
+          <!-- dimensions -->
+          <path class="d a thin" pathLength="1" style="--d:1.8s" d="M200 150 H640 M200 142 v16 M640 142 v16 M200 320 V156 M640 320 V156"/>
+          <path class="d a thin" pathLength="1" style="--d:1.9s" d="M200 96 H800 M800 88 v16 M800 360 V102"/>
+          <path class="d a thin" pathLength="1" style="--d:2.0s" d="M852 470 V205 M846 470 h12 M846 205 h12 M660 205 H846"/>
+          <text class="st a" x="420" y="142" text-anchor="middle" font-size="12" style="--d:2.1s">12 600</text>
+          <text class="st a" x="500" y="88" text-anchor="middle" font-size="12" style="--d:2.2s">18 000</text>
+          <text class="st a" x="868" y="340" text-anchor="middle" font-size="12" transform="rotate(-90 868 340)" style="--d:2.3s">6 900</text>
+          <!-- level markers -->
+          <path class="d a thin" pathLength="1" style="--d:2.1s" d="M212 470 l8 -12 l8 12 z"/>
+          <path class="d a thin" pathLength="1" style="--d:2.2s" d="M404 205 l8 -12 l8 12 z"/>
+          <text class="st a" x="238" y="466" font-size="11" style="--d:2.4s">±0.00</text>
+          <text class="st a" x="428" y="200" font-size="11" style="--d:2.4s">+3.65</text>
+          <!-- north arrow -->
+          <circle class="d a" pathLength="1" style="--d:2.3s" cx="66" cy="96" r="26"/>
+          <path class="d a" pathLength="1" style="--d:2.4s" d="M66 114 V78 M66 78 l-7 12 M66 78 l7 12"/>
+          <text class="st a" x="66" y="62" text-anchor="middle" font-size="12" style="--d:2.5s">N</text>
+        </svg>
+      </div>
+      <div class="sheet__tb" aria-hidden="true">
+        <div class="tb-cell"><small>Project</small>Fjære House — elev. S</div>
+        <div class="tb-cell"><small>Scale</small>1 : 200</div>
+        <div class="tb-cell"><small>Date</small><span id="dateCell">—</span></div>
+        <div class="tb-cell"><small>Drawn</small>AH · SIN</div>
+        <div class="tb-cell"><small>Rev</small><span class="acc-v">03</span></div>
+        <div class="tb-cell"><small>Status</small>Issued for review</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TICKER ================= -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track" id="tickerTrack">
+    <span>Oslo 59.9139° N<i>✳</i>Edinburgh 55.9533° N<i>✳</i>Est. 2016<i>✳</i>Nine of us<i>✳</i>Houses · Museums · Schools<i>✳</i>Two national awards<i>✳</i>Now on site: Turf Bank House, Orkney<i>✳</i>Drawn at 1:20 before a word is said<i>✳</i></span>
+  </div>
+</div>
+
+<!-- ================= WORK ================= -->
+<section id="work" aria-label="Selected work">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="sec-no">01</span>
+      <h2>Selected work, 2019 — today</h2>
+      <span class="rule"></span>
+      <p class="sec-note">Six of twenty-seven — the rest live in the studio archive, ask to see them.</p>
+    </div>
+
+    <!-- 01 Fjære -->
+    <article class="proj" data-reveal>
+      <div class="proj__idx" aria-hidden="true">01<sup>/06</sup></div>
+      <figure class="proj__draw">
+        <svg class="pd" viewBox="0 0 420 300" role="img" aria-label="Section drawing of a gabled house on coastal rocks">
+          <path class="d" pathLength="1" style="--d:.05s" d="M20 236 L70 227 L124 238 L182 226 L262 238 L338 228 L400 236"/>
+          <path class="d" pathLength="1" style="--d:.15s" d="M116 174 L210 95 L304 174"/>
+          <path class="d" pathLength="1" style="--d:.3s" d="M130 236 V173 M290 236 V173"/>
+          <path class="d thin" pathLength="1" style="--d:.45s" d="M148 236 V186 M166 236 V176 M184 236 V168 M236 236 V168 M254 236 V176 M272 236 V186"/>
+          <path class="d" pathLength="1" style="--d:.55s" d="M160 131 V106 H178 V116"/>
+          <rect class="d a" pathLength="1" style="--d:.65s" x="196" y="188" width="28" height="48"/>
+          <path class="d" pathLength="1" style="--d:.75s" d="M238 212 V190 H262 V212 Z M250 190 V212"/>
+          <path class="d a thin" pathLength="1" style="--d:.85s" d="M300 258 q14 -9 28 0 t28 0 M318 274 q14 -9 28 0 t28 0"/>
+          <text class="st" x="210" y="282" text-anchor="middle" style="--d:.9s">TIDE +0.42</text>
+        </svg>
+        <figcaption><span>Section 1:100</span><span>Kragerø, NO</span></figcaption>
+      </figure>
+      <div class="proj__body">
+        <h3><span>Fjære House</span></h3>
+        <p>A gabled longhouse on the skerries, raised on a granite plinth so the spring tide passes beneath. Saw-spruce cladding, one stove, every room facing the water.</p>
+        <p class="proj__award">★ National Housing Prize 2022</p>
+      </div>
+      <dl class="proj__meta">
+        <div><dt>Type</dt><dd>Private house</dd></div>
+        <div><dt>Location</dt><dd>Kragerø, Norway</dd></div>
+        <div><dt>Area</dt><dd>148 m²</dd></div>
+        <div><dt>Year</dt><dd>2021</dd></div>
+        <div><dt>Status</dt><dd>Completed</dd></div>
+      </dl>
+    </article>
+
+    <!-- 02 Bjørke -->
+    <article class="proj" data-reveal>
+      <div class="proj__idx" aria-hidden="true">02<sup>/06</sup></div>
+      <figure class="proj__draw">
+        <svg class="pd" viewBox="0 0 420 300" role="img" aria-label="Section drawing of a gallery with sawtooth skylights">
+          <path class="d" pathLength="1" style="--d:.05s" d="M20 250 H400"/>
+          <path class="d" pathLength="1" style="--d:.15s" d="M60 250 V150 L140 102 V150 L220 102 V150 L300 102 V150 H360 V250"/>
+          <path class="d a" pathLength="1" style="--d:.4s" d="M140 148 V104 M220 148 V104 M300 148 V104"/>
+          <path class="d thin" pathLength="1" style="--d:.5s" stroke-dasharray="4 5" d="M84 202 H336"/>
+          <path class="d" pathLength="1" style="--d:.6s" d="M86 250 V214 H110 V250 M330 250 V180 H352 V250"/>
+          <path class="d thin" pathLength="1" style="--d:.7s" d="M150 240 a7 7 0 1 1 14 0 a7 7 0 1 1 -14 0 M157 247 v22 M240 240 a7 7 0 1 1 14 0 a7 7 0 1 1 -14 0 M247 247 v22"/>
+          <path class="d a thin" pathLength="1" style="--d:.8s" d="M70 90 L140 46 M72 86 L142 42"/>
+          <text class="st" x="182" y="278" text-anchor="middle" style="--d:.9s">NORTH LIGHT, THREE TEETH</text>
+        </svg>
+        <figcaption><span>Section 1:150</span><span>Bjørke, NO</span></figcaption>
+      </figure>
+      <div class="proj__body">
+        <h3><span>Bjørke Gallery</span></h3>
+        <p>Three sawtooth skylights wash a weaving collection in even north light. A heavy timber frame, raised in four days by the village and its own hands.</p>
+        <p class="proj__award">★ Nordic Timber Prize 2024</p>
+      </div>
+      <dl class="proj__meta">
+        <div><dt>Type</dt><dd>Museum &amp; craft</dd></div>
+        <div><dt>Location</dt><dd>Møre og Romsdal, Norway</dd></div>
+        <div><dt>Area</dt><dd>920 m²</dd></div>
+        <div><dt>Year</dt><dd>2023</dd></div>
+        <div><dt>Status</dt><dd>Completed</dd></div>
+      </dl>
+    </article>
+
+    <!-- 03 Glen Almond -->
+    <article class="proj" data-reveal>
+      <div class="proj__idx" aria-hidden="true">03<sup>/06</sup></div>
+      <figure class="proj__draw">
+        <svg class="pd" viewBox="0 0 420 300" role="img" aria-label="Elevation drawing of a long low school building">
+          <path class="d" pathLength="1" style="--d:.05s" d="M20 240 H400"/>
+          <path class="d" pathLength="1" style="--d:.15s" d="M40 240 V150 H380 V240"/>
+          <path class="d" pathLength="1" style="--d:.3s" d="M32 150 V142 H388 V150"/>
+          <path class="d" pathLength="1" style="--d:.4s" d="M120 142 V120 H260 V142"/>
+          <path class="d thin" pathLength="1" style="--d:.5s" d="M60 218 V168 M100 218 V168 M140 218 V168 M180 218 V168 M220 218 V168 M260 218 V168 M300 218 V168 M340 218 V168"/>
+          <path class="d" pathLength="1" style="--d:.6s" d="M40 168 H380 M40 218 H380"/>
+          <rect class="d a" pathLength="1" style="--d:.7s" x="352" y="190" width="20" height="50"/>
+          <path class="d" pathLength="1" style="--d:.75s" d="M30 240 V88"/>
+          <path class="d a" pathLength="1" style="--d:.85s" d="M30 90 h22 v13 h-22"/>
+          <circle class="d thin" pathLength="1" style="--d:.9s" cx="396" cy="204" r="17"/>
+          <path class="d thin" pathLength="1" style="--d:.95s" d="M396 221 V240"/>
+          <text class="st" x="210" y="268" text-anchor="middle" style="--d:1s">THE CORRIDOR IS A COVERED STREET</text>
+        </svg>
+        <figcaption><span>Elevation 1:200</span><span>Perthshire, SCO</span></figcaption>
+      </figure>
+      <div class="proj__body">
+        <h3><span>Glen Almond Primary</span></h3>
+        <p>Two classroom wings under one long roof, every pair of rooms sharing its own door to the playing fields. A school you can run through in the rain, dry.</p>
+      </div>
+      <dl class="proj__meta">
+        <div><dt>Type</dt><dd>School</dd></div>
+        <div><dt>Location</dt><dd>Perthshire, Scotland</dd></div>
+        <div><dt>Area</dt><dd>1 850 m²</dd></div>
+        <div><dt>Year</dt><dd>2022</dd></div>
+        <div><dt>Status</dt><dd>Completed</dd></div>
+      </dl>
+    </article>
+
+    <!-- 04 Turf Bank -->
+    <article class="proj" data-reveal>
+      <div class="proj__idx" aria-hidden="true">04<sup>/06</sup></div>
+      <figure class="proj__draw">
+        <svg class="pd" viewBox="0 0 420 300" role="img" aria-label="Section drawing of a house with a turf roof sunk into a hill">
+          <defs><pattern id="hatch4" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="7" stroke="#181611" stroke-width="1"/></pattern></defs>
+          <path class="d" pathLength="1" style="--d:.05s" d="M20 244 H400"/>
+          <rect class="d" pathLength="1" style="--d:.2s" x="90" y="152" width="20" height="92" fill="url(#hatch4)"/>
+          <rect class="d" pathLength="1" style="--d:.3s" x="310" y="128" width="20" height="116" fill="url(#hatch4)"/>
+          <path class="d" pathLength="1" style="--d:.4s" d="M64 160 L356 120"/>
+          <path class="d thin" pathLength="1" style="--d:.5s" d="M64 172 L356 132"/>
+          <path class="d thin" pathLength="1" style="--d:.6s" d="M80 158 l3 12 M100 155 l3 12 M120 152 l3 12 M140 149 l3 12 M160 147 l3 12 M180 144 l3 12 M200 141 l3 12 M220 138 l3 12 M240 136 l3 12 M260 133 l3 12 M280 130 l3 12 M300 127 l3 12 M320 125 l3 12 M340 122 l3 12"/>
+          <rect class="d" pathLength="1" style="--d:.7s" x="314" y="152" width="12" height="34" fill="#ebe5d6"/>
+          <rect class="d a" pathLength="1" style="--d:.78s" x="94" y="192" width="12" height="52"/>
+          <path class="d thin" pathLength="1" style="--d:.85s" d="M150 230 a6 6 0 1 1 12 0 a6 6 0 1 1 -12 0 M156 236 v8 M240 228 a6 6 0 1 1 12 0 a6 6 0 1 1 -12 0 M246 234 v10"/>
+          <path class="d a thin" pathLength="1" style="--d:.92s" d="M366 60 v26 M380 48 v30 M394 66 v22"/>
+          <text class="st" x="210" y="272" text-anchor="middle" style="--d:1s">SUNK AGAINST THE NORTH WIND</text>
+        </svg>
+        <figcaption><span>Section 1:100</span><span>Orkney, SCO</span></figcaption>
+      </figure>
+      <div class="proj__body">
+        <h3><span>Turf Bank House</span></h3>
+        <p>A house sunk into the hill against the Orkney wind — turf roof, stone cheeks, and one tall window that frames the sound from the kitchen table.</p>
+      </div>
+      <dl class="proj__meta">
+        <div><dt>Type</dt><dd>Private house</dd></div>
+        <div><dt>Location</dt><dd>Orkney, Scotland</dd></div>
+        <div><dt>Area</dt><dd>132 m²</dd></div>
+        <div><dt>Year</dt><dd>2025</dd></div>
+        <div><dt>Status</dt><dd class="live">● On site</dd></div>
+      </dl>
+    </article>
+
+    <!-- 05 Vik -->
+    <article class="proj" data-reveal>
+      <div class="proj__idx" aria-hidden="true">05<sup>/06</sup></div>
+      <figure class="proj__draw">
+        <svg class="pd" viewBox="0 0 420 300" role="img" aria-label="Plan drawing of a boathouse museum">
+          <defs><pattern id="hatch5" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="6" stroke="#181611" stroke-width="1"/></pattern></defs>
+          <rect class="d" pathLength="1" style="--d:.1s" x="58" y="58" width="304" height="144" fill="url(#hatch5)"/>
+          <rect class="d" pathLength="1" style="--d:.25s" x="74" y="74" width="272" height="112" fill="#ebe5d6"/>
+          <path class="d" pathLength="1" style="--d:.4s" d="M74 130 H200 M240 130 H346 M250 74 V130"/>
+          <path class="d thin" pathLength="1" style="--d:.55s" d="M180 186 V152 M180 186 A34 34 0 0 1 214 152"/>
+          <path class="d a thin" pathLength="1" style="--d:.7s" stroke-dasharray="4 5" d="M90 232 V160 H230 V100"/>
+          <path class="d a" pathLength="1" style="--d:.85s" d="M230 100 l-6 10 M230 100 l6 10"/>
+          <path class="d thin" pathLength="1" style="--d:.9s" d="M120 176 q20 -14 40 0 q-20 12 -40 0 Z M280 96 q24 -16 48 0 q-24 14 -48 0 Z"/>
+          <circle class="d" pathLength="1" style="--d:1s" cx="384" cy="44" r="16"/>
+          <path class="d a" pathLength="1" style="--d:1.05s" d="M384 54 V34 M384 34 l-5 8 M384 34 l5 8"/>
+          <text class="st" x="210" y="272" text-anchor="middle" style="--d:1.1s">FOUR BOATS, ONE HALL, A SHORE PROMENADE</text>
+        </svg>
+        <figcaption><span>Plan 1:250</span><span>Sogn, NO</span></figcaption>
+      </figure>
+      <div class="proj__body">
+        <h3><span>Vik Boathouse Museum</span></h3>
+        <p>A single hall gathered around four boats. A promenade follows the shore wall from slipway to archive, so the collection is always seen against the fjord.</p>
+      </div>
+      <dl class="proj__meta">
+        <div><dt>Type</dt><dd>Museum</dd></div>
+        <div><dt>Location</dt><dd>Sogn, Norway</dd></div>
+        <div><dt>Area</dt><dd>640 m²</dd></div>
+        <div><dt>Year</dt><dd>2020</dd></div>
+        <div><dt>Status</dt><dd>Completed</dd></div>
+      </dl>
+    </article>
+
+    <!-- 06 Kirkgate -->
+    <article class="proj" data-reveal>
+      <div class="proj__idx" aria-hidden="true">06<sup>/06</sup></div>
+      <figure class="proj__draw">
+        <svg class="pd" viewBox="0 0 420 300" role="img" aria-label="Elevation drawing of a stone gable with an arched opening beside a kirkyard">
+          <path class="d" pathLength="1" style="--d:.05s" d="M20 240 H400"/>
+          <path class="d" pathLength="1" style="--d:.15s" d="M120 240 V140 L210 84 L300 140 V240"/>
+          <path class="d a" pathLength="1" style="--d:.35s" d="M180 240 V190 A30 30 0 0 1 240 190 V240"/>
+          <path class="d thin" pathLength="1" style="--d:.5s" d="M128 168 H292 M128 196 H178 M244 196 H292 M128 222 H178 M244 222 H192"/>
+          <path class="d thin" pathLength="1" style="--d:.6s" d="M158 168 v28 M206 168 v22 M262 168 v28 M140 196 v26 M270 196 v26"/>
+          <path class="d" pathLength="1" style="--d:.7s" d="M210 84 V68 M203 76 H217"/>
+          <path class="d thin" pathLength="1" style="--d:.8s" d="M60 240 v-26 a12 12 0 0 1 24 0 v26 M330 240 v-22 a10 10 0 0 1 20 0 v22 M360 240 v-18 a9 9 0 0 1 18 0 v18"/>
+          <text class="st" x="210" y="272" text-anchor="middle" style="--d:.9s">BENCHES CUT INTO THE WALL&#8217;S THICKNESS</text>
+        </svg>
+        <figcaption><span>Elevation 1:100</span><span>Fife, SCO</span></figcaption>
+      </figure>
+      <div class="proj__body">
+        <h3><span>Kirkgate Centre</span></h3>
+        <p>A quiet stone gable beside the kirkyard: one arched opening, daylight through the apex, and benches carved into the thickness of the wall.</p>
+      </div>
+      <dl class="proj__meta">
+        <div><dt>Type</dt><dd>Interpretation centre</dd></div>
+        <div><dt>Location</dt><dd>Fife, Scotland</dd></div>
+        <div><dt>Area</dt><dd>310 m²</dd></div>
+        <div><dt>Year</dt><dd>2019</dd></div>
+        <div><dt>Status</dt><dd>Completed</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<!-- ================= STUDIO ================= -->
+<section id="studio" aria-label="The studio">
+  <div class="wrap studio">
+    <div class="studio__left" data-reveal>
+      <p class="sec-no">02 — The studio</p>
+      <h2>Nine people, two coastlines, one long table.</h2>
+      <p>Astrid Lindqvist and Ewan MacLeod met over a competition entry in 2016 and never stopped arguing about door handles. The studio has grown to nine, split between a workshop in Oslo and a drawing room in Edinburgh — one practice, one project wall, two weather reports.</p>
+      <div class="facts" role="list">
+        <div role="listitem"><b>2016</b><small>Founded</small></div>
+        <div role="listitem"><b>9</b><small>People</small></div>
+        <div role="listitem"><b>27</b><small>Built works</small></div>
+        <div role="listitem"><b>2</b><small>National awards</small></div>
+      </div>
+    </div>
+
+    <div class="studio__right">
+      <div class="about" data-reveal>
+        <h3>What we do</h3>
+        <p>We work at the scale a small practice can hold in its hands: <b>private houses</b> for people who know their land, <b>small museums</b> for collections with a story, and <b>school buildings</b> where the corridor matters as much as the classroom.</p>
+        <p>Every project is drawn by the same people from first sketch to handover. We build in timber, stone and in-situ concrete — whatever the quarry, forest or budget next to the site suggests — and we stay on site until the last hinge is adjusted.</p>
+      </div>
+
+      <div data-reveal>
+        <h3>The nine</h3>
+        <ul class="team">
+          <li class="tm" data-i="01"><span class="mono-gram" aria-hidden="true">AL</span><span class="who"><b>Astrid Lindqvist</b><span>Founding partner · Oslo</span></span></li>
+          <li class="tm" data-i="02"><span class="mono-gram" aria-hidden="true">EM</span><span class="who"><b>Ewan MacLeod</b><span>Founding partner · Edinburgh</span></span></li>
+          <li class="tm" data-i="03"><span class="mono-gram" aria-hidden="true">IH</span><span class="who"><b>Ingrid Halvorsen</b><span>Project architect</span></span></li>
+          <li class="tm" data-i="04"><span class="mono-gram" aria-hidden="true">CR</span><span class="who"><b>Callum Ross</b><span>Architect · schools</span></span></li>
+          <li class="tm" data-i="05"><span class="mono-gram" aria-hidden="true">SN</span><span class="who"><b>Sigrid Næss</b><span>Architect MNAL · houses</span></span></li>
+          <li class="tm" data-i="06"><span class="mono-gram" aria-hidden="true">FD</span><span class="who"><b>Freya Dunbar</b><span>Architect RIAS · museums</span></span></li>
+          <li class="tm" data-i="07"><span class="mono-gram" aria-hidden="true">AV</span><span class="who"><b>Anders Vik</b><span>Technical lead, 1:20</span></span></li>
+          <li class="tm" data-i="08"><span class="mono-gram" aria-hidden="true">TB</span><span class="who"><b>Tuva Brekke</b><span>Models &amp; craft</span></span></li>
+          <li class="tm" data-i="09"><span class="mono-gram" aria-hidden="true">JL</span><span class="who"><b>Jonas Lie</b><span>Studio &amp; projects</span></span></li>
+        </ul>
+      </div>
+
+      <div data-reveal>
+        <h3>How we work</h3>
+        <ol class="tenets">
+          <li><span class="n">01</span><div><b>Start on the site, not at the desk.</b><p>The first visit is a full day, in the worst weather the season offers. The building should know what it is standing up to.</p></div></li>
+          <li><span class="n">02</span><div><b>Draw to 1:20 before we say a word.</b><p>Junctions, sills, thresholds — the small section is where a building is won or lost, so we win it early, on paper.</p></div></li>
+          <li><span class="n">03</span><div><b>Small practice, long conversation.</b><p>We take on four to six projects a year and stay through the build. The site visit is a design meeting, not an inspection.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AWARDS ================= -->
+<section id="awards" aria-label="Recognition">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="sec-no">03</span>
+      <h2>Recognition</h2>
+      <span class="rule"></span>
+      <p class="sec-note">National prizes, shortlists and nominations — the ledger since 2018.</p>
+    </div>
+    <div class="ledger-wrap" data-reveal>
+      <table class="ledger">
+        <thead><tr><th>Year</th><th>Recognition</th><th class="hide-s">Jury / Body</th><th>Project</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td class="yr">2024</td><td>Nordic Timber Prize</td><td class="hide-s">Foreningen for Nordisk Byggeskik</td><td class="pj">Bjørke Gallery</td><td><span class="res won">Winner</span></td></tr>
+          <tr><td class="yr">2023</td><td>RIAS Andrew Grant Award</td><td class="hide-s">Royal Incorporation of Architects in Scotland</td><td class="pj">Glen Almond Primary</td><td><span class="res sh">Shortlist</span></td></tr>
+          <tr><td class="yr">2022</td><td>National Housing Prize</td><td class="hide-s">Statens pris for god byggkvalitet</td><td class="pj">Fjære House</td><td><span class="res won">Winner</span></td></tr>
+          <tr><td class="yr">2021</td><td>Scottish Design Awards — Rural House</td><td class="hide-s">SDA jury, Glasgow</td><td class="pj">Fjære House</td><td><span class="res sh">Shortlist</span></td></tr>
+          <tr><td class="yr">2020</td><td>Treprisen</td><td class="hide-s">Norsk Treteknisk Institutt</td><td class="pj">Vik Boathouse Museum</td><td><span class="res sh">Nominated</span></td></tr>
+          <tr><td class="yr">2019</td><td>Oslo Architecture Prize</td><td class="hide-s">OAT</td><td class="pj">Studio &amp; built work</td><td><span class="res sh">Shortlist</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="jury" data-reveal>
+      <blockquote>A small practice drawing with unusual patience — buildings that seem to have always been there.<cite>— Nordic Timber Prize jury, 2024</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NOTES ================= -->
+<section id="notes" aria-label="Notes from the field">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="sec-no">04</span>
+      <h2>Notes from the field</h2>
+      <span class="rule"></span>
+      <p class="sec-note">Short dispatches pinned to the studio wall.</p>
+    </div>
+    <div class="notes-grid">
+      <article class="note" data-reveal style="--d:.05s">
+        <p class="date">14 Feb 2025 · Orkney</p>
+        <h3>Pouring in February</h3>
+        <p>Cold-weather concrete at Turf Bank: hoarding, hessian and a heater named Bjarne. What we learned about curing at 2°C and a forty-knot crosswind.</p>
+        <span class="more">Full note on request</span>
+      </article>
+      <article class="note" data-reveal style="--d:.15s">
+        <p class="date">03 Nov 2024 · Oslo</p>
+        <h3>The weight of a door handle</h3>
+        <p>Brass reads warm, bronze ages with the coast, stainless disappears. A short argument for choosing ironmongery by the gram and by the decade.</p>
+        <span class="more">Full note on request</span>
+      </article>
+      <article class="note" data-reveal style="--d:.25s">
+        <p class="date">22 Jun 2024 · Fife</p>
+        <h3>Measuring a kirkyard</h3>
+        <p>Six students, one thirty-metre tape, two days of drizzle. Why every survey at Kirkgate still starts by hand before the scanner earns its battery.</p>
+        <span class="more">Full note on request</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" aria-label="Write to us about a project">
+  <div class="wrap contact">
+    <div class="c-info" data-reveal>
+      <p class="sec-no">05 — Correspondence</p>
+      <h2>Write to us about <em>a project.</em></h2>
+      <p>Tell us about the site, the people and the dream — in any order. We read everything ourselves and reply within two working days.</p>
+
+      <div class="office">
+        <b>Oslo — Verkstedet</b><span class="cl mono clock-long" data-tz="Europe/Oslo">--:--:--</span>
+        <address>Verkstedveien 8, 0277 Oslo, Norway<br><a class="mail-link" href="tel:+4722834019">+47 22 83 40 19</a></address>
+      </div>
+      <div class="office">
+        <b>Edinburgh — Slateford</b><span class="cl mono clock-long" data-tz="Europe/London">--:--:--</span>
+        <address>14 Slateford Court, Edinburgh EH14 1PH, Scotland<br><a class="mail-link" href="tel:+441314432081">+44 131 443 2081</a></address>
+      </div>
+
+      <a class="mail-link" href="mailto:hello@lindqvistfield.eu">hello@lindqvistfield.eu</a>
+      <p class="avail">Currently taking on projects<br>for 2026 — houses, museums,<br>schools &amp; small civic works.</p>
+    </div>
+
+    <div class="qform" data-reveal style="--d:.1s">
+      <div class="qform__hd"><span>Project enquiry — Form LF-01</span><b id="formDate">—</b></div>
+      <form id="qform" class="qform__bd" novalidate>
+        <div class="f-grid">
+          <div class="field">
+            <label for="f-name">Full name <i>*</i></label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+            <small class="err">Please tell us your name.</small>
+          </div>
+          <div class="field">
+            <label for="f-email">Email <i>*</i></label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+            <small class="err">That email doesn&#8217;t look right.</small>
+          </div>
+          <div class="field">
+            <label for="f-type">Project type <i>*</i></label>
+            <select id="f-type" name="type" required>
+              <option value="" selected disabled>Choose one…</option>
+              <option>Private house</option>
+              <option>Museum / gallery</option>
+              <option>School / civic</option>
+              <option>Renovation / reuse</option>
+              <option>Something else</option>
+            </select>
+            <small class="err">Choose a project type.</small>
+          </div>
+          <div class="field">
+            <label for="f-loc">Site location</label>
+            <select id="f-loc" name="location">
+              <option selected>Norway</option>
+              <option>Scotland</option>
+              <option>Elsewhere in Europe</option>
+              <option>Still looking</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="f-budget">Approximate budget</label>
+            <select id="f-budget" name="budget">
+              <option>Too early to say</option>
+              <option>Under €500k / £430k</option>
+              <option>€500k – €1.5M</option>
+              <option>€1.5M – €4M</option>
+              <option>Over €4M</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="f-msg">The project <i>*</i></label>
+            <textarea id="f-msg" name="message" required placeholder="The site, the people, the rooms you're imagining — sketches welcome later."></textarea>
+            <small class="err">A sentence or two helps us reply well.</small>
+          </div>
+        </div>
+        <div class="qform__ft" style="margin-top:30px;padding-left:0;padding-right:0;padding-bottom:0">
+          <small>No mailing lists, no forwarding. Your note goes straight to Astrid and Ewan.</small>
+          <button type="submit" class="btn btn--acc btn--send" id="sendBtn">Send project brief →</button>
+        </div>
+      </form>
+      <div class="done" id="done" role="status" aria-live="polite">
+        <span class="big-stamp">Received</span>
+        <h3>Thank you — it&#8217;s on the table.</h3>
+        <p id="doneSummary"></p>
+        <p>We&#8217;ll write back within two working days from <span class="mono">hello@lindqvistfield.eu</span>.</p>
+        <p class="ref" id="refId"></p>
+        <button class="again" id="againBtn" type="button">← Send another note</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <p class="ft__mark" data-reveal>Lindqvist <em>Field</em></p>
+    <div class="ft__cols" data-reveal>
+      <div>
+        <h4>The studio</h4>
+        <p>Architecture for the North. Houses, small museums and school buildings drawn in Oslo and Edinburgh since 2016.</p>
+      </div>
+      <div>
+        <h4>Index</h4>
+        <a href="#work">Selected work</a>
+        <a href="#studio">Studio &amp; people</a>
+        <a href="#awards">Recognition</a>
+        <a href="#notes">Field notes</a>
+        <a href="#contact">Start a project</a>
+      </div>
+      <div>
+        <h4>Oslo</h4>
+        <p>Verkstedveien 8<br>0277 Oslo<br>+47 22 83 40 19</p>
+      </div>
+      <div>
+        <h4>Edinburgh</h4>
+        <p>14 Slateford Court<br>EH14 1PH<br>+44 131 443 2081</p>
+      </div>
+    </div>
+    <div class="ft__bot">
+      <span>© <span id="yr">2025</span> Lindqvist Field Arkitekter AS</span>
+      <span>Org.nr 917 442 013 · SC048112</span>
+      <span>Drawn in Oslo &amp; Edinburgh</span>
+      <a href="#top">↑ Sheet A-000 — back to top</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- load state (hero draw-on) ---------- */
+  window.addEventListener("load", function(){
+    requestAnimationFrame(function(){ document.body.classList.add("loaded"); });
+  });
+  // fallback if load already fired
+  if(document.readyState === "complete") document.body.classList.add("loaded");
+
+  /* ---------- dates ---------- */
+  var now = new Date();
+  var dateStr = now.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}).toUpperCase();
+  var dc = document.getElementById("dateCell"); if(dc) dc.textContent = dateStr;
+  var fd = document.getElementById("formDate"); if(fd) fd.textContent = dateStr;
+  var yr = document.getElementById("yr"); if(yr) yr.textContent = now.getFullYear();
+
+  /* ---------- clocks ---------- */
+  function tickClocks(){
+    var els = document.querySelectorAll(".clock, .clock-long");
+    for(var i=0;i<els.length;i++){
+      var tz = els[i].getAttribute("data-tz");
+      try{
+        var t = new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false,timeZone:tz}).format(new Date());
+        els[i].textContent = t;
+      }catch(e){ els[i].textContent = "--:--:--"; }
+    }
+  }
+  tickClocks(); setInterval(tickClocks, 1000);
+
+  /* ---------- ticker: duplicate for seamless loop ---------- */
+  var tt = document.getElementById("tickerTrack");
+  if(tt){ var clone = tt.innerHTML; tt.innerHTML = clone + clone; }
+
+  /* ---------- header state ---------- */
+  var hd = document.getElementById("hd");
+  function onScroll(){ hd.classList.toggle("sc", window.scrollY > 12); }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  /* ---------- scramble decode ---------- */
+  function scramble(el){
+    var txt = el.getAttribute("data-text") || el.textContent;
+    if(RM){ el.textContent = txt; return; }
+    var glyphs = "ARKTEKILNDF0123456789·—/";
+    var f = 0, total = Math.max(16, txt.length * 1.6);
+    (function tick(){
+      f++;
+      var out = "";
+      for(var i=0;i<txt.length;i++){
+        var ch = txt[i];
+        if(ch === " "){ out += " "; continue; }
+        out += (i < (f/total)*txt.length) ? ch : glyphs[Math.floor(Math.random()*glyphs.length)];
+      }
+      el.textContent = out;
+      if(f < total) setTimeout(tick, 26); else el.textContent = txt;
+    })();
+  }
+
+  /* ---------- intersection reveals ---------- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      en.target.classList.add("in");
+      var s = en.target.querySelectorAll ? en.target.querySelectorAll("[data-scramble]") : [];
+      if(en.target.hasAttribute && en.target.hasAttribute("data-scramble")) scramble(en.target);
+      for(var i=0;i<s.length;i++) if(!s[i].dataset.done){ s[i].dataset.done = "1"; scramble(s[i]); }
+      io.unobserve(en.target);
+    });
+  }, {threshold:.15, rootMargin:"0px 0px -6% 0px"});
+  document.querySelectorAll("[data-reveal], .sec-head, .proj, [data-scramble]").forEach(function(el){ io.observe(el); });
+
+  /* ---------- active nav ---------- */
+  var navLinks = document.querySelectorAll(".hd__nav a");
+  var secIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        navLinks.forEach(function(a){ a.classList.toggle("on", a.getAttribute("href") === "#"+en.target.id); });
+      }
+    });
+  }, {rootMargin:"-40% 0px -55% 0px"});
+  ["work","studio","awards","notes","contact"].forEach(function(id){
+    var s = document.getElementById(id); if(s) secIO.observe(s);
+  });
+
+  /* ---------- drafting crosshair on hero sheet ---------- */
+  var sheet = document.getElementById("sheet");
+  if(sheet && window.matchMedia("(pointer:fine)").matches){
+    var xv = document.getElementById("xv"), xh = document.getElementById("xh"), co = document.getElementById("coords");
+    function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," "); }
+    sheet.addEventListener("mousemove", function(e){
+      var r = sheet.getBoundingClientRect();
+      var x = e.clientX - r.left, y = e.clientY - r.top;
+      xv.style.transform = "translateX(" + x + "px)";
+      xh.style.transform = "translateY(" + y + "px)";
+      sheet.classList.add("xh-on");
+      var mmX = Math.round((x / r.width) * 18000 / 10) * 10;
+      var mmY = Math.round(((r.height - y) / r.height) * 9000 / 10) * 10;
+      co.textContent = "X " + fmt(mmX) + " · Y " + fmt(mmY) + " mm  —  1:200";
+    });
+    sheet.addEventListener("mouseleave", function(){ sheet.classList.remove("xh-on"); });
+  }
+
+  /* ---------- enquiry form ---------- */
+  var form = document.getElementById("qform");
+  var done = document.getElementById("done");
+  var sendBtn = document.getElementById("sendBtn");
+  var againBtn = document.getElementById("againBtn");
+  var refEl = document.getElementById("refId");
+  var sumEl = document.getElementById("doneSummary");
+
+  function setBad(input, bad){
+    var f = input.closest(".field");
+    f.classList.remove("bad");
+    if(bad){ void f.offsetWidth; f.classList.add("bad"); } // restart shake
+    input.setAttribute("aria-invalid", bad ? "true" : "false");
+  }
+  ["f-name","f-email","f-type","f-msg"].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener("input", function(){ setBad(el, false); });
+  });
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("f-name"),
+        email = document.getElementById("f-email"),
+        type = document.getElementById("f-type"),
+        loc = document.getElementById("f-loc"),
+        msg = document.getElementById("f-msg");
+    var ok = true;
+    if(!name.value.trim()){ setBad(name,true); ok=false; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())){ setBad(email,true); ok=false; }
+    if(!type.value){ setBad(type,true); ok=false; }
+    if(msg.value.trim().length < 10){ setBad(msg,true); ok=false; }
+    if(!ok){ (form.querySelector(".field.bad input, .field.bad select, .field.bad textarea")||{}).focus && form.querySelector(".field.bad input, .field.bad select, .field.bad textarea").focus(); return; }
+
+    sendBtn.disabled = true;
+    sendBtn.textContent = "Transmitting…";
+    var ref = "LF-" + new Date().getFullYear() + "-" + (Math.floor(Math.random()*900)+100);
+
+    setTimeout(function(){
+      sumEl.textContent = name.value.trim() + " — " + type.value + ", " + loc.value + ".";
+      refEl.textContent = "REFERENCE " + ref + " · " + dateStr;
+      form.style.display = "none";
+      done.classList.add("show");
+      done.setAttribute("tabindex","-1"); done.focus();
+      sendBtn.disabled = false;
+      sendBtn.textContent = "Send project brief →";
+    }, RM ? 60 : 950);
+  });
+
+  againBtn.addEventListener("click", function(){
+    done.classList.remove("show");
+    form.style.display = "";
+    form.reset();
+    document.getElementById("f-name").focus();
+  });
+})();
+</script>
+</body>
+</html>

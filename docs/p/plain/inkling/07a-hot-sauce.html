@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GUTPUNCH — Small Batch Hot Sauce</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Inter:wght@300;600;900&display=swap');
+
+  :root {
+    --bg: #0a0303;
+    --ink: #f4f1ea;
+    --fire: #ff3b00;
+    --ember: #ff9900;
+    --ash: #8a7f75;
+    --card: #110707;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  /* Noise texture overlay via CSS gradient */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: repeating-radial-gradient(circle at 50% 50%, transparent 0, transparent 10px, rgba(255,60,0,0.04) 10px, rgba(255,60,0,0.04) 11px);
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,3,3,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,59,0,0.25);
+  }
+
+  nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-family: 'Black Ops One', system-ui, sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    color: var(--ink);
+    text-decoration: none;
+    text-shadow: 0 0 18px rgba(255,59,0,0.6);
+  }
+  .logo span { color: var(--fire); }
+
+  .nav-links a {
+    color: var(--ink);
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--fire); }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 92vh;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(255,59,0,0.35) 0%, transparent 60%),
+      radial-gradient(circle at 70% 80%, rgba(255,153,0,0.25) 0%, transparent 55%),
+      linear-gradient(180deg, #0a0303 0%, #140505 60%, #0a0303 100%);
+    z-index: 0;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    padding: 2rem;
+  }
+
+  h1 {
+    font-family: 'Black Ops One', system-ui, sans-serif;
+    font-size: clamp(4rem, 14vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-shadow:
+      0 0 40px rgba(255,59,0,0.7),
+      0 0 80px rgba(255,59,0,0.4);
+  }
+  h1 .reaper {
+    display: block;
+    color: var(--fire);
+    font-size: 0.65em;
+    letter-spacing: 4px;
+    margin-top: 0.15em;
+  }
+
+  .sub {
+    margin-top: 1.5rem;
+    font-size: 1.2rem;
+    color: var(--ash);
+    font-weight: 300;
+  }
+  .sub strong { color: var(--ink); font-weight: 600; }
+
+  .cta-row {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 1rem 2.2rem;
+    border-radius: 4px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+    text-decoration: none;
+    border: 2px solid var(--fire);
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--fire);
+    color: var(--ink);
+    box-shadow: 0 0 30px rgba(255,59,0,0.45);
+  }
+  .btn-primary:hover {
+    background: var(--ink);
+    color: var(--fire);
+    box-shadow: 0 0 50px rgba(255,59,0,0.7);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+  .btn-outline:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  /* Sections general */
+  section { max-width: 1100px; margin: 0 auto; padding: 6rem 1.5rem; }
+  section h2 {
+    font-family: 'Black Ops One', system-ui, sans-serif;
+    font-size: 2.4rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+  }
+  section h2 .label {
+    color: var(--fire);
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    display: block;
+    margin-bottom: 0.25rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+  }
+
+  /* Heat levels */
+  .levels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .level-card {
+    background: linear-gradient(160deg, #130505 0%, #0a0303 100%);
+    border: 1px solid rgba(255,59,0,0.15);
+    border-radius: 12px;
+    padding: 2rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .level-card:hover { transform: translateY(-6px); border-color: rgba(255,59,0,0.5); }
+  .level-card::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--fire), var(--ember));
+    opacity: 0.7;
+  }
+
+  .level-card h3 {
+    font-family: 'Black Ops One', system-ui, sans-serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.25rem;
+  }
+  .level-card .scoville {
+    color: var(--ember);
+    font-weight: 900;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+  }
+  .level-card p {
+    margin-top: 1rem;
+    color: var(--ash);
+    font-size: 0.95rem;
+  }
+
+  /* Highlight the hottest */
+  .level-card.reaper {
+    border-color: rgba(255,59,0,0.6);
+    box-shadow: 0 0 40px rgba(255,59,0,0.15);
+  }
+  .level-card.reaper::after {
+    height: 6px;
+    background: linear-gradient(90deg, var(--fire), #ff6600, var(--fire));
+  }
+
+  /* Shop */
+  .shop {
+    background: linear-gradient(180deg, #0a0303 0%, #120505 100%);
+    border-top: 1px solid rgba(255,59,0,0.15);
+    border-bottom: 1px solid rgba(255,59,0,0.15);
+  }
+
+  .product {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  @media (max-width: 800px) { .product { grid-template-columns: 1fr; } }
+
+  .bottle-visual {
+    background: radial-gradient(circle at 50% 30%, rgba(255,59,0,0.25) 0%, transparent 60%);
+    border-radius: 20px;
+    aspect-ratio: 4/5;
+    display: grid;
+    place-items: center;
+    position: relative;
+  }
+
+  .bottle-visual .label-graphic {
+    width: 60%;
+    max-width: 220px;
+    aspect-ratio: 2/3;
+    background: linear-gradient(180deg, #1a0505, #0a0303);
+    border: 2px solid rgba(255,100,0,0.6);
+    border-radius: 8px 8px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(255,59,0,0.25);
+  }
+  .label-graphic h3 {
+    font-family: 'Black Ops One', system-ui, sans-serif;
+    font-size: 1.6rem;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .label-graphic .price {
+    margin-top: 0.75rem;
+    font-size: 2rem;
+    color: var(--fire);
+    font-weight: 900;
+  }
+  .label-graphic .unit {
+    font-size: 0.7rem;
+    color: var(--ash);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .shop-text h2 { font-size: 2.8rem; }
+  .shop-text .price-tag {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 3rem;
+    color: var(--fire);
+    font-weight: 900;
+    letter-spacing: -2px;
+  }
+  .shop-text p {
+    margin-top: 1rem;
+    color: var(--ash);
+    max-width: 420px;
+  }
+
+  /* Festivals */
+  .festivals {
+    background: linear-gradient(180deg, #140505 0%, #0a0303 100%);
+  }
+  .fest-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .fest-item {
+    border-left: 3px solid var(--fire);
+    padding-left: 1.2rem;
+  }
+  .fest-item h4 { font-family: 'Black Ops One', system-ui, sans-serif; font-size: 1.1rem; }
+  .fest-item p { color: var(--ash); font-size: 0.95rem; margin-top: 0.25rem; }
+
+  /* Challenge / Waiver */
+  .challenge {
+    background: linear-gradient(160deg, #0f0404 0%, #1a0808 100%);
+    border-top: 1px solid rgba(255,59,0,0.2);
+  }
+
+  .challenge-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  @media (max-width: 900px) { .challenge-grid { grid-template-columns: 1fr; } }
+
+  .challenge-info h3 {
+    font-family: 'Black Ops One', system-ui, sans-serif;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  .challenge-info p { color: var(--ash); margin-bottom: 1rem; }
+  .challenge-info ul { list-style: none; margin-top: 1rem; }
+  .challenge-info li {
+    padding: 0.35rem 0;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .challenge-info li::before {
+    content: "🔥";
+    margin-right: 0.5rem;
+  }
+
+  .form-card {
+    background: linear-gradient(180deg, #120505, #0a0303);
+    border: 1px solid rgba(255,59,0,0.2);
+    border-radius: 14px;
+    padding: 2rem;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  }
+  .form-card h3 {
+    font-family: 'Black Ops One', system-ui, sans-serif;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    color: var(--fire);
+  }
+
+  form label {
+    display: block;
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ash);
+  }
+  form input[type="text"],
+  form input[type="email"],
+  form select {
+    width: 100%;
+    margin-top: 0.35rem;
+    padding: 0.85rem 1rem;
+    background: #0a0303;
+    border: 1px solid rgba(255,59,0,0.25);
+    border-radius: 6px;
+    color: var(--ink);
+    font-size: 1rem;
+  }
+  form input:focus, form select:focus {
+    outline: none;
+    border-color: var(--fire);
+    box-shadow: 0 0 0 4px rgba(255,59,0,0.15);
+  }
+
+  .waiver-box {
+    margin-top: 1.25rem;
+    padding: 1rem;
+    background: rgba(255,59,0,0.08);
+    border: 1px solid rgba(255,59,0,0.25);
+    border-radius: 8px;
+  }
+  .waiver-box label {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    text-transform: none;
+    letter-spacing: 0.5px;
+    font-size: 0.9rem;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .waiver-box input[type="checkbox"] {
+    accent-color: var(--fire);
+    width: 1.2rem; height: 1.2rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  form button[type="submit"] {
+    margin-top: 1.5rem;
+    width: 100%;
+    padding: 1rem;
+    background: var(--fire);
+    color: var(--ink);
+    border: none;
+    border-radius: 6px;
+    font-family: 'Black Ops One', system-ui, sans-serif;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 30px rgba(255,59,0,0.35);
+    transition: background 0.2s;
+  }
+  form button[type="submit"]:hover {
+    background: #ff1a00;
+    box-shadow: 0 0 50px rgba(255,59,0,0.6);
+  }
+
+  /* Community / Film */
+  .film-section {
+    text-align: center;
+    padding: 5rem 1.5rem;
+  }
+  .film-section h2 { justify-content: center; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .film-section p {
+    max-width: 640px;
+    margin: 1.5rem auto 0;
+    color: var(--ash);
+    font-size: 1.05rem;
+  }
+  .tag {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid rgba(255,59,0,0.4);
+    border-radius: 100px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--fire);
+    text-transform: uppercase;
+    font-family: 'Black Ops One', system-ui, sans-serif;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid rgba(255,59,0,0.15);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    color: var(--ash);
+    font-size: 0.85rem;
+  }
+
+  /* Utilities */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+
+  @media (max-width: 700px) {
+    .nav-links { display: none; }
+    h1 { font-size: 3.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#" class="logo">GUTPUNCH <span>//</span></a>
+    <div class="nav-links">
+      <a href="#levels">Levels</a>
+      <a href="#shop">Shop</a>
+      <a href="#challenge">Wing Challenge</a>
+      <a href="#festivals">Festivals</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <h1>Gutpunch <span class="reaper">Carolina Reaper — 1.2M SHU</span></h1>
+    <p class="sub">Small batch. Five heat levels. Sold online and at chili festivals. <strong>$9 a bottle.</strong></p>
+    <div class="cta-row">
+      <a href="#shop" class="btn btn-primary">Buy Now</a>
+      <a href="#challenge" class="btn btn-outline">Wing Challenge</a>
+    </div>
+  </div>
+</section>
+
+<section id="levels">
+  <h2><span class="label">Heat Scale</span> Five Levels of Pain</h2>
+  <div class="levels-grid">
+    <article class="level-card">
+      <h3>Level I — Spark</h3>
+      <div class="scoville">~2,500 SHU</div>
+      <p>A gentle wake-up call. Sweet pepper flavor with a slow, warm glow.</p>
+    </article>
+    <article class="level-card">
+      <h3>Level II — Ember</h3>
+      <div class="scoville">~15,000 SHU</div>
+      <p>Balanced burn. Fruity notes meet a solid, lasting kick.</p>
+    </article>
+    <article class="level-card">
+      <h3>Level III — Blaze</h3>
+      <div class="scoville">~120,000 SHU</div>
+      <p>Serious heat. Eyes water. Faces flush. Flavor holds on.</p>
+    </article>
+    <article class="level-card">
+      <h3>Level IV — Inferno</h3>
+      <div class="scoville">~500,000 SHU</div>
+      <p>Not for the faint. Deep, smoky intensity with a sharp throat punch.</p>
+    </article>
+    <article class="level-card reaper">
+      <h3>Level V — Gutpunch</h3>
+      <div class="scoville">1,200,000 SHU — Carolina Reaper</div>
+      <p>Small batch, max pain. The bottle that made chili-heads film themselves. Sign the waiver first.</p>
+    </article>
+  </div>
+</section>
+
+<section id="shop" class="shop">
+  <div class="product">
+    <div class="bottle-visual">
+      <div class="label-graphic">
+        <h3>GUTPUNCH</h3>
+        <div style="font-size:0.7rem; letter-spacing:2px; color:#ff9900; margin-top:0.2rem;">HOT SAUCE</div>
+        <div style="margin-top:1rem; color:#8a7f75; font-size:0.75rem;">SMALL BATCH</div>
+        <div style="margin-top:0.5rem; color:#ff3b00; font-weight:900;">1.2M SHU</div>
+        <div class="price">$9</div>
+        <div class="unit">PER BOTTLE</div>
+      </div>
+    </div>
+    <div class="shop-text">
+      <h2><span class="label">Online & Festivals</span> Buy a Bottle — $9</h2>
+      <div class="price-tag">$9 / bottle</div>
+      <p>Every bottle is small batch, hand-labeled, and built for chili-heads who want real heat. Pick up at local chili festivals or order online and we ship direct.</p>
+      <a href="#challenge" class="btn btn-primary" style="margin-top:1.5rem;">Join the Challenge</a>
+    </div>
+  </div>
+</section>
+
+<section id="festivals" class="festivals">
+  <h2><span class="label">On the Road</span> Chili Festivals</h2>
+  <p style="color:var(--ash); max-width:640px;">We set up where the heat lives. Come taste the full line, grab bottles at $9, and talk sauce with the people who make it.</p>
+  <div class="fest-grid" style="margin-top:2.5rem;">
+    <div class="fest-item">
+      <h4>Midwest Burn Off</h4>
+      <p>July — Milwaukee, WI</p>
+    </div>
+    <div class="fest-item">
+      <h4>Scoville Showdown</h4>
+      <p>August — Austin, TX</p>
+    </div>
+    <div class="fest-item">
+      <h4>Chili & Craft Expo</h4>
+      <p>September — Portland, OR</p>
+    </div>
+    <div class="fest-item">
+      <h4>Fire in the Hole</h4>
+      <p>October — Nashville, TN</p>
+    </div>
+  </div>
+</section>
+
+<section id="challenge" class="challenge">
+  <div class="challenge-grid">
+    <div class="challenge-info">
+      <h3>Monthly Wing Challenge</h3>
+      <p>Once a month we run the Gutpunch Wing Challenge. One wing. The hottest sauce. Film it if you want. But sign the waiver first.</p>
+      <ul>
+        <li>Sign a liability waiver (required)</li>
+        <li>One wing with Level V — 1.2M SHU Carolina Reaper</li>
+        <li>Customers film themselves trying it</li>
+        <li>Limited spots — sign up online</li>
+      </ul>
+      <p style="margin-top:1.5rem; font-size:0.9rem; color:#777;">Not a medical event. By signing, you acknowledge serious risk and agree to hold Gutpunch harmless.</p>
+    </div>
+
+    <div class="form-card">
+      <h3>Sign Up — Sign the Waiver</h3>
+      <form id="challengeForm" onsubmit="event.preventDefault(); this.innerHTML='<h3 style=\'color:#ff3b00; margin-bottom:0.5rem;\'>Signed.</h3><p>You are in. We will message you the next challenge date.</p>';">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@email.com" required>
+
+        <label for="date">Next Challenge Date</label>
+        <select id="date" name="date" required>
+          <option value="">Select a date</option>
+          <option value="july">July 18 — 7PM</option>
+          <option value="aug">August 22 — 7PM</option>
+        </select>
+
+        <div class="waiver-box">
+          <label for="waiver">
+            <input type="checkbox" id="waiver" name="waiver" required>
+            <span>I have read and agree to the liability waiver. I understand the challenge involves 1.2M SHU Carolina Reaper sauce, extreme heat, and potential health risk. I release Gutpunch from liability.</span>
+          </label>
+        </div>
+
+        <button type="submit">Sign the Waiver & Sign Up</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="film-section">
+  <h2>Film It. <span style="color:var(--fire);">Post It.</span> <span style="color:var(--ink);">Prove It.</span></h2>
+  <p>Our customers are chili-heads. They film themselves taking the wing. No filters. Just sweat, tears, and pure respect for the bottle. Tag your video with <span class="tag">#GutpunchChallenge</span> and we will feature it.</p>
+</section>
+
+<footer>
+  <p>Gutpunch Hot Sauce. Small batch. Five levels. $9. Carolina Reaper at 1.2M SHU. Sold online & at chili festivals.</p>
+  <p style="margin-top:0.5rem; opacity:0.6;">© Gutpunch. No refunds on heat.</p>
+</footer>
+
+</body>
+</html>

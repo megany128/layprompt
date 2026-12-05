@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wren &amp; Aldous — Handmade ebonite fountain pens</title>
+<meta name="description" content="Fountain pens turned by hand from ebonite. About 300 a year, each numbered, with the nib ground to your handwriting. £480 to £2,200. Join the waiting list.">
+<style>
+  :root{
+    --ink:#1b1714;
+    --ebonite:#2a2420;
+    --paper:#f6f1e7;
+    --paper-2:#ece4d4;
+    --rule:#d6cbb6;
+    --muted:#5e554b;
+    --accent:#8a3b1f;
+    --accent-dark:#6b2c16;
+    --ok:#2f5d3a;
+    --err:#9b1c1c;
+    --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1.125rem;line-height:1.6}
+  a{color:var(--accent)}
+  a:hover{color:var(--accent-dark)}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:10}
+  .skip:focus{left:1rem;top:1rem}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 1.5rem}
+  .narrow{max-width:680px}
+
+  /* Header */
+  header.site{border-bottom:1px solid var(--rule);background:var(--paper)}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:1rem;padding-bottom:1rem;flex-wrap:wrap}
+  .brand{font-size:1.4rem;letter-spacing:.04em;text-decoration:none;color:var(--ink)}
+  .brand span{color:var(--accent)}
+  nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1.25rem;flex-wrap:wrap;font-family:var(--sans);font-size:.95rem}
+  nav a{color:var(--ink);text-decoration:none}
+  nav a:hover{text-decoration:underline}
+  nav a.cta{color:var(--accent);font-weight:600}
+
+  /* Hero */
+  .hero{background:var(--ebonite);color:var(--paper);padding:5rem 0 4.5rem}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+  .hero h1{font-weight:normal;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.15;margin:0 0 1.25rem}
+  .hero p.lede{font-size:1.25rem;color:#e4dccd;margin:0 0 2rem;max-width:34ch}
+  .btn{display:inline-block;font-family:var(--sans);font-weight:600;font-size:1rem;background:var(--accent);color:#fff;border:0;border-radius:3px;padding:.9rem 1.5rem;text-decoration:none;cursor:pointer}
+  .btn:hover{background:var(--accent-dark);color:#fff}
+  .hero .btn{background:var(--paper);color:var(--ink)}
+  .hero .btn:hover{background:#fff;color:var(--ink)}
+  .hero .facts{list-style:none;padding:0;margin:2.25rem 0 0;display:flex;gap:2rem;flex-wrap:wrap;font-family:var(--sans);font-size:.9rem;color:#cfc5b4}
+  .hero .facts strong{display:block;font-family:var(--serif);font-weight:normal;font-size:1.5rem;color:var(--paper)}
+  .pen-art svg{width:100%;height:auto;display:block}
+
+  /* Sections */
+  section{padding:4.5rem 0;border-bottom:1px solid var(--rule)}
+  section.alt{background:var(--paper-2)}
+  h2{font-weight:normal;font-size:clamp(1.8rem,3.5vw,2.4rem);line-height:1.2;margin:0 0 1rem}
+  h3{font-weight:normal;font-size:1.3rem;margin:0 0 .4rem}
+  .kicker{font-family:var(--sans);text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;color:var(--accent);margin:0 0 .6rem;font-weight:600}
+
+  .steps{list-style:none;padding:0;margin:2.5rem 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;counter-reset:s}
+  .steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:1rem}
+  .steps li::before{content:counter(s);display:block;font-size:2rem;color:var(--accent);line-height:1;margin-bottom:.6rem}
+  .steps p{margin:0;color:var(--muted)}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+  .price{border:1px solid var(--rule);background:var(--paper);padding:2rem}
+  .price .range{font-size:2.4rem;margin:.2rem 0 .8rem}
+  .price p{margin:.5rem 0;color:var(--muted)}
+  .price dl{margin:1.25rem 0 0;display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.25rem;font-family:var(--sans);font-size:.95rem}
+  .price dt{color:var(--muted)}
+  .price dd{margin:0}
+
+  /* Form */
+  .form-card{background:var(--paper);border:1px solid var(--rule);padding:2rem;margin-top:2rem}
+  .field{margin-bottom:1.35rem}
+  label{display:block;font-family:var(--sans);font-weight:600;font-size:.95rem;margin-bottom:.35rem}
+  .hint{display:block;font-family:var(--sans);font-weight:normal;font-size:.875rem;color:var(--muted);margin-top:.15rem}
+  input[type=text],input[type=email],select,textarea{width:100%;font:inherit;font-family:var(--sans);font-size:1rem;padding:.75rem .85rem;border:1px solid #a89c87;border-radius:3px;background:#fff;color:var(--ink)}
+  textarea{min-height:7rem;resize:vertical}
+  input[aria-invalid=true],select[aria-invalid=true]{border-color:var(--err);border-width:2px}
+  .error{display:block;font-family:var(--sans);font-size:.9rem;color:var(--err);margin-top:.35rem}
+  .error:empty{display:none}
+  fieldset{border:0;padding:0;margin:0 0 1.35rem}
+  legend{font-family:var(--sans);font-weight:600;font-size:.95rem;margin-bottom:.4rem;padding:0}
+  .radio{display:flex;align-items:center;gap:.5rem;font-family:var(--sans);font-weight:normal;font-size:1rem;margin:.35rem 0}
+  .radio input{width:1.1rem;height:1.1rem;accent-color:var(--accent)}
+  .form-note{font-family:var(--sans);font-size:.875rem;color:var(--muted);margin:1rem 0 0}
+  .summary{border-left:4px solid var(--err);background:#fbeeee;padding:1rem 1.25rem;margin-bottom:1.5rem;font-family:var(--sans);font-size:.95rem}
+  .summary[hidden]{display:none}
+  .summary ul{margin:.4rem 0 0;padding-left:1.2rem}
+  .done{border-left:4px solid var(--ok);background:#eef5ef;padding:1.5rem;font-family:var(--sans)}
+  .done h3{font-family:var(--serif);font-size:1.5rem}
+  .done[hidden]{display:none}
+
+  /* FAQ */
+  details{border-top:1px solid var(--rule);padding:1rem 0}
+  details:last-of-type{border-bottom:1px solid var(--rule)}
+  summary{cursor:pointer;font-size:1.15rem}
+  details p{margin:.75rem 0 0;color:var(--muted)}
+
+  footer{background:var(--ebonite);color:#cfc5b4;padding:2.5rem 0;font-family:var(--sans);font-size:.9rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  footer a{color:var(--paper)}
+
+  @media (max-width:860px){
+    .hero .wrap,.two{grid-template-columns:1fr}
+    .pen-art{max-width:420px}
+    .steps{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:520px){
+    .steps{grid-template-columns:1fr}
+    .hero{padding:3.5rem 0}
+    section{padding:3.25rem 0}
+    .form-card,.price{padding:1.35rem}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">Wren <span>&amp;</span> Aldous</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#pens">The pens</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#prices">Prices</a></li>
+        <li><a href="#questions">Questions</a></li>
+        <li><a class="cta" href="#waitlist">Join the waiting list</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <h1>Fountain pens made by hand, with a nib ground to your handwriting.</h1>
+        <p class="lede">We turn each pen on a lathe from ebonite. We make about 300 a year, and every one is numbered.</p>
+        <a class="btn" href="#waitlist">Join the waiting list</a>
+        <ul class="facts">
+          <li><strong>~300</strong>pens a year</li>
+          <li><strong>£480–£2,200</strong>per pen</li>
+          <li><strong>14 weeks</strong>current wait</li>
+        </ul>
+      </div>
+      <div class="pen-art" aria-hidden="true">
+        <svg viewBox="0 0 400 300" role="img">
+          <defs>
+            <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#5a4a3f"/>
+              <stop offset=".45" stop-color="#1c1714"/>
+              <stop offset="1" stop-color="#0d0b0a"/>
+            </linearGradient>
+            <linearGradient id="nib" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f0d9a0"/>
+              <stop offset="1" stop-color="#a77d32"/>
+            </linearGradient>
+          </defs>
+          <g transform="rotate(-28 200 150)">
+            <rect x="40" y="132" width="230" height="36" rx="18" fill="url(#body)"/>
+            <rect x="250" y="136" width="44" height="28" rx="6" fill="url(#body)"/>
+            <path d="M294 138 L360 150 L294 162 Z" fill="url(#nib)"/>
+            <line x1="310" y1="150" x2="358" y2="150" stroke="#5c4320" stroke-width="1.2"/>
+            <circle cx="314" cy="150" r="2.2" fill="#5c4320"/>
+            <rect x="80" y="128" width="6" height="44" rx="2" fill="#b08b4a"/>
+            <rect x="60" y="126" width="120" height="6" rx="3" fill="#b08b4a" opacity=".9"/>
+          </g>
+          <path d="M60 255 C 120 235, 160 270, 220 248 S 320 240, 360 252" fill="none" stroke="#e4dccd" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <section id="pens">
+    <div class="wrap two">
+      <div>
+        <p class="kicker">The pens</p>
+        <h2>Turned from ebonite, one at a time</h2>
+      </div>
+      <div class="narrow">
+        <p>Ebonite is hard rubber. It is warm in the hand and has been used for pens for well over a century. We cut every pen from a solid rod on a lathe, by hand.</p>
+        <p>Because the work is slow, we make only about 300 pens a year. Each one carries its own number, so you will know exactly which pen is yours.</p>
+        <p>Our pens are bought by collectors and by people who write every day.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="alt">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2>From the waiting list to your desk</h2>
+      <ol class="steps">
+        <li>
+          <h3>Join the list</h3>
+          <p>Fill in the short form below. It takes about two minutes.</p>
+        </li>
+        <li>
+          <h3>We get in touch</h3>
+          <p>We write to you to agree the details of your pen and the price.</p>
+        </li>
+        <li>
+          <h3>We learn your hand</h3>
+          <p>We look at how you write, then grind the nib to suit your handwriting.</p>
+        </li>
+        <li>
+          <h3>Your pen arrives</h3>
+          <p>The current wait is about 14 weeks. Your pen comes with its own number.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap two">
+      <div class="narrow">
+        <p class="kicker">Prices</p>
+        <h2>What a pen costs</h2>
+        <p>Our pens cost from <strong>£480</strong> to <strong>£2,200</strong>. The price depends on the pen you choose.</p>
+        <p>We confirm the exact price with you before we start making your pen.</p>
+      </div>
+      <div class="price">
+        <p class="kicker">At a glance</p>
+        <p class="range">£480 – £2,200</p>
+        <dl>
+          <dt>Material</dt><dd>Ebonite, turned by hand on a lathe</dd>
+          <dt>Nib</dt><dd>Ground to your handwriting</dd>
+          <dt>Made</dt><dd>About 300 pens a year, each numbered</dd>
+          <dt>Wait</dt><dd>About 14 weeks</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="waitlist" class="alt">
+    <div class="wrap narrow">
+      <p class="kicker">Waiting list</p>
+      <h2>Join the waiting list</h2>
+      <p>Tell us a little about yourself and how you write. We will contact you by email about your pen.</p>
+
+      <div class="form-card">
+        <div class="summary" id="error-summary" role="alert" tabindex="-1" hidden>
+          <strong>Please check the form.</strong>
+          <ul id="error-list"></ul>
+        </div>
+
+        <form id="waitlist-form" novalidate>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error" required>
+            <span class="error" id="name-error"></span>
+          </div>
+
+          <div class="field">
+            <label for="email">Email address
+              <span class="hint" id="email-hint">We only use this to write to you about your pen.</span>
+            </label>
+            <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-hint email-error" required>
+            <span class="error" id="email-error"></span>
+          </div>
+
+          <div class="field">
+            <label for="country">Country you live in</label>
+            <input type="text" id="country" name="country" autocomplete="country-name" aria-describedby="country-error" required>
+            <span class="error" id="country-error"></span>
+          </div>
+
+          <div class="field">
+            <label for="budget">Price range you have in mind <span class="hint">Optional. This just helps us plan.</span></label>
+            <select id="budget" name="budget">
+              <option value="">Not sure yet</option>
+              <option>£480 – £800</option>
+              <option>£800 – £1,400</option>
+              <option>£1,400 – £2,200</option>
+            </select>
+          </div>
+
+          <fieldset>
+            <legend>Which hand do you write with?</legend>
+            <label class="radio"><input type="radio" name="hand" value="Right"> Right</label>
+            <label class="radio"><input type="radio" name="hand" value="Left"> Left</label>
+            <label class="radio"><input type="radio" name="hand" value="Either / not sure" checked> Either, or not sure</label>
+          </fieldset>
+
+          <div class="field">
+            <label for="notes">How do you write? <span class="hint">Optional. For example: small or large letters, fast or slow, how hard you press, and what you will use the pen for.</span></label>
+            <textarea id="notes" name="notes"></textarea>
+          </div>
+
+          <button type="submit" class="btn">Join the waiting list</button>
+          <p class="form-note">Joining the list does not mean you have to buy. We will confirm the details and price with you first.</p>
+        </form>
+
+        <div class="done" id="done" role="status" tabindex="-1" hidden>
+          <h3>Nearly done</h3>
+          <p id="done-text"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions">
+    <div class="wrap narrow">
+      <p class="kicker">Questions</p>
+      <h2>Common questions</h2>
+      <details>
+        <summary>What does “ground to your handwriting” mean?</summary>
+        <p>A nib is the metal tip that puts ink on the paper. Everyone holds a pen and moves it a little differently. We shape the tip of each nib by hand so that it writes smoothly for the way you write.</p>
+      </details>
+      <details>
+        <summary>Why is there a wait?</summary>
+        <p>Every pen is turned by hand and every nib is shaped for one person. We make about 300 pens a year, so there is a queue. The current wait is about 14 weeks.</p>
+      </details>
+      <details>
+        <summary>What is ebonite?</summary>
+        <p>Ebonite is a hard rubber. It is light, feels warm to hold, and can be cut and polished on a lathe.</p>
+      </details>
+      <details>
+        <summary>Why is each pen numbered?</summary>
+        <p>So that every pen we make can be told apart. Your pen’s number is its own.</p>
+      </details>
+      <details>
+        <summary>Do I have to pay to join the waiting list?</summary>
+        <p>No. Joining the list is free. We will write to you to confirm the details and price of your pen.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© <span id="year">2026</span> Wren &amp; Aldous. Fountain pens made by hand.</p>
+    <p><a href="#waitlist">Join the waiting list</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // ── Settings for the shop owner ──────────────────────────────
+  // Where waiting-list requests go. Replace with your real address.
+  var STUDIO_EMAIL = "studio@example.com";
+  // ─────────────────────────────────────────────────────────────
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  var form = document.getElementById("waitlist-form");
+  var summary = document.getElementById("error-summary");
+  var list = document.getElementById("error-list");
+  var done = document.getElementById("done");
+  var doneText = document.getElementById("done-text");
+
+  var rules = [
+    { id: "name", test: function (v) { return v.trim().length > 0; }, msg: "Enter your name." },
+    { id: "email", test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); }, msg: "Enter an email address like name@example.com." },
+    { id: "country", test: function (v) { return v.trim().length > 0; }, msg: "Enter the country you live in." }
+  ];
+
+  function setError(id, msg) {
+    var input = document.getElementById(id);
+    var err = document.getElementById(id + "-error");
+    err.textContent = msg || "";
+    if (msg) input.setAttribute("aria-invalid", "true");
+    else input.removeAttribute("aria-invalid");
+  }
+
+  rules.forEach(function (r) {
+    document.getElementById(r.id).addEventListener("blur", function (e) {
+      if (e.target.getAttribute("aria-invalid") === "true" && r.test(e.target.value)) setError(r.id, "");
+    });
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    list.innerHTML = "";
+    var problems = [];
+    rules.forEach(function (r) {
+      var ok = r.test(document.getElementById(r.id).value);
+      setError(r.id, ok ? "" : r.msg);
+      if (!ok) problems.push(r);
+    });
+
+    if (problems.length) {
+      problems.forEach(function (p) {
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.href = "#" + p.id;
+        a.textContent = p.msg;
+        a.addEventListener("click", function (ev) { ev.preventDefault(); document.getElementById(p.id).focus(); });
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+      summary.hidden = false;
+      summary.focus();
+      return;
+    }
+    summary.hidden = true;
+
+    var d = new FormData(form);
+    var name = d.get("name").trim();
+    var body =
+      "Please add me to the Wren & Aldous waiting list.\n\n" +
+      "Name: " + name + "\n" +
+      "Email: " + d.get("email").trim() + "\n" +
+      "Country: " + d.get("country").trim() + "\n" +
+      "Price range: " + (d.get("budget") || "Not sure yet") + "\n" +
+      "Writing hand: " + d.get("hand") + "\n\n" +
+      "How I write:\n" + (d.get("notes").trim() || "(not given)") + "\n";
+
+    var href = "mailto:" + STUDIO_EMAIL +
+      "?subject=" + encodeURIComponent("Waiting list: " + name) +
+      "&body=" + encodeURIComponent(body);
+
+    doneText.innerHTML = "";
+    doneText.appendChild(document.createTextNode(
+      "Thank you, " + name + ". Your email app should now open with your details filled in. " +
+      "Please press send to finish joining the list. If nothing opened, email us at "));
+    var link = document.createElement("a");
+    link.href = href;
+    link.textContent = STUDIO_EMAIL;
+    doneText.appendChild(link);
+    doneText.appendChild(document.createTextNode("."));
+
+    form.hidden = true;
+    done.hidden = false;
+    done.focus();
+    window.location.href = href;
+  });
+})();
+</script>
+</body>
+</html>

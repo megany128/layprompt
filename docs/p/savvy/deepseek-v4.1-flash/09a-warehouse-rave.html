@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SUBSTRATA · warehouse club night</title>
+  <style>
+    /* ---------- RESET & GLOBAL ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: #050505;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #eaeef2;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      padding: clamp(1rem, 4vw, 2.5rem) clamp(1rem, 6vw, 4rem);
+      background-image: radial-gradient(circle at 30% 0%, #181c22 0%, #050505 80%);
+      background-attachment: fixed;
+    }
+
+    /* ---------- TYPOGRAPHY & UTILITY ---------- */
+    .wrapper {
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(2rem, 6vw, 4rem);
+    }
+
+    h1, h2, h3 {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 15vw, 6.5rem);
+      line-height: 0.95;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.25rem;
+      text-shadow: 0 0 20px rgba(180, 200, 255, 0.1);
+      word-break: break-word;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #d6e0ea;
+      border-bottom: 1px solid #22282f;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 0.5rem;
+    }
+
+    a {
+      color: #b0c6e0;
+      text-decoration: none;
+      border-bottom: 1px dotted #3f4a58;
+    }
+
+    a:hover {
+      color: #ffffff;
+      border-bottom-color: #7f9ec0;
+    }
+
+    /* ---------- HEADER ---------- */
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding-bottom: 1rem;
+    }
+
+    .tagline {
+      font-size: clamp(1rem, 4vw, 1.35rem);
+      color: #9aa9b9;
+      letter-spacing: 0.3px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      align-items: baseline;
+    }
+
+    .tagline span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .accent-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: #90b0d8;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #90b0d8;
+      margin-right: 0.25rem;
+    }
+
+    /* ---------- INFO GRID (cards) ---------- */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: rgba(22, 28, 36, 0.7);
+      backdrop-filter: blur(4px);
+      border: 1px solid #28303a;
+      border-radius: 20px;
+      padding: 1.5rem 1.25rem;
+      transition: border-color 0.2s, background 0.2s;
+      box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.8);
+    }
+
+    .card:hover {
+      border-color: #3e4c5c;
+      background: rgba(30, 38, 48, 0.8);
+    }
+
+    .card-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #8899aa;
+      margin-bottom: 0.6rem;
+      font-weight: 500;
+    }
+
+    .card-value {
+      font-size: 1.6rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: #f0f5fe;
+      word-break: break-word;
+    }
+
+    .card-sub {
+      font-size: 0.95rem;
+      color: #a0b0c2;
+      margin-top: 0.4rem;
+      line-height: 1.4;
+    }
+
+    /* ---------- LINEUP & EMAIL ---------- */
+    .lineup-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      background: rgba(14, 18, 24, 0.7);
+      border-radius: 24px;
+      padding: clamp(1.5rem, 5vw, 2.5rem);
+      border: 1px solid #232b34;
+    }
+
+    .lineup-note {
+      color: #b6c8dc;
+      font-size: 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+
+    .pill {
+      background: #1d2a36;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #b8cee8;
+      letter-spacing: 0.3px;
+      border: 1px solid #2d3f4f;
+      white-space: nowrap;
+    }
+
+    /* ---------- FORM ---------- */
+    .email-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-top: 0.75rem;
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: flex-end;
+    }
+
+    .form-group {
+      flex: 1 1 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #98aec4;
+      letter-spacing: 0.3px;
+      margin-left: 0.2rem;
+    }
+
+    .form-group input {
+      background: #10161e;
+      border: 1.5px solid #2e3c4a;
+      border-radius: 60px;
+      padding: 0.9rem 1.4rem;
+      font-size: 1rem;
+      color: #f0f6ff;
+      outline: none;
+      transition: border 0.2s, box-shadow 0.2s;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .form-group input:focus {
+      border-color: #6d8fb0;
+      box-shadow: 0 0 0 3px rgba(109, 143, 176, 0.25);
+    }
+
+    .form-group input::placeholder {
+      color: #4c5c6e;
+    }
+
+    .btn {
+      background: #e6edf6;
+      border: none;
+      border-radius: 60px;
+      padding: 0.9rem 2.2rem;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0a1017;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s, color 0.2s;
+      letter-spacing: 0.3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      min-height: 54px;
+    }
+
+    .btn:hover {
+      background: #ffffff;
+      color: #000;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid #90b0d8;
+      outline-offset: 3px;
+    }
+
+    .form-message {
+      font-size: 0.95rem;
+      min-height: 1.7rem;
+      color: #a0d0a0;
+      transition: opacity 0.2s;
+      padding-left: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .form-message.error {
+      color: #f0a0a0;
+    }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #212a34;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      color: #6e7f90;
+      font-size: 0.9rem;
+    }
+
+    .footer .over18 {
+      background: #1a222c;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      border: 1px solid #2e3c4a;
+      font-weight: 600;
+      color: #b8ccdf;
+      letter-spacing: 0.5px;
+    }
+
+    /* ---------- EDGE CASES / ACCESSIBILITY ---------- */
+    :focus-visible {
+      outline: 3px solid #80a8d0;
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+
+    /* prevent overflow on very small screens */
+    @media (max-width: 360px) {
+      .card-value {
+        font-size: 1.3rem;
+      }
+      .btn {
+        padding: 0.9rem 1.2rem;
+        width: 100%;
+      }
+      .form-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    /* respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    /* selection */
+    ::selection {
+      background: #4a6a8a;
+      color: #fff;
+    }
+
+    /* scrollbar (subtle) */
+    ::-webkit-scrollbar {
+      width: 10px;
+      background: #0b1117;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2b3846;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- HEADER -->
+    <header class="header">
+      <h1>SUBSTRATA</h1>
+      <div class="tagline">
+        <span><span class="accent-dot"></span> every last Friday</span>
+        <span><span class="accent-dot"></span> 23:00 – 06:00</span>
+        <span><span class="accent-dot"></span> warehouse · 3 rooms</span>
+      </div>
+    </header>
+
+    <!-- MAIN INFO GRID -->
+    <section aria-label="Event details">
+      <div class="info-grid">
+        <div class="card">
+          <div class="card-label">When</div>
+          <div class="card-value">Last Friday<br>every month</div>
+          <div class="card-sub">23:00 – 06:00 · 7 hours</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Sound</div>
+          <div class="card-value">Techno / Drum & Bass</div>
+          <div class="card-sub">Three rooms · rotating residents</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Capacity</div>
+          <div class="card-value">800</div>
+          <div class="card-sub">warehouse floor · over 18s only</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Tickets</div>
+          <div class="card-value">£12</div>
+          <div class="card-sub">advance · more on the door</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LINEUP & EMAIL SIGNUP -->
+    <section class="lineup-section" aria-label="Lineup announcement and email signup">
+      <div class="lineup-note">
+        <span>📅 Lineup announced one week before each event</span>
+        <span class="pill">get it first by email</span>
+      </div>
+
+      <form class="email-form" id="signupForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="emailInput">Email address</label>
+            <input 
+              type="email" 
+              id="emailInput" 
+              name="email" 
+              placeholder="you@example.com" 
+              autocomplete="email"
+              aria-describedby="formMessage"
+              required
+            >
+          </div>
+          <button type="submit" class="btn" id="submitBtn">
+            ⚡ Get the lineup
+          </button>
+        </div>
+        <div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- FOOTER / EXTRA INFO -->
+    <footer class="footer">
+      <span>© SUBSTRATA · warehouse location revealed via email</span>
+      <span class="over18">🔞 18+ only · ID required</span>
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      'use strict';
+
+      // ----- DOM ELEMENTS -----
+      const form = document.getElementById('signupForm');
+      const emailInput = document.getElementById('emailInput');
+      const messageEl = document.getElementById('formMessage');
+      const submitBtn = document.getElementById('submitBtn');
+
+      // ----- EMAIL VALIDATION (simple & robust) -----
+      function isValidEmail(email) {
+        if (!email || email.length < 3) return false;
+        // basic RFC-like pattern: local@domain.tld (minimum 2 for tld)
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        return re.test(email.trim());
+      }
+
+      // ----- UI FEEDBACK -----
+      function showMessage(text, isError = false) {
+        messageEl.textContent = text;
+        messageEl.classList.toggle('error', isError);
+        // slight fade for screen readers, but keep accessible
+        messageEl.style.opacity = '1';
+      }
+
+      function clearMessage() {
+        messageEl.textContent = '';
+        messageEl.classList.remove('error');
+      }
+
+      // ----- FORM SUBMIT HANDLER (EDGE CASES) -----
+      function handleSubmit(e) {
+        e.preventDefault(); // stop actual submission (no backend)
+
+        const rawEmail = emailInput.value;
+        const trimmed = rawEmail.trim();
+
+        // edge case: completely empty input
+        if (!trimmed) {
+          showMessage('Please enter your email address.', true);
+          emailInput.focus();
+          return;
+        }
+
+        // edge case: whitespace only
+        if (trimmed === '') {
+          showMessage('Email cannot be empty or spaces.', true);
+          emailInput.focus();
+          return;
+        }
+
+        // edge case: too short / no @ / etc.
+        if (!isValidEmail(trimmed)) {
+          showMessage('Please enter a valid email address (e.g., name@domain.com).', true);
+          emailInput.focus();
+          return;
+        }
+
+        // edge case: extremely long email (prevent abuse)
+        if (trimmed.length > 254) {
+          showMessage('Email is too long. Please use a shorter address.', true);
+          emailInput.focus();
+          return;
+        }
+
+        // ----- SUCCESS (simulated) -----
+        // Disable button briefly to prevent double-submit (still works with no network)
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.6';
+
+        // Show success message (no actual network request)
+        showMessage(`✓ You're on the list! We'll email the lineup to ${trimmed} one week before the event.`, false);
+
+        // Clear the input (optional, nice UX)
+        emailInput.value = '';
+
+        // Re-enable button after a short delay
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = '1';
+        }, 1200);
+      }
+
+      // ----- ATTACH EVENT -----
+      if (form) {
+        form.addEventListener('submit', handleSubmit);
+      }
+
+      // ----- EDGE CASE: input event to clear message when user types? (optional but nice) -----
+      // We'll clear error message on new input, but keep success visible until next submit.
+      // This prevents stale error messages.
+      emailInput.addEventListener('input', function() {
+        // if the current message is an error, clear it as soon as user types
+        if (messageEl.classList.contains('error')) {
+          clearMessage();
+        }
+      });
+
+      // ----- INIT: ensure aria-live region is empty -----
+      clearMessage();
+
+      // ----- ACCESSIBILITY: on page load, if form auto-submits? no -----
+      // just keep it clean.
+    })();
+  </script>
+</body>
+</html>

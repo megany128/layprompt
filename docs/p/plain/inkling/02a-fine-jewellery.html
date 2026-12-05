@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison Orée — Haute Joaillerie</title>
+  <style>
+    :root {
+      --bg: #f7f4f0;
+      --ink: #0f0e0b;
+      --ink-soft: #6a6458;
+      --gold: #bfa15f;
+      --gold-deep: #8a7345;
+      --line: #e3ddd3;
+      --surface: #fffdfb;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.6;
+    }
+
+    @font-face {
+      font-family: "Cormorant Garamond";
+      src: local("Cormorant Garamond"), local("Playfair Display"), local("Georgia");
+      font-weight: 300 700;
+      font-style: normal;
+    }
+
+    /* Typography scale */
+    h1, h2, h3, h4 {
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      text-wrap: balance;
+    }
+
+    ::selection {
+      background: rgba(191, 161, 95, 0.18);
+      color: var(--ink);
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 2rem 4vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    nav > * {
+      pointer-events: auto;
+    }
+
+    nav a {
+      color: var(--ink);
+      text-decoration: none;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--gold-deep);
+    }
+
+    .logo {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 300;
+      font-size: 1.35rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Hero */
+    header.hero {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 8rem 5vw;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header.hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 40%, rgba(191,161,95,0.05), transparent 70%);
+      pointer-events: none;
+    }
+
+    header.hero h1 {
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      letter-spacing: -0.04em;
+      margin-bottom: 1.2rem;
+    }
+
+    header.hero h1 span {
+      display: block;
+      font-weight: 300;
+      color: var(--gold-deep);
+    }
+
+    header.hero p.subtitle {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 3rem;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      height: 4rem;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+      animation: pulseLine 2.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseLine {
+      0%, 100% { opacity: 0.3; transform: translateX(-50%) scaleY(0.7); }
+      50% { opacity: 1; transform: translateX(-50%) scaleY(1); }
+    }
+
+    /* Sections */
+    section {
+      padding: 10rem 6vw;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 5rem;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+    }
+
+    .section-header .label {
+      font-family: system-ui, sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 2rem 1.5rem;
+    }
+
+    .gallery figure {
+      grid-column: span 6;
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .gallery figure:nth-child(odd) {
+      grid-column: span 5;
+    }
+
+    .gallery figure img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(20%) contrast(1.05);
+      transition: transform 0.8s ease, filter 0.8s ease;
+    }
+
+    .gallery figure:hover img {
+      transform: scale(1.03);
+      filter: grayscale(0%) contrast(1.1);
+    }
+
+    figcaption {
+      padding: 1.2rem 1.4rem;
+      font-family: system-ui, sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      border-top: 1px solid var(--line);
+    }
+
+    figcaption strong {
+      color: var(--ink);
+      font-weight: 500;
+      display: block;
+      margin-bottom: 0.2rem;
+      font-size: 0.9rem;
+    }
+
+    /* Text block */
+    .editorial {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .editorial h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 2rem;
+    }
+
+    .editorial p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--ink-soft);
+      margin-bottom: 1.5rem;
+    }
+
+    .editorial .accent-line {
+      width: 3rem;
+      height: 1px;
+      background: var(--gold);
+      margin-bottom: 2.5rem;
+    }
+
+    /* Commission form */
+    #commission {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+
+    #commission::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      opacity: 0.5;
+    }
+
+    .commission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 8rem;
+      align-items: start;
+    }
+
+    .commission-text h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      margin-bottom: 1.5rem;
+    }
+
+    .commission-text p {
+      color: var(--ink-soft);
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+      font-size: 1.05rem;
+    }
+
+    .commission-text .price-range {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.6rem;
+      color: var(--gold-deep);
+      letter-spacing: 0.02em;
+      margin-top: 2rem;
+      border-left: 2px solid var(--gold);
+      padding-left: 1rem;
+    }
+
+    form {
+      background: var(--bg);
+      padding: 2.5rem;
+      border: 1px solid var(--line);
+      box-shadow: 0 20px 60px rgba(15,14,11,0.04);
+    }
+
+    form label {
+      display: block;
+      font-family: system-ui, sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+      color: var(--ink-soft);
+    }
+
+    form input,
+    form textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line);
+      padding: 0.9rem 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.1rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    form input:focus,
+    form textarea:focus {
+      border-bottom-color: var(--gold);
+    }
+
+    form textarea {
+      resize: vertical;
+      min-height: 7rem;
+      line-height: 1.6;
+    }
+
+    form button {
+      margin-top: 2rem;
+      background: var(--ink);
+      color: var(--bg);
+      border: none;
+      padding: 1.1rem 2.5rem;
+      font-family: system-ui, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    form button:hover {
+      background: var(--gold-deep);
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      padding: 4rem 6vw;
+      text-align: center;
+      font-family: system-ui, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      border-top: 1px solid var(--line);
+    }
+
+    footer .logo {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      nav {
+        padding: 1.2rem 5vw;
+      }
+
+      .gallery figure,
+      .gallery figure:nth-child(odd) {
+        grid-column: span 12;
+      }
+
+      .editorial,
+      .commission-grid {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+      }
+
+      section {
+        padding: 6rem 5vw;
+      }
+    }
+
+    /* Small decorative divider */
+    .ornament {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 auto 3rem;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+
+  <nav aria-label="Primary">
+    <a href="#works" class="logo">Maison Orée</a>
+    <a href="#commission">Commission</a>
+  </nav>
+
+  <header class="hero" id="top">
+    <p class="subtitle">Handmade in the Atelier</p>
+    <h1>
+      Maison<br>
+      <span>Orée</span>
+    </h1>
+    <p style="font-family: system-ui, sans-serif; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); max-width: 420px;">
+      Rings and necklaces made to order.<br>
+      One-off commissions from €2,000 to €40,000.
+    </p>
+    <div class="scroll-hint" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <section id="works" aria-label="Selected works">
+      <div class="section-header">
+        <h2>Selected Works</h2>
+        <span class="label">One of One</span>
+      </div>
+
+      <div class="gallery">
+        <figure>
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='1000' viewBox='0 0 800 1000'%3E%3Crect width='800' height='1000' fill='%23eae6e1'/%3E%3Ccircle cx='400' cy='420' r='160' fill='none' stroke='%23bfa15f' stroke-width='1.5'/%3E%3Ccircle cx='400' cy='420' r='110' fill='none' stroke='%230f0e0b' stroke-width='0.5'/%3E%3Ccircle cx='400' cy='420' r='60' fill='%23d6d1c8'/%3E%3Ctext x='400' y='700' text-anchor='middle' font-family='serif' font-size='12' fill='%236a6458'%3ERing — Gold & Onyx%3C/text%3E%3C/svg%3E" alt="Gold and onyx ring rendered in abstract form" loading="lazy">
+          <figcaption>
+            <strong>Ring — Gold & Onyx</strong>
+            Commission, 2024
+          </figcaption>
+        </figure>
+
+        <figure>
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='1000' viewBox='0 0 800 1000'%3E%3Crect width='800' height='1000' fill='%23edeae5'/%3E%3Cpath d='M 280 300 Q 400 150 520 300' fill='none' stroke='%23bfa15f' stroke-width='2'/%3E%3Ccircle cx='400' cy='320' r='35' fill='%23f0ebe5' stroke='%230f0e0b' stroke-width='1'/%3E%3Cpath d='M 350 420 Q 400 500 450 420' fill='none' stroke='%23bfa15f' stroke-width='1.5'/%3E%3Ctext x='400' y='720' text-anchor='middle' font-family='serif' font-size='12' fill='%236a6458'%3ENecklace — Pearl & Gold%3C/text%3E%3C/svg%3E" alt="Pearl and gold necklace rendered in abstract form" loading="lazy">
+          <figcaption>
+            <strong>Necklace — Pearl & Gold</strong>
+            One-off piece, 2023
+          </figcaption>
+        </figure>
+
+        <figure>
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='750' viewBox='0 0 600 750'%3E%3Crect width='600' height='750' fill='%23e8e4dc'/%3E%3Crect x='200' y='250' width='200' height='250' fill='%23f5f2ed' stroke='%230f0e0b' stroke-width='1'/%3E%3Ccircle cx='300' cy='350' r='70' fill='%23d4cec4'/%3E%3Cpath d='M 240 420 Q 300 500 360 420' fill='none' stroke='%23bfa15f' stroke-width='2'/%3E%3Ctext x='300' y='620' text-anchor='middle' font-family='serif' font-size='12' fill='%236a6458'%3ERing — Rose Gold%3C/text%3E%3C/svg%3E" alt="Rose gold ring rendered in abstract form" loading="lazy">
+          <figcaption>
+            <strong>Ring — Rose Gold</strong>
+            Private commission, 2024
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="atelier" aria-label="About the atelier">
+      <div class="editorial">
+        <div>
+          <h2>The Atelier</h2>
+          <div class="accent-line" aria-hidden="true"></div>
+          <p>
+            Maison Orée is a private atelier where each piece begins as a conversation. I work with gold, platinum, and rare stones to create rings and necklaces that do not exist twice.
+          </p>
+          <p>
+            Commissions range from intimate engagements to singular statements of identity. Every design is drawn, carved, and finished by hand.
+          </p>
+        </div>
+        <div>
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='800' viewBox='0 0 600 800'%3E%3Crect width='600' height='800' fill='%23f7f4f0'/%3E%3Cpolygon points='150,200 450,200 350,500 250,500' fill='%23ece8e1' stroke='%23d6d1c8' stroke-width='1'/%3E%3Ccircle cx='300' cy='320' r='60' fill='%23f0ebe5' stroke='%23bfa15f' stroke-width='1.5'/%3E%3Cline x1='300' y1='150' x2='300' y2='220' stroke='%230f0e0b' stroke-width='0.5'/%3E%3Ctext x='300' y='680' text-anchor='middle' font-family='serif' font-size='10' fill='%236a6458'%3EHand-finished in the atelier%3C/text%3E%3C/svg%3E" alt="Abstract view of a ring being finished" style="width:100%; border:1px solid var(--line); display:block;" loading="lazy">
+          <p style="margin-top:1rem; font-family:system-ui,sans-serif; font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-soft);">Process — Gold casting</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="commission" aria-label="Commission request">
+      <div class="commission-grid">
+        <div class="commission-text">
+          <h2>Commission</h2>
+          <p>
+            To begin, write to me with your vision. Whether you have a stone in mind, a shape drawn on paper, or only a feeling, I will translate it into metal.
+          </p>
+          <p>
+            I accept a limited number of commissions each season. All work is made by hand in my atelier with no outsourcing.
+          </p>
+          <div class="price-range">€2,000 — €40,000</div>
+        </div>
+
+        <form id="contactForm" onsubmit="handleSubmit(event)" aria-label="Commission request form">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required autocomplete="name">
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="your@email.com" required autocomplete="email">
+
+          <label for="message">Your Request</label>
+          <textarea id="message" name="message" placeholder="Tell me about the piece you have in mind..." required></textarea>
+
+          <button type="submit">Send Request</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="logo">Maison Orée</div>
+    <p>Private Atelier — Made by Hand</p>
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button');
+      const original = btn.textContent;
+      btn.textContent = "Request Sent";
+      btn.style.background = "#8a7345";
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.style.background = "";
+        e.target.reset();
+      }, 3000);
+    }
+  </script>
+</body>
+</html>

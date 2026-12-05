@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ghost Level Arcade | 85 Cabinets. 22 Pinball Tables. Free Play.</title>
+<meta name="description" content="Ghost Level: 85 arcade cabinets from 1978 to 1996 and 22 pinball tables on free play for $14. Friday night tournaments, beer and pizza by the slice.">
+<style>
+  :root {
+    --bg: #07060d;
+    --panel: #120f1f;
+    --magenta: #ff2e88;
+    --cyan: #00f0ff;
+    --yellow: #ffe600;
+    --green: #39ff14;
+    --text: #f4eaff;
+    --muted: #a99cc4;
+    --error: #ff5c5c;
+    --pixel: "Courier New", Courier, "Menlo", "Consolas", monospace;
+    --display: Impact, "Arial Narrow Bold", "Arial Black", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: radial-gradient(ellipse at center, #1b1233 0%, var(--bg) 70%) fixed;
+    color: var(--text);
+    font-family: var(--pixel);
+    font-size: 17px;
+    line-height: 1.55;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* CRT scanlines + vignette over everything */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    background:
+      repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 2px, rgba(0,0,0,0.28) 3px, rgba(0,0,0,0) 4px);
+    mix-blend-mode: multiply;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 998;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.75) 100%);
+    animation: flicker 6s infinite;
+  }
+
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    92% { opacity: 1; }
+    93% { opacity: 0.85; }
+    94% { opacity: 1; }
+    97% { opacity: 0.92; }
+  }
+
+  a { color: var(--cyan); text-shadow: 0 0 6px var(--cyan); }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 3px;
+  }
+
+  .wrap {
+    width: min(1080px, 92vw);
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---------- Marquee ---------- */
+  .marquee {
+    background: var(--magenta);
+    color: #000;
+    font-family: var(--display);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    overflow: hidden;
+    white-space: nowrap;
+    border-bottom: 3px solid var(--yellow);
+    box-shadow: 0 0 24px var(--magenta);
+  }
+  .marquee span {
+    display: inline-block;
+    padding: 8px 0;
+    padding-left: 100%;
+    animation: scroll 22s linear infinite;
+  }
+  @keyframes scroll {
+    to { transform: translateX(-100%); }
+  }
+
+  /* ---------- Nav ---------- */
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 0;
+  }
+  .logo {
+    font-family: var(--display);
+    font-size: 26px;
+    letter-spacing: 0.08em;
+    color: var(--cyan);
+    text-shadow: 0 0 8px var(--cyan), 0 0 22px var(--cyan);
+    text-decoration: none;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 22px;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+  }
+  nav a {
+    color: var(--text);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 15px;
+    text-shadow: none;
+  }
+  nav a:hover { color: var(--yellow); text-shadow: 0 0 8px var(--yellow); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    text-align: center;
+    padding: 60px 0 40px;
+  }
+  .eyebrow {
+    color: var(--yellow);
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    font-size: 14px;
+    text-shadow: 0 0 8px var(--yellow);
+    margin: 0 0 14px;
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: normal;
+    font-size: clamp(56px, 13vw, 150px);
+    line-height: 0.92;
+    margin: 0;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow:
+      0 0 4px #fff,
+      0 0 12px var(--magenta),
+      0 0 28px var(--magenta),
+      0 0 60px var(--magenta);
+    animation: neonBuzz 4s infinite;
+  }
+  @keyframes neonBuzz {
+    0%, 100% { text-shadow: 0 0 4px #fff, 0 0 12px var(--magenta), 0 0 28px var(--magenta), 0 0 60px var(--magenta); }
+    50% { text-shadow: 0 0 4px #fff, 0 0 10px var(--magenta), 0 0 22px var(--magenta), 0 0 44px var(--magenta); }
+    52% { text-shadow: none; }
+    54% { text-shadow: 0 0 4px #fff, 0 0 12px var(--magenta), 0 0 28px var(--magenta), 0 0 60px var(--magenta); }
+  }
+  .tagline {
+    font-size: clamp(18px, 2.6vw, 24px);
+    color: var(--cyan);
+    text-shadow: 0 0 10px var(--cyan);
+    margin: 22px auto 0;
+    max-width: 640px;
+  }
+  .cta-row {
+    margin-top: 34px;
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-block;
+    font-family: var(--display);
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 14px 28px;
+    border: 3px solid var(--cyan);
+    background: transparent;
+    color: var(--cyan);
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 0 12px var(--cyan), inset 0 0 12px rgba(0,240,255,0.25);
+    text-shadow: 0 0 8px var(--cyan);
+    transition: transform 0.1s, background 0.2s, color 0.2s;
+  }
+  .btn:hover { background: var(--cyan); color: #000; text-shadow: none; }
+  .btn:active { transform: translateY(2px); }
+  .btn.primary {
+    border-color: var(--yellow);
+    color: #000;
+    background: var(--yellow);
+    box-shadow: 0 0 18px var(--yellow);
+    text-shadow: none;
+  }
+  .btn.primary:hover { background: #fff; border-color: #fff; box-shadow: 0 0 24px #fff; }
+
+  .price-sign {
+    display: inline-block;
+    margin-top: 44px;
+    border: 3px solid var(--green);
+    color: var(--green);
+    padding: 12px 22px;
+    font-family: var(--display);
+    font-size: clamp(22px, 3.5vw, 32px);
+    text-transform: uppercase;
+    text-shadow: 0 0 10px var(--green), 0 0 26px var(--green);
+    box-shadow: 0 0 16px var(--green), inset 0 0 16px rgba(57,255,20,0.2);
+    transform: rotate(-2deg);
+  }
+
+  /* ---------- Stats ---------- */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin: 30px 0 10px;
+  }
+  .stat {
+    background: var(--panel);
+    border: 2px solid var(--magenta);
+    box-shadow: 0 0 14px rgba(255,46,136,0.45), inset 0 0 18px rgba(255,46,136,0.12);
+    padding: 22px;
+    text-align: center;
+  }
+  .stat .num {
+    display: block;
+    font-family: var(--display);
+    font-size: 64px;
+    line-height: 1;
+    color: var(--yellow);
+    text-shadow: 0 0 10px var(--yellow), 0 0 26px var(--yellow);
+  }
+  .stat .label {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  /* ---------- Sections ---------- */
+  section {
+    padding: 70px 0;
+  }
+  h2 {
+    font-family: var(--display);
+    font-weight: normal;
+    text-transform: uppercase;
+    font-size: clamp(36px, 6vw, 60px);
+    color: var(--cyan);
+    text-shadow: 0 0 6px var(--cyan), 0 0 22px var(--cyan);
+    margin: 0 0 10px;
+    letter-spacing: 0.04em;
+  }
+  .lede {
+    color: var(--muted);
+    max-width: 680px;
+    margin: 0 0 36px;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+  }
+  .card {
+    background: var(--panel);
+    border: 2px solid var(--cyan);
+    box-shadow: 0 0 14px rgba(0,240,255,0.35), inset 0 0 18px rgba(0,240,255,0.08);
+    padding: 24px;
+  }
+  .card h3 {
+    font-family: var(--display);
+    font-weight: normal;
+    font-size: 26px;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+    color: var(--magenta);
+    text-shadow: 0 0 8px var(--magenta);
+  }
+  .card p { margin: 0; color: var(--text); }
+
+  /* ---------- Hours / policy ---------- */
+  .policy {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+  }
+  .policy-box {
+    border: 2px dashed var(--yellow);
+    padding: 22px;
+    background: rgba(255,230,0,0.04);
+  }
+  .policy-box h3 {
+    margin: 0 0 8px;
+    font-family: var(--display);
+    font-weight: normal;
+    text-transform: uppercase;
+    color: var(--yellow);
+    text-shadow: 0 0 8px var(--yellow);
+    font-size: 24px;
+  }
+  .policy-box ul { margin: 0; padding-left: 20px; }
+  .policy-box li { margin-bottom: 6px; }
+
+  /* ---------- High scores ---------- */
+  .board {
+    background: #000;
+    border: 3px solid var(--green);
+    box-shadow: 0 0 22px rgba(57,255,20,0.45);
+    padding: 22px 26px;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .board-title {
+    text-align: center;
+    font-family: var(--display);
+    font-size: 30px;
+    text-transform: uppercase;
+    color: var(--green);
+    text-shadow: 0 0 10px var(--green);
+    margin: 0 0 6px;
+  }
+  .board-sub {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0 0 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .board table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--green);
+    text-shadow: 0 0 6px var(--green);
+  }
+  .board td {
+    padding: 6px 4px;
+    border-bottom: 1px dashed rgba(57,255,20,0.3);
+  }
+  .board td.r { text-align: right; }
+  .board tr:first-child td { color: var(--yellow); text-shadow: 0 0 8px var(--yellow); }
+
+  /* ---------- Tournament form ---------- */
+  .tournament {
+    background: linear-gradient(180deg, rgba(255,46,136,0.08), rgba(0,240,255,0.05));
+    border-top: 2px solid var(--magenta);
+    border-bottom: 2px solid var(--magenta);
+  }
+  .form-card {
+    background: var(--panel);
+    border: 3px solid var(--magenta);
+    box-shadow: 0 0 24px rgba(255,46,136,0.55), inset 0 0 24px rgba(255,46,136,0.12);
+    padding: 30px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  form .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 640px) {
+    form .row { grid-template-columns: 1fr; }
+    nav ul { gap: 14px; }
+  }
+  .field { margin-bottom: 18px; display: flex; flex-direction: column; }
+  label {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 14px;
+    color: var(--cyan);
+    margin-bottom: 6px;
+  }
+  .hint { color: var(--muted); font-size: 13px; }
+  input[type="text"], input[type="email"], input[type="tel"], select {
+    font-family: var(--pixel);
+    font-size: 17px;
+    background: #000;
+    color: var(--yellow);
+    border: 2px solid var(--cyan);
+    padding: 12px;
+    box-shadow: inset 0 0 8px rgba(0,240,255,0.25);
+    width: 100%;
+    border-radius: 0;
+  }
+  input::placeholder { color: #5c5275; }
+  input[aria-invalid="true"], select[aria-invalid="true"] {
+    border-color: var(--error);
+    box-shadow: 0 0 10px var(--error);
+  }
+  .check {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 14px;
+    font-size: 15px;
+    color: var(--text);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .check input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--magenta); }
+  .err {
+    color: var(--error);
+    font-size: 13px;
+    min-height: 0;
+    margin-top: 6px;
+    text-shadow: 0 0 6px var(--error);
+  }
+  .err:empty { display: none; }
+  .form-actions { text-align: center; margin-top: 10px; }
+  .status {
+    margin-top: 22px;
+    padding: 18px;
+    border: 2px solid var(--green);
+    color: var(--green);
+    text-shadow: 0 0 8px var(--green);
+    text-align: center;
+    display: none;
+  }
+  .status.show { display: block; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    border-top: 2px solid var(--cyan);
+    padding: 36px 0 60px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  footer .logo { font-size: 22px; display: inline-block; margin-bottom: 10px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="marquee" aria-hidden="true">
+  <span>★ INSERT COIN ★ 85 CABINETS ★ 22 PINBALL TABLES ★ FREE PLAY FOR $14 ★ FRIDAY NIGHT TOURNAMENT ★ BEER &amp; PIZZA BY THE SLICE ★ HIGH SCORES ARE FOREVER ★</span>
+</div>
+
+<div class="wrap">
+  <nav aria-label="Main">
+    <a class="logo" href="#top">GHOST LEVEL</a>
+    <ul>
+      <li><a href="#cabinets">Cabinets</a></li>
+      <li><a href="#pinball">Pinball</a></li>
+      <li><a href="#hours">Entry</a></li>
+      <li><a href="#scores">High Scores</a></li>
+      <li><a href="#tournament">Tournament</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="top">
+    <p class="eyebrow">Arcade · Est. the good old days</p>
+    <h1>Ghost<br>Level</h1>
+    <p class="tagline">Eighty-five cabinets from 1978 to 1996. Twenty-two pinball tables. One $14 entry. Play all night.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#tournament">Sign up for Friday</a>
+      <a class="btn" href="#cabinets">See the lineup</a>
+    </div>
+    <div class="price-sign">Free play · $14 entry</div>
+  </header>
+
+  <div class="stats" aria-label="Arcade at a glance">
+    <div class="stat"><span class="num">85</span><span class="label">Cabinets</span></div>
+    <div class="stat"><span class="num">22</span><span class="label">Pinball tables</span></div>
+    <div class="stat"><span class="num">1978–96</span><span class="label">Years on the floor</span></div>
+    <div class="stat"><span class="num">$14</span><span class="label">Entry, then free play</span></div>
+  </div>
+</div>
+
+<section id="cabinets">
+  <div class="wrap">
+    <h2>The Cabinets</h2>
+    <p class="lede">Every machine on the floor was built between 1978 and 1996, the years the games were at their weirdest and best. Bring your quarter-hungry nostalgia. You won't need quarters.</p>
+    <div class="cards">
+      <article class="card">
+        <h3>Golden Age</h3>
+        <p>The late-'70s originals that started it all. Vector lines, black-and-white glow, and a sound you'll recognize in your sleep.</p>
+      </article>
+      <article class="card">
+        <h3>Neon Eighties</h3>
+        <p>Fighters, shooters, racers, and maze chasers. The big-cabinet decade, with joysticks that still have some fight in them.</p>
+      </article>
+      <article class="card">
+        <h3>Last Quarter Standing</h3>
+        <p>The mid-'90s era: 3D polygons, early home-console crossovers, and games that were the last to pull a crowd before the lights went out.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="pinball" style="padding-top:0">
+  <div class="wrap">
+    <h2>22 Pinball Tables</h2>
+    <p class="lede">Flippers, bumpers, multiballs, and the sweet, rattling thunk of a ball finding a ramp. Twenty-two tables, all on free play.</p>
+    <div class="cards">
+      <article class="card">
+        <h3>Free Play</h3>
+        <p>Once you're in for $14, every pinball table is on free play. Play them all, or camp on one until you have it figured out.</p>
+      </article>
+      <article class="card">
+        <h3>Tilt Happens</h3>
+        <p>Leaning on the cabinet will tilt you out. We won't tell anyone if you're nostalgic about it.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="hours">
+  <div class="wrap">
+    <h2>Entry &amp; House Rules</h2>
+    <p class="lede">One price gets you in the door, and then everything on the floor is free to play.</p>
+    <div class="policy">
+      <div class="policy-box">
+        <h3>$14 Entry</h3>
+        <ul>
+          <li>One price for the whole night</li>
+          <li>Free play on all 85 cabinets</li>
+          <li>Free play on all 22 pinball tables</li>
+        </ul>
+      </div>
+      <div class="policy-box">
+        <h3>Age Policy</h3>
+        <ul>
+          <li>Before 8pm: all ages welcome</li>
+          <li>After 8pm: 21 and over only</li>
+          <li>Bring your ID after dark</li>
+        </ul>
+      </div>
+      <div class="policy-box">
+        <h3>Food &amp; Drink</h3>
+        <ul>
+          <li>Pizza by the slice</li>
+          <li>Beer on tap</li>
+          <li>Keep the grease off the joysticks</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="scores">
+  <div class="wrap">
+    <h2>High Score Board</h2>
+    <p class="lede">Beat the number, claim the three letters, and your name goes up on the wall. Scores are logged on the board in the arcade.</p>
+    <div class="board" role="region" aria-label="Sample high score board">
+      <p class="board-title">Hall of Fame</p>
+      <p class="board-sub">Sample board · your initials go here</p>
+      <table>
+        <tr><td>1. GHO</td><td class="r">9,999,990</td></tr>
+        <tr><td>2. NYX</td><td class="r">8,412,300</td></tr>
+        <tr><td>3. PIX</td><td class="r">7,250,000</td></tr>
+        <tr><td>4. ZAP</td><td class="r">6,118,440</td></tr>
+        <tr><td>5. VEC</td><td class="r">4,990,020</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="tournament" id="tournament">
+  <div class="wrap">
+    <h2>Friday Night Tournament</h2>
+    <p class="lede">Every Friday night we run a tournament across the cabinets and the pinball tables. Sign up below to reserve your initials on the board. Players 21 and over, or arriving before 8pm, are welcome.</p>
+
+    <div class="form-card">
+      <form id="signup" novalidate>
+        <div class="row">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" autocomplete="name" placeholder="Ada Lovelace" required>
+            <div class="err" id="err-name" aria-live="polite"></div>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+            <div class="err" id="err-email" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="handle">Initials (3 letters)</label>
+            <input type="text" id="handle" name="handle" maxlength="3" placeholder="ABC" autocomplete="off" required>
+            <span class="hint">These go on the high score board.</span>
+            <div class="err" id="err-handle" aria-live="polite"></div>
+          </div>
+          <div class="field">
+            <label for="division">Division</label>
+            <select id="division" name="division" required>
+              <option value="">Choose one</option>
+              <option value="cabinets">Cabinets (85)</option>
+              <option value="pinball">Pinball (22 tables)</option>
+              <option value="both">Both, all night</option>
+            </select>
+            <div class="err" id="err-division" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone (optional)</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(555) 555-0123">
+          <span class="hint">Only used to tell you if a Friday gets moved or cancelled.</span>
+          <div class="err" id="err-phone" aria-live="polite"></div>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="rules" name="rules" required>
+          <span>I've read the tournament rules and will play fair.</span>
+        </label>
+        <div class="err" id="err-rules" aria-live="polite"></div>
+
+        <label class="check">
+          <input type="checkbox" id="age" name="age" required>
+          <span>I understand the 8pm rule: after 8pm, I'm 21 or older.</span>
+        </label>
+        <div class="err" id="err-age" aria-live="polite"></div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Sign me up</button>
+        </div>
+      </form>
+
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">GHOST LEVEL</div>
+    <p>85 cabinets · 22 pinball tables · $14 entry · free play</p>
+    <p>Friday night tournament · Beer &amp; pizza by the slice · 21+ after 8pm</p>
+    <p>&copy; Ghost Level Arcade. Game over, man. Insert coin.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var form = document.getElementById("signup");
+  var status = document.getElementById("status");
+  var STORAGE_KEY = "ghostlevel-tournament-signups";
+
+  function loadSignups() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      var parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveSignups(list) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function setError(id, message) {
+    var el = document.getElementById("err-" + id);
+    var input = document.getElementById(id);
+    if (el) el.textContent = message || "";
+    if (input) {
+      if (message) input.setAttribute("aria-invalid", "true");
+      else input.removeAttribute("aria-invalid");
+    }
+  }
+
+  function validate(values) {
+    var errors = {};
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    var phonePattern = /^[0-9+()\-.\s]{7,20}$/;
+
+    if (!values.name || values.name.length < 2) {
+      errors.name = "Please enter your name.";
+    }
+    if (!emailPattern.test(values.email)) {
+      errors.email = "Please enter a valid email address.";
+    }
+    if (!/^[A-Z0-9]{3}$/.test(values.handle)) {
+      errors.handle = "Use exactly 3 letters or numbers (A–Z, 0–9).";
+    }
+    if (!values.division) {
+      errors.division = "Pick a division.";
+    }
+    if (values.phone && !phonePattern.test(values.phone)) {
+      errors.phone = "That phone number doesn't look right.";
+    }
+    if (!values.rules) {
+      errors.rules = "You need to accept the tournament rules.";
+    }
+    if (!values.age) {
+      errors.age = "Please confirm the 8pm age rule.";
+    }
+    return errors;
+  }
+
+  // Keep initials uppercase and limited to letters/numbers as the user types.
+  var handleInput = document.getElementById("handle");
+  handleInput.addEventListener("input", function () {
+    this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 3);
+  });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    status.classList.remove("show");
+
+    var values = {
+      name: form.name.value.trim(),
+      email: form.email.value.trim(),
+      handle: form.handle.value.trim().toUpperCase(),
+      division: form.division.value,
+      phone: form.phone.value.trim(),
+      rules: form.rules.checked,
+      age: form.age.checked
+    };
+
+    var fields = ["name", "email", "handle", "division", "phone", "rules", "age"];
+    var errors = validate(values);
+    fields.forEach(function (f) { setError(f, errors[f]); });
+
+    var firstBad = fields.filter(function (f) { return errors[f]; })[0];
+    if (firstBad) {
+      var target = document.getElementById(firstBad);
+      if (target) target.focus();
+      return;
+    }
+
+    var signups = loadSignups();
+    var duplicate = signups.some(function (s) {
+      return s.email.toLowerCase() === values.email.toLowerCase();
+    });
+    if (duplicate) {
+      setError("email", "This email is already signed up for Friday.");
+      document.getElementById("email").focus();
+      return;
+    }
+
+    var entry = {
+      number: signups.length + 1,
+      name: values.name,
+      email: values.email,
+      handle: values.handle,
+      division: values.division,
+      phone: values.phone,
+      signedUpAt: new Date().toISOString()
+    };
+    signups.push(entry);
+
+    var saved = saveSignups(signups);
+
+    form.reset();
+    status.textContent = "";
+    var heading = document.createElement("strong");
+    heading.textContent = "PLAYER 1UP! " + entry.handle + " is in for Friday.";
+    var detail = document.createElement("div");
+    detail.textContent = "Entry #" + entry.number + " · " + values.name + " · see you at the cabinets." +
+      (saved ? "" : " (Couldn't save this to your browser, so keep a screenshot.)");
+    status.appendChild(heading);
+    status.appendChild(detail);
+    status.classList.add("show");
+    status.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  // Clear the error for a field as soon as the user fixes it.
+  form.addEventListener("input", function (event) {
+    var id = event.target.id;
+    if (id && document.getElementById("err-" + id)) setError(id, "");
+  });
+  form.addEventListener("change", function (event) {
+    var id = event.target.id;
+    if (id && document.getElementById("err-" + id)) setError(id, "");
+  });
+})();
+</script>
+</body>
+</html>

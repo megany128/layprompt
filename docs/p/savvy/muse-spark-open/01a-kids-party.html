@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Pip & Pop creates magical birthday party boxes for kids ages 4-8. Balloons, games, decorations & cake toppers in Dinosaur, Space & Mermaid themes.">
+<title>Pip &amp; Pop — Magical Birthday Party Boxes for Ages 4–8</title>
+<style>
+  :root{
+    --bg:#FFF9F0;
+    --card:#ffffff;
+    --text:#2B2B33;
+    --muted:#5A5A6B;
+    --line:#EDE6DA;
+    --primary:#E84C6A;
+    --primary-hover:#C93A56;
+    --primary-contrast:#ffffff;
+    --secondary:#2A7E82;
+    --accent:#FFB84D;
+    --focus:#2A7E82;
+    --error:#B00020;
+    --success:#1B6B3A;
+    --radius-lg:20px;
+    --radius-md:14px;
+    --radius-sm:10px;
+    --shadow:0 6px 24px rgba(43,43,51,0.08);
+    --shadow-hover:0 10px 30px rgba(43,43,51,0.12);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    line-height:1.6;
+    color:var(--text);
+    background:var(--bg);
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:var(--secondary)}
+  a:hover{color:#1F5F63}
+  .skip-link{
+    position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;
+    background:#000;color:#fff;padding:12px 16px;z-index:9999;border-radius:8px;
+  }
+  .skip-link:focus{left:12px;top:12px;width:auto;height:auto}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,249,240,0.92);
+    backdrop-filter:saturate(1.2) blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 0;gap:16px;
+  }
+  .brand{
+    display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);
+  }
+  .brand-mark{
+    width:42px;height:42px;border-radius:12px;
+    background:var(--primary);color:white;
+    display:grid;place-items:center;font-weight:800;letter-spacing:0.5px;
+    flex-shrink:0;
+  }
+  .brand-text{line-height:1.1}
+  .brand-text strong{display:block;font-size:1.2rem;letter-spacing:0.2px}
+  .brand-text span{font-size:0.85rem;color:var(--muted)}
+  .nav-links{
+    display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  }
+  .nav-links a{
+    text-decoration:none;color:var(--text);font-weight:600;
+    padding:8px 12px;border-radius:999px;
+  }
+  .nav-links a:hover{background:var(--card);box-shadow:var(--shadow)}
+  .btn{
+    appearance:none;border:0;cursor:pointer;
+    font-weight:700;font-size:1rem;
+    padding:12px 18px;border-radius:999px;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    text-decoration:none;text-align:center;line-height:1.2;
+    transition:transform .06s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--primary);color:var(--primary-contrast);box-shadow:0 6px 16px rgba(232,76,106,0.28)}
+  .btn-primary:hover{background:var(--primary-hover);color:var(--primary-contrast)}
+  .btn-secondary{background:var(--card);color:var(--text);border:1.5px solid var(--line);box-shadow:var(--shadow)}
+  .btn-secondary:hover{box-shadow:var(--shadow-hover);border-color:#DDD5C6}
+  .btn-small{padding:9px 14px;font-size:0.95rem}
+  .hero{
+    display:grid;grid-template-columns:1.15fr 0.95fr;gap:32px;align-items:center;
+    padding:32px 0 18px;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:#FFF0F3;color:#8A1E35;border:1px solid #FFD3DC;
+    padding:6px 12px;border-radius:999px;font-weight:700;font-size:0.85rem;
+  }
+  h1{font-size:clamp(2rem, 5vw, 3.2rem);line-height:1.05;margin:14px 0 12px;letter-spacing:-0.02em}
+  .lead{font-size:1.15rem;color:var(--muted);max-width:56ch}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+  .trust{
+    display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;padding:0;list-style:none;
+  }
+  .trust li{
+    display:flex;align-items:center;gap:8px;
+    background:var(--card);border:1px solid var(--line);
+    padding:8px 12px;border-radius:999px;font-size:0.92rem;font-weight:600;
+  }
+  .hero-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
+    padding:18px;box-shadow:var(--shadow);
+  }
+  .mock-box{
+    background:linear-gradient(135deg, #FFF4D6 0%, #FFE4EC 50%, #E0F4F5 100%);
+    border:1px solid var(--line);border-radius:16px;padding:18px;
+  }
+  .mock-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+  .badge{
+    background:var(--text);color:white;padding:6px 10px;border-radius:999px;
+    font-size:0.8rem;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;
+  }
+  .price-pill{background:white;border:1px solid var(--line);padding:6px 10px;border-radius:999px;font-weight:800}
+  .mock-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .mock-item{
+    background:white;border:1px solid var(--line);border-radius:12px;padding:12px;
+    display:flex;align-items:center;gap:10px;min-height:70px;
+  }
+  .icon-box{
+    width:40px;height:40px;border-radius:10px;display:grid;place-items:center;
+    flex-shrink:0;font-size:1.2rem;
+  }
+  .mock-item strong{font-size:0.95rem;display:block;line-height:1.2}
+  .mock-item span{font-size:0.85rem;color:var(--muted)}
+  .note{
+    display:flex;gap:10px;align-items:flex-start;
+    background:#F0FAF9;border:1px solid #CDEEEB;color:#1B4B4D;
+    padding:10px 12px;border-radius:12px;margin-top:14px;font-size:0.9rem;
+  }
+  section{padding:28px 0}
+  .section-head{max-width:720px;margin-bottom:18px}
+  .section-head h2{font-size:clamp(1.6rem, 3.5vw, 2.2rem);line-height:1.15;margin:6px 0 8px;letter-spacing:-0.015em}
+  .section-head p{color:var(--muted);margin:0}
+  .kicker{font-weight:800;letter-spacing:0.08em;text-transform:uppercase;font-size:0.8rem;color:var(--secondary)}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
+    padding:16px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;
+  }
+  .theme-icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.6rem;margin-bottom:12px;border:1px solid var(--line)}
+  .card h3{margin:4px 0 6px;font-size:1.15rem}
+  .card p{margin:0;color:var(--muted);font-size:0.96rem;flex:1}
+  .card ul{margin:12px 0 0;padding-left:18px;color:var(--text);font-size:0.92rem}
+  .card ul li{margin:4px 0}
+  .included{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .included .mini{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:16px;text-align:center;box-shadow:var(--shadow);
+  }
+  .mini div{font-size:1.8rem;line-height:1}
+  .mini strong{display:block;margin-top:8px}
+  .mini span{color:var(--muted);font-size:0.9rem}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+  .step-num{width:36px;height:36px;border-radius:999px;background:var(--text);color:white;display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+  .pricing{display:grid;grid-template-columns:1.1fr 0.9fr;gap:18px;align-items:start}
+  .price-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:18px;box-shadow:var(--shadow)}
+  .price{font-size:2rem;font-weight:900;letter-spacing:-0.02em}
+  .price small{font-size:0.95rem;color:var(--muted);font-weight:600}
+  .checklist{list-style:none;padding:0;margin:12px 0 0}
+  .checklist li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .checklist li:last-child{border-bottom:0}
+  .tick{width:24px;height:24px;border-radius:999px;background:#E6F5F3;color:#1B4B4D;display:grid;place-items:center;flex-shrink:0;font-weight:900;font-size:0.85rem}
+  .form-wrap{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
+    box-shadow:var(--shadow);padding:18px;
+  }
+  form{display:grid;gap:14px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{font-weight:700;font-size:0.95rem}
+  .field{display:grid;gap:6px}
+  .hint{font-size:0.85rem;color:var(--muted)}
+  .error-msg{font-size:0.88rem;color:var(--error);display:none}
+  .error-msg.visible{display:block}
+  input, select, textarea{
+    width:100%;font:inherit;padding:11px 12px;
+    border:1.5px solid #D9D0BF;border-radius:12px;background:#FFFEFB;color:var(--text);
+  }
+  input:focus-visible, select:focus-visible, textarea:focus-visible{
+    border-color:var(--focus);outline:3px solid rgba(42,126,130,0.18);outline-offset:0;
+  }
+  input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"]{
+    border-color:var(--error);background:#FFF5F6;
+  }
+  textarea{resize:vertical;min-height:96px}
+  fieldset{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0}
+  legend{font-weight:800;padding:0 6px}
+  .radio-group{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .radio-pill{
+    display:flex;align-items:center;gap:8px;
+    border:1.5px solid var(--line);background:#FFFEFB;
+    padding:9px 12px;border-radius:999px;font-weight:600;cursor:pointer;
+  }
+  .radio-pill:has(input:focus-visible){outline:3px solid rgba(42,126,130,0.18);outline-offset:1px}
+  .radio-pill:has(input:checked){border-color:var(--secondary);background:#EAF6F6}
+  .agree{display:flex;align-items:flex-start;gap:10px;font-weight:600}
+  .agree input{width:18px;height:18px;margin-top:3px;flex-shrink:0}
+  .status{
+    display:none;padding:12px 14px;border-radius:12px;font-weight:600;
+  }
+  .status.success{display:block;background:#E9F6EC;border:1px solid #BFE8C8;color:var(--success)}
+  .status.error{display:block;background:#FFF0F2;border:1px solid #FFCCD4;color:var(--error)}
+  .faq{display:grid;gap:10px}
+  details{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:12px 14px;box-shadow:var(--shadow);
+  }
+  summary{cursor:pointer;font-weight:800;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  details[open] summary{margin-bottom:8px}
+  footer{
+    margin-top:22px;background:#2B2B33;color:#FFF4E8;
+    padding:22px 0;
+  }
+  footer a{color:#FFD6A6}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 0.8fr 0.8fr;gap:18px}
+  .footer-grid h3{margin:0 0 8px;font-size:1rem}
+  .footer-grid p, .footer-grid li{color:#FFEED8;font-size:0.92rem}
+  .footer-grid ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+  .subfooter{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.15);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:#FFEED8;font-size:0.9rem}
+  /* Responsive */
+  @media (max-width: 900px){
+    .hero{grid-template-columns:1fr;gap:20px}
+    .grid-3{grid-template-columns:1fr}
+    .included{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:1fr}
+    .pricing{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .nav-links.open{
+      display:flex;position:absolute;left:0;right:0;top:64px;
+      background:var(--bg);border-bottom:1px solid var(--line);
+      padding:12px 20px;justify-content:flex-start;
+    }
+    .menu-btn{display:inline-flex}
+  }
+  @media (min-width: 901px){
+    .menu-btn{display:none}
+  }
+  @media (max-width: 600px){
+    .two-col{grid-template-columns:1fr}
+    .mock-grid{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header role="banner">
+  <div class="wrap">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="Pip & Pop home">
+        <span class="brand-mark" aria-hidden="true">P&amp;P</span>
+        <span class="brand-text">
+          <strong>Pip &amp; Pop</strong>
+          <span>Party boxes for ages 4–8</span>
+        </span>
+      </a>
+
+      <button class="btn btn-secondary btn-small menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="primaryLinks" aria-label="Open menu">
+        ☰ Menu
+      </button>
+
+      <div class="nav-links" id="primaryLinks">
+        <a href="#themes">Themes</a>
+        <a href="#inside">What's inside</a>
+        <a href="#how">How it works</a>
+        <a href="#order" class="btn btn-primary btn-small" style="padding:10px 16px">Order request</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+  <!-- HERO -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div>
+      <span class="eyebrow" aria-label="Free delivery over $75">✨ For busy parents • Ages 4 to 8 • Ready to celebrate</span>
+      <h1 id="hero-title">Birthday magic, packed in a box.</h1>
+      <p class="lead">Pip &amp; Pop party boxes make hosting easy. Choose a theme — <strong>Dinosaurs</strong>, <strong>Space</strong> or <strong>Mermaids</strong> — and get balloons, games, decorations and a cake topper delivered to your door. No stress, just fun.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#order">Send an order request</a>
+        <a class="btn btn-secondary" href="#themes">See themes</a>
+      </div>
+      <ul class="trust" aria-label="Highlights">
+        <li aria-label="Suitable for ages 4 to 8">🎂 Ages 4–8</li>
+        <li>🎈 Balloons included</li>
+        <li>♻️ Reusable &amp; recyclable</li>
+        <li>★★★★★ Loved by 1,200+ families</li>
+      </ul>
+    </div>
+
+    <div class="hero-card" aria-label="Example party box overview">
+      <div class="mock-box">
+        <div class="mock-top">
+          <span class="badge">Pip &amp; Pop Box</span>
+          <span class="price-pill" aria-label="Price from 49 dollars">$49+</span>
+        </div>
+        <div class="mock-grid">
+          <div class="mock-item">
+            <span class="icon-box" style="background:#FFE2E8" aria-hidden="true">🎈</span>
+            <div><strong>Balloons</strong><span>12 pcs + garland</span></div>
+          </div>
+          <div class="mock-item">
+            <span class="icon-box" style="background:#E0F4FF" aria-hidden="true">🎲</span>
+            <div><strong>Games</strong><span>3 ready-to-play</span></div>
+          </div>
+          <div class="mock-item">
+            <span class="icon-box" style="background:#FFF2CC" aria-hidden="true">🎀</span>
+            <div><strong>Decorations</strong><span>Banner &amp; confetti</span></div>
+          </div>
+          <div class="mock-item">
+            <span class="icon-box" style="background:#E8FFE8" aria-hidden="true">🧁</span>
+            <div><strong>Cake topper</strong><span>Keepsake quality</span></div>
+          </div>
+        </div>
+        <div class="note" role="note">
+          <span aria-hidden="true">✓</span>
+          <span><strong>Just add cake!</strong> Everything else is inside. Setup takes about 10 minutes. No helium needed.</span>
+        </div>
+      </div>
+      <p class="hint" style="margin:10px 0 0">Photo-free design — works offline, no external images needed.</p>
+    </div>
+  </section>
+
+  <!-- THEMES -->
+  <section id="themes" aria-labelledby="themes-title">
+    <div class="section-head">
+      <div class="kicker">Pick your adventure</div>
+      <h2 id="themes-title">Three themes kids really love</h2>
+      <p>Each theme has the same great contents, just styled differently. All items are age-appropriate for 4–8 and tested for small parts.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card" aria-labelledby="t1">
+        <div class="theme-icon" style="background:#E8F5E9" aria-hidden="true">🦕</div>
+        <h3 id="t1">Dino Roar</h3>
+        <p>Stompy, silly and sweet. Perfect for little explorers who love fossils, volcanoes and friendly T. rexes.</p>
+        <ul>
+          <li>Green &amp; amber balloons</li>
+          <li>Dino bingo + footprint hunt</li>
+          <li>“Happy Birthday” dino banner</li>
+        </ul>
+      </article>
+      <article class="card" aria-labelledby="t2">
+        <div class="theme-icon" style="background:#E9E8FF" aria-hidden="true">🚀</div>
+        <h3 id="t2">Space Blast</h3>
+        <p>3, 2, 1… party! Stars, planets and astronauts for future scientists and storytellers.</p>
+        <ul>
+          <li>Navy, silver &amp; glow stars</li>
+          <li>Planet memory match</li>
+          <li>Rocket cake topper</li>
+        </ul>
+      </article>
+      <article class="card" aria-labelledby="t3">
+        <div class="theme-icon" style="background:#E6F7FB" aria-hidden="true">🧜‍♀️</div>
+        <h3 id="t3">Mermaid Splash</h3>
+        <p>Shimmery, cheerful and kind. Tails, pearls and ocean friends for under-the-sea fun.</p>
+        <ul>
+          <li>Aqua, lilac &amp; pearl balloons</li>
+          <li>Shell treasure hunt</li>
+          <li>Scallop banner + mermaid topper</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- INSIDE -->
+  <section id="inside" aria-labelledby="inside-title">
+    <div class="section-head">
+      <div class="kicker">What’s inside every box</div>
+      <h2 id="inside-title">Everything you need, nothing you don’t</h2>
+      <p>Designed for 6–12 kids. Mix and match themes if you order more than one box. Allergy-friendly games (no food items inside).</p>
+    </div>
+    <div class="included">
+      <div class="mini">
+        <div aria-hidden="true">🎈</div>
+        <strong>Balloons</strong>
+        <span>12 balloons + easy garland tape. No helium needed.</span>
+      </div>
+      <div class="mini">
+        <div aria-hidden="true">🎲</div>
+        <strong>3 Games</strong>
+        <span>Printed cards + instructions. 10–20 min each.</span>
+      </div>
+      <div class="mini">
+        <div aria-hidden="true">🎉</div>
+        <strong>Decorations</strong>
+        <span>Banner, honeycombs, table confetti &amp; backdrop dots.</span>
+      </div>
+      <div class="mini">
+        <div aria-hidden="true">👑</div>
+        <strong>Cake Topper</strong>
+        <span>Sturdy keepsake — works with store-bought cakes.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how" aria-labelledby="how-title">
+    <div class="section-head">
+      <div class="kicker">How it works</div>
+      <h2 id="how-title">From request to party day in 3 steps</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num" aria-hidden="true">1</div>
+        <h3>Send a request</h3>
+        <p class="hint" style="color:var(--muted);margin:0">Choose theme, date &amp; party size. We reply within one business day to confirm details and payment.</p>
+      </div>
+      <div class="step">
+        <div class="step-num" aria-hidden="true">2</div>
+        <h3>We pack with care</h3>
+        <p class="hint" style="color:var(--muted);margin:0">Your box is packed in our studio in Portland, OR. Need an extra game pack? Just ask.</p>
+      </div>
+      <div class="step">
+        <div class="step-num" aria-hidden="true">3</div>
+        <h3>Celebrate</h3>
+        <p class="hint" style="color:var(--muted);margin:0">Set up in ~10 minutes. Enjoy the party — then reuse or recycle what you can.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING + ORDER -->
+  <section id="pricing" aria-labelledby="pricing-title">
+    <div class="pricing">
+      <div class="price-card" aria-labelledby="pricing-title">
+        <div class="kicker">Simple pricing</div>
+        <h2 id="pricing-title" style="margin:6px 0 6px;font-size:1.6rem">One box covers 6–12 kids</h2>
+        <div class="price">$49 <small>per box • + $9 shipping in US</small></div>
+        <p class="hint">Free shipping over $75. Local pickup in Portland is free.</p>
+        <ul class="checklist">
+          <li><span class="tick" aria-hidden="true">✓</span> <span><strong>4–8 friendly:</strong> no tiny parts, non-toxic inks</span></li>
+          <li><span class="tick" aria-hidden="true">✓</span> <span><strong>Easy setup:</strong> clear guide + pre-cut garland tape</span></li>
+          <li><span class="tick" aria-hidden="true">✓</span> <span><strong>Flexible dates:</strong> change theme up to 7 days before</span></li>
+        </ul>
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+          <a href="#order" class="btn btn-primary">Start order request</a>
+          <a href="#faq" class="btn btn-secondary">Read FAQ</a>
+        </div>
+      </div>
+
+      <div class="form-wrap" id="order" aria-labelledby="order-title">
+        <h2 id="order-title" style="margin:4px 0 4px;font-size:1.5rem">Send an order request</h2>
+        <p class="hint" style="margin:0 0 12px">This is not an instant charge. We’ll email you to confirm availability and payment. Fields marked * are required.</p>
+
+        <div id="formStatus" class="status" role="status" aria-live="polite" aria-atomic="true"></div>
+
+        <form id="orderForm" novalidate aria-describedby="formHelp">
+          <p id="formHelp" class="hint" style="margin:0">We reply within 1 business day. No spam, ever.</p>
+
+          <div class="two-col">
+            <div class="field">
+              <label for="parentName">Parent / Carer name *</label>
+              <input id="parentName" name="parentName" type="text" autocomplete="name" required maxlength="80" aria-describedby="parentName-error" placeholder="Alex Rivera">
+              <span id="parentName-error" class="error-msg" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="email">Email *</label>
+              <input id="email" name="email" type="email" autocomplete="email" required maxlength="120" inputmode="email" aria-describedby="email-error email-hint" placeholder="alex@example.com">
+              <span id="email-hint" class="hint">We’ll send confirmation here.</span>
+              <span id="email-error" class="error-msg" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="field">
+              <label for="phone">Phone <span class="hint" style="font-weight:600">(optional)</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" aria-describedby="phone-error phone-hint" placeholder="(503) 555-0123">
+              <span id="phone-hint" class="hint">Only if you prefer text updates.</span>
+              <span id="phone-error" class="error-msg" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="childAge">Child’s age *</label>
+              <select id="childAge" name="childAge" required aria-describedby="childAge-error">
+                <option value="">Select age</option>
+                <option value="4">4 years</option>
+                <option value="5">5 years</option>
+                <option value="6">6 years</option>
+                <option value="7">7 years</option>
+                <option value="8">8 years</option>
+                <option value="other">Other (tell us in notes)</option>
+              </select>
+              <span id="childAge-error" class="error-msg" role="alert"></span>
+            </div>
+          </div>
+
+          <fieldset>
+            <legend>Theme *</legend>
+            <div class="radio-group" role="radiogroup" aria-describedby="theme-error" aria-required="true">
+              <label class="radio-pill">
+                <input type="radio" name="theme" value="Dinosaurs (Dino Roar)" required>
+                <span>🦕 Dinosaurs</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="theme" value="Space (Space Blast)" required>
+                <span>🚀 Space</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="theme" value="Mermaids (Mermaid Splash)" required>
+                <span>🧜‍♀️ Mermaids</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="theme" value="Surprise me" required>
+                <span>✨ Surprise me</span>
+              </label>
+            </div>
+            <span id="theme-error" class="error-msg" role="alert"></span>
+          </fieldset>
+
+          <div class="two-col">
+            <div class="field">
+              <label for="partyDate">Party date *</label>
+              <input id="partyDate" name="partyDate" type="date" required aria-describedby="partyDate-error partyDate-hint">
+              <span id="partyDate-hint" class="hint">We can’t deliver in the past — choose today or later.</span>
+              <span id="partyDate-error" class="error-msg" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="quantity">Quantity *</label>
+              <select id="quantity" name="quantity" required aria-describedby="quantity-error">
+                <option value="">Select</option>
+                <option value="1">1 box (6–12 kids) — $49</option>
+                <option value="2">2 boxes (12–24 kids) — $98</option>
+                <option value="3">3 boxes — $147</option>
+                <option value="4">4 boxes — $196</option>
+              </select>
+              <span id="quantity-error" class="error-msg" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="message">Notes <span class="hint" style="font-weight:600">(optional — allergies, venue, etc.)</span></label>
+            <textarea id="message" name="message" maxlength="600" aria-describedby="message-hint message-error" placeholder="e.g., Backyard party, need extra table confetti. Nut-free household."></textarea>
+            <div style="display:flex;justify-content:space-between;gap:12px">
+              <span id="message-hint" class="hint">Max 600 characters. Please don’t include card numbers.</span>
+              <span id="charCount" class="hint" aria-live="polite">0 / 600</span>
+            </div>
+            <span id="message-error" class="error-msg" role="alert"></span>
+          </div>
+
+          <label class="agree" for="agree">
+            <input id="agree" name="agree" type="checkbox" required aria-describedby="agree-error">
+            <span>I agree to be contacted about my request and understand this is not a final order until confirmed by email. *</span>
+          </label>
+          <span id="agree-error" class="error-msg" role="alert"></span>
+
+          <!-- honeypot for bots (visually hidden) -->
+          <div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+            <label for="company">Company</label>
+            <input id="company" name="company" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px">
+            <button class="btn btn-primary" type="submit" id="submitBtn">Send request</button>
+            <button class="btn btn-secondary" type="reset">Clear form</button>
+          </div>
+
+          <p class="hint" style="margin:0">Or email us directly at <a href="mailto:hello@pipandpop.example">hello@pipandpop.example</a> — we love to help.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="section-head">
+      <div class="kicker">FAQ</div>
+      <h2 id="faq-title">Quick answers for busy parents</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Are the balloons safe for ages 4–8?</summary>
+        <p>Yes. We include 12” latex balloons with supervision notes. No helium needed — we use air-fill garland tape. Always supervise kids under 8 with balloons and discard broken pieces immediately.</p>
+      </details>
+      <details>
+        <summary>When will my box arrive?</summary>
+        <p>We ship within 2 business days after confirmation. US delivery is usually 3–5 business days. Need it sooner? Add your date in the request and we’ll do our best.</p>
+      </details>
+      <details>
+        <summary>Can I change the theme after ordering?</summary>
+        <p>Yes, up to 7 days before your party date, as long as stock allows. Just reply to our confirmation email.</p>
+      </details>
+      <details>
+        <summary>Do you offer returns?</summary>
+        <p>Unopened boxes can be returned within 14 days for a refund minus shipping. If something arrived damaged, email us a photo and we’ll make it right.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer role="contentinfo">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>Pip &amp; Pop</h3>
+        <p>Birthday party boxes for kids ages 4–8. Balloons, games, decorations &amp; a cake topper. You pick the theme — we pack the joy.</p>
+        <p><strong>Email:</strong> <a href="mailto:hello@pipandpop.example">hello@pipandpop.example</a><br>
+        <strong>Hours:</strong> Mon–Fri, 9am–4pm PT • Portland, OR</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#themes">Themes</a></li>
+          <li><a href="#inside">What's inside</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#order">Order request</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Good to know</h3>
+        <ul>
+          <li>Allergy-friendly: no food in boxes</li>
+          <li>Ships US-wide • Free over $75</li>
+          <li>Safety tested for ages 4+</li>
+          <li>We never sell your data</li>
+        </ul>
+      </div>
+    </div>
+    <div class="subfooter">
+      <span>© <span id="year"></span> Pip &amp; Pop LLC. Made with care in Portland.</span>
+      <span><a href="#top">Back to top ↑</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const yearEl = document.getElementById('year');
+  if(yearEl) yearEl.textContent = new Date().getFullYear();
+
+  // Mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const links = document.getElementById('primaryLinks');
+  if(menuBtn && links){
+    menuBtn.addEventListener('click', function(){
+      const open = links.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? '✕ Close' : '☰ Menu';
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    // close on link click or outside
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', ()=>{
+      links.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+      menuBtn.textContent='☰ Menu';
+    }));
+    document.addEventListener('click', (e)=>{
+      if(!links.contains(e.target) && !menuBtn.contains(e.target)){
+        links.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded','false');
+        menuBtn.textContent='☰ Menu';
+      }
+    });
+  }
+
+  // Date input: min today (local)
+  const dateInput = document.getElementById('partyDate');
+  if(dateInput){
+    const pad = n => String(n).padStart(2,'0');
+    const now = new Date();
+    const todayStr = now.getFullYear() + '-' + pad(now.getMonth()+1) + '-' + pad(now.getDate());
+    dateInput.min = todayStr;
+    dateInput.setAttribute('aria-label','Party date');
+  }
+
+  // Char count
+  const msg = document.getElementById('message');
+  const charCount = document.getElementById('charCount');
+  function updateCount(){
+    if(!msg || !charCount) return;
+    charCount.textContent = msg.value.length + ' / 600';
+  }
+  if(msg){
+    msg.addEventListener('input', updateCount);
+    updateCount();
+  }
+
+  // Form validation
+  const form = document.getElementById('orderForm');
+  const status = document.getElementById('formStatus');
+  const submitBtn = document.getElementById('submitBtn');
+
+  function showError(id, message){
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.textContent = message || '';
+    el.classList.toggle('visible', !!message);
+  }
+  function setInvalid(input, isInvalid){
+    if(!input) return;
+    if(isInvalid) input.setAttribute('aria-invalid','true');
+    else input.removeAttribute('aria-invalid');
+  }
+  function escapeHtml(str){
+    return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+  }
+  function isValidEmail(v){
+    // Simple but solid, edge-case tolerant
+    v = v.trim();
+    if(v.length < 5 || v.length > 120) return false;
+    if(v.includes('..')) return false;
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  }
+  function isValidPhone(v){
+    if(!v) return true; // optional
+    v = v.trim();
+    if(v.length > 20) return false;
+    // allow digits, spaces, () - + .
+    if(!/^[\d\s()+\-.]+$/.test(v)) return false;
+    const digits = v.replace(/\D/g,'');
+    return digits.length >= 10 && digits.length <= 15;
+  }
+  function validate(){
+    let firstInvalid = null;
+    let valid = true;
+
+    // honeypot
+    const honey = document.getElementById('company');
+    if(honey && honey.value.trim() !== ''){
+      // treat as bot; silently fail as success to avoid leaking
+      return {valid:false, bot:true, firstInvalid:null};
+    }
+
+    const parentName = document.getElementById('parentName');
+    const email = document.getElementById('email');
+    const phone = document.getElementById('phone');
+    const childAge = document.getElementById('childAge');
+    const theme = form.querySelector('input[name="theme"]:checked');
+    const partyDate = document.getElementById('partyDate');
+    const quantity = document.getElementById('quantity');
+    const agree = document.getElementById('agree');
+
+    // Name
+    const nameVal = parentName.value.trim();
+    if(nameVal.length < 2){
+      showError('parentName-error','Please enter your name (at least 2 characters).');
+      setInvalid(parentName,true); valid=false; firstInvalid=firstInvalid||parentName;
+    } else if(nameVal.length > 80){
+      showError('parentName-error','Name must be 80 characters or fewer.');
+      setInvalid(parentName,true); valid=false; firstInvalid=firstInvalid||parentName;
+    } else if(!/^[A-Za-zÀ-ÖØ-öø-ÿ'’\-\s.]+$/.test(nameVal)){
+      showError('parentName-error','Use letters, spaces, apostrophes, hyphens or periods only.');
+      setInvalid(parentName,true); valid=false; firstInvalid=firstInvalid||parentName;
+    } else {showError('parentName-error',''); setInvalid(parentName,false);}
+
+    // Email
+    if(!isValidEmail(email.value)){
+      showError('email-error','Enter a valid email, like name@example.com.');
+      setInvalid(email,true); valid=false; firstInvalid=firstInvalid||email;
+    } else {showError('email-error',''); setInvalid(email,false);}
+
+    // Phone
+    if(!isValidPhone(phone.value)){
+      showError('phone-error','Enter a valid phone (10–15 digits) or leave blank.');
+      setInvalid(phone,true); valid=false; firstInvalid=firstInvalid||phone;
+    } else {showError('phone-error',''); setInvalid(phone,false);}
+
+    // Age
+    if(!childAge.value){
+      showError('childAge-error','Please select an age.');
+      setInvalid(childAge,true); valid=false; firstInvalid=firstInvalid||childAge;
+    } else {showError('childAge-error',''); setInvalid(childAge,false);}
+
+    // Theme
+    const themeGroup = document.querySelector('.radio-group');
+    if(!theme){
+      showError('theme-error','Please choose a theme.');
+      if(themeGroup) themeGroup.style.outline = '2px solid #B00020';
+      valid=false; firstInvalid=firstInvalid||form.querySelector('input[name="theme"]');
+    } else {
+      showError('theme-error','');
+      if(themeGroup) themeGroup.style.outline = '';
+    }
+
+    // Date
+    if(!partyDate.value){
+      showError('partyDate-error','Please choose a party date.');
+      setInvalid(partyDate,true); valid=false; firstInvalid=firstInvalid||partyDate;
+    } else {
+      const chosen = new Date(partyDate.value + 'T12:00:00');
+      const today = new Date(); today.setHours(0,0,0,0);
+      if(isNaN(chosen.getTime())){
+        showError('partyDate-error','That date doesn’t look right.');
+        setInvalid(partyDate,true); valid=false; firstInvalid=firstInvalid||partyDate;
+      } else if(chosen < today){
+        showError('partyDate-error','Party date can’t be in the past.');
+        setInvalid(partyDate,true); valid=false; firstInvalid=firstInvalid||partyDate;
+      } else {showError('partyDate-error',''); setInvalid(partyDate,false);}
+    }
+
+    // Quantity
+    if(!quantity.value){
+      showError('quantity-error','Please select a quantity.');
+      setInvalid(quantity,true); valid=false; firstInvalid=firstInvalid||quantity;
+    } else {showError('quantity-error',''); setInvalid(quantity,false);}
+
+    // Agree
+    if(!agree.checked){
+      showError('agree-error','You need to agree before sending.');
+      valid=false; firstInvalid=firstInvalid||agree;
+    } else {showError('agree-error','');}
+
+    // Message length
+    if(msg && msg.value.length > 600){
+      showError('message-error','Notes must be 600 characters or fewer.');
+      setInvalid(msg,true); valid=false; firstInvalid=firstInvalid||msg;
+    } else {showError('message-error',''); if(msg) setInvalid(msg,false);}
+
+    return {valid, firstInvalid, bot:false};
+  }
+
+  // live clear on input
+  ['parentName','email','phone','childAge','partyDate','quantity','message'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el) return;
+    el.addEventListener('input', ()=>{ showError(id+'-error',''); setInvalid(el,false); hideStatusIfError(); });
+    el.addEventListener('change', ()=>{ showError(id+'-error',''); setInvalid(el,false); hideStatusIfError(); });
+  });
+  form.querySelectorAll('input[name="theme"]').forEach(r=>{
+    r.addEventListener('change', ()=>{ showError('theme-error',''); const g=document.querySelector('.radio-group'); if(g) g.style.outline=''; hideStatusIfError(); });
+  });
+  document.getElementById('agree').addEventListener('change', ()=>{ showError('agree-error',''); hideStatusIfError(); });
+
+  function showStatus(type, message){
+    status.className = 'status ' + type;
+    status.textContent = message;
+    status.style.display = 'block';
+    status.focus && status.focus();
+  }
+  function hideStatusIfError(){
+    if(status.classList.contains('error')){
+      status.style.display='none';
+      status.textContent='';
+      status.className='status';
+    }
+  }
+  function clearStatus(){
+    status.style.display='none';
+    status.textContent='';
+    status.className='status';
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    clearStatus();
+    const result = validate();
+    if(result.bot){
+      showStatus('success','Thanks! If this was a real order, we’d confirm by email within one business day.');
+      form.reset(); updateCount();
+      return;
+    }
+    if(!result.valid){
+      showStatus('error','Please fix the highlighted fields and try again.');
+      if(result.firstInvalid) result.firstInvalid.focus();
+      return;
+    }
+
+    // Build safe confirmation
+    const data = new FormData(form);
+    const themeVal = data.get('theme') || '';
+    const qty = data.get('quantity');
+    const dateVal = data.get('partyDate');
+    const emailVal = data.get('email').trim();
+    // Simulate success, no network request
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+    setTimeout(function(){
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send request';
+      const safeTheme = escapeHtml(themeVal);
+      const safeDate = escapeHtml(dateVal);
+      const safeQty = escapeHtml(qty);
+      const safeEmail = escapeHtml(emailVal);
+      showStatus('success', 'Request sent! We’ll email ' + safeEmail + ' within one business day to confirm your ' + safeTheme + ' box ×' + safeQty + ' for ' + safeDate + '. No charge yet — just a friendly confirmation.');
+      form.reset();
+      updateCount();
+      // Move focus to status for screen readers
+      status.setAttribute('tabindex','-1');
+      status.focus();
+      // Scroll status into view nicely on mobile
+      status.scrollIntoView({behavior:'smooth', block:'center'});
+    }, 650);
+  });
+
+  form.addEventListener('reset', function(){
+    // clear all errors after reset paints
+    setTimeout(function(){
+      ['parentName-error','email-error','phone-error','childAge-error','theme-error','partyDate-error','quantity-error','agree-error','message-error'].forEach(id=>showError(id,''));
+      document.querySelectorAll('[aria-invalid="true"]').forEach(el=>el.removeAttribute('aria-invalid'));
+      const g=document.querySelector('.radio-group'); if(g) g.style.outline='';
+      clearStatus();
+      updateCount();
+    },0);
+  });
+
+  // Extra edge-case: prevent pasting huge text into message
+  if(msg){
+    msg.addEventListener('paste', function(e){
+      // allow paste but trim if over limit shortly after
+      setTimeout(function(){
+        if(msg.value.length > 600){
+          msg.value = msg.value.slice(0,600);
+          updateCount();
+          showError('message-error','Pasted text was trimmed to 600 characters.');
+          setInvalid(msg,true);
+        }
+      },0);
+    });
+  }
+
+  // Ensure Enter on radio group doesn't submit prematurely? Native is fine.
+})();
+</script>
+</body>
+</html>

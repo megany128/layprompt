@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Orée — Jewellery made by hand</title>
+<meta name="description" content="Maison Orée is a jewellery atelier. Rings, necklaces and one-off commissions, each made by hand from first drawing to final polish.">
+<style>
+  :root {
+    --ivory: #f5f0e6;
+    --paper: #fbf8f2;
+    --ink: #1d1b17;
+    --soft: #5d574c;
+    --line: #d9d0bf;
+    --gold: #9a7836;
+    --gold-light: #cfae6b;
+    --night: #141b17;
+    --night-soft: #a9ada3;
+    --serif: "Didot", "Bodoni 72", "Bodoni MT", "Hoefler Text", "Baskerville", "Garamond", "Times New Roman", serif;
+    --text: "Hoefler Text", "Baskerville", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: "Avenir Next", Avenir, "Gill Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: var(--text);
+    font-size: 1.125rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; line-height: 1.1; }
+  p { margin: 0 0 1.1em; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .wrap { width: min(72rem, 100% - 3rem); margin-inline: auto; }
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: .72rem;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 1.4rem;
+  }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--paper); padding: .6rem 1rem; z-index: 20; }
+  .skip:focus { left: 0; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(245, 240, 230, .92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 4.25rem; }
+  .mark { font-family: var(--serif); font-size: 1.35rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+  nav { display: flex; align-items: center; gap: 2.2rem; font-family: var(--sans); font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; }
+  nav a { text-decoration: none; padding: .4rem 0; border-bottom: 1px solid transparent; transition: border-color .25s; }
+  nav a:hover { border-color: var(--gold); }
+  nav a.cta { border: 1px solid var(--ink); padding: .65rem 1.2rem; transition: background .25s, color .25s; }
+  nav a.cta:hover { background: var(--ink); color: var(--paper); }
+  @media (max-width: 46rem) {
+    nav a:not(.cta) { display: none; }
+    .mark { font-size: 1.1rem; }
+  }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; padding: clamp(5rem, 13vw, 10rem) 0 clamp(4.5rem, 10vw, 8rem); }
+  .hero .wrap { position: relative; }
+  .hero h1 { font-size: clamp(2.9rem, 8.2vw, 6.6rem); letter-spacing: -.01em; max-width: 11ch; }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero p.lede { max-width: 31rem; margin: 2.2rem 0 2.6rem; font-size: 1.25rem; color: var(--soft); }
+  .gem {
+    position: absolute; right: -9rem; top: 50%;
+    width: min(46rem, 95vw); aspect-ratio: 1;
+    transform: translateY(-50%);
+    pointer-events: none; opacity: .55;
+  }
+  .gem svg { width: 100%; height: 100%; animation: turn 240s linear infinite; }
+  @keyframes turn { to { transform: rotate(360deg); } }
+  @media (max-width: 46rem) { .gem { right: -45vw; opacity: .3; } }
+  .btn {
+    display: inline-block;
+    font-family: var(--sans); font-size: .76rem; letter-spacing: .22em; text-transform: uppercase; text-decoration: none;
+    padding: 1.05rem 1.9rem;
+    background: var(--ink); color: var(--paper);
+    border: 1px solid var(--ink); border-radius: 0; cursor: pointer;
+    transition: background .25s, color .25s, border-color .25s;
+  }
+  .btn:hover { background: var(--gold); border-color: var(--gold); }
+  .quiet { margin-left: 1.6rem; font-family: var(--sans); font-size: .76rem; letter-spacing: .22em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: .3rem; white-space: nowrap; }
+  @media (max-width: 30rem) { .quiet { display: inline-block; margin: 1.6rem 0 0; } }
+
+  /* Facts strip */
+  .facts { border-block: 1px solid var(--line); background: var(--paper); }
+  .facts ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .facts li { padding: 2rem 1.5rem; text-align: center; }
+  .facts li + li { border-left: 1px solid var(--line); }
+  .facts strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.5rem; }
+  .facts span { font-family: var(--sans); font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--soft); }
+  @media (max-width: 46rem) {
+    .facts ul { grid-template-columns: 1fr; }
+    .facts li + li { border-left: 0; border-top: 1px solid var(--line); }
+  }
+
+  section { padding: clamp(4.5rem, 10vw, 8rem) 0; }
+  h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); }
+
+  /* Atelier */
+  .atelier .wrap { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2rem, 7vw, 6rem); align-items: start; }
+  .atelier .body p:first-child::first-letter { font-family: var(--serif); font-size: 3.9em; float: left; line-height: .82; padding: .08em .12em 0 0; color: var(--gold); }
+  .atelier .sign { font-family: var(--serif); font-style: italic; font-size: 1.3rem; margin-top: 2rem; }
+  @media (max-width: 52rem) { .atelier .wrap { grid-template-columns: 1fr; } }
+
+  /* Pieces */
+  .pieces { background: var(--paper); border-block: 1px solid var(--line); }
+  .pieces .head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
+  .pieces .head p { max-width: 26rem; margin: 0; color: var(--soft); }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .card { border: 1px solid var(--line); background: var(--ivory); padding: 2rem 2rem 2.2rem; display: flex; flex-direction: column; transition: border-color .3s, transform .3s; }
+  .card:hover { border-color: var(--gold-light); transform: translateY(-4px); }
+  .card svg { width: 100%; height: auto; max-height: 13rem; margin-bottom: 1.5rem; }
+  .card svg * { fill: none; stroke: var(--gold); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .card svg .faint { stroke: var(--line); }
+  .card h3 { font-size: 1.75rem; margin-bottom: .7rem; }
+  .card p { font-size: 1.02rem; color: var(--soft); flex: 1; }
+  .card .price { font-family: var(--sans); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); border-top: 1px solid var(--line); padding-top: 1.1rem; margin: .6rem 0 0; flex: none; }
+  @media (max-width: 56rem) { .cards { grid-template-columns: 1fr; } .card svg { max-height: 11rem; } }
+
+  /* Process */
+  .steps { list-style: none; margin: 3.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; counter-reset: s; }
+  .steps li { counter-increment: s; border-top: 1px solid var(--ink); padding-top: 1.4rem; }
+  .steps li::before { content: "0" counter(s); font-family: var(--serif); font-style: italic; font-size: 1.1rem; color: var(--gold); }
+  .steps h3 { font-size: 1.5rem; margin: .6rem 0 .7rem; }
+  .steps p { font-size: 1rem; color: var(--soft); margin: 0; }
+  @media (max-width: 56rem) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 34rem) { .steps { grid-template-columns: 1fr; } }
+
+  /* Commission form */
+  .commission { background: var(--night); color: var(--paper); }
+  .commission .wrap { display: grid; grid-template-columns: 4fr 6fr; gap: clamp(2rem, 7vw, 6rem); }
+  .commission .eyebrow { color: var(--gold-light); }
+  .commission .intro p { color: var(--night-soft); margin-top: 1.6rem; }
+  .commission .intro a { color: var(--paper); text-decoration-color: var(--gold-light); text-underline-offset: .25em; }
+  @media (max-width: 56rem) { .commission .wrap { grid-template-columns: 1fr; } }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 1.5rem; }
+  .field { display: flex; flex-direction: column; }
+  .full { grid-column: 1 / -1; }
+  @media (max-width: 34rem) { form { grid-template-columns: 1fr; } }
+  label { font-family: var(--sans); font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--night-soft); margin-bottom: .5rem; }
+  label small { letter-spacing: .08em; text-transform: none; font-size: .78rem; opacity: .8; }
+  input, select, textarea {
+    font: inherit; font-size: 1.08rem; color: var(--paper);
+    background: transparent; border: 0; border-bottom: 1px solid #4b544d; border-radius: 0;
+    padding: .55rem 0 .7rem; width: 100%;
+    transition: border-color .25s;
+  }
+  select { appearance: none; -webkit-appearance: none; cursor: pointer;
+    background-image: linear-gradient(45deg, transparent 50%, var(--gold-light) 50%), linear-gradient(135deg, var(--gold-light) 50%, transparent 50%);
+    background-position: calc(100% - 9px) 55%, calc(100% - 4px) 55%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 1.5rem; }
+  select option { color: var(--ink); background: var(--paper); }
+  textarea { resize: vertical; min-height: 9rem; line-height: 1.55; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold-light); }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { box-shadow: 0 2px 0 var(--gold-light); }
+  .invalid input, .invalid textarea { border-color: #e39a86; }
+  .err { font-family: var(--sans); font-size: .8rem; color: #eeb0a0; margin-top: .45rem; min-height: 0; }
+  .commission .btn { background: var(--paper); color: var(--night); border-color: var(--paper); }
+  .commission .btn:hover { background: var(--gold-light); border-color: var(--gold-light); }
+  .send { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+  .send p { margin: 0; font-size: .92rem; color: var(--night-soft); flex: 1; min-width: 14rem; }
+  .done { border: 1px solid #4b544d; padding: 2rem; }
+  .done h3 { font-size: 1.9rem; margin-bottom: 1rem; }
+  .done p { color: var(--night-soft); }
+  .done pre { font-family: var(--text); font-size: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; background: rgba(255,255,255,.05); padding: 1.2rem; margin: 0 0 1.4rem; max-height: 16rem; overflow: auto; color: var(--paper); }
+  .done .row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .linkbtn { background: none; border: 0; border-bottom: 1px solid var(--gold-light); color: var(--paper); font-family: var(--sans); font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; padding: 0 0 .3rem; cursor: pointer; }
+  [hidden] { display: none !important; }
+
+  /* Questions */
+  .faq .wrap { max-width: 48rem; }
+  .faq h2 { margin-bottom: 2.5rem; }
+  details { border-top: 1px solid var(--line); }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; list-style: none; padding: 1.4rem 2.5rem 1.4rem 0; font-family: var(--serif); font-size: 1.4rem; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: .3rem; top: 50%; transform: translateY(-50%); color: var(--gold); font-size: 1.5rem; transition: transform .25s; }
+  details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+  details p { color: var(--soft); padding-right: 2.5rem; }
+
+  footer { border-top: 1px solid var(--line); padding: 3.5rem 0; text-align: center; }
+  footer .mark { font-size: 1.6rem; display: inline-block; margin-bottom: 1rem; }
+  footer p { font-family: var(--sans); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--soft); margin: .4rem 0; }
+  footer p a { text-decoration-color: var(--gold); text-underline-offset: .3em; text-transform: none; letter-spacing: .06em; font-size: .9rem; }
+
+  /* Reveal on scroll (only when JS is running) */
+  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .gem svg { animation: none; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .card:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="mark" href="#top" aria-label="Maison Orée, back to top">Maison Orée</a>
+    <nav aria-label="Main">
+      <a href="#atelier">The atelier</a>
+      <a href="#pieces">Pieces</a>
+      <a href="#process">How it works</a>
+      <a class="cta" href="#commission">Commission</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero" id="top">
+    <div class="gem" aria-hidden="true"><svg id="gem" viewBox="-110 -110 220 220"></svg></div>
+    <div class="wrap">
+      <p class="eyebrow">Jewellery atelier</p>
+      <h1>Made by hand, <em>one piece</em> at a time.</h1>
+      <p class="lede">Rings, necklaces and one-off commissions, drawn, made and finished at a single bench.</p>
+      <a class="btn" href="#commission">Begin a commission</a>
+      <a class="quiet" href="#pieces">See what I make</a>
+    </div>
+  </div>
+
+  <div class="facts">
+    <ul class="wrap">
+      <li><strong>One maker</strong><span>From first drawing to final polish</span></li>
+      <li><strong>€2,000 – €40,000</strong><span>Depending on the piece</span></li>
+      <li><strong>One of each</strong><span>Nothing is made in series</span></li>
+    </ul>
+  </div>
+
+  <section class="atelier" id="atelier">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">The atelier</p>
+        <h2>A small workshop, and all the time a piece needs.</h2>
+      </div>
+      <div class="body reveal">
+        <p>Maison Orée is my atelier. Every piece that leaves it has been made here, by hand, by me. I draw it, shape the metal, set the stones and polish it myself, and I do not hand any of that on to someone else.</p>
+        <p>Working this way is slow, and that is the point. It lets me stay with a piece until the proportions sit right on the hand or at the collarbone, and it means that when you write to the atelier, you are writing to the person who will make your jewellery.</p>
+        <p>Some pieces I make for their own sake. Many begin with a letter from someone who has an occasion, a stone, or only a feeling in mind.</p>
+        <p class="sign">— Maison Orée</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pieces" id="pieces">
+    <div class="wrap">
+      <div class="head reveal">
+        <div>
+          <p class="eyebrow">Pieces</p>
+          <h2>What I make</h2>
+        </div>
+        <p>Three kinds of work leave the bench. All of it is made to order or in single examples.</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <svg viewBox="0 0 200 190" aria-hidden="true">
+            <ellipse cx="100" cy="124" rx="50" ry="54"/>
+            <ellipse cx="100" cy="124" rx="43" ry="47"/>
+            <path d="M82 50h36l12 12-30 30-30-30z"/>
+            <path d="M70 62h60M82 50l8 12 10 30 10-30 8-12M90 62l10-12 10 12"/>
+          </svg>
+          <h3>Rings</h3>
+          <p>Engagement rings, wedding bands, signets and rings for no reason at all. Each is built around the hand that will wear it.</p>
+          <p class="price">From €2,000</p>
+        </article>
+        <article class="card reveal">
+          <svg viewBox="0 0 200 190" aria-hidden="true">
+            <path d="M28 26Q100 196 172 26" stroke-dasharray="1 5"/>
+            <path d="M36 26Q100 172 164 26" class="faint"/>
+            <circle cx="100" cy="115" r="3"/>
+            <path d="M100 119C87 141 91 160 100 160C109 160 113 141 100 119z"/>
+            <path d="M100 119v41M94 142l6 8 6-8"/>
+          </svg>
+          <h3>Necklaces</h3>
+          <p>Pendants, collars and long chains, with each link and each setting made for that necklace alone.</p>
+          <p class="price">From €2,000</p>
+        </article>
+        <article class="card reveal">
+          <svg viewBox="0 0 200 190" aria-hidden="true">
+            <path class="faint" d="M100 14v162M20 95h160" stroke-dasharray="3 5"/>
+            <circle cx="100" cy="95" r="52"/>
+            <circle cx="100" cy="95" r="44"/>
+            <circle cx="100" cy="43" r="11"/>
+            <path d="M100 32l8 11-8 11-8-11z"/>
+            <path d="M48 166h104M48 161v10M152 161v10"/>
+            <path d="M150 40l22-22 6 6-22 22-9 3z"/>
+          </svg>
+          <h3>One-off commissions</h3>
+          <p>A piece that exists once, designed with you from the first conversation. Bring an idea, an heirloom stone, or nothing but the occasion.</p>
+          <p class="price">Up to €40,000</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">How a commission works</p>
+        <h2>From a letter to a finished piece</h2>
+      </div>
+      <ol class="steps">
+        <li class="reveal"><h3>You write</h3><p>Tell me who the piece is for, what you have in mind and roughly what you would like to spend. A few lines are enough.</p></li>
+        <li class="reveal"><h3>We talk</h3><p>I reply personally, and we go through the idea, the metals and stones, the size and how it will be worn.</p></li>
+        <li class="reveal"><h3>I draw</h3><p>You receive drawings and a firm price. Nothing is made until you are happy with both.</p></li>
+        <li class="reveal"><h3>I make</h3><p>The piece is made by hand at my bench, and I give you a completion date before I begin.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="commission" id="commission">
+    <div class="wrap">
+      <div class="intro reveal">
+        <p class="eyebrow">Commission</p>
+        <h2>Write to the atelier</h2>
+        <p>Tell me about the piece you are imagining. You do not need to know exactly what you want; that is what the first conversation is for.</p>
+        <p>Prefer your own email? Write to <a href="mailto:atelier@maison-oree.example">atelier@maison-oree.example</a>.</p>
+      </div>
+
+      <div class="reveal">
+        <form id="letter" action="mailto:atelier@maison-oree.example" method="post" enctype="text/plain" novalidate>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="Name" type="text" autocomplete="name" required aria-describedby="e-name">
+            <span class="err" id="e-name" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="Email" type="email" autocomplete="email" required aria-describedby="e-email">
+            <span class="err" id="e-email" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="piece">The piece</label>
+            <select id="piece" name="Piece">
+              <option>A ring</option>
+              <option>A necklace</option>
+              <option>Something else</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="budget">Budget</label>
+            <select id="budget" name="Budget">
+              <option>I would rather discuss it</option>
+              <option>€2,000 – €5,000</option>
+              <option>€5,000 – €10,000</option>
+              <option>€10,000 – €20,000</option>
+              <option>€20,000 – €40,000</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="when">Is there a date to meet? <small>(optional)</small></label>
+            <input id="when" name="Date" type="text" placeholder="">
+          </div>
+          <div class="field full">
+            <label for="msg">Your letter</label>
+            <textarea id="msg" name="Letter" required aria-describedby="e-msg"></textarea>
+            <span class="err" id="e-msg" role="alert"></span>
+          </div>
+          <div class="full send">
+            <button class="btn" type="submit">Send your letter</button>
+            <p>Sending opens your email app with the letter ready to go.</p>
+          </div>
+        </form>
+
+        <div class="done" id="done" hidden tabindex="-1">
+          <h3>Your letter is ready.</h3>
+          <p>Your email app should have opened with the letter below. Press send there and it will reach me. If nothing opened, copy the letter and send it to <a href="mailto:atelier@maison-oree.example" style="color:var(--paper)">atelier@maison-oree.example</a>.</p>
+          <pre id="preview"></pre>
+          <div class="row">
+            <button class="btn" type="button" id="copy">Copy the letter</button>
+            <button class="linkbtn" type="button" id="again">Edit the letter</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap">
+      <p class="eyebrow">Questions</p>
+      <h2>Before you write</h2>
+      <details>
+        <summary>What does a piece cost?</summary>
+        <p>Pieces begin at around €2,000 and commissions go up to about €40,000, depending on the design, the metal and the stones. You always receive a firm price with the drawings, before any work starts.</p>
+      </details>
+      <details>
+        <summary>Can you work with a stone or jewellery I already own?</summary>
+        <p>Often, yes. Tell me about it in your letter, and include a description or a photograph when we are in touch by email, so I can say what is possible.</p>
+      </details>
+      <details>
+        <summary>How long does a commission take?</summary>
+        <p>It depends on the piece. Handwork cannot be hurried, so write as early as you can if there is a date to meet. I will confirm a completion date before I begin.</p>
+      </details>
+      <details>
+        <summary>I only have a vague idea. Is that enough?</summary>
+        <p>Yes. Many commissions start with an occasion and little else. We work out the rest together.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="mark" href="#top">Maison Orée</a>
+    <p>Jewellery made by hand</p>
+    <p><a href="mailto:atelier@maison-oree.example">atelier@maison-oree.example</a></p>
+    <p>© Maison Orée</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var ATELIER_EMAIL = "atelier@maison-oree.example";
+  document.documentElement.classList.add("js");
+
+  /* Hero ornament: a brilliant-cut stone seen from above */
+  var gem = document.getElementById("gem");
+  if (gem) {
+    var pt = function (r, deg) { var a = deg * Math.PI / 180; return [(r * Math.cos(a)).toFixed(2), (r * Math.sin(a)).toFixed(2)]; };
+    var d = "";
+    var seg = function (a, b) { d += "M" + a[0] + " " + a[1] + "L" + b[0] + " " + b[1]; };
+    for (var i = 0; i < 8; i++) {
+      var a = i * 45;
+      var t1 = pt(46, a + 22.5), t2 = pt(46, a + 67.5), m = pt(74, a), mNext = pt(74, a + 45);
+      seg(t1, t2);                 /* table */
+      seg(t1, m); seg(t1, mNext);  /* star facets */
+      seg(m, pt(100, a));          /* kite facets */
+      seg(m, pt(100, a - 22.5)); seg(m, pt(100, a + 22.5));
+      seg(t1, pt(100, a + 22.5));
+    }
+    gem.innerHTML = '<circle r="100" fill="none" stroke="#9a7836" stroke-width=".35"/>' +
+      '<circle r="106" fill="none" stroke="#9a7836" stroke-width=".2" stroke-dasharray=".6 3"/>' +
+      '<path d="' + d + '" fill="none" stroke="#9a7836" stroke-width=".35" stroke-linecap="round"/>';
+  }
+
+  /* Reveal on scroll */
+  var items = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* Commission letter */
+  var form = document.getElementById("letter");
+  var done = document.getElementById("done");
+  var preview = document.getElementById("preview");
+  var f = function (id) { return document.getElementById(id); };
+
+  function check(id, ok, message) {
+    var input = f(id), err = f("e-" + id);
+    input.parentNode.classList.toggle("invalid", !ok);
+    input.setAttribute("aria-invalid", ok ? "false" : "true");
+    err.textContent = ok ? "" : message;
+    return ok;
+  }
+
+  function validate() {
+    var okName = check("name", f("name").value.trim() !== "", "Please tell me your name.");
+    var okEmail = check("email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f("email").value.trim()), "Please give an email address I can reply to.");
+    var okMsg = check("msg", f("msg").value.trim() !== "", "Please write a few words about the piece.");
+    if (!okName) f("name").focus(); else if (!okEmail) f("email").focus(); else if (!okMsg) f("msg").focus();
+    return okName && okEmail && okMsg;
+  }
+
+  ["name", "email", "msg"].forEach(function (id) {
+    f(id).addEventListener("input", function () {
+      if (f(id).parentNode.classList.contains("invalid")) check(id, true, "");
+    });
+  });
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!validate()) return;
+    var name = f("name").value.trim();
+    var lines = [
+      f("msg").value.trim(),
+      "",
+      "—",
+      "Name: " + name,
+      "Email: " + f("email").value.trim(),
+      "Piece: " + f("piece").value,
+      "Budget: " + f("budget").value
+    ];
+    var when = f("when").value.trim();
+    if (when) lines.push("Date to meet: " + when);
+    var body = lines.join("\n");
+    var subject = "Commission enquiry from " + name;
+
+    preview.textContent = body;
+    form.hidden = true;
+    done.hidden = false;
+    done.focus();
+    window.location.href = "mailto:" + ATELIER_EMAIL +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+  });
+
+  f("again").addEventListener("click", function () {
+    done.hidden = true;
+    form.hidden = false;
+    f("msg").focus();
+  });
+
+  f("copy").addEventListener("click", function () {
+    var btn = this, text = preview.textContent;
+    var ok = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy the letter"; }, 2000); };
+    var fallback = function () {
+      var r = document.createRange(); r.selectNodeContents(preview);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { if (document.execCommand("copy")) ok(); } catch (e) {}
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fallback);
+    else fallback();
+  });
+})();
+</script>
+</body>
+</html>

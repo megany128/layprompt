@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knuckle Valley Wrestling — Live at the Dutton Armory</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon points='12,1.5 14.8,8.2 22,8.6 16.4,13.2 18.3,20.2 12,16.2 5.7,20.2 7.6,13.2 2,8.6 9.2,8.2' fill='%23c8102e'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#f3ecdc;
+  --ink:#17130d;
+  --red:#c8102e;
+  --red-d:#a00d24;
+  --gold:#d9a441;
+  --mono:'Courier New', Courier, monospace;
+  --serif:Georgia, 'Times New Roman', serif;
+  --disp:Impact, 'Arial Narrow', 'Helvetica Neue', sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:17px;
+  line-height:1.55;
+  overflow-x:hidden;
+}
+/* paper grain */
+body::before{
+  content:'';position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.4 0.4 0.4 0 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+::selection{background:var(--red);color:var(--paper)}
+img,svg{display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+:focus-visible{outline:3px dashed var(--red);outline-offset:3px}
+.mono{font-family:var(--mono);letter-spacing:2px;text-transform:uppercase;font-size:12px;font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+section{scroll-margin-top:80px}
+
+/* ============ TICKER ============ */
+.ticker{background:var(--ink);color:var(--paper);overflow:hidden;height:36px;display:flex;align-items:center}
+.tk-track{display:flex;white-space:nowrap;animation:tick 36s linear infinite;width:max-content}
+.tk-track span{font-family:var(--mono);font-size:12px;letter-spacing:3px;font-weight:700;text-transform:uppercase;padding-right:0}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ============ NAV ============ */
+nav{
+  position:sticky;top:0;z-index:40;background:var(--ink);color:var(--paper);
+  display:flex;align-items:center;gap:clamp(12px,2.4vw,28px);
+  padding:13px clamp(16px,3vw,40px);border-bottom:4px solid var(--red);flex-wrap:wrap;
+}
+.brand{font-family:var(--disp);font-size:24px;letter-spacing:1.5px;text-decoration:none;line-height:1}
+.brand em{font-style:normal;color:var(--red)}
+nav .links{display:flex;gap:clamp(10px,2vw,24px);flex-wrap:wrap;margin-left:auto}
+nav .links a{
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;transition:border-color .15s,color .15s;
+}
+nav .links a:hover{color:var(--red);border-color:var(--red)}
+nav .nav-cta{
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  background:var(--red);color:var(--paper);text-decoration:none;padding:8px 14px;transition:background .15s;
+}
+nav .nav-cta:hover{background:var(--red-d)}
+
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;
+  padding:14px 22px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);
+  box-shadow:6px 6px 0 var(--ink);transition:transform .12s,box-shadow .12s;text-decoration:none;line-height:1;
+}
+.btn:hover{transform:translate(2px,2px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--ink)}
+.btn.red{background:var(--red);color:var(--paper)}
+.dark .btn{border-color:var(--paper);box-shadow:6px 6px 0 var(--red)}
+.dark .btn:hover{box-shadow:4px 4px 0 var(--red)}
+.dark .btn:active{box-shadow:0 0 0 var(--red)}
+.dark .btn.red{box-shadow:6px 6px 0 var(--gold)}
+.dark .btn.red:hover{box-shadow:4px 4px 0 var(--gold)}
+.dark .btn.red:active{box-shadow:0 0 0 var(--gold)}
+
+/* ============ HERO ============ */
+.hero{position:relative;padding:clamp(56px,8vw,96px) 0 0;overflow:hidden}
+.hero::before{
+  content:'';position:absolute;right:-70px;top:-70px;width:430px;height:430px;border-radius:50%;
+  background-image:radial-gradient(var(--ink) 1.2px,transparent 1.7px);background-size:9px 9px;opacity:.12;
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:2}
+.kicker{color:var(--red);margin-bottom:20px}
+.kicker .sep{color:var(--ink);margin:0 8px}
+h1{
+  font-family:var(--disp);font-weight:400;
+  font-size:clamp(64px,12.5vw,170px);
+  line-height:.82;text-transform:uppercase;letter-spacing:1px;
+}
+h1 .l2{color:var(--red)}
+.outline{color:var(--ink)}
+@supports (-webkit-text-stroke:2px black){
+  .outline{color:var(--paper);-webkit-text-stroke:3px var(--ink)}
+}
+.hero-sub{max-width:560px;margin:28px 0 34px;font-size:18px;font-style:italic}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-bottom:clamp(44px,6vw,64px)}
+.stamp{
+  display:inline-block;transform:rotate(-4deg);border:3px double var(--red);color:var(--red);
+  font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:3px;text-transform:uppercase;
+  padding:12px 18px;line-height:1.6;text-align:center;background:var(--paper);
+}
+.roundel{position:absolute;top:clamp(30px,6vw,64px);right:5vw;width:186px;z-index:1;animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.roundel{display:none}}
+
+/* ============ BELL BAR ============ */
+.bellbar{
+  background:var(--ink);color:var(--paper);
+  display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap;
+  padding:20px clamp(20px,4vw,48px);border-top:4px solid var(--ink);
+}
+.bb-left{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--red);font-weight:700;text-transform:uppercase}
+.bb-left strong{display:block;font-family:var(--disp);font-weight:400;font-size:27px;letter-spacing:1px;color:var(--paper);margin-top:4px}
+.bb-clock{display:flex;align-items:baseline;gap:clamp(8px,1.6vw,20px)}
+.cell{min-width:58px;text-align:center}
+.cell b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(34px,4.5vw,48px);line-height:1;font-variant-numeric:tabular-nums}
+.cell label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:3px;color:var(--red);font-weight:700;margin-top:2px}
+.colon{font-family:var(--disp);font-size:30px;color:var(--red);animation:blink 1s steps(2,start) infinite;transform:translateY(-6px)}
+@keyframes blink{50%{opacity:0}}
+.bell-btn{
+  display:inline-flex;align-items:center;gap:10px;background:var(--red);color:var(--paper);
+  border:3px solid var(--paper);padding:12px 18px;box-shadow:5px 5px 0 var(--gold);
+  font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  transition:transform .12s,box-shadow .12s;
+}
+.bell-btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--gold)}
+.bell-btn:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--gold)}
+.bell-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dates-line{
+  text-align:center;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  padding:12px 20px;border-bottom:3px solid var(--ink);background:var(--paper);
+}
+.dates-line .st{color:var(--red);margin:0 6px}
+#page.shake{animation:shake .45s}
+@keyframes shake{
+  10%{transform:translate(-3px,2px) rotate(-.3deg)}
+  25%{transform:translate(3px,-2px) rotate(.3deg)}
+  40%{transform:translate(-3px,-1px) rotate(-.25deg)}
+  55%{transform:translate(3px,1px) rotate(.25deg)}
+  70%{transform:translate(-2px,2px)}
+  85%{transform:translate(2px,-1px)}
+}
+.flash{position:fixed;inset:0;background:var(--red);opacity:0;pointer-events:none;z-index:60}
+.flash.go{animation:flashA .5s}
+@keyframes flashA{15%{opacity:.18}100%{opacity:0}}
+
+/* ============ SECTION HEADS ============ */
+.sec{padding:clamp(64px,9vw,110px) 0}
+.shead{margin-bottom:clamp(34px,5vw,54px);border-bottom:3px solid var(--ink);padding-bottom:16px;position:relative}
+.shead::after{content:'';position:absolute;left:0;right:0;bottom:-8px;height:1px;background:var(--ink)}
+.shead-top{display:flex;justify-content:space-between;gap:16px;margin-bottom:8px}
+.shead-top .no{color:var(--red)}
+.shead h2{font-family:var(--disp);font-weight:400;font-size:clamp(42px,6.5vw,76px);line-height:.95;text-transform:uppercase;letter-spacing:1px}
+.dark{background:var(--ink);color:var(--paper)}
+.dark .shead{border-color:var(--paper)}
+.dark .shead::after{background:var(--paper)}
+.dark .shead-top .no{color:var(--red)}
+
+/* ============ THE CARD ============ */
+.card-wrap{max-width:880px;margin:0 auto}
+.bout{display:grid;grid-template-columns:58px 1fr;gap:18px;padding:26px 0;border-bottom:1px solid rgba(23,19,13,.35);align-items:start}
+.bout .no{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--red);padding-top:10px}
+.tag{
+  display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  border:2px solid var(--red);color:var(--red);padding:4px 9px;margin-bottom:10px;
+}
+.names{font-family:var(--disp);font-weight:400;font-size:clamp(24px,3.4vw,32px);line-height:1.1;text-transform:uppercase;letter-spacing:.5px}
+.names em{font-family:var(--serif);font-style:italic;font-size:.55em;color:var(--red);text-transform:lowercase;letter-spacing:1px;margin:0 10px}
+.flavor{font-style:italic;font-size:15px;color:rgba(23,19,13,.75);margin-top:8px}
+.bout.main{
+  border:4px solid var(--red);padding:30px 28px;margin-top:38px;grid-template-columns:1fr;position:relative;
+}
+.bout.main .tag{background:var(--red);color:var(--paper);border-color:var(--red)}
+.bout.main .tag.fill{background:var(--red)}
+.bout.main .names{font-size:clamp(38px,5.6vw,58px);line-height:1}
+.bout.main .vs-line{font-family:var(--serif);font-style:italic;color:var(--red);font-size:18px;margin:10px 0;letter-spacing:1px}
+.crown{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--red);vertical-align:super;letter-spacing:1px}
+.card-note{font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(23,19,13,.65);margin-top:26px}
+
+/* ============ TICKETS / SEAT MAP ============ */
+.tix-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,4vw,52px);align-items:start}
+@media(max-width:980px){.tix-grid{grid-template-columns:1fr}}
+.map-box{border:3px solid var(--paper);padding:14px;background:rgba(0,0,0,.25)}
+#seatmap{width:100%;height:auto}
+#seatmap text{font-family:var(--mono);fill:var(--paper);text-anchor:middle;letter-spacing:1.5px;font-weight:700}
+#seatmap .sec{cursor:pointer;transition:opacity .15s}
+#seatmap .sec:hover{opacity:.72}
+#seatmap .sec.sel rect{stroke:var(--gold);stroke-width:5}
+#seatmap .deco{pointer-events:none}
+.map-cap{font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(243,236,220,.7);margin-top:14px}
+.stub{
+  display:flex;width:100%;text-align:left;border:3px solid var(--paper);color:var(--paper);
+  margin-bottom:16px;transition:background .15s,color .15s,transform .12s;
+}
+.stub:hover{background:rgba(243,236,220,.12)}
+.stub.sel{background:var(--red)}
+.stub-main{flex:1;padding:16px 18px;display:block}
+.stub-k{display:block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:3px;color:var(--gold)}
+.stub-price{display:block;font-family:var(--disp);font-size:38px;line-height:1.05;margin:4px 0 2px}
+.stub-sub{display:block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:2px;color:rgba(243,236,220,.8);text-transform:uppercase}
+.stub-end{
+  width:96px;border-left:3px dashed var(--paper);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:10px;padding:10px 6px;
+}
+.barcode{width:56px;height:38px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 5px,currentColor 5px 7px,transparent 7px 12px)}
+.admit{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+.panel{border:3px solid var(--paper);padding:24px;min-height:300px}
+.panel .hint{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:2px;line-height:2;color:rgba(243,236,220,.85);text-transform:uppercase}
+.p-tag{color:var(--gold);margin-bottom:8px}
+.p-name{font-family:var(--disp);font-weight:400;font-size:clamp(26px,3vw,34px);line-height:1;text-transform:uppercase;letter-spacing:.5px}
+.p-blurb{font-style:italic;font-size:15px;color:rgba(243,236,220,.85);margin:12px 0 18px}
+.p-priceline{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.p-price{font-family:var(--disp);font-size:46px;line-height:1;color:var(--gold)}
+.p-per{color:rgba(243,236,220,.8)}
+.p-left{margin-left:auto}
+.p-left.low{color:#ff6b7d}
+.p-actions{display:flex;gap:16px;align-items:stretch;flex-wrap:wrap}
+.qty{display:flex;align-items:center;border:3px solid var(--paper)}
+.qk{padding:0 10px;color:rgba(243,236,220,.8)}
+.qbtn{font-family:var(--disp);font-size:22px;padding:8px 14px;line-height:1;transition:background .15s}
+.qbtn:hover{background:rgba(243,236,220,.15)}
+.qval{font-family:var(--disp);font-size:22px;min-width:28px;text-align:center}
+.p-sold{font-family:var(--mono);font-weight:700;letter-spacing:2px;color:#ff6b7d;text-transform:uppercase}
+.held{border:2px dashed var(--gold);padding:16px;margin-top:18px}
+.held .mono{display:block;color:var(--gold);margin-bottom:6px}
+.held strong{font-family:var(--disp);font-weight:400;font-size:32px;letter-spacing:2px;display:block;margin-bottom:6px}
+.held .sub{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:1px;color:rgba(243,236,220,.85);text-transform:uppercase}
+
+/* ============ RECORD BOOK ============ */
+.lg{display:grid;grid-template-columns:1fr auto;gap:6px 30px;padding:24px 0;border-bottom:1px dashed var(--ink);align-items:center}
+.lg-ttl{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:2px;color:var(--red);text-transform:uppercase}
+.lg-who{font-family:var(--disp);font-weight:400;font-size:clamp(26px,3.5vw,36px);line-height:1;text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+.lg-meta{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:2px;text-align:right;line-height:1.9;color:rgba(23,19,13,.85);text-transform:uppercase}
+.lg-note{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:rgba(23,19,13,.65);margin-top:24px;text-transform:uppercase}
+
+/* ============ THE HOUSE ============ */
+.house-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,64px)}
+@media(max-width:820px){.house-grid{grid-template-columns:1fr}}
+.col-k{color:var(--red);margin-bottom:18px}
+.fact{display:flex;gap:20px;padding:13px 0;border-bottom:1px dotted rgba(23,19,13,.5);align-items:baseline}
+.fk{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:2px;min-width:110px;text-transform:uppercase}
+.fv{font-size:16px}
+.rules{list-style:none;counter-reset:r}
+.rules li{counter-increment:r;position:relative;padding:12px 0 12px 48px;border-bottom:1px dotted rgba(23,19,13,.5);font-size:17px}
+.rules li::before{
+  content:counter(r,decimal-leading-zero);position:absolute;left:0;top:10px;
+  font-family:var(--disp);font-size:26px;color:var(--red);line-height:1;
+}
+
+/* ============ MAILING LIST ============ */
+.coupon{
+  position:relative;max-width:640px;margin:0 auto;border:3px dashed var(--ink);padding:clamp(28px,5vw,48px);
+  outline:1px solid var(--ink);outline-offset:-12px;text-align:center;background:var(--paper);
+}
+.scissors{position:absolute;top:-15px;left:38px;background:var(--paper);padding:0 8px;color:var(--ink)}
+.scissors svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.coupon h3{font-family:var(--disp);font-weight:400;font-size:clamp(30px,4.5vw,46px);line-height:1;text-transform:uppercase;margin-bottom:14px}
+.coupon p{max-width:460px;margin:0 auto 26px;font-style:italic}
+.ml-form{display:flex;max-width:460px;margin:0 auto;text-align:left}
+.ml-form input{
+  flex:1;min-width:0;font-family:var(--mono);font-size:14px;letter-spacing:1px;padding:15px 16px;
+  border:3px solid var(--ink);border-right:none;background:transparent;color:var(--ink);
+}
+.ml-form input::placeholder{color:rgba(23,19,13,.45)}
+.ml-form .btn{border-left:none;box-shadow:none}
+.ml-form .btn:hover{transform:none;background:var(--red-d)}
+.mail-err{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:1px;color:var(--red);margin-top:12px;min-height:16px;text-transform:uppercase}
+.fan-count{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:2px;margin-top:22px;text-transform:uppercase}
+.fan-count b{color:var(--red)}
+.fine{font-family:var(--mono);font-size:10px;letter-spacing:1px;color:rgba(23,19,13,.6);margin-top:16px;text-transform:uppercase;line-height:1.9}
+
+/* ============ FOOTER ============ */
+footer{background:var(--ink);color:var(--paper);border-top:6px solid var(--red);padding:clamp(56px,8vw,90px) 0 36px}
+.foot-big{font-family:var(--disp);font-weight:400;font-size:clamp(44px,8.5vw,116px);line-height:.92;text-transform:uppercase;letter-spacing:1px;margin-bottom:44px}
+.foot-big .r{color:var(--red)}
+.foot-row{display:flex;flex-wrap:wrap;gap:20px 48px;border-top:1px solid rgba(243,236,220,.35);padding-top:24px}
+.foot-row .cell-f{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:2px;line-height:2;text-transform:uppercase}
+.foot-row .cell-f b{color:var(--red)}
+.foot-row a{text-decoration:none;border-bottom:1px solid rgba(243,236,220,.5)}
+.foot-row a:hover{color:var(--red);border-color:var(--red)}
+.foot-base{font-family:var(--mono);font-size:10px;letter-spacing:1px;color:rgba(243,236,220,.6);margin-top:30px;text-transform:uppercase}
+
+/* ============ TOASTS ============ */
+.toasts{position:fixed;left:20px;bottom:20px;z-index:50;display:flex;flex-direction:column;gap:10px;max-width:min(380px,calc(100vw - 40px))}
+.toast{
+  background:var(--ink);color:var(--paper);border-left:6px solid var(--red);border-top:1px solid rgba(243,236,220,.25);
+  padding:14px 18px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:1px;line-height:1.7;text-transform:uppercase;
+  transform:translateY(16px);opacity:0;transition:transform .3s,opacity .3s;
+}
+.toast.gold{border-left-color:var(--gold)}
+.toast.show{transform:none;opacity:1}
+
+/* ============ REVEAL ============ */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  .tk-track,.roundel,.colon{animation:none}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<div class="flash" id="flash"></div>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true"><div class="tk-track"><span id="tk1"></span><span id="tk2"></span></div></div>
+
+<!-- NAV -->
+<nav aria-label="Main">
+  <a class="brand" href="#top">KNUCKLE VALLEY <em>WRESTLING</em></a>
+  <div class="links">
+    <a href="#card">The Card</a>
+    <a href="#tickets">Tickets</a>
+    <a href="#titles">Champions</a>
+    <a href="#house">The House</a>
+    <a href="#mail">Mailing List</a>
+  </div>
+  <a class="nav-cta" href="#tickets">Tickets $15 / $30</a>
+</nav>
+
+<div id="page">
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <svg class="roundel" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><path id="circ" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
+    <circle cx="100" cy="100" r="98" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>
+    <circle cx="100" cy="100" r="56" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <text style="font-family:var(--mono);font-size:14.5px;font-weight:700;letter-spacing:3.5px" fill="var(--ink)">
+      <textPath href="#circ">KNUCKLE VALLEY WRESTLING ★ EST. 2019 ★</textPath>
+    </text>
+    <polygon points="100,60 109.4,87.1 138,87.6 115.2,104.9 123.5,132.4 100,116 76.5,132.4 84.8,104.9 62,87.6 90.6,87.1" fill="var(--red)"/>
+  </svg>
+
+  <div class="wrap hero-inner">
+    <p class="kicker mono">Live Indie Pro Wrestling<span class="sep">·</span>Dutton Armory<span class="sep">·</span>First Saturday, Every Month</p>
+    <h1>KNUCKLE<br><span class="l2">VALLEY</span><br><span class="outline">WRESTLING</span></h1>
+    <p class="hero-sub">Six hundred seats around one ring. Tag wars, steel cages and title fights — the first Saturday of every month, rain or shine. Families in the bleachers, die-hards at the rails. You know where you belong.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#tickets" data-target="B1">General — $15</a>
+      <a class="btn red" href="#tickets" data-target="C">Ringside — $30</a>
+      <span class="stamp">Admit One<br>600 Strong ★ All Ages</span>
+    </div>
+  </div>
+
+  <div class="bellbar">
+    <div class="bb-left">Next Bell<strong id="nextDate">—</strong></div>
+    <div class="bb-clock" aria-hidden="true">
+      <div class="cell"><b id="cd-d">--</b><label>Days</label></div><span class="colon">:</span>
+      <div class="cell"><b id="cd-h">--</b><label>Hrs</label></div><span class="colon">:</span>
+      <div class="cell"><b id="cd-m">--</b><label>Min</label></div><span class="colon">:</span>
+      <div class="cell"><b id="cd-s">--</b><label>Sec</label></div>
+    </div>
+    <button class="bell-btn" id="bellBtn">
+      <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      Ring the Bell
+    </button>
+  </div>
+  <p class="dates-line">Season ahead: <span id="datesLine"></span></p>
+</header>
+
+<!-- THE CARD -->
+<section class="sec" id="card">
+  <div class="wrap">
+    <header class="shead reveal">
+      <div class="shead-top"><span class="mono no">№ 01</span><span class="mono" id="cardDate">—</span></div>
+      <h2>The Card</h2>
+    </header>
+
+    <div class="card-wrap">
+      <div class="bout reveal">
+        <span class="no">01</span>
+        <div>
+          <span class="tag">Opening Bout · Singles</span>
+          <div class="names">PENNY DREADFUL <em>vs.</em> CRASH CALLOWAY</div>
+          <p class="flavor">Two rookies, one opportunity, zero patience.</p>
+        </div>
+      </div>
+
+      <div class="bout reveal">
+        <span class="no">02</span>
+        <div>
+          <span class="tag">Tag Team · Two-out-of-three Falls</span>
+          <div class="names">THE MULDOON BROTHERS <em>vs.</em> THE GASLINE GANG</div>
+          <p class="flavor">The champs answer a challenge the Gang never earned.</p>
+        </div>
+      </div>
+
+      <div class="bout reveal">
+        <span class="no">03</span>
+        <div>
+          <span class="tag">Steel Cage · No Time Limit</span>
+          <div class="names">SAWYER KANE <em>vs.</em> "GENTLEMAN" GIDEON FLINT</div>
+          <p class="flavor">Five years of bad blood. One locked door.</p>
+        </div>
+      </div>
+
+      <div class="bout main reveal">
+        <div>
+          <span class="tag">Main Event · KVW Heavyweight Championship</span>
+          <div class="names">"BIG" OTIS DUTTON<span class="crown">(c)</span></div>
+          <div class="vs-line">— versus —</div>
+          <div class="names">"THE DROUGHT" WADE MERCER</div>
+          <p class="flavor">The hometown hammer puts the strap on the line against the driest, meanest man in the territory.</p>
+        </div>
+      </div>
+
+      <p class="card-note">★ Card subject to change. Sanctions enforced by the KVW Championships Committee — three guys named Gary.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TICKETS -->
+<section class="sec dark" id="tickets">
+  <div class="wrap">
+    <header class="shead reveal">
+      <div class="shead-top"><span class="mono no">№ 02</span><span class="mono">600 Seats · No Bad Ones</span></div>
+      <h2>Tickets &amp; Seating</h2>
+    </header>
+
+    <div class="tix-grid">
+      <div class="reveal">
+        <div class="map-box">
+          <svg id="seatmap" viewBox="0 0 660 560" role="img" aria-label="Interactive floor plan of the Dutton Armory">
+            <defs>
+              <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="7" stroke="rgba(243,236,220,.55)" stroke-width="2"/>
+              </pattern>
+            </defs>
+
+            <rect class="deco" x="18" y="18" width="624" height="524" fill="none" stroke="var(--paper)" stroke-width="5"/>
+
+            <!-- bleachers -->
+            <g class="sec" data-sec="B1" tabindex="0" role="button" aria-label="Bleacher 1, family deck, 100 seats, 15 dollars">
+              <rect x="58" y="42" width="544" height="84" fill="url(#hatch)" stroke="var(--paper)" stroke-width="3"/>
+              <text x="330" y="78" font-size="12">BLEACHER 1 — FAMILY DECK</text>
+              <text x="330" y="98" font-size="11">100 SEATS · $15</text>
+            </g>
+            <g class="sec" data-sec="B2" tabindex="0" role="button" aria-label="Bleacher 2, west rail, 100 seats, 15 dollars">
+              <rect x="40" y="146" width="88" height="268" fill="url(#hatch)" stroke="var(--paper)" stroke-width="3"/>
+              <text x="84" y="272" font-size="11">BLEACHER 2</text>
+              <text x="84" y="290" font-size="11">100 · $15</text>
+            </g>
+            <g class="sec" data-sec="B3" tabindex="0" role="button" aria-label="Bleacher 3, south, 100 seats, 15 dollars">
+              <rect x="58" y="434" width="486" height="84" fill="url(#hatch)" stroke="var(--paper)" stroke-width="3"/>
+              <text x="301" y="470" font-size="12">BLEACHER 3</text>
+              <text x="301" y="490" font-size="11">100 SEATS · $15</text>
+            </g>
+            <g class="sec" data-sec="B4" tabindex="0" role="button" aria-label="Bleacher 4, near the ramp, 100 seats, 15 dollars">
+              <rect x="556" y="146" width="86" height="112" fill="url(#hatch)" stroke="var(--paper)" stroke-width="3"/>
+              <text x="599" y="194" font-size="10">BLEACHER 4</text>
+              <text x="599" y="210" font-size="10">100 · $15</text>
+            </g>
+
+            <!-- ringside -->
+            <g class="sec" data-sec="A" tabindex="0" role="button" aria-label="Ringside A, north, 50 seats, 30 dollars">
+              <rect x="272" y="145" width="116" height="68" fill="var(--red)" stroke="var(--paper)" stroke-width="3"/>
+              <text x="330" y="174" font-size="11">RINGSIDE A</text>
+              <text x="330" y="192" font-size="10">50 · $30</text>
+            </g>
+            <g class="sec" data-sec="B" tabindex="0" role="button" aria-label="Ringside B, south, hard camera side, 50 seats, 30 dollars">
+              <rect x="272" y="335" width="116" height="68" fill="var(--red)" stroke="var(--paper)" stroke-width="3"/>
+              <text x="330" y="364" font-size="11">RINGSIDE B</text>
+              <text x="330" y="382" font-size="10">50 · $30</text>
+            </g>
+            <g class="sec" data-sec="C" tabindex="0" role="button" aria-label="Ringside C, west, 50 seats, 30 dollars">
+              <rect x="150" y="212" width="112" height="124" fill="var(--red)" stroke="var(--paper)" stroke-width="3"/>
+              <text x="206" y="268" font-size="11">RINGSIDE C</text>
+              <text x="206" y="286" font-size="10">50 · $30</text>
+            </g>
+            <g class="sec" data-sec="D" tabindex="0" role="button" aria-label="Ringside D, the Doghouse, 50 seats, 30 dollars">
+              <rect x="398" y="212" width="112" height="124" fill="var(--red)" stroke="var(--paper)" stroke-width="3"/>
+              <text x="454" y="266" font-size="11">RINGSIDE D</text>
+              <text x="454" y="284" font-size="10">DOGHOUSE · 50</text>
+            </g>
+
+            <!-- ring + deco -->
+            <g class="deco">
+              <rect x="284" y="228" width="92" height="92" fill="rgba(0,0,0,.4)" stroke="var(--paper)" stroke-width="5"/>
+              <rect x="294" y="238" width="72" height="72" fill="none" stroke="var(--red)" stroke-width="2"/>
+              <rect x="280" y="224" width="9" height="9" fill="var(--gold)"/>
+              <rect x="371" y="224" width="9" height="9" fill="var(--gold)"/>
+              <rect x="280" y="315" width="9" height="9" fill="var(--gold)"/>
+              <rect x="371" y="315" width="9" height="9" fill="var(--gold)"/>
+              <text x="330" y="279" font-size="12" style="letter-spacing:5px">RING</text>
+            </g>
+            <g class="deco">
+              <rect x="536" y="262" width="104" height="52" fill="none" stroke="var(--paper)" stroke-width="2.5" stroke-dasharray="6 4"/>
+              <text x="588" y="283" font-size="10">ENTRANCE</text>
+              <text x="588" y="298" font-size="10">RAMP</text>
+            </g>
+            <g class="deco">
+              <rect x="556" y="322" width="86" height="88" fill="none" stroke="rgba(243,236,220,.6)" stroke-width="2" stroke-dasharray="5 4"/>
+              <text x="599" y="370" font-size="10">DOORS</text>
+            </g>
+            <g class="deco">
+              <rect x="556" y="418" width="86" height="100" fill="none" stroke="rgba(243,236,220,.6)" stroke-width="2" stroke-dasharray="5 4"/>
+              <text x="599" y="472" font-size="10">MERCH</text>
+            </g>
+          </svg>
+        </div>
+        <p class="map-cap">Fig. 01 — Dutton Armory floor plan. Tap a section to pick your seats.</p>
+      </div>
+
+      <aside class="reveal">
+        <button class="stub" data-target="B1" type="button">
+          <span class="stub-main">
+            <span class="stub-k">General Admission</span>
+            <span class="stub-price">$15</span>
+            <span class="stub-sub">Bleachers · 400 seats · All ages</span>
+          </span>
+          <span class="stub-end"><span class="barcode"></span><span class="admit">Admit One</span></span>
+        </button>
+        <button class="stub" data-target="C" type="button">
+          <span class="stub-main">
+            <span class="stub-k">Ringside</span>
+            <span class="stub-price">$30</span>
+            <span class="stub-sub">First rows · 200 seats · Sweat range</span>
+          </span>
+          <span class="stub-end"><span class="barcode"></span><span class="admit">Admit One</span></span>
+        </button>
+
+        <div class="panel" id="panel" aria-live="polite"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- RECORD BOOK -->
+<section class="sec" id="titles">
+  <div class="wrap">
+    <header class="shead reveal">
+      <div class="shead-top"><span class="mono no">№ 03</span><span class="mono">Updated the Morning After Every Event</span></div>
+      <h2>The Record Book</h2>
+    </header>
+
+    <div class="lg reveal">
+      <div><p class="lg-ttl">KVW Heavyweight Championship</p><p class="lg-who">"Big" Otis Dutton</p></div>
+      <p class="lg-meta">Since Feb 2025<br>4 defenses</p>
+    </div>
+    <div class="lg reveal">
+      <div><p class="lg-ttl">KVW World Tag Team Titles</p><p class="lg-who">The Muldoon Brothers</p></div>
+      <p class="lg-meta">Since Nov 2024<br>3 defenses</p>
+    </div>
+    <div class="lg reveal">
+      <div><p class="lg-ttl">The Valley Cup</p><p class="lg-who">"Honest" Eddie Payne</p></div>
+      <p class="lg-meta">Since Sep 2024<br>Open challenge, monthly</p>
+    </div>
+
+    <p class="lg-note">★ Title changes happen live. No spoilers on this page — ever. If you're reading this at ringside, watch the ring.</p>
+  </div>
+</section>
+
+<!-- THE HOUSE -->
+<section class="sec dark" id="house">
+  <div class="wrap">
+    <header class="shead reveal">
+      <div class="shead-top"><span class="mono no">№ 04</span><span class="mono">Dutton Armory · Knuckle Valley</span></div>
+      <h2>The House</h2>
+    </header>
+
+    <div class="house-grid">
+      <div class="reveal">
+        <p class="mono col-k">The Facts</p>
+        <div class="fact"><span class="fk">Venue</span><span class="fv">Dutton Armory — 14 Forge Street, Knuckle Valley</span></div>
+        <div class="fact"><span class="fk">Capacity</span><span class="fv">600 — 200 ringside, 400 bleachers</span></div>
+        <div class="fact"><span class="fk">Schedule</span><span class="fv">First Saturday of every month, year-round</span></div>
+        <div class="fact"><span class="fk">Doors / Bell</span><span class="fv">6:30 PM / 7:00 PM sharp</span></div>
+        <div class="fact"><span class="fk">Admission</span><span class="fv">$15 general · $30 ringside · cash or card</span></div>
+        <div class="fact"><span class="fk">All Ages</span><span class="fv">Kids 8 and under free with a paid adult</span></div>
+        <div class="fact"><span class="fk">Parking</span><span class="fv">Free lot behind the armory. The line moves fast, promise.</span></div>
+      </div>
+
+      <div class="reveal">
+        <p class="mono col-k">House Rules</p>
+        <ol class="rules">
+          <li>Cheer for whoever you want. Louder helps.</li>
+          <li>It's a family room — save the language for the parking lot.</li>
+          <li>Keep drinks off the rails. Ringside paid for sweat, not showers.</li>
+          <li>Flash photos are fine between moves — never mid-dive.</li>
+          <li>If a wrestler points at you, point back. House law.</li>
+          <li>Nobody leaves during the main event. Nobody.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAILING LIST -->
+<section class="sec" id="mail">
+  <div class="wrap">
+    <header class="shead reveal">
+      <div class="shead-top"><span class="mono no">№ 05</span><span class="mono">One Email a Month · No Spam Slams</span></div>
+      <h2>The Ring Post</h2>
+    </header>
+
+    <div class="coupon reveal">
+      <span class="scissors" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+      </span>
+      <h3>Clip &amp; Join the KVW Mailing List</h3>
+      <p>Card drops, ticket presales and armory news — straight to your inbox before it hits the street. Families get the heads-up, die-hards get the presale codes.</p>
+      <form class="ml-form" id="mlForm" novalidate>
+        <label class="mono" for="mlEmail" style="position:absolute;left:-9999px">Your email</label>
+        <input type="email" id="mlEmail" placeholder="your@email.com" autocomplete="email">
+        <button class="btn red" type="submit" id="mlBtn">Sign Me Up</button>
+      </form>
+      <p class="mail-err" id="mailErr"></p>
+      <p class="fan-count"><b id="fanCount">1,846</b> fans on the list — be louder than the last one.</p>
+      <p class="fine">By signing up you agree to receive show announcements from Knuckle Valley Wrestling. Unsubscribe anytime — one Sobbin' Sammy tear, no hard feelings.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <p class="foot-big">See You <span class="r">Ringside.</span></p>
+    <div class="foot-row">
+      <p class="cell-f"><b>Venue</b><br>Dutton Armory<br>14 Forge Street, Knuckle Valley</p>
+      <p class="cell-f"><b>Showtime</b><br>First Saturday, every month<br>Doors 6:30 · Bell 7:00</p>
+      <p class="cell-f"><b>Booking &amp; Press</b><br><a href="mailto:booking@knucklevalleywrestling.com">booking@knucklevalleywrestling.com</a></p>
+      <p class="cell-f"><b>Admission</b><br>General $15 · Ringside $30<br> Kids 8 &amp; under free with adult</p>
+    </div>
+    <p class="foot-base">© 2025 Knuckle Valley Wrestling LLC — All rights reserved. Wrestlers larger than life; the feelings are real.</p>
+  </div>
+</footer>
+
+</div><!-- /page -->
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+/* ================= DATES ================= */
+const MONTHS=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const MONTHS_F=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function firstSat(y,m){const d=new Date(y,m,1);return new Date(y,m,1+((6-d.getDay()+7)%7));}
+function nextShow(){
+  const n=new Date();let y=n.getFullYear(),m=n.getMonth(),d=firstSat(y,m);
+  d.setHours(19,0,0,0);
+  while(d<=n){m++;if(m>11){m=0;y++;}d=firstSat(y,m);d.setHours(19,0,0,0);}
+  return d;
+}
+function upcoming(count){
+  const out=[];const first=nextShow();let y=first.getFullYear(),m=first.getMonth();
+  for(let i=0;i<count;i++){out.push(firstSat(y,m));m++;if(m>11){m=0;y++;}}
+  return out;
+}
+const short=d=>'SAT '+MONTHS[d.getMonth()]+' '+d.getDate();
+const full=d=>'SATURDAY, '+MONTHS_F[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear();
+const p2=n=>String(n).padStart(2,'0');
+
+/* ================= TICKER + DATES ================= */
+(function(){
+  const s=nextShow();
+  const base='NEXT SHOW: '+short(s)+' ★ DUTTON ARMORY ★ DOORS 6:30 ★ BELL 7:00 ★ GENERAL $15 / RINGSIDE $30 ★ ALL AGES ★ ';
+  const txt=base.repeat(3);
+  document.getElementById('tk1').textContent=txt;
+  document.getElementById('tk2').textContent=txt;
+  document.getElementById('nextDate').textContent=short(s)+' · 7:00 PM';
+  document.getElementById('cardDate').textContent=full(s);
+  document.getElementById('datesLine').innerHTML=upcoming(6).map(d=>short(d)).join('<span class="st">★</span>');
+})();
+
+/* ================= COUNTDOWN ================= */
+let target=nextShow().getTime();
+function tick(){
+  let t=target-Date.now();
+  if(t<=0){target=nextShow().getTime();t=target-Date.now();
+    document.getElementById('nextDate').textContent=short(new Date(target))+' · 7:00 PM';}
+  document.getElementById('cd-d').textContent=p2(Math.floor(t/864e5));
+  document.getElementById('cd-h').textContent=p2(Math.floor(t/36e5)%24);
+  document.getElementById('cd-m').textContent=p2(Math.floor(t/6e4)%60);
+  document.getElementById('cd-s').textContent=p2(Math.floor(t/1e3)%60);
+}
+tick();setInterval(tick,1000);
+
+/* ================= TOASTS ================= */
+function toast(msg,tone){
+  const c=document.getElementById('toasts');
+  const el=document.createElement('div');
+  el.className='toast'+(tone?' '+tone:'');
+  el.textContent=msg;c.appendChild(el);
+  requestAnimationFrame(()=>el.classList.add('show'));
+  setTimeout(()=>{el.classList.remove('show');setTimeout(()=>el.remove(),350);},4200);
+}
+
+/* ================= SEAT MAP / TICKETS ================= */
+const SECTIONS={
+  'B1':{n:'Bleacher 1 — Family Deck',p:15,cap:100,left:64,b:'The family room. Language stays clean — the volume does not.'},
+  'B2':{n:'Bleacher 2 — West Rail',p:15,cap:100,left:41,b:'Sightline heaven. Bring a cushion, lose your voice.'},
+  'B3':{n:'Bleacher 3 — South',p:15,cap:100,left:77,b:'Behind the hard camera. You are absolutely on TV. Wave.'},
+  'B4':{n:'Bleacher 4 — Ramp Side',p:15,cap:100,left:23,b:'Nearest bleacher to the ramp — first look at every entrance.'},
+  'A':{n:'Ringside A — North',p:30,cap:50,left:12,b:'Close enough to hear the game plan. Or the lack of one.'},
+  'B':{n:'Ringside B — Hard Camera',p:30,cap:50,left:8,b:'Front row of every photo you have ever seen from this building.'},
+  'C':{n:'Ringside C — West',p:30,cap:50,left:17,b:'Sweat range. Bring a poncho — or wear it like a badge.'},
+  'D':{n:'Ringside D — The Doghouse',p:30,cap:50,left:4,b:'Where the die-hards bang the railing. The loudest 50 seats in the valley.'}
+};
+let sel=null,qty=1,lastHeld=null;
+const panel=document.getElementById('panel');
+const qMax=s=>Math.min(6,Math.max(1,s.left));
+
+function makeCode(){
+  const chars='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let c='';
+  for(let i=0;i<4;i++)c+=chars[Math.floor(Math.random()*chars.length)];
+  return 'KVW-'+c;
+}
+function renderPanel(){
+  if(!sel){panel.innerHTML='<p class="hint">Select a section on the floor plan.<br>Red = ringside $30 · Hatched = bleachers $15</p>';return;}
+  const s=SECTIONS[sel];qty=Math.min(qty,qMax(s));
+  if(s.left<=0){
+    panel.innerHTML='<p class="mono p-tag">'+(s.p===30?'Ringside':'General')+' · Section '+sel+'</p>'
+      +'<h3 class="p-name">'+s.n+'</h3><p class="p-sold">Sold out — try another section.</p>';
+    return;
+  }
+  panel.innerHTML=
+    '<p class="mono p-tag">'+(s.p===30?'Ringside':'General admission')+' · Section '+sel+'</p>'
+    +'<h3 class="p-name">'+s.n+'</h3>'
+    +'<p class="p-blurb">'+s.b+'</p>'
+    +'<div class="p-priceline"><span class="p-price">$'+s.p+'</span><span class="mono p-per">per seat</span>'
+    +'<span class="mono p-left'+(s.left<15?' low':'')+'">'+s.left+' seats left</span></div>'
+    +'<div class="p-actions">'
+    +'<div class="qty"><span class="mono qk">Tickets</span>'
+    +'<button class="qbtn" id="qMinus" aria-label="Fewer tickets">−</button>'
+    +'<span class="qval" id="qVal">'+qty+'</span>'
+    +'<button class="qbtn" id="qPlus" aria-label="More tickets">+</button></div>'
+    +'<button class="btn red" id="reserveBtn">Reserve — Will Call</button></div>'
+    +(lastHeld&&lastHeld.sec===sel
+      ?'<div class="held"><span class="mono">Will-call held</span><strong>'+lastHeld.code+'</strong><span class="sub">'+lastHeld.qty+' × '+s.n+' — pay at the door · doors 6:30</span></div>'
+      :'<div id="heldNote"></div>');
+  document.getElementById('qMinus').addEventListener('click',()=>{qty=Math.max(1,qty-1);renderPanel();});
+  document.getElementById('qPlus').addEventListener('click',()=>{qty=Math.min(qMax(s),qty+1);renderPanel();});
+  document.getElementById('reserveBtn').addEventListener('click',()=>{
+    s.left-=qty;const code=makeCode();lastHeld={code,qty,sec:sel};
+    renderPanel();
+    toast('Will-call held: '+code+' — '+qty+' seat'+(qty>1?'s':'')+' in '+s.n+'. Pay at the door, bell 7:00.','gold');
+  });
+}
+function selectSection(key){
+  sel=key;qty=1;
+  document.querySelectorAll('#seatmap .sec').forEach(g=>g.classList.toggle('sel',g.dataset.sec===key));
+  document.querySelectorAll('.stub').forEach(st=>st.classList.toggle('sel',st.dataset.target===key));
+  renderPanel();
+}
+document.querySelectorAll('#seatmap .sec').forEach(g=>{
+  g.addEventListener('click',()=>selectSection(g.dataset.sec));
+  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectSection(g.dataset.sec);}});
+});
+document.querySelectorAll('.stub').forEach(st=>st.addEventListener('click',()=>selectSection(st.dataset.target)));
+document.querySelectorAll('.hero-cta a[data-target]').forEach(a=>a.addEventListener('click',()=>selectSection(a.dataset.target)));
+renderPanel();
+
+/* ================= RING THE BELL ================= */
+let actx=null;
+function ringBell(){
+  actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+  if(actx.state==='suspended')actx.resume();
+  const strike=(t)=>{
+    [[1,.5],[2.13,.28],[2.98,.16],[4.16,.1],[5.43,.05]].forEach(([r,g])=>{
+      const o=actx.createOscillator(),ga=actx.createGain();
+      o.type='sine';o.frequency.value=660*r;
+      ga.gain.setValueAtTime(.0001,t);
+      ga.gain.exponentialRampToValueAtTime(g,t+.008);
+      ga.gain.exponentialRampToValueAtTime(.0001,t+1.1);
+      o.connect(ga).connect(actx.destination);o.start(t);o.stop(t+1.2);
+    });
+    const nb=actx.createBuffer(1,441,actx.sampleRate),ch=nb.getChannelData(0);
+    for(let i=0;i<441;i++)ch[i]=(Math.random()*2-1)*(1-i/441);
+    const src=actx.createBufferSource();src.buffer=nb;
+    const ng=actx.createGain();ng.gain.setValueAtTime(.25,t);
+    ng.gain.exponentialRampToValueAtTime(.0001,t+.05);
+    src.connect(ng).connect(actx.destination);src.start(t);
+  };
+  const t0=actx.currentTime+.03;
+  strike(t0);strike(t0+.28);strike(t0+.56);
+}
+document.getElementById('bellBtn').addEventListener('click',()=>{
+  ringBell();
+  const pg=document.getElementById('page');
+  pg.classList.remove('shake');void pg.offsetWidth;pg.classList.add('shake');
+  const fl=document.getElementById('flash');
+  fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');
+  toast('Ding ding ding — that\u2019s the bell. Time to pick your seats.');
+});
+
+/* ================= MAILING LIST ================= */
+const LS_KEY='kvw_mail_list';
+const getList=()=>{try{return JSON.parse(localStorage.getItem(LS_KEY))||[];}catch(e){return[];}};
+const saveList=l=>localStorage.setItem(LS_KEY,JSON.stringify(l));
+const BASE_FANS=1846;
+function updateFanCount(){
+  document.getElementById('fanCount').textContent=(BASE_FANS+getList().length).toLocaleString('en-US');
+}
+updateFanCount();
+document.getElementById('mlForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const input=document.getElementById('mlEmail');
+  const err=document.getElementById('mailErr');
+  const email=input.value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+    err.textContent='That email bounces off the mat. Try again.';
+    input.focus();return;
+  }
+  err.textContent='';
+  const list=getList();
+  if(list.includes(email)){
+    toast('You\u2019re already on the list, '+email+'. See you the first Saturday.');
+    input.value='';return;
+  }
+  list.push(email);saveList(list);updateFanCount();
+  const btn=document.getElementById('mlBtn');const old=btn.textContent;
+  btn.textContent='You\u2019re In';
+  setTimeout(()=>{btn.textContent=old;},2600);
+  input.value='';
+  toast('Signed up — fan No. '+(BASE_FANS+list.length).toLocaleString('en-US')+'. Card drops land in your inbox first.','gold');
+});
+
+/* ================= SCROLL REVEAL ================= */
+const io=new IntersectionObserver(es=>es.forEach(en=>{
+  if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

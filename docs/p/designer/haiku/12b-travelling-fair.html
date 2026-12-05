@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halloran's Travelling Fair · Since 1952</title>
+<meta name="description" content="Halloran's Travelling Fair: 30 rides, dodgems, a waltzer, a helter-skelter, candy floss and toffee apples. A different town every week, April to October.">
+<style>
+  :root {
+    --cream: #fff3d6;
+    --red: #e3262e;
+    --yellow: #ffd21f;
+    --teal: #0f9d9a;
+    --pink: #ff5fa2;
+    --navy: #1b1464;
+    --green: #2fb34a;
+    --ink: #1b1464;
+    --display: Impact, "Haettenschweiler", "Arial Narrow Bold", "Arial Black", sans-serif;
+    --script: "Brush Script MT", "Snell Roundhand", "Segoe Script", cursive;
+    --body: "Trebuchet MS", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: var(--body);
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--ink);
+    background:
+      repeating-linear-gradient(45deg, var(--cream) 0 28px, #ffe7a8 28px 56px);
+    overflow-x: hidden;
+  }
+
+  img, svg { display: block; max-width: 100%; }
+  a { color: var(--red); font-weight: bold; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 4px dashed var(--pink);
+    outline-offset: 3px;
+  }
+
+  .skip {
+    position: absolute; left: -999px; top: 0;
+    background: var(--yellow); color: var(--ink); padding: 10px 16px; z-index: 100;
+  }
+  .skip:focus { left: 10px; top: 10px; }
+
+  /* ---------- Bulb border (chasing lights) ---------- */
+  .bulbs {
+    height: 22px;
+    background: var(--navy);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    overflow: hidden;
+  }
+  .bulbs span {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--yellow);
+    box-shadow: 0 0 8px 3px rgba(255, 210, 31, 0.8);
+    animation: chase 1.2s steps(2) infinite;
+    flex: none;
+  }
+  .bulbs span:nth-child(2n) { background: var(--pink); box-shadow: 0 0 8px 3px rgba(255, 95, 162, .8); animation-delay: .6s; }
+  @keyframes chase { 0%, 100% { opacity: 1; } 50% { opacity: .15; } }
+
+  /* ---------- Header / nav ---------- */
+  header.top {
+    background: var(--red);
+    border-bottom: 6px solid var(--yellow);
+    position: sticky; top: 0; z-index: 50;
+  }
+  .top-inner {
+    max-width: 1100px; margin: 0 auto; padding: 10px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .logo-small {
+    font-family: var(--display);
+    color: var(--yellow);
+    font-size: 28px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-shadow: 3px 3px 0 var(--navy);
+    text-transform: uppercase;
+  }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; flex-wrap: wrap; }
+  nav a {
+    display: inline-block;
+    color: var(--cream);
+    text-decoration: none;
+    font-family: var(--display);
+    text-transform: uppercase;
+    font-size: 18px;
+    padding: 6px 12px;
+    background: var(--navy);
+    border: 3px solid var(--yellow);
+    border-radius: 4px;
+    transform: rotate(-2deg);
+  }
+  nav li:nth-child(even) a { transform: rotate(2deg); background: var(--teal); }
+  nav a:hover { background: var(--pink); color: var(--navy); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    padding: 56px 20px 80px;
+    text-align: center;
+    background:
+      radial-gradient(circle at 15% 20%, var(--yellow) 0 90px, transparent 91px),
+      radial-gradient(circle at 85% 70%, var(--pink) 0 110px, transparent 111px),
+      var(--teal);
+    color: var(--cream);
+    border-bottom: 8px solid var(--navy);
+    overflow: hidden;
+  }
+  .bunting {
+    position: absolute; top: 0; left: 0; right: 0; height: 60px;
+    width: 100%;
+  }
+  .hero-inner { position: relative; max-width: 1000px; margin: 0 auto; }
+  .est {
+    display: inline-block;
+    font-family: var(--script);
+    font-size: 34px;
+    color: var(--yellow);
+    transform: rotate(-4deg);
+    margin: 10px 0 0;
+    text-shadow: 2px 2px 0 var(--navy);
+  }
+  h1.title {
+    font-family: var(--display);
+    font-weight: normal;
+    text-transform: uppercase;
+    font-size: clamp(64px, 14vw, 150px);
+    line-height: .9;
+    margin: 10px 0 14px;
+    color: var(--red);
+    -webkit-text-stroke: 3px var(--yellow);
+    paint-order: stroke fill;
+    text-shadow:
+      5px 5px 0 var(--navy),
+      10px 10px 0 var(--yellow),
+      14px 14px 0 var(--navy);
+    letter-spacing: 2px;
+  }
+  .tagline {
+    font-family: var(--display);
+    font-size: clamp(22px, 3.5vw, 34px);
+    text-transform: uppercase;
+    background: var(--navy);
+    color: var(--yellow);
+    display: inline-block;
+    padding: 6px 18px;
+    transform: rotate(1.5deg);
+    border: 4px solid var(--cream);
+    margin: 10px 0 28px;
+  }
+  .hero-cta {
+    display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+  }
+  .btn {
+    font-family: var(--display);
+    text-transform: uppercase;
+    font-size: 24px;
+    letter-spacing: 1px;
+    padding: 14px 26px;
+    border: 4px solid var(--navy);
+    border-radius: 6px;
+    background: var(--yellow);
+    color: var(--navy);
+    text-decoration: none;
+    box-shadow: 6px 6px 0 var(--navy);
+    cursor: pointer;
+    display: inline-block;
+    transition: transform .08s, box-shadow .08s;
+  }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--navy); }
+  .btn:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--navy); }
+  .btn.alt { background: var(--pink); color: var(--navy); }
+
+  /* Spinning sticker */
+  .sticker {
+    position: absolute;
+    right: 3%; top: 40px;
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    background: var(--yellow);
+    border: 5px dashed var(--red);
+    color: var(--red);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: var(--display);
+    text-transform: uppercase;
+    transform: rotate(12deg);
+    box-shadow: 6px 6px 0 var(--navy);
+    text-align: center;
+    line-height: 1;
+    z-index: 2;
+  }
+  .sticker b { font-size: 54px; font-weight: normal; }
+  .sticker small { font-size: 16px; color: var(--navy); }
+  @media (max-width: 760px) { .sticker { display: none; } }
+
+  /* ---------- Sections ---------- */
+  section { padding: 64px 20px; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  h2.sign {
+    font-family: var(--display);
+    text-transform: uppercase;
+    font-size: clamp(40px, 7vw, 72px);
+    line-height: 1;
+    text-align: center;
+    margin: 0 0 12px;
+    color: var(--navy);
+    text-shadow: 4px 4px 0 var(--yellow);
+  }
+  .lead {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 36px;
+    font-size: 20px;
+  }
+
+  /* ---------- Stats strip ---------- */
+  .stats {
+    background: var(--navy);
+    color: var(--cream);
+    padding: 26px 20px;
+    border-top: 6px solid var(--yellow);
+    border-bottom: 6px solid var(--yellow);
+  }
+  .stats-grid {
+    max-width: 1000px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; text-align: center;
+  }
+  .stat b {
+    display: block;
+    font-family: var(--display);
+    font-weight: normal;
+    font-size: 54px;
+    color: var(--yellow);
+    line-height: 1;
+  }
+  .stat span { text-transform: uppercase; font-family: var(--display); letter-spacing: 1px; font-size: 18px; }
+  @media (max-width: 700px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  /* ---------- Rides ---------- */
+  .rides {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 26px;
+  }
+  .ride {
+    background: #fff;
+    border: 5px solid var(--navy);
+    border-radius: 12px;
+    padding: 0 0 20px;
+    box-shadow: 10px 10px 0 var(--red);
+    position: relative;
+    overflow: hidden;
+  }
+  .ride:nth-child(3n+2) { box-shadow: 10px 10px 0 var(--teal); }
+  .ride:nth-child(3n+3) { box-shadow: 10px 10px 0 var(--pink); }
+  .ride:nth-child(3n+3) { transform: rotate(1deg); }
+  .ride:nth-child(3n+2) { transform: rotate(-1deg); }
+  .ride-art {
+    height: 150px;
+    background: repeating-conic-gradient(var(--yellow) 0 15deg, var(--red) 15deg 30deg);
+    border-bottom: 5px solid var(--navy);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ride-art svg { width: 110px; height: 110px; }
+  .ride h3 {
+    font-family: var(--display);
+    text-transform: uppercase;
+    font-weight: normal;
+    font-size: 32px;
+    margin: 14px 18px 6px;
+    color: var(--red);
+  }
+  .ride p { margin: 0 18px; }
+  .ride .tag {
+    display: inline-block;
+    margin: 10px 18px 0;
+    background: var(--yellow);
+    border: 3px solid var(--navy);
+    padding: 2px 10px;
+    font-family: var(--display);
+    text-transform: uppercase;
+    font-size: 16px;
+  }
+
+  .price-board {
+    margin: 48px auto 0;
+    max-width: 640px;
+    background: var(--navy);
+    color: var(--yellow);
+    border: 6px solid var(--red);
+    border-radius: 10px;
+    padding: 26px 30px;
+    text-align: center;
+    transform: rotate(-1deg);
+    box-shadow: 10px 10px 0 var(--yellow);
+  }
+  .price-board h3 {
+    font-family: var(--display); font-weight: normal; text-transform: uppercase;
+    font-size: 36px; margin: 0 0 6px; color: var(--cream);
+  }
+  .price-board .big {
+    font-family: var(--display); font-size: 96px; line-height: 1; color: var(--yellow);
+    text-shadow: 4px 4px 0 var(--red);
+  }
+  .price-board p { margin: 8px 0 0; color: var(--cream); }
+
+  /* ---------- Food ---------- */
+  .food { background: var(--yellow); border-top: 8px solid var(--navy); border-bottom: 8px solid var(--navy); }
+  .food-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px;
+  }
+  .food-card {
+    background: var(--cream);
+    border: 4px solid var(--navy);
+    padding: 22px;
+    text-align: center;
+    border-radius: 10px;
+  }
+  .food-card h3 {
+    font-family: var(--display); font-weight: normal; text-transform: uppercase;
+    font-size: 30px; margin: 8px 0 4px; color: var(--red);
+  }
+  .food-card p { margin: 0; }
+  .food-card .ico { width: 80px; height: 80px; margin: 0 auto; }
+  .handpaint {
+    font-family: var(--script);
+    font-size: 26px;
+    color: var(--teal);
+    text-align: center;
+    margin-top: 30px;
+    transform: rotate(-2deg);
+  }
+
+  /* ---------- Route ---------- */
+  .route {
+    background:
+      repeating-linear-gradient(90deg, var(--red) 0 40px, var(--cream) 40px 80px);
+    padding: 22px;
+  }
+  .route-inner {
+    background: var(--cream);
+    border: 6px solid var(--navy);
+    padding: 40px 24px;
+    text-align: center;
+    max-width: 900px; margin: 0 auto;
+    box-shadow: 12px 12px 0 var(--navy);
+  }
+  .route-inner p { font-size: 20px; margin: 0 auto 14px; max-width: 620px; }
+  .route-inner .months {
+    font-family: var(--display); font-size: 40px; text-transform: uppercase; color: var(--red);
+    margin: 10px 0;
+  }
+  .weeks {
+    list-style: none; padding: 0; margin: 24px 0 0;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+  }
+  .weeks li {
+    font-family: var(--display); text-transform: uppercase; font-size: 18px;
+    background: var(--teal); color: var(--cream);
+    border: 3px solid var(--navy); border-radius: 50px; padding: 4px 14px;
+  }
+  .weeks li:nth-child(3n) { background: var(--pink); color: var(--navy); }
+  .weeks li:nth-child(3n+1) { background: var(--red); }
+
+  /* ---------- Contact ---------- */
+  .contact-wrap {
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: start;
+  }
+  @media (max-width: 860px) { .contact-wrap { grid-template-columns: 1fr; } }
+  .contact-info {
+    background: var(--navy); color: var(--cream);
+    padding: 28px; border: 6px solid var(--yellow); border-radius: 12px;
+    box-shadow: 10px 10px 0 var(--red);
+  }
+  .contact-info h3 {
+    font-family: var(--display); font-weight: normal; text-transform: uppercase; color: var(--yellow);
+    font-size: 36px; margin: 0 0 10px;
+  }
+  .contact-info p { margin: 0 0 14px; }
+  .contact-info .hand { font-family: var(--script); font-size: 28px; color: var(--pink); margin-top: 18px; }
+
+  form.fair-form {
+    background: #fff;
+    border: 6px solid var(--navy);
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 10px 10px 0 var(--teal);
+  }
+  .field { margin-bottom: 18px; }
+  .field label {
+    display: block; font-family: var(--display); text-transform: uppercase;
+    font-size: 20px; letter-spacing: .5px; margin-bottom: 6px; color: var(--navy);
+  }
+  .field .req { color: var(--red); }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 18px;
+    padding: 11px 13px;
+    border: 4px solid var(--navy);
+    border-radius: 6px;
+    background: var(--cream);
+    color: var(--ink);
+  }
+  .field textarea { min-height: 130px; resize: vertical; }
+  .field input[aria-invalid="true"], .field select[aria-invalid="true"], .field textarea[aria-invalid="true"] {
+    border-color: var(--red); background: #ffe1e1;
+  }
+  .error {
+    display: block; color: var(--red); font-weight: bold; font-size: 16px; margin-top: 5px; min-height: 0;
+  }
+  .error:empty { display: none; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .row-2 { grid-template-columns: 1fr; } }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .form-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
+  .form-foot .btn[disabled] { opacity: .6; cursor: wait; }
+  .status {
+    margin-top: 18px; padding: 16px 18px; border: 4px solid var(--navy);
+    border-radius: 8px; font-weight: bold; display: none;
+  }
+  .status.ok { display: block; background: #d7f7dc; color: #0b5b1e; border-color: var(--green); }
+  .status.bad { display: block; background: #ffe1e1; color: #7a0010; border-color: var(--red); }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: var(--red);
+    color: var(--cream);
+    padding: 36px 20px 24px;
+    border-top: 8px solid var(--yellow);
+    text-align: center;
+  }
+  footer .flogo {
+    font-family: var(--display); font-size: 48px; text-transform: uppercase; color: var(--yellow);
+    text-shadow: 4px 4px 0 var(--navy); margin: 0;
+  }
+  footer p { margin: 8px 0; }
+  footer small { opacity: .9; }
+
+  /* ---------- Motion preferences ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="bulbs" aria-hidden="true" id="bulbs-top"></div>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="logo-small" href="#top">Halloran's Travelling Fair</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#rides">Rides</a></li>
+        <li><a href="#food">Food</a></li>
+        <li><a href="#route">Where We Are</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <div class="hero" id="top">
+    <svg class="bunting" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,4 Q300,50 600,4 T1200,4" fill="none" stroke="#1b1464" stroke-width="3"/>
+      <g id="flags"></g>
+    </svg>
+    <div class="hero-inner">
+      <span class="est">Since 1952, and still turning up on time</span>
+      <h1 class="title">Halloran's</h1>
+      <div class="tagline">Travelling Fair · 30 rides · One big night out</div>
+      <div class="hero-cta">
+        <a class="btn" href="#rides">See the rides</a>
+        <a class="btn alt" href="#contact">Book us for your town</a>
+      </div>
+    </div>
+    <div class="sticker" aria-hidden="true">
+      <small>Tokens</small>
+      <b>£1.50</b>
+      <small>a go!</small>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats" aria-label="The fair at a glance">
+    <div class="stats-grid">
+      <div class="stat"><b>1952</b><span>On the road since</span></div>
+      <div class="stat"><b>30</b><span>Rides &amp; stalls</span></div>
+      <div class="stat"><b>1 week</b><span>Then we move on</span></div>
+      <div class="stat"><b>Apr–Oct</b><span>Season</span></div>
+    </div>
+  </div>
+
+  <!-- RIDES -->
+  <section id="rides">
+    <div class="wrap">
+      <h2 class="sign">Hop on! Hold tight!</h2>
+      <p class="lead">Thirty rides, from the little ones' carousel to the big spinning ones that make your tea come back up. Everything's painted by hand, and that includes the signs.</p>
+
+      <div class="rides">
+        <article class="ride">
+          <div class="ride-art" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><rect x="8" y="30" width="84" height="54" rx="6" fill="#ffd21f" stroke="#1b1464" stroke-width="4"/><circle cx="30" cy="84" r="9" fill="#1b1464"/><circle cx="70" cy="84" r="9" fill="#1b1464"/><path d="M20 30 L50 6 L80 30 Z" fill="#ff5fa2" stroke="#1b1464" stroke-width="4"/></svg>
+          </div>
+          <h3>Dodgems</h3>
+          <p>Bump your mates, bump your mum, bump the lad who cut you up on the way in. Bumper cars the way they were meant to be.</p>
+          <span class="tag">Teens love it</span>
+        </article>
+
+        <article class="ride">
+          <div class="ride-art" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><path d="M50 8 L50 92" stroke="#1b1464" stroke-width="4"/><path d="M50 14 L82 34 L50 54 L18 34 Z" fill="#0f9d9a" stroke="#1b1464" stroke-width="4"/><path d="M50 56 L82 76 L50 96 L18 76 Z" fill="#ff5fa2" stroke="#1b1464" stroke-width="4"/></svg>
+          </div>
+          <h3>The Waltzer</h3>
+          <p>Swings, twirls and a whole lot of whooping. The operators know exactly how hard to push, and so does your stomach.</p>
+          <span class="tag">Classic</span>
+        </article>
+
+        <article class="ride">
+          <div class="ride-art" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><path d="M30 92 L30 20 Q30 8 42 8 L70 8" fill="none" stroke="#e3262e" stroke-width="12"/><path d="M26 10 L50 2 L50 18 Z" fill="#ffd21f" stroke="#1b1464" stroke-width="3"/><rect x="14" y="40" width="12" height="52" fill="#1b1464"/><rect x="66" y="40" width="12" height="52" fill="#1b1464"/></svg>
+          </div>
+          <h3>Helter-Skelter</h3>
+          <p>Climb the tower, grab a mat, and whizz back down before your legs have finished deciding what they think about it.</p>
+          <span class="tag">Kids' favourite</span>
+        </article>
+
+        <article class="ride">
+          <div class="ride-art" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#fff" stroke="#1b1464" stroke-width="4"/><path d="M50 50 L50 10 A40 40 0 0 1 84.6 70 Z" fill="#e3262e"/><path d="M50 50 L84.6 70 A40 40 0 0 1 15.4 70 Z" fill="#ffd21f"/><path d="M50 50 L15.4 70 A40 40 0 0 1 50 10 Z" fill="#0f9d9a"/><circle cx="50" cy="50" r="5" fill="#1b1464"/></svg>
+          </div>
+          <h3>Wheel of Thrills</h3>
+          <p>High, slow and very, very pretty after dark. Get a seat at the top and you'll see the whole fairground lit up under you.</p>
+          <span class="tag">Date night</span>
+        </article>
+      </div>
+
+      <div class="price-board">
+        <h3>Tokens</h3>
+        <div class="big">£1.50</div>
+        <p>a token, most rides take one. Buy a bag, save your pockets for the candy floss.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOD -->
+  <section class="food" id="food">
+    <div class="wrap">
+      <h2 class="sign">Sticky fingers welcome</h2>
+      <p class="lead">Proper fairground food, made fresh on the stall while you wait. Mind your coat, the sugar gets everywhere.</p>
+      <div class="food-grid">
+        <div class="food-card">
+          <svg class="ico" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 6 C60 6 66 30 66 40 C66 60 56 76 40 76 C24 76 14 60 14 40 C14 30 20 6 40 6 Z" fill="#ffd1e6" stroke="#1b1464" stroke-width="3"/><path d="M22 30 Q40 22 58 30" fill="none" stroke="#1b1464" stroke-width="2"/></svg>
+          <h3>Candy Floss</h3>
+          <p>Spun to order, pink or blue, and big enough to need its own bag.</p>
+        </div>
+        <div class="food-card">
+          <svg class="ico" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="44" r="28" fill="#e3262e" stroke="#1b1464" stroke-width="3"/><path d="M40 16 Q44 4 52 6" fill="none" stroke="#1b1464" stroke-width="3"/><path d="M28 24 L32 36 M52 28 L48 40" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+          <h3>Toffee Apples</h3>
+          <p>Crunch, then sticky, then crunch again. Dentists send their regards.</p>
+        </div>
+        <div class="food-card">
+          <svg class="ico" viewBox="0 0 80 80" aria-hidden="true"><rect x="10" y="20" width="60" height="44" rx="6" fill="#ff5fa2" stroke="#1b1464" stroke-width="3"/><path d="M10 34 H70" stroke="#1b1464" stroke-width="3"/><circle cx="40" cy="50" r="6" fill="#ffd21f" stroke="#1b1464" stroke-width="2"/></svg>
+          <h3>Burgers &amp; Hot Dogs</h3>
+          <p>Onions out front, ketchup on the side, and napkins that give up early.</p>
+        </div>
+      </div>
+      <p class="handpaint">Every sign on the fair is painted by hand. Yes, even the one about the chips.</p>
+    </div>
+  </section>
+
+  <!-- ROUTE -->
+  <section class="route" id="route" aria-labelledby="route-title">
+    <div class="route-inner">
+      <h2 class="sign" id="route-title">We're on the road</h2>
+      <p class="months">April to October</p>
+      <p>Halloran's moves on every week, so the fair you saw last Saturday is already packed up and heading to the next town. Keep an eye out for the lights on the horizon, and the smell of sugar on the air.</p>
+      <p>Want us in your town? Send us a note through the form below.</p>
+      <ul class="weeks" aria-label="Season highlights">
+        <li>New town every week</li>
+        <li>30 rides</li>
+        <li>Candy floss</li>
+        <li>Toffee apples</li>
+        <li>Helter-skelter</li>
+        <li>Dodgems</li>
+        <li>Waltzer</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 class="sign" id="contact-title">Get in touch</h2>
+      <p class="lead">Booking for a school fete, a summer do, or want the fair in your town? Or you've got a complaint about the dodgems? Tell us, we read everything.</p>
+
+      <div class="contact-wrap">
+        <aside class="contact-info" aria-label="Contact details">
+          <h3>Step right up</h3>
+          <p>Use the form and we'll reply as soon as we can. Include the town and dates if you're after a visit.</p>
+          <p>Please don't send us your bank details. We will never ask for them.</p>
+          <p class="hand">Mind the step on the way out!</p>
+        </aside>
+
+        <form class="fair-form" id="contact-form" novalidate>
+          <!-- Honeypot: hidden from people, bots tend to fill it in -->
+          <div class="hp" aria-hidden="true">
+            <label for="website">Leave this empty</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="name">Your name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+              <span class="error" id="name-error" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+              <span class="error" id="email-error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="reason">What's it about?</label>
+            <select id="reason" name="reason">
+              <option value="visit">Bring the fair to my town</option>
+              <option value="booking">Booking for an event</option>
+              <option value="general">General question</option>
+              <option value="feedback">Feedback or complaint</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="town">Town and dates <span style="font-weight:normal;font-size:16px">(optional)</span></label>
+            <input type="text" id="town" name="town" aria-describedby="town-error">
+            <span class="error" id="town-error" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="message">Your message <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" required aria-describedby="message-error"></textarea>
+            <span class="error" id="message-error" role="alert"></span>
+          </div>
+
+          <div class="form-foot">
+            <button class="btn" type="submit" id="submit-btn">Send it</button>
+          </div>
+
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p class="flogo">Halloran's</p>
+  <p>Travelling Fair · Since 1952</p>
+  <p><small>Rides at £1.50 a token. Please check the sign at the gate for height and age restrictions.</small></p>
+  <p><small>&copy; <span id="year"></span> Halloran's Travelling Fair. All signs hand-painted.</small></p>
+</footer>
+
+<div class="bulbs" aria-hidden="true" id="bulbs-bottom"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  // Bulb borders
+  function fillBulbs(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    for (var i = 0; i < 40; i++) el.appendChild(document.createElement("span"));
+  }
+  fillBulbs("bulbs-top");
+  fillBulbs("bulbs-bottom");
+
+  // Bunting flags along the top of the hero
+  (function () {
+    var g = document.getElementById("flags");
+    if (!g) return;
+    var colours = ["#e3262e", "#ffd21f", "#0f9d9a", "#ff5fa2", "#2fb34a"];
+    var ns = "http://www.w3.org/2000/svg";
+    for (var i = 0; i < 16; i++) {
+      var x = 40 + i * 74;
+      var y = 4 + 46 * Math.sin((x / 1200) * Math.PI * 2) * 0 + 0;
+      var poly = document.createElementNS(ns, "polygon");
+      poly.setAttribute("points", (x - 22) + "," + (y + 4) + " " + (x + 22) + "," + (y + 4) + " " + x + "," + (y + 40));
+      poly.setAttribute("fill", colours[i % colours.length]);
+      poly.setAttribute("stroke", "#1b1464");
+      poly.setAttribute("stroke-width", "2");
+      g.appendChild(poly);
+    }
+  })();
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // ---------- Contact form ----------
+  var form = document.getElementById("contact-form");
+  var status = document.getElementById("status");
+  var submitBtn = document.getElementById("submit-btn");
+  var STORAGE_KEY = "halloran-enquiries";
+
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function setError(field, msg) {
+    var errEl = document.getElementById(field.id + "-error");
+    field.setAttribute("aria-invalid", msg ? "true" : "false");
+    if (errEl) errEl.textContent = msg || "";
+  }
+
+  function validate() {
+    var ok = true, first = null;
+    var name = form.name.value.trim();
+    var email = form.email.value.trim();
+    var message = form.message.value.trim();
+    var town = form.town.value.trim();
+
+    var checks = [
+      [form.name, name.length < 2 ? "Please tell us your name." : ""],
+      [form.email, !EMAIL_RE.test(email) ? "That email doesn't look quite right." : ""],
+      [form.town, town.length > 150 ? "Keep the town and dates under 150 characters." : ""],
+      [form.message, message.length < 10 ? "Give us a few more words (at least 10 characters)." : (message.length > 2000 ? "That's a lot! Please keep it under 2000 characters." : "")]
+    ];
+
+    checks.forEach(function (c) {
+      setError(c[0], c[1]);
+      if (c[1]) { ok = false; if (!first) first = c[0]; }
+    });
+
+    if (first) first.focus();
+    return ok;
+  }
+
+  function showStatus(kind, text) {
+    status.className = "status " + kind;
+    status.textContent = text;
+  }
+
+  // Once a field has been flagged, clear the flag as soon as it's fixed (no focus stealing)
+  form.addEventListener("input", function (e) {
+    var f = e.target;
+    if (f.getAttribute("aria-invalid") !== "true") return;
+    var val = f.value.trim();
+    var msg = "";
+    if (f === form.name && val.length >= 2) msg = "";
+    else if (f === form.email && EMAIL_RE.test(val)) msg = "";
+    else if (f === form.message && val.length >= 10 && val.length <= 2000) msg = "";
+    else if (f === form.town && val.length <= 150) msg = "";
+    else return;
+    setError(f, msg);
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    status.className = "status";
+    status.textContent = "";
+
+    // Honeypot: silently pretend success for bots
+    if (form.website.value) {
+      showStatus("ok", "Thanks! Your message is on its way.");
+      form.reset();
+      return;
+    }
+
+    if (!validate()) {
+      showStatus("bad", "Oops, a couple of bits need fixing. Check the red boxes.");
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending...";
+
+    var enquiry = {
+      name: form.name.value.trim(),
+      email: form.email.value.trim(),
+      reason: form.reason.value,
+      town: form.town.value.trim(),
+      message: form.message.value.trim(),
+      sentAt: new Date().toISOString()
+    };
+
+    // This page makes no network requests, so the enquiry is saved in this browser.
+    // To forward it to a real inbox, replace the block below with a fetch() to your form endpoint.
+    var saved = true;
+    try {
+      var list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      list.push(enquiry);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    } catch (err) {
+      saved = false;
+    }
+
+    setTimeout(function () {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Send it";
+      if (saved) {
+        showStatus("ok", "Ta, " + enquiry.name + "! Your message is in. We'll be in touch soon.");
+        form.reset();
+        Array.prototype.forEach.call(form.querySelectorAll("[aria-invalid]"), function (el) {
+          el.setAttribute("aria-invalid", "false");
+        });
+      } else {
+        showStatus("bad", "Sorry, we couldn't save your message in this browser. Please try again.");
+      }
+    }, 600);
+  });
+})();
+</script>
+</body>
+</html>

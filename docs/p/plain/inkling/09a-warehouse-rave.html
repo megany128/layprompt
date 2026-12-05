@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUBSTRATA — Warehouse Club Night</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap');
+
+  :root{
+    --bg:#0a0a0c;
+    --surface:#111114;
+    --text:#f0f0f0;
+    --muted:#a0a0a8;
+    --accent:#e63946;
+    --accent2:#457b9d;
+    --border:#22222a;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  /* Industrial texture overlay */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 40px, rgba(255,255,255,0.015) 40px 41px),
+      repeating-linear-gradient(0deg, transparent 0 40px, rgba(255,255,255,0.015) 40px 41px);
+    pointer-events:none;
+    z-index:9999;
+    opacity:0.6;
+  }
+
+  /* Header / Hero */
+  header{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:4rem 2rem;
+    border-bottom:1px solid var(--border);
+  }
+
+  header .noise{
+    position:absolute;
+    inset:0;
+    background:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .hero-content{position:relative;z-index:1;max-width:900px;}
+  h1{
+    font-family:'Orbitron',system-ui,sans-serif;
+    font-size:clamp(4rem,12vw,9rem);
+    line-height:0.9;
+    letter-spacing:-0.04em;
+    text-transform:uppercase;
+    color:var(--text);
+    text-shadow:0 0 40px rgba(230,57,70,0.35), 0 0 80px rgba(69,123,157,0.25);
+  }
+  h1 span{display:block;color:var(--accent);font-size:0.35em;letter-spacing:0.2em;margin-top:0.5em;}
+  .subline{
+    margin-top:2rem;
+    font-size:1.1rem;
+    color:var(--muted);
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+  }
+
+  /* Details grid */
+  .details{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:1.5rem;
+    max-width:1100px;
+    margin:0 auto;
+    padding:6rem 2rem;
+  }
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    border:1px solid var(--border);
+    border-radius:1rem;
+    padding:2.5rem 2rem;
+    backdrop-filter:blur(6px);
+  }
+  .card h3{
+    font-family:'Orbitron',sans-serif;
+    font-size:0.85rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:1rem;
+  }
+  .card p, .card ul{font-size:1rem;color:var(--text);list-style:none;}
+  .card ul li{padding:0.25rem 0;border-bottom:1px dashed rgba(255,255,255,0.08);}
+  .card .big{font-size:2rem;font-weight:700;color:var(--text);margin-top:0.5rem;}
+
+  /* Lineup section */
+  .lineup{
+    background:var(--surface);
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    padding:6rem 2rem;
+  }
+  .lineup-inner{max-width:900px;margin:0 auto;}
+  .lineup h2{
+    font-family:'Orbitron',sans-serif;
+    font-size:2.5rem;
+    margin-bottom:1rem;
+    letter-spacing:-0.02em;
+  }
+  .lineup p{color:var(--muted);margin-bottom:2.5rem;}
+  .lineup-box{
+    background:rgba(0,0,0,0.35);
+    border:1px solid var(--border);
+    border-radius:1rem;
+    padding:2rem;
+    display:flex;
+    align-items:center;
+    gap:1.5rem;
+    flex-wrap:wrap;
+  }
+  .lineup-box .dot{
+    width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);flex-shrink:0;
+  }
+
+  /* Email signup */
+  .signup{
+    padding:8rem 2rem;
+    text-align:center;
+  }
+  .signup-inner{max-width:600px;margin:0 auto;}
+  .signup h2{
+    font-family:'Orbitron',sans-serif;
+    font-size:2rem;
+    margin-bottom:0.5rem;
+  }
+  .signup p{color:var(--muted);margin-bottom:2rem;}
+  form{
+    display:flex;
+    gap:0.75rem;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  input[type="email"]{
+    flex:1 1 260px;
+    padding:1rem 1.25rem;
+    border:1px solid var(--border);
+    border-radius:0.5rem;
+    background:rgba(255,255,255,0.04);
+    color:var(--text);
+    font-size:1rem;
+    outline:none;
+    transition:border-color 0.2s;
+  }
+  input[type="email"]:focus{border-color:var(--accent);}
+  button{
+    padding:1rem 2rem;
+    border:none;
+    border-radius:0.5rem;
+    background:var(--accent);
+    color:#fff;
+    font-weight:700;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    cursor:pointer;
+    transition:transform 0.1s, box-shadow 0.2s;
+    box-shadow:0 0 20px rgba(230,57,70,0.25);
+  }
+  button:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(230,57,70,0.45);}
+
+  /* Footer */
+  footer{
+    padding:3rem 2rem;
+    text-align:center;
+    color:var(--muted);
+    font-size:0.85rem;
+    border-top:1px solid var(--border);
+  }
+
+  /* Small decorative elements */
+  .tag{
+    display:inline-block;
+    border:1px solid var(--border);
+    padding:0.25rem 0.75rem;
+    border-radius:999px;
+    font-size:0.75rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-top:1.5rem;
+  }
+
+  @media(max-width:600px){
+    header{min-height:80vh;}
+    .lineup-box{flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="hero-content">
+    <h1>Substrata <span>Warehouse Nights</span></h1>
+    <p class="subline">Last Friday of Every Month · 11pm – 6am</p>
+    <div class="tag">Over 18s Only</div>
+  </div>
+</header>
+
+<section class="details" aria-label="Event details">
+  <article class="card">
+    <h3>When</h3>
+    <p>Last Friday of every month</p>
+    <p class="big">23:00 – 06:00</p>
+    <p style="margin-top:0.75rem;color:var(--muted);font-size:0.9rem;">Doors open at 11pm sharp. No re-entry after 3am.</p>
+  </article>
+
+  <article class="card">
+    <h3>Sound</h3>
+    <ul>
+      <li>Room 1 — Techno</li>
+      <li>Room 2 — Drum &amp; Bass</li>
+      <li>Room 3 — Experimental / Hybrid</li>
+    </ul>
+    <p style="margin-top:1rem;color:var(--muted);font-size:0.9rem;">Three distinct spaces across an 800-capacity warehouse.</p>
+  </article>
+
+  <article class="card">
+    <h3>Tickets</h3>
+    <p>Advance tickets only.</p>
+    <p class="big">£12</p>
+    <p style="margin-top:0.75rem;color:var(--muted);font-size:0.9rem;">Limited door sales may apply. Secure yours early.</p>
+  </article>
+</section>
+
+<section class="lineup" aria-label="Lineup information">
+  <div class="lineup-inner">
+    <h2>Lineup</h2>
+    <p>The full lineup is announced exactly one week before each event.</p>
+    <div class="lineup-box" aria-label="Lineup notice">
+      <div class="dot" aria-hidden="true"></div>
+      <div>
+        <strong style="color:var(--text);display:block;margin-bottom:0.25rem;">Announced 7 days before</strong>
+        <span style="color:var(--muted);font-size:0.95rem;">Sign up below to get the lineup delivered straight to your inbox. No spam, just bass.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="signup" aria-label="Email signup">
+  <div class="signup-inner">
+    <h2>Get The Lineup</h2>
+    <p>Join the list for announcements, ticket alerts, and lineup drops. Mostly students and clubbers in their twenties — if that sounds like you, you belong here.</p>
+    <form id="signupForm" onsubmit="event.preventDefault(); handleSignup(this);">
+      <label for="emailInput" class="visually-hidden" style="position:absolute;left:-9999px;">Email address</label>
+      <input id="emailInput" type="email" placeholder="your@email.com" required aria-required="true" />
+      <button type="submit">Sign Up</button>
+    </form>
+    <p id="formMessage" style="min-height:1.5rem;margin-top:1rem;color:var(--accent);font-weight:600;"></p>
+  </div>
+</section>
+
+<footer>
+  <p><strong>SUBSTRATA</strong> · Warehouse Club Night · Over 18s Only</p>
+  <p style="margin-top:0.25rem;">Techno · Drum &amp; Bass · Three Rooms · 800 Capacity</p>
+</footer>
+
+<script>
+  function handleSignup(form){
+    const input = form.querySelector('input');
+    const msg = document.getElementById('formMessage');
+    const email = input.value.trim();
+    if(email && email.includes('@')){
+      msg.textContent = 'Subscribed. Check your inbox before the next Friday.';
+      form.reset();
+    } else {
+      msg.textContent = 'Please enter a valid email address.';
+    }
+  }
+</script>
+
+</body>
+</html>

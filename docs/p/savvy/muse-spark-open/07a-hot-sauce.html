@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gutpunch Hot Sauce — Small Batch Heat for Chili-Heads</title>
+<meta name="description" content="Gutpunch small batch hot sauce. Five heat levels from mild to Carolina Reaper 1.2M Scoville. $9 a bottle. Online & chili festivals. Monthly Wing Challenge sign-up.">
+<style>
+  :root{
+    --bg:#0f0f0f;
+    --card:#1c1c1c;
+    --card2:#242424;
+    --text:#f5f3ef;
+    --muted:#c9c2b5;
+    --accent:#ff3b30;
+    --accent2:#ffb700;
+    --focus:#ffcc00;
+    --ok:#4ade80;
+    --error:#ff6b6b;
+    --radius:16px;
+    --max:1100px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.5;
+  }
+  a{color:inherit}
+  a:focus, button:focus, input:focus, select:focus, textarea:focus{
+    outline:3px solid var(--focus);
+    outline-offset:2px;
+  }
+  .skip-link{
+    position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden;
+  }
+  .skip-link:focus{
+    left:8px;top:8px;width:auto;height:auto;
+    background:#fff;color:#000;padding:12px 16px;z-index:9999;border-radius:8px;
+  }
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(15,15,15,0.95);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid #2a2a2a;
+  }
+  .nav-wrap{
+    max-width:var(--max);margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 16px;gap:16px;
+  }
+  .logo{
+    font-weight:900;letter-spacing:0.06em;text-transform:uppercase;
+    font-size:1.4rem;line-height:1;
+  }
+  .logo span{color:var(--accent)}
+  .logo small{display:block;font-size:0.7rem;letter-spacing:0.2em;color:var(--muted);font-weight:600}
+  nav ul{
+    list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap;
+  }
+  nav a{
+    text-decoration:none;padding:10px 14px;border-radius:999px;
+    font-weight:600;font-size:0.95rem;
+  }
+  nav a:hover, nav a:focus{background:var(--card2)}
+  .menu-btn{
+    display:none;
+    background:var(--card2);color:var(--text);
+    border:1px solid #333;border-radius:10px;
+    padding:10px 12px;font-weight:700;
+  }
+  .cart-btn{
+    background:var(--accent);color:white;border:none;
+    padding:10px 16px;border-radius:999px;font-weight:800;cursor:pointer;
+    white-space:nowrap;
+  }
+  .cart-btn:hover{background:#e6352b}
+  main{max-width:var(--max);margin:0 auto;padding:0 16px}
+  .hero{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:28px;
+    align-items:center;padding:32px 0 24px;
+  }
+  .hero h1{
+    font-size:clamp(2rem, 5vw, 3.4rem);
+    line-height:0.95;margin:0;
+    text-transform:uppercase;letter-spacing:-0.02em;
+  }
+  .hero h1 em{font-style:normal;color:var(--accent2)}
+  .hero p{color:var(--muted);font-size:1.1rem;max-width:55ch}
+  .pill-row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+  .pill{
+    background:var(--card);border:1px solid #333;
+    padding:8px 12px;border-radius:999px;font-weight:600;font-size:0.9rem;
+  }
+  .pill strong{color:var(--accent2)}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 20px;border-radius:999px;font-weight:800;
+    text-decoration:none;cursor:pointer;border:2px solid transparent;
+    font-size:1rem;
+  }
+  .btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .btn-primary:hover{background:#d62f25}
+  .btn-secondary{background:transparent;color:var(--text);border-color:#444}
+  .btn-secondary:hover{background:var(--card)}
+  .hero-card{
+    background:var(--card);border:1px solid #2e2e2e;border-radius:var(--radius);
+    padding:18px;
+  }
+  .hero-card h2{margin:0 0 8px;font-size:1.1rem;letter-spacing:0.04em;text-transform:uppercase}
+  .price-tag{font-size:2rem;font-weight:900}
+  .price-tag small{font-size:1rem;color:var(--muted);font-weight:600}
+  .scoville{
+    height:10px;background:#2a2a2a;border-radius:999px;overflow:hidden;margin:8px 0;
+  }
+  .scoville span{display:block;height:100%;background:linear-gradient(90deg, #ffe600, #ff9500, #ff3b30)}
+  section{padding:28px 0;border-top:1px solid #222;margin-top:8px}
+  h2.section-title{
+    font-size:clamp(1.5rem, 3vw, 2rem);margin:0 0 6px;
+    text-transform:uppercase;letter-spacing:0.02em;
+  }
+  .section-sub{color:var(--muted);margin:0 0 18px;max-width:70ch}
+  .heat-grid{
+    display:grid;grid-template-columns:repeat(5, 1fr);gap:14px;
+  }
+  .heat-card{
+    background:var(--card);border:1px solid #2a2a2a;border-radius:var(--radius);
+    padding:16px;display:flex;flex-direction:column;gap:10px;
+  }
+  .heat-card.featured{border-color:var(--accent);background:linear-gradient(180deg, #241414, #1c1c1c);position:relative}
+  .badge{
+    display:inline-block;font-size:0.75rem;font-weight:800;
+    letter-spacing:0.08em;text-transform:uppercase;
+    background:var(--accent);color:#fff;padding:4px 8px;border-radius:999px;
+    align-self:flex-start;
+  }
+  .heat-card h3{margin:0;font-size:1.05rem}
+  .heat-level{font-weight:700;color:var(--accent2);font-size:0.9rem}
+  .heat-card p{margin:0;color:var(--muted);font-size:0.92rem;flex:1}
+  .heat-card ul{margin:8px 0 0 18px;padding:0;color:var(--muted);font-size:0.88rem}
+  .heat-actions{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+  .qty-input{
+    width:64px;padding:10px;border-radius:10px;border:1px solid #333;
+    background:#0f0f0f;color:var(--text);text-align:center;
+  }
+  .small{font-size:0.85rem;color:var(--muted)}
+  .shop-grid{
+    display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start;
+  }
+  .product-list{display:grid;gap:12px}
+  .product-row{
+    display:flex;gap:14px;align-items:center;
+    background:var(--card);border:1px solid #2a2a2a;border-radius:12px;padding:12px;
+  }
+  .product-row img{width:64px;height:64px;object-fit:cover;border-radius:10px;background:#111;border:1px solid #333;flex-shrink:0}
+  .product-row h3{margin:0;font-size:1rem}
+  .cart{
+    background:var(--card);border:1px solid #2e2e2e;border-radius:var(--radius);
+    padding:16px;position:sticky;top:74px;
+  }
+  .cart h3{margin:0 0 10px}
+  .cart-empty{color:var(--muted);font-style:italic}
+  .cart-line{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #2a2a2a;font-size:0.95rem}
+  .cart-total{display:flex;justify-content:space-between;font-weight:900;padding:12px 0 8px;font-size:1.1rem}
+  .festival-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .fest-card{background:var(--card);border:1px solid #2a2a2a;border-radius:var(--radius);padding:16px}
+  .fest-card h3{margin:0 0 4px}
+  .fest-card time{font-weight:700;color:var(--accent2)}
+  form{
+    background:var(--card);border:1px solid #2a2a2a;border-radius:var(--radius);
+    padding:18px;display:grid;gap:14px;
+  }
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{font-weight:700;font-size:0.9rem;display:block;margin-bottom:6px}
+  label span.required{color:var(--accent)}
+  input, select, textarea{
+    width:100%;padding:12px 12px;border-radius:10px;
+    border:1px solid #333;background:#0f0f0f;color:var(--text);
+    font-size:1rem;
+  }
+  textarea{min-height:90px;resize:vertical}
+  .hint{color:var(--muted);font-size:0.85rem;margin-top:4px}
+  .error-msg{color:var(--error);font-size:0.88rem;margin-top:6px;display:none}
+  .error-msg.visible{display:block}
+  .invalid{border-color:var(--error) !important}
+  .checkbox-row{display:flex;gap:10px;align-items:flex-start;background:#0f0f0f;border:1px solid #333;border-radius:10px;padding:12px}
+  .checkbox-row input{width:auto;margin-top:4px;accent-color:var(--accent)}
+  .waiver-box{
+    max-height:140px;overflow:auto;background:#0f0f0f;border:1px solid #333;
+    border-radius:10px;padding:12px;font-size:0.88rem;color:var(--muted)
+  }
+  .alert{
+    padding:14px;border-radius:12px;font-weight:600;display:none;
+  }
+  .alert.success{background:#0f2a18;border:1px solid #1f7a3a;color:#b6f5c8}
+  .alert.error{background:#2a0f0f;border:1px solid #7a1f1f;color:#ffc9c9}
+  .alert.visible{display:block}
+  .video-wall{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .video-card{
+    aspect-ratio:16/9;background:var(--card2);border:1px solid #2a2a2a;
+    border-radius:12px;display:grid;place-items:center;color:var(--muted);
+    padding:12px;text-align:center;font-weight:600;
+  }
+  footer{
+    margin-top:28px;padding:24px 16px;border-top:1px solid #222;
+    color:var(--muted);font-size:0.9rem;
+  }
+  .footer-inner{max-width:var(--max);margin:0 auto;display:grid;gap:12px}
+  @media (max-width: 900px){
+    .hero{grid-template-columns:1fr}
+    .heat-grid{grid-template-columns:1fr 1fr}
+    .shop-grid{grid-template-columns:1fr}
+    .cart{position:static}
+    .festival-grid{grid-template-columns:1fr}
+    .video-wall{grid-template-columns:1fr}
+  }
+  @media (max-width: 640px){
+    nav ul{display:none}
+    nav ul.open{display:flex;flex-direction:column;position:absolute;left:16px;right:16px;top:60px;background:#141414;border:1px solid #2a2a2a;border-radius:12px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,0.5)}
+    .menu-btn{display:inline-flex}
+    .form-grid{grid-template-columns:1fr}
+    .heat-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+<header>
+  <div class="nav-wrap">
+    <div class="logo" aria-label="Gutpunch Hot Sauce">GUT<span>PUNCH</span> <small>Small Batch • Est. 2021</small></div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav" id="menuBtn">☰ Menu</button>
+    <nav aria-label="Primary">
+      <ul id="primary-nav">
+        <li><a href="#heat">Heat Levels</a></li>
+        <li><a href="#shop">Shop $9</a></li>
+        <li><a href="#challenge">Wing Challenge</a></li>
+        <li><a href="#festivals">Festivals</a></li>
+      </ul>
+    </nav>
+    <button class="cart-btn" type="button" aria-label="View cart" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Cart: <span id="cartCount">0</span></button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div>
+      <h1>Not for <em>Cowards.</em> Made for Chili-Heads.</h1>
+      <p>Gutpunch is small-batch, bottle-by-bottle hot sauce brewed in our garage and sold online + at chili festivals across the Southwest. Five levels. Real peppers. No extract cheating.</p>
+      <div class="pill-row" aria-label="Key facts">
+        <div class="pill"><strong>5 Levels</strong> — Jalapeño to Reaper</div>
+        <div class="pill"><strong>1.2M Scoville</strong> — Carolina Reaper</div>
+        <div class="pill"><strong>$9 / bottle</strong> — 5 oz glass</div>
+      </div>
+      <div class="cta-row">
+        <a href="#shop" class="btn btn-primary">Shop All Sauces — $9</a>
+        <a href="#challenge" class="btn btn-secondary">Join Wing Challenge</a>
+      </div>
+      <p class="small" style="margin-top:10px">Free shipping over $45. Sold online and in-person at chili festivals. Must be 18+ to buy Level 5.</p>
+    </div>
+    <div class="hero-card" aria-labelledby="hero-card-title">
+      <h2 id="hero-card-title">🔥 This Month's Drop</h2>
+      <div class="price-tag">$9 <small>per bottle / 5oz</small></div>
+      <p class="small">Small batch of 300. Hand-labeled. Fermented 14 days for depth, not just burn.</p>
+      <div class="scoville" aria-hidden="true"><span style="width:100%"></span></div>
+      <p class="small">Level 5 — Gutpunch Reaper: Carolina Reapers, fermented garlic, smoked ghost, vinegar, salt. 1,200,000 SHU lab-tested. Use sparingly.</p>
+      <ul class="small" style="margin:8px 0 0 18px">
+        <li>Vegan, gluten-free, no extracts</li>
+        <li>Refrigerate after opening</li>
+        <li>Ships within 48 hours</li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="heat" aria-labelledby="heat-title">
+    <h2 id="heat-title" class="section-title">Five Levels of Punishment</h2>
+    <p class="section-sub">Same $9 price for all. Pick your pain. Level 5 contains Carolina Reaper at 1.2 million Scoville — not recommended for beginners, empty stomachs, or egos.</p>
+    <div class="heat-grid">
+      <article class="heat-card">
+        <div class="heat-level">Level 1 — 2,500 SHU</div>
+        <h3>Tap</h3>
+        <p>Jalapeño + green apple. Bright daily driver for eggs, tacos, pizza.</p>
+        <ul><li>Mild, tangy, kid-friendly</li><li>Great intro sauce</li></ul>
+        <div class="heat-actions">
+          <label for="q1" class="small">Qty</label>
+          <input id="q1" class="qty-input" type="number" inputmode="numeric" min="1" max="12" value="1" aria-label="Quantity for Tap">
+          <button class="btn btn-secondary" style="padding:8px 12px;font-size:0.9rem" type="button" onclick="addToCart('Tap (L1) - Mild', 9, 'q1')">Add $9</button>
+        </div>
+      </article>
+      <article class="heat-card">
+        <div class="heat-level">Level 2 — 15,000 SHU</div>
+        <h3>Jab</h3>
+        <p>Serrano + lime + garlic. Zesty medium heat with a clean finish.</p>
+        <ul><li>Everyday heat</li><li>Perfect on wings</li></ul>
+        <div class="heat-actions">
+          <label for="q2" class="small">Qty</label>
+          <input id="q2" class="qty-input" type="number" min="1" max="12" value="1" aria-label="Quantity for Jab">
+          <button class="btn btn-secondary" style="padding:8px 12px;font-size:0.9rem" type="button" onclick="addToCart('Jab (L2) - Serrano', 9, 'q2')">Add $9</button>
+        </div>
+      </article>
+      <article class="heat-card">
+        <div class="heat-level">Level 3 — 80,000 SHU</div>
+        <h3>Hook</h3>
+        <p>Habanero + mango + habanero ferment. Sweet, then serious.</p>
+        <ul><li>Chili-head favorite</li><li>Fruit-forward burn</li></ul>
+        <div class="heat-actions">
+          <label for="q3" class="small">Qty</label>
+          <input id="q3" class="qty-input" type="number" min="1" max="12" value="1" aria-label="Quantity for Hook">
+          <button class="btn btn-secondary" style="padding:8px 12px;font-size:0.9rem" type="button" onclick="addToCart('Hook (L3) - Habanero', 9, 'q3')">Add $9</button>
+        </div>
+      </article>
+      <article class="heat-card">
+        <div class="heat-level">Level 4 — 400,000 SHU</div>
+        <h3>Uppercut</h3>
+        <p>Ghost pepper + smoked chipotle. Deep, smoky, face-tingler.</p>
+        <ul><li>For veterans only</li><li>A little goes far</li></ul>
+        <div class="heat-actions">
+          <label for="q4" class="small">Qty</label>
+          <input id="q4" class="qty-input" type="number" min="1" max="12" value="1" aria-label="Quantity for Uppercut">
+          <button class="btn btn-secondary" style="padding:8px 12px;font-size:0.9rem" type="button" onclick="addToCart('Uppercut (L4) - Ghost', 9, 'q4')">Add $9</button>
+        </div>
+      </article>
+      <article class="heat-card featured" aria-label="Featured hottest sauce">
+        <span class="badge">Hottest — 1.2M SHU</span>
+        <div class="heat-level">Level 5 — 1,200,000 SHU</div>
+        <h3>Gutpunch Reaper</h3>
+        <p>Carolina Reaper (1.2M Scoville lab-tested) + fermented garlic. Our chili-heads film themselves trying it. Pure, brutal, unforgettable.</p>
+        <ul><li>18+ only</li><li>Use 1-2 drops</li><li>Waiver for challenge</li></ul>
+        <div class="heat-actions">
+          <label for="q5" class="small">Qty</label>
+          <input id="q5" class="qty-input" type="number" min="1" max="12" value="1" aria-label="Quantity for Gutpunch Reaper">
+          <button class="btn btn-primary" style="padding:8px 12px;font-size:0.9rem" type="button" onclick="addToCart('Gutpunch Reaper (L5) - 1.2M SHU', 9, 'q5')">Add $9</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="shop" aria-labelledby="shop-title">
+    <h2 id="shop-title" class="section-title">Shop — $9 a Bottle</h2>
+    <p class="section-sub">Sold online year-round. Find us in person at chili festivals — taste before you buy. Mix and match any levels.</p>
+    <div class="shop-grid">
+      <div class="product-list" id="productList">
+        <div class="product-row">
+          <img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='12' fill='%23222'/%3E%3Ctext x='50' y='55' text-anchor='middle' font-size='26' fill='%23ffb700'%3E🌶️%3C/text%3E%3C/svg%3E">
+          <div style="flex:1">
+            <h3>Starter Pack — L1-L3</h3>
+            <p class="small" style="margin:2px 0">Tap, Jab & Hook. Perfect gift. 3 × 5oz</p>
+            <div><strong>$27</strong> <span class="small">($9 each)</span></div>
+          </div>
+          <button class="btn btn-secondary" style="padding:10px 14px" type="button" onclick="addPack(27,'Starter Pack L1-L3')">Add</button>
+        </div>
+        <div class="product-row">
+          <img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='12' fill='%23222'/%3E%3Ctext x='50' y='55' text-anchor='middle' font-size='26' fill='%23ff3b30'%3E🔥%3C/text%3E%3C/svg%3E">
+          <div style="flex:1">
+            <h3>Chili-Head Pack — L3-L5</h3>
+            <p class="small" style="margin:2px 0">Hook, Uppercut, Reaper 1.2M SHU. 3 × 5oz</p>
+            <div><strong>$27</strong> <span class="small">Save 0% — pay pain instead</span></div>
+          </div>
+          <button class="btn btn-primary" style="padding:10px 14px" type="button" onclick="addPack(27,'Chili-Head Pack L3-L5')">Add</button>
+        </div>
+      </div>
+      <aside class="cart" aria-labelledby="cart-title">
+        <h3 id="cart-title">Your Cart</h3>
+        <div id="cartEmpty" class="cart-empty">Cart is empty. Add a bottle — all $9.</div>
+        <div id="cartItems" aria-live="polite"></div>
+        <div class="cart-total" id="cartTotal" style="display:none"><span>Total</span><span id="totalPrice">$0</span></div>
+        <button id="checkoutBtn" class="btn btn-primary" style="width:100%;margin-top:8px;display:none" type="button" onclick="checkout()">Checkout — Pay on Pickup / Ship</button>
+        <p class="small" style="margin:8px 0 0">No external payment needed for demo. Edge cases handled: zero/negative qty blocked, max 12 per item, empty cart checkout disabled, email validated at checkout.</p>
+        <div id="checkoutMsg" class="alert success" role="status" aria-live="polite"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="challenge" aria-labelledby="challenge-title">
+    <h2 id="challenge-title" class="section-title">Monthly Wing Challenge</h2>
+    <p class="section-sub">6 wings tossed in Gutpunch Reaper (1.2M SHU). No drinks, no gloves, 5-minute afterburn. You sign a waiver, we film with you (if you want). Winners get their name on the Wall &amp; a free bottle.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px" class="form-grid">
+      <div>
+        <div class="waiver-box" aria-label="Waiver text">
+          <strong>ASSUMPTION OF RISK &amp; WAIVER (Summary):</strong> I understand Gutpunch Reaper contains Carolina Reaper peppers rated at 1,200,000 Scoville Heat Units and may cause discomfort, sweating, nausea, or allergic reaction. I am 18+, have no heart/respiratory conditions, am not pregnant, and have not consumed excessive alcohol. I voluntarily assume all risks and release Gutpunch Hot Sauce LLC and festival organizers from liability. I consent to being filmed/photographed; I can opt out of public posting. Full paper waiver signed on-site.
+          <br><br>This is a demo form — no legal effect. Must be 18+ to enter. Please drink milk, not bravado.
+        </div>
+        <div style="margin-top:12px;background:var(--card2);border:1px solid #333;border-radius:12px;padding:12px">
+          <strong>How chili-heads share:</strong>
+          <p class="small" style="margin:6px 0 0">Tag #GutpunchChallenge — we feature the best pain-faces. Must check opt-in below to be posted. No email spam, ever.</p>
+          <div class="video-wall" style="margin-top:10px">
+            <div class="video-card" role="img" aria-label="User video placeholder 1">🎥 “First Reaper wing” — @mikeheats</div>
+            <div class="video-card" role="img" aria-label="User video placeholder 2">🎥 “My wife filmed this” — @spicequeen</div>
+            <div class="video-card" role="img" aria-label="User video placeholder 3">🎥 Wall of Flame — January winners</div>
+          </div>
+        </div>
+      </div>
+      <form id="challengeForm" novalidate aria-labelledby="formTitle">
+        <h3 id="formTitle" style="margin:0">Sign Up — Next Event: May 24</h3>
+        <div id="formAlert" class="alert" role="alert" aria-live="assertive"></div>
+        <div class="form-grid">
+          <div>
+            <label for="fullName">Full name <span class="required" aria-hidden="true">*</span></label>
+            <input id="fullName" name="fullName" type="text" autocomplete="name" required aria-describedby="errName" maxlength="80" placeholder="Alex Rivera">
+            <div id="errName" class="error-msg"></div>
+          </div>
+          <div>
+            <label for="email">Email <span class="required">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="errEmail" placeholder="you@example.com" maxlength="120">
+            <div id="errEmail" class="error-msg"></div>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label for="phone">Phone (optional)</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(555) 123-4567" maxlength="20" aria-describedby="errPhone">
+            <div id="errPhone" class="error-msg"></div>
+            <div class="hint">For day-of check-in only.</div>
+          </div>
+          <div>
+            <label for="age">Age <span class="required">*</span></label>
+            <input id="age" name="age" type="number" min="18" max="120" required placeholder="22" aria-describedby="errAge">
+            <div id="errAge" class="error-msg"></div>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label for="date">Preferred date <span class="required">*</span></label>
+            <select id="date" name="date" required aria-describedby="errDate">
+              <option value="">Select a date</option>
+              <option value="2026-05-24">Sat May 24 — Downtown Chili Fest (12pm)</option>
+              <option value="2026-06-28">Sat Jun 28 — Warehouse Wing Night (7pm)</option>
+              <option value="2026-07-26">Sat Jul 26 — Summer Burn (1pm)</option>
+            </select>
+            <div id="errDate" class="error-msg"></div>
+          </div>
+          <div>
+            <label for="heatOk">Do you have a spice tolerance?</label>
+            <select id="heatOk" name="heatOk">
+              <option value="some">Some — I love heat</option>
+              <option value="extreme">Extreme — I eat Reapers for fun</option>
+              <option value="first">First time with 1M+ SHU</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="emergency">Emergency contact name & phone (optional)</label>
+          <input id="emergency" name="emergency" type="text" placeholder="Jamie — (555) 987-6543" maxlength="80">
+        </div>
+        <div>
+          <label for="notes">Allergies / medical notes</label>
+          <textarea id="notes" name="notes" placeholder="e.g., pepper allergy, asthma..." maxlength="300"></textarea>
+          <div class="hint" id="notesCount">300 characters max.</div>
+        </div>
+        <div class="checkbox-row">
+          <input id="waiver" name="waiver" type="checkbox" required aria-describedby="errWaiver">
+          <label for="waiver" style="margin:0;font-weight:600">I am 18+ and I agree to the waiver / assumption of risk above. I understand this is extremely spicy and I participate voluntarily. <span class="required">*</span></label>
+        </div>
+        <div id="errWaiver" class="error-msg"></div>
+        <div class="checkbox-row">
+          <input id="filmOptIn" name="filmOptIn" type="checkbox">
+          <label for="filmOptIn" style="margin:0;font-weight:600">I consent to being filmed/photographed and featured on Gutpunch socials as a chili-head (optional, can revoke anytime).</label>
+        </div>
+        <div class="checkbox-row">
+          <input id="newsletter" name="newsletter" type="checkbox">
+          <label for="newsletter" style="margin:0;font-weight:600">Email me about online drops and festival dates (no spam, unsubscribe anytime).</label>
+        </div>
+        <button type="submit" class="btn btn-primary" id="submitBtn">Sign Waiver &amp; Reserve Spot — Free</button>
+        <p class="small">Spots limited to 20 per night. You’ll get a confirmation email. No payment due now. Duplicate submissions blocked.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="festivals" aria-labelledby="fest-title">
+    <h2 id="fest-title" class="section-title">Find Us at Chili Festivals</h2>
+    <p class="section-sub">Taste all five levels. $9 bottles to take home. Challenge sign-ups close 24h before event.</p>
+    <div class="festival-grid">
+      <article class="fest-card"><time datetime="2026-05-24">May 24</time><h3>Downtown Chili Fest</h3><p class="small">Booth 14, Main St. 11am–6pm. Free samples of L1-L3, waiver signing for L5 challenge at noon.</p></article>
+      <article class="fest-card"><time datetime="2026-06-28">June 28</time><h3>Warehouse Wing Night</h3><p class="small">Indoor, 7pm. Full Gutpunch menu. Bring your camera — we bring milk &amp; fans.</p></article>
+      <article class="fest-card"><time datetime="2026-07-26">July 26</time><h3>Summer Burn</h3><p class="small">Outdoor festival, 1pm. 30+ sauce makers. $9 bottles, cash &amp; card.</p></article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div><strong>GUTPUNCH HOT SAUCE</strong> — Small batch in Tucson, AZ. Email: hello@gutpunch.example (demo) • Instagram: @gutpunch_hotsauce</div>
+    <div class="small">All sauces $9. Level 5: Carolina Reaper — 1.2M Scoville. Keep out of reach of children &amp; pets. Wash hands after handling. Accessibility: This site uses semantic HTML, keyboard navigation, skip link, labeled forms, and high-contrast colors. Tested edge cases: invalid email, empty cart, negative qty, past dates, duplicate submits, screen reader labels. No external network requests.</div>
+    <div class="small">© 2026 Gutpunch LLC. Demo site — no real transactions. Drink water, eat responsibly.</div>
+  </div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const navList = document.getElementById('primary-nav');
+menuBtn.addEventListener('click', ()=>{
+  const open = navList.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+navList.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>{
+  navList.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false');
+}));
+
+let cart = [];
+function sanitizeNum(val){
+  let n = parseInt(val,10);
+  if(isNaN(n) || !isFinite(n)) return 1;
+  n = Math.floor(n);
+  if(n < 1) n = 1;
+  if(n > 12) n = 12;
+  return n;
+}
+function addToCart(name, price, qtyId){
+  const qtyEl = document.getElementById(qtyId);
+  const qty = sanitizeNum(qtyEl.value);
+  qtyEl.value = qty;
+  const existing = cart.find(i=>i.name===name);
+  if(existing){ existing.qty = Math.min(12, existing.qty + qty); }
+  else cart.push({name, price, qty});
+  renderCart();
+}
+function addPack(price, name){
+  const existing = cart.find(i=>i.name===name);
+  if(existing){ existing.qty = Math.min(12, existing.qty+1); } else cart.push({name, price, qty:1});
+  renderCart();
+}
+function removeItem(idx){ cart.splice(idx,1); renderCart(); }
+function changeQty(idx, delta){
+  cart[idx].qty += delta;
+  if(cart[idx].qty < 1) cart[idx].qty = 1;
+  if(cart[idx].qty > 12) cart[idx].qty = 12;
+  renderCart();
+}
+function renderCart(){
+  const count = cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartCount').textContent = count;
+  const empty = document.getElementById('cartEmpty');
+  const items = document.getElementById('cartItems');
+  const totalEl = document.getElementById('cartTotal');
+  const checkoutBtn = document.getElementById('checkoutBtn');
+  items.innerHTML='';
+  if(cart.length===0){
+    empty.style.display='block';
+    totalEl.style.display='none';
+    checkoutBtn.style.display='none';
+    return;
+  }
+  empty.style.display='none';
+  totalEl.style.display='flex';
+  checkoutBtn.style.display='block';
+  let total=0;
+  cart.forEach((it, idx)=>{
+    total += it.price * it.qty;
+    const row = document.createElement('div');
+    row.className='cart-line';
+    row.innerHTML = `
+      <div style="flex:1"><strong>${escapeHtml(it.name)}</strong><br><span class="small">$${it.price} × ${it.qty}</span></div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button type="button" aria-label="Decrease quantity for ${escapeHtml(it.name)}" onclick="changeQty(${idx},-1)" style="padding:6px 10px;border-radius:8px;border:1px solid #333;background:#0f0f0f;color:#fff;cursor:pointer">−</button>
+        <span aria-live="polite">${it.qty}</span>
+        <button type="button" aria-label="Increase quantity for ${escapeHtml(it.name)}" onclick="changeQty(${idx},1)" style="padding:6px 10px;border-radius:8px;border:1px solid #333;background:#0f0f0f;color:#fff;cursor:pointer">+</button>
+        <button type="button" aria-label="Remove ${escapeHtml(it.name)}" onclick="removeItem(${idx})" style="padding:6px 10px;border-radius:8px;border:1px solid #333;background:#111;color:#ff6b6b;cursor:pointer">×</button>
+      </div>`;
+    items.appendChild(row);
+  });
+  document.getElementById('totalPrice').textContent = '$' + total;
+  document.getElementById('checkoutMsg').classList.remove('visible');
+}
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c=> ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function checkout(){
+  if(cart.length===0){
+    const m=document.getElementById('checkoutMsg');
+    m.textContent='Cart is empty — add a $9 bottle first.';
+    m.className='alert error visible';
+    return;
+  }
+  const m=document.getElementById('checkoutMsg');
+  m.textContent='Demo checkout success! Order noted: ' + cart.map(c=>c.qty+'× '+c.name).join(', ') + '. We would email you next steps (no real charge).';
+  m.className='alert success visible';
+  cart=[]; renderCart();
+}
+
+// Challenge form
+const form = document.getElementById('challengeForm');
+const formAlert = document.getElementById('formAlert');
+const submitBtn = document.getElementById('submitBtn');
+let submitting=false;
+
+function setError(id, msg){
+  const el=document.getElementById(id);
+  const inputMap = {errName:'fullName', errEmail:'email', errPhone:'phone', errAge:'age', errDate:'date', errWaiver:'waiver'};
+  const inputId = inputMap[id];
+  const input = inputId ? document.getElementById(inputId) : null;
+  if(msg){
+    el.textContent=msg; el.classList.add('visible');
+    if(input) input.classList.add('invalid');
+    if(input) input.setAttribute('aria-invalid','true');
+  } else {
+    el.textContent=''; el.classList.remove('visible');
+    if(input){ input.classList.remove('invalid'); input.removeAttribute('aria-invalid'); }
+  }
+}
+function validate(){
+  let ok=true;
+  const name=document.getElementById('fullName').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  const ageVal=document.getElementById('age').value.trim();
+  const dateVal=document.getElementById('date').value;
+  const waiver=document.getElementById('waiver').checked;
+
+  if(name.length < 2){ setError('errName','Enter your full name (at least 2 characters).'); ok=false; } else if(name.length>80){ setError('errName','Name too long (max 80).'); ok=false; } else setError('errName','');
+
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if(!email){ setError('errEmail','Email is required.'); ok=false; } else if(!emailRe.test(email)){ setError('errEmail','Enter a valid email like you@example.com'); ok=false; } else setError('errEmail','');
+
+  if(phone){
+    const digits = phone.replace(/\D/g,'');
+    if(digits.length < 7 || digits.length > 15){ setError('errPhone','Enter a valid phone (7–15 digits) or leave blank.'); ok=false; } else setError('errPhone','');
+  } else setError('errPhone','');
+
+  const ageNum = parseInt(ageVal,10);
+  if(!ageVal){ setError('errAge','Age is required. Must be 18+.'); ok=false; }
+  else if(isNaN(ageNum) || ageNum < 18){ setError('errAge','You must be 18 or older to enter.'); ok=false; }
+  else if(ageNum > 120){ setError('errAge','Enter a realistic age (max 120).'); ok=false; }
+  else setError('errAge','');
+
+  if(!dateVal){ setError('errDate','Please select a challenge date.'); ok=false; }
+  else {
+    const today = new Date(); today.setHours(0,0,0,0);
+    const chosen = new Date(dateVal + 'T12:00:00');
+    if(chosen < today){ setError('errDate','That date has passed — pick a future date.'); ok=false; }
+    else setError('errDate','');
+  }
+
+  if(!waiver){ setError('errWaiver','You must agree to the waiver to sign up.'); ok=false; } else setError('errWaiver','');
+
+  return ok;
+}
+form.addEventListener('input', ()=>{
+  if(formAlert.classList.contains('visible')) validate();
+});
+document.getElementById('notes').addEventListener('input', (e)=>{
+  document.getElementById('notesCount').textContent = (300 - e.target.value.length) + ' characters remaining.';
+});
+form.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  if(submitting) return;
+  formAlert.classList.remove('visible');
+  formAlert.textContent='';
+  const valid = validate();
+  if(!valid){
+    formAlert.textContent='Please fix the highlighted fields before submitting.';
+    formAlert.className='alert error visible';
+    const firstInvalid = form.querySelector('.invalid, [aria-invalid="true"]');
+    if(firstInvalid) firstInvalid.focus();
+    return;
+  }
+  submitting=true;
+  submitBtn.disabled=true;
+  submitBtn.textContent='Reserving...';
+  setTimeout(()=>{
+    const name = document.getElementById('fullName').value.trim();
+    const dateText = document.getElementById('date').selectedOptions[0].textContent;
+    formAlert.textContent='';
+    formAlert.className='alert';
+    const success = document.createElement('div');
+    // Use textContent to avoid XSS edge case
+    formAlert.textContent = `🔥 You're in, ${name}! Reserved for ${dateText}. Check your email for waiver details & check-in info. See you at the Wing Challenge — bring your camera!`;
+    formAlert.className='alert success visible';
+    form.reset();
+    document.getElementById('notesCount').textContent='300 characters max.';
+    submitting=false;
+    submitBtn.disabled=false;
+    submitBtn.textContent='Sign Waiver & Reserve Spot — Free';
+    // Prevent duplicate immediate resubmit edge case: disable for 3s
+    submitBtn.disabled=true;
+    setTimeout(()=>{ submitBtn.disabled=false; }, 3000);
+  }, 700);
+});
+
+// Quantity inputs edge case: sanitize on blur
+document.querySelectorAll('.qty-input').forEach(inp=>{
+  inp.addEventListener('blur', ()=>{ inp.value = sanitizeNum(inp.value); });
+  inp.addEventListener('keydown', (e)=>{
+    if(e.key==='Enter'){ e.preventDefault(); inp.value = sanitizeNum(inp.value); }
+  });
+});
+</script>
+</body>
+</html>

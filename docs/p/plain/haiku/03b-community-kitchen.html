@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Second Spoon | Community Kitchen</title>
+<meta name="description" content="Second Spoon is a community kitchen serving free hot meals, cooking classes and a pay-what-you-can cafe. Everyone is welcome.">
+<style>
+  :root {
+    --cream: #fdf8f0;
+    --paper: #ffffff;
+    --ink: #2b2420;
+    --muted: #6b5d52;
+    --tomato: #c4472d;
+    --tomato-dark: #a53a23;
+    --herb: #4f7d4a;
+    --butter: #f4c95d;
+    --line: #e8dccd;
+    --radius: 14px;
+    --shadow: 0 6px 20px rgba(43, 36, 32, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--cream);
+  }
+
+  h1, h2, h3 {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.2;
+    margin: 0 0 0.5em;
+  }
+
+  h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+  h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); }
+  h3 { font-size: 1.25rem; }
+
+  p { margin: 0 0 1em; }
+
+  a { color: var(--tomato-dark); }
+
+  :focus-visible {
+    outline: 3px solid var(--butter);
+    outline-offset: 2px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--ink);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    z-index: 100;
+  }
+  .skip-link:focus { left: 1rem; top: 1rem; }
+
+  .wrap {
+    width: min(1100px, 92%);
+    margin: 0 auto;
+  }
+
+  section { padding: clamp(3rem, 7vw, 5rem) 0; }
+
+  .eyebrow {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--herb);
+    margin-bottom: 0.5rem;
+  }
+
+  /* Header and navigation */
+  header.site {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+
+  header.site .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-weight: 800;
+    font-size: 1.35rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .brand span { color: var(--tomato); }
+
+  nav.main ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.95rem;
+  }
+
+  nav.main a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.25rem 0;
+    border-bottom: 2px solid transparent;
+  }
+  nav.main a:hover { border-bottom-color: var(--tomato); }
+
+  /* Buttons */
+  .btn {
+    display: inline-block;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.8rem 1.5rem;
+    border-radius: 999px;
+    border: 2px solid var(--tomato);
+    background: var(--tomato);
+    color: #fff;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+  }
+  .btn:hover { background: var(--tomato-dark); border-color: var(--tomato-dark); }
+  .btn:active { transform: translateY(1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--tomato-dark);
+  }
+  .btn-outline:hover { background: var(--tomato); color: #fff; }
+
+  /* Hero */
+  .hero {
+    background:
+      linear-gradient(135deg, rgba(196, 71, 45, 0.92), rgba(79, 125, 74, 0.9)),
+      var(--tomato);
+    color: #fff;
+    padding: clamp(4rem, 10vw, 7rem) 0;
+  }
+  .hero .eyebrow { color: var(--butter); }
+  .hero p.lead {
+    font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+    max-width: 38ch;
+    margin-bottom: 1.75rem;
+  }
+  .hero .btn {
+    background: #fff;
+    color: var(--tomato-dark);
+    border-color: #fff;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .hero .btn:hover { background: var(--butter); border-color: var(--butter); color: var(--ink); }
+  .hero .btn-outline {
+    background: transparent;
+    color: #fff;
+    border-color: #fff;
+  }
+  .hero .btn-outline:hover { background: #fff; color: var(--tomato-dark); }
+
+  /* Welcome band */
+  .welcome-band {
+    background: var(--butter);
+    padding: 1.5rem 0;
+    text-align: center;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+  }
+
+  /* Cards */
+  .grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    margin-top: 2rem;
+  }
+
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+    box-shadow: var(--shadow);
+  }
+  .card .icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    display: block;
+    line-height: 1;
+  }
+
+  .schedule {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+    background: var(--paper);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    font-family: "Helvetica Neue", Arial, sans-serif;
+  }
+  .schedule th, .schedule td {
+    text-align: left;
+    padding: 0.9rem 1.1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .schedule th { background: var(--herb); color: #fff; font-weight: 700; }
+  .schedule tr:last-child td { border-bottom: none; }
+
+  /* Alternating backgrounds */
+  .alt { background: var(--paper); }
+
+  /* Cafe pricing callout */
+  .callout {
+    background: var(--herb);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    align-items: center;
+  }
+  .callout h3 { color: var(--butter); }
+  .callout p { margin: 0; }
+
+  /* Volunteer form */
+  .form-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    max-width: 720px;
+    margin: 2rem auto 0;
+  }
+
+  .form-grid {
+    display: grid;
+    gap: 1.1rem 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+  .form-grid .full { grid-column: 1 / -1; }
+
+  label {
+    display: block;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+  }
+  .optional {
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  select,
+  textarea {
+    width: 100%;
+    font: inherit;
+    padding: 0.7rem 0.8rem;
+    border: 1.5px solid #cdbfae;
+    border-radius: 10px;
+    background: #fffdf9;
+    color: var(--ink);
+  }
+  textarea { min-height: 100px; resize: vertical; }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--herb);
+    outline: 3px solid rgba(79, 125, 74, 0.25);
+    outline-offset: 0;
+  }
+
+  fieldset {
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    margin: 0;
+  }
+  legend {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0 0.4rem;
+  }
+  .checks {
+    display: grid;
+    gap: 0.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  }
+  .checks label {
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    cursor: pointer;
+  }
+  .checks input { width: 1.1rem; height: 1.1rem; accent-color: var(--herb); }
+
+  .error-text {
+    color: var(--tomato-dark);
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+    min-height: 0;
+  }
+  .error-text:empty { display: none; }
+
+  input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] {
+    border-color: var(--tomato-dark);
+  }
+
+  .form-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .form-actions small { color: var(--muted); font-family: "Helvetica Neue", Arial, sans-serif; }
+
+  .status {
+    margin-top: 1rem;
+    padding: 1rem 1.2rem;
+    border-radius: 10px;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    display: none;
+  }
+  .status.show { display: block; }
+  .status.ok { background: #e6f2e4; color: #20401c; border: 1px solid #b7d8b1; }
+  .status.err { background: #fbe6e1; color: #7a2615; border: 1px solid #f0b9ab; }
+
+  /* Footer */
+  footer.site {
+    background: var(--ink);
+    color: #e9e0d4;
+    padding: 2.5rem 0;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.95rem;
+  }
+  footer.site a { color: var(--butter); }
+  footer.site .wrap {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+  footer.site h3 { color: #fff; font-size: 1.05rem; }
+
+  @media (max-width: 640px) {
+    header.site .wrap { justify-content: center; text-align: center; }
+    nav.main ul { justify-content: center; }
+    .hero .btn { display: block; text-align: center; margin-right: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">Second <span>Spoon</span></a>
+    <nav class="main" aria-label="Main">
+      <ul>
+        <li><a href="#meals">Free meals</a></li>
+        <li><a href="#classes">Cooking classes</a></li>
+        <li><a href="#cafe">Cafe</a></li>
+        <li><a href="#volunteer">Volunteer</a></li>
+        <li><a href="#visit">Visit us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div id="top"></div>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="eyebrow">A community kitchen</p>
+      <h1 id="hero-title">Good food, good company, for everyone.</h1>
+      <p class="lead">Second Spoon serves free hot meals, teaches cooking skills and runs a pay-what-you-can cafe. Come as you are. There is always a seat and a plate for you here.</p>
+      <a class="btn" href="#meals">Find a meal</a>
+      <a class="btn btn-outline" href="#volunteer">Volunteer with us</a>
+    </div>
+  </section>
+
+  <div class="welcome-band" role="note">
+    Everyone is welcome. No questions asked, no ID needed, no cost.
+  </div>
+
+  <section id="meals" aria-labelledby="meals-title">
+    <div class="wrap">
+      <p class="eyebrow">Free hot meals</p>
+      <h2 id="meals-title">A warm dinner, three nights a week</h2>
+      <p>Our free hot meals are served to anyone who would like one. Families, students, people living alone, people between jobs or homes: you do not need to explain why you are coming. Just come and sit down.</p>
+
+      <table class="schedule">
+        <caption class="sr-only" style="position:absolute;left:-9999px;">Free meal nights</caption>
+        <thead>
+          <tr>
+            <th scope="col">Night</th>
+            <th scope="col">Time</th>
+            <th scope="col">What to expect</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>[Day 1]</td><td>[6:00 pm to 7:30 pm]</td><td>Hot main dish, vegetables, bread and dessert</td></tr>
+          <tr><td>[Day 2]</td><td>[6:00 pm to 7:30 pm]</td><td>Hot main dish, vegetables, bread and dessert</td></tr>
+          <tr><td>[Day 3]</td><td>[6:00 pm to 7:30 pm]</td><td>Hot main dish, vegetables, bread and dessert</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:1rem;"><small>Times and days shown in brackets are placeholders. Please update them before publishing.</small></p>
+    </div>
+  </section>
+
+  <section id="classes" class="alt" aria-labelledby="classes-title">
+    <div class="wrap">
+      <p class="eyebrow">Cooking classes</p>
+      <h2 id="classes-title">Learn to cook, and cook to share</h2>
+      <p>Our hands-on classes are open to beginners and confident cooks alike. You will learn knife skills, budget shopping, batch cooking and how to make a meal from whatever is in the cupboard. Everything you make, you get to eat.</p>
+
+      <div class="grid">
+        <article class="card">
+          <span class="icon" aria-hidden="true">&#127860;</span>
+          <h3>Cooking basics</h3>
+          <p>Knife skills, safe food handling and how to build a simple, balanced meal.</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">&#129373;</span>
+          <h3>Budget kitchen</h3>
+          <p>Stretch your grocery money with pantry staples, leftovers and smart planning.</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">&#127858;</span>
+          <h3>Cooking around the world</h3>
+          <p>Each month we cook a dish from a different culture, with the people who grew up with it.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="cafe" aria-labelledby="cafe-title">
+    <div class="wrap">
+      <p class="eyebrow">Pay-what-you-can cafe</p>
+      <h2 id="cafe-title">Coffee, lunch and a seat, at the price that works for you</h2>
+      <div class="callout">
+        <div>
+          <h3>How it works</h3>
+          <p>Pay the amount that suits you, or pay it forward for someone else. There are no wrong answers and no judgement. If you can't pay today, you are still welcome.</p>
+        </div>
+        <div>
+          <h3>Open</h3>
+          <p>[Weekday hours, e.g. Mon to Fri, 8:00 am to 3:00 pm]<br>[Weekend hours, if any]</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="volunteer" class="alt" aria-labelledby="volunteer-title">
+    <div class="wrap">
+      <p class="eyebrow">Get involved</p>
+      <h2 id="volunteer-title">Volunteer with Second Spoon</h2>
+      <p>We run on the time and care of neighbours. Whether you can give an hour once a month or cook every Thursday, there is a place for you. No cooking experience is needed for most roles. Training is provided.</p>
+
+      <form class="form-card" id="volunteer-form" novalidate aria-describedby="form-intro">
+        <p id="form-intro"><small>Fields marked <strong>*</strong> are required. We will only use your details to contact you about volunteering.</small></p>
+
+        <div class="form-grid">
+          <div>
+            <label for="first-name">First name <span aria-hidden="true">*</span></label>
+            <input type="text" id="first-name" name="firstName" autocomplete="given-name" required aria-describedby="first-name-error">
+            <div class="error-text" id="first-name-error" role="alert"></div>
+          </div>
+
+          <div>
+            <label for="last-name">Last name <span aria-hidden="true">*</span></label>
+            <input type="text" id="last-name" name="lastName" autocomplete="family-name" required aria-describedby="last-name-error">
+            <div class="error-text" id="last-name-error" role="alert"></div>
+          </div>
+
+          <div>
+            <label for="email">Email <span aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+            <div class="error-text" id="email-error" role="alert"></div>
+          </div>
+
+          <div>
+            <label for="phone">Phone <span class="optional">(optional)</span></label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" aria-describedby="phone-error">
+            <div class="error-text" id="phone-error" role="alert"></div>
+          </div>
+
+          <fieldset class="full">
+            <legend>Where would you like to help? <span aria-hidden="true">*</span></legend>
+            <div class="checks">
+              <label><input type="checkbox" name="roles" value="Serving meals"> Serving meals</label>
+              <label><input type="checkbox" name="roles" value="Cooking and prep"> Cooking and prep</label>
+              <label><input type="checkbox" name="roles" value="Washing up and cleaning"> Washing up and cleaning</label>
+              <label><input type="checkbox" name="roles" value="Cafe front of house"> Cafe front of house</label>
+              <label><input type="checkbox" name="roles" value="Teaching a class"> Teaching a class</label>
+              <label><input type="checkbox" name="roles" value="Fundraising and events"> Fundraising and events</label>
+              <label><input type="checkbox" name="roles" value="Admin and social media"> Admin and social media</label>
+              <label><input type="checkbox" name="roles" value="Deliveries and transport"> Deliveries and transport</label>
+            </div>
+            <div class="error-text" id="roles-error" role="alert"></div>
+          </fieldset>
+
+          <div>
+            <label for="availability">When can you help? <span aria-hidden="true">*</span></label>
+            <select id="availability" name="availability" required aria-describedby="availability-error">
+              <option value="">Choose one</option>
+              <option>Weekday mornings</option>
+              <option>Weekday afternoons</option>
+              <option>Weekday evenings (meal nights)</option>
+              <option>Weekends</option>
+              <option>Flexible / occasional</option>
+            </select>
+            <div class="error-text" id="availability-error" role="alert"></div>
+          </div>
+
+          <div>
+            <label for="experience">Cooking or food experience <span class="optional">(optional)</span></label>
+            <select id="experience" name="experience">
+              <option value="">Prefer not to say</option>
+              <option>None, I am happy to learn</option>
+              <option>Home cook</option>
+              <option>Professional or trained cook</option>
+              <option>Food safety certified</option>
+            </select>
+          </div>
+
+          <div class="full">
+            <label for="message">Anything else you would like us to know? <span class="optional">(optional)</span></label>
+            <textarea id="message" name="message" maxlength="1000"></textarea>
+          </div>
+
+          <div class="full">
+            <label class="checks" style="font-weight:400;display:flex;gap:0.5rem;align-items:flex-start;">
+              <input type="checkbox" id="safeguard" name="safeguard" required style="margin-top:0.3rem;width:1.1rem;height:1.1rem;accent-color:var(--herb);" aria-describedby="safeguard-error">
+              <span>I agree to be contacted by Second Spoon about volunteering, and I understand that some roles may need a background check. <span aria-hidden="true">*</span></span>
+            </label>
+            <div class="error-text" id="safeguard-error" role="alert"></div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">Sign up to volunteer</button>
+          <small>Takes about two minutes.</small>
+        </div>
+
+        <div class="status" id="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <p class="eyebrow">Visit us</p>
+      <h2 id="visit-title">Come by any time we are open</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Address</h3>
+          <p>[Street address]<br>[City, Postcode]</p>
+          <p><a href="#">Get directions</a></p>
+        </article>
+        <article class="card">
+          <h3>Contact</h3>
+          <p>Phone: [000 000 0000]<br>Email: <a href="#">[hello@example.org]</a></p>
+        </article>
+        <article class="card">
+          <h3>Getting here</h3>
+          <p>[Nearest bus stop or station, step-free access note, parking note]</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <h3>Second Spoon</h3>
+      <p>A community kitchen. Free meals, cooking classes and a pay-what-you-can cafe.</p>
+    </div>
+    <div>
+      <h3>Quick links</h3>
+      <p><a href="#meals">Free meals</a><br><a href="#classes">Cooking classes</a><br><a href="#cafe">Cafe</a><br><a href="#volunteer">Volunteer</a></p>
+    </div>
+    <div>
+      <h3>Donate your time or money</h3>
+      <p>Food, equipment and volunteer hours all make a difference. [Donation link or details]</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------------------------------------------------------------
+  // Volunteer sign-up
+  //
+  // This page has no server. Submissions are checked in the browser
+  // and then saved to this device's local storage so nothing is sent
+  // over the network. To receive sign-ups in a real inbox or database,
+  // a coordinator needs to connect a form service (for example a
+  // hosted form endpoint) and set SUBMIT_URL below. The page does not
+  // contact any server until SUBMIT_URL is set.
+  // ---------------------------------------------------------------
+  var SUBMIT_URL = '';
+  var STORAGE_KEY = 'secondSpoonVolunteerSignups';
+
+  var form = document.getElementById('volunteer-form');
+  var status = document.getElementById('form-status');
+
+  var fields = {
+    firstName: document.getElementById('first-name'),
+    lastName: document.getElementById('last-name'),
+    email: document.getElementById('email'),
+    phone: document.getElementById('phone'),
+    availability: document.getElementById('availability'),
+    safeguard: document.getElementById('safeguard')
+  };
+
+  var errorFor = {
+    firstName: document.getElementById('first-name-error'),
+    lastName: document.getElementById('last-name-error'),
+    email: document.getElementById('email-error'),
+    phone: document.getElementById('phone-error'),
+    availability: document.getElementById('availability-error'),
+    roles: document.getElementById('roles-error'),
+    safeguard: document.getElementById('safeguard-error')
+  };
+
+  function setError(name, message) {
+    var el = errorFor[name];
+    el.textContent = message || '';
+    var input = fields[name];
+    if (input) {
+      input.setAttribute('aria-invalid', message ? 'true' : 'false');
+    }
+  }
+
+  function selectedRoles() {
+    return Array.prototype.slice
+      .call(form.querySelectorAll('input[name="roles"]:checked'))
+      .map(function (box) { return box.value; });
+  }
+
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var PHONE_RE = /^[0-9+()\-\s]{7,20}$/;
+
+  function validate() {
+    var ok = true;
+    var first = fields.firstName.value.trim();
+    var last = fields.lastName.value.trim();
+    var email = fields.email.value.trim();
+    var phone = fields.phone.value.trim();
+
+    setError('firstName', first ? '' : 'Please enter your first name.');
+    setError('lastName', last ? '' : 'Please enter your last name.');
+    setError('email', EMAIL_RE.test(email) ? '' : 'Please enter an email address like name@example.com.');
+    setError('phone', (!phone || PHONE_RE.test(phone)) ? '' : 'Please check the phone number, or leave it blank.');
+    setError('availability', fields.availability.value ? '' : 'Please choose when you can help.');
+    setError('roles', selectedRoles().length ? '' : 'Please choose at least one area.');
+    setError('safeguard', fields.safeguard.checked ? '' : 'Please tick the box to agree to be contacted.');
+
+    var invalid = form.querySelectorAll('[aria-invalid="true"]');
+    ok = invalid.length === 0 &&
+      first && last && EMAIL_RE.test(email) &&
+      fields.availability.value && selectedRoles().length &&
+      fields.safeguard.checked;
+
+    return !!ok;
+  }
+
+  function showStatus(kind, message) {
+    status.className = 'status show ' + kind;
+    status.textContent = message;
+  }
+
+  function saveLocally(record) {
+    var list = [];
+    try {
+      list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    } catch (e) {
+      list = [];
+    }
+    list.push(record);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  }
+
+  function sendRemote(record) {
+    return fetch(SUBMIT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(record)
+    }).then(function (res) {
+      if (!res.ok) throw new Error('Server responded ' + res.status);
+    });
+  }
+
+  // Keep the input visible to the user while only checking on submit
+  // and when a field loses focus, so error messages don't nag while typing.
+  Object.keys(fields).forEach(function (name) {
+    fields[name].addEventListener('blur', validate);
+  });
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    status.className = 'status';
+    status.textContent = '';
+
+    if (!validate()) {
+      showStatus('err', 'Please fix the highlighted fields and try again.');
+      var firstInvalid = form.querySelector('[aria-invalid="true"]');
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    var record = {
+      firstName: fields.firstName.value.trim(),
+      lastName: fields.lastName.value.trim(),
+      email: fields.email.value.trim(),
+      phone: fields.phone.value.trim(),
+      roles: selectedRoles(),
+      availability: fields.availability.value,
+      experience: document.getElementById('experience').value,
+      message: document.getElementById('message').value.trim(),
+      submittedAt: new Date().toISOString()
+    };
+
+    var button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+
+    var done = function (kind, message) {
+      button.disabled = false;
+      showStatus(kind, message);
+    };
+
+    if (SUBMIT_URL) {
+      sendRemote(record).then(function () {
+        form.reset();
+        done('ok', 'Thank you, ' + record.firstName + '! We have received your sign-up and will be in touch soon.');
+      }).catch(function () {
+        done('err', 'Sorry, something went wrong and your sign-up was not sent. Please try again, or call us.');
+      });
+    } else {
+      try {
+        saveLocally(record);
+        form.reset();
+        done('ok', 'Thank you, ' + record.firstName + '! Your sign-up has been recorded. Someone from the kitchen will be in touch soon.');
+      } catch (e) {
+        done('err', 'Sorry, your browser would not save your sign-up. Please try again, or contact us directly.');
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

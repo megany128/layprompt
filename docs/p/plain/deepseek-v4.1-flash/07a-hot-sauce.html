@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gutpunch · small batch hot sauce</title>
+  <style>
+    /* ---------- RESET & VARIABLES ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0e0b07;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #f2ede3;
+      line-height: 1.5;
+      padding: 1.5rem;
+    }
+
+    :root {
+      --reaper: #b33a2b;
+      --ember: #d96c1e;
+      --flame: #e6a020;
+      --smoke: #2f2a24;
+      --bone: #f2ede3;
+      --char: #1e1a16;
+      --blood: #7a1f0e;
+      --ash: #a89b8c;
+    }
+
+    /* ---------- LAYOUT ---------- */
+    .wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    /* ---------- TYPOGRAPHY ---------- */
+    h1, h2, h3 {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 12vw, 6rem);
+      color: var(--bone);
+      text-shadow: 4px 4px 0 var(--blood), 0 0 2px #000;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      border-left: 8px solid var(--reaper);
+      padding-left: 1.2rem;
+      color: var(--bone);
+      margin-bottom: 1.5rem;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      color: var(--flame);
+      margin-bottom: 0.5rem;
+    }
+
+    a {
+      color: var(--flame);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* ---------- HEADER / HERO ---------- */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 2rem 0 1rem;
+      border-bottom: 3px dashed var(--reaper);
+    }
+
+    .tagline {
+      font-size: 1.4rem;
+      color: var(--ash);
+      max-width: 700px;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    .scoville-badge {
+      display: inline-block;
+      background: var(--reaper);
+      color: #fff;
+      font-weight: 700;
+      padding: 0.35rem 1rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      margin-top: 0.5rem;
+      align-self: flex-start;
+      border: 1px solid #ff9f7a;
+      text-transform: uppercase;
+    }
+
+    /* ---------- HEAT LEVELS ---------- */
+    .heat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.25rem;
+      margin: 1.5rem 0 0.5rem;
+    }
+
+    .heat-card {
+      background: var(--char);
+      border-radius: 18px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      border: 1px solid #3e352e;
+      transition: transform 0.1s ease, border-color 0.2s;
+      box-shadow: 0 6px 0 #00000055;
+    }
+
+    .heat-card:hover {
+      border-color: var(--flame);
+      transform: translateY(-3px);
+    }
+
+    .heat-level {
+      font-size: 2.2rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--bone);
+    }
+
+    .heat-name {
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--flame);
+      margin: 0.4rem 0 0.25rem;
+      font-size: 1.1rem;
+    }
+
+    .scoville {
+      font-size: 0.9rem;
+      color: var(--ash);
+      font-family: monospace;
+      letter-spacing: 0.5px;
+    }
+
+    .price-tag {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-top: 1rem;
+      color: var(--bone);
+    }
+
+    .price-tag small {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--ash);
+      display: block;
+    }
+
+    .reaper-card {
+      border: 2px solid var(--reaper);
+      background: #1e120e;
+      box-shadow: 0 0 12px #b33a2b55;
+    }
+
+    .reaper-card .heat-name {
+      color: #ff7a5c;
+    }
+
+    /* ---------- WING CHALLENGE ---------- */
+    .challenge-section {
+      background: var(--smoke);
+      border-radius: 32px;
+      padding: 2rem 2rem 2.5rem;
+      border: 1px solid #4d3e32;
+      box-shadow: inset 0 0 30px #00000055;
+      margin: 1rem 0 1rem;
+    }
+
+    .challenge-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .challenge-text {
+      flex: 2 1 320px;
+    }
+
+    .challenge-text p {
+      margin-bottom: 1rem;
+      color: #d9cfc0;
+    }
+
+    .waiver-note {
+      display: inline-block;
+      background: #1e1a16;
+      border-left: 5px solid var(--reaper);
+      padding: 0.6rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: #ffb59b;
+    }
+
+    .challenge-form {
+      flex: 1 1 280px;
+      background: #0b0907;
+      border-radius: 28px;
+      padding: 1.8rem 1.5rem;
+      border: 1px solid #4d3e32;
+    }
+
+    .challenge-form label {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      color: var(--ash);
+      margin-bottom: 0.35rem;
+    }
+
+    .challenge-form input {
+      width: 100%;
+      background: #1c1712;
+      border: 1px solid #3e352e;
+      color: var(--bone);
+      padding: 0.8rem 1rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      margin-bottom: 1.25rem;
+      outline: none;
+      transition: border 0.2s;
+      font-family: inherit;
+    }
+
+    .challenge-form input:focus {
+      border-color: var(--flame);
+    }
+
+    .challenge-form button {
+      width: 100%;
+      background: var(--reaper);
+      color: white;
+      font-weight: 800;
+      font-size: 1.25rem;
+      padding: 0.9rem 1rem;
+      border: none;
+      border-radius: 50px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      cursor: pointer;
+      border-bottom: 4px solid #4d1306;
+      transition: background 0.1s, border 0.1s;
+      font-family: inherit;
+    }
+
+    .challenge-form button:hover {
+      background: #d14a33;
+      border-bottom-color: #7a1f0e;
+    }
+
+    .challenge-form button:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .form-feedback {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      min-height: 1.6rem;
+      color: #ffb59b;
+      text-align: center;
+    }
+
+    /* ---------- FOOTER / STORE INFO ---------- */
+    .info-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 0 0.5rem;
+      border-top: 2px solid #2f2a24;
+      color: var(--ash);
+      font-size: 0.9rem;
+    }
+
+    .info-bar .shop-links a {
+      margin-right: 1.5rem;
+      color: var(--bone);
+    }
+
+    .festival-note {
+      font-weight: 500;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* ---------- UTILITY ---------- */
+    .accent {
+      color: var(--flame);
+    }
+
+    .small-print {
+      font-size: 0.75rem;
+      color: #7a6e62;
+      margin-top: 0.25rem;
+    }
+
+    /* responsive */
+    @media (max-width: 600px) {
+      body { padding: 1rem; }
+      h2 { font-size: 1.8rem; }
+      .challenge-section { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <!-- HERO -->
+    <header class="hero">
+      <h1>GUTPUNCH</h1>
+      <div class="tagline">small batch hot sauce · made with Carolina Reapers (1.2M SHU) · for chili-heads who film the burn.</div>
+      <div class="scoville-badge">🔥 5 heat levels · 1.2 million scoville 🔥</div>
+    </header>
+
+    <!-- HEAT LEVELS / SHOP -->
+    <section>
+      <h2>Five levels of hurt</h2>
+      <div class="heat-grid">
+        <!-- level 1 -->
+        <div class="heat-card">
+          <div class="heat-level">1</div>
+          <div class="heat-name">Whisper</div>
+          <div class="scoville">1.5k SHU</div>
+          <div class="price-tag">$9<small>per bottle</small></div>
+        </div>
+        <!-- level 2 -->
+        <div class="heat-card">
+          <div class="heat-level">2</div>
+          <div class="heat-name">Warm Glow</div>
+          <div class="scoville">12k SHU</div>
+          <div class="price-tag">$9<small>per bottle</small></div>
+        </div>
+        <!-- level 3 -->
+        <div class="heat-card">
+          <div class="heat-level">3</div>
+          <div class="heat-name">Smoulder</div>
+          <div class="scoville">70k SHU</div>
+          <div class="price-tag">$9<small>per bottle</small></div>
+        </div>
+        <!-- level 4 -->
+        <div class="heat-card">
+          <div class="heat-level">4</div>
+          <div class="heat-name">Inferno</div>
+          <div class="scoville">350k SHU</div>
+          <div class="price-tag">$9<small>per bottle</small></div>
+        </div>
+        <!-- level 5 - REAPER -->
+        <div class="heat-card reaper-card">
+          <div class="heat-level">5</div>
+          <div class="heat-name">GUTPUNCH</div>
+          <div class="scoville">1.2M SHU · Carolina Reaper</div>
+          <div class="price-tag">$9<small>per bottle</small></div>
+        </div>
+      </div>
+      <p class="small-print" style="margin-top: 1.2rem;">All bottles $9 · small batch · sold online & at chili festivals</p>
+    </section>
+
+    <!-- WING CHALLENGE / WAIVER -->
+    <section class="challenge-section">
+      <h2 style="border-left-color: var(--reaper); margin-top: 0;">🔥 Monthly wing challenge</h2>
+      <div class="challenge-flex">
+        <div class="challenge-text">
+          <p>Every month we throw down the <span class="accent">Gutpunch Reaper Wing Challenge</span> — 10 wings glazed with our Carolina Reaper sauce (1.2M SHU). Finish in under 10 minutes and get your name on the wall + a bottle of our level 5.</p>
+          <p>🔹 Sign the waiver.<br>🔹 We film it — you get the raw footage.<br>🔹 Bring your own camera crew if you want.</p>
+          <div class="waiver-note">⚠️ WAIVER REQUIRED · 18+ only · no refunds for regret</div>
+        </div>
+
+        <!-- SIGNUP FORM -->
+        <div class="challenge-form">
+          <form id="challengeForm" action="#" method="post">
+            <label for="name">Your name (or alias)</label>
+            <input type="text" id="name" name="name" placeholder="e.g. Reaper Ron" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="burn@example.com" required>
+
+            <label for="phone">Phone (for waiver + reminder)</label>
+            <input type="tel" id="phone" name="phone" placeholder="555-123-4567" required>
+
+            <button type="submit">🔥 Sign the waiver 🔥</button>
+            <div class="form-feedback" id="formFeedback"></div>
+          </form>
+          <p class="small-print" style="text-align: center; margin-top: 0.8rem;">You'll receive the official waiver by email within 24h.<br>Challenge held on the last Saturday of every month.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFO / SHOP LINKS / FESTIVALS -->
+    <div class="info-bar">
+      <div class="shop-links">
+        <a href="#">🛒 Shop online</a>
+        <a href="#">📦 Shipping</a>
+        <a href="#">🌶️ Festival schedule</a>
+      </div>
+      <div class="festival-note">
+        <span>📍 Find us at chili festivals</span>
+        <span>🔥 Tag #GutpunchChallenge</span>
+      </div>
+    </div>
+    <p class="small-print" style="text-align: left; padding-top: 0.5rem;">© 2025 Gutpunch Hot Sauce · small batch · Carolina Reaper · 1.2M Scoville · $9/bottle</p>
+  </div>
+
+  <!-- INLINE JAVASCRIPT -->
+  <script>
+    (function() {
+      const form = document.getElementById('challengeForm');
+      const feedback = document.getElementById('formFeedback');
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // simple validation
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+
+        if (!name || !email || !phone) {
+          feedback.textContent = '⚠️ All fields are required — we need to send your waiver.';
+          feedback.style.color = '#ff7a5c';
+          return;
+        }
+
+        if (!email.includes('@') || !email.includes('.')) {
+          feedback.textContent = '⚠️ Please enter a valid email address.';
+          feedback.style.color = '#ff7a5c';
+          return;
+        }
+
+        // success simulation (no external network)
+        feedback.innerHTML = '🔥 You\'re in, ' + name.replace(/[<>]/g, '') + '! Check your email for the waiver. Bring your appetite.';
+        feedback.style.color = '#8ae08a';
+
+        // clear form
+        form.reset();
+
+        // optional: reset feedback after 6 seconds
+        setTimeout(() => {
+          feedback.textContent = '';
+        }, 6000);
+      });
+
+      // extra: scroll to challenge on nav click? not needed, but keep it simple.
+    })();
+  </script>
+</body>
+</html>

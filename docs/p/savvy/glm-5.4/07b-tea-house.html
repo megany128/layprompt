@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<!--
+  Tsubaki Tea Room — single-file website.
+  · No external requests: all CSS, JS and artwork are inline.
+  · Reservation form validates entirely on-device, then prepares an email
+    (mailto:) so guests can send the request from their own mail app.
+  · Before going live, replace the email address and phone number
+    (search for "REPLACE-CONTACT" markers) and the address in "Visit".
+  · Edge-case self-tests: open the page with ?selftest in the URL
+    (e.g. index.html?selftest) and check the browser console.
+-->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tsubaki Tea Room — eight seats, ninety minutes, London</title>
+<meta name="description" content="Tsubaki is an eight-seat, reservation-only tea room in London: a 90-minute ceremony with single-origin teas from Japan and Taiwan, £45 per person. Loose-leaf tea and handmade cups to take home.">
+<meta name="theme-color" content="#2f4b3a">
+<meta name="color-scheme" content="light">
+<style>
+/* ---------- Reset & tokens ---------- */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  color-scheme:light;
+  --paper:#f6f1e8;
+  --paper-2:#efe7d9;
+  --card:#fbf8f2;
+  --ink:#292520;
+  --ink-soft:#5d564a;
+  --line:#ddd2c0;
+  --line-strong:#8f8471;
+  --green:#2f4b3a;
+  --green-dark:#243b2e;
+  --green-tint:#e7ece5;
+  --camellia:#b23a2a;
+  --camellia-deep:#8e2b1f;
+  --error:#b3261e;
+  --error-bg:#fbeeed;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --radius:12px;
+}
+html,body{overflow-x:clip}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:400 1.05rem/1.65 var(--serif);
+  -webkit-text-size-adjust:100%;
+}
+h1,h2,h3,h4{line-height:1.2;margin:0 0 .6em;font-family:var(--serif);font-weight:400}
+p{margin:0 0 1em}
+ul,ol{margin:0 0 1em;padding-left:1.25em}
+a{color:var(--green-dark);text-underline-offset:.18em}
+a:hover{color:var(--camellia-deep)}
+img,svg{max-width:100%}
+[hidden]{display:none!important}
+::selection{background:#e9d5c9}
+.visually-hidden{
+  position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+:focus-visible{outline:3px solid var(--camellia);outline-offset:3px;border-radius:2px}
+
+/* ---------- Skip link ---------- */
+.skip-link{
+  position:absolute;left:1rem;top:-5rem;z-index:50;
+  background:var(--green);color:#fdfbf7;padding:.65rem 1.1rem;
+  border-radius:0 0 10px 10px;text-decoration:none;font:600 1rem var(--sans);
+}
+.skip-link:focus{top:0}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:20;
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+}
+@supports (backdrop-filter:blur(8px)){
+  .site-header{background:rgba(246,241,232,.8);backdrop-filter:blur(8px)}
+}
+.header-inner{
+  max-width:72rem;margin:0 auto;padding:.6rem 1.25rem;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 1.5rem;
+}
+.brand{
+  display:inline-flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--ink);
+  min-height:44px;
+}
+.brand-name{font:600 1.25rem var(--serif);letter-spacing:.02em}
+.brand-sub{font:400 .8rem var(--sans);color:var(--ink-soft);letter-spacing:.14em;text-transform:uppercase;margin-top:.2em}
+.site-nav ul{display:flex;flex-wrap:wrap;gap:.15rem;list-style:none;margin:0;padding:0}
+.site-nav a{
+  display:inline-flex;align-items:center;min-height:44px;padding:.3rem .7rem;
+  font:500 .95rem var(--sans);color:var(--ink);text-decoration:none;border-radius:8px;
+}
+.site-nav a:hover{background:var(--paper-2);color:var(--ink)}
+.site-nav a.cta{
+  background:var(--green);color:#fdfbf7;border:1.5px solid var(--green-dark);font-weight:600;
+}
+.site-nav a.cta:hover{background:var(--green-dark);color:#fdfbf7}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,var(--paper-2),var(--paper));}
+.hero-inner{max-width:72rem;margin:0 auto;padding:clamp(3rem,8vw,5.5rem) 1.25rem;position:relative}
+.kanji{
+  position:absolute;right:clamp(-1.5rem,3vw,3.5rem);top:50%;transform:translateY(-52%);
+  font:700 clamp(11rem,26vw,21rem)/1 var(--serif);
+  color:var(--green);opacity:.07;pointer-events:none;user-select:none;
+}
+.hero h1{
+  font-size:clamp(2.1rem,4.5vw + .5rem,3.4rem);
+  letter-spacing:-.01em;max-width:20ch;margin-bottom:.45em;
+}
+.hero .lede{font-size:clamp(1.05rem,1.2vw + .95rem,1.25rem);color:var(--ink-soft);max-width:56ch}
+.hero-facts{display:flex;flex-wrap:wrap;gap:.4rem 1.9rem;margin:1.6rem 0 0;padding:0;list-style:none}
+.hero-facts li{display:flex;align-items:baseline;gap:.5rem;font:400 .92rem var(--sans);color:var(--ink-soft)}
+.hero-facts strong{font:600 1.15rem var(--serif);color:var(--ink)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.9rem}
+
+/* ---------- Buttons ---------- */
+.button{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  min-height:48px;padding:.65rem 1.4rem;
+  background:var(--green);color:#fdfbf7;border:2px solid var(--green-dark);
+  border-radius:10px;font:600 1rem/1.2 var(--sans);text-decoration:none;cursor:pointer;
+}
+.button:hover{background:var(--green-dark);color:#fdfbf7}
+.button:active{transform:translateY(1px)}
+.button-ghost{background:transparent;color:var(--green-dark)}
+.button-ghost:hover{background:var(--green-tint);color:var(--green-dark)}
+.button-linkish{
+  background:none;border:none;color:var(--green-dark);font:600 1rem var(--sans);
+  text-decoration:underline;text-underline-offset:.18em;min-height:48px;padding:.6rem .4rem;cursor:pointer;
+}
+.button-linkish:hover{color:var(--camellia-deep)}
+
+/* ---------- Sections ---------- */
+.section{padding:clamp(2.75rem,6vw,4.5rem) 1.25rem;scroll-margin-top:5.5rem}
+.section-inner{max-width:72rem;margin:0 auto}
+.section-alt{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kicker{
+  font:700 .78rem var(--sans);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--camellia-deep);margin:0 0 .6rem;
+}
+.section h2{font-size:clamp(1.65rem,2.2vw + 1rem,2.25rem);max-width:26ch}
+.lede{color:var(--ink-soft);max-width:60ch}
+
+/* Experience */
+.split{display:grid;gap:2rem;margin-top:1.5rem}
+@media(min-width:840px){.split{grid-template-columns:1.25fr .9fr}}
+.steps{list-style:none;padding:0;margin:1.25rem 0 0;counter-reset:step}
+.steps li{
+  counter-increment:step;position:relative;padding:.85rem 0 .85rem 3.1rem;
+  border-top:1px solid var(--line);
+}
+.steps li::before{
+  content:counter(step);position:absolute;left:0;top:.8rem;
+  width:2rem;height:2rem;border-radius:50%;
+  background:var(--green);color:#fdfbf7;font:600 .95rem/2rem var(--sans);text-align:center;
+}
+.steps strong{font-family:var(--serif);font-size:1.08rem}
+.facts-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem 1.6rem;align-self:start;
+}
+.facts-card h3{font-size:1.2rem;margin-bottom:.9rem}
+.facts-card dl{margin:0}
+.facts-card dt{
+  font:600 .78rem var(--sans);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-soft);margin-top:.9rem;
+}
+.facts-card dd{margin:.1rem 0 0;font:600 1.3rem var(--serif);color:var(--ink)}
+
+/* Teas */
+.tea-grid{display:grid;gap:1.4rem;margin-top:1.75rem}
+@media(min-width:720px){.tea-grid{grid-template-columns:1fr 1fr}}
+.tea-col h3{font-size:1.35rem;border-bottom:2px solid var(--green);padding-bottom:.5rem}
+.tea{padding:1rem 0 .2rem;border-top:1px solid var(--line)}
+.tea-col h3 + .tea{border-top:none;padding-top:.5rem}
+.tea h4{margin:0 0 .3rem;font-size:1.08rem;font-weight:600}
+.tea .origin{font:400 .85rem var(--sans);color:var(--ink-soft);margin-left:.5rem;white-space:nowrap}
+.tea p{margin:0;color:var(--ink-soft);font-size:.98rem}
+.footnote{font:400 .9rem var(--sans);color:var(--ink-soft);margin-top:1.5rem}
+
+/* Take home */
+.shop-grid{display:grid;gap:1.4rem;margin-top:1.75rem}
+@media(min-width:720px){.shop-grid{grid-template-columns:1fr 1fr}}
+.shop-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.6rem 1.6rem 1.2rem;
+}
+.shop-card .icon{color:var(--camellia);margin-bottom:.6rem}
+.shop-card h3{font-size:1.3rem;margin-bottom:.35rem}
+.shop-card p{color:var(--ink-soft)}
+.price{font:600 1.1rem var(--serif);color:var(--camellia-deep)}
+
+/* Visit */
+.visit-grid{display:grid;gap:1.6rem;margin-top:1.5rem}
+@media(min-width:840px){.visit-grid{grid-template-columns:1.1fr 1fr}}
+.hours-card,.policy-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem 1.6rem;
+}
+.hours-card h3,.policy-card h3{font-size:1.25rem}
+.hours-card dl{margin:0}
+.hours-card dt{font:600 .8rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-top:1rem}
+.hours-card dd{margin:.15rem 0 0}
+.policy-card ul{padding-left:1.1rem;margin-bottom:0}
+.policy-card li{margin-bottom:.6rem;color:var(--ink-soft)}
+address{font-style:normal}
+
+/* ---------- Form ---------- */
+.form-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(1.3rem,3vw,2.2rem);margin-top:1.75rem;
+}
+fieldset{border:none;margin:0 0 1.9rem;padding:0;min-width:0}
+legend{
+  font:600 1.1rem var(--serif);color:var(--ink);padding:0;margin-bottom:1rem;
+}
+.grid{display:grid;gap:1.05rem}
+@media(min-width:660px){
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+}
+.field{min-width:0}
+.field label{
+  display:block;font:600 .95rem var(--sans);margin-bottom:.35rem;
+}
+.hint{font:400 .85rem/1.45 var(--sans);color:var(--ink-soft);margin:0 0 .4rem}
+.input,select,textarea{
+  width:100%;min-height:48px;padding:.55rem .75rem;
+  font:400 1rem/1.35 var(--sans);color:var(--ink);
+  background:#fffdf9;border:1.5px solid var(--line-strong);border-radius:8px;
+}
+textarea{resize:vertical;min-height:7.5rem}
+.input:focus,select:focus,textarea:focus{border-color:var(--green)}
+.input::placeholder,textarea::placeholder{color:#6b6357;opacity:1}
+[aria-invalid="true"]{
+  border:2px solid var(--error)!important;background:var(--error-bg)!important;
+}
+.err{
+  color:var(--error);font:500 .88rem/1.4 var(--sans);
+  margin:.35rem 0 0;
+}
+.err::before{content:"⚠ ";content:"⚠\FE0E ";}
+.err:empty{display:none}
+.counter{text-align:right;margin:.3rem 0 0}
+.counter.near-limit{color:var(--camellia-deep);font-weight:600}
+.field-check{display:flex;gap:.7rem;align-items:flex-start;margin-bottom:.4rem}
+.field-check input[type="checkbox"]{
+  width:26px;height:26px;min-height:0;accent-color:var(--green);flex:none;margin-top:.2rem;
+}
+.field-check label{font:400 .98rem/1.5 var(--sans);cursor:pointer;flex:1}
+.error-summary{
+  border:2px solid var(--error);background:var(--error-bg);color:var(--ink);
+  border-radius:10px;padding:1.1rem 1.3rem;margin-bottom:1.5rem;
+}
+.error-summary h3{color:var(--error);font:600 1.05rem var(--sans);margin:0 0 .4rem}
+.error-summary ul{margin:0;padding-left:1.1rem}
+.error-summary a{color:var(--error);font:500 .95rem var(--sans)}
+.form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem}
+.noscript-box{
+  border:2px solid var(--camellia);border-radius:10px;background:var(--card);
+  padding:1rem 1.2rem;margin-bottom:1.25rem;
+}
+
+/* Confirmation */
+.confirm{
+  background:var(--green-tint);border:1.5px solid var(--green);
+  border-radius:var(--radius);padding:clamp(1.3rem,3vw,2.2rem);margin-top:1.75rem;
+}
+.confirm h2{font-size:clamp(1.5rem,2vw + 1rem,2rem)}
+.confirm-kicker{font:700 .78rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--green-dark);margin-bottom:.4rem}
+.summary{margin:1.25rem 0 1.5rem}
+.summary dt{font:600 .8rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-top:.85rem}
+.summary dd{margin:.1rem 0 0;font-size:1.05rem;overflow-wrap:anywhere}
+.summary dd.multiline{white-space:pre-line}
+.confirm .actions{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin-bottom:1rem}
+.status{font:500 .95rem var(--sans);color:var(--green-dark);min-height:1.4em;margin-bottom:0}
+.confirm .hint a{overflow-wrap:anywhere}
+
+/* Footer */
+.site-footer{background:var(--green-dark);color:#f3eee4;padding:2.5rem 1.25rem 2rem;margin-top:2rem}
+.footer-inner{max-width:72rem;margin:0 auto}
+.footer-inner p{color:#f3eee4}
+.site-footer a{color:#f3eee4}
+.footer-small{font:400 .85rem var(--sans);color:#cfc7b6}
+.tsubaki-line{font-size:1.15rem}
+.tsubaki-line span[lang="ja"]{color:#e8b6ab}
+
+/* Motion & contrast preferences */
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .button,.site-nav a{transition:background-color .15s ease,color .15s ease}
+}
+@media (prefers-contrast:more){
+  :root{--line:#6b6155;--line-strong:#4d463c}
+  .facts-card,.shop-card,.hours-card,.policy-card,.form-card,.confirm{border-width:2px}
+}
+@media (max-width:480px){
+  .hero-facts{gap:.35rem 1.2rem}
+  .form-actions .button{width:100%}
+  .confirm .actions .button{width:100%}
+}
+@media print{
+  .site-header,.hero-actions,.form-card,.skip-link{display:none}
+  body{background:#fff}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <g fill="#b23a2a">
+          <ellipse cx="16" cy="8.4" rx="4.3" ry="6.1"/>
+          <ellipse cx="16" cy="8.4" rx="4.3" ry="6.1" transform="rotate(72 16 16)"/>
+          <ellipse cx="16" cy="8.4" rx="4.3" ry="6.1" transform="rotate(144 16 16)"/>
+          <ellipse cx="16" cy="8.4" rx="4.3" ry="6.1" transform="rotate(216 16 16)"/>
+          <ellipse cx="16" cy="8.4" rx="4.3" ry="6.1" transform="rotate(288 16 16)"/>
+        </g>
+        <circle cx="16" cy="16" r="3" fill="#e3b23c"/>
+      </svg>
+      <span class="brand-name">Tsubaki</span>
+      <span class="brand-sub">Tea Room</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#experience">The experience</a></li>
+        <li><a href="#teas">The teas</a></li>
+        <li><a href="#take-home">Take home</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a class="cta" href="#reserve">Request a seat</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero-inner">
+      <span class="kanji" aria-hidden="true">椿</span>
+      <p class="kicker">London · reservation only</p>
+      <h1 id="hero-h">Ninety minutes of quiet, poured cup by cup.</h1>
+      <p class="lede">Tsubaki is an eight-seat tea room. One seating, one host, and a slow ceremony built around single-origin teas from the gardens of Japan and Taiwan. Come for the tea; leave a little lighter.</p>
+      <ul class="hero-facts">
+        <li><strong>Eight</strong> seats</li>
+        <li><strong>90</strong> minutes</li>
+        <li><strong>£45</strong> per person</li>
+        <li><strong>Tue–Sun</strong> closed Mondays</li>
+      </ul>
+      <div class="hero-actions">
+        <a class="button" href="#reserve">Request a seat</a>
+        <a class="button button-ghost" href="#teas">See the teas</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="section" id="experience" aria-labelledby="experience-h">
+    <div class="section-inner">
+      <p class="kicker">The experience</p>
+      <h2 id="experience-h">A seat at the counter, and nowhere to be.</h2>
+      <div class="split">
+        <div>
+          <p class="lede">We seat eight guests at a time, so every pot is poured for you, not for a queue. The ninety minutes move through three teas and a seasonal sweet, with the story of each leaf between steeps.</p>
+          <ol class="steps">
+            <li><strong>A welcome steep.</strong> You settle in with a bright, freshly steeped sencha while we talk through where the afternoon will go.</li>
+            <li><strong>The ceremony.</strong> Your host prepares matcha in a chawan, or brews Taiwanese oolongs gongfu-style, depending on the day's teas. Questions are welcome — most of our guests ask plenty.</li>
+            <li><strong>A slow finish.</strong> A seasonal sweet, a final pour, and no hurry at the door.</li>
+          </ol>
+        </div>
+        <aside class="facts-card" aria-label="At a glance">
+          <h3>At a glance</h3>
+          <dl>
+            <dt>Seats</dt><dd>Eight, at one counter</dd>
+            <dt>Length</dt><dd>90 minutes</dd>
+            <dt>Price</dt><dd>£45 per person</dd>
+            <dt>Includes</dt><dd>Three teas &amp; a seasonal sweet</dd>
+            <dt>Days</dt><dd>Tuesday – Sunday</dd>
+            <dt>Booking</dt><dd>Reservation only</dd>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teas -->
+  <section class="section section-alt" id="teas" aria-labelledby="teas-h">
+    <div class="section-inner">
+      <p class="kicker">From the leaf</p>
+      <h2 id="teas-h">This season's teas</h2>
+      <p class="lede">Menus turn over with the seasons, and we only pour leaf whose garden we can name. Every seating includes three of the teas below, chosen by your host on the day.</p>
+      <div class="tea-grid">
+        <div class="tea-col">
+          <h3>Japan</h3>
+          <div class="tea">
+            <h4>Gyokuro<span class="origin">Uji, Kyoto</span></h4>
+            <p>Shaded for three weeks before picking. Deep, soupy umami with a sweet, marine finish — the tea we whisper in front of.</p>
+          </div>
+          <div class="tea">
+            <h4>Sencha<span class="origin">Yame, Fukuoka</span></h4>
+            <p>Steamed and bright. Fresh-cut grass, a squeeze of citrus pith, and the clean bitterness that makes sencha sencha.</p>
+          </div>
+          <div class="tea">
+            <h4>Hojicha<span class="origin">Roasted in Kyoto</span></h4>
+            <p>Low in caffeine, all warmth: caramel, chestnut, and toasted grain. Our gentle closer for evening seatings.</p>
+          </div>
+        </div>
+        <div class="tea-col">
+          <h3>Taiwan</h3>
+          <div class="tea">
+            <h4>Alishan High Mountain Oolong<span class="origin">Chiayi</span></h4>
+            <p>Grown above the clouds. Creamy, alpine and floral, with a lilac sweetness that carries across many steeps.</p>
+          </div>
+          <div class="tea">
+            <h4>Dong Ding Oolong<span class="origin">Nantou</span></h4>
+            <p>Traditionally roasted. Orchid over toasted grain, round and restful — a tea for the middle of the ceremony.</p>
+          </div>
+          <div class="tea">
+            <h4>Red Jade Black Tea<span class="origin">Yuchi, cultivar #18</span></h4>
+            <p>Taiwan's famous hybrid of assamica and wild tea. Warm notes of mint, cinnamon and wild honey.</p>
+          </div>
+        </div>
+      </div>
+      <p class="footnote">Allergies? Tell us in your reservation request. Caffeine-sensitive guests can be steered toward hojicha and lighter oolongs throughout.</p>
+    </div>
+  </section>
+
+  <!-- Take home -->
+  <section class="section" id="take-home" aria-labelledby="take-home-h">
+    <div class="section-inner">
+      <p class="kicker">Take a little home</p>
+      <h2 id="take-home-h">Tea to go, cups to keep.</h2>
+      <p class="lede">Everything we pour is available by the tin, alongside small-batch cups made for us by hand. Ask at the counter after your seating — the counter is open to everyone, no reservation needed.</p>
+      <div class="shop-grid">
+        <div class="shop-card">
+          <div class="icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <ellipse cx="12" cy="5.5" rx="7" ry="2.4"/>
+              <path d="M5 5.5v13c0 1.3 3.1 2.4 7 2.4s7-1.1 7-2.4v-13"/>
+              <path d="M5 12c0 1.3 3.1 2.4 7 2.4s7-1.1 7-2.4"/>
+            </svg>
+          </div>
+          <h3>Loose-leaf tea</h3>
+          <p>The teas poured at today's seating, weighed into 50&nbsp;g tins with brewing notes on the label. Gyokuro to hojicha, Alishan to Red Jade.</p>
+          <p class="price">From £12 per 50 g tin</p>
+        </div>
+        <div class="shop-card">
+          <div class="icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false">
+              <path d="M4 9.5h12v4.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9.5z"/>
+              <path d="M16 10.5h1.4a2.5 2.5 0 0 1 0 5H16"/>
+              <path d="M7.5 6.5c0-1.2 1-1.2 1-2.4M11 6.5c0-1.2 1-1.2 1-2.4"/>
+            </svg>
+          </div>
+          <h3>Handmade cups</h3>
+          <p>Thrown and glazed by hand in a two-person studio, made to sit warmly in the palm. No two are alike — pick the one that picks you.</p>
+          <p class="price">From £34 per cup</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section class="section section-alt" id="visit" aria-labelledby="visit-h">
+    <div class="section-inner">
+      <p class="kicker">Visit</p>
+      <h2 id="visit-h">Finding us, and how bookings work.</h2>
+      <div class="visit-grid">
+        <div class="hours-card">
+          <h3>Where &amp; when</h3>
+          <!-- REPLACE-CONTACT: update the address below for your venue -->
+          <address>
+            Tsubaki Tea Room<br>
+            6 Camellia Yard, London EC1R 4DL
+          </address>
+          <dl>
+            <dt>Seatings (90 minutes each)</dt>
+            <dd>Tuesday – Sunday: <time datetime="11:00">11:00</time>, <time datetime="14:00">14:00</time>, <time datetime="16:30">16:30</time>, <time datetime="18:30">18:30</time></dd>
+            <dt>Retail counter</dt>
+            <dd>Tuesday – Sunday, 10:00 – 18:00, no booking needed</dd>
+            <dt>Closed</dt>
+            <dd>Mondays (and bank holidays)</dd>
+            <dt>Contact</dt>
+            <dd>
+              <!-- REPLACE-CONTACT: your real email and phone -->
+              <a href="mailto:reservations@tsubakitearoom.co.uk">reservations@tsubakitearoom.co.uk</a><br>
+              <a href="tel:+442079460824">020 7946 0824</a>
+            </dd>
+          </dl>
+        </div>
+        <div class="policy-card">
+          <h3>Good to know</h3>
+          <ul>
+            <li>Seats are £45 per person, including three teas and a seasonal sweet.</li>
+            <li>Change or cancel free of charge up to 48 hours before your seating.</li>
+            <li>We welcome guests aged 12 and over — the room is small and quiet by design.</li>
+            <li>Tell us about allergies, occasions or access needs when you request; we'll make it work.</li>
+            <li>Parties of more than eight: email us and we'll see what we can do.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reserve -->
+  <section class="section" id="reserve" aria-labelledby="reserve-h">
+    <div class="section-inner">
+      <p class="kicker">Reservations</p>
+      <h2 id="reserve-h">Request a seat.</h2>
+      <p class="lede">Reservations are by request: send us your preferred date and seating, and we'll reply within one working day (Tuesday–Sunday). Your seats are only confirmed when we reply by email.</p>
+
+      <noscript>
+        <div class="noscript-box">
+          <p><strong>Our request form needs JavaScript.</strong> You can still book: email <a href="mailto:reservations@tsubakitearoom.co.uk">reservations@tsubakitearoom.co.uk</a> or call <a href="tel:+442079460824">020 7946 0824</a> with your name, party size, date and preferred seating time.</p>
+        </div>
+      </noscript>
+
+      <!-- Fallback: without JavaScript this form falls back to a mailto submission -->
+      <form class="form-card" id="res-form" action="mailto:reservations@tsubakitearoom.co.uk" method="post" enctype="text/plain">
+
+        <div class="error-summary" id="error-summary" tabindex="-1" aria-labelledby="error-summary-h" hidden>
+          <h3 id="error-summary-h">There is a problem</h3>
+          <p style="margin-bottom:.4rem">Please check the following and try again:</p>
+          <ul id="error-summary-list"></ul>
+        </div>
+
+        <fieldset>
+          <legend>Your visit</legend>
+          <div class="grid grid-3">
+            <div class="field">
+              <label for="f-party">Number of guests</label>
+              <p class="hint" id="hint-party">One to eight — that's the whole room.</p>
+              <select id="f-party" name="guests" required aria-describedby="hint-party err-party">
+                <option value="1">1 guest</option>
+                <option value="2" selected>2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+                <option value="5">5 guests</option>
+                <option value="6">6 guests</option>
+                <option value="7">7 guests</option>
+                <option value="8">8 guests</option>
+              </select>
+              <p class="err" id="err-party"></p>
+              <p class="hint" id="party-note" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="f-date">Date</label>
+              <p class="hint" id="hint-date">Closed Mondays. Requests taken 1–90 days ahead.</p>
+              <input class="input" type="date" id="f-date" name="date" required aria-describedby="hint-date err-date">
+              <p class="err" id="err-date"></p>
+            </div>
+            <div class="field">
+              <label for="f-session">Seating time</label>
+              <p class="hint" id="hint-session">Each seating lasts 90 minutes.</p>
+              <select id="f-session" name="seating" required aria-describedby="hint-session err-session">
+                <option value="" selected>Choose a seating…</option>
+                <option value="11:00">11:00 – 12:30</option>
+                <option value="14:00">14:00 – 15:30</option>
+                <option value="16:30">16:30 – 18:00</option>
+                <option value="18:30">18:30 – 20:00</option>
+              </select>
+              <p class="err" id="err-session"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your details</legend>
+          <div class="grid grid-3">
+            <div class="field">
+              <label for="f-name">Name</label>
+              <input class="input" type="text" id="f-name" name="name" required autocomplete="name" aria-describedby="err-name">
+              <p class="err" id="err-name"></p>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <p class="hint" id="hint-email">We confirm your seats by email.</p>
+              <input class="input" type="email" id="f-email" name="email" required autocomplete="email" spellcheck="false" aria-describedby="hint-email err-email">
+              <p class="err" id="err-email"></p>
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone <span style="font-weight:400">(optional)</span></label>
+              <p class="hint" id="hint-phone">Only used if we can't reach you by email.</p>
+              <input class="input" type="tel" id="f-phone" name="phone" autocomplete="tel" aria-describedby="hint-phone err-phone">
+              <p class="err" id="err-phone"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Anything we should know? <span style="font-weight:400;font-size:.9em;color:var(--ink-soft)">(optional)</span></legend>
+          <div class="field">
+            <label for="f-notes">Allergies, occasions, tea preferences</label>
+            <p class="hint" id="hint-notes">Up to 500 characters.</p>
+            <textarea id="f-notes" name="notes" maxlength="500" rows="4" aria-describedby="hint-notes err-notes" placeholder="e.g. allergic to nuts; celebrating a birthday; we love roasted oolongs"></textarea>
+            <p class="err" id="err-notes"></p>
+            <p class="hint counter" id="notes-counter" aria-hidden="true"><span id="notes-count">0</span>/500</p>
+          </div>
+          <div class="field-check">
+            <input type="checkbox" id="f-consent" name="understands-request" required aria-describedby="err-consent">
+            <label for="f-consent">I understand this is a request, not a confirmed booking — my seats are confirmed only when Tsubaki replies by email.</label>
+          </div>
+          <p class="err" id="err-consent"></p>
+        </fieldset>
+
+        <div class="form-actions">
+          <button class="button" type="submit">Send reservation request</button>
+          <p class="hint" style="margin:0">We reply within one working day.</p>
+        </div>
+      </form>
+
+      <!-- Confirmation panel (filled by script) -->
+      <div class="confirm" id="confirm" tabindex="-1" hidden aria-labelledby="confirm-h">
+        <p class="confirm-kicker">Request prepared</p>
+        <h2 id="confirm-h">Thank you<span id="c-thanks-name"></span>.</h2>
+        <p>Your request is ready to send. Send it to us by email — we reply within one working day, and your seats are only confirmed when we do.</p>
+        <dl class="summary">
+          <dt>Reference</dt><dd id="c-ref"></dd>
+          <dt>Guests</dt><dd id="c-party"></dd>
+          <dt>Date</dt><dd id="c-date"></dd>
+          <dt>Seating</dt><dd id="c-session"></dd>
+          <dt>Name</dt><dd id="c-name"></dd>
+          <dt>Email</dt><dd id="c-email"></dd>
+          <dt>Phone</dt><dd id="c-phone"></dd>
+          <dt>Notes</dt><dd id="c-notes" class="multiline"></dd>
+        </dl>
+        <div class="actions">
+          <a class="button" id="c-mail" href="#reserve">Open email app to send</a>
+          <button class="button button-ghost" id="c-copy" type="button">Copy request details</button>
+          <button class="button-linkish" id="c-again" type="button">Start a new request</button>
+        </div>
+        <p class="hint">If your email app doesn't open, write to <a href="mailto:reservations@tsubakitearoom.co.uk">reservations@tsubakitearoom.co.uk</a> or call <a href="tel:+442079460824">020 7946 0824</a>.</p>
+        <p class="status" id="c-status" role="status"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="tsubaki-line"><span lang="ja" aria-hidden="true">椿</span> Tsubaki — the winter camellia, which blooms when everything else waits.</p>
+    <p>Tsubaki Tea Room · 6 Camellia Yard, London EC1R 4DL · <a href="tel:+442079460824">020 7946 0824</a> · <a href="mailto:reservations@tsubakitearoom.co.uk">reservations@tsubakitearoom.co.uk</a></p>
+    <p class="footer-small">© <span id="year">2025</span> Tsubaki Tea Room. This site sets no cookies and makes no external requests.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     Constants & helpers
+  ------------------------------------------------------------------ */
+  var CLOSED_WEEKDAY = 1;   // Monday
+  var ADV_MIN_DAYS   = 1;   // request at least tomorrow
+  var ADV_MAX_DAYS   = 90;  // up to 90 days ahead
+  var MAX_NOTES      = 500;
+  var CONTACT_EMAIL  = 'reservations@tsubakitearoom.co.uk'; // REPLACE-CONTACT
+
+  var SESSIONS = [
+    { id: '11:00', label: '11:00 – 12:30' },
+    { id: '14:00', label: '14:00 – 15:30' },
+    { id: '16:30', label: '16:30 – 18:00' },
+    { id: '18:30', label: '18:30 – 20:00' }
+  ];
+
+  var M = {
+    dateEmpty:  'Choose a date.',
+    dateBad:    'That date doesn\u2019t look valid — please check it.',
+    dateMin:    'Please pick a date at least one day ahead.',
+    dateMax:    'We take requests up to 90 days ahead.',
+    dateClosed: 'We\u2019re closed on Mondays — please pick another day.',
+    partyEmpty: 'Choose how many guests are coming.',
+    partyRange: 'We seat one to eight guests per seating.',
+    session:    'Choose a seating time.',
+    nameEmpty:  'Please tell us your name.',
+    nameLong:   'Names are limited to 80 characters.',
+    nameLetters:'Please write your name using letters (any alphabet is welcome).',
+    emailEmpty: 'We need an email address to confirm your seat.',
+    emailBad:   'That email address doesn\u2019t look right — please check it.',
+    phoneBad:   'That phone number doesn\u2019t look right — digits only, with an optional +.',
+    notesLong:  'Please keep notes to 500 characters or fewer.',
+    consent:    'Please tick the box to confirm you understand this is a request.'
+  };
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+
+  function pad2(n) { return String(n).length < 2 ? '0' + n : String(n); }
+
+  function startOfDay(d) {
+    var x = new Date(d.getTime());
+    x.setHours(0, 0, 0, 0);
+    return x;
+  }
+  function addDays(d, n) {
+    var x = new Date(d.getTime());
+    x.setDate(x.getDate() + n); // DST-safe (arithmetic on the calendar, not ms)
+    return x;
+  }
+  function toYMD(d) {
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  // Strict yyyy-mm-dd parser; returns a local-midnight Date or null.
+  // Round-trips the components so impossible dates (30 Feb) are rejected.
+  function parseYMD(s) {
+    if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+    var p = s.split('-');
+    var y = +p[0], m = +p[1], d = +p[2];
+    var dt = new Date(y, m - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+  function fmtLong(d) {
+    try {
+      return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    } catch (e) {
+      return toYMD(d);
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Validators — each returns '' when valid, or an error message
+  ------------------------------------------------------------------ */
+  var validators = {
+    party: function (v) {
+      if (!v) return M.partyEmpty;
+      var n = Number(v);
+      if (!isFinite(n) || Math.floor(n) !== n || n < 1 || n > 8) return M.partyRange;
+      return '';
+    },
+    date: function (v) {
+      if (!v) return M.dateEmpty;
+      var d = parseYMD(v);
+      if (!d) return M.dateBad;
+      var today = startOfDay(new Date());
+      if (d < addDays(today, ADV_MIN_DAYS)) return M.dateMin;
+      if (d > addDays(today, ADV_MAX_DAYS)) return M.dateMax;
+      if (d.getDay() === CLOSED_WEEKDAY) return M.dateClosed;
+      return '';
+    },
+    session: function (v) {
+      if (!v) return M.session;
+      for (var i = 0; i < SESSIONS.length; i++) {
+        if (SESSIONS[i].id === v) return '';
+      }
+      return M.session;
+    },
+    name: function (v) {
+      var t = (v || '').trim();
+      if (!t) return M.nameEmpty;
+      if (t.length > 80) return M.nameLong;
+      if (!/\p{L}/u.test(t)) return M.nameLetters;
+      return '';
+    },
+    email: function (v) {
+      var t = (v || '').trim();
+      if (!t) return M.emailEmpty;
+      if (t.length > 254 || t.indexOf('..') !== -1) return M.emailBad;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t)) return M.emailBad;
+      return '';
+    },
+    phone: function (v) {
+      var t = (v || '').trim();
+      if (!t) return ''; // optional
+      var digits = t.replace(/[\s().\-\u2013]/g, '');
+      if (!/^\+?\d{7,15}$/.test(digits)) return M.phoneBad;
+      return '';
+    },
+    notes: function (v) {
+      var t = v || '';
+      return t.length > MAX_NOTES ? M.notesLong : '';
+    },
+    consent: function (checked) {
+      return checked ? '' : M.consent;
+    }
+  };
+
+  /* ------------------------------------------------------------------
+     DOM wiring
+  ------------------------------------------------------------------ */
+  var form      = $('#res-form');
+  if (!form) return; // page malformed; do nothing rather than crash
+
+  var summary   = $('#error-summary');
+  var sumList   = $('#error-summary-list');
+  var confirmEl = $('#confirm');
+  var dateInput = $('#f-date');
+  var notesEl   = $('#f-notes');
+  var partyEl   = $('#f-party');
+  var statusEl  = $('#c-status');
+
+  var fields = [
+    { key: 'party',   el: partyEl,         kind: 'value'   },
+    { key: 'date',    el: dateInput,       kind: 'value'   },
+    { key: 'session', el: $('#f-session'), kind: 'value'   },
+    { key: 'name',    el: $('#f-name'),    kind: 'value'   },
+    { key: 'email',   el: $('#f-email'),   kind: 'value'   },
+    { key: 'phone',   el: $('#f-phone'),   kind: 'value'   },
+    { key: 'notes',   el: notesEl,         kind: 'value'   },
+    { key: 'consent', el: $('#f-consent'), kind: 'checked' }
+  ].filter(function (f) { return f.el; });
+
+  form.noValidate = true; // our validation is more helpful than the browser's
+
+  function readField(f) { return f.kind === 'checked' ? f.el.checked : f.el.value; }
+
+  function setFieldError(f, msg) {
+    var errEl = document.getElementById('err-' + f.key);
+    if (!errEl) return;
+    if (msg) {
+      errEl.textContent = msg;
+      f.el.setAttribute('aria-invalid', 'true');
+    } else {
+      errEl.textContent = '';
+      f.el.removeAttribute('aria-invalid');
+    }
+  }
+
+  function validateField(f) {
+    var msg = validators[f.key](readField(f));
+    setFieldError(f, msg);
+    return msg;
+  }
+
+  function clearAllErrors() {
+    fields.forEach(function (f) { setFieldError(f, ''); });
+    summary.hidden = true;
+  }
+
+  /* Date picker bounds: tomorrow (skipping Monday) through 90 days out. */
+  function refreshBounds() {
+    if (!dateInput) return;
+    var today = startOfDay(new Date());
+    var min = addDays(today, ADV_MIN_DAYS);
+    while (min.getDay() === CLOSED_WEEKDAY) min = addDays(min, 1);
+    dateInput.min = toYMD(min);
+    dateInput.max = toYMD(addDays(today, ADV_MAX_DAYS));
+  }
+  refreshBounds();
+  if (dateInput) dateInput.addEventListener('focus', refreshBounds); // page left open past midnight
+
+  /* Gentle live validation: on blur, and on input once a field has an error */
+  fields.forEach(function (f) {
+    f.el.addEventListener('blur', function () {
+      if (readField(f) !== '' && readField(f) !== false) validateField(f);
+      else if (f.el.getAttribute('aria-invalid')) validateField(f);
+    });
+    var recheck = function () {
+      if (f.el.getAttribute('aria-invalid')) validateField(f);
+    };
+    f.el.addEventListener('input', recheck);
+    f.el.addEventListener('change', recheck);
+  });
+
+  /* Notes character counter (maxlength enforces the cap; counter informs) */
+  var countEl = $('#notes-count');
+  var counterEl = $('#notes-counter');
+  function updateCounter() {
+    if (!notesEl || !countEl) return;
+    var len = notesEl.value.length;
+    countEl.textContent = String(len);
+    if (counterEl) counterEl.classList.toggle('near-limit', len > MAX_NOTES - 50);
+  }
+  if (notesEl) {
+    notesEl.addEventListener('input', updateCounter);
+    updateCounter();
+  }
+
+  /* Whole-room microcopy */
+  var partyNote = $('#party-note');
+  if (partyEl && partyNote) {
+    partyEl.addEventListener('change', function () {
+      partyNote.textContent = partyEl.value === '8'
+        ? 'A party of eight — you\u2019ll have the room to yourselves.'
+        : '';
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Error summary (accessible pattern: focus a summary of linked errors)
+  ------------------------------------------------------------------ */
+  function showSummary(errors) {
+    if (!summary || !sumList) return;
+    sumList.textContent = '';
+    errors.forEach(function (item) {
+      var li = document.createElement('li');
+      var a  = document.createElement('a');
+      a.href = '#' + item.f.el.id;
+      a.textContent = item.msg;
+      a.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        item.f.el.focus();
+      });
+      li.appendChild(a);
+      sumList.appendChild(li);
+    });
+    summary.hidden = false;
+    summary.focus();
+  }
+
+  /* ------------------------------------------------------------------
+     Submission
+  ------------------------------------------------------------------ */
+  var lastSummaryText = '';
+
+  function makeRef(dateStr) {
+    var d = parseYMD(dateStr) || new Date();
+    var seed = String(d.getFullYear()).slice(2) + pad2(d.getMonth() + 1) + pad2(d.getDate());
+    var rnd = Math.random().toString(36).slice(2, 5).toUpperCase().replace(/[^A-Z0-9]/g, '');
+    while (rnd.length < 3) rnd += 'X';
+    return 'TS-' + seed + '-' + rnd;
+  }
+
+  function sanitized(s) { // strip CR/LF & control chars (header-injection guard)
+    return String(s || '').replace(/[\r\n]+/g, ' ').replace(/[\u0000-\u001f\u007f]/g, '').trim();
+  }
+
+  function buildConfirmation() {
+    var val = function (id) { var el = document.getElementById(id); return el ? el.value : ''; };
+    var name    = sanitized(val('f-name'));
+    var email   = sanitized(val('f-email'));
+    var phoneRaw = (val('f-phone') || '').trim();
+    var party   = val('f-party');
+    var dateStr = val('f-date');
+    var session = val('f-session');
+    var notes   = val('f-notes') || '';
+    var ref     = makeRef(dateStr);
+    var dateObj = parseYMD(dateStr) || new Date();
+
+    var sessionLabel = session;
+    for (var i = 0; i < SESSIONS.length; i++) {
+      if (SESSIONS[i].id === session) { sessionLabel = SESSIONS[i].label; break; }
+    }
+    var dateLong  = fmtLong(dateObj);
+    var partyText = party + (party === '1' ? ' guest' : ' guests');
+
+    var setText = function (id, text) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = text;
+    };
+    setText('c-thanks-name', name ? ', ' + name : '');
+    setText('c-ref', ref);
+    setText('c-party', partyText);
+    setText('c-date', dateLong);
+    setText('c-session', sessionLabel);
+    setText('c-name', name);
+    setText('c-email', email);
+    setText('c-phone', phoneRaw || '(not given)');
+    setText('c-notes', notes.trim() || '(none)');
+
+    var lines = [
+      'Reservation request \u2014 Tsubaki Tea Room',
+      'Reference: ' + ref,
+      '',
+      'Name: ' + name,
+      'Email: ' + email,
+      'Phone: ' + (phoneRaw || '(not given)'),
+      'Guests: ' + partyText,
+      'Date: ' + dateLong,
+      'Seating: ' + sessionLabel + ' (90 minutes)',
+      '',
+      'Notes:',
+      (notes.trim() || '(none)')
+    ];
+    lastSummaryText = lines.join('\n');
+
+    var mailLink = $('#c-mail');
+    if (mailLink) {
+      var subject = sanitized('Reservation request ' + ref + ' \u2014 ' + name);
+      mailLink.href = 'mailto:' + CONTACT_EMAIL +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(lastSummaryText.replace(/\n/g, '\r\n'));
+    }
+    if (statusEl) statusEl.textContent = '';
+    return ref;
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    refreshBounds();
+
+    var errors = [];
+    fields.forEach(function (f) {
+      var msg = validateField(f);
+      if (msg) errors.push({ f: f, msg: msg });
+    });
+
+    if (errors.length) {
+      showSummary(errors);
+      return;
+    }
+
+    summary.hidden = true;
+    buildConfirmation();
+    form.hidden = true;
+    confirmEl.hidden = false;
+    confirmEl.focus();
+  });
+
+  /* Copy button, with clipboard fallback */
+  var copyBtn = $('#c-copy');
+  function announce(msg) {
+    if (!statusEl) return;
+    statusEl.textContent = msg;
+    window.setTimeout(function () {
+      if (statusEl.textContent === msg) statusEl.textContent = '';
+    }, 8000);
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.className = 'visually-hidden';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var done = function (ok) {
+        announce(ok
+          ? 'Copied \u2014 paste it into an email to ' + CONTACT_EMAIL + '.'
+          : 'Couldn\u2019t copy automatically \u2014 please copy the details above by hand.');
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(lastSummaryText)
+          .then(function () { done(true); })
+          .catch(function () { done(legacyCopy(lastSummaryText)); });
+      } else {
+        done(legacyCopy(lastSummaryText));
+      }
+    });
+  }
+
+  /* Start over */
+  var againBtn = $('#c-again');
+  if (againBtn) {
+    againBtn.addEventListener('click', function () {
+      confirmEl.hidden = true;
+      clearAllErrors();
+      form.reset();
+      if (notesEl) updateCounter();
+      if (partyNote) partyNote.textContent = '';
+      refreshBounds();
+      form.hidden = false;
+      var first = $('#f-party');
+      if (first) first.focus();
+    });
+  }
+
+  /* Footer year */
+  var yearEl = $('#year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  /* ------------------------------------------------------------------
+     Edge-case self-tests — run with index.html?selftest
+     (results go to the browser console; never runs otherwise)
+  ------------------------------------------------------------------ */
+  function runSelfTests() {
+    var results = [];
+    function eq(name, got, want) {
+      results.push({ test: name, pass: Object.is(got, want), got: String(got), want: String(want) });
+    }
+    function ok(name, cond) {
+      results.push({ test: name, pass: !!cond, got: String(!!cond), want: 'true' });
+    }
+
+    var today = startOfDay(new Date());
+
+    // --- date validator ---
+    eq('date: empty', validators.date(''), M.dateEmpty);
+    eq('date: garbage', validators.date('not-a-date'), M.dateBad);
+    eq('date: unpadded', validators.date('2025-3-4'), M.dateBad);
+    eq('date: 30 Feb rejected', validators.date('2025-02-30'), M.dateBad);
+    eq('date: today too soon', validators.date(toYMD(today)), M.dateMin);
+    eq('date: yesterday', validators.date(toYMD(addDays(today, -1))), M.dateMin);
+    eq('date: +91 too far', validators.date(toYMD(addDays(today, 91))), M.dateMax);
+
+    var tmr = addDays(today, ADV_MIN_DAYS);
+    eq('date: tomorrow', validators.date(toYMD(tmr)),
+       tmr.getDay() === CLOSED_WEEKDAY ? M.dateClosed : '');
+
+    var mon = addDays(today, 1);
+    while (mon.getDay() !== CLOSED_WEEKDAY) mon = addDays(mon, 1);
+    eq('date: Monday closed', validators.date(toYMD(mon)), M.dateClosed);
+
+    var tue = addDays(today, 1);
+    while (tue.getDay() !== 2) tue = addDays(tue, 1);
+    eq('date: Tuesday ok', validators.date(toYMD(tue)), '');
+
+    var far = addDays(today, 40);
+    eq('date: +40 ok unless Monday', validators.date(toYMD(far)),
+       far.getDay() === CLOSED_WEEKDAY ? M.dateClosed : '');
+
+    // --- party ---
+    eq('party: empty', validators.party(''), M.partyEmpty);
+    eq('party: 0', validators.party('0'), M.partyRange);
+    eq('party: 9', validators.party('9'), M.partyRange);
+    eq('party: 2.5', validators.party('2.5'), M.partyRange);
+    eq('party: NaN', validators.party('abc'), M.partyRange);
+    eq('party: -1', validators.party('-1'), M.partyRange);
+    eq('party: 1', validators.party('1'), '');
+    eq('party: 8', validators.party('8'), '');
+
+    // --- session ---
+    eq('session: empty', validators.session(''), M.session);
+    eq('session: bogus', validators.session('25:00'), M.session);
+    eq('session: 11:00', validators.session('11:00'), '');
+    eq('session: 18:30', validators.session('18:30'), '');
+
+    // --- name ---
+    eq('name: empty', validators.name(''), M.nameEmpty);
+    eq('name: spaces only', validators.name('   '), M.nameEmpty);
+    eq('name: too long', validators.name(new Array(82).join('a')), M.nameLong);
+    eq('name: digits only', validators.name('12345'), M.nameLetters);
+    eq('name: simple', validators.name('Aki Tanaka'), '');
+    eq('name: CJK', validators.name('\u738b\u5c0f\u660e'), '');
+    eq('name: hyphenated', validators.name('Anne-Marie O\u2019Neill'), '');
+
+    // --- email ---
+    eq('email: empty', validators.email(''), M.emailEmpty);
+    eq('email: no TLD dot', validators.email('a@b'), M.emailBad);
+    eq('email: space', validators.email('a b@c.co'), M.emailBad);
+    eq('email: double dot', validators.email('a@b..co'), M.emailBad);
+    eq('email: two @', validators.email('a@@b.co'), M.emailBad);
+    eq('email: normal', validators.email('tea@example.co.uk'), '');
+    eq('email: trimmed', validators.email('  tea@example.co.uk  '), '');
+    eq('email: plus tag', validators.email('tea+seat@example.com'), '');
+
+    // --- phone (optional) ---
+    eq('phone: empty ok', validators.phone(''), '');
+    eq('phone: uk spaced', validators.phone('020 7946 0824'), '');
+    eq('phone: international', validators.phone('+44 20 7946 0824'), '');
+    eq('phone: too short', validators.phone('123'), M.phoneBad);
+    eq('phone: letters', validators.phone('call me'), M.phoneBad);
+    eq('phone: double plus', validators.phone('++44 7946 082'), M.phoneBad);
+
+    // --- notes ---
+    eq('notes: 500 ok', validators.notes(new Array(501).join('x')), '');
+    eq('notes: 501 fails', validators.notes(new Array(502).join('x')), M.notesLong);
+
+    // --- consent ---
+    eq('consent: unchecked', validators.consent(false), M.consent);
+    eq('consent: checked', validators.consent(true), '');
+
+    // --- date helpers ---
+    eq('parseYMD: leap day ok', parseYMD('2024-02-29') === null, false);
+    eq('parseYMD: non-leap 29 Feb', parseYMD('2025-02-29'), null);
+    eq('parseYMD: garbage', parseYMD('2025-02-3O'), null);
+    eq('toYMD pads', toYMD(new Date(2025, 0, 5)), '2025-01-05');
+
+    var dst = addDays(new Date(2025, 2, 29), 1); // UK DST starts 30 Mar 2025
+    ok('addDays keeps midnight across DST', dst.getHours() === 0 && dst.getDate() === 30);
+    ok('fmtLong formats', /12 March 2025/.test(fmtLong(new Date(2025, 2, 12))));
+
+    var passed = results.filter(function (r) { return r.pass; }).length;
+    try { console.table(results); } catch (e) { /* older consoles */ }
+    console.info('Tsubaki self-test: ' + passed + '/' + results.length + ' passed.');
+    results.filter(function (r) { return !r.pass; }).forEach(function (r) {
+      console.error('FAIL: ' + r.test + ' (got "' + r.got + '", wanted "' + r.want + '")');
+    });
+    return { passed: passed, total: results.length, results: results };
+  }
+  window.runTsubakiSelfTests = runSelfTests;
+  try {
+    if (new URLSearchParams(window.location.search).has('selftest')) runSelfTests();
+  } catch (e) { /* never break the page over a test run */ }
+})();
+</script>
+</body>
+</html>

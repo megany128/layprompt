@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Boing Town is an indoor trampoline park with 60 trampolines, a foam pit, a dodgeball court, toddler sessions, and birthday parties for ages 5–12. Jump for $16 an hour.">
+<meta name="theme-color" content="#4c1d95">
+<title>Boing Town — Indoor Trampoline Park | Birthday Parties, Foam Pit &amp; Dodgeball</title>
+<!--
+  BOING TOWN — single-file website. No external assets; works offline.
+  TODO for the owner: replace the placeholder contact details below
+  (search this file for "555" and "Trampoline Way") with the real
+  phone number, email address, and street address.
+-->
+<style>
+  /* ============ Design tokens ============ */
+  :root{
+    --ink:#241a3f;
+    --muted:#5a5470;
+    --bg:#ffffff;
+    --card:#f6f4fc;
+    --border:#e2dcf4;
+    --primary:#6d28d9;
+    --primary-dark:#5b21b6;
+    --accent:#ffd23f;
+    --accent-hover:#f2c41c;
+    --pink:#db2777;
+    --teal:#0f766e;
+    --error:#b91c1c;
+    --error-bg:#fef2f2;
+    --success-bg:#ecfdf5;
+    --success-ink:#065f46;
+    --radius:1rem;
+    --shadow:0 10px 30px rgba(35,20,80,.08);
+  }
+
+  /* ============ Base ============ */
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+  }
+  h1,h2,h3{line-height:1.15;margin:0 0 .5em;font-weight:800;letter-spacing:-.01em}
+  p{margin:0 0 1rem}
+  a{color:var(--primary)}
+  img,svg{display:block}
+  section[id]{scroll-margin-top:4.75rem}
+  ::selection{background:var(--accent);color:var(--ink)}
+  :focus-visible{outline:3px solid var(--primary-dark);outline-offset:2px;border-radius:.25rem}
+
+  .wrap{width:100%;max-width:70rem;margin-inline:auto;padding-inline:clamp(1rem,4vw,2rem)}
+  .visually-hidden{
+    position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+  }
+  .skip-link{
+    position:absolute;left:1rem;top:-5rem;z-index:200;
+    background:var(--ink);color:#fff;padding:.8rem 1.25rem;border-radius:.6rem;
+    font-weight:700;text-decoration:none;transition:top .2s;
+  }
+  .skip-link:focus{top:1rem;color:#fff}
+
+  .kicker{
+    margin:0 0 .5rem;font-size:.8rem;font-weight:800;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--primary);
+  }
+  .section{padding-block:clamp(3rem,7vw,5rem)}
+  .section h2{font-size:clamp(1.8rem,4vw,2.5rem)}
+  .section-head{max-width:46rem;margin-bottom:2.25rem}
+  .section-head p{color:var(--muted);font-size:1.05rem}
+
+  /* ============ Buttons ============ */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    min-height:2.9rem;padding:.8rem 1.6rem;border-radius:.8rem;
+    border:2px solid transparent;cursor:pointer;text-decoration:none;
+    font:inherit;font-weight:800;font-size:1rem;line-height:1.2;text-align:center;
+  }
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:var(--primary-dark)}
+  .btn-accent{background:var(--accent);color:var(--ink)}
+  .btn-accent:hover{background:var(--accent-hover)}
+  .btn-ghost{border-color:rgba(255,255,255,.8);color:#fff;background:transparent}
+  .btn-ghost:hover{background:rgba(255,255,255,.14)}
+  .btn-outline{border-color:var(--primary);color:var(--primary);background:#fff}
+  .btn-outline:hover{background:var(--card)}
+  .btn-block{width:100%}
+  .btn[disabled]{opacity:.65;cursor:progress}
+
+  /* ============ Header / nav ============ */
+  .site-header{
+    position:sticky;top:0;z-index:100;background:#fff;
+    border-bottom:1px solid var(--border);box-shadow:0 1px 8px rgba(35,20,80,.05);
+  }
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4rem}
+  .brand{
+    display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;
+    font-weight:900;font-size:1.3rem;color:var(--ink);padding:.35rem 0;
+  }
+  .brand:hover{color:var(--primary)}
+  .brand-mark{width:2rem;height:2rem;flex:none}
+
+  /* Hamburger button: only ever shown when JS is available (html.js) and on small screens */
+  .menu-button{
+    display:none;align-items:center;gap:.5rem;
+    min-height:2.75rem;padding:.5rem .9rem;border-radius:.7rem;
+    border:2px solid var(--border);background:#fff;color:var(--ink);
+    font:inherit;font-weight:700;cursor:pointer;
+  }
+  .menu-button .bars{display:inline-block;width:22px}
+  .menu-button .bar{display:block;width:22px;height:2px;background:currentColor;margin:4px 0;border-radius:2px;transition:transform .2s,opacity .2s}
+  .menu-button[aria-expanded="true"] .bar:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .menu-button[aria-expanded="true"] .bar:nth-child(2){opacity:0}
+  .menu-button[aria-expanded="true"] .bar:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+  .primary-nav{
+    list-style:none;margin:0;padding:.5rem 0;
+    display:flex;flex-direction:column;gap:.15rem;
+  }
+  .primary-nav a{
+    display:block;padding:.7rem 1rem;border-radius:.6rem;
+    color:var(--ink);font-weight:700;text-decoration:none;
+  }
+  .primary-nav a:hover{background:var(--card);color:var(--primary)}
+  .primary-nav .nav-cta{
+    background:var(--accent);color:var(--ink);text-align:center;margin-top:.25rem;
+  }
+  .primary-nav .nav-cta:hover{background:var(--accent-hover);color:var(--ink)}
+
+  /* Collapsible behaviour only when JS is on */
+  html.js .menu-button{display:inline-flex}
+  html.js .primary-nav{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    background:#fff;padding:.75rem clamp(1rem,4vw,2rem) 1rem;
+    border-bottom:1px solid var(--border);box-shadow:0 18px 30px rgba(35,20,80,.12);
+  }
+  html.js .primary-nav.open{display:flex}
+
+  @media (min-width:48rem){
+    html.js .menu-button,.menu-button{display:none}
+    html.js .primary-nav,.primary-nav{
+      display:flex;position:static;flex-direction:row;align-items:center;
+      gap:.25rem;padding:0;border:0;box-shadow:none;background:transparent;
+    }
+    .primary-nav .nav-cta{margin-top:0;margin-left:.5rem;padding:.55rem 1.1rem}
+  }
+
+  /* ============ Hero ============ */
+  .hero{
+    position:relative;overflow:hidden;color:#fff;
+    background:linear-gradient(135deg,#3b1476 0%,#5b21b6 55%,#7c3aed 100%);
+    padding-block:clamp(3.5rem,9vw,6.5rem);
+  }
+  .hero :focus-visible{outline-color:var(--accent)}
+  .hero-inner{position:relative;z-index:1}
+  .hero .kicker{color:var(--accent)}
+  .hero h1{font-size:clamp(2.3rem,7vw,4.2rem);max-width:14ch}
+  .hero h1 .pop{color:var(--accent)}
+  .hero .lede{max-width:42rem;font-size:clamp(1.05rem,2.2vw,1.3rem);color:#ece7fb}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin:1.75rem 0 2.25rem}
+  .hero-stats{
+    list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:1rem 2.75rem;
+  }
+  .hero-stats strong{display:block;font-size:1.9rem;color:var(--accent);line-height:1.1}
+  .hero-stats span{font-size:.95rem;color:#dcd5f5}
+  .hero a{color:#fff}
+
+  .hero-decor{position:absolute;inset:0;pointer-events:none}
+  .bounce-dot{position:absolute;border-radius:50%;animation:bob 5.5s ease-in-out infinite}
+  .dot-1{width:110px;height:110px;left:-32px;top:16%;background:rgba(255,255,255,.10);animation-duration:6.5s}
+  .dot-2{width:56px;height:56px;right:9%;top:18%;background:rgba(255,210,63,.5);animation-delay:.8s}
+  .dot-3{width:84px;height:84px;right:-24px;bottom:12%;background:rgba(236,72,153,.35);animation-delay:1.6s}
+  .dot-4{width:34px;height:34px;left:14%;bottom:16%;background:rgba(255,255,255,.25);animation-duration:4.4s;animation-delay:.4s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+
+  /* ============ Cards & grids ============ */
+  .grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr))}
+  .card{
+    background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+    padding:1.6rem;box-shadow:var(--shadow);
+  }
+  .card h3{font-size:1.2rem;margin-bottom:.4rem}
+  .card p{margin-bottom:0;color:var(--muted)}
+  .icon-chip{
+    width:3.1rem;height:3.1rem;border-radius:.95rem;display:grid;place-items:center;margin-bottom:1rem;
+  }
+  .icon-chip svg{width:1.65rem;height:1.65rem}
+  .tint-purple{background:#ede9fe;color:#6d28d9}
+  .tint-pink{background:#fce7f3;color:#be185d}
+  .tint-teal{background:#ccfbf1;color:#0f766e}
+  .tint-amber{background:#fef3c7;color:#b45309}
+  .tag{
+    display:inline-block;margin-top:1rem;font-size:.75rem;font-weight:800;
+    letter-spacing:.05em;text-transform:uppercase;color:var(--muted);
+    background:var(--card);border:1px solid var(--border);border-radius:999px;padding:.25rem .7rem;
+  }
+
+  /* ============ Prices ============ */
+  .price-grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+  .price-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;box-shadow:var(--shadow)}
+  .price-card .price{font-size:2.4rem;font-weight:900;color:var(--primary);line-height:1}
+  .price-card .price small{font-size:1rem;font-weight:700;color:var(--muted)}
+  .price-card h3{font-size:1.25rem;margin-bottom:.15rem}
+  .price-card .sub{color:var(--muted);margin-bottom:1.1rem}
+  .ticklist{list-style:none;margin:0;padding:0}
+  .ticklist li{position:relative;padding-left:1.7rem;margin-bottom:.55rem}
+  .ticklist li::before{
+    content:"";position:absolute;left:.15rem;top:.45em;width:.55em;height:.3em;
+    border-left:3px solid var(--teal);border-bottom:3px solid var(--teal);transform:rotate(-45deg);
+  }
+  .note-strip{
+    margin-top:1.5rem;background:var(--card);border:1px dashed var(--border);
+    border-radius:var(--radius);padding:1.1rem 1.4rem;color:var(--muted);
+  }
+  .inline-list{list-style:none;margin:0;padding:0}
+  .inline-list li{display:inline}
+  .inline-list li+li::before{content:"•";margin:0 .6rem;color:var(--primary)}
+
+  /* ============ Party packages ============ */
+  .packages{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));padding-top:1rem}
+  .package{position:relative;display:flex;flex-direction:column}
+  .package.featured{border:3px solid var(--pink);padding:calc(1.75rem - 2px)}
+  .badge{
+    position:absolute;top:-1rem;left:50%;transform:translateX(-50%);
+    background:var(--pink);color:#fff;font-size:.72rem;font-weight:800;
+    letter-spacing:.08em;text-transform:uppercase;padding:.35rem 1rem;border-radius:999px;white-space:nowrap;
+  }
+  .package .price{font-size:2.2rem;font-weight:900;color:var(--primary);line-height:1}
+  .package .jumpers{font-weight:700;color:var(--muted);margin-bottom:1rem}
+  .package .ticklist{flex:1;margin-bottom:1.25rem}
+  .package .btn{margin-top:auto}
+
+  /* ============ Booking section ============ */
+  .book-section{background:var(--card);border-block:1px solid var(--border)}
+  .book-grid{display:grid;gap:2.5rem;grid-template-columns:1fr}
+  @media (min-width:56rem){.book-grid{grid-template-columns:2fr 3fr;align-items:start}}
+
+  .steps{list-style:none;counter-reset:step;margin:1.5rem 0;padding:0}
+  .steps li{counter-increment:step;position:relative;padding:0 0 1.4rem 3.1rem}
+  .steps li:last-child{padding-bottom:0}
+  .steps li::before{
+    content:counter(step);position:absolute;left:0;top:0;width:2.1rem;height:2.1rem;
+    border-radius:50%;background:var(--primary);color:#fff;font-weight:800;
+    display:grid;place-items:center;
+  }
+  .steps strong{display:block}
+  .steps span{color:var(--muted)}
+  .call-card{
+    background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+    padding:1.4rem 1.5rem;box-shadow:var(--shadow);
+  }
+  .call-card .phone{font-size:1.35rem;font-weight:900}
+
+  .form-card{
+    background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+    padding:clamp(1.4rem,4vw,2.2rem);box-shadow:var(--shadow);
+  }
+  .required-note{font-size:.9rem;color:var(--muted)}
+  .req{color:var(--error);font-weight:800}
+
+  .field{margin-bottom:1.3rem}
+  .field label{display:block;font-weight:700;margin-bottom:.35rem}
+  .hint{display:block;font-weight:400;font-size:.88rem;color:var(--muted);margin-top:.15rem}
+  .field input,.field select,.field textarea{
+    width:100%;font:inherit;font-size:1rem;color:var(--ink);
+    padding:.72rem .85rem;border:2px solid #cdc5ea;border-radius:.65rem;background:#fff;
+  }
+  .field textarea{min-height:6.5rem;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{
+    border-color:var(--primary);outline:3px solid rgba(109,40,217,.25);outline-offset:0;
+  }
+  .field input[aria-invalid="true"],.field select[aria-invalid="true"],.field textarea[aria-invalid="true"]{
+    border-color:var(--error);
+  }
+  .field-error{margin:.4rem 0 0;font-size:.92rem;font-weight:600;color:var(--error)}
+  .counter{margin:.35rem 0 0;font-size:.85rem;color:var(--muted);text-align:right}
+
+  fieldset{border:0;margin:0 0 1.3rem;padding:0}
+  legend{font-weight:700;margin-bottom:.6rem;padding:0}
+  .choice{
+    display:flex;gap:.7rem;align-items:flex-start;cursor:pointer;
+    border:2px solid var(--border);border-radius:.8rem;padding:.85rem 1rem;margin-bottom:.6rem;background:#fff;
+  }
+  .choice:hover{border-color:#b9aee6}
+  .choice:focus-within{outline:3px solid rgba(109,40,217,.35);outline-offset:1px}
+  .choice input[type="radio"]{width:1.25rem;height:1.25rem;margin:.15rem 0 0;flex:none;accent-color:var(--primary)}
+  .choice-sub{color:var(--muted);font-size:.92rem}
+  .choice:has(input:checked){border-color:var(--primary);background:#f4efff}
+
+  .error-summary{
+    border:3px solid var(--error);background:var(--error-bg);border-radius:.8rem;
+    padding:1rem 1.25rem;margin-bottom:1.5rem;
+  }
+  .error-summary:focus{outline:3px solid var(--error);outline-offset:2px}
+  .error-summary h3{color:var(--error);font-size:1.1rem;margin-bottom:.5rem}
+  .error-summary ul{margin:0;padding-left:1.2rem}
+  .error-summary a{color:var(--error);font-weight:600}
+
+  .hp{position:absolute!important;left:-100vw;top:auto;width:1px;height:1px;overflow:hidden}
+
+  .success{
+    border:3px solid #34d399;background:var(--success-bg);
+    border-radius:.8rem;padding:1.5rem 1.6rem;
+  }
+  .success h3{color:var(--success-ink);font-size:1.35rem}
+  .success h3:focus{outline:none}
+  .summary-list{margin:1rem 0;display:grid;gap:.4rem}
+  .summary-list div{display:flex;flex-wrap:wrap;gap:.25rem .75rem}
+  .summary-list dt{font-weight:800;min-width:9.5rem}
+  .summary-list dd{margin:0;overflow-wrap:anywhere}
+  .ref{font-size:1.05rem}
+
+  .form-small{font-size:.88rem;color:var(--muted);margin:.9rem 0 0}
+  .noscript-box{
+    border:3px solid var(--accent);background:#fffbeb;border-radius:.8rem;
+    padding:1rem 1.25rem;margin-bottom:1.25rem;
+  }
+
+  /* ============ Hours / location ============ */
+  .info-grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
+  .hours-table{width:100%;border-collapse:collapse}
+  .hours-table th,.hours-table td{padding:.55rem 0;border-bottom:1px solid var(--border);text-align:left}
+  .hours-table td{text-align:right;font-weight:600}
+  .hours-table tr:last-child th,.hours-table tr:last-child td{border-bottom:0}
+  address{font-style:normal}
+  address p{margin-bottom:.6rem}
+
+  /* ============ FAQ ============ */
+  details{
+    background:#fff;border:1px solid var(--border);border-radius:.8rem;
+    padding:1rem 1.3rem;margin-bottom:.8rem;
+  }
+  summary{
+    cursor:pointer;font-weight:700;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.5rem;font-weight:800;color:var(--primary);flex:none}
+  details[open] summary::after{content:"–"}
+  details p{margin:.7rem 0 0;color:var(--muted)}
+
+  /* ============ Footer ============ */
+  .site-footer{background:#1e1440;color:#cfc9ea;padding-block:3rem 1.5rem}
+  .site-footer h2,.site-footer h3{color:#fff;font-size:1.05rem;margin-bottom:.7rem}
+  .footer-grid{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+  .footer-grid ul{list-style:none;margin:0;padding:0}
+  .footer-grid li{margin-bottom:.4rem}
+  .site-footer a{color:#fff}
+  .footer-brand{font-weight:900;font-size:1.3rem;color:#fff}
+  .footer-bottom{
+    margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.18);
+    font-size:.88rem;display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between;
+  }
+
+  /* ============ Reduced motion ============ */
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Boing Town — back to top">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="12" r="8" fill="#ffd23f"/>
+        <path d="M5 25c3.5-3.2 7.5-3.2 11 0s7.5 3.2 11 0" fill="none" stroke="#6d28d9" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span>Boing&nbsp;Town</span>
+    </a>
+    <button id="menu-button" class="menu-button" aria-expanded="false" aria-controls="primary-nav">
+      <span class="bars" aria-hidden="true"><span class="bar"></span><span class="bar"></span><span class="bar"></span></span>
+      <span class="menu-label">Menu</span>
+    </button>
+    <nav aria-label="Primary">
+      <ul id="primary-nav" class="primary-nav">
+        <li><a href="#attractions">Attractions</a></li>
+        <li><a href="#prices">Prices</a></li>
+        <li><a href="#parties">Parties</a></li>
+        <li><a href="#hours">Hours &amp; Location</a></li>
+        <li><a class="nav-cta" href="#book">Book a Party</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ Hero ============ -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-decor" aria-hidden="true">
+      <span class="bounce-dot dot-1"></span>
+      <span class="bounce-dot dot-2"></span>
+      <span class="bounce-dot dot-3"></span>
+      <span class="bounce-dot dot-4"></span>
+    </div>
+    <div class="wrap hero-inner">
+      <p class="kicker">Indoor trampoline park</p>
+      <h1 id="hero-title">Big air. <span class="pop">Bigger smiles.</span></h1>
+      <p class="lede">Boing Town packs 60 trampolines, a giant foam pit, a dodgeball court, gentle toddler sessions and unforgettable birthday parties under one very bouncy roof.</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href="#book">Book a party</a>
+        <a class="btn btn-ghost" href="#prices">See jump prices</a>
+      </div>
+      <ul class="hero-stats">
+        <li><strong>60</strong><span>trampolines</span></li>
+        <li><strong>$16</strong><span>per hour of jumping</span></li>
+        <li><strong>5–12</strong><span>birthday party ages</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ Attractions ============ -->
+  <section class="section" id="attractions" aria-labelledby="attractions-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">What’s inside</p>
+        <h2 id="attractions-title">Four ways to catch air</h2>
+        <p>Every corner of the park is supervised by trained staff, so kids bounce hard and parents breathe easy.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="icon-chip tint-purple">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <ellipse cx="12" cy="7" rx="9" ry="3"/><path d="M4.5 9.5v3M19.5 9.5v3M7.5 13l-2 7M16.5 13l2 7M9 20h6"/>
+            </svg>
+          </div>
+          <h3>Main Court</h3>
+          <p>Sixty wall-to-wall trampolines — angled walls included — so there’s always room to bounce, flip and race your friends.</p>
+          <span class="tag">All ages</span>
+        </article>
+        <article class="card">
+          <div class="icon-chip tint-pink">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="3.5" y="11" width="17" height="9" rx="2"/><rect x="6.5" y="4.5" width="4" height="4" rx="1"/><rect x="13.5" y="5.5" width="4" height="4" rx="1" transform="rotate(10 15.5 7.5)"/>
+            </svg>
+          </div>
+          <h3>Foam Pit</h3>
+          <p>Launch off the runway and land soft in thousands of foam cubes. Hands down the safest wipeouts in town.</p>
+          <span class="tag">All ages</span>
+        </article>
+        <article class="card">
+          <div class="icon-chip tint-teal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="8.5"/><path d="M5 9.5c3.5 2 10.5 2 14 0"/><path d="M5 14.5c3.5-2 10.5-2 14 0"/>
+            </svg>
+          </div>
+          <h3>Dodgeball Court</h3>
+          <p>Classic dodgeball, except everyone is bouncing. Open games all day and staff-refereed matches on weekends.</p>
+          <span class="tag">Ages 6+</span>
+        </article>
+        <article class="card">
+          <div class="icon-chip tint-amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="6" r="2.5"/><path d="M12 9.5V15"/><path d="M8.5 12 12 10.5 15.5 12"/><path d="M12 15l-2.5 4.5M12 15l2.5 4.5"/>
+            </svg>
+          </div>
+          <h3>Toddler Time</h3>
+          <p>Weekday mornings the park goes gentle: softer music, lower lights, and under-6s bouncing at their own pace.</p>
+          <span class="tag">Weekdays 9–11 AM</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Prices ============ -->
+  <section class="section" id="prices" aria-labelledby="prices-title" style="background:var(--card);border-block:1px solid var(--border)">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Open jump prices</p>
+        <h2 id="prices-title">Simple pricing, zero surprises</h2>
+        <p>Pay at the desk, grab your grip socks, and bounce. Walk-ins are always welcome.</p>
+      </div>
+      <div class="price-grid">
+        <article class="price-card">
+          <h3>Open Jump</h3>
+          <p class="price">$16 <small>/ 60 minutes</small></p>
+          <ul class="ticklist">
+            <li>60 minutes — <strong>$16</strong></li>
+            <li>90 minutes — <strong>$22</strong></li>
+            <li>120 minutes — <strong>$26</strong></li>
+            <li>Full-park access: main court, foam pit &amp; dodgeball</li>
+          </ul>
+        </article>
+        <article class="price-card">
+          <h3>Toddler Time</h3>
+          <p class="price">$10 <small>/ toddler</small></p>
+          <ul class="ticklist">
+            <li>Weekday mornings, 9–11 AM</li>
+            <li>For jumpers aged 5 &amp; under</li>
+            <li>One parent or guardian jumps free per toddler</li>
+            <li>Softer music, lower lights, gentler bounce</li>
+          </ul>
+        </article>
+        <article class="price-card">
+          <h3>10-Jump Pass</h3>
+          <p class="price">$140 <small>/ ten hours</small></p>
+          <ul class="ticklist">
+            <li>Ten 60-minute open-jump sessions</li>
+            <li>Shareable between siblings</li>
+            <li>Never expires</li>
+            <li>Saves $20 versus paying per visit</li>
+          </ul>
+        </article>
+      </div>
+      <div class="note-strip">
+        <ul class="inline-list">
+          <li>Grip socks required — $3, yours to keep and reuse</li>
+          <li>Spectators always free</li>
+          <li>Every jumper needs a waiver signed by a parent or guardian</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Parties ============ -->
+  <section class="section" id="parties" aria-labelledby="parties-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Birthday parties · ages 5–12</p>
+        <h2 id="parties-title">Parties they’ll talk about all year</h2>
+        <p>Every package includes a dedicated party host, all setup and cleanup, and jump time for the whole crew. A $50 deposit holds your date — the rest is due on party day.</p>
+      </div>
+      <div class="packages">
+        <article class="card package">
+          <h3>Bounce Bash</h3>
+          <p class="price">$249</p>
+          <p class="jumpers">Up to 10 jumpers</p>
+          <ul class="ticklist">
+            <li>60 minutes of jump time</li>
+            <li>40 minutes in a private party room</li>
+            <li>Pizza slices and juice for every jumper</li>
+            <li>Party host, setup &amp; cleanup</li>
+            <li>Extra jumpers $16 each</li>
+          </ul>
+          <a class="btn btn-outline" href="#book" data-package="bash">Request Bounce Bash</a>
+        </article>
+        <article class="card package featured">
+          <span class="badge">Most popular</span>
+          <h3>Gravity Jam</h3>
+          <p class="price">$329</p>
+          <p class="jumpers">Up to 15 jumpers</p>
+          <ul class="ticklist">
+            <li>90 minutes of jump time, including foam pit &amp; dodgeball</li>
+            <li>1 hour in a private party room</li>
+            <li>Pizza, drinks &amp; ice-cream cups</li>
+            <li>Grip socks included for everyone</li>
+            <li>Extra jumpers $16 each</li>
+          </ul>
+          <a class="btn btn-primary" href="#book" data-package="jam">Request Gravity Jam</a>
+        </article>
+        <article class="card package">
+          <h3>Ultimate Air</h3>
+          <p class="price">$429</p>
+          <p class="jumpers">Up to 20 jumpers</p>
+          <ul class="ticklist">
+            <li>2 full hours of jumping</li>
+            <li>Private dodgeball game with a referee</li>
+            <li>1 hour in a private party room</li>
+            <li>Pizza, drinks &amp; birthday cake</li>
+            <li>Birthday kid gets a Boing Town tee</li>
+            <li>Extra jumpers $16 each</li>
+          </ul>
+          <a class="btn btn-outline" href="#book" data-package="air">Request Ultimate Air</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Book a party ============ -->
+  <section class="section book-section" id="book" aria-labelledby="book-title">
+    <div class="wrap">
+      <div class="book-grid">
+        <div>
+          <p class="kicker">Book a party</p>
+          <h2 id="book-title">Tell us about your party</h2>
+          <p>Fill in the request form and a real human party planner will call you back to confirm everything. Here’s how it works:</p>
+          <ol class="steps">
+            <li><strong>Send your request</strong><span>Two minutes, right here on this page.</span></li>
+            <li><strong>We call you back</strong><span>Within one business day to confirm the date, time and headcount.</span></li>
+            <li><strong>Lock it in</strong><span>A $50 deposit holds your spot. Then you just show up and bounce.</span></li>
+          </ol>
+          <div class="call-card">
+            <h3>Prefer to talk it through?</h3>
+            <p>Call us and we’ll plan the whole thing over the phone.</p>
+            <!-- TODO: replace placeholder phone number -->
+            <p class="phone"><a href="tel:+15551234567">(555) 123-4567</a></p>
+            <p><a href="mailto:parties@boingtown.com">parties@boingtown.com</a></p>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <noscript>
+            <div class="noscript-box">
+              <strong>Our online request form needs JavaScript to work.</strong>
+              <p style="margin:.5rem 0 0">No problem — call us at <a href="tel:+15551234567">(555) 123-4567</a> and we’ll set up your party over the phone.</p>
+            </div>
+          </noscript>
+
+          <form id="party-form" action="#book" method="get" novalidate>
+            <div id="form-errors" class="error-summary" role="alert" tabindex="-1" hidden>
+              <h3>There’s a problem with your request</h3>
+              <ul id="form-error-list"></ul>
+            </div>
+
+            <p class="required-note">Fields marked <span class="req" aria-hidden="true">*</span> <span class="visually-hidden">with an asterisk</span> are required.</p>
+
+            <div class="field">
+              <label for="parent-name">Parent or guardian name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="parent-name" name="parentName" autocomplete="name" required aria-describedby="parent-name-error" maxlength="80">
+              <p class="field-error" id="parent-name-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="email">Email address <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error" maxlength="254">
+              <p class="field-error" id="email-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone number <span class="hint">(optional — but it’s how we confirm fastest)</span></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" aria-describedby="phone-error" maxlength="25">
+              <p class="field-error" id="phone-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="child-age">Birthday child’s age <span class="req" aria-hidden="true">*</span></label>
+              <input type="number" id="child-age" name="childAge" inputmode="numeric" min="5" max="12" step="1" required aria-describedby="child-age-error">
+              <span class="hint" id="child-age-hint">Party packages are for ages 5 to 12.</span>
+              <p class="field-error" id="child-age-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="jumpers">How many jumpers? <span class="req" aria-hidden="true">*</span></label>
+              <input type="number" id="jumpers" name="jumpers" inputmode="numeric" min="5" max="30" step="1" required aria-describedby="jumpers-hint jumpers-error">
+              <span class="hint" id="jumpers-hint">Include the birthday child. Packages start at 5 jumpers.</span>
+              <p class="field-error" id="jumpers-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="party-date">Preferred date <span class="req" aria-hidden="true">*</span></label>
+              <input type="date" id="party-date" name="partyDate" required aria-describedby="party-date-hint party-date-error" placeholder="YYYY-MM-DD">
+              <span class="hint" id="party-date-hint">Parties run seven days a week. We’ll confirm the exact start time when we call.</span>
+              <p class="field-error" id="party-date-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="time-slot">Preferred time of day <span class="req" aria-hidden="true">*</span></label>
+              <select id="time-slot" name="timeSlot" required aria-describedby="time-slot-error">
+                <option value="">Choose a time of day…</option>
+                <option value="morning">Morning (10 AM – 12 PM)</option>
+                <option value="afternoon">Afternoon (12 – 4 PM)</option>
+                <option value="evening">Evening (4 – 8 PM)</option>
+              </select>
+              <p class="field-error" id="time-slot-error" hidden></p>
+            </div>
+
+            <fieldset id="package-fieldset" aria-describedby="package-hint package-error">
+              <legend>Choose a package <span class="req" aria-hidden="true">*</span></legend>
+              <span class="hint" id="package-hint">Every package includes a party host, setup and cleanup.</span>
+              <label class="choice" for="pkg-bash">
+                <input type="radio" id="pkg-bash" name="package" value="bash">
+                <span><strong>Bounce Bash — $249</strong><br><span class="choice-sub">Up to 10 jumpers · 60 min jump · 40 min party room</span></span>
+              </label>
+              <label class="choice" for="pkg-jam">
+                <input type="radio" id="pkg-jam" name="package" value="jam">
+                <span><strong>Gravity Jam — $329</strong><br><span class="choice-sub">Up to 15 jumpers · 90 min jump · 1 hr party room · socks included</span></span>
+              </label>
+              <label class="choice" for="pkg-air">
+                <input type="radio" id="pkg-air" name="package" value="air">
+                <span><strong>Ultimate Air — $429</strong><br><span class="choice-sub">Up to 20 jumpers · 2 hrs jump · private dodgeball game · cake &amp; tee</span></span>
+              </label>
+              <p class="field-error" id="package-error" hidden></p>
+            </fieldset>
+
+            <div class="field">
+              <label for="notes">Anything we should know? <span class="hint">(optional)</span></label>
+              <textarea id="notes" name="notes" maxlength="500" aria-describedby="notes-counter notes-error" placeholder="Allergies, theme ideas, surprise guests, extra pizzas…"></textarea>
+              <p class="counter" id="notes-counter">500 characters remaining</p>
+              <p class="field-error" id="notes-error" hidden></p>
+            </div>
+
+            <!-- Honeypot: hidden from people, catnip for spam bots. Ignored entirely. -->
+            <div class="hp" aria-hidden="true">
+              <label for="bt-company">Company</label>
+              <input type="text" id="bt-company" name="company" tabindex="-1" autocomplete="off">
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="party-submit">Send party request</button>
+            <p class="form-small">Sending this form doesn’t confirm a booking yet — it starts the conversation. We’ll call to confirm details and take a $50 deposit.</p>
+          </form>
+
+          <div id="party-success" class="success" hidden>
+            <h3 id="success-heading" tabindex="-1">Your party request is on its way! 🎉</h3>
+            <p>Thanks, <strong id="sum-name"></strong>! Here’s what we received:</p>
+            <dl class="summary-list">
+              <div><dt>Preferred date</dt><dd id="sum-date"></dd></div>
+              <div><dt>Time of day</dt><dd id="sum-time"></dd></div>
+              <div><dt>Package</dt><dd id="sum-package"></dd></div>
+              <div><dt>Jumpers</dt><dd id="sum-jumpers"></dd></div>
+              <div><dt>Birthday child’s age</dt><dd id="sum-age"></dd></div>
+            </dl>
+            <p class="ref">Your reference number: <strong id="sum-ref"></strong></p>
+            <p>A party planner will reach out within one business day at <strong id="sum-contact"></strong> to confirm availability. Keep the reference number handy!</p>
+            <p style="margin-bottom:0">Need to change something? <button type="button" class="btn btn-outline" id="new-request">Start a new request</button></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Hours & location ============ -->
+  <section class="section" id="hours" aria-labelledby="hours-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Plan your visit</p>
+        <h2 id="hours-title">Hours &amp; location</h2>
+      </div>
+      <div class="info-grid">
+        <div class="card">
+          <h3>Open jump hours</h3>
+          <table class="hours-table">
+            <caption class="visually-hidden">Weekly opening hours</caption>
+            <tbody>
+              <tr><th scope="row">Monday – Thursday</th><td>10 AM – 8 PM</td></tr>
+              <tr><th scope="row">Friday</th><td>10 AM – 10 PM</td></tr>
+              <tr><th scope="row">Saturday</th><td>9 AM – 10 PM</td></tr>
+              <tr><th scope="row">Sunday</th><td>11 AM – 7 PM</td></tr>
+            </tbody>
+          </table>
+          <p class="form-small" style="margin-top:1rem">Toddler Time runs weekday mornings, 9–11 AM. Holiday hours may vary — call ahead if you’re unsure.</p>
+        </div>
+        <div class="card">
+          <h3>Find us</h3>
+          <address>
+            <!-- TODO: replace placeholder address -->
+            <p>Boing Town Trampoline Park<br>48 Trampoline Way<br>Springfield</p>
+            <p><strong>Phone:</strong> <a href="tel:+15551234567">(555) 123-4567</a></p>
+            <p><strong>Email:</strong> <a href="mailto:parties@boingtown.com">parties@boingtown.com</a></p>
+          </address>
+          <p style="margin-bottom:0">Free parking right out front, plus bike racks by the entrance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq" aria-labelledby="faq-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Good to know</p>
+        <h2 id="faq-title">Questions parents ask us</h2>
+      </div>
+      <details>
+        <summary>Do we need to sign a waiver?</summary>
+        <p>Yes — every jumper needs a waiver signed by a parent or legal guardian. Fill it in at our front-desk kiosks when you arrive; it takes about a minute and covers future visits too.</p>
+      </details>
+      <details>
+        <summary>What should kids wear?</summary>
+        <p>Comfy clothes they can move in. Grip socks are required on the trampolines — $3 a pair at the desk, and they’re reusable on every visit.</p>
+      </details>
+      <details>
+        <summary>Can parents watch without jumping?</summary>
+        <p>Absolutely. Spectators are always free, and our mezzanine seating has a great view of the whole park plus free Wi-Fi.</p>
+      </details>
+      <details>
+        <summary>How far ahead should we book a birthday party?</summary>
+        <p>Two weeks ahead is ideal, especially for Saturdays. Send a request above and we’ll confirm within one business day — if your date is taken, we’ll suggest the closest alternatives.</p>
+      </details>
+      <details>
+        <summary>Can we bring our own cake or food?</summary>
+        <p>Booked parties are welcome to bring a cake. Other outside food stays at home — our party packages include pizza and drinks, and we can handle most allergy requests with a little notice.</p>
+      </details>
+      <details>
+        <summary>Is there an age limit for open jump?</summary>
+        <p>All ages are welcome! Under-6s get the park to themselves during weekday Toddler Time, and birthday party packages are designed for ages 5 to 12.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">Boing&nbsp;Town</p>
+        <p>An indoor trampoline park where families come to bounce, laugh and celebrate. 60 trampolines, one foam pit, zero boring afternoons.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="#attractions">Attractions</a></li>
+          <li><a href="#prices">Prices</a></li>
+          <li><a href="#parties">Birthday parties</a></li>
+          <li><a href="#book">Book a party</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="tel:+15551234567">(555) 123-4567</a></li>
+          <li><a href="mailto:parties@boingtown.com">parties@boingtown.com</a></li>
+          <li>48 Trampoline Way, Springfield</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Hours</h2>
+        <ul>
+          <li>Mon–Thu: 10 AM – 8 PM</li>
+          <li>Fri: 10 AM – 10 PM</li>
+          <li>Sat: 9 AM – 10 PM</li>
+          <li>Sun: 11 AM – 7 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2025</span> Boing Town Trampoline Park. All rights reserved.</span>
+      <span>Every jumper needs a signed waiver. Grip socks required on the courts.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  function byId(id) { return document.getElementById(id); }
+  function setText(id, text) { var el = byId(id); if (el) { el.textContent = text; } }
+
+  /* ---------- Footer year ---------- */
+  setText('year', String(new Date().getFullYear()));
+
+  /* ---------- Mobile navigation ---------- */
+  var menuButton = byId('menu-button');
+  var primaryNav = byId('primary-nav');
+
+  if (menuButton && primaryNav) {
+    var isOpen = function () { return primaryNav.classList.contains('open'); };
+    var openMenu = function () {
+      primaryNav.classList.add('open');
+      menuButton.setAttribute('aria-expanded', 'true');
+      var label = menuButton.querySelector('.menu-label');
+      if (label) { label.textContent = 'Close'; }
+    };
+    var closeMenu = function (returnFocus) {
+      primaryNav.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      var label = menuButton.querySelector('.menu-label');
+      if (label) { label.textContent = 'Menu'; }
+      if (returnFocus) { menuButton.focus(); }
+    };
+
+    menuButton.addEventListener('click', function () {
+      if (isOpen()) { closeMenu(false); } else { openMenu(); }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && isOpen()) { closeMenu(true); }
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!isOpen()) { return; }
+      var t = event.target;
+      if (primaryNav.contains(t) || menuButton.contains(t)) { return; }
+      closeMenu(false);
+    });
+
+    primaryNav.addEventListener('click', function (event) {
+      var link = event.target && event.target.closest ? event.target.closest('a') : null;
+      if (link) { closeMenu(false); }
+    });
+
+    var mq = window.matchMedia('(min-width: 48rem)');
+    var onMqChange = function () { if (mq.matches) { closeMenu(false); } };
+    if (mq.addEventListener) { mq.addEventListener('change', onMqChange); }
+    else if (mq.addListener) { mq.addListener(onMqChange); }
+  }
+
+  /* ---------- "Request this package" shortcuts ---------- */
+  var packageLinks = document.querySelectorAll('[data-package]');
+  Array.prototype.forEach.call(packageLinks, function (link) {
+    link.addEventListener('click', function () {
+      var value = link.getAttribute('data-package');
+      var radio = document.querySelector('input[name="package"][value="' + value + '"]');
+      if (radio) {
+        radio.checked = true;
+        clearPackageError();
+      }
+    });
+  });
+
+  /* ---------- Party request form ---------- */
+  var form = byId('party-form');
+  if (!form) { return; }
+
+  var NOTES_MAX = 500;
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  /* Date bounds: tomorrow through ~6 months ahead */
+  function toISODate(d) {
+    var m = String(d.getMonth() + 1);
+    var day = String(d.getDate());
+    if (m.length < 2) { m = '0' + m; }
+    if (day.length < 2) { day = '0' + day; }
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+  var now = new Date();
+  var minDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  var maxDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 180);
+  var dateInput = byId('party-date');
+  if (dateInput) {
+    dateInput.setAttribute('min', toISODate(minDate));
+    dateInput.setAttribute('max', toISODate(maxDate));
+  }
+
+  var PACKAGE_NAMES = {
+    bash: 'Bounce Bash — $249 (up to 10 jumpers)',
+    jam: 'Gravity Jam — $329 (up to 15 jumpers)',
+    air: 'Ultimate Air — $429 (up to 20 jumpers)'
+  };
+  var TIME_NAMES = {
+    morning: 'Morning (10 AM – 12 PM)',
+    afternoon: 'Afternoon (12 – 4 PM)',
+    evening: 'Evening (4 – 8 PM)'
+  };
+
+  /* Field validators. Each returns an error message, or "" when valid. */
+  var fields = [
+    {
+      id: 'parent-name',
+      label: 'Parent or guardian name',
+      validate: function (value) {
+        var v = value.trim();
+        if (v.length < 2) { return 'Enter your name (at least 2 characters).'; }
+        if (v.length > 80) { return 'Names must be 80 characters or fewer.'; }
+        return '';
+      }
+    },
+    {
+      id: 'email',
+      label: 'Email address',
+      validate: function (value) {
+        var v = value.trim();
+        if (!v) { return 'Enter your email address.'; }
+        if (v.length > 254 || !EMAIL_RE.test(v)) {
+          return 'Enter a valid email address, like name@example.com.';
+        }
+        return '';
+      }
+    },
+    {
+      id: 'phone',
+      label: 'Phone number',
+      validate: function (value) {
+        var v = value.trim();
+        if (!v) { return ''; } /* optional */
+        var digits = v.replace(/\D/g, '');
+        if (digits.length < 7 || digits.length > 15) {
+          return 'Enter a valid phone number, or leave this blank.';
+        }
+        return '';
+      }
+    },
+    {
+      id: 'child-age',
+      label: 'Birthday child’s age',
+      validate: function (value) {
+        var v = value.trim();
+        if (!v) { return 'Enter the birthday child’s age.'; }
+        var n = Number(v);
+        if (!isFinite(n) || Math.floor(n) !== n || n < 5 || n > 12) {
+          return 'Party packages are for ages 5 to 12 — enter a whole number in that range.';
+        }
+        return '';
+      }
+    },
+    {
+      id: 'jumpers',
+      label: 'Number of jumpers',
+      validate: function (value) {
+        var v = value.trim();
+        if (!v) { return 'Enter how many kids will be jumping.'; }
+        var n = Number(v);
+        if (!isFinite(n) || Math.floor(n) !== n) { return 'Enter a whole number of jumpers.'; }
+        if (n < 5) { return 'Party packages start at 5 jumpers.'; }
+        if (n > 30) { return 'For more than 30 jumpers, call us at (555) 123-4567 and we’ll plan something special.'; }
+        return '';
+      }
+    },
+    {
+      id: 'party-date',
+      label: 'Preferred date',
+      validate: function (value) {
+        var v = value.trim();
+        if (!v) { return 'Choose a preferred date.'; }
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) { return 'Enter the date as YYYY-MM-DD.'; }
+        var d = new Date(v + 'T00:00:00');
+        if (isNaN(d.getTime())) { return 'That date doesn’t look right — please try again.'; }
+        if (d < minDate) { return 'Pick a date in the future (tomorrow at the earliest).'; }
+        if (d > maxDate) { return 'We can only take requests up to about six months ahead.'; }
+        return '';
+      }
+    },
+    {
+      id: 'time-slot',
+      label: 'Preferred time of day',
+      validate: function (value) {
+        if (!value) { return 'Choose a time of day.'; }
+        if (!TIME_NAMES[value]) { return 'Choose a time of day from the list.'; }
+        return '';
+      }
+    },
+    {
+      id: 'notes',
+      label: 'Anything we should know',
+      validate: function (value) {
+        if (value.length > NOTES_MAX) {
+          return 'Please keep this under ' + NOTES_MAX + ' characters.';
+        }
+        return '';
+      }
+    }
+  ];
+
+  function showError(field, message) {
+    var input = byId(field.id);
+    var errEl = byId(field.id + '-error');
+    if (errEl) {
+      errEl.textContent = '';
+      var sr = document.createElement('span');
+      sr.className = 'visually-hidden';
+      sr.textContent = 'Error: ';
+      errEl.appendChild(sr);
+      errEl.appendChild(document.createTextNode(message));
+      errEl.hidden = false;
+    }
+    if (input) { input.setAttribute('aria-invalid', 'true'); }
+  }
+
+  function clearError(field) {
+    var input = byId(field.id);
+    var errEl = byId(field.id + '-error');
+    if (errEl) { errEl.textContent = ''; errEl.hidden = true; }
+    if (input) { input.removeAttribute('aria-invalid'); }
+  }
+
+  var packageError = byId('package-error');
+  function getPackage() {
+    var checked = form.querySelector('input[name="package"]:checked');
+    return checked ? checked.value : '';
+  }
+  function showPackageError(message) {
+    if (packageError) {
+      packageError.textContent = '';
+      var sr = document.createElement('span');
+      sr.className = 'visually-hidden';
+      sr.textContent = 'Error: ';
+      packageError.appendChild(sr);
+      packageError.appendChild(document.createTextNode(message));
+      packageError.hidden = false;
+    }
+  }
+  function clearPackageError() {
+    if (packageError) { packageError.textContent = ''; packageError.hidden = true; }
+  }
+
+  /* Live re-validation: fix an error and it disappears as you type. */
+  fields.forEach(function (field) {
+    var input = byId(field.id);
+    if (!input) { return; }
+    input.addEventListener('blur', function () {
+      var message = field.validate(input.value || '');
+      if (message) { showError(field, message); } else { clearError(field); }
+    });
+    input.addEventListener('input', function () {
+      var errEl = byId(field.id + '-error');
+      if (errEl && !errEl.hidden) {
+        var message = field.validate(input.value || '');
+        if (message) { showError(field, message); } else { clearError(field); }
+      }
+    });
+    input.addEventListener('change', function () {
+      var errEl = byId(field.id + '-error');
+      if (errEl && !errEl.hidden) {
+        var message = field.validate(input.value || '');
+        if (message) { showError(field, message); } else { clearError(field); }
+      }
+    });
+  });
+
+  var packageRadios = form.querySelectorAll('input[name="package"]');
+  Array.prototype.forEach.call(packageRadios, function (radio) {
+    radio.addEventListener('change', clearPackageError);
+  });
+
+  /* Character counter for the notes box */
+  var notes = byId('notes');
+  var counter = byId('notes-counter');
+  function updateCounter() {
+    if (!notes || !counter) { return; }
+    var remaining = NOTES_MAX - notes.value.length;
+    counter.textContent = remaining + ' of ' + NOTES_MAX + ' characters remaining';
+  }
+  if (notes) { notes.addEventListener('input', updateCounter); updateCounter(); }
+
+  /* Error summary */
+  var errorSummary = byId('form-errors');
+  var errorList = byId('form-error-list');
+  function renderSummary(problems) {
+    if (!errorSummary || !errorList) { return; }
+    errorList.textContent = '';
+    problems.forEach(function (p) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '#' + p.id;
+      a.textContent = p.label + ': ' + p.message;
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var target = byId(p.id);
+        if (target) {
+          target.focus();
+          try { target.scrollIntoView({ block: 'center' }); }
+          catch (err) { target.scrollIntoView(); }
+        }
+      });
+      li.appendChild(a);
+      errorList.appendChild(li);
+    });
+    errorSummary.hidden = false;
+    errorSummary.focus();
+  }
+  function hideSummary() {
+    if (errorSummary) { errorSummary.hidden = true; }
+  }
+
+  /* Reference code for the confirmation */
+  function makeRef() {
+    var t = Date.now().toString(36).toUpperCase();
+    var r = Math.floor(Math.random() * 1296).toString(36).toUpperCase();
+    while (r.length < 2) { r = '0' + r; }
+    return 'BT-' + t.slice(-4) + r;
+  }
+
+  var submitButton = byId('party-submit');
+  var submitting = false;
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (submitting) { return; }
+
+    var problems = [];
+
+    fields.forEach(function (field) {
+      var input = byId(field.id);
+      if (!input) { return; }
+      var message = field.validate(input.value || '');
+      if (message) {
+        showError(field, message);
+        problems.push({ id: field.id, label: field.label, message: message });
+      } else {
+        clearError(field);
+      }
+    });
+
+    var pkg = getPackage();
+    if (!pkg) {
+      var pkgMessage = 'Choose a party package.';
+      showPackageError(pkgMessage);
+      problems.push({ id: 'pkg-bash', label: 'Party package', message: pkgMessage });
+    } else {
+      clearPackageError();
+    }
+
+    if (problems.length) {
+      renderSummary(problems);
+      return;
+    }
+    hideSummary();
+
+    /* Simulate sending (no server in this demo). Button locked so it can't be sent twice. */
+    submitting = true;
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending request…';
+    }
+    window.setTimeout(showSuccess, 700);
+  });
+
+  function showSuccess() {
+    var getVal = function (id) {
+      var el = byId(id);
+      return el && el.value ? el.value.trim() : '';
+    };
+
+    setText('sum-name', getVal('parent-name'));
+
+    var rawDate = getVal('party-date');
+    var prettyDate = rawDate;
+    try {
+      var d = new Date(rawDate + 'T00:00:00');
+      if (!isNaN(d.getTime())) {
+        prettyDate = d.toLocaleDateString(undefined, {
+          weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+        });
+      }
+    } catch (err) { /* keep raw value */ }
+    setText('sum-date', prettyDate);
+
+    setText('sum-time', TIME_NAMES[getVal('time-slot')] || getVal('time-slot'));
+    setText('sum-package', PACKAGE_NAMES[getPackage()] || 'Not selected');
+    setText('sum-jumpers', getVal('jumpers'));
+    setText('sum-age', getVal('child-age'));
+
+    var phone = getVal('phone');
+    var email = getVal('email');
+    setText('sum-contact', phone ? (phone + ' or ' + email) : email);
+    setText('sum-ref', makeRef());
+
+    form.hidden = true;
+    var success = byId('party-success');
+    if (success) {
+      success.hidden = false;
+      var heading = byId('success-heading');
+      if (heading) {
+        heading.focus();
+        try { heading.scrollIntoView({ block: 'center' }); }
+        catch (err) { heading.scrollIntoView(); }
+      }
+    }
+  }
+
+  /* "Start a new request" resets everything cleanly */
+  var newRequestButton = byId('new-request');
+  if (newRequestButton) {
+    newRequestButton.addEventListener('click', function () {
+      form.reset();
+      fields.forEach(clearError);
+      clearPackageError();
+      hideSummary();
+      updateCounter();
+      submitting = false;
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Send party request';
+      }
+      var success = byId('party-success');
+      if (success) { success.hidden = true; }
+      form.hidden = false;
+      var first = byId('parent-name');
+      if (first) {
+        first.focus();
+        try { first.scrollIntoView({ block: 'center' }); }
+        catch (err) { first.scrollIntoView(); }
+      }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

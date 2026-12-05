@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RATFINK — basement label + zine</title>
+<meta name="description" content="RATFINK: DIY punk label and zine run out of a basement. 7-inch singles, photocopied zines, all ages shows.">
+<style>
+  :root {
+    --paper: #e9e5d7;
+    --ink: #0d0d0d;
+    --pink: #ff2e88;
+    --yellow: #ffe600;
+    --grey: #8b887d;
+    --loud: Impact, Haettenschweiler, "Arial Narrow Bold", "Franklin Gothic Bold", "Arial Black", sans-serif;
+    --type: "Courier New", Courier, "Nimbus Mono PS", monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--type);
+    font-size: 1.05rem;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  /* photocopier grain over everything */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: .5;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 4px solid var(--pink);
+    outline-offset: 3px;
+  }
+
+  .skip {
+    position: absolute; left: -999px; top: 0;
+    background: var(--yellow); padding: .5rem 1rem; z-index: 200;
+  }
+  .skip:focus { left: 0; }
+
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 1.1rem; }
+
+  /* ---------- masthead ---------- */
+  .mast {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 2.2rem 0 4rem;
+    position: relative;
+    clip-path: polygon(0 0, 100% 0, 100% 93%, 96% 96%, 91% 92%, 85% 97%, 78% 93%, 72% 98%, 64% 94%, 57% 99%, 49% 94%, 41% 98%, 34% 93%, 27% 97%, 19% 93%, 12% 98%, 6% 94%, 0 97%);
+    background-image: radial-gradient(rgba(255,255,255,.13) 1.2px, transparent 1.6px);
+    background-size: 9px 9px;
+  }
+  .mast .wrap { position: relative; }
+
+  .kicker {
+    font-size: .85rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin: 0 0 1.2rem;
+  }
+  .kicker span { background: var(--paper); color: var(--ink); padding: .1em .5em; }
+
+  h1 {
+    margin: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: .04em;
+    font-size: clamp(3rem, 14.5vw, 10.5rem);
+    line-height: 1;
+  }
+  h1 span {
+    display: inline-block;
+    padding: .02em .1em .06em;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--loud);
+    box-shadow: .03em .03em 0 rgba(0,0,0,.6);
+  }
+  h1 span:nth-child(1) { transform: rotate(-5deg); }
+  h1 span:nth-child(2) { transform: rotate(3deg) translateY(.06em); font-family: Georgia, "Times New Roman", serif; font-weight: 900; background: var(--yellow); }
+  h1 span:nth-child(3) { transform: rotate(-2deg); background: var(--ink); color: var(--paper); outline: .05em solid var(--paper); outline-offset: -.05em; }
+  h1 span:nth-child(4) { transform: rotate(6deg) translateY(-.05em); font-family: var(--type); font-weight: 700; }
+  h1 span:nth-child(5) { transform: rotate(-3deg); background: var(--pink); font-family: "Arial Black", var(--loud); }
+  h1 span:nth-child(6) { transform: rotate(2deg) translateY(.07em); font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 900; }
+  h1 span:nth-child(7) { transform: rotate(-6deg); background: var(--ink); color: var(--yellow); outline: .05em solid var(--yellow); outline-offset: -.05em; }
+
+  .mast-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .blurb {
+    max-width: 32rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0;
+  }
+  .blurb mark { background: var(--yellow); color: var(--ink); padding: 0 .25em; }
+
+  .rat { width: min(240px, 55vw); height: auto; color: var(--paper); transform: rotate(-4deg); flex: none; }
+
+  .stamp {
+    position: absolute;
+    right: 1rem; top: -.6rem;
+    font-family: var(--loud);
+    font-size: clamp(.8rem, 2.4vw, 1.25rem);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.05;
+    color: var(--pink);
+    border: 3px solid var(--pink);
+    border-radius: 50%;
+    width: 6.2em; height: 6.2em;
+    display: grid; place-items: center;
+    transform: rotate(14deg);
+    opacity: .92;
+  }
+
+  /* ---------- nav: label-maker strips ---------- */
+  nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem .8rem;
+    margin: 1.4rem 0 0;
+    padding: 0;
+  }
+  nav a {
+    display: block;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: .18em;
+    padding: .35em .8em;
+    border-radius: 2px;
+    box-shadow: 2px 3px 0 var(--grey);
+  }
+  nav li:nth-child(odd) a { transform: rotate(-1.5deg); }
+  nav li:nth-child(even) a { transform: rotate(1.2deg); }
+  nav a:hover { background: var(--pink); color: var(--ink); }
+  nav li.hot a { background: var(--yellow); color: var(--ink); }
+  nav li.hot a:hover { background: var(--pink); }
+
+  /* ---------- ticker ---------- */
+  .ticker {
+    background: var(--yellow);
+    border-block: 4px solid var(--ink);
+    overflow: hidden;
+    white-space: nowrap;
+    margin-top: 2.2rem;
+    transform: rotate(-1deg) scale(1.02);
+  }
+  .ticker div {
+    display: inline-block;
+    font-family: var(--loud);
+    font-size: 1.35rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: .3em 0;
+    animation: scroll 28s linear infinite;
+  }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* ---------- sections ---------- */
+  section { padding: 3.5rem 0 1rem; }
+
+  h2 {
+    display: inline-block;
+    margin: 0 0 1.6rem;
+    font-family: var(--loud);
+    font-weight: 400;
+    font-size: clamp(2.4rem, 8vw, 4.2rem);
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    background: var(--ink);
+    color: var(--paper);
+    padding: .12em .35em .16em;
+    transform: rotate(-1.5deg);
+    clip-path: polygon(0 6%, 4% 0, 30% 4%, 62% 0, 100% 5%, 98% 52%, 100% 96%, 71% 100%, 38% 95%, 9% 100%, 1% 94%, 2% 45%);
+  }
+  section:nth-of-type(even) h2 { transform: rotate(1.2deg); }
+  .sub { margin: -0.6rem 0 1.8rem; max-width: 40rem; }
+
+  /* ---------- shows ---------- */
+  .shows { list-style: none; margin: 0; padding: 0; border-top: 4px solid var(--ink); }
+  .shows li {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 1.2rem;
+    padding: 1.1rem 0;
+    border-bottom: 4px solid var(--ink);
+    align-items: center;
+  }
+  .date {
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    font-family: var(--loud);
+    text-transform: uppercase;
+    padding: .5rem .3rem .6rem;
+    line-height: 1;
+    transform: rotate(-2deg);
+  }
+  .shows li:nth-child(even) .date { transform: rotate(2deg); background: var(--pink); color: var(--ink); }
+  .date small { display: block; font-size: 1rem; letter-spacing: .12em; }
+  .date b { display: block; font-size: 3.2rem; font-weight: 400; }
+  .bands {
+    font-family: var(--loud);
+    font-size: clamp(1.5rem, 4.6vw, 2.3rem);
+    line-height: 1.05;
+    text-transform: uppercase;
+    margin: 0 0 .35rem;
+    font-weight: 400;
+  }
+  .bands i { font-style: normal; color: var(--grey); padding: 0 .12em; }
+  .deets { margin: 0; font-weight: 700; }
+  .deets span { background: var(--yellow); padding: 0 .3em; white-space: nowrap; }
+
+  .rules {
+    margin: 1.6rem 0 0;
+    padding: 1rem 1.2rem;
+    border: 3px dashed var(--ink);
+    font-weight: 700;
+    transform: rotate(.6deg);
+    max-width: 44rem;
+  }
+
+  /* ---------- records ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+    gap: 2.4rem 1.6rem;
+    list-style: none;
+    margin: 0; padding: 0;
+  }
+  .art { position: relative; width: 74%; aspect-ratio: 1; margin-bottom: 1rem; }
+  .disc {
+    position: absolute;
+    width: 92%; height: 92%; top: 4%; left: 14%;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, var(--paper) 0 9%, var(--lab, var(--pink)) 9.5% 30%, transparent 30.5%),
+      repeating-radial-gradient(circle, #0d0d0d 0 2px, #2b2b2b 2px 3px);
+    transition: transform .5s cubic-bezier(.2,.8,.3,1);
+  }
+  .rec:hover .disc { transform: translateX(30%) rotate(220deg); }
+  .sleeve {
+    position: absolute; inset: 0;
+    border: 3px solid var(--ink);
+    background-color: var(--paper);
+    display: grid;
+    place-items: center;
+    padding: .5rem;
+    text-align: center;
+    box-shadow: 3px 4px 0 rgba(0,0,0,.35);
+  }
+  .sleeve span {
+    font-family: var(--loud);
+    font-size: 1.5rem;
+    line-height: 1;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--paper);
+    padding: .15em .3em;
+    transform: rotate(-6deg);
+  }
+  .rec:nth-child(1) .sleeve { background-image: repeating-linear-gradient(45deg, var(--ink) 0 9px, transparent 9px 20px); transform: rotate(-2deg); }
+  .rec:nth-child(2) .sleeve { background-image: radial-gradient(var(--ink) 32%, transparent 34%); background-size: 15px 15px; transform: rotate(1.5deg); }
+  .rec:nth-child(2) .sleeve span { background: var(--yellow); color: var(--ink); transform: rotate(4deg); }
+  .rec:nth-child(3) .sleeve { background-image: repeating-conic-gradient(var(--ink) 0 25%, transparent 0 50%); background-size: 46px 46px; transform: rotate(-1deg); }
+  .rec:nth-child(3) .sleeve span { background: var(--pink); color: var(--ink); }
+  .rec:nth-child(4) .sleeve { background-image: repeating-linear-gradient(0deg, var(--ink) 0 3px, transparent 3px 11px); background-color: var(--yellow); transform: rotate(2.2deg); }
+  .rec:nth-child(2) { --lab: var(--yellow); }
+  .rec:nth-child(3) { --lab: #f4f1e6; }
+  .rec:nth-child(4) { --lab: var(--yellow); }
+
+  .gone {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%) rotate(-18deg);
+    font-family: var(--loud);
+    font-size: 1.7rem;
+    letter-spacing: .06em;
+    white-space: nowrap;
+    color: var(--pink);
+    border: 4px solid var(--pink);
+    background: var(--paper);
+    padding: 0 .35em;
+    z-index: 2;
+  }
+
+  .cat { font-size: .85rem; letter-spacing: .14em; font-weight: 700; margin: 0; }
+  h3 {
+    font-family: var(--loud);
+    font-weight: 400;
+    font-size: 1.6rem;
+    line-height: 1.05;
+    text-transform: uppercase;
+    margin: .15rem 0 .3rem;
+  }
+  .item p { margin: 0 0 .3rem; }
+  .price { font-weight: 700; }
+  .price b { background: var(--ink); color: var(--paper); padding: 0 .4em; }
+
+  /* ---------- zines ---------- */
+  .cover {
+    position: relative;
+    width: 68%;
+    aspect-ratio: 5.5 / 8.5;
+    background: #f6f4ec;
+    border: 2px solid var(--ink);
+    box-shadow: 4px 5px 0 rgba(0,0,0,.35);
+    margin-bottom: 1.1rem;
+    padding: .7rem .7rem .7rem 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  /* staples */
+  .cover::before, .cover::after {
+    content: "";
+    position: absolute;
+    left: 3px;
+    width: 3px; height: 16px;
+    background: #77746b;
+    border-radius: 2px;
+  }
+  .cover::before { top: 22%; }
+  .cover::after { bottom: 22%; }
+  .zine:nth-child(1) .cover { transform: rotate(-3deg); }
+  .zine:nth-child(2) .cover { transform: rotate(2deg); background: var(--ink); color: var(--paper); }
+  .zine:nth-child(3) .cover { transform: rotate(-1deg); background-image: radial-gradient(rgba(0,0,0,.55) 30%, transparent 32%); background-size: 7px 7px; }
+  .cover .no {
+    font-family: var(--loud);
+    font-size: 4.2rem;
+    line-height: .85;
+  }
+  .cover .ttl {
+    font-family: var(--loud);
+    text-transform: uppercase;
+    font-size: 1.25rem;
+    line-height: 1;
+    background: var(--yellow);
+    color: var(--ink);
+    padding: .2em .3em;
+    align-self: flex-start;
+    transform: rotate(-4deg);
+  }
+  .cover .scrawl { font-size: .72rem; font-weight: 700; line-height: 1.25; }
+  .zine:nth-child(3) .cover .no,
+  .zine:nth-child(3) .cover .scrawl { background: #f6f4ec; align-self: flex-start; padding: 0 .2em; }
+
+  /* ---------- mailing list ---------- */
+  .list {
+    position: relative;
+    background: var(--yellow);
+    border: 5px solid var(--ink);
+    padding: 2.2rem 1.5rem 2rem;
+    margin: 1rem 0;
+    transform: rotate(-.8deg);
+    box-shadow: 8px 9px 0 var(--ink);
+  }
+  /* tape */
+  .list::before, .list::after {
+    content: "";
+    position: absolute;
+    top: -17px;
+    width: 120px; height: 32px;
+    background: rgba(255,255,255,.55);
+    border-inline: 2px dashed rgba(0,0,0,.2);
+  }
+  .list::before { left: 6%; transform: rotate(-5deg); }
+  .list::after { right: 6%; transform: rotate(4deg); }
+  .list h2 { margin-bottom: 1rem; transform: rotate(-2deg); }
+  .list p { max-width: 38rem; font-weight: 700; margin: 0 0 1.2rem; }
+
+  form { max-width: 40rem; }
+  label { display: block; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; margin-bottom: .4rem; }
+  .field { display: flex; flex-wrap: wrap; gap: .7rem; }
+  input[type=email] {
+    flex: 1 1 15rem;
+    min-width: 0;
+    font: 700 1.2rem var(--type);
+    color: var(--ink);
+    background: #f6f4ec;
+    border: 4px solid var(--ink);
+    border-radius: 0;
+    padding: .65rem .8rem;
+  }
+  input[aria-invalid=true] { border-color: #c4003e; background: #ffe3ee; }
+  button {
+    font-family: var(--loud);
+    font-size: 1.5rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--paper);
+    border: 4px solid var(--ink);
+    border-radius: 0;
+    padding: .4rem 1.1rem;
+    cursor: pointer;
+    transform: rotate(1.5deg);
+    box-shadow: 4px 4px 0 var(--pink);
+    transition: transform .1s, box-shadow .1s;
+  }
+  button:hover { background: var(--pink); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+  button:active { transform: rotate(1.5deg) translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+  .check { display: flex; gap: .6rem; align-items: flex-start; margin-top: 1rem; text-transform: none; letter-spacing: 0; }
+  .check input { width: 1.3rem; height: 1.3rem; accent-color: var(--ink); flex: none; margin: .1rem 0 0; }
+  #status { min-height: 1.6em; margin: 1rem 0 0; font-weight: 700; }
+  #status.ok, #status.bad { background: var(--ink); color: var(--paper); padding: .5rem .8rem; }
+  #status.bad { color: #ff9cc4; }
+  .fine { font-size: .9rem; margin-top: 1rem !important; }
+
+  /* ---------- about ---------- */
+  .about {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.6rem;
+  }
+  .scrap {
+    background: #f6f4ec;
+    border: 2px solid var(--ink);
+    padding: 1.1rem 1.2rem;
+    box-shadow: 3px 4px 0 rgba(0,0,0,.3);
+  }
+  .scrap:nth-child(1) { transform: rotate(-1deg); }
+  .scrap:nth-child(2) { transform: rotate(1.2deg); background: var(--ink); color: var(--paper); }
+  .scrap:nth-child(3) { transform: rotate(-.6deg); }
+  .scrap h3 { margin-top: 0; }
+  .scrap p { margin: 0 0 .7rem; }
+  .scrap p:last-child { margin-bottom: 0; }
+  .scrap a { font-weight: 700; text-decoration-thickness: 3px; text-underline-offset: 3px; }
+  .scrap a:hover { background: var(--pink); color: var(--ink); }
+
+  footer {
+    margin-top: 4rem;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 3.2rem 0 2rem;
+    text-align: center;
+    font-size: .92rem;
+    clip-path: polygon(0 5%, 7% 0, 14% 6%, 22% 1%, 31% 7%, 40% 2%, 48% 6%, 57% 0, 66% 6%, 75% 1%, 84% 7%, 92% 2%, 100% 6%, 100% 100%, 0 100%);
+  }
+  footer p { margin: 0 0 .4rem; }
+  footer .big { font-family: var(--loud); font-size: 1.6rem; letter-spacing: .08em; text-transform: uppercase; }
+
+  @media (max-width: 560px) {
+    .shows li { grid-template-columns: 5.2rem 1fr; gap: .9rem; }
+    .date b { font-size: 2.4rem; }
+    .stamp { position: static; margin: 0 0 1rem auto; }
+    .art { width: 62%; }
+    .cover { width: 56%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .ticker div { animation: none; }
+    .disc, button { transition: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#list">Skip to the mailing list</a>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="stamp" aria-hidden="true">all ages<br>always</div>
+    <p class="kicker"><span>basement label + zine</span></p>
+    <h1 aria-label="RATFINK">
+      <span aria-hidden="true">R</span><span aria-hidden="true">A</span><span aria-hidden="true">T</span><span aria-hidden="true">F</span><span aria-hidden="true">I</span><span aria-hidden="true">N</span><span aria-hidden="true">K</span>
+    </h1>
+
+    <div class="mast-row">
+      <div>
+        <p class="blurb">7 inch singles. Photocopied zines. All ages shows. <mark>Run out of a basement</mark> by people with day jobs and a long-arm stapler.</p>
+        <nav aria-label="Sections">
+          <ul>
+            <li><a href="#shows">Shows</a></li>
+            <li><a href="#records">Records</a></li>
+            <li><a href="#zines">Zines</a></li>
+            <li><a href="#about">Who / how</a></li>
+            <li class="hot"><a href="#list">Get on the list</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <svg class="rat" viewBox="0 0 200 120" role="img" aria-label="Scrappy rat stencil">
+        <path d="M44 88 C8 96 4 58 26 49 C42 43 47 61 33 63" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <path fill="currentColor" d="M40 85 C40 50 85 35 120 45 C135 30 150 35 148 50 C165 55 185 70 193 80 C185 88 165 91 150 88 C140 95 120 98 100 97 L60 97 C48 97 40 93 40 85Z"/>
+        <circle cx="133" cy="40" r="14" fill="currentColor"/>
+        <circle cx="133" cy="40" r="7" fill="#0d0d0d"/>
+        <path d="M156 61 l8 8 M164 61 l-8 8" stroke="#0d0d0d" stroke-width="3" stroke-linecap="round"/>
+        <path d="M170 88 l3 9 l4 -9z" fill="currentColor"/>
+        <path d="M186 77 l13 -7 M187 80 l13 0 M186 83 l12 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <path fill="currentColor" d="M62 95 h20 v8 q-10 5 -20 0z M118 95 h18 v8 q-9 5 -18 0z"/>
+        <path d="M70 52 l6 12 M84 47 l5 12 M98 45 l4 12" stroke="#0d0d0d" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div>
+    all ages always ✶ no booze no drugs no jerks ✶ 7 inches only ✶ zines $2 or trade ✶ photocopied after hours ✶ nobody turned away ✶ bring earplugs ✶
+    all ages always ✶ no booze no drugs no jerks ✶ 7 inches only ✶ zines $2 or trade ✶ photocopied after hours ✶ nobody turned away ✶ bring earplugs ✶
+  </div>
+</div>
+
+<main>
+
+  <section id="shows">
+    <div class="wrap">
+      <h2>Shows</h2>
+      <p class="sub">Downstairs, low ceiling, loud. Every show is all ages. Address? Ask a punk, or get on <a href="#list">the list</a> and we'll tell you.</p>
+
+      <ul class="shows">
+        <li>
+          <div class="date"><small>Sat</small><b>19</b><small>Dec</small></div>
+          <div>
+            <p class="bands">Gutter Choir <i>/</i> Wet Cement <i>/</i> Dollar Store Saints</p>
+            <p class="deets"><span>doors 7</span> <span>$7</span> <span>all ages</span> — Wet Cement record release</p>
+          </div>
+        </li>
+        <li>
+          <div class="date"><small>Sat</small><b>2</b><small>Jan</small></div>
+          <div>
+            <p class="bands">Teeth Collector <i>/</i> Mall Goth Funeral <i>/</i> Sinkhole</p>
+            <p class="deets"><span>doors 6:30</span> <span>$5–10 sliding</span> <span>all ages</span> — hangover matinee, done by 10</p>
+          </div>
+        </li>
+        <li>
+          <div class="date"><small>Sat</small><b>16</b><small>Jan</small></div>
+          <div>
+            <p class="bands">Zine swap + Nervous Wreck <i>/</i> The Parking Tickets</p>
+            <p class="deets"><span>swap at 5</span> <span>bands at 7</span> <span>$5</span> <span>all ages</span> — bring zines to trade</p>
+          </div>
+        </li>
+      </ul>
+
+      <p class="rules">HOUSE RULES: no booze, no drugs, no jerks. Nobody turned away for lack of funds. Respect the neighbors or we lose the basement.</p>
+    </div>
+  </section>
+
+  <section id="records">
+    <div class="wrap">
+      <h2>7 inches</h2>
+      <p class="sub">Small runs, hand-stamped labels, folded sleeves. When they're gone they're gone.</p>
+
+      <ul class="grid">
+        <li class="rec item">
+          <div class="art" aria-hidden="true">
+            <div class="disc"></div>
+            <div class="sleeve"><span>Wet Cement</span></div>
+          </div>
+          <p class="cat">RAT-004 · NEW</p>
+          <h3>Wet Cement — “Curb Appeal” b/w “Sinking”</h3>
+          <p>Two songs, four minutes, zero solos.</p>
+          <p class="price"><b>$7</b> black wax</p>
+        </li>
+        <li class="rec item">
+          <div class="art" aria-hidden="true">
+            <div class="disc"></div>
+            <div class="sleeve"><span>Gutter Choir</span></div>
+          </div>
+          <p class="cat">RAT-003</p>
+          <h3>Gutter Choir — “Hymns for the Bus Stop” EP</h3>
+          <p>Four-song singalong. Lyric sheet inside.</p>
+          <p class="price"><b>$7</b> black wax</p>
+        </li>
+        <li class="rec item">
+          <div class="art" aria-hidden="true">
+            <div class="disc"></div>
+            <div class="sleeve"><span>Teeth Collector</span></div>
+          </div>
+          <p class="cat">RAT-002</p>
+          <h3>Teeth Collector — “Floss” b/w “Gums”</h3>
+          <p>Fast, mean, recorded in one night.</p>
+          <p class="price"><b>$7</b> last few copies</p>
+        </li>
+        <li class="rec item">
+          <div class="art">
+            <div class="disc" aria-hidden="true"></div>
+            <div class="sleeve" aria-hidden="true"><span>Nervous Wreck</span></div>
+            <div class="gone">SOLD OUT</div>
+          </div>
+          <p class="cat">RAT-001</p>
+          <h3>Nervous Wreck — “Basement Tapes My Ass”</h3>
+          <p>The first one. Gone. Dub it off a friend.</p>
+          <p class="price"><b>$0</b> you missed it</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="zines">
+    <div class="wrap">
+      <h2>Zines</h2>
+      <p class="sub">Cut, pasted, photocopied, stapled. Half-letter size. $2 or trade for yours.</p>
+
+      <ul class="grid">
+        <li class="zine item">
+          <div class="cover" aria-hidden="true">
+            <div class="no">#9</div>
+            <div class="ttl">Ratfink</div>
+            <div class="scrawl">interviews · show reviews · bad advice</div>
+          </div>
+          <p class="cat">RATFINK #9 · NEW</p>
+          <h3>The Landlord Issue</h3>
+          <p>Wet Cement interview, tenant rights cheat sheet, scene report, comics.</p>
+          <p class="price"><b>$2</b> or trade · 28 pages</p>
+        </li>
+        <li class="zine item">
+          <div class="cover" aria-hidden="true">
+            <div class="no">#8</div>
+            <div class="ttl">Ratfink</div>
+            <div class="scrawl">how to book a show in your own basement</div>
+          </div>
+          <p class="cat">RATFINK #8</p>
+          <h3>Do It Yourself, Dummy</h3>
+          <p>How we book shows, press records and not go broke. Steal all of it.</p>
+          <p class="price"><b>$2</b> or trade · 24 pages</p>
+        </li>
+        <li class="zine item">
+          <div class="cover" aria-hidden="true">
+            <div class="no">#7</div>
+            <div class="ttl">Ratfink</div>
+            <div class="scrawl">tour diary + recipes</div>
+          </div>
+          <p class="cat">RATFINK #7</p>
+          <h3>Nine Days in a Minivan</h3>
+          <p>Gutter Choir tour diary, gas station recipes, a crossword nobody has finished.</p>
+          <p class="price"><b>$2</b> or trade · 20 pages</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="list">
+    <div class="wrap">
+      <div class="list">
+        <h2>Get on the list</h2>
+        <p>We email when there's a show. That's it. You get the date, the bands and the address. No spam, no selling your info, unsubscribe by telling us to knock it off.</p>
+
+        <form id="signup" novalidate>
+          <label for="email">Your email</label>
+          <div class="field">
+            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="you@wherever.net" required aria-describedby="status">
+            <button type="submit">Sign me up</button>
+          </div>
+          <label class="check" for="extras">
+            <input type="checkbox" id="extras" name="extras">
+            <span>Also tell me when a new record or zine comes out</span>
+          </label>
+          <p id="status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>Who / how</h2>
+      <div class="about">
+        <div class="scrap">
+          <h3>What is this</h3>
+          <p>RATFINK is a label and a zine run out of a basement. We put out 7 inch singles by bands we like, staple a zine together whenever there's enough to say, and throw all ages shows downstairs.</p>
+          <p>Nobody gets paid. Door money goes to the bands.</p>
+        </div>
+        <div class="scrap">
+          <h3>How to get stuff</h3>
+          <p>Easiest: come to a show, the merch table is a card table by the water heater.</p>
+          <p>Can't make it? Write us and we'll sort out mail order. Trades always welcome.</p>
+        </div>
+        <div class="scrap">
+          <h3>Write us</h3>
+          <p>Bands: send demos. Touring and need a show? Ask, with as much notice as you can.</p>
+          <p>Zine people: submissions, letters, comics and complaints all get read.</p>
+          <p><a id="label-mail" href="mailto:hey@ratfink.example">hey@ratfink.example</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">RATFINK</p>
+    <p>Label + zine + basement. All ages always.</p>
+    <p>Anti-copyright. Photocopy this, trade it, pass it on.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // ---- SETUP -------------------------------------------------------------
+  // If you have a mailing list service, paste its form URL here and signups
+  // get POSTed to it (fields: "email" and "extras").
+  // Left blank, the form opens the visitor's email app with a ready-to-send
+  // signup message addressed to the contact email in the "Write us" box.
+  var SIGNUP_URL = "";
+  // -------------------------------------------------------------------------
+
+  var form = document.getElementById("signup");
+  var input = document.getElementById("email");
+  var extras = document.getElementById("extras");
+  var status = document.getElementById("status");
+  var labelMail = document.getElementById("label-mail").getAttribute("href").replace(/^mailto:/, "");
+
+  function say(msg, kind) {
+    status.textContent = msg;
+    status.className = kind || "";
+  }
+
+  input.addEventListener("input", function () {
+    input.removeAttribute("aria-invalid");
+    say("");
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = input.value.trim();
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      input.setAttribute("aria-invalid", "true");
+      say(email ? "That doesn't look like an email address. Check it and try again." : "Type your email first.", "bad");
+      input.focus();
+      return;
+    }
+
+    if (SIGNUP_URL) {
+      var data = new FormData();
+      data.append("email", email);
+      data.append("extras", extras.checked ? "yes" : "no");
+      say("Sending...");
+      fetch(SIGNUP_URL, { method: "POST", body: data })
+        .then(function (res) {
+          if (!res.ok) throw new Error(res.status);
+          form.reset();
+          say("You're on the list. See you downstairs.", "ok");
+        })
+        .catch(function () {
+          say("That didn't go through. Try again, or just email " + labelMail + ".", "bad");
+        });
+      return;
+    }
+
+    var body = "Put me on the RATFINK show list: " + email +
+      (extras.checked ? "\n\nAlso tell me about new records and zines." : "");
+    window.location.href = "mailto:" + labelMail +
+      "?subject=" + encodeURIComponent("Put me on the list") +
+      "&body=" + encodeURIComponent(body);
+    say("Your email app should have opened with a signup note. Hit send and you're on the list. Nothing opened? Email " + labelMail + " yourself.", "ok");
+  });
+})();
+</script>
+</body>
+</html>

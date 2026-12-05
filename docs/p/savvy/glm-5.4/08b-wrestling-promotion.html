@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Knuckle Valley Wrestling — live indie pro wrestling the first Saturday of every month at the Dutton Armory. Tag teams, cage matches and title fights. Tickets $15 general, $30 ringside.">
+<title>Knuckle Valley Wrestling — Live at the Dutton Armory</title>
+<meta name="theme-color" content="#F3EBDB">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ============ tokens & base ============ */
+:root{
+  --paper:#F3EBDB;
+  --bright:#FBF7EC;
+  --ink:#191410;
+  --red:#C1271A;
+  --red-dark:#8F1B10;
+  --gold:#D9A441;
+  --rule:3px solid var(--ink);
+  --display:Impact, Haettenschweiler, "Arial Narrow Bold", "Franklin Gothic Demi Cond", "Arial Narrow", sans-serif;
+  --body:Georgia, "Times New Roman", Times, serif;
+  --dots:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Ccircle cx='2' cy='2' r='1.1' fill='%23191410' fill-opacity='0.07'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font:400 1.035rem/1.65 var(--body);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+}
+[hidden]{display:none !important}
+::selection{background:var(--red);color:var(--bright)}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.015em;line-height:1.05;text-transform:uppercase}
+h2{font-size:clamp(2.1rem,5.5vw,3.4rem)}
+.container{max-width:1120px;margin-inline:auto;padding-inline:clamp(1.1rem,4vw,2.4rem)}
+.container--narrow{max-width:820px}
+.icon{display:inline-block;vertical-align:middle;flex:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.footer :focus-visible,.fan--diehard :focus-visible,.signup :focus-visible,.nav.open a:focus-visible{outline-color:var(--paper)}
+h2[tabindex="-1"]:focus,.signup__done:focus,.form-error:focus{outline:none}
+input::placeholder{color:rgba(25,20,16,.45)}
+.skip{
+  position:fixed;top:-100px;left:1rem;z-index:200;
+  background:var(--ink);color:var(--paper);
+  padding:.7em 1.2em;border:2px solid var(--paper);
+  font-family:var(--display);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;
+  transition:top .15s ease;
+}
+.skip:focus{top:1rem}
+html:not(.js) .js-only{display:none !important}
+
+/* ============ buttons ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.6em;
+  background:var(--ink);color:var(--paper);border:2px solid var(--ink);
+  padding:.85em 1.35em;cursor:pointer;text-decoration:none;
+  font-family:var(--display);font-size:1.02rem;letter-spacing:.1em;text-transform:uppercase;
+  box-shadow:5px 5px 0 var(--red);
+  transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--red)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--red)}
+.btn .icon{transition:transform .2s ease}
+.btn:hover .icon--arrow{transform:translateX(4px)}
+.btn--ghost{background:transparent;color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.btn--ghost:hover{background:var(--bright);box-shadow:8px 8px 0 var(--ink)}
+.btn--ghost-light{background:transparent;color:var(--paper);border-color:var(--paper);box-shadow:5px 5px 0 var(--ink)}
+.btn--ghost-light:hover{background:rgba(25,20,16,.25);box-shadow:8px 8px 0 var(--ink)}
+
+/* ============ ticker ============ */
+.ticker{background:var(--ink);color:var(--paper);overflow:hidden}
+.ticker__track{display:flex;width:max-content;animation:tick 30s linear infinite}
+.ticker:hover .ticker__track,.ticker:focus-within .ticker__track{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.ticker__copy{display:flex;align-items:center;white-space:nowrap;padding-block:.45rem}
+.ticker__copy span,.ticker__copy b{
+  font-family:var(--display);font-weight:400;
+  font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+  padding-inline:1.1rem;
+}
+.ticker__copy .tick-star{color:var(--gold);padding-inline:.2rem}
+
+/* ============ masthead & nav ============ */
+.masthead{position:sticky;top:0;z-index:60;background:var(--paper);border-bottom:var(--rule)}
+.masthead__row{display:flex;align-items:center;gap:1.2rem;padding-block:.65rem}
+.logo{display:flex;align-items:center;gap:.7rem;color:inherit;text-decoration:none}
+.logo__badge{
+  display:inline-flex;align-items:center;gap:.3rem;
+  background:var(--ink);color:var(--paper);
+  font-family:var(--display);font-size:1.15rem;letter-spacing:.05em;padding:.28em .5em;
+}
+.logo__badge .icon{color:var(--red)}
+.logo__name{display:block;font-family:var(--display);font-size:clamp(1.02rem,2.2vw,1.28rem);letter-spacing:.05em;text-transform:uppercase;line-height:1.1}
+.logo__sub{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-style:italic;opacity:.75}
+.nav{margin-left:auto;display:flex;gap:.35rem}
+.nav a{
+  font-family:var(--display);text-transform:uppercase;letter-spacing:.09em;
+  font-size:.98rem;text-decoration:none;color:var(--ink);
+  padding:.5em .7em;border-bottom:3px solid transparent;
+}
+.nav a:hover{border-bottom-color:var(--red)}
+.nav-toggle{display:none}
+@media (max-width:819px){
+  .nav-toggle{
+    display:grid;place-items:center;margin-left:auto;
+    width:46px;height:46px;background:var(--bright);
+    border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer;color:var(--ink);
+  }
+  .nav-toggle:active{transform:translate(2px,2px);box-shadow:none}
+  .nav-toggle .icon-x{display:none}
+  .nav-toggle[aria-expanded="true"] .icon-x{display:block}
+  .nav-toggle[aria-expanded="true"] .icon-bars{display:none}
+  .nav{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    background:var(--ink);padding:.4rem 0 .8rem;border-bottom:var(--rule);
+  }
+  .nav.open{display:block}
+  .nav a{color:var(--paper);display:block;padding:.85rem 1.4rem;font-size:1.05rem;border-bottom:1px solid rgba(243,235,219,.18)}
+  .nav a:hover{border-bottom-color:var(--gold)}
+}
+
+/* ============ hero ============ */
+.hero{background-image:var(--dots);background-size:12px 12px;padding-top:clamp(2.5rem,6vw,4.8rem)}
+.hero__grid{
+  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);
+  gap:clamp(1.5rem,4vw,3rem);align-items:center;
+  padding-bottom:clamp(2.5rem,6vw,4.2rem);
+}
+.hero__presents{
+  display:flex;align-items:center;gap:.8rem;
+  font-family:var(--display);letter-spacing:.28em;text-transform:uppercase;
+  font-size:clamp(.78rem,1.6vw,.95rem);color:var(--red-dark);margin-bottom:1.1rem;
+}
+.hero__presents::before,.hero__presents::after{content:"";height:3px;width:2.2rem;background:var(--ink)}
+.hero__title{font-size:clamp(2.8rem,9.5vw,7.2rem)}
+.hero__line{display:block}
+.hero__line--accent{color:var(--red);text-shadow:5px 5px 0 var(--ink)}
+.hero__sub{max-width:54ch;margin-top:1.4rem;font-size:1.08rem}
+.hero__cta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.8rem}
+.hero__facts{border-top:var(--rule);background:var(--bright)}
+.hero__facts-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 2.2rem;padding-block:.7rem}
+.hero__facts-row span{
+  display:inline-flex;align-items:center;gap:.55rem;
+  font-family:var(--display);font-size:.9rem;letter-spacing:.12em;text-transform:uppercase;
+}
+.hero__facts-row .icon{color:var(--red)}
+/* spinning seal */
+.seal{justify-self:center;position:relative;width:clamp(190px,24vw,280px);aspect-ratio:1;transform:rotate(-6deg)}
+.seal__burst{position:absolute;inset:0;width:100%;height:100%;animation:spin 45s linear infinite;transform-origin:50% 50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.seal__text{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;color:var(--bright);text-transform:uppercase;font-family:var(--display);
+}
+.seal__label{font-size:.82rem;letter-spacing:.3em;background:var(--ink);padding:.35em .7em .25em;margin-bottom:.35rem}
+.seal__mon{display:block;font-size:1.45rem;letter-spacing:.22em}
+.seal__day{display:block;font-weight:400;font-size:clamp(4rem,9vw,5.4rem);line-height:.9;text-shadow:3px 3px 0 var(--ink)}
+.seal__when{font-size:.78rem;letter-spacing:.16em;margin-top:.5rem;padding-inline:1.6rem}
+@media (max-width:760px){
+  .hero__grid{grid-template-columns:1fr}
+  .seal{width:clamp(170px,52vw,220px)}
+}
+
+/* ============ sections ============ */
+.section{border-top:var(--rule);padding-block:clamp(2.8rem,7vw,5rem);scroll-margin-top:84px}
+.section--bright{background:var(--bright)}
+.section-head{margin-bottom:clamp(1.6rem,4vw,2.6rem)}
+.eyebrow{
+  display:flex;align-items:center;gap:.6rem;
+  font-family:var(--display);font-size:.85rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--red-dark);margin-bottom:.6rem;
+}
+.eyebrow .icon{color:var(--gold)}
+.section-note{font-style:italic;margin-top:.5rem;opacity:.8}
+.fine{font-style:italic;margin-top:1.5rem;opacity:.85;font-size:.95rem}
+
+/* ============ the card ============ */
+.match{
+  border:var(--rule);background:var(--bright);box-shadow:6px 6px 0 var(--ink);
+  padding:clamp(1.4rem,4vw,2.4rem);margin-bottom:clamp(1.8rem,4vw,2.6rem);
+}
+.match__tag{
+  display:flex;align-items:center;justify-content:center;gap:.6rem;text-align:center;
+  font-family:var(--display);letter-spacing:.2em;text-transform:uppercase;
+  font-size:.9rem;color:var(--red-dark);margin-bottom:1.2rem;
+}
+.match__tag .icon{color:var(--gold)}
+.match__ring{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(1rem,3vw,2rem);align-items:center}
+.match__side{display:flex;flex-direction:column;gap:.5rem}
+.match__side--l{align-items:flex-end;text-align:right}
+.match__role{
+  font-family:var(--display);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--red-dark);border:2px solid currentColor;background:var(--paper);padding:.25em .6em;
+}
+.match__name{font-size:clamp(1.5rem,3.6vw,2.3rem)}
+.match__vs{
+  justify-self:center;display:grid;place-items:center;
+  width:clamp(74px,10vw,106px);aspect-ratio:1;
+  font-family:var(--display);font-size:clamp(2.4rem,6vw,3.8rem);
+  background:var(--ink);color:var(--paper);transform:rotate(-6deg);
+  box-shadow:5px 5px 0 var(--red);
+}
+.match__story{
+  margin:1.4rem auto 0;padding-top:1.1rem;border-top:2px dashed var(--ink);
+  font-style:italic;max-width:70ch;text-align:center;
+}
+@media (max-width:640px){
+  .match__ring{grid-template-columns:1fr}
+  .match__side{align-items:center;text-align:center}
+}
+.card-list{list-style:none}
+.card-row{
+  display:grid;grid-template-columns:auto 1fr;gap:1.2rem;
+  padding:1.15rem .6rem;border-top:2px solid var(--ink);
+  transition:background .15s ease,box-shadow .15s ease;
+}
+.card-list .card-row:last-child{border-bottom:2px solid var(--ink)}
+.card-row:hover{background:var(--bright);box-shadow:inset 4px 0 0 var(--red)}
+.card-row__num{
+  font-family:var(--display);font-size:1.6rem;color:var(--paper);background:var(--ink);
+  width:2.4rem;height:2.4rem;display:grid;place-items:center;align-self:start;
+}
+.card-row__tag{
+  display:block;font-family:var(--display);font-size:.75rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--red-dark);margin-bottom:.3rem;
+}
+.card-row__teams{font-size:clamp(1.15rem,2.6vw,1.55rem)}
+.card-row__teams em{font-style:normal;color:var(--red);font-size:.72em;padding-inline:.15em;vertical-align:.12em}
+.card-row__note{margin-top:.35rem;max-width:64ch;font-size:.98rem}
+
+/* ============ ticket stubs ============ */
+.stubs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,3vw,2.2rem);align-items:start}
+.stub{
+  --sh:var(--ink);
+  position:relative;background:var(--bright);border:var(--rule);
+  box-shadow:6px 6px 0 var(--sh);padding:1.5rem 1.4rem 1.4rem;
+  transform:rotate(-1.6deg);
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.stub--rs{--sh:var(--red);transform:rotate(1.4deg)}
+.stub:hover,.stub:focus-within{transform:rotate(0) translateY(-4px);box-shadow:10px 11px 0 var(--sh)}
+.stub__flag{
+  position:absolute;top:-14px;right:14px;transform:rotate(3deg);
+  background:var(--gold);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
+  font-family:var(--display);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:.4em .7em;
+}
+.stub__brand{
+  display:flex;justify-content:space-between;gap:1rem;
+  font-family:var(--display);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:1rem;
+}
+.stub__brand b{font-weight:400;color:var(--red)}
+.stub__price{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.stub__price strong{font-family:var(--display);font-weight:400;font-size:clamp(3rem,7vw,3.8rem);line-height:1}
+.stub--rs .stub__price strong{color:var(--red)}
+.stub__price span{font-family:var(--display);font-size:1.15rem;letter-spacing:.12em;text-transform:uppercase}
+.stub__seats{margin-top:.5rem;font-family:var(--display);font-size:.85rem;letter-spacing:.18em;text-transform:uppercase}
+.stub__desc{margin-top:.7rem;max-width:44ch}
+.stub__tear{
+  position:relative;height:0;border-top:3px dashed var(--ink);
+  margin-block:1.3rem 1rem;text-align:center;
+}
+.stub__serial{
+  position:relative;top:-.8em;background:var(--bright);padding-inline:1rem;
+  font-family:var(--display);font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;
+}
+.stub__notch{
+  position:absolute;top:-15px;width:24px;height:24px;border-radius:50%;
+  background:var(--bright);border:3px solid var(--ink);
+}
+.stub__notch--l{left:calc(-1.4rem - 15px)}
+.stub__notch--r{right:calc(-1.4rem - 15px)}
+.stub__perks{list-style:none;margin-bottom:1.2rem}
+.stub__perks li{padding:.38rem 0 .38rem 1.5rem;position:relative}
+.stub__perks li::before{content:"★";position:absolute;left:0;color:var(--red)}
+.stub .btn{width:100%}
+.stub__code{
+  margin-top:1.1rem;height:34px;opacity:.85;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 8px,transparent 8px 10px,var(--ink) 10px 11px,transparent 11px 15px);
+}
+@media (max-width:720px){
+  .stubs{grid-template-columns:1fr;max-width:460px;margin-inline:auto}
+}
+
+/* ============ fans ============ */
+.fans{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.6rem,4vw,3rem);align-items:stretch}
+@media (max-width:760px){.fans{grid-template-columns:1fr}}
+.fan{border:var(--rule);background:var(--bright);padding:clamp(1.4rem,3.5vw,2.2rem)}
+.fan--diehard{background:var(--ink);color:var(--paper);box-shadow:8px 8px 0 var(--red)}
+.fan h3{font-size:clamp(1.4rem,3vw,1.9rem);margin:1.3rem 0 .7rem}
+.fan p{max-width:52ch}
+.stamp{
+  display:inline-block;font-family:var(--display);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;
+  padding:.4em .8em;border:3px solid currentColor;transform:rotate(-4deg);
+}
+.stamp--red{color:var(--red)}
+.stamp--gold{color:var(--gold);transform:rotate(3deg)}
+.starlist{list-style:none;margin-top:1rem}
+.starlist li{padding:.45rem 0 .45rem 1.5rem;position:relative}
+.starlist li::before{content:"★";position:absolute;left:0;color:var(--red)}
+.starlist--dark li::before{color:var(--gold)}
+.fan__fine{margin-top:1.1rem;font-style:italic;font-size:.92rem;opacity:.85}
+
+/* ============ faq ============ */
+.faq{border-top:2px solid var(--ink)}
+.faq-item{border-bottom:2px solid var(--ink)}
+.faq-item h3{margin:0}
+.faq-item__btn{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  background:none;border:0;padding:1.05rem .2rem;cursor:pointer;text-align:left;color:inherit;
+  font-family:var(--display);font-size:clamp(1.05rem,2.4vw,1.3rem);letter-spacing:.04em;text-transform:uppercase;
+}
+.faq-item__btn:hover{color:var(--red-dark)}
+.faq-item__icon{color:var(--red);transition:transform .25s ease}
+.faq-item__btn[aria-expanded="true"] .faq-item__icon{transform:rotate(45deg)}
+.faq-item__panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.faq-item__panel.open{grid-template-rows:1fr}
+.faq-item__inner{overflow:hidden}
+.faq-item__body{padding:0 .2rem 1.2rem;max-width:62ch}
+
+/* ============ signup ============ */
+.signup{background:var(--red);color:var(--paper);background-image:var(--dots);background-size:12px 12px}
+.signup .eyebrow{color:var(--bright)}
+.signup h2{text-shadow:4px 4px 0 var(--ink)}
+.signup__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,4vw,3rem);align-items:center}
+@media (max-width:760px){.signup__grid{grid-template-columns:1fr}}
+.signup__pitch{margin-top:1rem;max-width:46ch}
+.signup label{
+  display:block;font-family:var(--display);font-size:.9rem;letter-spacing:.16em;
+  text-transform:uppercase;margin-bottom:.55rem;
+}
+.field{display:flex;gap:.7rem;flex-wrap:wrap}
+.field input{
+  flex:1 1 220px;min-width:0;padding:.85em 1em;
+  font:1rem var(--body);color:var(--ink);
+  background:var(--bright);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);
+}
+.field .btn{flex:0 0 auto;box-shadow:5px 5px 0 var(--ink)}
+.field .btn:hover{box-shadow:8px 8px 0 var(--ink)}
+.fine-print{margin-top:.8rem;font-size:.85rem;opacity:.92}
+.form-error{
+  position:relative;margin-top:.9rem;padding:.8em 1em .8em 2.7em;
+  background:var(--ink);color:var(--paper);
+}
+.form-error::before{
+  content:"!";position:absolute;left:.85em;top:50%;transform:translateY(-50%);
+  width:1.5em;height:1.5em;background:var(--gold);color:var(--ink);
+  font-family:var(--display);display:grid;place-items:center;
+}
+.signup__done{background:var(--bright);color:var(--ink);border:var(--rule);box-shadow:6px 6px 0 var(--ink);padding:1.4rem}
+.signup__done-title{
+  display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem;
+  font-family:var(--display);font-size:1.35rem;letter-spacing:.06em;text-transform:uppercase;
+}
+.signup__done-title .icon{color:var(--red)}
+.signup__done p{margin-bottom:1rem;max-width:48ch}
+
+/* ============ modal ============ */
+.modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:1rem}
+.modal__backdrop{position:absolute;inset:0;background:rgba(25,20,16,.78)}
+.modal__panel{
+  position:relative;background:var(--paper);border:var(--rule);box-shadow:10px 10px 0 var(--red);
+  width:min(540px,100%);max-height:calc(100vh - 2rem);max-height:calc(100dvh - 2rem);
+  overflow:auto;padding:clamp(1.3rem,4vw,2rem);
+}
+.modal__close{
+  position:absolute;top:.8rem;right:.8rem;width:44px;height:44px;
+  display:grid;place-items:center;background:var(--ink);color:var(--paper);border:0;cursor:pointer;
+}
+.modal__close:hover{background:var(--red)}
+.modal h2{font-size:clamp(1.7rem,4vw,2.2rem);margin-bottom:.4rem;padding-right:3rem}
+.modal__note{font-size:.95rem;margin-bottom:1.1rem;max-width:46ch}
+.step{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:1rem 0;border-top:2px dashed var(--ink);
+}
+.step__name{display:block;font-family:var(--display);font-size:1.05rem;letter-spacing:.1em;text-transform:uppercase}
+.step__price{display:block;font-size:.9rem;font-style:italic;opacity:.85}
+.step__ctrl{display:flex;align-items:center;gap:.55rem}
+.step__btn{
+  width:44px;height:44px;display:grid;place-items:center;cursor:pointer;
+  background:var(--bright);border:2px solid var(--ink);color:var(--ink);
+  box-shadow:3px 3px 0 var(--ink);
+}
+.step__btn:not(:disabled):hover{background:var(--gold)}
+.step__btn:active{transform:translate(1px,1px);box-shadow:none}
+.step__btn:disabled{opacity:.35;box-shadow:none;cursor:not-allowed}
+.step__qty{font-family:var(--display);font-size:1.5rem;min-width:2ch;text-align:center}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-top:var(--rule);padding-top:.9rem;margin-top:.2rem}
+.total span{font-family:var(--display);letter-spacing:.16em;text-transform:uppercase}
+.total strong{font-family:var(--display);font-weight:400;font-size:2rem}
+.name-row{margin-top:1.1rem}
+.name-row label{display:block;font-family:var(--display);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.4rem}
+.name-row .opt{font-family:var(--body);font-style:italic;text-transform:none;letter-spacing:0;opacity:.75}
+.name-row input{width:100%;padding:.7em .9em;font:1rem var(--body);border:3px solid var(--ink);background:var(--bright);color:var(--ink)}
+#reserveForm .btn{width:100%;margin-top:1.2rem}
+.done-kicker{
+  font-family:var(--display);font-size:.85rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--red-dark);margin-bottom:.3rem;
+}
+.wristband{border:3px dashed var(--ink);background:var(--bright);padding:1.2rem;margin-block:1.1rem}
+.wristband__top{
+  display:flex;justify-content:space-between;gap:1rem;margin-bottom:.6rem;
+  font-family:var(--display);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;
+}
+.wristband__code{
+  font-family:var(--display);font-size:2.4rem;letter-spacing:.06em;color:var(--red);
+  border-block:2px solid var(--ink);padding-block:.35rem;text-align:center;margin-bottom:.8rem;
+}
+.wristband__lines{list-style:none}
+.wristband__lines li{display:flex;justify-content:space-between;gap:1rem;padding:.3rem 0;border-bottom:1px dashed rgba(25,20,16,.35)}
+.wristband__total{font-family:var(--display);font-size:1.15rem;letter-spacing:.08em;text-transform:uppercase;margin-top:.7rem}
+.wristband__name{font-style:italic;margin-top:.25rem}
+.barcode{
+  height:38px;margin-top:1rem;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 7px,transparent 7px 11px,var(--ink) 11px 12px,transparent 12px 14px);
+}
+.done-note{font-size:.95rem;max-width:48ch}
+.modal__actions{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.2rem}
+.modal__actions .btn{flex:1 1 180px}
+
+/* ============ footer & misc ============ */
+.footer{background:var(--ink);color:var(--paper);padding:clamp(2.2rem,6vw,3.5rem) 0 1.6rem}
+.footer__grid{
+  display:flex;flex-wrap:wrap;gap:2rem 3rem;align-items:flex-start;
+  padding-bottom:1.8rem;border-bottom:1px solid rgba(243,235,219,.25);
+}
+.footer .logo__badge{background:var(--paper);color:var(--ink)}
+.footer__brand p{margin-top:.7rem;max-width:34ch;font-size:.92rem;opacity:.85}
+.footer__nav{display:flex;flex-direction:column;gap:.45rem;margin-left:auto}
+.footer__nav a{
+  color:var(--paper);text-decoration:none;
+  font-family:var(--display);font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;
+}
+.footer__nav a:hover{color:var(--gold);text-decoration:underline}
+.footer__info{font-size:.92rem;opacity:.85;line-height:1.6}
+.footer__legal{
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;
+  padding-top:1.1rem;font-size:.82rem;font-style:italic;opacity:.75;
+}
+.noscript-note{
+  background:var(--gold);color:var(--ink);font-weight:700;
+  padding:.9rem clamp(1rem,4vw,2.4rem);border-bottom:var(--rule);
+}
+
+/* ============ reduced motion ============ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .ticker__track{animation:none;width:100%;flex-wrap:wrap;justify-content:center}
+  .ticker__copy--dup{display:none}
+  .seal__burst{animation:none}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<header>
+  <!-- Ticker: decorative repetition of info that also appears in the page below -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <div class="ticker__copy">
+        <span>Next show: <b data-next="short">first Saturday</b></span><span class="tick-star">★</span>
+        <span>Tickets $15 general · $30 ringside</span><span class="tick-star">★</span>
+        <span>Live at the Dutton Armory · 600 seats</span><span class="tick-star">★</span>
+        <span>KVW Heavyweight Championship on the line</span><span class="tick-star">★</span>
+        <span>Card subject to change</span><span class="tick-star">★</span>
+      </div>
+      <div class="ticker__copy ticker__copy--dup">
+        <span>Next show: <b data-next="short">first Saturday</b></span><span class="tick-star">★</span>
+        <span>Tickets $15 general · $30 ringside</span><span class="tick-star">★</span>
+        <span>Live at the Dutton Armory · 600 seats</span><span class="tick-star">★</span>
+        <span>KVW Heavyweight Championship on the line</span><span class="tick-star">★</span>
+        <span>Card subject to change</span><span class="tick-star">★</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="masthead">
+    <div class="container masthead__row">
+      <a class="logo" href="#top">
+        <span class="logo__badge">KVW
+          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.9-4.7 4.5 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.4l6.4-.9z"/></svg>
+        </span>
+        <span>
+          <span class="logo__name">Knuckle Valley Wrestling</span>
+          <span class="logo__sub">Live at the Dutton Armory · Est. 2018</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="siteNav">
+        <span class="sr-only">Menu</span>
+        <svg class="icon icon-bars" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <svg class="icon icon-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <nav class="nav" id="siteNav" aria-label="Main">
+        <a href="#card">The Card</a>
+        <a href="#tickets">Tickets</a>
+        <a href="#fans">The Crowd</a>
+        <a href="#faq">Ask the Ref</a>
+        <a href="#signup">Email Alerts</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <noscript><p class="noscript-note">Heads up: JavaScript is off, so ticket reservations and the email list are taking a nap. The show still happens — first Saturday of every month at the Dutton Armory, $15 general or $30 ringside, cash at the door.</p></noscript>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="container hero__grid">
+      <div>
+        <p class="hero__presents">Knuckle Valley Wrestling presents</p>
+        <h1 id="heroTitle">
+          <span class="hero__line">First Saturday.</span>
+          <span class="hero__line hero__line--accent">Every month.</span>
+        </h1>
+        <p class="hero__sub">Six hundred seats around one ring at the Dutton Armory — tag-team wars, steel-cage grudge matches and championship fights, rain or shine, close enough to hear the canvas slap.</p>
+        <div class="hero__cta">
+          <button class="btn js-only" type="button" data-reserve data-preset="ga">
+            Reserve tickets
+            <svg class="icon icon--arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </button>
+          <a class="btn btn--ghost" href="#signup">Get show alerts</a>
+        </div>
+      </div>
+
+      <div class="seal">
+        <svg class="seal__burst" viewBox="0 0 200 200" aria-hidden="true">
+          <polygon points="198,100 174,131 169,169 131,174 100,198 69,174 31,169 26,131 2,100 26,69 31,31 69,26 100,2 131,26 169,31 174,69"
+                   fill="#C1271A" stroke="#191410" stroke-width="3"/>
+          <circle cx="100" cy="100" r="72" fill="none" stroke="#191410" stroke-width="2" stroke-dasharray="4 6"/>
+        </svg>
+        <div class="seal__text">
+          <span class="seal__label" id="sealLabel">Next show</span>
+          <span class="seal__mon" id="sealMon">1ST</span>
+          <strong class="seal__day" id="sealDay">SAT</strong>
+          <span class="seal__when" id="sealWhen">Every month</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__facts">
+      <div class="container hero__facts-row">
+        <span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Dutton Armory</span>
+        <span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>Doors 6:30 · Bell 7:30</span>
+        <span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M14 6v12" stroke-dasharray="2 3"/></svg>$15 GA · $30 Ringside</span>
+        <span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.9-4.7 4.5 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.4l6.4-.9z"/></svg>All ages, all rowdy</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THE CARD ============ -->
+  <section class="section" id="card" aria-labelledby="cardTitle">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">
+          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.9-4.7 4.5 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.4l6.4-.9z"/></svg>
+          <span data-next="medium">The first Saturday of the month</span> · Bell 7:30 PM
+        </p>
+        <h2 id="cardTitle">Saturday&rsquo;s card</h2>
+        <p class="section-note">(Subject to change — it always is)</p>
+      </header>
+
+      <div class="match">
+        <p class="match__tag">
+          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.9-4.7 4.5 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.4l6.4-.9z"/></svg>
+          Main event · KVW Heavyweight Championship
+          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.9-4.7 4.5 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.4l6.4-.9z"/></svg>
+        </p>
+        <div class="match__ring">
+          <div class="match__side match__side--l">
+            <span class="match__role">Champion · 3rd defense</span>
+            <span class="match__name">Denton &ldquo;The Anvil&rdquo; Kane</span>
+          </div>
+          <div class="match__vs" aria-hidden="true">VS</div>
+          <div class="match__side match__side--r">
+            <span class="match__role">Challenger · #1 contender</span>
+            <span class="match__name">&ldquo;Lucky&rdquo; Lou Moreau</span>
+          </div>
+        </div>
+        <p class="match__story">Six months ago, Moreau put Kane through the merch table and stole his post-show photo op. Saturday, the Anvil gets his rematch — and the whole Valley gets a title fight.</p>
+      </div>
+
+      <ol class="card-list">
+        <li class="card-row">
+          <span class="card-row__num" aria-hidden="true">02</span>
+          <div>
+            <span class="card-row__tag">Tag team · Non-title</span>
+            <h3 class="card-row__teams">The Barnstormers <em>vs</em> The Moneypenny Twins</h3>
+            <p class="card-row__note">Cousin Dale &amp; Wreckage Wyatt against the crispest twin act in the Valley. Expect double-team blitzes and at least one completely illegal cowbell.</p>
+          </div>
+        </li>
+        <li class="card-row">
+          <span class="card-row__num" aria-hidden="true">03</span>
+          <div>
+            <span class="card-row__tag">Steel cage · Grudge match</span>
+            <h3 class="card-row__teams">&ldquo;Sugar&rdquo; Ray Crawford <em>vs</em> George &ldquo;Grizzly&rdquo; Glover</h3>
+            <p class="card-row__note">A year of cheap shots ends inside fifteen feet of steel. No count-outs, no disqualifications, no excuses.</p>
+          </div>
+        </li>
+        <li class="card-row">
+          <span class="card-row__num" aria-hidden="true">04</span>
+          <div>
+            <span class="card-row__tag">Triple threat · #1 contender</span>
+            <h3 class="card-row__teams">Miss Dynamite Darla <em>vs</em> Kid Carburetor <em>vs</em> &ldquo;The Accountant&rdquo; Bob Feeley</h3>
+            <p class="card-row__note">Three wrestlers, one fall, zero friends. The winner earns a heavyweight title shot at <span data-next="after">next month&rsquo;s show</span>.</p>
+          </div>
+        </li>
+      </ol>
+
+      <p class="fine">Card subject to change. Champions wrestle when healthy; challengers wrestle when angry.</p>
+    </div>
+  </section>
+
+  <!-- ============ TICKETS ============ -->
+  <section class="section section--bright" id="tickets" aria-labelledby="ticketsTitle">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">
+          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.9-4.7 4.5 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.4l6.4-.9z"/></svg>
+          At the door or ahead of time
+        </p>
+        <h2 id="ticketsTitle">Every seat is close. Some are closer.</h2>
+      </header>
+
+      <div class="stubs">
+        <article class="stub stub--ga">
+          <p class="stub__brand"><span>KVW <b>★</b> Admit one</span><span>Series 2026</span></p>
+          <h3 class="stub__price" id="gaTitle"><strong>$15</strong><span>General admission</span></h3>
+          <p class="stub__seats">Seats 101–600</p>
+          <p class="stub__desc">First come, first sat after doors at 6:30. There isn&rsquo;t a bad seat in the whole Armory.</p>
+          <div class="stub__tear" aria-hidden="true">
+            <span class="stub__notch stub__notch--l"></span>
+            <span class="stub__serial">General · <span data-next="short">monthly</span></span>
+            <span class="stub__notch stub__notch--r"></span>
+          </div>
+          <ul class="stub__perks">
+            <li>Open seating — any open seat is yours after doors</li>
+            <li>Full sightlines: 600 seats, zero pillars</li>
+            <li>Close enough to hear the canvas slap</li>
+          </ul>
+          <button class="btn js-only" type="button" data-reserve data-preset="ga">Reserve general — $15</button>
+          <div class="stub__code" aria-hidden="true"></div>
+        </article>
+
+        <article class="stub stub--rs">
+          <p class="stub__flag">Only 60 a night</p>
+          <p class="stub__brand"><span>KVW <b>★</b> Admit one</span><span>Series 2026</span></p>
+          <h3 class="stub__price" id="rsTitle"><strong>$30</strong><span>Ringside</span></h3>
+          <p class="stub__seats">Rows 1–2 · Guardrail side</p>
+          <p class="stub__desc">The first two rows, right against the rail. You&rsquo;ll hear the chops before you see them.</p>
+          <div class="stub__tear" aria-hidden="true">
+            <span class="stub__notch stub__notch--l"></span>
+            <span class="stub__serial">Ringside · <span data-next="short">monthly</span></span>
+            <span class="stub__notch stub__notch--r"></span>
+          </div>
+          <ul class="stub__perks">
+            <li>Guaranteed seat in the first two rows</li>
+            <li>Barnstorm-distance to the guardrail — you may get rolled on</li>
+            <li>First in line for post-show photos with the champions</li>
+          </ul>
+          <button class="btn js-only" type="button" data-reserve data-preset="rs">Reserve ringside — $30</button>
+          <div class="stub__code" aria-hidden="true"></div>
+        </article>
+      </div>
+
+      <p class="fine">Reserve online and pay at the door — cash or card, no fees. Will-call is held until bell time (7:30 PM); unclaimed tickets go back to the walk-up line.</p>
+    </div>
+  </section>
+
+  <!-- ============ THE CROWD ============ -->
+  <section class="section" id="fans" aria-labelledby="fansTitle">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">
+          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.9-4.7 4.5 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.4l6.4-.9z"/></svg>
+          Who&rsquo;s in the 600 seats
+        </p>
+        <h2 id="fansTitle">Families in the middle. Die-hards at the rail.</h2>
+      </header>
+
+      <div class="fans">
+        <div class="fan fan--family">
+          <span class="stamp stamp--red">Family approved</span>
+          <h3>Bring the whole crew</h3>
+          <p>Saturday wrestling is a family tradition at the Armory. The crowd sings along, the high-flyers flip for the cheap seats, and the family section keeps you close to the action with a buffer from the loudest chants.</p>
+          <ul class="starlist">
+            <li>Every show is all ages — the openers are built for kids</li>
+            <li>Free ear plugs at the merch table (cage matches get loud)</li>
+            <li>Champions do a free photo session after the final bell</li>
+          </ul>
+        </div>
+        <div class="fan fan--diehard">
+          <span class="stamp stamp--gold">Est. Row 1</span>
+          <h3>Bleacher Creeps, this is your house</h3>
+          <p>Ringside is a commitment. The rail is right there, the chops are real, and the 600-seat room means every chant hits the ring like a hammer.</p>
+          <ul class="starlist starlist--dark">
+            <li>Bring a sign — the best one each month goes up on the Armory wall</li>
+            <li>Chant loud: our ring announcer knows every word</li>
+            <li>Title history and monthly rankings are posted at will-call</li>
+          </ul>
+          <p class="fan__fine">The Bleacher Creeps fan club meets at 6:00 sharp by the will-call table. New creeps welcome.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section section--bright" id="faq" aria-labelledby="faqTitle">
+    <div class="container container--narrow">
+      <header class="section-head">
+        <p class="eyebrow">
+          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.9-4.7 4.5 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.4l6.4-.9z"/></svg>
+          Straight from the timekeeper&rsquo;s table
+        </p>
+        <h2 id="faqTitle">Ask the ref</h2>
+      </header>
+
+      <div class="faq">
+        <div class="faq-item">
+          <h3><button class="faq-item__btn" id="faqBtn1" aria-expanded="false" aria-controls="faq1">
+            <span>When is the next show?</span>
+            <svg class="faq-item__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button></h3>
+          <div class="faq-item__panel" id="faq1" role="region" aria-labelledby="faqBtn1" aria-hidden="true">
+            <div class="faq-item__inner"><div class="faq-item__body">
+              <p>The first Saturday of every month, doors at 6:30 PM and bell time at 7:30 PM. The next one is <span data-next="long">the first Saturday of the month</span>. Holiday weekend? We still run — wrestling doesn&rsquo;t observe holidays.</p>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h3><button class="faq-item__btn" id="faqBtn2" aria-expanded="false" aria-controls="faq2">
+            <span>Is it family friendly?</span>
+            <svg class="faq-item__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button></h3>
+          <div class="faq-item__panel" id="faq2" role="region" aria-labelledby="faqBtn2" aria-hidden="true">
+            <div class="faq-item__inner"><div class="faq-item__body">
+              <p>Yes — every show is all ages. The crowd gets loud but stays clean, the family section sits a little back from the chants, and free ear plugs are at the merch table. Cage matches are the loudest thing we do; the high-flying openers are usually the kids&rsquo; favorites.</p>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h3><button class="faq-item__btn" id="faqBtn3" aria-expanded="false" aria-controls="faq3">
+            <span>How do tickets work?</span>
+            <svg class="faq-item__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button></h3>
+          <div class="faq-item__panel" id="faq3" role="region" aria-labelledby="faqBtn3" aria-hidden="true">
+            <div class="faq-item__inner"><div class="faq-item__body">
+              <p>$15 for general admission, $30 for ringside — the first two rows, right on the guardrail. Buy at the door, or reserve ahead on this site and pay at will-call, cash or card. Reservations are held until bell time, then released to the walk-up line.</p>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h3><button class="faq-item__btn" id="faqBtn4" aria-expanded="false" aria-controls="faq4">
+            <span>Where do I park, and how early should I get there?</span>
+            <svg class="faq-item__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button></h3>
+          <div class="faq-item__panel" id="faq4" role="region" aria-labelledby="faqBtn4" aria-hidden="true">
+            <div class="faq-item__inner"><div class="faq-item__body">
+              <p>Free parking behind the Armory, plus street parking on Gravel Street. Doors open at 6:30. If you&rsquo;re hunting a specific seat, 6:15 in line is the die-hard way.</p>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h3><button class="faq-item__btn" id="faqBtn5" aria-expanded="false" aria-controls="faq5">
+            <span>Is the Armory accessible?</span>
+            <svg class="faq-item__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button></h3>
+          <div class="faq-item__panel" id="faq5" role="region" aria-labelledby="faqBtn5" aria-hidden="true">
+            <div class="faq-item__inner"><div class="faq-item__body">
+              <p>Yes. The Dutton Armory is street-level with no stairs, and we hold wheelchair spaces with companion seating along the west rail, plus accessible restrooms. Service animals are always welcome. Reserve ahead or flag any usher on show night and we&rsquo;ll square you away.</p>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h3><button class="faq-item__btn" id="faqBtn6" aria-expanded="false" aria-controls="faq6">
+            <span>Can I meet the wrestlers?</span>
+            <svg class="faq-item__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button></h3>
+          <div class="faq-item__panel" id="faq6" role="region" aria-labelledby="faqBtn6" aria-hidden="true">
+            <div class="faq-item__inner"><div class="faq-item__body">
+              <p>After the final bell, the champions and the night&rsquo;s winners stick around for about twenty minutes of photos and autographs — free with any ticket. Bring a sign; the best one each month goes up on the Armory wall.</p>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EMAIL SIGNUP ============ -->
+  <section class="section signup" id="signup" aria-labelledby="signupTitle">
+    <div class="container signup__grid">
+      <div>
+        <p class="eyebrow">
+          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.9-4.7 4.5 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.4l6.4-.9z"/></svg>
+          Show announcements by email
+        </p>
+        <h2 id="signupTitle">Never miss a Saturday</h2>
+        <p class="signup__pitch">One email a month: the full card, the bell time and the ticket window — straight to your inbox the week before the show. No spam. We can&rsquo;t even afford spam.</p>
+      </div>
+      <div class="signup__panel">
+        <form id="signupForm" novalidate>
+          <label for="emailInput">Email address</label>
+          <div class="field">
+            <input id="emailInput" name="email" type="email" autocomplete="email" inputmode="email"
+                   placeholder="you@somewhere.com" maxlength="254" required aria-describedby="signupHint signupError">
+            <button class="btn" type="submit">
+              Sign me up
+              <svg class="icon icon--arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <p class="fine-print" id="signupHint">We only email when there&rsquo;s a show. Unsubscribe any time with one click.</p>
+          <p class="form-error" id="signupError" role="alert" hidden tabindex="-1"></p>
+        </form>
+        <div class="signup__done" id="signupDone" hidden tabindex="-1">
+          <p class="signup__done-title">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>
+            You&rsquo;re on the list
+          </p>
+          <p id="signupDoneText"></p>
+          <button class="btn btn--ghost" type="button" id="signupRemove">Use a different email</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a class="logo" href="#top">
+        <span class="logo__badge">KVW
+          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.9-4.7 4.5 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.4l6.4-.9z"/></svg>
+        </span>
+        <span><span class="logo__name">Knuckle Valley Wrestling</span></span>
+      </a>
+      <p>Independent professional wrestling, live at the Dutton Armory — the first Saturday of every month, since 2018.</p>
+    </div>
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="#card">The Card</a>
+      <a href="#tickets">Tickets</a>
+      <a href="#fans">The Crowd</a>
+      <a href="#faq">Ask the Ref</a>
+      <a href="#signup">Email Alerts</a>
+    </nav>
+    <div class="footer__info">
+      <p>Dutton Armory · First Saturday monthly</p>
+      <p>Doors 6:30 PM · Bell 7:30 PM · $15 GA / $30 ringside</p>
+      <p>Questions? Find us at the merch table on show night, or reply to any announcement email.</p>
+    </div>
+  </div>
+  <div class="container footer__legal">
+    <p>© <span id="year">2025</span> Knuckle Valley Wrestling. All chairs are legal. Card subject to change.</p>
+    <p>Pro wrestling is a show — please don&rsquo;t try it at home. We can always tell.</p>
+  </div>
+</footer>
+
+<!-- ============ RESERVE MODAL ============ -->
+<div class="modal" id="reserveModal" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="rmTitle">
+    <button class="modal__close" type="button" data-close aria-label="Close the reservation window">
+      <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <form id="reserveForm" novalidate>
+      <h2 id="rmTitle" tabindex="-1">Reserve tickets</h2>
+      <p class="modal__note">For <strong data-next="medium">the first Saturday of the month</strong> — pay at the door, cash or card. Will-call is held until bell time at 7:30 PM.</p>
+
+      <div class="step">
+        <div>
+          <span class="step__name">General admission</span>
+          <span class="step__price">$15 each · open seating</span>
+        </div>
+        <div class="step__ctrl" role="group" aria-label="General admission tickets">
+          <button type="button" class="step__btn" data-step="ga" data-delta="-1" aria-label="Remove one general admission ticket" disabled>
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12h14"/></svg>
+          </button>
+          <span class="step__qty" id="qtyGa" aria-live="polite">0</span>
+          <button type="button" class="step__btn" data-step="ga" data-delta="1" aria-label="Add one general admission ticket">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="step">
+        <div>
+          <span class="step__name">Ringside</span>
+          <span class="step__price">$30 each · rows 1–2, guardrail side</span>
+        </div>
+        <div class="step__ctrl" role="group" aria-label="Ringside tickets">
+          <button type="button" class="step__btn" data-step="rs" data-delta="-1" aria-label="Remove one ringside ticket" disabled>
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12h14"/></svg>
+          </button>
+          <span class="step__qty" id="qtyRs" aria-live="polite">0</span>
+          <button type="button" class="step__btn" data-step="rs" data-delta="1" aria-label="Add one ringside ticket">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="total"><span>Total due at the door</span><strong id="totalOut">$0</strong></div>
+
+      <div class="name-row">
+        <label for="willName">Name for will-call <span class="opt">(optional)</span></label>
+        <input id="willName" name="name" type="text" autocomplete="name" maxlength="40" placeholder="Any name the usher can shout">
+      </div>
+
+      <p class="form-error" id="reserveError" role="alert" hidden tabindex="-1"></p>
+
+      <button class="btn" type="submit">Reserve — pay at the door</button>
+      <p class="fine-print">No payment today. Unclaimed will-call is released to the walk-up line at 7:30 PM.</p>
+    </form>
+
+    <div id="doneView" hidden>
+      <p class="done-kicker">Will-call reserved</p>
+      <h2 id="doneTitle" tabindex="-1">See you at the Armory.</h2>
+      <div class="wristband">
+        <p class="wristband__top"><span>KVW will-call</span><span data-next="short">Show night</span></p>
+        <p class="wristband__code" id="doneCode">KVW-0000</p>
+        <ul class="wristband__lines" id="doneLines"></ul>
+        <p class="wristband__total" id="doneTotal"></p>
+        <p class="wristband__name" id="doneName"></p>
+        <div class="barcode" aria-hidden="true"></div>
+      </div>
+      <p class="done-note">Show this code at the will-call table before <strong>7:30 PM</strong> — unclaimed tickets are released at bell time. Payment is cash or card at the door.</p>
+      <div class="modal__actions">
+        <button class="btn" type="button" id="doneClose">Done</button>
+        <button class="btn btn--

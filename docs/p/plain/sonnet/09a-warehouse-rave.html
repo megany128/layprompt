@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUBSTRATA: techno and drum &amp; bass, last Friday of the month</title>
+<meta name="description" content="Warehouse club night. Last Friday of every month, 11pm to 6am. Three rooms, £12 advance, over 18s only.">
+<style>
+:root{--bg:#0d0d0c;--fg:#ecebe4;--dim:#a5a49c;--hot:#d7ff3f;--line:#33332f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:1.0625rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:60rem;margin:auto;padding:0 1.25rem}
+header{padding:2.5rem 0 3rem}
+h1{font:900 clamp(2.6rem,13.5vw,8.4rem)/.9 "Arial Narrow",Impact,system-ui,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+.strata{margin:1rem 0 1.75rem}
+.strata i{display:block;background:var(--hot);margin-top:6px}
+.lead{font-size:clamp(1.25rem,3.5vw,1.75rem);max-width:30ch}
+.next{margin:2rem 0;border-left:6px solid var(--hot);padding-left:1rem}
+.next strong{display:block;font-size:clamp(1.5rem,5vw,2.5rem);line-height:1.15}
+.small{color:var(--dim);font-size:.95rem}
+.btn{display:inline-block;background:var(--hot);color:#0d0d0c;border:2px solid var(--hot);padding:.85rem 1.4rem;font:800 1rem system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--fg);border-color:var(--fg)}
+:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+section{border-top:1px solid var(--line);padding:3rem 0}
+h2{font-size:1.75rem;text-transform:uppercase;line-height:1.1;margin-bottom:1.25rem}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.75rem}
+dt{color:var(--dim)}
+dd{font-size:1.35rem;font-weight:700}
+ul{list-style:none}
+li{padding:.7rem 0;border-bottom:1px solid var(--line)}
+label{display:block;margin:1.25rem 0 .4rem;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:.6rem}
+input[type=email]{flex:1 1 15rem;min-width:0;background:transparent;color:var(--fg);border:2px solid var(--dim);padding:.85rem;font:inherit}
+.check{display:flex;gap:.6rem;font-weight:400;align-items:flex-start}
+.check input{width:1.25rem;height:1.25rem;margin-top:.15rem;accent-color:var(--hot);flex:none}
+#msg{margin-top:1rem;font-weight:700;min-height:1.5em}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Substrata</h1>
+  <div class="strata" aria-hidden="true"><i style="height:18px"></i><i style="height:10px"></i><i style="height:5px"></i></div>
+  <p class="lead">Techno and drum &amp; bass in a warehouse. Three rooms, 11pm to 6am, last Friday of every month.</p>
+  <div class="next">
+    <span class="small">Next night</span>
+    <strong id="next">Last Friday of the month</strong>
+    <span id="lineup">Lineup announced a week before.</span>
+  </div>
+  <a class="btn" href="#signup">Get the lineup by email</a>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="info">
+    <h2 id="info">The night</h2>
+    <dl>
+      <div><dt>Hours</dt><dd>11pm to 6am</dd></div>
+      <div><dt>Music</dt><dd>Techno, drum &amp; bass</dd></div>
+      <div><dt>Space</dt><dd>Three rooms, 800 capacity</dd></div>
+      <div><dt>Advance tickets</dt><dd>£12</dd></div>
+      <div><dt>Age</dt><dd>Over 18s only</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="dates">
+    <h2 id="dates">Coming up</h2>
+    <ul id="list"><li>The last Friday of every month.</li></ul>
+    <p class="small" style="margin-top:1rem">Each night starts at 11pm on Friday and ends at 6am on Saturday.</p>
+  </section>
+
+  <section id="signup" aria-labelledby="su">
+    <h2 id="su">Get the lineup</h2>
+    <p>Leave your email and we'll send you the lineup when it's announced, a week before the night.</p>
+    <form id="form">
+      <label for="email">Email address</label>
+      <div class="row">
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <button class="btn" type="submit">Sign me up</button>
+      </div>
+      <label class="check"><input type="checkbox" name="over18" required> I'm 18 or over, and I want SUBSTRATA lineup emails.</label>
+      <p id="msg" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="wrap small">SUBSTRATA. Over 18s only.</footer>
+
+<script>
+// Paste your mailing list provider's form address here to switch sign-ups on.
+var SIGNUP_URL = "";
+
+(function(){
+  function lastFriday(y,m){
+    var d = new Date(y, m+1, 0);
+    d.setDate(d.getDate() - (d.getDay()+2)%7);
+    return d;
+  }
+  function fmt(d){return d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+  var now = new Date(), dates = [];
+  // start a month back so a night still running on the 1st is not skipped
+  for(var i=-1; dates.length<6; i++){
+    var d = lastFriday(now.getFullYear(), now.getMonth()+i);
+    var end = new Date(d.getFullYear(), d.getMonth(), d.getDate()+1, 6);
+    if(end > now) dates.push(d);
+  }
+  document.getElementById("next").textContent = fmt(dates[0]);
+  var a = new Date(dates[0]); a.setDate(a.getDate()-7);
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  document.getElementById("lineup").textContent = today < a ? "Lineup announced " + fmt(a) + "." : "Lineups are announced a week before each night.";
+  var list = document.getElementById("list");
+  list.textContent = "";
+  dates.forEach(function(d){
+    var li = document.createElement("li");
+    li.textContent = fmt(d);
+    list.appendChild(li);
+  });
+
+  var form = document.getElementById("form"), msg = document.getElementById("msg");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if(!SIGNUP_URL){
+      msg.textContent = "Email sign-up isn't open yet, so your address has not been saved.";
+      return;
+    }
+    // A normal form post works with most providers; check the field name yours expects.
+    form.action = SIGNUP_URL;
+    form.method = "post";
+    form.submit();
+  });
+})();
+</script>
+</body>
+</html>

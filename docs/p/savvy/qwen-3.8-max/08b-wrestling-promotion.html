@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Knuckle Valley Wrestling — indie pro wrestling live every first Saturday at the Dutton Armory. Tag teams, cage matches, title fights. Tickets $15 / $30 ringside.">
+<meta name="theme-color" content="#141014">
+<title>Knuckle Valley Wrestling — Live Every First Saturday at the Dutton Armory</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23141014'/%3E%3Cpolygon points='12,2 14.9,8.6 22,9.3 16.7,14.1 18.2,21.2 12,17.5 5.8,21.2 7.3,14.1 2,9.3 9.1,8.6' fill='%23f0b429'/%3E%3C/svg%3E">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ink:#141014; --ink2:#1c1316; --ink3:#241419;
+  --paper:#f4e9d4; --paper2:#eaddc0; --paper3:#efe2c6;
+  --red:#d8232f; --red-deep:#8f1220; --red-ink:#a4161f;
+  --gold:#f0b429; --gold2:#ffd24a; --gold-deep:#8a5a00;
+  --cream:#fff6e3; --line:#3a2b2b; --steel:#9aa3ad;
+  --disp:Impact, Haettenschweiler, "Franklin Gothic Medium", "Arial Black", sans-serif;
+  --mono:"Courier New", Courier, monospace;
+  --body:"Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  --shadow:6px 6px 0 rgba(20,16,20,.9);
+  --headH:72px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-padding-top:calc(var(--headH) + 14px)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{
+  background:var(--ink); color:var(--cream);
+  font-family:var(--body); font-size:1.0625rem; line-height:1.6;
+  overflow-x:hidden;
+}
+img,svg{max-width:100%;height:auto;display:block}
+a{color:var(--gold2)}
+a:hover{color:var(--cream)}
+::selection{background:var(--gold);color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:fixed;left:12px;top:-80px;z-index:300;background:var(--gold);color:var(--ink);font-family:var(--mono);font-weight:700;text-transform:uppercase;padding:.7rem 1.1rem;text-decoration:none;transition:top .2s}
+.skip:focus{top:12px}
+
+/* grain + frame */
+body::after{
+  content:"";position:fixed;inset:0;z-index:120;pointer-events:none;opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (min-width:760px){
+  body::before{content:"";position:fixed;inset:10px;z-index:110;pointer-events:none;border:2px solid rgba(240,180,41,.22)}
+}
+
+/* ============ TYPE ============ */
+h1,h2,h3,.disp{font-family:var(--disp);font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.015em}
+.kicker{font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:.28em;font-size:.8rem;color:var(--red);display:flex;align-items:center;gap:.7rem}
+.kicker::before{content:"";width:34px;height:3px;background:currentColor;flex:none}
+.kicker--gold{color:var(--gold)}
+.kicker--ink{color:var(--red-ink)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:clamp(1.6rem,4vw,2.8rem)}
+.sec-title{font-size:clamp(2.1rem,5.6vw,3.9rem);white-space:nowrap}
+@media (max-width:560px){.sec-title{white-space:normal}}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:clamp(1rem,4vw,2.4rem)}
+section{scroll-margin-top:calc(var(--headH) + 10px)}
+
+/* ============ BUTTONS / CHIPS ============ */
+.btn{
+  display:inline-flex;align-items:center;gap:.55rem;justify-content:center;
+  font-family:var(--disp);text-transform:uppercase;letter-spacing:.04em;text-decoration:none;
+  border:3px solid var(--ink);cursor:pointer;font-size:1.15rem;line-height:1;
+  padding:.85rem 1.5rem;background:var(--gold);color:var(--ink);
+  box-shadow:var(--shadow);transition:transform .15s ease,box-shadow .15s ease,background .15s;
+}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 rgba(20,16,20,.9)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(20,16,20,.9)}
+.btn--red{background:var(--red);color:var(--cream)}
+.btn--ghost{background:transparent;color:var(--cream);border-color:var(--cream);box-shadow:none}
+.btn--ghost:hover{background:var(--cream);color:var(--ink)}
+.btn--sm{font-size:.95rem;padding:.6rem 1rem;border-width:2px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:var(--shadow)}
+.chip{
+  display:inline-block;font-family:var(--mono);font-weight:700;text-transform:uppercase;
+  font-size:.68rem;letter-spacing:.14em;padding:.28rem .6rem;border:2px solid var(--ink);
+  background:var(--gold);color:var(--ink);transform:rotate(-1deg);
+}
+.chip--red{background:var(--red);color:var(--cream)}
+.chip--paper{background:var(--paper);color:var(--ink)}
+.chip--cage{background:repeating-linear-gradient(-45deg,#333 0 6px,#555 6px 12px);color:var(--cream);border-color:#111}
+.chip--steel{background:var(--steel);color:var(--ink)}
+.chip--outline{background:transparent;color:inherit;border-color:currentColor}
+
+/* ============ HEADER ============ */
+.site-head{
+  position:sticky;top:0;z-index:200;background:rgba(20,16,20,.97);
+  border-bottom:3px solid var(--gold);min-height:var(--headH);
+}
+.head-in{display:flex;align-items:center;gap:1rem;min-height:var(--headH);flex-wrap:wrap;padding-block:.4rem}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--cream)}
+.brand:hover{color:var(--cream)}
+.brand svg{width:44px;height:44px;flex:none}
+.brand b{font-family:var(--disp);font-size:1.25rem;letter-spacing:.03em;text-transform:uppercase;line-height:1}
+.brand small{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+.site-nav{margin-left:auto}
+.site-nav ul{list-style:none;display:flex;gap:.2rem;align-items:center;flex-wrap:wrap}
+.site-nav a{
+  display:block;text-decoration:none;color:var(--cream);font-family:var(--mono);
+  font-weight:700;text-transform:uppercase;font-size:.8rem;letter-spacing:.12em;padding:.55rem .7rem;
+  border-bottom:3px solid transparent;transition:color .15s,border-color .15s;
+}
+.site-nav a:hover{color:var(--gold2);border-bottom-color:var(--gold2)}
+.site-nav a.nav-cta{background:var(--red);border:2px solid var(--red);color:var(--cream);border-bottom-width:2px;margin-left:.4rem}
+.site-nav a.nav-cta:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.nav-toggle{display:none;margin-left:auto;background:var(--ink);border:2px solid var(--gold);color:var(--gold);padding:.55rem .7rem;font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;cursor:pointer;align-items:center;gap:.5rem}
+.nav-toggle .bars{display:inline-flex;flex-direction:column;gap:4px}
+.nav-toggle .bars i{display:block;width:18px;height:2px;background:currentColor}
+.nav-toggle[aria-expanded="true"] .bars i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] .bars i:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] .bars i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+@media (max-width:900px){
+  .nav-toggle{display:inline-flex}
+  .site-nav{flex-basis:100%;margin-left:0;display:none;border-top:2px solid var(--line);padding-block:.6rem}
+  .site-nav.open{display:block}
+  .site-nav ul{flex-direction:column;align-items:stretch;gap:.1rem}
+  .site-nav a{padding:.85rem .6rem;border-bottom:2px solid var(--line);font-size:.9rem}
+  .site-nav a.nav-cta{margin:0.5rem 0 0;text-align:center}
+}
+
+/* ============ TICKER ============ */
+.ticker{background:var(--gold);color:var(--ink);border-bottom:3px solid var(--ink);overflow:hidden;position:relative}
+.ticker__track{display:flex;width:max-content;animation:tick 38s linear infinite}
+.ticker:hover .ticker__track,.ticker:focus-within .ticker__track{animation-play-state:paused}
+.ticker__list{display:flex;list-style:none;align-items:center}
+.ticker__list li{font-family:var(--mono);font-weight:700;text-transform:uppercase;font-size:.8rem;letter-spacing:.1em;padding:.55rem 0;white-space:nowrap;display:flex;align-items:center}
+.ticker__list li::after{content:"★";margin:0 1.4rem;color:var(--red-ink)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 50% -10%, #3a1118 0%, transparent 55%),
+    radial-gradient(circle at 20% 80%, rgba(216,35,47,.16), transparent 40%),
+    radial-gradient(circle, rgba(240,180,41,.10) 1px, transparent 1.6px) 0 0/16px 16px,
+    var(--ink);
+  border-bottom:3px solid var(--gold);
+}
+.hero__sweep{position:absolute;inset:-40% -20%;pointer-events:none;opacity:.10;
+  background:conic-gradient(from 200deg at 50% 0%, transparent 0 20%, var(--gold2) 24%, transparent 30%, transparent 46%, var(--cream) 50%, transparent 55%);
+  animation:sweep 16s linear infinite alternate}
+@keyframes sweep{to{transform:rotate(9deg)}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1fr;gap:1.4rem;padding-block:clamp(2.4rem,6vw,4.6rem) clamp(7rem,14vw,10rem)}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:.22em;font-size:.78rem;color:var(--gold)}
+.hero-top .dots{flex:1;border-bottom:2px dotted rgba(240,180,41,.5);min-width:40px}
+.hero-title{font-size:clamp(3.1rem,12.5vw,9.2rem);line-height:.84;transform:rotate(-1.4deg)}
+.hero-title .line{display:block;overflow:hidden;padding-bottom:.04em}
+.hero-title .line>span{display:inline-block;transform:translateY(112%);animation:riseup .7s cubic-bezier(.2,.75,.2,1) forwards}
+.hero-title .l1>span{animation-delay:.12s}
+.hero-title .l2>span{animation-delay:.26s;color:transparent;-webkit-text-stroke:2.5px var(--gold);animation-name:riseup}
+@supports not (-webkit-text-stroke:1px black){.hero-title .l2>span{color:var(--gold)}}
+.hero-title .l3>span{animation-delay:.4s;color:var(--red)}
+@keyframes riseup{to{transform:translateY(0)}}
+.hero-tag{max-width:56ch;font-size:clamp(1.05rem,2.2vw,1.3rem);color:#efe3cf;margin-top:1.1rem}
+.hero-tag b{color:var(--gold2)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:0;margin-top:1.4rem;border:2px solid var(--line);background:rgba(20,16,20,.55)}
+.hero-meta div{flex:1 1 150px;padding:.8rem 1rem;border-right:2px solid var(--line)}
+.hero-meta div:last-child{border-right:0}
+.hero-meta dt{font-family:var(--mono);font-weight:700;text-transform:uppercase;font-size:.66rem;letter-spacing:.24em;color:var(--gold)}
+.hero-meta dd{font-family:var(--disp);text-transform:uppercase;font-size:1.25rem;letter-spacing:.02em;color:var(--cream)}
+.cd-row{display:flex;flex-wrap:wrap;align-items:center;gap:1.1rem;margin-top:1.7rem}
+.cd-badge{font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:.2em;font-size:.72rem;background:var(--red);color:var(--cream);padding:.45rem .8rem;border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(0,0,0,.6);transform:rotate(-2deg)}
+.cd{display:flex;gap:.5rem}
+.cd__cell{background:var(--ink3);border:2px solid var(--line);min-width:74px;text-align:center;padding:.5rem .4rem .55rem}
+.cd__num{font-family:var(--disp);font-size:clamp(1.7rem,4.5vw,2.5rem);color:var(--gold2);font-variant-numeric:tabular-nums;line-height:1}
+.cd__lab{font-family:var(--mono);font-weight:700;font-size:.6rem;letter-spacing:.24em;color:#c9b7a0;text-transform:uppercase}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.7rem;align-items:center}
+.bell-btn{background:var(--ink);border:2px solid var(--gold);color:var(--gold);font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.74rem;padding:.7rem .9rem;cursor:pointer;display:inline-flex;gap:.5rem;align-items:center;transition:background .15s,color .15s,transform .15s}
+.bell-btn:hover{background:var(--gold);color:var(--ink);transform:rotate(-2deg)}
+.hero-chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+.hero-chips .chip{font-size:.72rem;padding:.35rem .75rem}
+.hero-chips .chip:nth-child(odd){transform:rotate(1.4deg)}
+.hero-chips .chip:nth-child(even){transform:rotate(-1.6deg)}
+.hero__burst{position:absolute;top:clamp(1rem,3vw,2.4rem);right:clamp(.6rem,3vw,3rem);width:clamp(120px,15vw,186px);animation:spin 28s linear infinite;filter:drop-shadow(4px 5px 0 rgba(0,0,0,.5));z-index:2}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero__ropes{position:absolute;left:0;right:0;bottom:-6px;width:100%;pointer-events:none}
+@media (max-width:640px){.hero__burst{width:96px;top:.6rem;right:.4rem}.cd__cell{min-width:62px}}
+
+/* ============ STRIPES DIVIDER ============ */
+.stripes{height:14px;background:repeating-linear-gradient(-45deg,var(--gold) 0 14px,var(--ink) 14px 28px);border-block:3px solid var(--ink)}
+
+/* ============ FIGHT CARD ============ */
+.sec-card{background:var(--paper) var(--paper) radial-gradient(circle, rgba(20,16,20,.08) 1px, transparent 1.6px) 0 0/14px 14px;color:var(--ink);padding-block:clamp(3rem,7vw,5.5rem)}
+.card-grid{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:clamp(1.6rem,4vw,3rem);align-items:start}
+@media (max-width:920px){.card-grid{grid-template-columns:1fr}}
+.poster-mini{position:sticky;top:calc(var(--headH) + 16px);background:var(--ink);color:var(--cream);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--red);padding:1.6rem 1.5rem;transform:rotate(-1.2deg)}
+@media (max-width:920px){.poster-mini{position:static;transform:none}}
+.poster-mini h3{color:var(--gold);font-size:1.9rem;margin:.4rem 0 1rem}
+.poster-mini dl{font-family:var(--mono);font-weight:700;text-transform:uppercase;font-size:.85rem;letter-spacing:.06em}
+.poster-mini dt{color:var(--gold);font-size:.66rem;letter-spacing:.26em;margin-top:.8rem}
+.poster-mini dd{color:var(--cream)}
+.poster-mini .btn{margin-top:1.4rem;width:100%}
+.stamp{display:inline-block;margin-top:1.2rem;font-family:var(--mono);font-weight:700;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--red);border:2px solid var(--red);padding:.35rem .6rem;transform:rotate(2deg)}
+.match{
+  display:grid;grid-template-columns:auto 1fr;gap:1.1rem;align-items:start;
+  background:var(--cream);border:3px solid var(--ink);padding:1.15rem 1.3rem;margin-bottom:1rem;
+  box-shadow:5px 5px 0 rgba(20,16,20,.85);transition:transform .18s ease,box-shadow .18s ease;
+}
+.match:nth-child(odd){transform:rotate(-.5deg)}
+.match:nth-child(even){transform:rotate(.5deg)}
+.match:hover{transform:translate(-3px,-3px) rotate(0);box-shadow:9px 9px 0 rgba(143,18,32,.85)}
+.match__no{font-family:var(--disp);font-size:2.3rem;color:var(--red);line-height:1;padding-top:.1rem}
+.match__type{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.5rem}
+.match__name{font-size:clamp(1.25rem,3vw,1.7rem);line-height:1.05;color:var(--ink)}
+.match__name em{font-style:normal;color:var(--red-ink);font-family:var(--mono);font-weight:700;font-size:.7em;vertical-align:.25em}
+.match .vs{color:var(--gold-deep);font-size:.8em;padding-inline:.3rem}
+.match__note{font-size:.92rem;color:#4a3a30;margin-top:.4rem}
+.card-note{font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;color:var(--red-ink);margin-top:1.2rem}
+
+/* ============ GOLD ============ */
+.sec-gold{background:linear-gradient(180deg,#191014,#120c10);padding-block:clamp(3rem,7vw,5.5rem)}
+.belt-row{display:grid;gap:1.4rem}
+.belt-card{
+  display:grid;grid-template-columns:minmax(220px,380px) 1fr;gap:1.4rem;align-items:center;
+  background:var(--ink3);border:2px solid var(--line);padding:1.3rem 1.5rem;
+  transition:transform .2s ease,border-color .2s ease;
+}
+.belt-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.belt-card:nth-child(2){background:#241419}
+@media (max-width:680px){.belt-card{grid-template-columns:1fr}}
+.belt-card .belt-svg{width:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
+.belt-meta .k{font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:.26em;font-size:.68rem;color:var(--gold)}
+.belt-meta h3{font-size:clamp(1.6rem,3.4vw,2.3rem);color:var(--cream);margin:.3rem 0 .5rem}
+.belt-meta .champ{font-size:1.05rem;color:#efe3cf}
+.belt-meta .champ b{color:var(--gold2)}
+.belt-stats{display:flex;gap:1.4rem;margin-top:.8rem;font-family:var(--mono);font-weight:700;text-transform:uppercase;font-size:.72rem;letter-spacing:.12em;color:#c9b7a0;flex-wrap:wrap}
+.belt-stats b{display:block;font-family:var(--disp);font-size:1.5rem;color:var(--red);letter-spacing:.02em}
+
+/* ============ TALENT ============ */
+.sec-talent{background:#180f13 radial-gradient(circle, rgba(216,35,47,.07) 1px, transparent 1.6px) 0 0/18px 18px;padding-block:clamp(3rem,7vw,5.5rem)}
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.3rem}
+.tcard{
+  background:var(--ink2);border:3px solid var(--line);overflow:hidden;position:relative;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.tcard:nth-child(4n+1){transform:rotate(-.7deg)}
+.tcard:nth-child(4n+2){transform:rotate(.6deg)}
+.tcard:nth-child(4n+3){transform:rotate(-.4deg)}
+.tcard:nth-child(4n){transform:rotate(.8deg)}
+.tcard:hover,.tcard:focus-within{transform:rotate(0) translateY(-6px);border-color:var(--gold);box-shadow:0 14px 28px rgba(0,0,0,.5)}
+.tcard::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,246,227,.14),transparent);transform:skewX(-18deg);transition:left .5s ease;pointer-events:none}
+.tcard:hover::after{left:130%}
+.tcard__top{position:relative;border-bottom:3px solid var(--line)}
+.tcard__top .chip{position:absolute;top:.6rem;left:.6rem;z-index:2}
+.tcard__body{padding:1rem 1.1rem 1.2rem}
+.tcard h3{font-size:1.5rem;color:var(--cream);line-height:1}
+.tcard .nick{font-family:var(--mono);font-weight:700;text-transform:uppercase;font-size:.7rem;letter-spacing:.18em;color:var(--gold);margin:.35rem 0 .7rem}
+.tcard dl{font-size:.85rem;color:#d9c9b2;display:grid;grid-template-columns:auto 1fr;gap:.15rem .6rem}
+.tcard dt{font-family:var(--mono);font-weight:700;text-transform:uppercase;font-size:.62rem;letter-spacing:.18em;color:#9c8a76;padding-top:.2rem}
+.tcard .quote{margin-top:.75rem;font-style:italic;color:#efe3cf;font-size:.88rem;border-left:3px solid var(--red);padding-left:.7rem}
+
+/* ============ TICKETS ============ */
+.sec-tix{background:var(--paper3);color:var(--ink);padding-block:clamp(3rem,7vw,5.5rem);
+  background-image:radial-gradient(circle, rgba(20,16,20,.07) 1px, transparent 1.6px);background-size:14px 14px}
+.tix-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.8rem,4vw,3rem);align-items:start}
+@media (max-width:920px){.tix-grid{grid-template-columns:1fr}}
+.stub{
+  display:grid;grid-template-columns:1fr 128px;background:var(--cream);border:3px solid var(--ink);
+  box-shadow:7px 7px 0 rgba(20,16,20,.85);margin-bottom:1.4rem;position:relative;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.stub:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 rgba(143,18,32,.85)}
+.stub--ring{background:var(--red-deep);color:var(--cream)}
+.stub__main{padding:1.2rem 1.4rem;position:relative}
+.stub__main::after{content:"";position:absolute;top:-3px;bottom:-3px;right:-2px;border-right:3px dashed rgba(20,16,20,.55)}
+.stub__kind{font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:.26em;font-size:.7rem;color:var(--red-ink)}
+.stub--ring .stub__kind{color:var(--gold2)}
+.stub__price{font-family:var(--disp);font-size:clamp(2.8rem,7vw,4rem);line-height:1;margin:.3rem 0 .4rem;color:var(--ink)}
+.stub--ring .stub__price{color:var(--gold2)}
+.stub__desc{font-size:.95rem;max-width:42ch;color:#4a3a30}
+.stub--ring .stub__desc{color:#f3dcd0}
+.stub__side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;padding:.8rem}
+.stub__side span{writing-mode:vertical-rl;font-family:var(--mono);font-weight:700;letter-spacing:.3em;font-size:.66rem;text-transform:uppercase}
+.barcode{width:70px;height:44px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 5px,currentColor 5px 6px,transparent 6px 10px)}
+.stub--ga .stub__side{color:var(--ink)}
+.stub--ring .stub__side{color:var(--gold2)}
+.tix-notes{list-style:none;margin-top:.4rem}
+.tix-notes li{padding-left:1.6rem;position:relative;margin-bottom:.55rem;font-size:.98rem}
+.tix-notes li::before{content:"★";position:absolute;left:0;color:var(--red);font-size:.9rem}
+.gauge{margin-top:1.6rem}
+.gauge__bar{height:22px;border:3px solid var(--ink);background:var(--cream);box-shadow:4px 4px 0 rgba(20,16,20,.7)}
+.gauge__fill{display:block;height:100%;width:0;background:repeating-linear-gradient(-45deg,var(--red) 0 10px,var(--red-deep) 10px 20px);transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.gauge__note{font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.74rem;margin-top:.5rem;color:var(--red-ink)}
+.reserve{background:var(--ink);color:var(--cream);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--gold);padding:1.6rem 1.5rem}
+.reserve h3{color:var(--gold);font-size:1.7rem;margin-bottom:.3rem}
+.reserve .sub{font-size:.92rem;color:#d9c9b2;margin-bottom:1.2rem}
+.tix-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-top:2px solid var(--line);padding:.9rem 0}
+.tix-row .lbl b{display:block;font-family:var(--disp);text-transform:uppercase;font-size:1.05rem;letter-spacing:.03em}
+.tix-row .lbl span{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--gold)}
+.step{display:flex;align-items:center;gap:.6rem}
+.step__btn{width:40px;height:40px;background:var(--ink3);color:var(--gold);border:2px solid var(--gold);font-size:1.3rem;font-family:var(--mono);font-weight:700;cursor:pointer;line-height:1;transition:background .15s,color .15s}
+.step__btn:hover{background:var(--gold);color:var(--ink)}
+.step__num{font-family:var(--disp);font-size:1.6rem;min-width:2.2ch;text-align:center;font-variant-numeric:tabular-nums}
+.tix-total{display:flex;justify-content:space-between;align-items:center;border-top:3px solid var(--gold);margin-top:.6rem;padding-top:1rem;font-family:var(--disp);text-transform:uppercase;font-size:1.3rem}
+.tix-total output{color:var(--gold2);font-size:1.9rem;font-variant-numeric:tabular-nums}
+.reserve .btn{width:100%;margin-top:1rem}
+.form-status{min-height:1.4em;font-family:var(--mono);font-weight:700;font-size:.78rem;letter-spacing:.08em;margin-top:.7rem;text-transform:uppercase}
+.form-status.err{color:#ff8f8f}
+.form-status.ok{color:var(--gold2)}
+.receipt{margin-top:1.2rem;border:2px dashed var(--gold);padding:1rem 1.1rem;background:var(--ink3)}
+.receipt h4{font-family:var(--disp);text-transform:uppercase;color:var(--gold2);font-size:1.3rem;letter-spacing:.03em}
+.receipt p{font-size:.9rem;color:#efe3cf;margin-top:.4rem}
+.receipt .code{font-family:var(--mono);font-weight:700;letter-spacing:.2em;color:var(--gold);font-size:1.05rem;display:block;margin-top:.5rem}
+
+/* ============ VENUE ============ */
+.sec-venue{background:var(--paper2);color:var(--ink);padding-block:clamp(3rem,7vw,5.5rem);
+  background-image:radial-gradient(circle, rgba(20,16,20,.06) 1px, transparent 1.6px);background-size:16px 16px}
+.venue-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.6rem,4vw,3rem);align-items:start}
+@media (max-width:920px){.venue-grid{grid-template-columns:1fr}}
+.map-frame{border:3px solid var(--ink);box-shadow:8px 8px 0 rgba(20,16,20,.8);overflow:hidden;background:#151015;position:relative}
+.map-frame .tag{position:absolute;top:.7rem;left:.7rem;z-index:2}
+.map-frame svg{width:100%;animation:kb 20s ease-in-out infinite alternate;transform-origin:50% 60%}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07) translateY(-6px)}}
+.facts{list-style:none}
+.facts li{display:grid;grid-template-columns:auto 1fr;gap:.9rem;padding:1rem 0;border-bottom:2px solid rgba(20,16,20,.2)}
+.facts .ic{width:38px;height:38px;flex:none;background:var(--red);color:var(--cream);display:grid;place-items:center;font-family:var(--disp);font-size:1.1rem;border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(20,16,20,.7);transform:rotate(-3deg)}
+.facts li:nth-child(even) .ic{transform:rotate(3deg);background:var(--ink);color:var(--gold)}
+.facts b{display:block;font-family:var(--disp);text-transform:uppercase;font-size:1.05rem;letter-spacing:.03em}
+.facts span{font-size:.93rem;color:#4a3a30}
+
+/* ============ FAQ ============ */
+.sec-faq{background:var(--ink);padding-block:clamp(3rem,7vw,5.5rem)}
+.faq-list{max-width:820px}
+.faq-list details{border:2px solid var(--line);background:var(--ink2);margin-bottom:.8rem;transition:border-color .2s}
+.faq-list details[open]{border-color:var(--gold)}
+.faq-list summary{
+  cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  padding:1rem 1.2rem;font-family:var(--disp);text-transform:uppercase;font-size:1.15rem;letter-spacing:.03em;color:var(--cream);
+}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"+";font-family:var(--mono);font-weight:700;color:var(--gold);font-size:1.5rem;transition:transform .2s;flex:none}
+.faq-list details[open] summary::after{transform:rotate(45deg)}
+.faq-list .a{padding:0 1.2rem 1.1rem;color:#d9c9b2;font-size:.97rem}
+
+/* ============ SIGNUP ============ */
+.sec-signup{background:var(--red-deep) repeating-linear-gradient(-45deg, rgba(0,0,0,.12) 0 18px, transparent 18px 36px);border-block:3px solid var(--gold);padding-block:clamp(3rem,7vw,5rem);color:var(--cream)}
+.signup-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,4vw,3rem);align-items:center}
+@media (max-width:860px){.signup-grid{grid-template-columns:1fr}}
+.sec-signup h2{font-size:clamp(2.2rem,6vw,4rem);color:var(--cream);text-shadow:4px 4px 0 rgba(20,16,20,.55)}
+.sec-signup .kicker{color:var(--gold2)}
+.sec-signup p.lead{margin-top:.9rem;max-width:46ch;color:#ffe9d9}
+.sheet-form{background:var(--ink);border:3px solid var(--gold);box-shadow:9px 9px 0 rgba(20,16,20,.6);padding:1.5rem}
+.sheet-form label{display:block;font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:.2em;font-size:.7rem;color:var(--gold);margin-bottom:.5rem}
+.sheet-form input[type=email]{
+  width:100%;padding:.85rem 1rem;font-family:var(--mono);font-size:1rem;background:var(--ink3);
+  border:2px solid var(--line);color:var(--cream);margin-bottom:.9rem;
+}
+.sheet-form input[type=email]:focus{border-color:var(--gold);outline:2px solid var(--gold);outline-offset:0}
+.sheet-form input[aria-invalid="true"]{border-color:#ff5d5d}
+.sheet-done{border:2px dashed var(--gold);padding:1.3rem;text-align:left}
+.sheet-done .big{font-family:var(--disp);text-transform:uppercase;font-size:1.7rem;color:var(--gold2);letter-spacing:.02em}
+.sheet-done p{margin-top:.5rem;font-size:.95rem;color:#efe3cf}
+.stamp-ok{display:inline-block;margin-top:1rem;font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:.24em;font-size:.72rem;color:var(--red);border:3px solid var(--red);padding:.4rem .8rem;transform:rotate(-4deg) scale(1);animation:stampin .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stampin{from{transform:rotate(-14deg) scale(2);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}
+.linklike{background:none;border:0;color:var(--gold2);font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;cursor:pointer;text-decoration:underline;padding:.3rem 0;margin-top:.8rem}
+
+/* ============ FOOTER ============ */
+footer{background:#0e0a0d;border-top:3px solid var(--gold);padding-block:2.6rem 1.6rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr}}
+footer h2{font-size:1rem;font-family:var(--mono);letter-spacing:.28em;color:var(--gold);text-transform:uppercase;margin-bottom:.8rem}
+footer ul{list-style:none}
+footer li{margin-bottom:.45rem}
+footer a{color:#d9c9b2;text-decoration:none;font-size:.95rem}
+footer a:hover{color:var(--gold2);text-decoration:underline}
+.foot-brand{display:flex;gap:.8rem;align-items:flex-start}
+.foot-brand svg{width:52px;height:52px;flex:none}
+.foot-brand p{color:#c9b7a0;font-size:.92rem;max-width:34ch}
+.foot-bottom{border-top:2px solid var(--line);margin-top:2rem;padding-top:1.2rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem;font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.68rem;color:#9c8a76}
+
+/* ============ TO TOP ============ */
+.totop{
+  position:fixed;right:16px;bottom:16px;z-index:150;width:52px;height:52px;border-radius:50%;
+  background:var(--gold);color:var(--ink);border:3px solid var(--ink);font-size:1.4rem;cursor:pointer;
+  box-shadow:4px 4px 0 rgba(0,0,0,.6);opacity:0;pointer-events:none;transform:translateY(14px);
+  transition:opacity .25s,transform .25s;font-family:var(--mono);font-weight:700;
+}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+.totop:hover{background:var(--red);color:var(--cream)}
+
+/* ============ REVEALS ============ */
+.js [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js [data-reveal].in{opacity:1;transform:none}
+.js [data-reveal].match.in:nth-child(odd){transform:rotate(-.5deg)}
+.js [data-reveal].match.in:nth-child(even){transform:rotate(.5deg)}
+.js [data-reveal].tcard.in:nth-child(4n+1){transform:rotate(-.7deg)}
+.js [data-reveal].tcard.in:nth-child(4n+2){transform:rotate(.6deg)}
+.js [data-reveal].tcard.in:nth-child(4n+3){transform:rotate(-.4deg)}
+.js [data-reveal].tcard.in:nth-child(4n){transform:rotate(.8deg)}
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+  .ticker{overflow-x:auto}
+  .ticker__track{animation:none}
+  .hero__sweep,.hero__burst{animation:none}
+  .map-frame svg{animation:none}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd24a"/><stop offset=".5" stop-color="#f0b429"/><stop offset="1" stop-color="#c47f00"/>
+    </linearGradient>
+    <linearGradient id="gPost" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6d4a12"/><stop offset=".5" stop-color="#f0b429"/><stop offset="1" stop-color="#6d4a12"/>
+    </linearGradient>
+    <symbol id="sym-star" viewBox="0 0 24 24">
+      <polygon points="12,2 14.9,8.6 22,9.3 16.7,14.1 18.2,21.2 12,17.5 5.8,21.2 7.3,14.1 2,9.3 9.1,8.6"/>
+    </symbol>
+    <symbol id="sym-belt" viewBox="0 0 360 130">
+      <rect x="6" y="34" width="348" height="62" rx="31" fill="#3d1217" stroke="#f0b429" stroke-width="3"/>
+      <g fill="#ffd24a"><circle cx="34" cy="65" r="3.5"/><circle cx="60" cy="65" r="3.5"/><circle cx="300" cy="65" r="3.5"/><circle cx="326" cy="65" r="3.5"/></g>
+      <circle cx="100" cy="65" r="27" fill="url(#gGold)" stroke="#7a4e00" stroke-width="3"/>
+      <circle cx="100" cy="65" r="17" fill="#6b4400"/>
+      <use href="#sym-star" x="88" y="53" width="24" height="24" fill="#ffd24a"/>
+      <circle cx="260" cy="65" r="27" fill="url(#gGold)" stroke="#7a4e00" stroke-width="3"/>
+      <circle cx="260" cy="65" r="17" fill="#6b4400"/>
+      <use href="#sym-star" x="248" y="53" width="24" height="24" fill="#ffd24a"/>
+      <circle cx="180" cy="65" r="46" fill="url(#gGold)" stroke="#7a4e00" stroke-width="4"/>
+      <circle cx="180" cy="65" r="34" fill="#8a5a00" stroke="#ffd24a" stroke-width="2"/>
+      <use href="#sym-star" x="161" y="46" width="38" height="38" fill="#fff6e3"/>
+      <circle cx="180" cy="26" r="4" fill="#d8232f"/><circle cx="180" cy="104" r="4" fill="#d8232f"/>
+      <circle cx="141" cy="65" r="4" fill="#d8232f"/><circle cx="219" cy="65" r="4" fill="#d8232f"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="Knuckle Valley Wrestling — home">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" fill="#d8232f" stroke="#f0b429" stroke-width="3"/><use href="#sym-star" x="10" y="8" width="28" height="28" fill="#f0b429"/><rect x="8" y="34" width="32" height="8" fill="#141014"/><text x="24" y="41" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="7.5" fill="#f0b429">KVW</text></svg>
+      <span><b>Knuckle Valley</b><small>Wrestling · Est. 2016</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="nav-toggle__txt">Menu</span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="Primary">
+      <ul>
+        <li><a href="#card">The Card</a></li>
+        <li><a href="#gold">Gold</a></li>
+        <li><a href="#talent">Talent</a></li>
+        <li><a href="#tickets">Tickets</a></li>
+        <li><a href="#venue">Venue</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a class="nav-cta" href="#signup">Ring Sheet ✉</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="ticker" aria-label="Latest results and announcements">
+  <div class="ticker__track">
+    <ul class="ticker__list">
+      <li>Last show: “Ironwood” Ike Manson pins Otto Brandt at 14:02 to retain</li>
+      <li>The cage is coming — Sabbath vs. The Dutton Butcher this month</li>
+      <li>Ringside over 70% claimed — move fast</li>
+      <li>Neon Saints invoke their rematch clause on the Tag gold</li>
+      <li>Doors 6:30 · First bell 7:30 · Rain or shine</li>
+      <li>Kids 6 &amp; under free on a lap in Family Row</li>
+    </ul>
+    <ul class="ticker__list" aria-hidden="true">
+      <li>Last show: “Ironwood” Ike Manson pins Otto Brandt at 14:02 to retain</li>
+      <li>The cage is coming — Sabbath vs. The Dutton Butcher this month</li>
+      <li>Ringside over 70% claimed — move fast</li>
+      <li>Neon Saints invoke their rematch clause on the Tag gold</li>
+      <li>Doors 6:30 · First bell 7:30 · Rain or shine</li>
+      <li>Kids 6 &amp; under free on a lap in Family Row</li>
+    </ul>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top" aria-labelledby="heroTitle">
+  <div class="hero__sweep" aria-hidden="true"></div>
+  <svg class="hero__burst" viewBox="0 0 120 120" aria-hidden="true">
+    <defs><path id="burstArc" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+    <polygon fill="#f0b429" stroke="#8f1220" stroke-width="2" points="60,2 66,18 78,6 80,24 96,16 92,34 110,32 100,46 118,52 104,60 118,68 100,74 110,88 92,86 96,104 80,96 78,114 66,102 60,118 54,102 42,114 40,96 24,104 28,86 10,88 20,74 2,68 16,60 2,52 20,46 10,32 28,34 24,16 40,24 42,6 54,18"/>
+    <circle cx="60" cy="60" r="40" fill="#8f1220"/>
+    <text font-family="'Courier New',monospace" font-weight="700" font-size="10.5" letter-spacing="1.6" fill="#ffd24a"><textPath href="#burstArc">FIRST SATURDAY · EVERY MONTH · DUTTON ARMORY ·</textPath></text>
+    <use href="#sym-star" x="47" y="47" width="26" height="26" fill="#f0b429"/>
+  </svg>
+
+  <div class="wrap hero-grid">
+    <div>
+      <p class="hero-top"><span>Live · One night only</span><span class="dots" aria-hidden="true"></span><span>Dutton, USA</span></p>
+      <h1 class="hero-title" id="heroTitle">
+        <span class="line l1"><span data-scramble>Knuckle</span></span>
+        <span class="line l2"><span data-scramble>Valley</span></span>
+        <span class="line l3"><span data-scramble>Wrestling</span></span>
+      </h1>
+      <p class="hero-tag">Six hundred seats. One ring. <b>Every first Saturday</b> the Dutton Armory shakes — tag teams, cage matches, title fights, and a crowd that runs from strollers to steel chairs.</p>
+
+      <dl class="hero-meta">
+        <div><dt>Next Show</dt><dd data-date-short>First Saturday · 7:30&nbsp;PM</dd></div>
+        <div><dt>Venue</dt><dd>Dutton Armory</dd></div>
+        <div><dt>Doors / Bell</dt><dd>6:30 / 7:30</dd></div>
+        <div><dt>Tickets</dt><dd>$15 · $30 Ringside</dd></div>
+      </dl>
+
+      <div class="cd-row">
+        <span class="cd-badge" id="cdBadge">Next show in</span>
+        <div class="cd" role="timer" aria-label="Countdown to the next show">
+          <div class="cd__cell"><div class="cd__num" id="cdD">--</div><div class="cd__lab">Days</div></div>
+          <div class="cd__cell"><div class="cd__num" id="cdH">--</div><div class="cd__lab">Hrs</div></div>
+          <div class="cd__cell"><div class="cd__num" id="cdM">--</div><div class="cd__lab">Min</div></div>
+          <div class="cd__cell"><div class="cd__num" id="cdS">--</div><div class="cd__lab">Sec</div></div>
+        </div>
+      </div>
+
+      <div class="hero-ctas">
+        <a class="btn" href="#tickets">Get Tickets</a>
+        <a class="btn btn--ghost" href="#card">See the Card</a>
+        <button class="bell-btn" id="bellBtn" type="button" title="Plays a short bell sound">🔔 Ring the bell</button>
+      </div>
+
+      <ul class="hero-chips" style="list-style:none" aria-label="What you'll see">
+        <li class="chip chip--red">Tag Teams</li>
+        <li class="chip">Cage Matches</li>
+        <li class="chip chip--red">Title Fights</li>
+        <li class="chip">Family Row</li>
+        <li class="chip chip--red">Die-Hard Approved</li>
+      </ul>
+    </div>
+  </div>
+
+  <svg class="hero__ropes" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="pg1" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#6d4a12"/><stop offset=".5" stop-color="#f0b429"/><stop offset="1" stop-color="#6d4a12"/></linearGradient></defs>
+    <rect x="22" y="8" width="12" height="142" fill="url(#pg1)"/>
+    <rect x="1166" y="8" width="12" height="142" fill="url(#pg1)"/>
+    <path d="M34 26 C 400 40, 800 40, 1166 26" stroke="#d8232f" stroke-width="7" fill="none"/>
+    <path d="M34 60 C 400 76, 800 76, 1166 60" stroke="#f4e9d4" stroke-width="7" fill="none"/>
+    <path d="M34 94 C 400 112, 800 112, 1166 94" stroke="#d8232f" stroke-width="7" fill="none"/>
+  </svg>
+</section>
+
+<div class="stripes" aria-hidden="true"></div>
+
+<!-- ================= FIGHT CARD ================= -->
+<section class="sec-card" id="card" aria-labelledby="cardTitle">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <p class="kicker kicker--ink">This month's fight card</p>
+        <h2 class="sec-title" id="cardTitle" data-scramble>Bout for the Gold</h2>
+      </div>
+      <span class="chip chip--red" data-date-chip>First Saturday</span>
+    </div>
+
+    <div class="card-grid">
+      <aside class="poster-mini" data-reveal aria-label="Show details">
+        <p class="kicker kicker--gold">KVW Presents</p>
+        <h3>Night of Reckoning</h3>
+        <dl>
+          <dt>Date</dt><dd data-date-long>First Saturday of the month</dd>
+          <dt>Doors</dt><dd>6:30 PM</dd>
+          <dt>First Bell</dt><dd>7:30 PM</dd>
+          <dt>Venue</dt><dd>Dutton Armory · 600 seats</dd>
+          <dt>Tickets</dt><dd>$15 GA · $30 Ringside</dd>
+        </dl>
+        <a class="btn" href="#tickets">Reserve Seats</a>
+        <span class="stamp">Approved · KVW Office</span>
+      </aside>
+
+      <div>
+        <article class="match" data-reveal>
+          <div class="match__no" aria-hidden="true">01</div>
+          <div class="match__body">
+            <p class="match__type"><span class="chip chip--red">Main Event · Title</span><span class="chip">60-Min Limit</span></p>
+            <h3 class="match__name">“Ironwood” Ike Manson <em>(c)</em> <b class="vs">vs</b> Cole Navarro</h3>
+            <p class="match__note">For the KVW World Heavyweight Championship. Navarro won the Rumble match to earn this shot — and he's been sleeping at the Armory all month.</p>
+          </div>
+        </article>
+        <article class="match" data-reveal style="--d:.06s">
+          <div class="match__no" aria-hidden="true">02</div>
+          <div class="match__body">
+            <p class="match__type"><span class="chip chip--cage">Cage Match</span><span class="chip chip--paper">Escape to Win</span></p>
+            <h3 class="match__name">Brick Sabbath <b class="vs">vs</b> The Dutton Butcher</h3>
+            <p class="match__note">Fifteen feet of steel. No count-outs, no run-ins, no excuses. Somebody finally settles the meat-hook feud.</p>
+          </div>
+        </article>
+        <article class="match" data-reveal style="--d:.12s">
+          <div class="match__no" aria-hidden="true">03</div>
+          <div class="match__body">
+            <p class="match__type"><span class="chip chip--red">Tag Titles</span><span class="chip">Rematch Clause</span></p>
+            <h3 class="match__name">The Salvage Brothers <em>(c)</em> <b class="vs">vs</b> The Neon Saints</h3>
+            <p class="match__note">For the KVW Tag Team Championship. The Saints invoked their clause and promised “new tricks.” Ray Salvage says bring ’em.</p>
+          </div>
+        </article>
+        <article class="match" data-reveal style="--d:.18s">
+          <div class="match__no" aria-hidden="true">04</div>
+          <div class="match__body">
+            <p class="match__type"><span class="chip">Falls Count Anywhere</span></p>
+            <h3 class="match__name">Della Vex <b class="vs">vs</b> Peggy “Popgun” Marsh</h3>
+            <p class="match__note">A fall can happen at ringside, in the aisle, or halfway up the Armory stairs. Keep your popcorn close.</p>
+          </div>
+        </article>
+        <article class="match" data-reveal style="--d:.24s">
+          <div class="match__no" aria-hidden="true">05</div>
+          <div class="match__body">
+            <p class="match__type"><span class="chip chip--steel">Iron Crown Scramble</span><span class="chip">5 Way</span></p>
+            <h3 class="match__name">Openweight Scramble <em>for the Dutton Iron Crown</em></h3>
+            <p class="match__note">Five contenders, two falls apiece on the line, champion Della Vex watching from the ramp. Entrants drawn live at doors.</p>
+          </div>
+        </article>
+        <article class="match" data-reveal style="--d:.3s">
+          <div class="match__no" aria-hidden="true">06</div>
+          <div class="match__body">
+            <p class="match__type"><span class="chip chip--paper">Rookie Showcase</span></p>
+            <h3 class="match__name">“Kid” Kellan Reyes <b class="vs">vs</b> Otto Brandt</h3>
+            <p class="match__note">The Armory's favorite rookie against the Armory's favorite problem. Winner gets a spot on next month's card.</p>
+          </div>
+        </article>
+        <p class="card-note" data-reveal>* Card subject to change. Injuries, grudges, and weather happen. The show goes on.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GOLD ================= -->
+<section class="sec-gold" id="gold" aria-labelledby="goldTitle">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <p class="kicker kicker--gold">The gold on the line</p>
+        <h2 class="sec-title" id="goldTitle" data-scramble>Championships</h2>
+      </div>
+    </div>
+    <div class="belt-row">
+      <article class="belt-card" data-reveal>
+        <svg class="belt-svg" viewBox="0 0 360 130" role="img" aria-label="The KVW World Heavyweight Championship belt"><use href="#sym-belt"/></svg>
+        <div class="belt-meta">
+          <p class="k">KVW World Heavyweight</p>
+          <h3>The Big One</h3>
+          <p class="champ">Held by <b>“Ironwood” Ike Manson</b> — defended five times since winning it in a steel-cage title match last spring.</p>
+          <p class="belt-stats"><span><b>187</b> days as champ</span><span><b>5</b> defenses</span><span><b>60 min</b> title limit</span></p>
+        </div>
+      </article>
+      <article class="belt-card" data-reveal style="--d:.08s">
+        <svg class="belt-svg" viewBox="0 0 360 130" role="img" aria-label="The KVW Tag Team Championship belts"><use href="#sym-belt"/></svg>
+        <div class="belt-meta">
+          <p class="k">KVW Tag Team</p>
+          <h3>Two Necks, One Belt</h3>
+          <p class="champ">Held by <b>The Salvage Brothers</b> — Ray &amp; Roy, junkyard royalty who've wrecked four challengers in three months.</p>
+          <p class="belt-stats"><span><b>92</b> days as champs</span><span><b>3</b> defenses</span><span><b>Neon Saints</b> next in line</span></p>
+        </div>
+      </article>
+      <article class="belt-card" data-reveal style="--d:.16s">
+        <svg class="belt-svg" viewBox="0 0 360 130" role="img" aria-label="The Dutton Iron Crown openweight championship belt"><use href="#sym-belt"/></svg>
+        <div class="belt-meta">
+          <p class="k">Dutton Iron Crown · Openweight</p>
+          <h3>Anybody Can Knock</h3>
+          <p class="champ">Held by <b>Della Vex</b> — the openweight crown any roster member can challenge for, once per season.</p>
+          <p class="belt-stats"><span><b>44</b> days as champ</span><span><b>2</b> defenses</span><span><b>5-way</b> scramble tonight</span></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TALENT ================= -->
+<section class="sec-talent" id="talent" aria-labelledby="talentTitle">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <p class="kicker">The locker room</p>
+        <h2 class="sec-title" id="talentTitle" data-scramble>Know the Roster</h2>
+      </div>
+      <span class="chip chip--paper">8 billed · more on the way</span>
+    </div>
+    <div class="roster">
+
+      <article class="tcard" data-reveal>
+        <div class="tcard__top"><span class="chip chip--red">Champion</span>
+          <svg viewBox="0 0 120 120" role="img" aria-label="Poster portrait of Ike Manson">
+            <rect width="120" height="120" fill="#8f1220"/><polygon points="0,120 44,0 78,0 30,120" fill="#d8232f"/><text x="98" y="42" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="52" fill="#f4e9d4" opacity=".9">IM</text><path d="M16 120 C20 90 34 80 46 76 C38 68 34 58 34 48 C34 30 45 20 60 20 C75 20 86 30 86 48 C86 58 82 68 74 76 C86 80 100 90 104 120 Z" fill="#141014"/><rect x="47" y="41" width="26" height="8" fill="#f0b429"/><rect x="52" y="63" width="16" height="6" fill="#f0b429"/>
+          </svg>
+        </div>
+        <div class="tcard__body"><h3>Ike Manson</h3><p class="nick">“Ironwood”</p>
+          <dl><dt>Hometown</dt><dd>Dutton, USA</dd><dt>Billed</dt><dd>264 lbs</dd><dt>Finisher</dt><dd>The Lumber Driver</dd></dl>
+          <p class="quote">“The belt stays in the Valley. So does Navarro — flat.”</p></div>
+      </article>
+
+      <article class="tcard" data-reveal style="--d:.05s">
+        <div class="tcard__top"><span class="chip">Contender</span>
+          <svg viewBox="0 0 120 120" role="img" aria-label="Poster portrait of Cole Navarro">
+            <rect width="120" height="120" fill="#141014"/><circle cx="60" cy="52" r="46" fill="none" stroke="#f0b429" stroke-width="3" opacity=".5"/><text x="22" y="108" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="48" fill="#d8232f" opacity=".9">CN</text><path d="M16 120 C20 90 34 80 46 76 C38 68 34 58 34 48 C34 30 45 20 60 20 C75 20 86 30 86 48 C86 58 82 68 74 76 C86 80 100 90 104 120 Z" fill="#f4e9d4"/><polygon points="40,26 60,6 80,26 74,30 60,16 46,30" fill="#d8232f"/><rect x="48" y="44" width="10" height="5" fill="#141014"/><rect x="62" y="44" width="10" height="5" fill="#141014"/>
+          </svg>
+        </div>
+        <div class="tcard__body"><h3>Cole Navarro</h3><p class="nick">“The Marquee Kid”</p>
+          <dl><dt>Hometown</dt><dd>Marquee City</dd><dt>Billed</dt><dd>231 lbs</dd><dt>Finisher</dt><dd>Golden Lariat</dd></dl>
+          <p class="quote">“I won the Rumble. Now I'm taking the main event home.”</p></div>
+      </article>
+
+      <article class="tcard" data-reveal style="--d:.1s">
+        <div class="tcard__top"><span class="chip chip--cage">Cage Veteran</span>
+          <svg viewBox="0 0 120 120" role="img" aria-label="Poster portrait of Brick Sabbath">
+            <rect width="120" height="120" fill="#232a31"/><rect width="120" height="120" fill="none" stroke="#9aa3ad" stroke-width="0"/><path d="M0 0h120v120h-120z" fill="url(#none)" opacity="0"/><g stroke="#9aa3ad" stroke-width="2" opacity=".35"><path d="M0 20 L120 60 M0 60 L120 100 M0 100 L120 20 M120 60 L0 100"/></g><text x="98" y="40" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="46" fill="#f0b429">BS</text><path d="M12 120 C16 86 32 78 44 74 C36 66 32 56 32 46 C32 28 44 18 60 18 C76 18 88 28 88 46 C88 56 84 66 76 74 C88 78 104 86 108 120 Z" fill="#141014"/><rect x="44" y="42" width="32" height="9" fill="#d8232f"/>
+          </svg>
+        </div>
+        <div class="tcard__body"><h3>Brick Sabbath</h3><p class="nick">“The Wall of the Valley”</p>
+          <dl><dt>Hometown</dt><dd>Quarry Flats</dd><dt>Billed</dt><dd>289 lbs</dd><dt>Finisher</dt><dd>The Anvil Drop</dd></dl>
+          <p class="quote">“Lock the door. I've got time.”</p></div>
+      </article>
+
+      <article class="tcard" data-reveal style="--d:.15s">
+        <div class="tcard__top"><span class="chip chip--paper">Outlaw</span>
+          <svg viewBox="0 0 120 120" role="img" aria-label="Poster portrait of The Dutton Butcher">
+            <rect width="120" height="120" fill="#5c1220"/><polygon points="120,0 120,120 58,120" fill="#8f1220"/><text x="26" y="112" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="46" fill="#f4e9d4">DB</text><path d="M16 120 C20 90 34 80 46 76 C38 68 34 58 34 48 C34 30 45 20 60 20 C75 20 86 30 86 48 C86 58 82 68 74 76 C86 80 100 90 104 120 Z" fill="#141014"/><rect x="42" y="30" width="36" height="10" fill="#f4e9d4" opacity=".85"/><path d="M86 84 l16 -22 6 5 -14 24 z" fill="#9aa3ad"/>
+          </svg>
+        </div>
+        <div class="tcard__body"><h3>The Dutton Butcher</h3><p class="nick">Nobody knows his name</p>
+          <dl><dt>Hometown</dt><dd>Parts Unknown</dd><dt>Billed</dt><dd>247 lbs</dd><dt>Finisher</dt><dd>Cleaver's Edge</dd></dl>
+          <p class="quote">“…” <span style="opacity:.6">(He doesn't do promos.)</span></p></div>
+      </article>
+
+      <article class="tcard" data-reveal style="--d:.05s">
+        <div class="tcard__top"><span class="chip chip--red">Iron Crown Champ</span>
+          <svg viewBox="0 0 120 120" role="img" aria-label="Poster portrait of Della Vex">
+            <rect width="120" height="120" fill="#141014"/><circle cx="60" cy="58" r="52" fill="#f0b429"/><text x="60" y="116" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="40" fill="#d8232f">DV</text><path d="M22 120 C26 92 38 82 48 78 C41 70 38 61 38 52 C38 35 48 26 60 26 C72 26 82 35 82 52 C82 61 79 70 72 78 C82 82 94 92 98 120 Z" fill="#141014"/><polygon points="46,28 50,16 55,26 60,12 65,26 70,16 74,28" fill="#f4e9d4"/>
+          </svg>
+        </div>
+        <div class="tcard__body"><h3>Della Vex</h3><p class="nick">“The Iron Crown”</p>
+          <dl><dt>Hometown</dt><dd>Old Dutton</dd><dt>Billed</dt><dd>135 lbs</dd><dt>Finisher</dt><dd>The Vex Factor</dd></dl>
+          <p class="quote">“Size is a rumor. I'm the correction.”</p></div>
+      </article>
+
+      <article class="tcard" data-reveal style="--d:.1s">
+        <div class="tcard__top"><span class="chip">Fan Favorite</span>
+          <svg viewBox="0 0 120 120" role="img" aria-label="Poster portrait of Peggy Marsh">
+            <rect width="120" height="120" fill="#d8232f"/><g fill="#f4e9d4" opacity=".28"><circle cx="20" cy="22" r="6"/><circle cx="98" cy="30" r="8"/><circle cx="30" cy="98" r="7"/><circle cx="90" cy="100" r="5"/></g><text x="98" y="112" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="42" fill="#f4e9d4">PM</text><path d="M24 120 C28 94 38 84 48 80 C42 72 38 63 38 54 C38 38 48 28 60 28 C72 28 82 38 82 54 C82 63 78 72 72 80 C82 84 92 94 96 120 Z" fill="#f4e9d4"/><circle cx="60" cy="20" r="9" fill="#141014"/><rect x="50" y="56" width="8" height="5" fill="#d8232f"/><rect x="62" y="56" width="8" height="5" fill="#d8232f"/><path d="M54 68 q6 5 12 0" stroke="#d8232f" stroke-width="3" fill="none"/>
+          </svg>
+        </div>
+        <div class="tcard__body"><h3>Peggy Marsh</h3><p class="nick">“Popgun”</p>
+          <dl><dt>Hometown</dt><dd>Cider Bend</dd><dt>Billed</dt><dd>128 lbs</dd><dt>Finisher</dt><dd>The Popgun Pop</dd></dl>
+          <p class="quote">“Family Row, make some noise — I'm about to cause a scene.”</p></div>
+      </article>
+
+      <article class="tcard" data-reveal style="--d:.15s">
+        <div class="tcard__top"><span class="chip chip--red">Tag Champs</span>
+          <svg viewBox="0 0 120 120" role="img" aria-label="Poster portrait of The Salvage Brothers">
+            <rect width="120" height="120" fill="#3c2a12"/><polygon points="0,0 60,0 0,70" fill="#f0b429" opacity=".5"/><text x="94" y="34" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="34" fill="#f4e9d4">SB</text><path d="M6 120 C10 96 20 88 30 84 C24 78 22 70 22 63 C22 50 30 43 39 43 C48 43 56 50 56 63 C56 70 54 78 48 84 C56 87 64 94 68 120 Z" fill="#141014"/><path d="M54 120 C58 96 68 88 78 84 C72 78 70 70 70 63 C70 50 78 43 87 43 C96 43 104 50 104 63 C104 70 102 78 96 84 C104 87 112 94 116 120 Z" fill="#8f1220"/><rect x="32" y="58" width="14" height="5" fill="#f0b429"/><rect x="80" y="58" width="14" height="5" fill="#f0b429"/>
+          </svg>
+        </div>
+        <div class="tcard__body"><h3>The Salvage Brothers</h3><p class="nick">Ray &amp; Roy Salvage</p>
+          <dl><dt>Hometown</dt><dd>The Junkyard, Rt. 9</dd><dt>Billed</dt><dd>241 &amp; 236 lbs</dd><dt>Finisher</dt><dd>Twin Torque</dd></dl>
+          <p class="quote">“Two of us, one of you — bad math for the Neon Saints.”</p></div>
+      </article>
+
+      <article class="tcard" data-reveal style="--d:.2s">
+        <div class="tcard__top"><span class="chip">Challengers</span>
+          <svg viewBox="0 0 120 120" role="img" aria-label="Poster portrait of The Neon Saints">
+            <rect width="120" height="120" fill="#101418"/><polygon points="0,120 46,0 62,0 16,120" fill="#d8232f" opacity=".8"/><polygon points="58,120 104,0 120,0 74,120" fill="#f0b429" opacity=".8"/><text x="60" y="70" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="34" fill="#f4e9d4">NS</text><circle cx="34" cy="92" r="12" fill="#141014" stroke="#f4e9d4" stroke-width="3"/><circle cx="86" cy="92" r="12" fill="#141014" stroke="#f4e9d4" stroke-width="3"/><path d="M46 92 h28" stroke="#f4e9d4" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="tcard__body"><h3>The Neon Saints</h3><p class="nick">Milo &amp; Jax Neon</p>
+          <dl><dt>Hometown</dt><dd>Marquee City</dd><dt>Billed</dt><dd>205 &amp; 198 lbs</dd><dt>Finisher</dt><dd>Halo Breaker</dd></dl>
+          <p class="quote">“Rematch clause? Please. We're taking the gold AND the entrance music.”</p></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= TICKETS ================= -->
+<section class="sec-tix" id="tickets" aria-labelledby="tixTitle">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <p class="kicker kicker--ink">Box office</p>
+        <h2 class="sec-title" id="tixTitle" data-scramble>Get Your Tickets</h2>
+      </div>
+      <span class="chip chip--red">600 seats · one night</span>
+    </div>
+
+    <div class="tix-grid">
+      <div>
+        <article class="stub stub--ga" data-reveal aria-label="General admission ticket, fifteen dollars">
+          <div class="stub__main">
+            <p class="stub__kind">General Admission</p>
+            <p class="stub__price">$15</p>
+            <p class="stub__desc">All bleacher and balcony seating. Family Row up front in Sections 4–5, die-hards behind the turnbuckle in 1–2.</p>
+          </div>
+          <div class="stub__side"><div class="barcode" aria-hidden="true"></div><span>KVW · Admit One</span></div>
+        </article>
+        <article class="stub stub--ring" data-reveal style="--d:.08s" aria-label="Ringside ticket, thirty dollars">
+          <div class="stub__main">
+            <p class="stub__kind">Ringside · Rows 1–2</p>
+            <p class="stub__price">$30</p>
+            <p class="stub__desc">Folding chairs at the apron. You will hear every bump, catch every glare, and possibly a stray boot. Worth it.</p>
+          </div>
+          <div class="stub__side"><div class="barcode" aria-hidden="true"></div><span>KVW · Admit One</span></div>
+        </article>
+
+        <ul class="tix-notes" data-reveal>
+          <li>Kids 6 &amp; under free on a lap in Family Row.</li>
+          <li>Ringside includes a program and first crack at meet-and-greets.</li>
+          <li>Pay at the door — we hold reservations until 7:00 PM show night.</li>
+          <li>Box office phone: <a href="tel:+15550136789">(555) 013-6789</a>, noon–6 weekdays.</li>
+        </ul>
+
+        <div class="gauge" data-reveal>
+          <div class="gauge__bar" role="img" aria-label="Seats claimed meter"><span class="gauge__fill" id="seatFill"></span></div>
+          <p class="gauge__note" id="seatNote">Loading seat count…</p>
+        </div>
+      </div>
+
+      <form class="reserve" id="reserveForm" data-reveal novalidate aria-describedby="reserveHelp">
+        <h3>Reserve for <span data-date-short>the next show</span></h3>
+        <p class="sub" id="reserveHelp">Pick your seats, we'll hold them at will call. No payment online — settle up at the door.</p>
+
+        <div class="tix-row">
+          <p class="lbl" id="lblGa"><b>General Admission</b><span>$15 each</span></p>
+          <div class="step" role="group" aria-labelledby="lblGa">
+            <button type="button" class="step__btn" data-kind="ga" data-delta="-1" aria-label="Remove one general admission ticket">−</button>
+            <span class="step__num" id="qtyGa" aria-live="polite" aria-atomic="true">0</span>
+            <button type="button" class="step__btn" data-kind="ga" data-delta="1" aria-label="Add one general admission ticket">+</button>
+          </div>
+        </div>
+        <div class="tix-row">
+          <p class="lbl" id="lblRing"><b>Ringside</b><span>$30 each</span></p>
+          <div class="step" role="group" aria-labelledby="lblRing">
+            <button type="button" class="step__btn" data-kind="ring" data-delta="-1" aria-label="Remove one ringside ticket">−</button>
+            <span class="step__num" id="qtyRing" aria-live="polite" aria-atomic="true">0</span>
+            <button type="button" class="step__btn" data-kind="ring" data-delta="1" aria-label="Add one ringside ticket">+</button>
+          </div>
+        </div>
+
+        <div class="tix-total"><span>Total at the door</span><output id="reserveTotal" form="reserveForm" aria-live="polite">$0</output></div>
+        <button class="btn btn--red" type="submit" id="reserveBtn" disabled>Hold My Seats</button>
+        <p class="form-status" id="reserveStatus" role="status" aria-live="polite"></p>
+
+        <div class="receipt" id="reserveDone" hidden tabindex="-1">
+          <h4>You're on the list! 🎟</h4>
+          <p id="receiptBody"></p>
+          <span class="code" id="receiptCode"></span>
+          <p>Show your code at will call before 7:00 PM. Pay cash or card at the door.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VENUE ================= -->
+<section class="sec-venue" id="venue" aria-labelledby="venueTitle">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <p class="kicker kicker--ink">The fortress</p>
+        <h2 class="sec-title" id="venueTitle" data-scramble>The Dutton Armory</h2>
+      </div>
+      <span class="chip">600 seats · built 1911</span>
+    </div>
+    <div class="venue-grid">
+      <div class="map-frame" data-reveal>
+        <span class="chip chip--red tag">You're gonna be here</span>
+        <svg viewBox="0 0 400 300" role="img" aria-label="Stylized map of Dutton: the Armory at the corner of Route 9 and Armory Square, parking on Canal Street, Family Row entrance on the east side.">
+          <rect width="400" height="300" fill="#151015"/>
+          <path d="M0 236 C 90 220, 150 258, 240 244 S 360 226, 400 240 L400 300 L0 300 Z" fill="#1d2733"/>
+          <text x="330" y="284" font-family="'Courier New',monospace" font-size="11" fill="#7e93a8" letter-spacing="2">MUD RIVER</text>
+          <g stroke="#3a2b2b" stroke-width="14"><path d="M0 90 H400"/><path d="M120 0 V236"/><path d="M300 0 V236"/><path d="M0 180 H400"/></g>
+          <g stroke="#f0b429" stroke-width="2" stroke-dasharray="10 8" opacity=".7"><path d="M0 90 H400"/><path d="M120 0 V236"/><path d="M300 0 V236"/><path d="M0 180 H400"/></g>
+          <text x="8" y="80" font-family="'Courier New',monospace" font-size="11" fill="#c9b7a0" letter-spacing="2">ROUTE 9</text>
+          <text x="128" y="20" font-family="'Courier New',monospace" font-size="10" fill="#c9b7a0" letter-spacing="2" transform="rotate(90 128 20)">CANAL ST</text>
+          <rect x="150" y="108" width="120" height="54" fill="#8f1220" stroke="#f0b429" stroke-width="3"/>
+          <text x="210" y="131" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="16" fill="#f4e9d4" letter-spacing="1">ARMORY</text>
+          <text x="210" y="150" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#ffd24a" letter-spacing="2">600 SEATS</text>
+          <use href="#sym-star" x="199" y="86" width="22" height="22" fill="#f0b429"/>
+          <circle cx="210" cy="97" r="16" fill="none" stroke="#f0b429" stroke-width="2" opacity=".6"/>
+          <circle cx="210" cy="97" r="24" fill="none" stroke="#f0b429" stroke-width="1" opacity=".3"/>
+          <rect x="312" y="104" width="58" height="50" fill="#241419" stroke="#9aa3ad" stroke-width="2"/>
+          <text x="341" y="134" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="22" fill="#9aa3ad">P</text>
+          <text x="341" y="170" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" fill="#c9b7a0" letter-spacing="1">FREE LOT</text>
+          <text x="306" y="100" font-family="'Courier New',monospace" font-size="9" fill="#ffd24a" letter-spacing="1">FAMILY ROW ENTRY →</text>
+        </svg>
+      </div>
+      <div>
+        <ul class="facts">
+          <li data-reveal><span class="ic" aria-hidden="true">★</span><div><b>48 Armory Square, Dutton Falls</b><span>Right off Route 9. Follow the gold stars painted on the sidewalk — locals know.</span></div></li>
+          <li data-reveal style="--d:.05s"><span class="ic" aria-hidden="true">P</span><div><b>Free parking on Canal Street</b><span>Overflow lot behind the feed store. Arrive by 6:45 for ringside check-in.</span></div></li>
+          <li data-reveal style="--d:.1s"><span class="ic" aria-hidden="true">A</span><div><b>Accessible for every fan</b><span>Step-free entrance on the east side, elevator to the balcony, wheelchair spaces (plus a companion seat) in both GA and ringside, accessible restrooms on the main level.</span></div></li>
+          <li data-reveal style="--d:.15s"><span class="ic" aria-hidden="true">F</span><div><b>Family Row, Sections 4–5</b><span>Lower volume, great sightlines, stroller parking. Ear protection for little ones available free at the merch table.</span></li>
+          <li data-reveal style="--d:.2s"><span class="ic" aria-hidden="true">$</span><div><b>Concessions &amp; merch</b><p></p><span>Popcorn, dogs, slushies. T-shirts $20 — tonight's card printed on the back.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec-faq" id="faq" aria-labelledby="faqTitle">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <p class="kicker">Before you ask</p>
+        <h2 class="sec-title" id="faqTitle" data-scramble>Ringside Questions</h2>
+      </div>
+    </div>
+    <div class="faq-list">
+      <details data-reveal><summary>Is KVW family friendly?</summary><p class="a">Yes — it's sports-theater with popcorn. No blood bouts, no foul language on the mic. Die-hards get their violence in the cage match; kids get Popgun Marsh waving at them. Family Row (Sections 4–5) keeps the littlest fans comfy, and kids 6 and under sit free on a lap.</p></details>
+      <details data-reveal><summary>What time should I arrive?</summary><p class="a">Doors at 6:30, first bell at 7:30. Come early if you reserved — will call closes at 7:00 — and early enough to grab a program, because the scramble entrants are drawn live at doors.</p></details>
+      <details data-reveal><summary>Can I buy tickets at the door?</summary><p class="a">Whenever we're not sold out, which is increasingly rare in a 600-seat building. Reserve on this page or call the box office at <a href="tel:+15550136789">(555) 013-6789</a> by Friday noon and we'll hold them.</p></details>
+      <details data-reveal><summary>What's the refund policy?</summary><p class="a">Rain or shine, the bell rings. No refunds, but we'll exchange your seats for the following month's show if you let us know 48 hours ahead.</p></details>
+      <details data-reveal><summary>Can I take photos and video?</summary><p class="a">Phones and point-and-shoots: go wild, tag us. No flash at ringside (it's a safety issue for the talent), and no tripods without a press pass — email the office.</p></details>
+      <details data-reveal><summary>Is the Armory wheelchair accessible?</summary><p class="a">Fully. Step-free east entrance, elevator to the balcony, reserved wheelchair positions in GA and ringside with a companion seat, and accessible restrooms on the main level. Tell us when you reserve and we'll have staff meet you at the door.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SIGNUP ================= -->
+<section class="sec-signup" id="signup" aria-labelledby="signupTitle">
+  <div class="wrap signup-grid">
+    <div data-reveal>
+      <p class="kicker">Show announcements by email</p>
+      <h2 id="signupTitle" data-scramble>Join the Ring Sheet</h2>
+      <p class="lead">One email per show: the date, the card when it drops, surprise additions, and a presale code before tickets open to the public. Families get the Family Row heads-up; die-hards get the ringside scramble. No spam — we're too busy lifting people.</p>
+    </div>
+    <div data-reveal style="--d:.1s">
+      <form class="sheet-form" id="sheetForm" novalidate>
+        <div id="sheetWrap">
+          <label for="sheetEmail">Your email address</label>
+          <input type="email" id="sheetEmail" name="email" required autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" aria-describedby="sheetHint sheetStatus">
+          <p id="sheetHint" style="font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;color:#c9b7a0;margin-bottom:1rem">We send one email per show. Unsubscribe any time.</p>
+          <button class="btn" type="submit" id="sheetBtn" style="width:100%">Sign Me Up</button>
+          <p class="form-status" id="sheetStatus" role="status" aria-live="polite"></p>
+        </div>
+        <div class="sheet-done" id="sheetDone" hidden tabindex="-1">
+          <p class="big">You're on the list!</p>
+          <p>Card announcements will land at <b id="sheetDoneEmail" style="color:var(--gold2)"></b> before every first Saturday.</p>
+          <span class="stamp-ok">Ring Sheet · Member</span><br>
+          <button class="linklike" type="button" id="sheetReset">Not you? Use a different email</button>
+        </div>
+      </form>
+      <noscript><p style="margin-top:1rem;font-family:var(--mono);font-size:.8rem;letter-spacing:.1em">JavaScript is off — email <b>sheet@knucklevalley.example</b> with the subject “RING SHEET” to join.</p></noscript>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" fill="#d8232f" stroke="#f0b429" stroke-width="3"/><use href="#sym-star" x="10" y="8" width="28" height="28" fill="#f0b429"/><rect x="8" y="34" width="32" height="8" fill="#141014"/><text x="24" y="41" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="7.5" fill="#f0b429">KVW</text></svg>
+        <div>
+          <p><strong style="color:var(--gold2)">Knuckle Valley Wrestling.</strong><br>Indie pro wrestling for families and die-hards, live the first Saturday of every month at the Dutton Armory since 2016. Slap leather, sell out, see you next month.</p>
+        </div>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="#card">This month's card</a></li>
+          <li><a href="#gold">Championships</a></li>
+          <li><a href="#talent">Roster</a></li>
+          <li><a href="#tickets">Tickets</a></li>
+          <li><a href="#venue">Venue &amp; access</a></li>
+          <li><a href="#signup">Ring Sheet signup</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Box Office</h2>
+        <ul>
+          <li><a href="tel:+15550136789">(555) 013-6789</a></li>
+          <li><a href="mailto:boxoffice@knucklevalley.example">boxoffice@knucklevalley.example</a></li>
+          <li>48 Armory Square, Dutton Falls</li>
+          <li style="margin-top:.8rem;color:#9c8a76;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em">FOLLOW THE NOISE — @KNUCKLEVALLEYWRESTLING</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2025</span> Knuckle Valley Wrestling · All bumps professional, all grudges real</span>
+      <span>No refunds · Rain or shine · 600 seats of trouble</span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" type="button" aria-label="Back to top">↑</button>
+
+<script>
+(function(){
+'use strict';
+var doc = document, root = doc.documentElement;
+root.classList.add('js');
+
+function $(s,c){ return (c||doc).querySelector(s); }
+function $$(s,c){ return Array.prototype.slice.call((c||doc).querySelectorAll(s)); }
+function reduced(){ return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+
+/* ---------- dates: first Saturday of the month, 7:30 PM ---------- */
+var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function firstSatOf(y,m){ var d=new Date(y,m,1); var off=(6-d.getDay()+7)%7; return new Date(y,m,1+off,19,30,0,0); }
+function nextShow(from){
+  from = from || new Date();
+  var c = firstSatOf(from.getFullYear(), from.getMonth());
+  if(c.getTime() <= from.getTime()){ c = firstSatOf(from.getFullYear(), from.getMonth()+1); }
+  return c;
+}
+function pad(n){ return (n<10?'0':'')+n; }
+function fmtShort(d){ return MONTHS[d.getMonth()].slice(0,3).toUpperCase()+' '+d.getDate()+' · 7:30 PM'; }
+function fmtLong(d){ return DAYS[d.getDay()]+', '+MONTHS[d.getMonth()]+' '+d.getDate()+' · 7:30 PM'; }
+function fmtChip(d){ return MONTHS[d.getMonth()].toUpperCase()+' '+d.getDate(); }
+
+var target = nextShow();
+function paintDates(){
+  $$('[data-date-short]').forEach(function(e){ e.textContent = fmtShort(target); });
+  $$('[data-date-long]').forEach(function(e){ e.textContent = fmtLong(target); });
+  $$('[data-date-chip]').forEach(function(e){ e.textContent = fmtChip(target)+' · Dutton Armory'; });
+}
+paintDates();
+
+/* ---------- countdown ---------- */
+var cdD=$('#cdD'), cdH=$('#cdH'), cdM=$('#cdM'), cdS=$('#cdS'), cdBadge=$('#cdBadge');
+function isShowDay(t){
+  var d=target, n=t||new Date();
+  return n.getFullYear()===d.getFullYear() && n.getMonth()===d.getMonth() && n.getDate()===d.getDate();
+}
+function tick(){
+  var now=new Date(), diff=target.getTime()-now.getTime();
+  if(diff<=0){ target=nextShow(new Date(now.getTime()+60000)); paintDates(); diff=target.getTime()-now.getTime(); }
+  var s=Math.floor(diff/1000), days=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), sec=s%60;
+  if(cdD){cdD.textContent=pad(days);} if(cdH){cdH.textContent=pad(h);} if(cdM){cdM.textContent=pad(m);} if(cdS){cdS.textContent=pad(sec);}
+  if(cdBadge){
+    if(isShowDay(now) && days===0 && h<6){ cdBadge.textContent='🔔 Bell rings tonight'; }
+    else if(days===0){ cdBadge.textContent='Tonight! '+h+'h to go'; }
+    else { cdBadge.textContent='Next show in '+days+' day'+(days===1?'':'s'); }
+  }
+}
+tick();
+window.setInterval(tick,1000);
+
+/* ---------- scramble decode ---------- */
+var GLYPHS='#%&★KXVW$10';
+function scramble(el){
+  if(!el || el.dataset.done){ return; }
+  var final = el.dataset.text || el.textContent;
+  if(reduced()){ el.textContent=final; el.dataset.done='1'; return; }
+  el.dataset.done='1'; el.setAttribute('aria-label',final);
+  var i=0, len=final.length;
+  var iv=window.setInterval(function(){
+    var out='';
+    for(var j=0;j<len;j++){
+      var ch=final.charAt(j);
+      if(ch===' '){ out+=' '; continue; }
+      out += (j<i) ? ch : GLYPHS.charAt(Math.floor(Math.random()*GLYPHS.length));
+    }
+    el.textContent=out;
+    i += Math.max(1, Math.round(len/14));
+    if(i>len){ el.textContent=final; window.clearInterval(iv); }
+  },30);
+}
+$$('[data-scramble]').forEach(function(el){ el.dataset.text = el.textContent; });
+window.setTimeout(function(){ $$('.hero-title [data-scramble]').forEach(scramble); }, 250);
+
+/* ---------- reveal observer ---------- */
+var revealEls = $$('[data-reveal]');
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        en.target.classList.add('in');
+        var sc = $('[data-scramble]', en.target) || (en.target.matches('[data-scramble]') ? en.target : null);
+        if(sc){ scramble(sc); }
+        if(en.target.classList.contains('gauge')){ paintGauge(); }
+        io.unobserve(en.target);
+      }
+    });
+  },{threshold:.12, rootMargin:'0px 0px -6% 0px'});
+  revealEls.forEach(function(e){ io.observe(e); });
+} else {
+  revealEls.forEach(function(e){ e.classList.add('in'); });
+  paintGauge();
+}
+
+/* ---------- mobile nav ---------- */
+var navToggle=$('#navToggle'), siteNav=$('#siteNav');
+function closeNav(){
+  if(!navToggle||!siteNav) return;
+  siteNav.classList.remove('open');
+  navToggle.setAttribute('aria-expanded','false');
+  $('.nav-toggle__txt',navToggle).textContent='Menu';
+}
+function openNav(){
+  if(!navToggle||!siteNav) return;
+  siteNav.classList.add('open');
+  navToggle.setAttribute('aria-expanded','true');
+  $('.nav-toggle__txt',navToggle).textContent='Close';
+  var first=$('a',siteNav); if(first){ first.focus(); }
+}
+if(navToggle){
+  navToggle.addEventListener('click',function(){
+    (navToggle.getAttribute('aria-expanded')==='true') ? closeNav() : openNav();
+  });
+}
+if(siteNav){
+  $$('a',siteNav).forEach(function(a){ a.addEventListener('click',closeNav); });
+}
+doc.addEventListener('keydown',function(e){
+  if(e.key==='Escape' && navToggle && navToggle.getAttribute('aria-expanded')==='true'){
+    closeNav(); navToggle.focus();
+  }
+});
+window.addEventListener('resize',function(){
+  if(window.innerWidth>900){ closeNav(); }
+});
+
+/* ---------- bell easter egg (WebAudio, click-initiated) ---------- */
+var audioCtx=null;
+function strike(t,vol){
+  var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+  o.type='triangle';
+  o.frequency.setValueAtTime(1180,t);
+  o.frequency.exponentialRampToValueAtTime(680,t+0.5);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol,t+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+0.85);
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(t); o.stop(t+0.9);
+}
+var bellBtn=$('#bellBtn');
+if(bellBtn){
+  bellBtn.addEventListener('click',function(){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC) return;
+      audioCtx = audioCtx || new AC();
+      if(audioCtx.state==='suspended'){ audioCtx.resume(); }
+      var t=audioCtx.currentTime+0.02;
+      strike(t,0.5); strike(t+0.38,0.35);
+      bellBtn.textContent='🔔 DING DING!';
+      window.setTimeout(function(){ bellBtn.textContent='🔔 Ring the bell'; },1400);
+    }catch(e){ /* audio unsupported — no problem */ }
+  });
+}
+
+/* ---------- seats gauge + reservation ---------- */
+var CAP=600, sold=412, MAX_PER_KIND=12, MAX_TOTAL=16;
+var qty={ga:0,ring:0};
+var qtyGa=$('#qtyGa'), qtyRing=$('#qtyRing'), reserveTotal=$('#reserveTotal'),
+    reserveBtn=$('#reserveBtn'), reserveStatus=$('#reserveStatus'),
+    reserveDone=$('#reserveDone'), receiptBody=$('#receiptBody'), receiptCode=$('#receiptCode'),
+    seatFill=$('#seatFill'), seatNote=$('#seatNote'), reserveForm=$('#reserveForm');
+
+function paintGauge(){
+  sold = Math.min(sold, CAP-2);
+  var pct=Math.round(sold/CAP*100);
+  if(seatFill){ seatFill.style.width=pct+'%'; }
+  if(seatNote){ seatNote.textContent=sold+' of '+CAP+' seats claimed for '+fmtLong(target).split(' ·')[0]+' · '+(CAP-sold)+' left'; }
+}
+function setReserveStatus(msg,kind){
+  if(!reserveStatus) return;
+  reserveStatus.textContent=msg||'';
+  reserveStatus.classList.toggle('err',kind==='err');
+  reserveStatus.classList.toggle('ok',kind==='ok');
+}
+function refreshReserve(){
+  var total=qty.ga*15 + qty.ring*30, count=qty.ga+qty.ring;
+  if(qtyGa){ qtyGa.textContent=qty.ga; }
+  if(qtyRing){ qtyRing.textContent=qty.ring; }
+  if(reserveTotal){ reserveTotal.textContent='$'+total; }
+  if(reserveBtn){ reserveBtn.disabled = (count===0); }
+  if(count===0){ setReserveStatus(''); }
+}
+$$('.step__btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var kind=btn.getAttribute('data-kind'), delta=parseInt(btn.getAttribute('data-delta'),10)||0;
+    var next=Math.max(0, Math.min(MAX_PER_KIND, (qty[kind]||0)+delta));
+    var countOther=(kind==='ga')?qty.ring:qty.ga;
+    if(delta>0 && next+countOther>MAX_TOTAL){
+      setReserveStatus('Easy there — max '+MAX_TOTAL+' seats per reservation.','err');
+      return;
+    }
+    qty[kind]=next;
+    setReserveStatus('');
+    refreshReserve();
+  });
+});
+if(reserveForm){
+  reserveForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var count=qty.ga+qty.ring;
+    if(count===0){ setReserveStatus('Add at least one ticket first.','err'); return; }
+    var mm=pad(target.getMonth()+1), dd=pad(target.getDate());
+    var code='KVW-'+mm+dd+'-'+String(Math.floor(1000+Math.random()*9000));
+    var parts=[];
+    if(qty.ga>0){ parts.push(qty.ga+'× General ($'+(qty.ga*15)+')'); }
+    if(qty.ring>0){ parts.push(qty.ring+'× Ringside ($'+(qty.ring*30)+')'); }
+    if(receiptBody){ receiptBody.textContent=parts.join(' · ')+' — held at will call for '+fmtLong(target)+'.'; }
+    if(receiptCode){ receiptCode.textContent='CODE '+code; }
+    sold=Math.min(CAP-2, sold+count);
+    paintGauge();
+    if(reserveDone){ reserveDone.hidden=false; reserveDone.focus(); }
+    setReserveStatus('Reservation held. See you at the Armory!','ok');
+    qty={ga:0,ring:0}; refreshReserve();
+  });
+}
+refreshReserve();
+window.setTimeout(paintGauge,400); /* fallback if observer misses */
+
+/* ---------- ring sheet signup ---------- */
+var KEY='kvw_ringsheet_email';
+var sheetForm=$('#sheetForm'), sheetEmail=$('#sheetEmail'), sheetBtn=$('#sheetBtn'),
+    sheetStatus=$('#sheetStatus'), sheetWrap=$('#sheetWrap'), sheetDone=$('#sheetDone'),
+    sheetDoneEmail=$('#sheetDoneEmail'), sheetReset=$('#sheetReset');
+var EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function showDone(email){
+  if(!sheetWrap||!sheetDone) return;
+  sheetWrap.hidden=true;
+  sheetDone.hidden=false;
+  if(sheetDoneEmail){ sheetDoneEmail.textContent=email; }
+}
+function showForm(){
+  if(!sheetWrap||!sheetDone) return;
+  sheetDone.hidden=true;
+  sheetWrap.hidden=false;
+  if(sheetEmail){ sheetEmail.value=''; sheetEmail.removeAttribute('aria-invalid'); sheetEmail.focus(); }
+  if(sheetStatus){ sheetStatus.textContent=''; sheetStatus.className='form-status'; }
+}
+function sheetErr(msg){
+  if(sheetStatus){ sheetStatus.textContent=msg; sheetStatus.classList.add('err'); sheetStatus.classList.remove('ok'); }
+  if(sheetEmail){ sheetEmail.setAttribute('aria-invalid','true'); sheetEmail.focus(); }
+}
+try{
+  var saved=null;
+  try{ saved=window.localStorage.getItem(KEY); }catch(e){}
+  if(saved && EMAIL_RE.test(saved)){ showDone(saved); }
+}catch(e){}
+if(sheetForm){
+  sheetForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=(sheetEmail.value||'').trim();
+    if(!v){ sheetErr('Enter your email to join the Ring Sheet.'); return; }
+    if(v.length>254 || !EMAIL_RE.test(v)){ sheetErr('Hmm — that email doesn\u2019t look right. Double-check it?'); return; }
+    if(sheetEmail){ sheetEmail.removeAttribute('aria-invalid'); }
+    sheetBtn.disabled=true; sheetBtn.textContent='Sending…';
+    if(sheetStatus){ sheetStatus.textContent=''; sheetStatus.className='form-status'; }
+    window.setTimeout(function(){
+      try{ window.localStorage.setItem(KEY,v); }catch(e){}
+      sheetBtn.disabled=false; sheetBtn.textContent='Sign Me Up';
+      if(sheetStatus){ sheetStatus.textContent='Done — you\u2019re on the Ring Sheet.'; sheetStatus.classList.add('ok'); }
+      showDone(v);
+      sheetDone.focus();
+    },600);
+  });
+}
+if(sheetReset){ sheetReset.addEventListener('click',function(){
+  try{ window.localStorage.removeItem(KEY); }catch(e){}
+  showForm();
+});}
+
+/* ---------- back to top + year ---------- */
+var toTop=$('#toTop');
+if(toTop){
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show', window.scrollY>600);
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:reduced()?'auto':'smooth'});
+  });
+}
+var yr=$('#year');
+if(yr){ yr.textContent=String(new Date().getFullYear()); }
+})();
+</script>
+</body>
+</html>

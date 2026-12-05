@@ -36,9 +36,17 @@ for sc in sorted(G.glob("*/*/score.json")):
         fails = [[k[2:], why(k[2:], d.get("info", {}))] for k, v in r.items() if k.startswith("c_") and v < 1]
         pages[f"{key}/{task}"] = {"s": round(r.get("reward", 0), 3), "n": r.get("checks_run", 0), "f": fails, "thin": r.get("thin_page", 0), "built": r.get("built", 0),
                                   "c": [round(r.get("craft_" + c, -1), 2) for c in ("legibility", "touch", "keyboard", "integrity", "function", "resilience")]}
+import random
+rnd = random.Random(7); gaps = {}
+for m in sorted({k.split("/")[1] for k in runs}):
+    both = [t["id"] for t in [{"id": b["id"]} for b in biz] if f"plain/{m}/{t['id']}" in pages and f"savvy/{m}/{t['id']}" in pages]
+    if len(both) < 4: continue
+    d = [pages[f"savvy/{m}/{t}"]["s"] - pages[f"plain/{m}/{t}"]["s"] for t in both]; bs = sorted(sum(rnd.choices(d, k=len(d))) / len(d) for _ in range(10000))
+    gaps[m] = {"plain": round(sum(pages[f"plain/{m}/{t}"]["s"] for t in both) / len(both), 4), "savvy": round(sum(pages[f"savvy/{m}/{t}"]["s"] for t in both) / len(both), 4), "gap": round(sum(d) / len(d), 4), "lo": round(bs[250], 4), "hi": round(bs[9750], 4), "n": len(both)}
+(res / "gaps.json").write_text(json.dumps(gaps, indent=1))
 (res / "summary.json").write_text(json.dumps(runs, indent=1))
-data = {"tag": tag, "names": NAMES, "runs": runs, "pages": pages, "checks": {c["id"]: [c["category"], c["what"], c["basis"]] for c in checks},
+data = {"tag": tag, "names": NAMES, "runs": runs, "pages": pages, "gaps": gaps, "checks": {c["id"]: [c["category"], c["what"], c["basis"]] for c in checks},
         "tasks": [{"id": b["id"], "name": b["name"], "plain": b["plain"] + " " + b["need"]} for b in biz]}
-(docs / "data.js").write_text("window.PA = " + json.dumps(data, ensure_ascii=False) + ";\n")
+(docs / "data.js").write_text("window.PA = " + json.dumps(data) + ";\n")
 (docs / "index.html").write_text((ROOT / "scripts/explorer.html").read_text())
 print(len(runs), "runs,", len(pages), "pages ->", docs)

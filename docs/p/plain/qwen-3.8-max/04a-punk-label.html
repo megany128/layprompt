@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RATFINK — DIY punk label, zine &amp; basement shows</title>
+<meta name="description" content="RATFINK: 7-inch singles, photocopied zines, all-ages basement shows. No streams, just basements.">
+<style>
+/* ============ RATFINK ZINE-O-MATIC ============ */
+:root{
+  --paper:#ece3cf;
+  --paper2:#f6efdd;
+  --ink:#17130e;
+  --red:#e5342b;
+  --yellow:#f2d520;
+  --tape:rgba(228,196,92,.55);
+  --disp:Impact,'Arial Black','Haettenschweiler',sans-serif;
+  --mono:'Courier New',Courier,monospace;
+  --serif:Georgia,'Times New Roman',serif;
+  --hand:'Segoe Print','Bradley Hand','Comic Sans MS',cursive;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--mono);
+  font-size:16px;
+  line-height:1.55;
+  overflow-x:hidden;
+}
+::selection{background:var(--yellow);color:var(--ink)}
+body::-webkit-scrollbar{width:13px}
+body::-webkit-scrollbar-track{background:var(--paper);border-left:2px solid var(--ink)}
+body::-webkit-scrollbar-thumb{background:var(--ink);border:3px solid var(--paper)}
+:focus-visible{outline:3px dashed var(--red);outline-offset:3px}
+img,svg{display:block}
+a{color:inherit}
+h1,h2,h3{line-height:1}
+section{scroll-margin-top:86px}
+.wrap{max-width:1150px;margin:0 auto;padding:0 22px}
+
+/* film grain over everything, xerox vibes */
+.grain{
+  position:fixed;inset:-40px;z-index:999;pointer-events:none;opacity:.09;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='0.6'/></svg>");
+  animation:grain 1.2s steps(3) infinite;
+}
+@keyframes grain{
+  0%{transform:translate(0,0)}25%{transform:translate(-14px,9px)}
+  50%{transform:translate(11px,-13px)}75%{transform:translate(-8px,-7px)}100%{transform:translate(0,0)}
+}
+
+/* halftone utility */
+.halftone{background-image:radial-gradient(rgba(23,19,14,.55) 1.6px,transparent 1.8px);background-size:11px 11px}
+
+/* ============ TOP BAR ============ */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:var(--paper);
+  border-bottom:3px solid var(--ink);
+  box-shadow:0 4px 0 rgba(23,19,14,.12);
+}
+.topbar .wrap{display:flex;align-items:center;gap:18px;padding-top:10px;padding-bottom:10px}
+.brand{
+  display:flex;align-items:center;gap:9px;text-decoration:none;
+  font-family:var(--disp);font-size:1.5rem;letter-spacing:2px;
+}
+.brand svg{width:34px;height:24px}
+.brand:hover{color:var(--red)}
+.mainnav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.mainnav::-webkit-scrollbar{display:none}
+.mainnav a{
+  text-decoration:none;font-family:var(--disp);letter-spacing:1px;font-size:.95rem;
+  padding:.4em .7em;border:2px solid transparent;white-space:nowrap;
+  transform:rotate(var(--tr,0deg));transition:all .15s;
+}
+.mainnav a:hover{border-color:var(--ink);background:var(--paper2);box-shadow:3px 3px 0 var(--ink)}
+.mainnav a:nth-child(1){--tr:-1.4deg}.mainnav a:nth-child(2){--tr:1deg}.mainnav a:nth-child(3){--tr:-1deg}.mainnav a:nth-child(4){--tr:1.4deg}
+.btn{
+  display:inline-block;font-family:var(--disp);letter-spacing:1.5px;text-transform:uppercase;
+  background:var(--ink);color:var(--paper2);border:2px solid var(--ink);
+  padding:.5em 1em;font-size:1rem;text-decoration:none;cursor:pointer;
+  box-shadow:4px 4px 0 var(--red);transition:transform .1s,box-shadow .1s;
+}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--red)}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--red)}
+.btn-yellow{background:var(--yellow);color:var(--ink);box-shadow:4px 4px 0 var(--ink);transform:rotate(-1.5deg)}
+.btn-yellow:hover{box-shadow:6px 6px 0 var(--ink)}
+.btn-red{background:var(--red);color:#fff;box-shadow:4px 4px 0 var(--ink)}
+.btn-ghost{background:transparent;color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.btn-sm{font-size:.8rem;padding:.35em .7em;box-shadow:3px 3px 0 var(--red)}
+.topbar .btn{font-size:.85rem;padding:.4em .8em;white-space:nowrap}
+
+/* ============ TICKERS ============ */
+.ticker{background:var(--ink);color:var(--paper2);overflow:hidden;border-bottom:3px solid var(--ink)}
+.ticker.red{background:var(--red);color:#fff;border-top:3px solid var(--ink)}
+.tk-track{display:flex;width:max-content;animation:tick 26s linear infinite}
+.ticker.red .tk-track{animation-direction:reverse;animation-duration:30s}
+.tk{display:inline-flex;white-space:nowrap;font-family:var(--disp);letter-spacing:2px;font-size:1.02rem;padding:.45em 0;text-transform:uppercase}
+.tk b{color:var(--yellow);padding:0 .5em;font-weight:normal}
+.ticker.red .tk b{color:var(--ink)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ============ HERO / FLYER WALL ============ */
+.hero{position:relative;padding:54px 0 70px;overflow:hidden}
+.hero .wrap{position:relative;z-index:2}
+.hero::before{ /* big halftone blob */
+  content:"";position:absolute;width:560px;height:560px;border-radius:50%;
+  right:-160px;top:-120px;opacity:.35;z-index:0;
+  background-image:radial-gradient(var(--ink) 1.8px,transparent 2px);background-size:13px 13px;
+  mask-image:radial-gradient(circle,#000 30%,transparent 70%);
+  -webkit-mask-image:radial-gradient(circle,#000 30%,transparent 70%);
+}
+.hero-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:center}
+.kicker{font-size:.95rem;letter-spacing:.5px;margin-bottom:14px}
+.kicker .arr{color:var(--red);font-weight:bold}
+
+/* ransom-note masthead */
+.ransom{font-size:clamp(3.4rem,11.5vw,8.6rem);line-height:.95;text-transform:uppercase;margin:0 0 6px -4px;user-select:none}
+.ransom span{
+  display:inline-block;padding:.02em .1em;margin:0 .035em;
+  box-shadow:4px 5px 0 rgba(23,19,14,.28);
+  transform:rotate(var(--r,0deg));
+  animation:settle .55s cubic-bezier(.2,1.6,.4,1) backwards;
+  animation-delay:calc(var(--i)*70ms);
+  transition:transform .18s;
+  cursor:default;
+}
+.ransom span:hover{transform:rotate(0deg) scale(1.07) translateY(-3px)}
+@keyframes settle{from{opacity:0;transform:translateY(-46px) rotate(calc(var(--r,0deg) * 4)) scale(1.3)}}
+.l-ink{background:var(--ink);color:var(--paper2);font-family:var(--disp)}
+.l-red{background:var(--red);color:#fff;font-family:var(--disp)}
+.l-paper{background:var(--paper2);color:var(--ink);border:3px solid var(--ink);font-family:var(--disp)}
+.l-yel{background:var(--yellow);color:var(--ink);font-family:var(--disp)}
+.l-news{background:#fffdf4;color:var(--ink);border:2px solid var(--ink);font-family:var(--serif);font-weight:bold}
+.l-mono{background:var(--paper2);color:var(--red);border:3px solid var(--red);font-family:var(--mono);font-weight:bold}
+
+.tagline{
+  font-family:var(--disp);font-size:clamp(1.05rem,2.6vw,1.7rem);letter-spacing:2px;
+  text-transform:uppercase;margin:20px 0 22px;
+}
+.tagline .x{color:var(--red);padding:0 .3em}
+.stamps{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:28px}
+.stamp{
+  font-family:var(--disp);text-transform:uppercase;letter-spacing:2px;
+  border:3px solid currentColor;padding:.28em .6em;font-size:.92rem;
+  transform:rotate(var(--r,-6deg));
+  mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.5' numOctaves='2'/><feColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -0.25'/></filter><rect width='140' height='140' filter='url(%23m)'/></svg>");
+  -webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.5' numOctaves='2'/><feColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -0.25'/></filter><rect width='140' height='140' filter='url(%23m)'/></svg>");
+}
+.stamp.red{color:var(--red)}
+.stamp.ink{color:var(--ink)}
+.sticker{
+  font-family:var(--hand);background:var(--yellow);border:2px solid var(--ink);
+  padding:.25em .7em;transform:rotate(3deg);box-shadow:3px 3px 0 rgba(23,19,14,.3);font-size:.95rem;
+}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.hand-note{font-family:var(--hand);font-size:.95rem;color:var(--red);transform:rotate(-2deg)}
+
+/* hero right: the 45 */
+.hero-right{position:relative;min-height:420px}
+.player{position:relative;width:min(330px,86%);margin:0 auto}
+.player .platter{
+  width:100%;aspect-ratio:1;border-radius:50%;position:relative;
+  background:
+    radial-gradient(circle,#0d0d0d 0 7.5%, var(--paper2) 7.5% 8.5%, transparent 8.5%),
+    repeating-radial-gradient(circle,#141414 0 2px,#202020 2px 4px);
+  border:4px solid var(--ink);box-shadow:8px 9px 0 rgba(23,19,14,.3);
+}
+.player .plabel{
+  position:absolute;inset:31%;border-radius:50%;background:var(--red);color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  font-family:var(--disp);letter-spacing:1px;font-size:.8rem;line-height:1.25;border:3px solid #fff;
+}
+.player .plabel small{font-family:var(--mono);font-size:.6rem;letter-spacing:0}
+.player.on .platter{animation:spin 1.7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tonearm{
+  position:absolute;top:-5%;right:-4%;width:11px;height:62%;background:#2b2b2b;border:2px solid var(--ink);
+  border-radius:8px;transform-origin:50% 8%;transform:rotate(16deg);transition:transform .8s cubic-bezier(.3,1.4,.4,1);z-index:3;
+}
+.tonearm::before{content:"";position:absolute;top:-14px;left:-8px;width:24px;height:24px;border-radius:50%;background:var(--ink)}
+.tonearm::after{content:"";position:absolute;bottom:-4px;left:-5px;width:18px;height:26px;background:var(--ink);border-radius:3px}
+.player.on .tonearm{transform:rotate(31deg)}
+.player-ctl{display:flex;justify-content:center;margin-top:18px;gap:12px;align-items:center}
+.size-note{font-family:var(--hand);text-align:center;margin-top:8px;font-size:.9rem;transform:rotate(-1deg)}
+.rat-badge{
+  position:absolute;left:-14px;bottom:-26px;width:180px;background:var(--paper2);
+  border:3px solid var(--ink);padding:10px;transform:rotate(-7deg);cursor:pointer;
+  box-shadow:6px 6px 0 rgba(23,19,14,.3);transition:transform .15s;
+}
+.rat-badge:hover{transform:rotate(-3deg) scale(1.04)}
+.rat-badge.wig{animation:wig .4s}
+@keyframes wig{25%{transform:rotate(-14deg) scale(1.08)}75%{transform:rotate(2deg)}}
+.rat-badge svg{width:100%;height:auto}
+.rat-badge em{font-family:var(--hand);font-size:.75rem;display:block;text-align:center;font-style:normal}
+.burst{
+  position:absolute;top:-34px;right:-6px;width:150px;height:150px;z-index:4;
+  filter:drop-shadow(3px 3px 0 var(--ink));animation:slowspin 24s linear infinite;
+}
+.burst .b-in{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:var(--disp);font-size:.95rem;letter-spacing:1px;transform:rotate(-8deg);
+  animation:slowspin 24s linear infinite reverse;text-decoration:none;color:var(--ink);line-height:1.1;
+}
+.burst .b-shape{position:absolute;inset:0;background:var(--yellow);
+  clip-path:polygon(50% 0,60% 12%,75% 5%,79% 20%,95% 18%,90% 33%,100% 42%,90% 52%,98% 66%,82% 68%,82% 85%,66% 79%,58% 95%,48% 82%,33% 92%,30% 76%,13% 77%,18% 62%,4% 55%,15% 45%,5% 30%,22% 28%,20% 11%,36% 15%);
+}
+@keyframes slowspin{to{transform:rotate(360deg)}}
+.burst:hover .b-shape{background:var(--red)}
+.burst:hover .b-in{color:#fff}
+.wall-scrap{
+  position:absolute;background:#fffdf4;border:2px solid var(--ink);padding:8px 12px;
+  font-family:var(--hand);font-size:.8rem;transform:rotate(var(--r));z-index:1;
+  box-shadow:4px 4px 0 rgba(23,19,14,.18);
+}
+.wall-scrap::before{content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%) rotate(-3deg);width:56px;height:16px;background:var(--tape)}
+
+/* ============ SECTION HEADS ============ */
+.sec-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.sec-head .s-star{width:34px;height:34px;fill:var(--red);transform:rotate(14deg);flex:none}
+.sec-head h2{font-family:var(--disp);font-size:clamp(2.1rem,5.4vw,3.6rem);letter-spacing:2px;text-transform:uppercase}
+.sec-sub{width:100%;font-size:.95rem;opacity:.75;margin-bottom:30px}
+.scraw{width:200px;height:12px;margin:2px 0 0 50px}
+.scraw path{stroke:var(--red);stroke-width:4;fill:none}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(22px) rotate(var(--rr,0deg));transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:translateY(0) rotate(var(--r2,0deg))}
+.mask{overflow:hidden;display:block}
+.mask>span{display:block;transform:translateY(115%);transition:transform .8s cubic-bezier(.2,.9,.25,1)}
+.mask.in>span{transform:translateY(0)}
+
+/* ============ RELEASES ============ */
+.releases{padding:80px 0 90px;position:relative}
+.rels{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:38px 30px;margin-top:20px}
+.rel{
+  background:var(--paper2);border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink);
+  padding:16px 16px 20px;position:relative;transform:rotate(var(--tilt));
+  transition:transform .2s,box-shadow .2s;
+}
+.rel:nth-child(odd){--tilt:-.7deg}
+.rel:nth-child(even){--tilt:.8deg}
+.rel:hover{transform:translateY(-8px) rotate(0deg);box-shadow:11px 13px 0 var(--red)}
+.sl-wrap{position:relative;margin-bottom:14px}
+.disc{
+  position:absolute;top:6%;left:12%;width:88%;aspect-ratio:1;border-radius:50%;z-index:0;
+  background:
+    radial-gradient(circle,#0d0d0d 0 8%, var(--lbl,#f2d520) 8% 30%, #0d0d0d 30.5% 31.5%, transparent 31.5%),
+    repeating-radial-gradient(circle,#161616 0 2px,#212121 2px 4px);
+  border:2px solid #000;transition:transform .5s cubic-bezier(.2,.9,.3,1);
+}
+.disc::after{content:"";position:absolute;inset:46.5%;border-radius:50%;background:var(--paper)}
+.rel:hover .disc,.rel.playing .disc{transform:translateX(34%) rotate(40deg)}
+.rel.playing .disc{animation:spin 1.2s linear infinite}
+.sleeve{
+  position:relative;z-index:1;aspect-ratio:1;border:3px solid var(--ink);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  transition:transform .5s cubic-bezier(.2,.9,.3,1);
+}
+.rel:hover .sleeve{transform:translateX(-6%)}
+.sl-cat{position:absolute;top:8px;left:10px;background:var(--ink);color:var(--paper2);font-size:.7rem;padding:2px 7px;letter-spacing:1px;z-index:2}
+.sl-ico{width:52%;height:52%;filter:drop-shadow(3px 3px 0 rgba(23,19,14,.35))}
+.sl-title{
+  position:absolute;bottom:10px;left:0;right:0;text-align:center;font-family:var(--disp);
+  font-size:1.5rem;letter-spacing:2px;text-transform:uppercase;color:var(--paper2);
+  text-shadow:3px 3px 0 var(--ink);z-index:2;
+}
+.p-check{background:repeating-conic-gradient(var(--ink) 0 25%,var(--paper2) 0 50%) 0 0/30px 30px}
+.p-dots{background:radial-gradient(var(--ink) 2.6px,transparent 2.8px) 0 0/17px 17px,var(--paper2)}
+.p-stripe{background:repeating-linear-gradient(45deg,var(--ink) 0 13px,var(--red) 13px 26px)}
+.p-burst{background:repeating-conic-gradient(from 8deg,var(--red) 0 7deg,var(--paper2) 7deg 14deg)}
+.p-news{background:repeating-linear-gradient(0deg,transparent 0 11px,rgba(23,19,14,.25) 11px 12px),repeating-linear-gradient(90deg,transparent 0 40px,rgba(23,19,14,.08) 40px 41px),#fffdf4}
+.p-yel{background:radial-gradient(circle at 30% 25%,#fff8 0 8%,transparent 9%),var(--yellow)}
+.price{
+  position:absolute;top:-14px;right:-14px;width:64px;height:64px;border-radius:50%;z-index:3;
+  background:var(--yellow);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;
+  font-family:var(--disp);font-size:1.25rem;transform:rotate(9deg);box-shadow:3px 3px 0 rgba(23,19,14,.3);
+}
+.rel h3{font-family:var(--disp);font-size:1.35rem;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px}
+.rel .rtitle{font-family:var(--serif);font-style:italic;font-size:1.02rem;margin-bottom:8px}
+.rel .rmeta{font-size:.8rem;opacity:.8;margin-bottom:12px}
+.rel-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.eq{display:inline-flex;align-items:flex-end;gap:2px;height:18px}
+.eq i{width:4px;height:4px;background:var(--red)}
+.rel.playing .eq i{animation:eq .5s ease-in-out infinite alternate}
+.rel.playing .eq i:nth-child(2){animation-delay:.1s}
+.rel.playing .eq i:nth-child(3){animation-delay:.2s}
+.rel.playing .eq i:nth-child(4){animation-delay:.05s}
+.rel.playing .eq i:nth-child(5){animation-delay:.15s}
+@keyframes eq{from{height:4px}to{height:18px}}
+.rel.out .sleeve,.rel.out .disc{filter:grayscale(1) contrast(1.15)}
+.soldout{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:4;pointer-events:none;
+}
+.soldout b{
+  font-family:var(--disp);font-size:2rem;letter-spacing:3px;color:var(--red);
+  border:5px solid var(--red);padding:.15em .4em;transform:rotate(-14deg);background:rgba(246,239,221,.75);
+}
+.mailnote{
+  margin-top:44px;border:3px dashed var(--ink);padding:14px 20px;background:var(--paper2);
+  display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:.92rem;
+}
+.mailnote .stamp{font-size:.75rem;flex:none}
+
+/* ============ ZINES (black block, torn edges) ============ */
+.zines{
+  background:var(--ink);color:var(--paper2);padding:96px 0 100px;position:relative;
+  clip-path:polygon(0 16px,2.5% 4px,5% 16px,7.5% 2px,10% 14px,12.5% 6px,15% 18px,17.5% 3px,20% 14px,22.5% 6px,25% 16px,27.5% 2px,30% 12px,32.5% 5px,35% 16px,37.5% 3px,40% 14px,42.5% 7px,45% 18px,47.5% 4px,50% 14px,52.5% 6px,55% 16px,57.5% 2px,60% 12px,62.5% 5px,65% 16px,67.5% 3px,70% 14px,72.5% 7px,75% 18px,77.5% 4px,80% 14px,82.5% 6px,85% 16px,87.5% 2px,90% 12px,92.5% 5px,95% 16px,97.5% 4px,100% 14px,100% calc(100% - 14px),97.5% calc(100% - 3px),95% calc(100% - 15px),92.5% calc(100% - 5px),90% calc(100% - 13px),87.5% calc(100% - 2px),85% calc(100% - 15px),82.5% calc(100% - 6px),80% calc(100% - 14px),77.5% calc(100% - 3px),75% calc(100% - 16px),72.5% calc(100% - 6px),70% calc(100% - 13px),67.5% calc(100% - 2px),65% calc(100% - 15px),62.5% calc(100% - 5px),60% calc(100% - 13px),57.5% calc(100% - 3px),55% calc(100% - 16px),52.5% calc(100% - 6px),50% calc(100% - 14px),47.5% calc(100% - 4px),45% calc(100% - 16px),42.5% calc(100% - 7px),40% calc(100% - 14px),37.5% calc(100% - 3px),35% calc(100% - 16px),32.5% calc(100% - 5px),30% calc(100% - 12px),27.5% calc(100% - 2px),25% calc(100% - 16px),22.5% calc(100% - 6px),20% calc(100% - 14px),17.5% calc(100% - 3px),15% calc(100% - 18px),12.5% calc(100% - 6px),10% calc(100% - 14px),7.5% calc(100% - 2px),5% calc(100% - 16px),2.5% calc(100% - 4px),0 calc(100% - 14px));
+}
+.zines::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;
+  background-image:radial-gradient(var(--paper2) 1.4px,transparent 1.6px);background-size:12px 12px;
+}
+.zines .wrap{position:relative;z-index:2}
+.zines .sec-head .s-star{fill:var(--yellow)}
+.zines .scraw path{stroke:var(--yellow)}
+.z-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:start;margin-top:14px}
+.z-stack{position:relative;height:460px}
+.z-cov{
+  position:absolute;width:min(300px,80%);background:var(--paper2);color:var(--ink);
+  border:3px solid var(--ink);padding:18px;box-shadow:8px 8px 0 rgba(0,0,0,.5);
+  transition:transform .35s cubic-bezier(.2,1.2,.3,1),z-index 0s;cursor:pointer;
+}
+.z-cov:hover{transform:rotate(0deg) scale(1.05) translateY(-8px)!important;z-index:9}
+.z-cov .zno{font-family:var(--disp);font-size:3.2rem;letter-spacing:2px;line-height:.9}
+.z-cov .zt{font-family:var(--serif);font-style:italic;font-size:1.05rem;margin-top:6px}
+.z-cov .zbar{height:10px;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 6px);margin-top:14px}
+.z-cov .zfoot{display:flex;justify-content:space-between;font-size:.7rem;margin-top:8px;letter-spacing:1px}
+.z-cov.c1{top:0;left:0;transform:rotate(-6deg);z-index:3}
+.z-cov.c2{top:90px;left:120px;transform:rotate(4deg);z-index:2}
+.z-cov.c3{top:210px;left:20px;transform:rotate(-2deg);z-index:1}
+.z-cov .tape{position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-4deg);width:96px;height:22px;background:var(--tape);
+  clip-path:polygon(0 12%,4% 0,96% 6%,100% 14%,98% 90%,93% 100%,6% 94%,0 86%)}
+.z-list .z-issue{
+  display:flex;gap:18px;padding:20px 6px;border-bottom:2px dashed rgba(246,239,221,.35);
+  transition:background .2s,transform .2s;
+}
+.z-issue:hover{background:rgba(246,239,221,.07);transform:translateX(8px)}
+.z-issue .num{font-family:var(--disp);font-size:2.2rem;color:var(--yellow);min-width:78px;letter-spacing:1px}
+.z-issue h3{font-family:var(--disp);font-size:1.2rem;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+.z-issue p{font-size:.9rem;opacity:.85}
+.z-issue .zp{font-family:var(--hand);color:var(--yellow);font-size:.95rem;margin-top:5px;display:block}
+.z-issue.gone .num{color:var(--red)}
+.z-issue.gone h3 span{background:var(--red);color:#fff;padding:0 .35em;margin-left:8px;font-size:.7rem;vertical-align:middle;transform:rotate(-3deg);display:inline-block}
+.z-intro{margin-top:44px;max-width:720px;font-family:var(--serif);font-size:1.12rem;font-style:italic;line-height:1.7}
+.z-intro b{background:var(--yellow);color:var(--ink);padding:0 .25em;font-style:normal}
+
+/* ============ SHOWS ============ */
+.shows{padding:90px 0 100px}
+.show-grid{display:grid;grid-template-columns:330px 1fr;gap:52px;align-items:start}
+.show-left{position:sticky;top:96px}
+.show-left h2{font-family:var(--disp);font-size:clamp(3rem,7vw,5rem);letter-spacing:3px;line-height:.9;text-transform:uppercase}
+.show-left h2 i{font-style:normal;color:var(--red)}
+.show-left .hand-note{margin:14px 0 22px;font-size:1rem}
+.show-stats{border:3px solid var(--ink);background:var(--paper2);box-shadow:6px 6px 0 var(--ink);padding:18px;margin-bottom:24px}
+.show-stats div{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px dashed rgba(23,19,14,.35);font-size:.85rem}
+.show-stats div:last-child{border:none}
+.show-stats b{font-family:var(--disp);font-size:1.6rem;color:var(--red);letter-spacing:1px}
+.show-list{list-style:none;display:flex;flex-direction:column;gap:20px}
+.show{
+  display:grid;grid-template-columns:96px 1fr auto;gap:18px;align-items:center;
+  background:var(--paper2);border:3px solid var(--ink);padding:16px 18px;
+  box-shadow:5px 5px 0 var(--ink);transform:rotate(var(--sr,0deg));
+  transition:transform .18s,box-shadow .18s;position:relative;
+}
+.show:nth-child(odd){--sr:-.5deg}
+.show:nth-child(even){--sr:.6deg}
+.show:hover{transform:rotate(0deg) translateX(6px);box-shadow:8px 8px 0 var(--red)}
+.s-date{border:3px solid var(--ink);text-align:center;padding:8px 4px;background:#fffdf4}
+.s-date .d{font-family:var(--disp);font-size:2rem;line-height:1}
+.s-date .m{font-family:var(--disp);letter-spacing:2px;color:var(--red)}
+.s-date .w{font-size:.68rem;letter-spacing:1px;opacity:.7;text-transform:uppercase}
+.s-body .bill{font-family:var(--disp);font-size:1.15rem;letter-spacing:1px;text-transform:uppercase;line-height:1.25}
+.s-body .bill em{font-style:normal;color:var(--red)}
+.s-body .ven{font-size:.85rem;margin-top:5px}
+.s-body .ven b{background:var(--ink);color:var(--paper2);padding:0 6px;font-weight:normal}
+.s-side{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.tag{font-size:.68rem;font-family:var(--disp);letter-spacing:1.5px;padding:3px 8px;border:2px solid var(--ink);text-transform:uppercase;white-space:nowrap}
+.tag.aa{background:var(--red);color:#fff;border-color:var(--red)}
+.tag.free{background:var(--yellow)}
+.tag.hand{font-family:var(--hand);border-style:dashed;font-size:.78rem;text-transform:none}
+.noscript-note{border:3px dashed var(--red);padding:16px;font-family:var(--hand)}
+.past{margin-top:64px}
+.past h3{font-family:var(--disp);font-size:1.6rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.past .ph{font-family:var(--hand);font-size:.9rem;color:var(--red);margin-bottom:24px}
+.scatter{display:flex;flex-wrap:wrap;gap:0;padding:10px 0}
+.pol{
+  width:196px;background:#fffdf4;border:2px solid var(--ink);padding:10px 10px 12px;
+  box-shadow:5px 6px 0 rgba(23,19,14,.25);transform:rotate(var(--pr));
+  margin:0 -12px;position:relative;transition:transform .25s,z-index 0s;cursor:pointer;
+}
+.pol:hover{transform:rotate(0deg) scale(1.08);z-index:5}
+.pol .pic{height:130px;border:2px solid var(--ink);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pol .pic svg{width:60%;height:60%}
+.pol figcaption{font-family:var(--hand);font-size:.78rem;margin-top:8px;text-align:center;line-height:1.3}
+.pol::before{content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(3deg);width:64px;height:18px;background:var(--tape)}
+.pic.p-a{background:repeating-linear-gradient(-45deg,var(--ink) 0 10px,var(--red) 10px 20px)}
+.pic.p-b{background:radial-gradient(var(--ink) 2.5px,transparent 2.7px) 0 0/14px 14px,var(--yellow)}
+.pic.p-c{background:repeating-conic-gradient(var(--paper2) 0 10deg,var(--ink) 10deg 20deg)}
+.pic.p-d{background:linear-gradient(180deg,var(--red) 0 50%,var(--ink) 50% 100%)}
+.pic svg{fill:var(--paper2);filter:drop-shadow(2px 2px 0 rgba(0,0,0,.5))}
+
+/* ============ MAILING LIST ============ */
+.listsec{padding:80px 0 96px}
+.flyer{
+  position:relative;background:var(--paper2);border:4px solid var(--red);
+  box-shadow:12px 12px 0 var(--ink);padding:52px clamp(22px,5vw,64px) 56px;max-width:820px;margin:0 auto;
+}
+.flyer::before{content:"✂";position:absolute;top:-15px;left:34px;background:var(--paper);padding:0 8px;font-size:1.3rem;transform:rotate(-4deg)}
+.flyer::after{content:"";position:absolute;top:-2px;left:64px;right:0;border-top:3px dashed var(--red)}
+.flyer.pulse{animation:pulse .9s ease 2}
+@keyframes pulse{0%,100%{box-shadow:12px 12px 0 var(--ink)}50%{box-shadow:0 0 0 8px var(--red),12px 12px 0 var(--ink)}}
+.flyer h2{font-size:clamp(2.4rem,6vw,4rem)}
+.flyer .fl-sub{font-size:1rem;margin:14px 0 30px;max-width:56ch}
+.flyer .fl-sub b{background:var(--yellow);padding:0 .3em}
+.lform{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.lf{display:flex;flex-direction:column;gap:7px}
+.lf.full{grid-column:1/-1}
+.lf label{font-family:var(--disp);letter-spacing:2px;font-size:.85rem;text-transform:uppercase}
+.lf label small{font-family:var(--hand);letter-spacing:0;text-transform:none;font-size:.85rem;opacity:.8}
+.lf input[type=text],.lf input[type=email]{
+  font-family:var(--mono);font-size:1rem;padding:12px 14px;background:#fffdf4;
+  border:3px solid var(--ink);color:var(--ink);width:100%;
+}
+.lf input:focus{background:#fff;outline:3px solid var(--red);outline-offset:2px}
+.checks{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+.checks label{display:flex;align-items:center;gap:9px;cursor:pointer;font-size:.92rem;letter-spacing:.5px}
+.checks input{
+  appearance:none;-webkit-appearance:none;width:22px;height:22px;border:3px solid var(--ink);
+  background:#fffdf4;cursor:pointer;position:relative;flex:none;
+}
+.checks input:checked{background:var(--yellow)}
+.checks input:checked::after{content:"✖";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-size:1rem;color:var(--red)}
+.form-foot{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.err{font-family:var(--hand);color:var(--red);font-size:.95rem;min-height:1.4em}
+.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translateX(-8px)}45%{transform:translateX(7px)}70%{transform:translateX(-5px)}90%{transform:translateX(3px)}}
+.fineprint{grid-column:1/-1;font-size:.75rem;opacity:.65;border-top:1px dashed var(--ink);padding-top:12px}
+.success{position:relative;text-align:center;padding:30px 10px}
+.stamp-big{
+  display:inline-block;font-family:var(--disp);font-size:clamp(1.8rem,5vw,3rem);letter-spacing:3px;
+  color:var(--red);border:6px solid var(--red);padding:.2em .5em;transform:rotate(-7deg);
+  animation:stampIn .5s cubic-bezier(.2,1.8,.4,1) both;text-transform:uppercase;
+}
+@keyframes stampIn{0%{opacity:0;transform:scale(3) rotate(-28deg)}70%{opacity:1;transform:scale(.94) rotate(-5deg)}100%{transform:scale(1) rotate(-7deg)}}
+.success p{margin:22px auto 8px;max-width:46ch;font-size:1rem}
+.success .hand-note{display:block;margin-bottom:26px}
+.rat-tally{margin-top:26px;text-align:center;font-size:.9rem}
+.rat-tally b{font-family:var(--disp);font-size:1.4rem;color:var(--red);letter-spacing:1px;display:inline-block}
+.rat-tally b.pop{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.5) rotate(-4deg)}}
+.po-box{margin-top:34px;border:2px dashed var(--ink);padding:12px 16px;font-size:.85rem;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.po-box .stamp{font-size:.7rem;--r:-3deg}
+
+/* ============ MANIFESTO ============ */
+.manifesto{background:var(--paper2);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:90px 0 100px;position:relative;overflow:hidden}
+.manifesto .ghost-rat{position:absolute;right:-80px;bottom:-60px;width:520px;opacity:.07;pointer-events:none}
+.m-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;position:relative;z-index:2}
+.m-letter{font-family:var(--mono);font-size:1rem;line-height:1.9}
+.m-letter p{margin-bottom:1.2em}
+.m-letter .sig{font-family:var(--hand);font-size:1.5rem;color:var(--red);transform:rotate(-2deg);display:inline-block}
+.m-letter::first-letter{font-size:1em}
+.tt{border-left:4px solid var(--red);padding-left:16px;margin-bottom:26px;font-family:var(--serif);font-style:italic;font-size:1.2rem}
+.rules{list-style:none;counter-reset:rl}
+.rules li{
+  display:flex;gap:18px;align-items:flex-start;padding:16px 0;border-bottom:2px dashed rgba(23,19,14,.3);
+  transition:transform .18s;
+}
+.rules li:hover{transform:translateX(10px)}
+.rules li:hover .rn{background:var(--red);color:#fff}
+.rn{
+  font-family:var(--disp);font-size:1.5rem;min-width:52px;height:52px;border:3px solid var(--ink);
+  display:flex;align-items:center;justify-content:center;background:var(--yellow);
+  transform:rotate(-4deg);transition:all .18s;flex:none;
+}
+.rules li:nth-child(even) .rn{transform:rotate(4deg);background:var(--paper)}
+.rules p{font-size:.95rem;padding-top:6px}
+.rules p b{font-family:var(--disp);letter-spacing:1px;text-transform:uppercase;font-size:1.02rem}
+
+/* ============ FOOTER ============ */
+footer{background:var(--ink);color:var(--paper2);padding:70px 0 34px}
+.f-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:44px;margin-bottom:44px}
+.f-ascii{font-family:var(--mono);font-size:.85rem;line-height:1.35;color:var(--yellow);white-space:pre}
+.f-note{font-size:.85rem;opacity:.75;margin-top:14px;max-width:34ch}
+footer h4{font-family:var(--disp);letter-spacing:2px;font-size:1.05rem;text-transform:uppercase;color:var(--yellow);margin-bottom:14px}
+footer ul{list-style:none}
+footer li{padding:5px 0;font-size:.9rem}
+footer li::before{content:"★ ";color:var(--red)}
+footer a{text-decoration:none}
+footer a:hover{background:var(--red);color:#fff}
+.f-bottom{border-top:2px dashed rgba(246,239,221,.3);padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.78rem;opacity:.75}
+.f-bottom .ring{font-family:var(--hand)}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-right{min-height:0;margin-top:30px}
+  .z-grid{grid-template-columns:1fr}
+  .z-stack{height:auto;display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
+  .z-cov{position:static}
+  .show-grid{grid-template-columns:1fr}
+  .show-left{position:static}
+  .m-grid{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr}
+  .wall-scrap{display:none}
+}
+@media(max-width:640px){
+  .show{grid-template-columns:76px 1fr}
+  .s-side{grid-column:2;flex-direction:row;align-items:center;flex-wrap:wrap}
+  .lform{grid-template-columns:1fr}
+  .topbar .btn{display:none}
+  .rat-badge{left:0;bottom:-18px;width:140px}
+}
+
+/* ============ REDUCED MOTION ============ */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .tk-track{animation:none;transform:none}
+  .grain{animation:none}
+  .rv{opacity:1;transform:none}
+  .mask>span{transform:none}
+  .ransom span{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- shared scribbles -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/></filter>
+    <symbol id="rat" viewBox="0 0 220 150">
+      <g filter="url(#rough)" stroke="#17130e" stroke-width="5" fill="#f6efdd" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M34 108 C 8 106 2 82 20 74 C 8 70 12 54 26 58" fill="none" stroke-width="6"/>
+        <ellipse cx="112" cy="100" rx="66" ry="38"/>
+        <path d="M158 76 C 186 64 208 78 216 96 C 206 108 186 114 162 112 Z"/>
+        <circle cx="168" cy="62" r="17"/>
+        <circle cx="168" cy="62" r="7" fill="#e5342b" stroke-width="3"/>
+        <circle cx="186" cy="86" r="4" fill="#17130e" stroke="none"/>
+        <circle cx="215" cy="95" r="5.5" fill="#17130e" stroke="none"/>
+        <path d="M196 103 q 9 7 18 3" fill="none" stroke-width="4"/>
+        <path d="M212 90 l 14 -8 M213 97 l 16 -1 M211 103 l 13 6" fill="none" stroke-width="2.5"/>
+        <path d="M86 132 l 0 12 M134 134 l 0 10" stroke-width="7"/>
+        <ellipse cx="86" cy="146" rx="11" ry="5" stroke-width="3"/>
+        <ellipse cx="134" cy="145" rx="11" ry="5" stroke-width="3"/>
+        <path d="M70 88 q 8 -8 16 0 M96 80 q 8 -8 16 0 M82 110 q 8 8 16 0" fill="none" stroke-width="2.5"/>
+        <path d="M140 116 l -6 14 l 10 -4 l 2 10 l 8 -12 l 10 4 l -6 -12" fill="#f2d520" stroke-width="3"/>
+      </g>
+    </symbol>
+    <symbol id="star" viewBox="0 0 40 40"><path d="M20 0 24.7 13.2 39 14 28 22.8 31.6 37 20 29 8.4 37 12 22.8 1 14 15.3 13.2Z"/></symbol>
+    <symbol id="bolt" viewBox="0 0 40 60"><path d="M24 0 2 34 h 13 L 12 60 38 20 H 22 Z"/></symbol>
+    <symbol id="skull" viewBox="0 0 60 62">
+      <path d="M30 3C15 3 5 13 5 27c0 8 4 14 9 18v9h7v-6h4v6h10v-6h4v6h7v-9c5-4 9-10 9-18C55 13 45 3 30 3Z"/>
+      <circle cx="20" cy="27" r="6" fill="#f6efdd"/><circle cx="40" cy="27" r="6" fill="#f6efdd"/>
+      <path d="M30 33 l-4 8h8z" fill="#f6efdd"/>
+    </symbol>
+    <symbol id="pin" viewBox="0 0 70 30">
+      <path d="M6 15 a9 9 0 0 1 9-9 h6 v6 h-6 a3 3 0 0 0 0 6 h6 v6 h-6 a9 9 0 0 1-9-9Z M49 9 h6 a9 9 0 0 1 0 18 h-6 v-6 h6 a3 3 0 0 0 0-6 h-6z" />
+      <path d="M20 12 h 32 M20 18 h 32" stroke-width="3" stroke="currentColor" fill="none"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="RATFINK home">
+      <svg viewBox="0 0 220 150" aria-hidden="true"><use href="#rat"/></svg>
+      RATFINK
+    </a>
+    <nav class="mainnav" aria-label="main">
+      <a href="#releases">7″ SINGLES</a>
+      <a href="#zines">ZINES</a>
+      <a href="#shows">SHOWS</a>
+      <a href="#manifesto">MANIFESTO</a>
+    </nav>
+    <a class="btn btn-yellow" href="#list">GET ON THE LIST</a>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="tk-track">
+    <span class="tk">RATFINK RECORDS<b>★</b>SEVEN INCHES ONLY<b>★</b>XEROXED QUARTERLY<b>★</b>ALL AGES ALL WAYS<b>★</b>MAIL ORDER OPEN<b>★</b>NO STREAMS — JUST BASEMENTS<b>★</b>CASH AT THE DOOR<b>★</b>STAPLED CROOKED ON PURPOSE<b>★</b></span>
+    <span class="tk">RATFINK RECORDS<b>★</b>SEVEN INCHES ONLY<b>★</b>XEROXED QUARTERLY<b>★</b>ALL AGES ALL WAYS<b>★</b>MAIL ORDER OPEN<b>★</b>NO STREAMS — JUST BASEMENTS<b>★</b>CASH AT THE DOOR<b>★</b>STAPLED CROOKED ON PURPOSE<b>★</b></span>
+  </div>
+</div>
+
+<main id="top">
+
+<!-- ============ FLYER WALL / OPENING ============ -->
+<section class="hero">
+  <div class="wall-scrap" style="--r:7deg;left:3%;top:14%">tonite!! doors 7, chaos 7:05</div>
+  <div class="wall-scrap" style="--r:-5deg;left:6%;bottom:10%">LOST: one green beanie. not coming back.</div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <p class="kicker mask rv"><span><span class="arr">→</span> a record label, a zine, and a PA system — all crammed into one basement</span></p>
+        <h1 class="ransom" aria-label="RATFINK">
+          <span class="l-ink"   style="--i:0;--r:-4deg">R</span><span class="l-red"   style="--i:1;--r:3deg">A</span><span class="l-paper" style="--i:2;--r:-2deg;font-family:var(--mono);font-weight:bold">T</span><span class="l-yel"   style="--i:3;--r:5deg">F</span><span class="l-news"  style="--i:4;--r:-5deg">I</span><span class="l-mono"  style="--i:5;--r:2deg">N</span><span class="l-ink"   style="--i:6;--r:-3deg">K</span>
+        </h1>
+        <p class="tagline">7″ SINGLES<span class="x">✖</span>PHOTOCOPIED ZINES<span class="x">✖</span>ALL-AGES SHOWS</p>
+        <div class="stamps">
+          <span class="stamp red" style="--r:-7deg">ALL AGES</span>
+          <span class="stamp ink" style="--r:3deg">45 RPM OR DIE</span>
+          <span class="sticker">est. whenever — we lost count</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn" href="#releases">HEAR THE SINGLES</a>
+          <a class="btn btn-ghost" href="#shows">SEE THE SHOWS</a>
+          <span class="hand-note">↓ it's all down here</span>
+        </div>
+      </div>
+      <div class="hero-right">
+        <a class="burst" href="#zines" aria-label="Issue 23 out now — jump to zines">
+          <span class="b-shape" aria-hidden="true"></span>
+          <span class="b-in">ISSUE #23<br>OUT NOW</span>
+        </a>
+        <div class="player" id="heroPlayer">
+          <div class="platter">
+            <div class="plabel">RATFINK<small>45 RPM · SIDE A<br>PLAY LOUD</small></div>
+          </div>
+          <div class="tonearm" aria-hidden="true"></div>
+          <div class="player-ctl">
+            <button class="btn btn-red btn-sm" id="spinBtn" type="button">▶ SPIN IT</button>
+          </div>
+          <p class="size-note">actual size. more or less.</p>
+        </div>
+        <button class="rat-badge" id="ratBadge" type="button" aria-label="Squeak the rat mascot">
+          <svg viewBox="0 0 220 150" aria-hidden="true"><use href="#rat"/></svg>
+          <em>our A&amp;R department (click me)</em>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RELEASES ============ -->
+<section class="releases" id="releases">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <svg class="s-star" viewBox="0 0 40 40" aria-hidden="true"><use href="#star"/></svg>
+      <h2 class="scramble">FRESH PRESS</h2>
+      <svg class="scraw" viewBox="0 0 200 12" aria-hidden="true"><path d="M2 8 Q 30 2 60 7 T 120 6 T 198 7"/></svg>
+      <p class="sec-sub">seven inches or nothing. every sleeve screen-printed, numbered wrong, and lovingly off-center.</p>
+    </div>
+
+    <div class="rels">
+      <article class="rel rv" data-seed="14">
+        <div class="sl-wrap">
+          <div class="disc" style="--lbl:#e5342b"></div>
+          <div class="sleeve p-dots">
+            <span class="sl-cat">RF-014</span>
+            <svg class="sl-ico" viewBox="0 0 60 62" style="fill:#17130e"><use href="#skull"/></svg>
+            <span class="sl-title">SOGGY</span>
+          </div>
+          <span class="price">$6</span>
+        </div>
+        <h3>Wet Socks</h3>
+        <p class="rtitle">“Soggy” b/w “Still Smells”</p>
+        <p class="rmeta">2024 · 300 pressed · red wax · 45rpm</p>
+        <div class="rel-foot">
+          <button class="btn btn-sm preview" type="button">▶ PREVIEW</button>
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+      </article>
+
+      <article class="rel rv" data-seed="27">
+        <div class="sl-wrap">
+          <div class="disc" style="--lbl:#f6efdd"></div>
+          <div class="sleeve p-stripe">
+            <span class="sl-cat">RF-013</span>
+            <svg class="sl-ico" viewBox="0 0 40 60" style="fill:#f6efdd"><use href="#bolt"/></svg>
+            <span class="sl-title">TONER HEART</span>
+          </div>
+          <span class="price">$6</span>
+        </div>
+        <h3>Copy Machine Lovers</h3>
+        <p class="rtitle">“Toner Heart” b/w “Paper Jam Forever”</p>
+        <p class="rmeta">2024 · 500 pressed · black wax · 45rpm</p>
+        <div class="rel-foot">
+          <button class="btn btn-sm preview" type="button">▶ PREVIEW</button>
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+      </article>
+
+      <article class="rel out rv" data-seed="6">
+        <div class="sl-wrap">
+          <div class="disc" style="--lbl:#f2d520"></div>
+          <div class="sleeve p-check">
+            <span class="sl-cat">RF-012</span>
+            <svg class="sl-ico" viewBox="0 0 70 30" style="fill:#f6efdd;color:#f6efdd"><use href="#pin"/></svg>
+            <span class="sl-title">HOLD IT TOGETHER</span>
+          </div>
+          <span class="price">$0</span>
+          <div class="soldout"><b>SOLD OUT</b></div>
+        </div>
+        <h3>Staple Gun</h3>
+        <p class="rtitle">“Hold It Together” b/w “Bent Prong”</p>
+        <p class="rmeta">2023 · 200 pressed · gone in a weekend</p>
+        <div class="rel-foot">
+          <button class="btn btn-sm preview" type="button">▶ GHOST RIP</button>
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+      </article>
+
+      <article class="rel rv" data-seed="41">
+        <div class="sl-wrap">
+          <div class="disc" style="--lbl:#e5342b"></div>
+          <div class="sleeve p-burst">
+            <span class="sl-cat">RF-011</span>
+            <svg class="sl-ico" viewBox="0 0 220 150"><use href="#rat"/></svg>
+            <span class="sl-title">WRING IT OUT</span>
+          </div>
+          <span class="price">$5</span>
+        </div>
+        <h3>The Mop Buckets</h3>
+        <p class="rtitle">“Wring It Out” b/w “Flood The Dance Floor”</p>
+        <p class="rmeta">2023 · 400 pressed · clear w/ red splatter</p>
+        <div class="rel-foot">
+          <button class="btn btn-sm preview" type="button">▶ PREVIEW</button>
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+      </article>
+
+      <article class="rel rv" data-seed="73">
+        <div class="sl-wrap">
+          <div class="disc" style="--lbl:#f6efdd"></div>
+          <div class="sleeve p-news">
+            <span class="sl-cat">RF-010</span>
+            <svg class="sl-ico" viewBox="0 0 40 40" style="fill:#17130e"><use href="#star"/></svg>
+            <span class="sl-title" style="color:#e5342b;text-shadow:3px 3px 0 #fffdf4">BUZZ KILL</span>
+          </div>
+          <span class="price">$5</span>
+        </div>
+        <h3>Basement Bees</h3>
+        <p class="rtitle">“Buzz Kill” b/w “Hive Five”</p>
+        <p class="rmeta">2022 · 350 pressed · honey-yellow wax</p>
+        <div class="rel-foot">
+          <button class="btn btn-sm preview" type="button">▶ PREVIEW</button>
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+      </article>
+
+      <article class="rel rv" data-seed="99">
+        <div class="sl-wrap">
+          <div class="disc" style="--lbl:#f2d520"></div>
+          <div class="sleeve p-yel">
+            <span class="sl-cat">RF-009</span>
+            <svg class="sl-ico" viewBox="0 0 40 60" style="fill:#17130e"><use href="#bolt"/></svg>
+            <span class="sl-title" style="color:#17130e;text-shadow:3px 3px 0 #f6efdd">SING LOUDER</span>
+          </div>
+          <span class="price">$7</span>
+        </div>
+        <h3>Gutter Choir</h3>
+        <p class="rtitle">“Sing Louder Than The Bus” b/w “Last Stop”</p>
+        <p class="rmeta">2022 · 250 pressed · test presses smell like vanilla</p>
+        <div class="rel-foot">
+          <button class="btn btn-sm preview" type="button">▶ PREVIEW</button>
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+      </article>
+    </div>
+
+    <div class="mailnote rv">
+      <span class="stamp red" style="--r:-4deg">MAIL ORDER</span>
+      <p>Records ship in photocopied sleeves with a free sticker and a strongly worded thank-you note. Add $2 shipping, or pick it up at a show and save us the walk upstairs.</p>
+    </div>
+  </div>
+</section>
+
+<div class="ticker red" aria-hidden="true">
+  <div class="tk-track">
+    <span class="tk">READ IT ON PAPER<b>✖</b>SMELL THE TONER<b>✖</b>STAPLE YOUR THUMBS<b>✖</b>THE ZINE IS THE ALGORITHM<b>✖</b>ISSUE #23 OUT NOW<b>✖</b>TRADES ACCEPTED<b>✖</b></span>
+    <span class="tk">READ IT ON PAPER<b>✖</b>SMELL THE TONER<b>✖</b>STAPLE YOUR THUMBS<b>✖</b>THE ZINE IS THE ALGORITHM<b>✖</b>ISSUE #23 OUT NOW<b>✖</b>TRADES ACCEPTED<b>✖</b></span>
+  </div>
+</div>
+
+<!-- ============ ZINES ============ -->
+<section class="zines" id="zines">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <svg class="s-star" viewBox="0 0 40 40" aria-hidden="true"><use href="#star"/></svg>
+      <h2 class="scramble">THE ZINE RACK</h2>
+      <svg class="scraw" viewBox="0 0 200 12" aria-hidden="true"><path d="M2 8 Q 30 2 60 7 T 120 6 T 198 7"/></svg>
+      <p class="sec-sub">cut, pasted, photocopied at midnight, stapled crooked. 23 issues and counting.</p>
+    </div>
+
+    <div class="z-grid">
+      <div class="z-stack rv" aria-hidden="false">
+        <div class="z-cov c1" tabindex="0">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="zno">#23</div>
+          <div class="zt">THE BASEMENT FLOOD ISSUE — pumps, buckets &amp; the show we played in 3 inches of water</div>
+          <div class="zbar"></div>
+          <div class="zfoot"><span>RATFINK ZINE</span><span>44 PGS / $3</span></div>
+        </div>
+        <div class="z-cov c2" tabindex="0">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="zno">#22</div>
+          <div class="zt">TOUR DIARIES: LOST LUGGAGE — six bands, one van, zero maps</div>
+          <div class="zbar"></div>
+          <div class="zfoot"><span>RATFINK ZINE</span><span>38 PGS / $3</span></div>
+        </div>
+        <div class="z-cov c3" tabindex="0">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="zno">#21</div>
+          <div class="zt">HOW TO BOOK A SHOW IN YOUR LIVING ROOM (and not lose the deposit)</div>
+          <div class="zbar"></div>
+          <div class="zfoot"><span>RATFINK ZINE</span><span>32 PGS / $2</span></div>
+        </div>
+      </div>
+
+      <div class="z-list">
+        <div class="z-issue rv">
+          <span class="num">#23</span>
+          <div>
+            <h3>BASEMENT FLOOD ISSUE</h3>
+            <p>Full photo spread of the great sump-pump failure of last spring, a fold-out poster printed on actual wet paper, and an interview with the plumber who now owns our demo tape.</p>
+            <span class="zp">$3 or trade — grab it at the door</span>
+          </div>
+        </div>
+        <div class="z-issue rv">
+          <span class="num">#22</span>
+          <div>
+            <h3>TOUR DIARIES: LOST LUGGAGE</h3>
+            <p>Nine days, eleven basements, one parking ticket we turned into a collage. Includes the now-famous gas-station gourmet review column.</p>
+            <span class="zp">$3 or trade</span>
+          </div>
+        </div>
+        <div class="z-issue rv">
+          <span class="num">#21</span>
+          <div>
+            <h3>BOOK A SHOW IN YOUR LIVING ROOM</h3>
+            <p>PA on a budget, how to be all-ages without a venue, load-in through a window, and a consent-form-for-the-couch template.</p>
+            <span class="zp">$2 — photocopy it yourself, we insist</span>
+          </div>
+        </div>
+        <div class="z-issue gone rv">
+          <span class="num">#20</span>
+          <div>
+            <h3>THE ANNIVERSARY MISTAKE <span>3rd PRINTING</span></h3>
+            <p>We printed the date of the party wrong, held the party anyway, and documented the chaos. Sold out twice. The misprint is the point.</p>
+            <span class="zp">reprinted 3×, still going</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="z-intro mask rv"><span>Every issue is assembled on the basement floor, run through a photocopier that jams out of spite, and <b>folded by whoever lost rock-paper-scissors</b>. Get them at shows, by mail, or trade us something weird. If you can't pay, take one anyway — that's the whole idea.</span></p>
+  </div>
+</section>
+
+<!-- ============ SHOWS ============ -->
+<section class="shows" id="shows">
+  <div class="wrap">
+    <div class="show-grid">
+      <div class="show-left rv">
+        <h2>SHOWS<i>!!</i></h2>
+        <p class="hand-note">all ages, all ways. cash, trade, or dishes at the door.</p>
+        <div class="show-stats">
+          <div><span>nights hosted in the basement</span><b class="count" data-count="87">0</b></div>
+          <div><span>records pressed (and counting)</span><b class="count" data-count="4120">0</b></div>
+          <div><span>zines photocopied at 2am</span><b class="count" data-count="11308">0</b></div>
+          <div><span>refunds issued</span><b>0</b></div>
+        </div>
+        <a class="btn btn-red" href="#list">GET SHOW ALERTS ↓</a>
+      </div>
+
+      <div class="show-right">
+        <noscript><p class="noscript-note">the show list needs javascript — or just show up at the basement and read the flyer on the door. either works.</p></noscript>
+        <ol class="show-list" id="showList"></ol>
+
+        <div class="past rv">
+          <h3>RECENT CHAOS <span style="font-family:var(--hand);font-size:.9rem;color:var(--red)">(flyers we couldn't throw away)</span></h3>
+          <p class="ph">hover to relive it ↓</p>
+          <div class="scatter">
+            <figure class="pol" style="--pr:-6deg">
+              <div class="pic p-a"><svg viewBox="0 0 220 150"><use href="#rat"/></svg></div>
+              <figcaption>BASEMENT NIGHT #84 — 60 kids, 0 cops, 1 melted extension cord</figcaption>
+            </figure>
+            <figure class="pol" style="--pr:4deg">
+              <div class="pic p-b"><svg viewBox="0 0 40 60" style="fill:#17130e"><use href="#bolt"/></svg></div>
+              <figcaption>WET SOCKS record release — someone brought a canoe??</figcaption>
+            </figure>
+            <figure class="pol" style="--pr:-3deg">
+              <div class="pic p-c"><svg viewBox="0 0 40 40" style="fill:#e5342b"><use href="#star"/></svg></div>
+              <figcaption>in-store at RECORD SQUAT — power got cut, we kept playing</figcaption>
+            </figure>
+            <figure class="pol" style="--pr:7deg">
+              <div class="pic p-d"><svg viewBox="0 0 60 62" style="fill:#f6efdd"><use href="#skull"/></svg></div>
+              <figcaption>zine #23 release — the flood was a theme, then it was real</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAILING LIST ============ -->
+<section class="listsec" id="list">
+  <div class="wrap">
+    <div class="flyer rv" id="listFlyer">
+      <div id="formZone">
+        <div class="sec-head">
+          <svg class="s-star" viewBox="0 0 40 40" aria-hidden="true"><use href="#star"/></svg>
+          <h2 class="ransom" style="font-size:clamp(2rem,5.5vw,3.4rem)" aria-label="GET ON THE LIST">
+            <span class="l-ink" style="--i:0;--r:-3deg">G</span><span class="l-paper" style="--i:1;--r:2deg">E</span><span class="l-red" style="--i:2;--r:-2deg">T</span>
+            <span class="l-yel" style="--i:3;--r:4deg">O</span><span class="l-news" style="--i:4;--r:-4deg">N</span>
+            <span class="l-paper" style="--i:5;--r:2deg">T</span><span class="l-ink" style="--i:6;--r:-3deg">H</span><span class="l-yel" style="--i:7;--r:3deg">E</span>
+            <span class="l-red" style="--i:8;--r:-2deg">L</span><span class="l-mono" style="--i:9;--r:4deg">I</span><span class="l-ink" style="--i:10;--r:-4deg">S</span><span class="l-paper" style="--i:11;--r:2deg">T</span>
+          </h2>
+        </div>
+        <p class="fl-sub">One email when a show drops. One when a record ships. One when the zine comes off the copier still warm. <b>That's it. We hate typing too much.</b></p>
+
+        <form class="lform" id="listForm" novalidate>
+          <div class="lf">
+            <label for="fName">YOUR NAME <small>(or band name, we don't check)</small></label>
+            <input type="text" id="fName" name="name" autocomplete="name" placeholder="e.g. Flyer Boy">
+          </div>
+          <div class="lf">
+            <label for="fCity">CITY <small>optional — helps us route tours</small></label>
+            <input type="text" id="fCity" name="city" autocomplete="address-level2" placeholder="e.g. three houses past the mall">
+          </div>
+          <div class="lf full">
+            <label for="fEmail">EMAIL <small>required, sadly</small></label>
+            <input type="email" id="fEmail" name="email" autocomplete="email" placeholder="you@somewhere.net" required>
+          </div>
+          <div class="lf full checks">
+            <label><input type="checkbox" id="cShows" checked> BASEMENT SHOW ALERTS</label>
+            <label><input type="checkbox" id="cZines"> ZINE DROPS + RECORDS</label>
+          </div>
+          <div class="form-foot">
+            <button class="btn btn-red" type="submit" style="font-size:1.15rem">SIGN ME UP ✖</button>
+            <p class="err" id="formErr" role="alert" aria-live="polite"></p>
+          </div>
+          <p class="fineprint">no spam. we will never sell your info — we can barely work the photocopier. unsubscribe by yelling up our stairwell or clicking the tiny link we'll eventually figure out.</p>
+        </form>
+
+        <p class="rat-tally">rats already on the list: <b id="ratCount">1,370</b> — join them.</p>
+
+        <div class="po-box">
+          <span class="stamp ink" style="--r:-3deg">ANALOG?</span>
+          <p>Mail a postcard instead: <b>RATFINK, PO BOX 45, UNDER THE STAIRS</b>. We'll tape it to the wall and add you by hand.</p>
+        </div>
+      </div>
+
+      <div class="success" id="formSuccess" hidden>
+        <span class="stamp-big">YOU'RE ON THE LIST</span>
+        <p id="successMsg"></p>
+        <span class="hand-note">watch your inbox. and the basement door.</span><br>
+        <button class="btn" type="button" id="againBtn">ADD ANOTHER RAT</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MANIFESTO ============ -->
+<section class="manifesto" id="manifesto">
+  <svg class="ghost-rat" viewBox="0 0 220 150" aria-hidden="true"><use href="#rat"/></svg>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <svg class="s-star" viewBox="0 0 40 40" aria-hidden="true"><use href="#star"/></svg>
+      <h2 class="scramble">THE BASEMENT RULES</h2>
+      <svg class="scraw" viewBox="0 0 200 12" aria-hidden="true"><path d="M2 8 Q 30 2 60 7 T 120 6 T 198 7"/></svg>
+    </div>
+    <div class="m-grid">
+      <div class="m-letter rv">
+        <p class="tt mask rv"><span>"Nobody asked us to start a record label. That seemed like a good sign."</span></p>
+        <p>RATFINK runs out of a basement with low ceilings, one good light, and a photocopier named DEBBIE. We press seven-inch singles because two great songs is a complete thought. We print zines because paper doesn't need a login. We book all-ages shows because the fourteen-year-old in the front row is the whole point.</p>
+        <p>No office. No interns. No content strategy. Just a mail-order box next to the water heater and a show list taped to the door. If you can find the house, you can find us — ring twice, mind the extension cord.</p>
+        <p>Signed,<br><span class="sig">— the rats, somewhere under the stairs</span></p>
+      </div>
+      <ol class="rules">
+        <li class="rv"><span class="rn">1</span><p><b>IF IT'S TOO LOUD,</b> you're exactly old enough to step outside and come back in.</p></li>
+        <li class="rv"><span class="rn">2</span><p><b>SEVEN INCHES ONLY.</b> Attention spans are honest. We respect them.</p></li>
+        <li class="rv"><span class="rn">3</span><p><b>EVERY ZINE IS CROOKED</b> on purpose. The stapler is a co-editor.</p></li>
+        <li class="rv"><span class="rn">4</span><p><b>ALL AGES, ALL WAYS.</b> Parents welcome. Curfew is a rumor.</p></li>
+        <li class="rv"><span class="rn">5</span><p><b>THE DOOR TAKES</b> cash, trades, or washed dishes. Pick your economy.</p></li>
+        <li class="rv"><span class="rn">6</span><p><b>NO ALGORITHMS</b> were consulted in the making of this site, this label, or this sandwich.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <p class="f-ascii" aria-hidden="true">
+   (\_/)
+   (o.o)   RATFINK
+   /&gt; ♪    RECORDS &amp; ZINE
+ d[===]b   basement operated</p>
+        <p class="f-note">this website was cut &amp; pasted like everything else we make. view source, photocopy the source.</p>
+      </div>
+      <div>
+        <h4>THE TABLE</h4>
+        <ul>
+          <li><a href="#releases">7″ singles — mail order open</a></li>
+          <li><a href="#zines">zine rack — trades accepted</a></li>
+          <li><a href="#shows">show calendar — ring twice</a></li>
+          <li><a href="#list">mailing list — one email, tops</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>FIND THE DOOR</h4>
+        <ul>
+          <li>the house with the stickers</li>
+          <li>under the stairs, past the bike</li>
+          <li>distro@ratfink.basement</li>
+          <li>office hours: when the light's on</li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© never. steal this website. xerox it. tape it to a pole.</span>
+      <span class="ring">proud member of the paper web ring ★ next site is someone's fridge ★</span>
+      <span>made with 1 photocopier &amp; 0 templates</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- scroll reveals ---------- */
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(!en.isIntersecting) return;
+    var el = en.target;
+    el.classList.add("in");
+    if(el.classList.contains("scramble")) scramble(el);
+    if(el.classList.contains("count")) countUp(el);
+    io.unobserve(el);
+  });
+},{threshold:.25});
+document.querySelectorAll(".rv,.mask,.scramble,.count").forEach(function(el){ io.observe(el); });
+
+/* ---------- scramble-decode headings ---------- */
+function scramble(el){
+  if(RM || el.dataset.done) return;
+  el.dataset.done = "1";
+  var orig = el.textContent;
+  var chars = "#%&XZKRATF1NK45?!*";
+  var frame = 0, total = orig.length, steps = Math.max(16, total*2);
+  var iv = setInterval(function(){
+    var reveal = Math.floor(frame/steps*total), out = "";
+    for(var i=0;i<total;i++){
+      var c = orig[i];
+      if(c === " "){ out += " "; continue; }
+      out += i < reveal ? c : chars[Math.floor(Math.random()*chars.length)];
+    }
+    el.textContent = out;
+    frame++;
+    if(reveal >= total){ el.textContent = orig; clearInterval(iv); }
+  }, 28);
+}
+
+/* ---------- count-up stats ---------- */
+function countUp(el){
+  var target = parseInt(el.dataset.count,10) || 0;
+  if(RM){ el.textContent = target.toLocaleString(); return; }
+  var t0 = null, dur = 1100;
+  function step(t){
+    if(!t0) t0 = t;
+    var p = Math.min((t-t0)/dur,1);
+    p = 1 - Math.pow(1-p,3);
+    el.textContent = Math.round(target*p).toLocaleString();
+    if(p<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+/* ---------- upcoming shows (dates always fresh) ---------- */
+var VENUES = [
+  ["THE BASEMENT","our actual basement — ring twice, mind the cord"],
+  ["VFW POST 1138","the back room, tell them DEBBIE sent you"],
+  ["RECORD SQUAT","in-store, squeeze in between the bins"],
+  ["LAUNDROMAT LOUNGE","after hours — show's free, dryers are not"],
+  ["ALLEY BEHIND THE MALL","generator-powered, bring a jacket"]
+];
+var BILLS = [
+  ["WET SOCKS","GUTTER CHOIR","FLYER BOY"],
+  ["COPY MACHINE LOVERS","THE MOP BUCKETS"],
+  ["BASEMENT BEES","STAPLE GUN REUNION","OPEN MIC OF NOISE"],
+  ["GUTTER CHOIR","SODA JERK"],
+  ["RATFINK ALL-STARS","SURPRISE HEADLINER","???"]
+];
+var TAGS = [
+  [["aa","ALL AGES"],["","$5"]],
+  [["aa","ALL AGES"],["free","FREE"],["hand","bring a chair"]],
+  [["aa","ALL AGES"],["","$7"],["hand","snacks potluck"]],
+  [["aa","ALL AGES"],["free","FREE"]],
+  [["aa","ALL AGES"],["","$5"],["hand","BYO juice box"]]
+];
+var MONTHS = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+var DAYS = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
+function nextFriday(){
+  var d = new Date(); d.setHours(0,0,0,0);
+  var add = (5 - d.getDay() + 7) % 7; if(add === 0) add = 7;
+  d.setDate(d.getDate()+add); return d;
+}
+var listEl = document.getElementById("showList");
+if(listEl){
+  var base = nextFriday(), offsets = [0,1,8,15,22];
+  for(var s=0;s<5;s++){
+    var d = new Date(base); d.setDate(base.getDate()+offsets[s]);
+    var bill = BILLS[s], billHtml = bill.map(function(b,i){
+      return i===0 ? "<em>"+b+"</em>" : b;
+    }).join(" ★ ");
+    var li = document.createElement("li");
+    li.className = "show rv";
+    li.innerHTML =
+      '<div class="s-date"><div class="w">'+DAYS[d.getDay()]+'</div><div class="d">'+d.getDate()+'</div><div class="m">'+MONTHS[d.getMonth()]+'</div></div>'+
+      '<div class="s-body"><div class="bill">'+billHtml+'</div>'+
+      '<div class="ven"><b>'+VENUES[s][0]+'</b> — '+VENUES[s][1]+' · doors 7pm, first band 7:30ish</div></div>'+
+      '<div class="s-side">'+TAGS[s].map(function(t){return '<span class="tag '+t[0]+'">'+t[1]+'</span>';}).join("")+
+      '<button class="btn btn-sm rsvp" type="button" data-show="'+bill[0]+'">RSVP</button></div>';
+    listEl.appendChild(li);
+    io.observe(li);
+  }
+}
+
+/* ---------- RSVP → mailing list ---------- */
+window._pendingShow = null;
+document.addEventListener("click", function(e){
+  var b = e.target.closest(".rsvp");
+  if(!b) return;
+  window._pendingShow = b.dataset.show;
+  document.getElementById("list").scrollIntoView({behavior: RM ? "auto" : "smooth"});
+  var fly = document.getElementById("listFlyer");
+  fly.classList.remove("pulse"); void fly.offsetWidth; fly.classList.add("pulse");
+});
+
+/* ---------- mailing list form ---------- */
+var KEY = "ratfink_list";
+function stored(){ try{ return JSON.parse(localStorage.getItem(KEY)) || []; }catch(e){ return []; } }
+function tally(){ return 1370 + stored().length; }
+var ratCount = document.getElementById("ratCount");
+if(ratCount) ratCount.textContent = tally().toLocaleString();
+
+var form = document.getElementById("listForm");
+var errEl = document.getElementById("formErr");
+var ERRS = [
+  "that email looks bogus — even DEBBIE the copier can't read it",
+  "check the address, something's smudged",
+  "an email with no @ is just a yell into the void"
+];
+if(form){
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var email = document.getElementById("fEmail").value.trim();
+    var name  = document.getElementById("fName").value.trim();
+    var city  = document.getElementById("fCity").value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+      errEl.textContent = ERRS[Math.floor(Math.random()*ERRS.length)];
+      form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
+      return;
+    }
+    errEl.textContent = "";
+    var wants = [];
+    if(document.getElementById("cShows").checked) wants.push("shows");
+    if(document.getElementById("cZines").checked) wants.push("zines");
+    if(!wants.length) wants.push("shows");
+    try{
+      var arr = stored();
+      arr.push({name:name,email:email,city:city,wants:wants,at:Date.now()});
+      localStorage.setItem(KEY, JSON.stringify(arr));
+    }catch(err){}
+    var msg = "welcome to the list, <b>"+(name || "new rat")+"</b>. the next basement show hits your inbox first — bring earplugs or don't.";
+    if(window._pendingShow) msg += "<br><span class='hand-note'>you're flagged for "+window._pendingShow+". we'll save a spot by the water heater.</span>";
+    document.getElementById("successMsg").innerHTML = msg;
+    document.getElementById("formZone").querySelector(".sec-head").hidden = true;
+    form.hidden = true;
+    document.querySelector(".fl-sub").hidden = true;
+    document.querySelector(".po-box").hidden = true;
+    document.querySelector(".rat-tally").hidden = true;
+    var suc = document.getElementById("formSuccess");
+    suc.hidden = false;
+    var c = document.getElementById("ratCount");
+    c.textContent = tally().toLocaleString();
+    squeak();
+  });
+  document.getElementById("againBtn").addEventListener("click", function(){
+    form.reset(); document.getElementById("cShows").checked = true;
+    document.getElementById("formSuccess").hidden = true;
+    form.hidden = false;
+    document.querySelector(".fl-sub").hidden = false;
+    document.querySelector(".po-box").hidden = false;
+    var t = document.querySelector(".rat-tally"); t.hidden = false;
+    document.getElementById("formZone").querySelector(".sec-head").hidden = false;
+    document.getElementById("fName").focus();
+  });
+}
+
+/* ---------- web-audio: squeaks & punk previews ---------- */
+var AC = null;
+function ctx(){
+  if(!AC){ var C = window.AudioContext || window.webkitAudioContext; if(C) AC = new C(); }
+  if(AC && AC.state === "suspended") AC.resume();
+  return AC;
+}
+function squeak(){
+  var ac = ctx(); if(!ac) return;
+  var o = ac.createOscillator(), g = ac.createGain();
+  o.type = "square";
+  o.frequency.setValueAtTime(1400, ac.currentTime);
+  o.frequency.exponentialRampToValueAtTime(420, ac.currentTime + .16);
+  g.gain.setValueAtTime(.12, ac.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + .18);
+  o.connect(g); g.connect(ac.destination);
+  o.start(); o.stop(ac.currentTime + .2);
+}
+var rat = document.getElementById("ratBadge");
+if(rat) rat.addEventListener("click", function(){
+  squeak();
+  rat.classList.remove("wig"); void rat.offsetWidth; rat.classList.add("wig");
+});
+
+var player = document.getElementById("heroPlayer");
+var spinBtn = document.getElementById("spinBtn");
+if(spinBtn) spinBtn.addEventListener("click", function(){
+  var on = player.classList.toggle("on");
+  spinBtn.textContent = on ? "■ STOP" : "▶ SPIN IT";
+  spinBtn.classList.toggle("btn-red", !on);
+  if(on) squeak();
+});
+
+/* tiny punk riff generator per record */
+function mulberry(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function distCurve(k){
+  var n=128, c=new Float32Array(n);
+  for(var i=0;i<n;i++){ var x=i/(n-1)*2-1; c[i]=Math.tanh(k*x); }
+  return c;
+}
+var cur = {id:null, sources:[], gain:null, timer:null, btn:null, card:null};
+function stopPreview(){
+  if(cur.timer){ clearTimeout(cur.timer); cur.timer = null; }
+  if(cur.gain && AC){ try{ cur.gain.gain.setTargetAtTime(0, AC.currentTime, .02); }catch(e){} }
+  cur.sources.forEach(function(s){ try{s.stop();}catch(e){} });
+  if(cur.card) cur.card.classList.remove("playing");
+  if(cur.btn) cur.btn.textContent = cur.btn.dataset.label || "▶ PREVIEW";
+  cur.sources = []; cur.id = null; cur.gain = null; cur.btn = null; cur.card = null;
+}
+function playPreview(seed, btn, card){
+  if(cur.id === seed){ stopPreview(); return; }
+  stopPreview();
+  var ac = ctx(); if(!ac) return;
+  var rnd = mulberry(seed*7919+13);
+  var roots = [82.41, 73.42, 98, 110, 87.31];
+  var root = roots[Math.floor(rnd()*roots.length)];
+  var scale = [0,0,3,5,7,10,12];
+  var steps = 16, spb = .13, loops = 3, t = ac.currentTime + .05;
+
+  var master = ac.createGain(); master.gain.value = .15;
+  var shaper = ac.createWaveShaper(); shaper.curve = distCurve(4);
+  var lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2100;
+  shaper.connect(lp); lp.connect(master); master.connect(ac.destination);
+
+  var noiseBuf = ac.createBuffer(1, ac.sampleRate*.1, ac.sampleRate);
+  var nd = noiseBuf.getChannelData(0);
+  for(var i=0;i<nd.length;i++) nd[i] = Math.random()*2-1;
+
+  for(var L=0;L<loops;L++){
+    for(var s=0;s<steps;s++){
+      var st = t + (L*steps+s)*spb;
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = "square";
+      var semi = scale[Math.floor(rnd()*scale.length)];
+      var oct = rnd() < .3 ? 2 : 1;
+      o.frequency.value = root * Math.pow(2, semi/12) * oct;
+      g.gain.setValueAtTime(.9, st);
+      g.gain.exponentialRampToValueAtTime(.02, st + spb*.9);
+      o.connect(g); g.connect(shaper);
+      o.start(st); o.stop(st + spb);
+      cur.sources.push(o);
+      var hat = ac.createBufferSource(); hat.buffer = noiseBuf;
+      var hg = ac.createGain(), hf = ac.createBiquadFilter();
+      hf.type = "highpass"; hf.frequency.value = 6500;
+      hg.gain.setValueAtTime(s%4===2 ? .28 : .09, st);
+      hg.gain.exponentialRampToValueAtTime(.001, st + (s%4===2 ? .12 : .04));
+      hat.connect(hf); hf.connect(hg); hg.connect(master);
+      hat.start(st); hat.stop(st + .13);
+      cur.sources.push(hat);
+    }
+  }
+  var total = (steps*loops*spb + .3) * 1000;
+  cur.id = seed; cur.gain = master; cur.btn = btn; cur.card = card;
+  btn.dataset.label = btn.textContent;
+  btn.textContent = "■ STOP";
+  card.classList.add("playing");
+  cur.timer = setTimeout(stopPreview, total);
+}
+document.querySelectorAll(".rel").forEach(function(card){
+  var btn = card.querySelector(".preview");
+  if(btn) btn.addEventListener("click", function(){ playPreview(parseInt(card.dataset.seed,10), btn, card); });
+});
+
+/* ---------- stagger reveal delays ---------- */
+document.querySelectorAll(".rels .rel").forEach(function(el,i){ el.style.transitionDelay = (i%3)*90+"ms"; });
+document.querySelectorAll(".rules li").forEach(function(el,i){ el.style.transitionDelay = i*70+"ms"; });
+document.querySelectorAll(".z-issue").forEach(function(el,i){ el.style.transitionDelay = i*80+"ms"; });
+})();
+</script>
+</body>
+</html>

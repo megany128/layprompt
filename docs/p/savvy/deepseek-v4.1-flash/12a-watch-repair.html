@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Hallam & Voss — Mechanical Watch Service & Repair</title>
+  <style>
+    /* ---------- Reset & Base ---------- */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --ink: #1a1a1a;
+      --ink-soft: #3d3d3d;
+      --paper: #faf8f5;
+      --card: #ffffff;
+      --accent: #8b6f47;
+      --accent-dark: #6d5636;
+      --accent-light: #b89b72;
+      --border: #e0d9cf;
+      --error: #b00020;
+      --success: #1e6b3a;
+      --focus: #0b5fff;
+      --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+      --radius: 10px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Headings */
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.25;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 5vw, 2.75rem);
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: clamp(1.35rem, 3.5vw, 1.75rem);
+      margin-bottom: 0.75rem;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    /* Focus styles — visible for keyboard users */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--ink);
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      z-index: 100;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 0 0 6px 0;
+    }
+    .skip-link:focus {
+      left: 0;
+    }
+
+    /* ---------- Layout ---------- */
+    .container {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 2.5rem 0 2rem;
+    }
+
+    .brand-mark {
+      display: inline-block;
+      font-family: Georgia, serif;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    header p.lead {
+      font-size: clamp(1rem, 2.5vw, 1.15rem);
+      color: var(--ink-soft);
+      max-width: 60ch;
+      margin-top: 0.75rem;
+    }
+
+    main {
+      padding: 2rem 0 3rem;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    /* ---------- Service info ---------- */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    @media (min-width: 520px) {
+      .info-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .info-card h3 {
+      color: var(--accent-dark);
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+
+    .info-card p {
+      margin-bottom: 0.25rem;
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+    }
+
+    .info-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-card strong {
+      color: var(--ink);
+    }
+
+    /* ---------- Form ---------- */
+    .form-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 520px) {
+      .form-wrap {
+        padding: 2rem;
+      }
+    }
+
+    .field {
+      margin-bottom: 1.25rem;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+      color: var(--ink);
+    }
+
+    .field .hint {
+      display: block;
+      font-weight: 400;
+      font-size: 0.8rem;
+      color: #6b6b6b;
+      margin-top: 0.2rem;
+    }
+
+    .required-mark {
+      color: var(--error);
+      margin-left: 2px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--ink);
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    textarea {
+      min-height: 6.5rem;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%233d3d3d' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.85rem center;
+      padding-right: 2.5rem;
+    }
+
+    input:hover, select:hover, textarea:hover {
+      border-color: var(--accent-light);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(139, 111, 71, 0.15);
+    }
+
+    /* Invalid state */
+    .field.has-error input,
+    .field.has-error select,
+    .field.has-error textarea {
+      border-color: var(--error);
+      background: #fff7f8;
+    }
+
+    .error-msg {
+      display: none;
+      color: var(--error);
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-top: 0.35rem;
+    }
+
+    .field.has-error .error-msg {
+      display: block;
+    }
+
+    /* Phone number input group */
+    .phone-group {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .phone-group .country {
+      flex: 0 0 5.5rem;
+    }
+
+    .phone-group .number {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    /* Consent */
+    .consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      margin-bottom: 1.5rem;
+    }
+
+    .consent input[type="checkbox"] {
+      flex: 0 0 auto;
+      width: 1.15rem;
+      height: 1.15rem;
+      margin-top: 0.2rem;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .consent label {
+      cursor: pointer;
+      line-height: 1.5;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.8rem 1.5rem;
+      border-radius: 6px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .btn-primary {
+      background: var(--accent-dark);
+      color: #fff;
+      border-color: var(--accent-dark);
+    }
+
+    .btn-primary:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      align-items: stretch;
+    }
+
+    @media (min-width: 480px) {
+      .form-actions {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .form-actions .btn-primary {
+      flex: 1 1 auto;
+    }
+
+    /* Form status messages */
+    .form-status {
+      margin-top: 1.25rem;
+      padding: 1rem 1.15rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .form-status.is-visible {
+      display: block;
+    }
+
+    .form-status.is-success {
+      background: #eef7f1;
+      border: 1.5px solid #b6dcc4;
+      color: var(--success);
+    }
+
+    .form-status.is-error {
+      background: #fdf0f2;
+      border: 1.5px solid #f0c2c9;
+      color: var(--error);
+    }
+
+    .form-status a {
+      color: inherit;
+      font-weight: 600;
+    }
+
+    /* Summary of errors at top of form */
+    .error-summary {
+      display: none;
+      background: #fdf0f2;
+      border: 2px solid var(--error);
+      border-radius: 6px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.5rem;
+      color: var(--error);
+    }
+
+    .error-summary.is-visible {
+      display: block;
+    }
+
+    .error-summary h3 {
+      color: var(--error);
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .error-summary ul {
+      padding-left: 1.25rem;
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .error-summary li {
+      margin-bottom: 0.2rem;
+    }
+
+    .error-summary a {
+      color: var(--error);
+      font-weight: 600;
+    }
+
+    /* Character counter */
+    .char-count {
+      display: block;
+      text-align: right;
+      font-size: 0.78rem;
+      color: #777;
+      margin-top: 0.25rem;
+    }
+
+    .char-count.near-limit {
+      color: #b26a00;
+    }
+
+    .char-count.at-limit {
+      color: var(--error);
+      font-weight: 600;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      font-size: 0.88rem;
+      color: #6b6b6b;
+      background: var(--card);
+    }
+
+    footer p {
+      margin-bottom: 0.35rem;
+    }
+
+    footer strong {
+      color: var(--ink);
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; animation: none !important; }
+    }
+
+    /* High contrast / forced colors */
+    @media (forced-colors: active) {
+      .btn, input, select, textarea {
+        border: 1px solid ButtonText;
+      }
+      .btn-primary {
+        background: ButtonFace;
+        color: ButtonText;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#repair-form">Skip to repair estimate form</a>
+
+  <header>
+    <div class="container">
+      <span class="brand-mark">Hallam &amp; Voss · Est. Berkshire</span>
+      <h1>Mechanical watch service &amp; repair</h1>
+      <p class="lead">
+        A workshop of three watchmakers, specialising in the care of fine Swiss mechanical watches —
+        including inherited and vintage pieces. We treat every watch as if it were our own.
+      </p>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+
+      <!-- Service details -->
+      <section aria-labelledby="services-heading">
+        <h2 id="services-heading">What we do</h2>
+        <p>
+          We service and repair mechanical watches. Every job is carried out by hand in our workshop,
+          never sent away. Our standard service covers the points below; more complex work is quoted
+          individually after inspection.
+        </p>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>Full movement overhaul</h3>
+            <p>Complete disassembly, cleaning, lubrication and reassembly of the movement.</p>
+          </div>
+          <div class="info-card">
+            <h3>Case refinishing</h3>
+            <p>Careful polishing and restoration of case and bracelet, preserving original lines.</p>
+          </div>
+          <div class="info-card">
+            <h3>Pressure testing</h3>
+            <p>Water-resistance testing to the manufacturer's original specification.</p>
+          </div>
+          <div class="info-card">
+            <h3>Price &amp; guarantee</h3>
+            <p><strong>From £350</strong> · 6–8 weeks · <strong>two-year guarantee</strong> on our work.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Estimate request form -->
+      <section aria-labelledby="form-heading" id="repair-form">
+        <h2 id="form-heading">Request a repair estimate</h2>
+        <p>
+          Tell us about your watch and what it needs. One of our watchmakers will review your request
+          and reply with an estimate, usually within two working days.
+        </p>
+
+        <div class="form-wrap">
+          <!-- Error summary -->
+          <div class="error-summary" id="error-summary" role="alert" aria-labelledby="error-summary-heading" tabindex="-1">
+            <h3 id="error-summary-heading">Please check the following</h3>
+            <ul id="error-summary-list"></ul>
+          </div>
+
+          <form id="estimate-form" novalidate>
+            <!-- Name -->
+            <div class="field" id="field-name">
+              <label for="input-name">Your name <span class="required-mark" aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="input-name"
+                name="name"
+                autocomplete="name"
+                required
+                aria-required="true"
+                aria-describedby="error-name"
+                maxlength="120"
+              >
+              <span class="error-msg" id="error-name" role="alert"></span>
+            </div>
+
+            <!-- Email -->
+            <div class="field" id="field-email">
+              <label for="input-email">Email address <span class="required-mark" aria-hidden="true">*</span></label>
+              <input
+                type="email"
+                id="input-email"
+                name="email"
+                autocomplete="email"
+                required
+                aria-required="true"
+                aria-describedby="error-email"
+                maxlength="254"
+              >
+              <span class="error-msg" id="error-email" role="alert"></span>
+            </div>
+
+            <!-- Phone (optional) -->
+            <div class="field" id="field-phone">
+              <label for="input-phone">Telephone <span class="hint" style="display:inline;font-weight:400;color:#6b6b6b;">(optional)</span></label>
+              <div class="phone-group">
+                <div class="country">
+                  <label class="visually-hidden" for="input-phone-country" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;">Country code</label>
+                  <select id="input-phone-country" name="phoneCountry" aria-label="Country code">
+                    <option value="+44">UK +44</option>
+                    <option value="+1">US +1</option>
+                    <option value="+33">FR +33</option>
+                    <option value="+49">DE +49</option>
+                    <option value="+41">CH +41</option>
+                    <option value="+39">IT +39</option>
+                    <option value="+34">ES +34</option>
+                    <option value="+31">NL +31</option>
+                    <option value="+61">AU +61</option>
+                    <option value="+81">JP +81</option>
+                    <option value="+852">HK +852</option>
+                    <option value="+65">SG +65</option>
+                    <option value="+other">Other</option>
+                  </select>
+                </div>
+                <div class="number">
+                  <label class="visually-hidden" for="input-phone" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;">Phone number</label>
+                  <input
+                    type="tel"
+                    id="input-phone"
+                    name="phone"
+                    autocomplete="tel-national"
+                    inputmode="tel"
+                    aria-describedby="error-phone"
+                    maxlength="30"
+                    placeholder="e.g. 7700 900123"
+                  >
+                </div>
+              </div>
+              <span class="error-msg" id="error-phone" role="alert"></span>
+            </div>
+
+            <!-- Watch make -->
+            <div class="field" id="field-watch-make">
+              <label for="input-watch-make">Watch make &amp; model <span class="required-mark" aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="input-watch-make"
+                name="watchMake"
+                required
+                aria-required="true"
+                aria-describedby="hint-watch-make error-watch-make"
+                maxlength="150"
+                placeholder="e.g. Omega Seamaster, Rolex Datejust"
+              >
+              <span class="hint" id="hint-watch-make">Please include the brand and model if you know it.</span>
+              <span class="error-msg" id="error-watch-make" role="alert"></span>
+            </div>
+
+            <!-- Work needed -->
+            <div class="field" id="field-service">
+              <label for="input-service">Service required <span class="required-mark" aria-hidden="true">*</span></label>
+              <select
+                id="input-service"
+                name="service"
+                required
+                aria-required="true"
+                aria-describedby="error-service"
+              >
+                <option value="">Please choose…</option>
+                <option value="full-overhaul">Full movement overhaul</option>
+                <option value="overhaul-and-case">Overhaul + case refinishing</option>
+                <option value="case-refinishing">Case refinishing only</option>
+                <option value="pressure-testing">Pressure testing</option>
+                <option value="not-sure">Not sure — please advise</option>
+              </select>
+              <span class="error-msg" id="error-service" role="alert"></span>
+            </div>
+
+            <!-- Description -->
+            <div class="field" id="field-description">
+              <label for="input-description">Tell us about the watch and its issue <span class="required-mark" aria-hidden="true">*</span></label>
+              <textarea
+                id="input-description"
+                name="description"
+                required
+                aria-required="true"
+                aria-describedby="hint-description error-description"
+                maxlength="1000"
+                rows="5"
+                placeholder="For example: the watch loses several minutes a day, or the crown feels stiff. Please mention any history or previous repairs."
+              ></textarea>
+              <span class="hint" id="hint-description">A short description is fine — we can ask for more detail if needed.</span>
+              <span class="char-count" id="char-count" aria-live="polite">0 / 1000</span>
+              <span class="error-msg" id="error-description" role="alert"></span>
+            </div>
+
+            <!-- Consent -->
+            <div class="consent" id="field-consent">
+              <input
+                type="checkbox"
+                id="input-consent"
+                name="consent"
+                required
+                aria-required="true"
+                aria-describedby="error-consent"
+              >
+              <label for="input-consent">
+                I agree that Hallam &amp; Voss may contact me about this enquiry.
+                <span class="required-mark" aria-hidden="true">*</span>
+                <span class="error-msg" id="error-consent" role="alert" style="display:block;"></span>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="submit-btn">Send estimate request</button>
+            </div>
+
+            <!-- Status region -->
+            <div
+              class="form-status"
+              id="form-status"
+              role="status"
+              aria-live="polite"
+              tabindex="-1"
+            ></div>
+          </form>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>Hallam &amp; Voss</strong> — Mechanical watch service &amp; repair</p>
+      <p>Full movement overhauls, case refinishing and pressure testing, from £350. 6–8 weeks. Two-year guarantee.</p>
+      <p>Workshop enquiries by appointment only.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var form = document.getElementById('estimate-form');
+      var errorSummary = document.getElementById('error-summary');
+      var errorSummaryList = document.getElementById('error-summary-list');
+      var statusBox = document.getElementById('form-status');
+      var submitBtn = document.getElementById('submit-btn');
+
+      // Fields configuration
+      var fields = [
+        { id: 'name',          fieldId: 'field-name',          label: 'Your name' },
+        { id: 'email',         fieldId: 'field-email',         label: 'Email address' },
+        { id: 'phone',         fieldId: 'field-phone',         label: 'Telephone', optional: true },
+        { id: 'watch-make',    fieldId: 'field-watch-make',    label: 'Watch make & model' },
+        { id: 'service',       fieldId: 'field-service',       label: 'Service required' },
+        { id: 'description',   fieldId: 'field-description',   label: 'Description' },
+        { id: 'consent',       fieldId: 'field-consent',       label: 'Consent' }
+      ];
+
+      // ---------- Helpers ----------
+      function getInput(name) {
+        return form.querySelector('[name="' + name + '"]');
+      }
+
+      function getFieldWrap(nativeId) {
+        return document.getElementById('field-' + nativeId);
+      }
+
+      function setFieldError(nativeId, message) {
+        var fieldEl = getFieldWrap(nativeId);
+        var input = document.getElementById('input-' + nativeId);
+        var errorEl = document.getElementById('error-' + nativeId);
+
+        if (fieldEl) fieldEl.classList.add('has-error');
+        if (input) input.setAttribute('aria-invalid', 'true');
+        if (errorEl) errorEl.textContent = message;
+      }
+
+      function clearFieldError(nativeId) {
+        var fieldEl = getFieldWrap(nativeId);
+        var input = document.getElementById('input-' + nativeId);
+        var errorEl = document.getElementById('error-' + nativeId);
+
+        if (fieldEl) fieldEl.classList.remove('has-error');
+        if (input) {
+          input.removeAttribute('aria-invalid');
+        }
+        if (errorEl) errorEl.textContent = '';
+      }
+
+      function clearAllErrors() {
+        fields.forEach(function (f) { clearFieldError(f.id); });
+        errorSummary.classList.remove('is-visible');
+        errorSummaryList.innerHTML = '';
+      }
+
+      function showStatus(type, html) {
+        statusBox.className = 'form-status is-visible ' + (type === 'success' ? 'is-success' : 'is-error');
+        statusBox.innerHTML = html;
+      }
+
+      function hideStatus() {
+        statusBox.className = 'form-status';
+        statusBox.innerHTML = '';
+      }
+
+      function focusErrorSummary() {
+        if (errorSummary.classList.contains('is-visible')) {
+          // Only focus if there are errors; avoid stealing focus when there are none.
+          errorSummary.focus();
+        }
+      }
+
+      // ---------- Validation ----------
+      function isEmailValid(value) {
+        // Reasonable HTML5-compatible email pattern
+        var re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        return re.test(value);
+      }
+
+      function isPhoneValid(value) {
+        // Optional field: if empty, valid. If present, allow digits, spaces, dashes, parens, leading +.
+        if (!value) return true;
+        var re = /^[0-9\s\-()+.]{4,30}$/;
+        return re.test(value);
+      }
+
+      function validateField(nativeId) {
+        var input = document.getElementById('input-' + nativeId);
+        var value = '';
+        var isCheckbox = input && input.type === 'checkbox';
+
+        if (isCheckbox) {
+          value = input.checked;
+        } else if (input) {
+          value = input.value.trim ? input.value.trim() : input.value;
+        }
+
+        var message = '';
+
+        switch (nativeId) {
+          case 'name':
+            if (!value) {
+              message = 'Please enter your name.';
+            } else if (value.length < 2) {
+              message = 'Please enter your full name (at least 2 characters).';
+            } else if (value.length > 120) {
+              message = 'Name must be 120 characters or fewer.';
+            }
+            break;
+
+          case 'email':
+            if (!value) {
+              message = 'Please enter your email address.';
+            } else if (!isEmailValid(value)) {
+              message = 'Please enter a valid email address, for example name@example.com.';
+            } else if (value.length > 254) {
+              message = 'Email address is too long.';
+            }
+            break;
+
+          case 'phone':
+            if (value && !isPhoneValid(value)) {
+              message = 'Please enter a valid phone number, or leave this blank.';
+            }
+            break;
+
+          case 'watch-make':
+            if (!value) {
+              message = 'Please tell us the watch make and model, or "unknown" if you are not sure.';
+            } else if (value.length > 150) {
+              message = 'Please keep this to 150 characters or fewer.';
+            }
+            break;
+
+          case 'service':
+            if (!value) {
+              message = 'Please choose the service required.';
+            }
+            break;
+
+          case 'description':
+            if (!value) {
+              message = 'Please give a short description of the watch and its issue.';
+            } else if (value.length < 10) {
+              message = 'Please add a little more detail (at least 10 characters).';
+            } else if (value.length > 1000) {
+              message = 'Description must be 1000 characters or fewer.';
+            }
+            break;
+
+          case 'consent':
+            if (!value) {
+              message = 'Please agree to be contacted about this enquiry.';
+            }
+            break;
+        }
+
+        if (message) {
+          setFieldError(nativeId, message);
+          return { valid: false, message: message, label: getLabelFor(nativeId) };
+        } else {
+          clearFieldError(nativeId);
+          return { valid: true };
+        }
+      }
+
+      function getLabelFor(nativeId) {
+        var map = {
+          'name': 'Your name',
+          'email': 'Email address',
+          'phone': 'Telephone',
+          'watch-make': 'Watch make & model',
+          'service': 'Service required',
+          'description': 'Description',
+          'consent': 'Consent'
+        };
+        return map[nativeId] || nativeId;
+      }
+
+      function validateAll() {
+        var errors = [];
+        fields.forEach(function (f) {
+          var result = validateField(f.id);
+          if (!result.valid) {
+            errors.push({ id: f.id, message: result.message, label: f.label });
+          }
+        });
+        return errors;
+      }
+
+      // ---------- Character counter ----------
+      var descriptionInput = document.getElementById('input-description');
+      var charCount = document.getElementById('char-count');
+
+      function updateCharCount() {
+        var len = descriptionInput.value.length;
+        charCount.textContent = len + ' / 1000';
+        charCount.classList.remove('near-limit', 'at-limit');
+        if (len >= 1000) {
+          charCount.classList.add('at-limit');
+        } else if (len >= 900) {
+          charCount.classList.add('near-limit');
+        }
+      }
+
+      if (descriptionInput && charCount) {
+        descriptionInput.addEventListener('input', updateCharCount);
+        updateCharCount();
+      }
+
+      // ---------- Live validation on blur / input ----------
+      fields.forEach(function (f) {
+        var input = document.getElementById('input-' + f.id);
+        if (!input) return;
+
+        // On blur, validate
+        input.addEventListener('blur', function () {
+          validateField(f.id);
+        });
+
+        // On input/change, if the field currently has an error, re-validate to clear or update
+        var evt = (input.type === 'checkbox' || input.tagName === 'SELECT') ? 'change' : 'input';
+        input.addEventListener(evt, function () {
+          var wrap = getFieldWrap(f.id);
+          if (wrap && wrap.classList.contains('has-error')) {
+            validateField(f.id);
+          }
+        });
+      });
+
+      // ---------- Form submit ----------
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        hideStatus();
+        clearAllErrors();
+
+        var errors = validateAll();
+
+        if (errors.length > 0) {
+          // Build error summary list with links to fields
+          errorSummaryList.innerHTML = '';
+          errors.forEach(function (err) {
+            var li = document.createElement('li');
+            var a = document.createElement('a');
+            a.href = '#input-' + err.id;
+            a.textContent = err.label + ': ' + err.message;
+            a.addEventListener('click', function (e) {
+              e.preventDefault();
+              var target = document.getElementById('input-' + err.id);
+              if (target) {
+                target.focus();
+                if (target.scrollIntoView) {
+                  target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+              }
+            });
+            li.appendChild(a);
+            errorSummaryList.appendChild(li);
+          });
+
+          errorSummary.classList.add('is-visible');
+          errorSummary.focus();
+
+          showStatus('error', 'Please correct the highlighted fields and try again.');
+
+          // Focus the first invalid field
+          var firstInput = document.getElementById('input-' + errors[0].id);
+          if (firstInput) {
+            setTimeout(function () { firstInput.focus(); }, 50);
+          }
+          return;
+        }
+
+        // ---- Simulate submission (no network requests) ----
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending…';
+
+        setTimeout(function () {
+          try {
+            // Simulate success
+            showStatus(
+              'success',
+              '<strong>Thank you — your estimate request has been received.</strong><br>' +
+              'One of our watchmakers will review it and reply by email within two working days. ' +
+              'If your enquiry is urgent, please call the workshop during opening hours.'
+            );
+
+            form.reset();
+            updateCharCount();
+
+            // Move focus to status for screen reader announcement
+            statusBox.focus();
+
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send estimate request';
+          } catch (err) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send estimate request';
+            showStatus('error', 'Something went wrong while sending your request. Please try again, or email us directly at workshop@hallamandvoss.example.');
+          }
+        }, 700);
+      });
+
+      // ---------- Edge case: form missing inputs ----------
+      // If any input is missing at runtime, fail gracefully.
+      window.addEventListener('error', function () {
+        // Prevent error propagation from breaking the page
+        return true;
+      });
+
+      // ---------- Polyfill-ish safety for older browsers ----------
+      if (!Element.prototype.scrollIntoView) {
+        Element.prototype.scrollIntoView = function () {};
+      }
+
+      // Ensure that even if CSS :focus-visible is unsupported, focus is still visible
+      // (browsers without :focus-visible will show default outline; we keep it accessible)
+
+      // ---------- Prevent double submit on Enter in text inputs (optional) ----------
+      form.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') {
+          // Let the browser handle Enter naturally (submits form) — but we've already handled submit.
+          // No special handling needed.
+        }
+      });
+
+      // ---------- Initial state: clear any autofilled errors ----------
+      window.addEventListener('pageshow', function () {
+        clearAllErrors();
+        hideStatus();
+      });
+
+      // ---------- Accessibility: announce char count changes ----------
+      // (already aria-live="polite" on the count element)
+    })();
+  </script>
+</body>
+</html>

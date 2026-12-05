@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lindqvist Field — Architecture Studio, Norway &amp; Scotland</title>
+<meta name="description" content="Lindqvist Field is an architecture studio of nine designing houses, small museums and school buildings in Norway and Scotland.">
+<style>
+  :root {
+    --ink: #1d1f1c;
+    --muted: #5d625b;
+    --paper: #f5f2ec;
+    --stone: #e4dfd5;
+    --accent: #2f4a3d;
+    --accent-dark: #213329;
+    --line: #cfc8bb;
+    --white: #ffffff;
+    --error: #9a2b1f;
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--paper);
+  }
+
+  img, svg { display: block; max-width: 100%; }
+
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible, input:focus-visible,
+  select:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--ink);
+    color: var(--white);
+    padding: 8px 14px;
+    z-index: 100;
+  }
+  .skip-link:focus { left: 12px; top: 12px; }
+
+  .wrap {
+    width: min(1080px, 92%);
+    margin: 0 auto;
+  }
+
+  /* Header */
+  header.site {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  header.site .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 0;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .brand {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+  nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  nav a:hover { text-decoration: underline; }
+
+  /* Hero */
+  .hero {
+    padding: 96px 0 88px;
+    background: var(--stone);
+  }
+  .eyebrow {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    margin: 0 0 16px;
+    font-weight: 600;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    line-height: 1.12;
+    margin: 0 0 24px;
+    max-width: 18ch;
+  }
+  .hero p.lead {
+    font-size: 1.15rem;
+    max-width: 52ch;
+    color: var(--muted);
+    margin: 0 0 32px;
+  }
+
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--white);
+    border: none;
+    padding: 14px 26px;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+  .btn:hover { background: var(--accent-dark); }
+
+  /* Sections */
+  section { padding: 80px 0; }
+  section h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+    margin: 0 0 20px;
+  }
+  .intro {
+    max-width: 60ch;
+    color: var(--muted);
+    margin: 0 0 40px;
+  }
+
+  /* Work */
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+  .work-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 30px 26px;
+  }
+  .work-card h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.4rem;
+    margin: 0 0 10px;
+  }
+  .work-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.97rem;
+  }
+
+  /* Studio */
+  .studio {
+    background: var(--accent);
+    color: var(--white);
+  }
+  .studio h2 { color: var(--white); }
+  .studio .intro { color: #dbe5de; }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 28px;
+    margin: 0;
+  }
+  .facts dt {
+    font-family: var(--serif);
+    font-size: 2.6rem;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .facts dd {
+    margin: 0;
+    color: #dbe5de;
+    font-size: 0.97rem;
+  }
+
+  /* Locations */
+  .locations {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+  .location {
+    border-top: 2px solid var(--accent);
+    padding-top: 18px;
+  }
+  .location h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.5rem;
+    margin: 0 0 8px;
+  }
+  .location p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  /* Contact */
+  .contact {
+    background: var(--stone);
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 56px;
+    align-items: start;
+  }
+  @media (max-width: 800px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+  }
+  .contact-aside p { color: var(--muted); margin: 0 0 14px; }
+  .contact-aside a { font-weight: 600; }
+
+  form.enquiry {
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 32px 30px;
+  }
+  .field { margin-bottom: 20px; }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 600px) {
+    .row { grid-template-columns: 1fr; gap: 0; }
+    form.enquiry { padding: 24px 20px; }
+  }
+  label, .legend {
+    display: block;
+    font-weight: 600;
+    font-size: 0.92rem;
+    margin-bottom: 6px;
+  }
+  .optional {
+    font-weight: 400;
+    color: var(--muted);
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  select,
+  textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    padding: 11px 12px;
+    border: 1px solid #aaa397;
+    background: var(--white);
+    color: var(--ink);
+    border-radius: 2px;
+  }
+  textarea { min-height: 150px; resize: vertical; }
+  input[aria-invalid="true"],
+  select[aria-invalid="true"],
+  textarea[aria-invalid="true"] {
+    border-color: var(--error);
+  }
+  .error {
+    display: none;
+    color: var(--error);
+    font-size: 0.88rem;
+    margin-top: 6px;
+  }
+  .error.show { display: block; }
+
+  fieldset {
+    border: none;
+    margin: 0 0 20px;
+    padding: 0;
+  }
+  .choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+  }
+  .choices label {
+    font-weight: 400;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+
+  .form-note {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 16px 0 0;
+  }
+  .status {
+    margin-top: 16px;
+    padding: 12px 14px;
+    background: #e8efe9;
+    color: var(--accent-dark);
+    display: none;
+  }
+  .status.show { display: block; }
+
+  /* Footer */
+  footer.site {
+    background: var(--ink);
+    color: #cfd3cc;
+    padding: 36px 0;
+    font-size: 0.9rem;
+  }
+  footer.site .wrap {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer.site a { color: var(--white); }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">Lindqvist Field</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#studio">Studio</a></li>
+        <li><a href="#locations">Locations</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div id="top"></div>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="eyebrow">Architecture studio · Norway &amp; Scotland</p>
+      <h1 id="hero-title">Houses, small museums and schools, designed with care.</h1>
+      <p class="lead">Lindqvist Field is a studio of nine architects working for private homeowners and cultural institutions in Norway and Scotland. Two national awards have recognised our work, but every project starts with the same question: how will people live in and move through this place?</p>
+      <a class="btn" href="#contact">Tell us about your project</a>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <h2 id="work-title">What we design</h2>
+      <p class="intro">We take on a small number of projects at a time, so each one gets close attention from the start.</p>
+      <div class="work-grid">
+        <article class="work-card">
+          <h3>Private houses</h3>
+          <p>Family homes, retreats and extensions, shaped around the site, the light and the way the people who live there actually spend their days.</p>
+        </article>
+        <article class="work-card">
+          <h3>Small museums</h3>
+          <p>Galleries and cultural buildings at a human scale, where the architecture supports the collection rather than competing with it.</p>
+        </article>
+        <article class="work-card">
+          <h3>School buildings</h3>
+          <p>Classrooms, halls and shared spaces designed for daily use by students and teachers, with durable materials and generous daylight.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="studio" class="studio" aria-labelledby="studio-title">
+    <div class="wrap">
+      <h2 id="studio-title">The studio</h2>
+      <p class="intro">Nine people, two offices' worth of ambition and one shared rule: keep the design clear enough to explain on a single page.</p>
+      <dl class="facts">
+        <div>
+          <dt>9</dt>
+          <dd>architects and designers in the studio</dd>
+        </div>
+        <div>
+          <dt>2</dt>
+          <dd>countries: Norway and Scotland</dd>
+        </div>
+        <div>
+          <dt>2</dt>
+          <dd>national awards for our work</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="locations" aria-labelledby="locations-title">
+    <div class="wrap">
+      <h2 id="locations-title">Where we work</h2>
+      <p class="intro">We work on projects in Norway and Scotland, and we are happy to talk about work elsewhere if the project is a good fit.</p>
+      <div class="locations">
+        <div class="location">
+          <h3>Norway</h3>
+          <p>Houses, museums and schools across the country, designed for long winters, changing light and demanding landscapes.</p>
+        </div>
+        <div class="location">
+          <h3>Scotland</h3>
+          <p>Houses, museums and schools across the country, from coastal sites to historic town centres.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div class="contact-aside">
+        <h2 id="contact-title">Start a conversation</h2>
+        <p>Tell us a little about your project and we will reply to say whether we are the right studio for it, and what a first step might look like.</p>
+        <p>If you prefer, you can write to us directly at <a href="mailto:hello@example.com">hello@example.com</a>.</p>
+        <p>We read every message. Please do not include anything confidential or sensitive in your first note.</p>
+      </div>
+
+      <form class="enquiry" id="enquiry" novalidate>
+        <div class="row">
+          <div class="field">
+            <label for="name">Your name <span aria-hidden="true">*</span></label>
+            <input type="text" id="name" name="name" autocomplete="name" required aria-required="true" aria-describedby="name-error">
+            <div class="error" id="name-error">Please enter your name.</div>
+          </div>
+          <div class="field">
+            <label for="email">Email address <span aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-required="true" aria-describedby="email-error">
+            <div class="error" id="email-error">Please enter a valid email address.</div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="phone">Phone <span class="optional">(optional)</span></label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="location">Project location <span aria-hidden="true">*</span></label>
+            <select id="location" name="location" required aria-required="true" aria-describedby="location-error">
+              <option value="">Choose one</option>
+              <option>Norway</option>
+              <option>Scotland</option>
+              <option>Elsewhere</option>
+            </select>
+            <div class="error" id="location-error">Please choose a project location.</div>
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend class="legend">What kind of project is it? <span aria-hidden="true">*</span></legend>
+          <div class="choices" id="project-type">
+            <label><input type="radio" name="type" value="Private house"> Private house</label>
+            <label><input type="radio" name="type" value="Small museum or cultural building"> Small museum or cultural building</label>
+            <label><input type="radio" name="type" value="School building"> School building</label>
+            <label><input type="radio" name="type" value="Something else"> Something else</label>
+          </div>
+          <div class="error" id="type-error">Please choose a project type.</div>
+        </fieldset>
+
+        <div class="field">
+          <label for="timing">When would you like to start? <span class="optional">(optional)</span></label>
+          <input type="text" id="timing" name="timing" placeholder="For example, spring 2027 or still exploring">
+        </div>
+
+        <div class="field">
+          <label for="message">Tell us about the project <span aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" required aria-required="true" aria-describedby="message-error" placeholder="What are you hoping to build or change? Where is the site? Any drawings, budgets or constraints we should know about?"></textarea>
+          <div class="error" id="message-error">Please tell us a little about the project.</div>
+        </div>
+
+        <button type="submit" class="btn">Send enquiry</button>
+        <p class="form-note">Fields marked * are required. Sending opens your email app with your message ready to send to our studio. Nothing is sent until you press send in your email app.</p>
+
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>&copy; <span id="year">2026</span> Lindqvist Field. Architecture studio, Norway and Scotland.</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    // Replace with the studio's real enquiries address before publishing.
+    var STUDIO_EMAIL = "hello@example.com";
+
+    var form = document.getElementById("enquiry");
+    var status = document.getElementById("status");
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function fieldPairs() {
+      return [
+        { el: form.elements.name, err: "name-error" },
+        { el: form.elements.email, err: "email-error" },
+        { el: form.elements.location, err: "location-error" },
+        { el: form.elements.message, err: "message-error" }
+      ];
+    }
+
+    function setError(el, errId, show) {
+      var err = document.getElementById(errId);
+      if (show) {
+        err.classList.add("show");
+        el.setAttribute("aria-invalid", "true");
+      } else {
+        err.classList.remove("show");
+        el.removeAttribute("aria-invalid");
+      }
+    }
+
+    function validEmail(value) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+    }
+
+    function validate() {
+      var ok = true;
+      var firstBad = null;
+
+      fieldPairs().forEach(function (p) {
+        var value = p.el.value.trim();
+        var bad;
+        if (p.el === form.elements.email) {
+          bad = !validEmail(value);
+        } else {
+          bad = value === "";
+        }
+        setError(p.el, p.err, bad);
+        if (bad) {
+          ok = false;
+          if (!firstBad) firstBad = p.el;
+        }
+      });
+
+      var typeChosen = !!form.querySelector('input[name="type"]:checked');
+      var typeFirst = form.querySelector('input[name="type"]');
+      setError(typeFirst, "type-error", !typeChosen);
+      if (!typeChosen) {
+        ok = false;
+        if (!firstBad) firstBad = typeFirst;
+      }
+
+      if (firstBad) firstBad.focus();
+      return ok;
+    }
+
+    // Clear errors as people correct their answers.
+    form.addEventListener("input", function (e) {
+      var target = e.target;
+      fieldPairs().forEach(function (p) {
+        if (p.el === target && target.value.trim() !== "") {
+          if (p.el !== form.elements.email || validEmail(target.value)) {
+            setError(p.el, p.err, false);
+          }
+        }
+      });
+    });
+    form.addEventListener("change", function (e) {
+      if (e.target.name === "type") setError(e.target, "type-error", false);
+      if (e.target.name === "location") setError(e.target, "location-error", false);
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      status.classList.remove("show");
+
+      if (!validate()) {
+        status.textContent = "Please check the highlighted fields.";
+        status.classList.add("show");
+        return;
+      }
+
+      var v = function (name) { return (form.elements[name] ? form.elements[name].value : "").trim(); };
+      var type = form.querySelector('input[name="type"]:checked').value;
+
+      var lines = [
+        "Name: " + v("name"),
+        "Email: " + v("email"),
+        "Phone: " + (v("phone") || "not given"),
+        "Project location: " + v("location"),
+        "Project type: " + type,
+        "Preferred start: " + (v("timing") || "not given"),
+        "",
+        "About the project:",
+        v("message")
+      ];
+
+      var subject = "Project enquiry: " + type + " (" + v("location") + ")";
+      var mailto = "mailto:" + STUDIO_EMAIL +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(lines.join("\n"));
+
+      window.location.href = mailto;
+
+      status.textContent = "Your email app should open with your enquiry ready to send. If it does not, write to " + STUDIO_EMAIL + " directly.";
+      status.classList.add("show");
+    });
+  })();
+</script>
+
+</body>
+</html>

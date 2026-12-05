@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knuckle Valley Wrestling · Indie Pro Live</title>
+  <style>
+    /* ---------- RESET & VARIABLES ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --kv-black: #0b0b0b;
+      --kv-dark: #1a1a1a;
+      --kv-grit: #2e2e2e;
+      --kv-gold: #d4af37;
+      --kv-gold-glow: #e6c84a;
+      --kv-blood: #b22222;
+      --kv-cream: #f5f0e8;
+      --kv-paper: #fffaf0;
+      --kv-shadow: 0 8px 0 rgba(0, 0, 0, 0.6);
+      --kv-border: 4px solid #d4af37;
+      --font-display: 'Impact', 'Arial Black', 'Franklin Gothic Heavy', sans-serif;
+      --font-body: 'Courier New', 'Courier', 'Lucida Sans Typewriter', monospace;
+    }
+
+    body {
+      background: var(--kv-black);
+      background-image: radial-gradient(circle at 20% 30%, #1f1f1f 0%, #0b0b0b 90%);
+      font-family: var(--font-body);
+      color: var(--kv-cream);
+      line-height: 1.5;
+      padding: 1rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    /* ---------- MAIN WRAPPER ---------- */
+    .kv-wrapper {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      border: 4px solid var(--kv-gold);
+      background: #0f0f0f;
+      box-shadow: 0 0 0 4px #000, 0 20px 30px rgba(0, 0, 0, 0.8);
+      padding: 2rem 2rem 0 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* subtle distressed texture */
+    .kv-wrapper::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" opacity="0.06"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/></filter><rect width="200" height="200" filter="url(%23n)" opacity="0.5"/></svg>');
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .kv-wrapper > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ---------- HEADER ---------- */
+    .kv-header {
+      text-align: center;
+      margin-bottom: 2rem;
+      border-bottom: 6px double var(--kv-gold);
+      padding-bottom: 1.5rem;
+    }
+
+    .kv-header h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 10vw, 5.5rem);
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--kv-gold);
+      text-shadow: 4px 4px 0 #3d2e00, 8px 8px 0 rgba(0, 0, 0, 0.7);
+      line-height: 0.95;
+      margin-top: 0.5rem;
+      word-break: keep-all;
+    }
+
+    .kv-header .subhead {
+      font-family: var(--font-body);
+      font-weight: bold;
+      font-size: 1.1rem;
+      letter-spacing: 4px;
+      background: var(--kv-gold);
+      color: #0b0b0b;
+      display: inline-block;
+      padding: 0.4rem 1.8rem;
+      margin-top: 0.75rem;
+      text-transform: uppercase;
+      border: 2px solid #000;
+      box-shadow: 3px 3px 0 #000;
+    }
+
+    /* ---------- GRID LAYOUT ---------- */
+    .kv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin: 2rem 0 2.5rem;
+    }
+
+    @media (max-width: 750px) {
+      .kv-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .kv-wrapper {
+        padding: 1.5rem 1rem 0 1rem;
+      }
+    }
+
+    /* ---------- CARDS ---------- */
+    .kv-card {
+      background: #1c1c1c;
+      border: var(--kv-border);
+      padding: 1.8rem 1.5rem;
+      box-shadow: 6px 6px 0 #000;
+      transition: transform 0.1s ease;
+    }
+
+    .kv-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 #000;
+    }
+
+    .kv-card h2 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      letter-spacing: 2px;
+      color: var(--kv-gold);
+      border-left: 8px solid var(--kv-blood);
+      padding-left: 0.8rem;
+      margin-bottom: 1.2rem;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .kv-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--kv-gold-glow);
+      margin: 1.2rem 0 0.5rem;
+      letter-spacing: 1px;
+      border-bottom: 2px dashed var(--kv-gold);
+      padding-bottom: 0.25rem;
+    }
+
+    .kv-detail {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.5rem 1.2rem;
+      margin: 0.75rem 0;
+      font-size: 1.05rem;
+    }
+
+    .kv-detail .label {
+      font-weight: bold;
+      color: var(--kv-gold);
+      background: #2a2a2a;
+      padding: 0.2rem 0.8rem;
+      border: 1px solid #444;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+    }
+
+    .kv-price {
+      font-size: 2rem;
+      font-family: var(--font-display);
+      color: var(--kv-paper);
+      text-shadow: 3px 3px 0 var(--kv-blood);
+      margin: 0.25rem 0;
+      letter-spacing: 1px;
+    }
+
+    .kv-price small {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: #ccc;
+      text-shadow: none;
+      letter-spacing: 0;
+    }
+
+    .kv-badge {
+      background: var(--kv-blood);
+      color: #fff;
+      font-weight: bold;
+      padding: 0.15rem 1rem;
+      display: inline-block;
+      border: 2px solid var(--kv-gold);
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      margin-right: 0.5rem;
+    }
+
+    /* ---------- SIGNUP ---------- */
+    .kv-signup {
+      background: #0e0e0e;
+      border: 4px solid var(--kv-gold);
+      box-shadow: 8px 8px 0 #000;
+      padding: 2rem 2rem 2.2rem;
+      margin: 0 0 2rem 0;
+    }
+
+    .kv-signup h2 {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      letter-spacing: 4px;
+      color: var(--kv-gold);
+      text-align: center;
+      margin-bottom: 0.5rem;
+      text-shadow: 3px 3px 0 #3d2e00;
+    }
+
+    .kv-signup p {
+      text-align: center;
+      margin-bottom: 1.8rem;
+      font-size: 1.1rem;
+      color: #ddd;
+    }
+
+    .kv-form-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .kv-input-wrap {
+      flex: 2 1 280px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .kv-input-wrap label {
+      font-size: 0.85rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      color: var(--kv-gold);
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+
+    .kv-input-wrap input {
+      padding: 1rem 1.2rem;
+      font-family: var(--font-body);
+      font-size: 1.1rem;
+      background: #2b2b2b;
+      border: 3px solid #4a4a4a;
+      color: #fff;
+      outline: none;
+      transition: border 0.15s;
+      width: 100%;
+    }
+
+    .kv-input-wrap input:focus {
+      border-color: var(--kv-gold);
+      background: #333;
+    }
+
+    .kv-btn {
+      background: var(--kv-gold);
+      border: 3px solid #000;
+      box-shadow: 5px 5px 0 #000;
+      color: #0b0b0b;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      letter-spacing: 2px;
+      padding: 1rem 2.5rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.08s linear;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .kv-btn:hover {
+      background: var(--kv-gold-glow);
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 #000;
+    }
+
+    .kv-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0 #000;
+    }
+
+    .kv-message {
+      margin-top: 1.5rem;
+      font-weight: bold;
+      text-align: center;
+      min-height: 2rem;
+      font-size: 1rem;
+      letter-spacing: 1px;
+    }
+
+    .kv-message.success {
+      color: #6fdc6f;
+      text-shadow: 0 0 5px #2a7a2a;
+    }
+
+    .kv-message.error {
+      color: #ff6b6b;
+    }
+
+    /* ---------- FOOTER ---------- */
+    .kv-footer {
+      border-top: 6px double var(--kv-gold);
+      padding: 1.5rem 0 1.8rem;
+      margin-top: 1rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #aaa;
+      letter-spacing: 0.5px;
+    }
+
+    .kv-footer strong {
+      color: var(--kv-gold);
+    }
+
+    /* ---------- EASTER EGG ---------- */
+    .kv-stamp {
+      font-size: 0.8rem;
+      color: #5a5a5a;
+      margin-top: 1.8rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="kv-wrapper">
+    <!-- HEADER -->
+    <header class="kv-header">
+      <h1>Knuckle Valley<br>Wrestling</h1>
+      <div class="subhead">Live · Indie · Pro</div>
+    </header>
+
+    <!-- MAIN CONTENT GRID -->
+    <div class="kv-grid">
+      <!-- NEXT SHOW / DETAILS -->
+      <section class="kv-card">
+        <h2>🔔 Next Show</h2>
+        <div class="kv-detail">
+          <span class="label">Every</span>
+          <span style="font-size:1.2rem; font-weight:bold;">1<sup>st</sup> Saturday · Monthly</span>
+        </div>
+        <div class="kv-detail">
+          <span class="label">Venue</span>
+          <span>Dutton Armory · 600 seats</span>
+        </div>
+        <div class="kv-detail">
+          <span class="label">Doors</span>
+          <span>6:30 PM · Bell 7:30 PM</span>
+        </div>
+        <h3>⚡ Matches</h3>
+        <p style="font-size:1.1rem; color:#ddd;">
+          <span class="kv-badge">Tag Teams</span>
+          <span class="kv-badge">Cage Matches</span>
+          <span class="kv-badge">Title Fights</span>
+        </p>
+        <p style="margin-top:1rem; font-style:italic; color:#bbb;">
+          Family-friendly chaos &amp; die-hard action — every single month.
+        </p>
+      </section>
+
+      <!-- TICKETS -->
+      <section class="kv-card">
+        <h2>🎟️ Tickets</h2>
+        <div class="kv-detail">
+          <span class="label">General</span>
+          <span class="kv-price">$15<small> / person</small></span>
+        </div>
+        <div class="kv-detail">
+          <span class="label">Ringside</span>
+          <span class="kv-price">$30<small> / person</small></span>
+        </div>
+        <p style="margin-top:1.2rem; font-size:0.95rem; border-left:4px solid var(--kv-gold); padding-left:1rem;">
+          <strong>Ringside</strong> gets you up close to the cage, the bodies, and the belts.<br>
+          <strong>General</strong> is perfect for families — all the action, none of the splinters.
+        </p>
+        <p style="margin-top:1.2rem; background:#2a2a2a; padding:0.8rem; border:1px solid #444;">
+          🎫 Cash &amp; card at the door · Kids under 5 free
+        </p>
+      </section>
+    </div>
+
+    <!-- SIGNUP SECTION -->
+    <section class="kv-signup">
+      <h2>📬 Get Show Alerts</h2>
+      <p>Sign up for email announcements — cards, ticket drops, and surprise cage matches.</p>
+      <form id="kvSignupForm" novalidate>
+        <div class="kv-form-group">
+          <div class="kv-input-wrap">
+            <label for="kvEmail">Your email</label>
+            <input type="email" id="kvEmail" name="email" placeholder="fan@knucklevalley.com" autocomplete="email" required>
+          </div>
+          <button type="submit" class="kv-btn" aria-label="Sign up for show announcements">Sign Up</button>
+        </div>
+        <div id="kvFormMessage" class="kv-message" role="status" aria-live="polite"></div>
+      </form>
+      <p style="font-size:0.8rem; color:#777; margin-top:1.2rem; text-align:center;">
+        No spam. Just wrasslin'. Unsubscribe anytime.
+      </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="kv-footer">
+      <strong>KNUCKLE VALLEY WRESTLING</strong> · Dutton Armory · est. 2018<br>
+      <span style="color:#666;">🔨 Real indie. Real fights. Real family.</span>
+      <div class="kv-stamp">#KVW · FIRST SATURDAY · EVERY MONTH</div>
+    </footer>
+  </div>
+
+  <!-- JAVASCRIPT (inline, no external requests) -->
+  <script>
+    (function() {
+      'use strict';
+
+      const form = document.getElementById('kvSignupForm');
+      const emailInput = document.getElementById('kvEmail');
+      const messageDiv = document.getElementById('kvFormMessage');
+
+      // simple but robust email regex (not perfect but works for demo)
+      function isValidEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email.toLowerCase());
+      }
+
+      function showMessage(text, type) {
+        messageDiv.textContent = text;
+        messageDiv.className = 'kv-message ' + (type === 'success' ? 'success' : 'error');
+      }
+
+      function clearMessage() {
+        messageDiv.textContent = '';
+        messageDiv.className = 'kv-message';
+      }
+
+      // Handle form submit
+      form.addEventListener('submit', function(event) {
+        event.preventDefault();
+        clearMessage();
+
+        const email = emailInput.value.trim();
+
+        if (email === '') {
+          showMessage('❌ Please enter your email address.', 'error');
+          emailInput.focus();
+          return;
+        }
+
+        if (!isValidEmail(email)) {
+          showMessage('❌ That doesn\'t look like a valid email. Try again.', 'error');
+          emailInput.focus();
+          return;
+        }
+
+        // simulate successful signup (no network)
+        showMessage('✅ You\'re on the list! Check your inbox for a welcome email.', 'success');
+        emailInput.value = '';
+
+        // Optional: store in localStorage to mimic persistence (harmless)
+        try {
+          const subscribers = JSON.parse(localStorage.getItem('kvw_subscribers') || '[]');
+          if (!subscribers.includes(email)) {
+            subscribers.push(email);
+            localStorage.setItem('kvw_subscribers', JSON.stringify(subscribers));
+          }
+        } catch (e) {
+          // localStorage might be disabled, but it's fine
+        }
+      });
+
+      // Remove error message on input change
+      emailInput.addEventListener('input', function() {
+        if (messageDiv.textContent.includes('❌')) {
+          clearMessage();
+        }
+      });
+
+      // Add a tiny bit of old-school flair: console greeting
+      console.log('👊 Knuckle Valley Wrestling — thanks for supporting indie pro wrestling!');
+    })();
+  </script>
+</body>
+</html>

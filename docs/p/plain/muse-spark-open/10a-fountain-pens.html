@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wren &amp; Aldous — Handmade Ebonite Fountain Pens</title>
+<meta name="description" content="Wren & Aldous make 300 numbered ebonite fountain pens a year by hand on a lathe. Ground to your hand. 14-week wait.">
+<style>
+  :root{
+    --ink:#0f1419;
+    --ink2:#1a242e;
+    --paper:#f7f3eb;
+    --paper2:#efe8da;
+    --line:#e6ddd0;
+    --brass:#c9a86a;
+    --brass2:#b08d4f;
+    --brass3:#8c6f3a;
+    --forest:#1b2e26;
+    --muted:#6b6258;
+    --error:#8b2e2e;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family: ui-serif, Georgia, "Times New Roman", serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+  }
+  a{color:inherit}
+  .sans{font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif}
+  .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  /* Top bar */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:rgba(247,243,235,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .mark{
+    width:36px;height:36px;border-radius:50%;
+    background:var(--ink);
+    color:var(--brass);
+    display:grid;place-items:center;
+    border:1px solid #2a3440;
+    font-size:14px;letter-spacing:0.12em;font-weight:700
+  }
+  .brand-name{font-size:15px;letter-spacing:0.16em;text-transform:uppercase;font-weight:700}
+  .brand-sub{display:block;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-top:-2px}
+  .nav{display:flex;gap:18px;align-items:center}
+  .nav a{font-size:12px;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+  .nav a:hover{color:var(--ink)}
+  .btn{
+    appearance:none;border:1px solid var(--ink);background:var(--ink);color:var(--paper);
+    padding:11px 16px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;
+    cursor:pointer;transition:all .15s;
+  }
+  .btn:hover{background:var(--ink2);border-color:var(--ink2)}
+  .btn-light{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-light:hover{border-color:var(--ink);background:white}
+  .btn-brass{background:var(--brass);color:var(--ink);border-color:var(--brass2);font-weight:700}
+  .btn-brass:hover{background:var(--brass2)}
+  .topbar .btn{padding:9px 14px}
+  /* Hero */
+  .hero{padding:28px 0 20px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:36px;align-items:center;padding:26px 0 10px}
+  .eyebrow{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
+  .eyebrow i{width:28px;height:1px;background:var(--brass);display:inline-block}
+  h1{font-size:56px;line-height:0.95;letter-spacing:-0.02em;margin:14px 0 12px;font-weight:400}
+  h1 em{font-style:italic;color:var(--brass3);font-weight:400}
+  .lead{font-size:18px;color:#2b332f;max-width:52ch}
+  .hero-actions{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+  .stats{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+    border:1px solid var(--line);margin-top:26px;background:white;
+  }
+  .stat{padding:16px 18px;border-right:1px solid var(--line);text-align:left}
+  .stat:last-child{border-right:none}
+  .stat strong{display:block;font-size:22px;letter-spacing:-0.02em;line-height:1}
+  .stat span{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted)}
+  .hero-visual{
+    background:var(--ink);
+    border:1px solid #243142;
+    padding:18px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-visual::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(600px 300px at 70% 20%, rgba(201,168,106,0.18), transparent 60%),
+      linear-gradient(180deg, rgba(255,255,255,0.04), transparent);
+    pointer-events:none;
+  }
+  .pen-card{
+    background:linear-gradient(180deg, #1e2a36, #141c24);
+    border:1px solid rgba(201,168,106,0.35);
+    padding:22px;position:relative;
+    color:var(--paper);
+  }
+  .pen-illustration{
+    height:220px;
+    display:grid;place-items:center;
+    border:1px dashed rgba(201,168,106,0.35);
+    background:rgba(255,255,255,0.02);
+    margin-bottom:14px;
+    position:relative;
+  }
+  .pen-shape{
+    width:88%;height:18px;
+    background:linear-gradient(90deg, #0a0a0a 0%, #222 18%, #c9a86a 18%, #e8c98a 22%, #222 22%, #2a2a2a 78%, #111 100%);
+    border-radius:9px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    position:relative;
+  }
+  .pen-shape::after{
+    content:"";position:absolute;right:-2px;top:50%;transform:translateY(-50%);
+    width:28px;height:28px;
+    background:linear-gradient(180deg, #e8c98a, #b08d4f);
+    clip-path:polygon(0 50%, 85% 0, 100% 50%, 85% 100%);
+  }
+  .pen-meta{display:flex;justify-content:space-between;gap:12px;align-items:end}
+  .pen-meta h3{margin:0;font-size:15px;letter-spacing:0.08em;text-transform:uppercase}
+  .pen-meta p{margin:2px 0 0;color:#cbd3dc;font-size:13px}
+  .tag{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;border:1px solid rgba(201,168,106,0.5);padding:6px 8px;color:var(--brass)}
+  /* Sections */
+  section{padding:42px 0;border-bottom:1px solid var(--line)}
+  .section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:20px}
+  .section-head h2{font-size:34px;line-height:1;font-weight:400;margin:0;letter-spacing:-0.02em}
+  .section-head p{max-width:42ch;color:var(--muted);margin:0;font-size:15px}
+  .kicker{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--brass3);margin-bottom:8px}
+  /* Collection */
+  .collection{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+  }
+  .card{
+    background:white;border:1px solid var(--line);padding:16px;
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .card-visual{
+    height:148px;background:var(--paper2);border:1px solid var(--line);
+    display:grid;place-items:center;position:relative;overflow:hidden;
+  }
+  .chip{position:absolute;top:10px;left:10px;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;background:var(--ink);color:white;padding:5px 7px}
+  .price{position:absolute;top:10px;right:10px;font-size:12px;background:white;border:1px solid var(--line);padding:5px 7px}
+  .ebonite-rod{
+    width:78%;height:14px;border-radius:7px;background:#111;position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,0.2);
+  }
+  .ebonite-rod.i1{background:linear-gradient(90deg, #0e0e0e, #1a1a1a 60%, #0e0e0e)}
+  .ebonite-rod.i2{background:linear-gradient(90deg, #2b1d13, #5a3a1f 50%, #2b1d13)}
+  .ebonite-rod.i3{background:linear-gradient(90deg, #0c1410, #1d3328 55%, #0c1410)}
+  .card h3{margin:0;font-size:16px}
+  .card p{margin:0;color:var(--muted);font-size:13.5px}
+  .specs{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .spec{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;border:1px solid var(--line);background:var(--paper);padding:5px 7px}
+  /* Process */
+  .process-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+  .steps{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .step{background:white;border:1px solid var(--line);padding:16px}
+  .step-num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--brass);font-size:12px;font-weight:700}
+  .step h4{margin:10px 0 4px;font-size:14px;letter-spacing:0.06em;text-transform:uppercase}
+  .step p{margin:0;font-size:13.5px;color:var(--muted)}
+  .note{
+    background:var(--forest);color:var(--paper);padding:18px;border:1px solid #254032;
+    display:grid;gap:10px;
+  }
+  .note h4{margin:0;color:var(--brass);letter-spacing:0.12em;text-transform:uppercase;font-size:12px}
+  .note p{margin:0;color:#d9e2dc;font-size:14px}
+  .quote{
+    border-left:3px solid var(--brass);padding:10px 14px;background:rgba(255,255,255,0.06);font-style:italic
+  }
+  /* Waiting list */
+  .waitlist-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:22px;align-items:start}
+  .panel{background:white;border:1px solid var(--line);padding:18px}
+  .form-grid{display:grid;gap:12px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  label{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+  input, select, textarea{
+    width:100%;padding:11px 12px;border:1px solid var(--line);background:var(--paper);
+    font-family:inherit;font-size:14px;color:var(--ink);outline:none;
+  }
+  input:focus, select:focus, textarea:focus{border-color:var(--brass2);background:white}
+  textarea{resize:vertical;min-height:84px}
+  .help{font-size:12px;color:var(--muted)}
+  .error{font-size:12px;color:var(--error);display:none;margin-top:6px}
+  .field.invalid input, .field.invalid select, .field.invalid textarea{border-color:var(--error);background:#fdf4f4}
+  .field.invalid .error{display:block}
+  .inline-check{display:flex;gap:10px;align-items:start;font-size:13px;color:#2b332f}
+  .inline-check input{width:auto;margin-top:3px}
+  .success{
+    display:none;background:#f1f7f1;border:1px solid #cfe5cf;padding:14px;
+  }
+  .success h4{margin:0 0 4px;color:#204020}
+  .success p{margin:0;font-size:13.5px;color:#2f4a2f}
+  .aside-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+  .aside-list li{display:flex;gap:12px;align-items:start;font-size:14px;color:#2b332f}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--brass);margin-top:8px;flex:0 0 8px}
+  .queue{
+    margin-top:14px;border:1px dashed var(--line);background:var(--paper);padding:12px;
+    display:flex;justify-content:space-between;gap:12px;align-items:center;
+  }
+  .queue strong{font-size:20px}
+  /* Footer */
+  footer{padding:22px 0;color:var(--muted)}
+  .foot-grid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:start}
+  .foot-grid p{margin:0;font-size:13px}
+  @media (max-width: 860px){
+    h1{font-size:42px}
+    .hero-grid, .process-grid, .waitlist-grid{grid-template-columns:1fr}
+    .collection{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .row{grid-template-columns:1fr}
+    .nav{display:none}
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="Wren and Aldous home">
+        <span class="mark">W/A</span>
+        <span>
+          <span class="brand-name">Wren &amp; Aldous</span>
+          <span class="brand-sub">Ebonite makers — Est. 2017</span>
+        </span>
+      </a>
+      <nav class="nav sans" aria-label="Primary">
+        <a href="#collection">Collection</a>
+        <a href="#process">Process</a>
+        <a href="#waiting-list">Waiting list</a>
+      </nav>
+      <a class="btn sans" href="#waiting-list">Join the wait — 14 weeks</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow sans"><i></i> Hand-turned on a lathe in Sheffield · 300 per year</div>
+            <h1>Pens made <em>to your hand,</em> not just your desk.</h1>
+            <p class="lead">We turn Japanese ebonite by hand, one at a time. Each pen is numbered, polished for days, and the nib is ground to match your handwriting — pressure, angle, speed — so it feels broken in from the first word.</p>
+            <div class="hero-actions sans">
+              <a class="btn" href="#waiting-list">Join the waiting list</a>
+              <a class="btn btn-light" href="#collection">See the three forms</a>
+            </div>
+            <div class="stats sans">
+              <div class="stat"><strong>300<span style="font-weight:400;color:var(--muted)">/yr</span></strong><span>Numbered &amp; logged</span></div>
+              <div class="stat"><strong>£480 – £2,200</strong><span>Three forms</span></div>
+              <div class="stat"><strong>14 weeks</strong><span>Current wait</span></div>
+            </div>
+            <p class="help sans" style="margin-top:10px">No stock drops. No rush orders. We work in order of the list and grind each nib to the buyer.</p>
+          </div>
+
+          <div class="hero-visual">
+            <div class="pen-card">
+              <div class="pen-illustration" aria-hidden="true">
+                <div class="pen-shape"></div>
+              </div>
+              <div class="pen-meta">
+                <div>
+                  <h3 class="sans">No. 273 / 300 — 2026</h3>
+                  <p>Black ebonite, 14k nib ground to a soft medium. For a left-handed journal writer.</p>
+                </div>
+                <span class="tag sans">On the lathe this week</span>
+              </div>
+            </div>
+            <p class="sans" style="color:#aeb9c7;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;margin:12px 0 0">Collectors and everyday writers welcome — left, right, heavy or light hand.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="collection">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker sans">The collection</div>
+            <h2>Three forms. Same patience.</h2>
+          </div>
+          <p>All are solid ebonite — warm to the touch, never cold like resin. We don’t plate or coat it; ebonite develops a soft lustre with use. Each pen is turned, threaded, and polished by us.</p>
+        </div>
+
+        <div class="collection">
+          <article class="card">
+            <div class="card-visual">
+              <span class="chip sans">Numbered</span><span class="price sans">from £480</span>
+              <div class="ebonite-rod i1" aria-hidden="true"></div>
+            </div>
+            <h3>Wren — The Writer</h3>
+            <p>Slim, light, and balanced for long sessions. Capped 138mm, 18g. Best for journals, letters, and small hands.</p>
+            <div class="specs sans"><span class="spec">Black ebonite</span><span class="spec">JoWo 14k #6</span><span class="spec">Cartridge / converter</span></div>
+          </article>
+
+          <article class="card">
+            <div class="card-visual">
+              <span class="chip sans">Limited ebonite</span><span class="price sans">from £1,050</span>
+              <div class="ebonite-rod i2" aria-hidden="true"></div>
+            </div>
+            <h3>Aldous — The Oversize</h3>
+            <p>Presence without weight. Capped 152mm, 28g. Large ink window, double broad ebonite feed for generous flow.</p>
+            <div class="specs sans"><span class="spec">Rippled ebonite</span><span class="spec">14k large #6</span><span class="spec">Eyedropper + converter</span></div>
+          </article>
+
+          <article class="card">
+            <div class="card-visual">
+              <span class="chip sans">Bespoke grind</span><span class="price sans">from £2,200</span>
+              <div class="ebonite-rod i3" aria-hidden="true"></div>
+            </div>
+            <h3>No. 1 — The Commission</h3>
+            <p>Built around your handwriting. Send samples; we grind the nib — architect, italic, needlepoint, left-oblique — and tune flow.</p>
+            <div class="specs sans"><span class="spec">Mottled ebonite</span><span class="spec">Hand-ground 14k</span><span class="spec">Fitted to your hand</span></div>
+          </article>
+        </div>
+        <p class="help sans" style="margin-top:10px">Every pen is engraved “W&A — No. XXX/300 — Year” on the barrel end. No two numbers repeat.</p>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="wrap">
+        <div class="process-grid">
+          <div>
+            <div class="kicker sans">How it’s made</div>
+            <h2 style="font-size:34px;margin:0;letter-spacing:-0.02em;line-height:1">Ebonite, brass, and time.</h2>
+            <p style="color:var(--muted)">We buy rods of Japanese hard rubber and do the rest at the lathe. No outsourcing, no injection moulding. One maker, one pen at a time.</p>
+            <div class="steps">
+              <div class="step"><div class="step-num sans">1</div><h4 class="sans">Turned</h4><p>Cap, barrel and section cut from solid ebonite. Threads cut by hand on the lathe for a soft, vacuum-like seal.</p></div>
+              <div class="step"><div class="step-num sans">2</div><h4 class="sans">Polished</h4><p>Wet-sanded through 12 grades, then polished for two days. Ebonite warms in the hand and smells faintly of sulphur.</p></div>
+              <div class="step"><div class="step-num sans">3</div><h4 class="sans">Ground to you</h4><p>We study your writing sample under magnification and grind the 14k nib to your angle, pressure, and speed. Left-handed? Heavy hand? We adjust.</p></div>
+              <div class="step"><div class="step-num sans">4</div><h4 class="sans">Numbered</h4><p>Engraved, logged in the book, and ink-tested for three days before it leaves. 300 a year, no more.</p></div>
+            </div>
+          </div>
+          <div class="note">
+            <h4 class="sans">For collectors &amp; writers</h4>
+            <p>Whether you fill notebooks daily or keep pens uncapped in a case, ebonite rewards use — it polishes where you hold it and takes on a quiet patina. We service every pen we make.</p>
+            <div class="quote">“My Wren has out-written three of my other pens combined. The nib just knew my hand.” — S. Patel, owner of No. 184, 2024</div>
+            <p class="sans" style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--brass)">14-week wait · Deposit taken on commission · Balance on completion</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="waiting-list">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker sans">The waiting list</div>
+            <h2>Join the list. We’ll write to you.</h2>
+          </div>
+          <p>The form below holds your place in the queue. We reply personally within 2–3 days to confirm your preferences and nib grind.</p>
+        </div>
+
+        <div class="waitlist-grid">
+          <div class="panel">
+            <div class="success" id="success" role="status" aria-live="polite">
+              <h4 class="sans">You’re on the list — thank you.</h4>
+              <p>Reference: <strong id="refCode" class="mono"></strong> · Position: <strong id="posOut"></strong> · Current wait: <strong>14 weeks</strong> from confirmation. We’ve saved your request on this device and will be in touch at the email you gave. No payment is taken now.</p>
+              <p class="help sans" style="margin-top:8px">Want to amend your nib? Reply to our confirmation email with a new writing sample.</p>
+            </div>
+
+            <form id="waitForm" class="form-grid sans" novalidate>
+              <div class="row">
+                <div class="field" id="f-name"><label for="name">Full name *</label><input id="name" name="name" autocomplete="name" placeholder="A. Writer" required><div class="error">Please enter your name.</div></div>
+                <div class="field" id="f-email"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><div class="error">Please enter a valid email.</div></div>
+              </div>
+
+              <div class="row">
+                <div class="field" id="f-model"><label for="model">Preferred form *</label>
+                  <select id="model" name="model" required>
+                    <option value="">Choose one</option>
+                    <option value="Wren — The Writer (from £480)">Wren — The Writer (from £480)</option>
+                    <option value="Aldous — The Oversize (from £1,050)">Aldous — The Oversize (from £1,050)</option>
+                    <option value="No.1 — The Commission (from £2,200)">No. 1 — The Commission (from £2,200)</option>
+                    <option value="Undecided — advise me">Undecided — advise me</option>
+                  </select><div class="error">Please choose a form.</div>
+                </div>
+                <div class="field" id="f-hand"><label for="hand">Writing hand *</label>
+                  <select id="hand" name="hand" required>
+                    <option value="">Select</option>
+                    <option>Right-handed</option><option>Left-handed</option><option>Ambidextrous</option>
+                  </select><div class="error">Please select your writing hand.</div>
+                </div>
+              </div>
+
+              <div class="field" id="f-nib"><label for="nib">Nib &amp; grind wishes</label>
+                <select id="nib" name="nib">
+                  <option value="">Advise me after seeing my sample</option>
+                  <option>Extra-fine — needlepoint</option><option>Fine — everyday</option><option>Medium — soft journal</option><option>Broad — wet writer</option><option>Architect / italic</option><option>Left-oblique</option>
+                </select>
+              </div>
+
+              <div class="field" id="f-sample"><label for="sample">Tell us about your handwriting</label><textarea id="sample" name="sample" placeholder="e.g. Small, fast cursive; heavy pressure; I journal for an hour each evening. Or paste a link to a photo of a writing sample — we’ll ask for one by email."></textarea><div class="help">We grind each nib to you. The more you share — size, speed, pressure, paper — the better the fit.</div></div>
+
+              <label class="inline-check"><input type="checkbox" id="consent" required> <span>I understand this is a waiting list (current wait 14 weeks). Wren &amp; Aldous will email me to confirm my commission. No payment is taken today. <span aria-hidden="true">*</span></span></label>
+              <div class="field" id="f-consent"><div class="error">Please confirm to join the list.</div></div>
+
+              <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:4px">
+                <button class="btn btn-brass" type="submit">Join the waiting list</button>
+                <span class="help">300 pens a year · Numbered · Sheffield, UK</span>
+              </div>
+              <p class="help" style="margin:0">By joining, you agree we may store your details to manage the queue. We never sell your data. Unsubscribe any time.</p>
+            </form>
+          </div>
+
+          <div class="panel" style="background:var(--paper2)">
+            <h3 style="margin:0 0 6px">What happens next</h3>
+            <ul class="aside-list sans">
+              <li><span class="dot"></span><span><strong>Day 1–3:</strong> We email you personally to confirm place, model, and nib. We’ll ask for a one-page writing sample (photo is fine).</span></li>
+              <li><span class="dot"></span><span><strong>Week 2:</strong> We invite you to approve ebonite choice and quote final price (£480–£2,200 depending on form and nib work).</span></li>
+              <li><span class="dot"></span><span><strong>Week 14:</strong> Your pen is turned, polished, ground, and ink-tested. We send video of it writing before dispatch.</span></li>
+              <li><span class="dot"></span><span><strong>After:</strong> Free regrind within 60 days if the fit isn’t right. Service for life for original owners.</span></li>
+            </ul>
+            <div class="queue sans">
+              <div><span class="help" style="display:block;letter-spacing:0.1em;text-transform:uppercase">Current queue on this device</span><strong id="queueCount" class="mono">0 joined</strong></div>
+              <span class="tag" style="background:var(--ink);color:var(--brass);border-color:var(--ink)">14-WEEK WAIT</span>
+            </div>
+            <p class="help sans" style="margin-top:10px">Questions? Write to <a href="mailto:hello@wrenandaldous.example">hello@wrenandaldous.example</a> — we answer every email ourselves.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-grid sans">
+      <div>
+        <strong style="letter-spacing:0.12em;text-transform:uppercase;color:var(--ink)">Wren &amp; Aldous</strong>
+        <p>Handmade ebonite fountain pens. 300 a year, numbered. Ground to your handwriting.<br>Workshop: Sheffield, South Yorkshire, UK. By appointment only.</p>
+      </div>
+      <div style="text-align:right">
+        <p>© 2026 Wren &amp; Aldous — Makers, not retailers.<br><span class="mono" style="font-size:12px">No. 274 next on the lathe.</span></p>
+      </div>
+    </div>
+  </footer>
+
+<script>
+(function(){
+  const form = document.getElementById('waitForm');
+  const success = document.getElementById('success');
+  const refCode = document.getElementById('refCode');
+  const posOut = document.getElementById('posOut');
+  const queueCount = document.getElementById('queueCount');
+  const STORAGE_KEY = 'wrenAldousQueue';
+
+  function loadQueue(){
+    try{ return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch(e){ return []; }
+  }
+  function saveQueue(q){ localStorage.setItem(STORAGE_KEY, JSON.stringify(q)); }
+  function renderQueue(){
+    const q = loadQueue();
+    queueCount.textContent = q.length + (q.length===1 ? ' joined' : ' joined');
+  }
+  renderQueue();
+
+  function setInvalid(id, on){
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.classList.toggle('invalid', on);
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    let valid = true;
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const model = document.getElementById('model').value;
+    const hand = document.getElementById('hand').value;
+    const consent = document.getElementById('consent').checked;
+
+    setInvalid('f-name', !name); if(!name) valid=false;
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    setInvalid('f-email', !emailOk); if(!emailOk) valid=false;
+    setInvalid('f-model', !model); if(!model) valid=false;
+    setInvalid('f-hand', !hand); if(!hand) valid=false;
+    setInvalid('f-consent', !consent); if(!consent) valid=false;
+
+    if(!valid) return;
+
+    const nib = document.getElementById('nib').value;
+    const sample = document.getElementById('sample').value.trim();
+    const q = loadQueue();
+    const ref = 'WA-' + new Date().getFullYear() + '-' + String(q.length+1).padStart(3,'0') + '-' + Math.random().toString(36).slice(2,5).toUpperCase();
+    q.push({ref, name, email, model, hand, nib, sample, at: new Date().toISOString()});
+    saveQueue(q);
+    refCode.textContent = ref;
+    posOut.textContent = '#' + q.length;
+    success.style.display = 'block';
+    form.style.display = 'none';
+    renderQueue();
+    success.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  // clear invalid on input
+  form.addEventListener('input', function(e){
+    const field = e.target.closest('.field');
+    if(field) field.classList.remove('invalid');
+  });
+  form.addEventListener('change', function(e){
+    const field = e.target.closest('.field');
+    if(field) field.classList.remove('invalid');
+    if(e.target.id==='consent') document.getElementById('f-consent').classList.remove('invalid');
+  });
+})();
+</script>
+</body>
+</html>

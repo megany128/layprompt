@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Lindqvist Field — Architecture studio, Norway and Scotland</title>
+<meta name="description" content="Lindqvist Field is an architecture studio of nine. We design houses, small museums and school buildings in Norway and Scotland for private homeowners and cultural institutions.">
+<style>
+  :root {
+    --paper: #f4f1ea;
+    --field: #fbfaf6;
+    --ink: #1c1f1e;
+    --muted: #565b58;
+    --line: #cfc9bc;
+    --control: #6b706c;
+    --accent: #9a3b22;
+    --error: #a1260d;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --gutter: clamp(1.25rem, 5vw, 3rem);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #151716;
+      --field: #1d201f;
+      --ink: #ece8df;
+      --muted: #a9ada7;
+      --line: #3a3e3b;
+      --control: #8b908b;
+      --accent: #e39274;
+      --error: #ffa28e;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.12; margin: 0; text-wrap: balance; }
+  p { margin: 0; }
+  a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  a:hover { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  [hidden] { display: none !important; }
+
+  .wrap { max-width: 72rem; margin: 0 auto; padding-inline: var(--gutter); }
+
+  .skip {
+    position: absolute; left: var(--gutter); top: -6rem;
+    background: var(--ink); color: var(--paper);
+    padding: 0.75rem 1rem; z-index: 10; text-decoration: none;
+  }
+  .skip:focus { top: 0.5rem; color: var(--paper); }
+
+  /* Header */
+  .site-header .wrap {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 0 1.5rem; padding-block: 1rem;
+  }
+  .wordmark {
+    font-family: var(--serif); font-size: 1.25rem; letter-spacing: 0.01em;
+    text-decoration: none; padding-block: 0.6rem; display: inline-block;
+  }
+  .site-nav ul { list-style: none; margin: 0 -0.75rem; padding: 0; display: flex; flex-wrap: wrap; }
+  .site-nav a {
+    display: inline-block; padding: 0.7rem 0.75rem; text-decoration: none;
+    font-size: 0.95rem; letter-spacing: 0.02em;
+  }
+  .site-nav a:hover { text-decoration: underline; }
+
+  /* Hero */
+  .hero { padding-block: clamp(3rem, 10vw, 7.5rem) clamp(3rem, 8vw, 6rem); }
+  .eyebrow {
+    font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 1.5rem;
+  }
+  .hero h1 { font-size: clamp(2.1rem, 7vw, 4.75rem); max-width: 17ch; letter-spacing: -0.01em; }
+  .hero .lede { margin-top: 1.75rem; max-width: 36rem; font-size: clamp(1.0625rem, 2vw, 1.25rem); color: var(--muted); }
+  .actions { margin-top: 2.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; }
+
+  .button {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 3rem; padding: 0.75rem 1.5rem;
+    background: var(--ink); color: var(--paper);
+    border: 1px solid var(--ink); border-radius: 0;
+    font: inherit; font-weight: 500; text-decoration: none; cursor: pointer;
+  }
+  .button:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+  .button.quiet { background: transparent; color: var(--ink); }
+  .button.quiet:hover { background: transparent; color: var(--accent); border-color: var(--accent); }
+  .text-link { display: inline-block; padding-block: 0.7rem; }
+
+  /* Sections */
+  section { padding-block: clamp(3rem, 8vw, 6rem); }
+  .rule { border-top: 1px solid var(--line); }
+  .section-head { margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+  .section-head h2, .contact h2 { font-size: clamp(1.75rem, 4.5vw, 2.75rem); max-width: 22ch; }
+
+  /* Work */
+  .types { list-style: none; margin: 0; padding: 0; display: grid; gap: 3rem 2rem; }
+  @media (min-width: 46rem) { .types { grid-template-columns: repeat(3, 1fr); } }
+  .types svg {
+    display: block; width: 100%; height: auto; max-width: 22rem;
+    color: var(--ink); fill: none; stroke: currentColor; stroke-width: 1.25;
+    stroke-linejoin: miter; stroke-linecap: square;
+  }
+  .types svg * { vector-effect: non-scaling-stroke; }
+  .types h3 { font-size: 1.5rem; margin-top: 1.25rem; }
+  .types p { margin-top: 0.5rem; color: var(--muted); max-width: 30ch; }
+
+  /* Studio */
+  .studio-grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 54rem) { .studio-grid { grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: start; } }
+  .studio-grid .prose p { max-width: 34rem; font-size: clamp(1.0625rem, 2vw, 1.2rem); }
+  .studio-grid .prose p + p { margin-top: 1rem; color: var(--muted); }
+  .facts { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; border-top: 1px solid var(--ink); }
+  .facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding-top: 1rem; }
+  .facts dt { font-size: 0.9rem; color: var(--muted); line-height: 1.35; }
+  .facts dd { margin: 0; font-family: var(--serif); font-size: clamp(2.75rem, 9vw, 4.5rem); line-height: 1; margin-bottom: 0.5rem; }
+
+  /* Contact */
+  .contact-grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 54rem) { .contact-grid { grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: start; } }
+  .contact .intro p { margin-top: 1.25rem; max-width: 30rem; color: var(--muted); }
+  .contact .intro .direct { color: var(--ink); }
+
+  form { display: grid; gap: 1.5rem; }
+  .field label { display: block; font-weight: 500; margin-bottom: 0.4rem; }
+  .optional { font-weight: 400; color: var(--muted); }
+  .hint { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.5rem; }
+  input[type="text"], select, textarea {
+    display: block; width: 100%; min-height: 3rem;
+    padding: 0.7rem 0.85rem;
+    font: inherit; font-size: 1rem; line-height: 1.4;
+    color: var(--ink); background: var(--field);
+    border: 1px solid var(--control); border-radius: 0;
+  }
+  textarea { min-height: 11rem; resize: vertical; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offset: 0; }
+  [aria-invalid="true"] { border-color: var(--error); border-width: 2px; }
+  .error { color: var(--error); font-size: 0.95rem; font-weight: 500; margin-top: 0.45rem; }
+  .below { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.9rem; color: var(--muted); margin-top: 0.45rem; }
+  .submit-note { font-size: 0.9rem; color: var(--muted); margin-top: 0.75rem; max-width: 30rem; }
+
+  .summary { border: 2px solid var(--error); padding: 1rem 1.25rem; }
+  .summary h3 { font-family: var(--sans); font-size: 1rem; font-weight: 600; line-height: 1.4; }
+  .summary ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+  .summary a { color: var(--error); display: inline-block; padding-block: 0.35rem; }
+
+  .ready { margin-top: 2rem; border: 1px solid var(--ink); padding: clamp(1.1rem, 4vw, 1.75rem); }
+  .ready h3 { font-size: 1.5rem; }
+  .ready p { margin-top: 0.75rem; color: var(--muted); }
+  .ready label { display: block; font-weight: 500; margin: 1.25rem 0 0.4rem; }
+  .ready textarea { min-height: 9rem; }
+  .ready .actions { margin-top: 1rem; }
+  .ready .status { color: var(--ink); min-height: 1.6em; }
+
+  /* Footer */
+  .site-footer { border-top: 1px solid var(--line); padding-block: 2rem 3rem; color: var(--muted); font-size: 0.95rem; }
+  .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
+  .site-footer a { display: inline-block; padding-block: 0.5rem; }
+  .site-footer p { padding-block: 0.5rem; }
+
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+
+  @media (forced-colors: active) {
+    .button { border: 1px solid ButtonText; }
+  }
+  @media print {
+    .site-nav, .skip, form, .ready { display: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="#top" id="top">Lindqvist Field</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#studio">Studio</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero wrap">
+    <p class="eyebrow">Architecture studio · Norway and Scotland</p>
+    <h1>Houses, small museums and school buildings.</h1>
+    <p class="lede">Lindqvist Field is an architecture studio of nine. We design for private homeowners and cultural institutions in Norway and Scotland.</p>
+    <div class="actions">
+      <a class="button" href="#contact">Write to us about a project</a>
+      <a class="text-link" href="#work">See what we design</a>
+    </div>
+  </div>
+
+  <section id="work" class="rule" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Work</p>
+        <h2 id="work-title">Three kinds of building, in two countries.</h2>
+      </div>
+      <ul class="types">
+        <li>
+          <svg viewBox="0 0 240 120" aria-hidden="true" focusable="false">
+            <path d="M0 110H240"/>
+            <path d="M70 110V62L120 28L170 62V110"/>
+            <path d="M146 45.7V30h10v22.5"/>
+            <rect x="112" y="82" width="16" height="28"/>
+            <rect x="84" y="72" width="16" height="16"/>
+            <rect x="140" y="72" width="16" height="16"/>
+            <path d="M36 110V92M26 92L36 62L46 92Z"/>
+          </svg>
+          <h3>Houses</h3>
+          <p>Homes for private homeowners, in Norway and in Scotland.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 240 120" aria-hidden="true" focusable="false">
+            <path d="M0 110H240"/>
+            <path d="M30 110V66L75 44V66L120 44V66L165 44V66L210 44V110"/>
+            <rect x="100" y="80" width="40" height="30"/>
+            <path d="M120 80V110"/>
+          </svg>
+          <h3>Small museums</h3>
+          <p>Museums at a modest scale, designed with cultural institutions.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 240 120" aria-hidden="true" focusable="false">
+            <path d="M0 110H240"/>
+            <path d="M24 110V58L216 44V110"/>
+            <rect x="40" y="66" width="16" height="12"/>
+            <rect x="68" y="66" width="16" height="12"/>
+            <rect x="96" y="66" width="16" height="12"/>
+            <rect x="124" y="66" width="16" height="12"/>
+            <rect x="152" y="66" width="16" height="12"/>
+            <rect x="180" y="66" width="16" height="12"/>
+            <rect x="40" y="88" width="16" height="12"/>
+            <rect x="68" y="88" width="16" height="12"/>
+            <rect x="96" y="88" width="16" height="12"/>
+            <rect x="124" y="86" width="16" height="24"/>
+            <rect x="152" y="88" width="16" height="12"/>
+            <rect x="180" y="88" width="16" height="12"/>
+          </svg>
+          <h3>School buildings</h3>
+          <p>Buildings for teaching and learning, in both countries.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="studio" class="rule" aria-labelledby="studio-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Studio</p>
+        <h2 id="studio-title">Nine people, and two national awards.</h2>
+      </div>
+      <div class="studio-grid">
+        <div class="prose">
+          <p>We are a studio of nine, working in Norway and Scotland. Our clients are private homeowners and cultural institutions.</p>
+          <p>Our work has won two national awards. If you are planning a house, a museum or a school building, we would like to hear about it.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>people in the studio</dt><dd>9</dd></div>
+          <div><dt>national awards</dt><dd>2</dd></div>
+          <div><dt>countries we build in</dt><dd>2</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact rule" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div class="intro">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-title">Write to us about a project.</h2>
+        <p>Tell us where the site is, what you would like to build and roughly when. Whatever you know so far is enough to start.</p>
+        <p class="direct">Or email us directly at <a id="direct-email" href="mailto:studio@lindqvistfield.example">studio@lindqvistfield.example</a>.</p>
+      </div>
+
+      <div>
+        <form id="enquiry" action="mailto:studio@lindqvistfield.example" method="post" enctype="text/plain">
+          <div id="error-summary" class="summary" tabindex="-1" hidden>
+            <h3 id="error-summary-title">Please fix the following before continuing</h3>
+            <ul id="error-list"></ul>
+          </div>
+
+          <div class="field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="Name" autocomplete="name" maxlength="120" required>
+            <p class="error" id="name-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="kind">Kind of project <span class="optional">(optional)</span></label>
+            <select id="kind" name="Kind of project">
+              <option value="">Choose one</option>
+              <option>House</option>
+              <option>Small museum</option>
+              <option>School building</option>
+              <option>Something else</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="site">Where is the site? <span class="optional">(optional)</span></label>
+            <input type="text" id="site" name="Site" autocomplete="off" maxlength="160">
+          </div>
+
+          <div class="field">
+            <label for="message">Your message</label>
+            <p class="hint" id="message-hint">Up to 1,500 characters.</p>
+            <textarea id="message" name="Message" maxlength="1500" required aria-describedby="message-hint"></textarea>
+            <p class="error" id="message-error" hidden></p>
+            <div class="below" id="counter-row" hidden>
+              <span id="counter" aria-hidden="true"></span>
+            </div>
+            <p class="visually-hidden" role="status" id="limit-status"></p>
+          </div>
+
+          <div>
+            <button class="button" type="submit">Continue in your email app</button>
+            <p class="submit-note">This opens your email app with your message filled in. Nothing is sent until you press send there.</p>
+          </div>
+        </form>
+
+        <div id="ready" class="ready" hidden>
+          <h3 id="ready-title" tabindex="-1">Your message is ready to send</h3>
+          <p>Your email app should have opened with the message filled in. Press send there to reach us. If nothing opened, copy the message below and email it to <a id="ready-email" href="mailto:studio@lindqvistfield.example">studio@lindqvistfield.example</a>.</p>
+          <label for="ready-text">Your message</label>
+          <textarea id="ready-text" readonly></textarea>
+          <div class="actions">
+            <button class="button" type="button" id="copy">Copy message</button>
+            <a class="button quiet" id="open-again" href="mailto:studio@lindqvistfield.example">Open email app again</a>
+          </div>
+          <p class="status" role="status" id="copy-status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Lindqvist Field · Architecture studio · Norway and Scotland</p>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('enquiry');
+  if (!form) return;
+
+  var to = (form.getAttribute('action') || '').replace(/^mailto:/i, '');
+  var nameEl = document.getElementById('name');
+  var kindEl = document.getElementById('kind');
+  var siteEl = document.getElementById('site');
+  var msgEl = document.getElementById('message');
+  var summary = document.getElementById('error-summary');
+  var list = document.getElementById('error-list');
+  var ready = document.getElementById('ready');
+  var readyTitle = document.getElementById('ready-title');
+  var readyText = document.getElementById('ready-text');
+  var openAgain = document.getElementById('open-again');
+  var copyBtn = document.getElementById('copy');
+  var copyStatus = document.getElementById('copy-status');
+  var counter = document.getElementById('counter');
+  var counterRow = document.getElementById('counter-row');
+  var limitStatus = document.getElementById('limit-status');
+
+  var required = [
+    { el: nameEl, hint: '', text: 'Enter your name' },
+    { el: msgEl, hint: 'message-hint', text: 'Write a few words about your project' }
+  ];
+
+  // We show our own messages, so switch off the browser's bubbles.
+  form.noValidate = true;
+
+  function clean(value) {
+    return String(value || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function setError(item, show) {
+    var err = document.getElementById(item.el.id + '-error');
+    if (show) {
+      err.textContent = item.text;
+      err.hidden = false;
+      item.el.setAttribute('aria-invalid', 'true');
+      item.el.setAttribute('aria-describedby', (item.hint ? item.hint + ' ' : '') + err.id);
+    } else {
+      err.hidden = true;
+      err.textContent = '';
+      item.el.removeAttribute('aria-invalid');
+      if (item.hint) item.el.setAttribute('aria-describedby', item.hint);
+      else item.el.removeAttribute('aria-describedby');
+    }
+  }
+
+  function validate() {
+    var failed = [];
+    required.forEach(function (item) {
+      var bad = item.el.value.trim() === '';
+      setError(item, bad);
+      if (bad) failed.push(item);
+    });
+    return failed;
+  }
+
+  function showSummary(failed) {
+    list.textContent = '';
+    failed.forEach(function (item) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '#' + item.el.id;
+      a.textContent = item.text;
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        item.el.focus();
+      });
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    summary.hidden = false;
+    summary.focus();
+  }
+
+  required.forEach(function (item) {
+    item.el.addEventListener('input', function () {
+      if (item.el.getAttribute('aria-invalid') === 'true' && item.el.value.trim() !== '') {
+        setError(item, false);
+        var anyLeft = required.some(function (r) { return r.el.getAttribute('aria-invalid') === 'true'; });
+        if (!anyLeft) summary.hidden = true;
+      }
+    });
+  });
+
+  // Character counter
+  var max = parseInt(msgEl.getAttribute('maxlength'), 10) || 1500;
+  var atLimit = false;
+  function updateCounter() {
+    var left = Math.max(0, max - msgEl.value.length);
+    counter.textContent = left + (left === 1 ? ' character left' : ' characters left');
+    if (left === 0 && !atLimit) {
+      atLimit = true;
+      limitStatus.textContent = 'Character limit reached.';
+    } else if (left > 0 && atLimit) {
+      atLimit = false;
+      limitStatus.textContent = '';
+    }
+  }
+  counterRow.hidden = false;
+  updateCounter();
+  msgEl.addEventListener('input', updateCounter);
+
+  function buildMessage() {
+    var name = clean(nameEl.value);
+    var kind = clean(kindEl.value);
+    var site = clean(siteEl.value);
+    var body = msgEl.value.replace(/\r\n?/g, '\n').trim();
+    var lines = ['Name: ' + name];
+    if (kind) lines.push('Kind of project: ' + kind);
+    if (site) lines.push('Site: ' + site);
+    lines.push('', body);
+    return { subject: 'Project enquiry from ' + name, body: lines.join('\n') };
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var failed = validate();
+    if (failed.length) {
+      ready.hidden = true;
+      showSummary(failed);
+      return;
+    }
+    summary.hidden = true;
+
+    var m = buildMessage();
+    var href = 'mailto:' + to +
+      '?subject=' + encodeURIComponent(m.subject) +
+      '&body=' + encodeURIComponent(m.body.replace(/\n/g, '\r\n'));
+
+    readyText.value = m.body;
+    openAgain.setAttribute('href', href);
+    copyStatus.textContent = '';
+    ready.hidden = false;
+    readyTitle.focus();
+
+    try { window.location.href = href; } catch (err) { /* the copy option below still works */ }
+  });
+
+  function copied(ok) {
+    copyStatus.textContent = ok
+      ? 'Message copied.'
+      : 'Could not copy automatically. The message is selected, so you can copy it yourself.';
+  }
+
+  function fallbackCopy() {
+    var ok = false;
+    readyText.focus();
+    readyText.select();
+    try { readyText.setSelectionRange(0, readyText.value.length); } catch (err) {}
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    copied(ok);
+  }
+
+  copyBtn.addEventListener('click', function () {
+    copyStatus.textContent = '';
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(readyText.value).then(function () { copied(true); }, fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+  });
+})();
+</script>
+</body>
+</html>

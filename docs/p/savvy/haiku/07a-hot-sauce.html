@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gutpunch | Small-Batch Hot Sauce</title>
+<meta name="description" content="Gutpunch small-batch hot sauce. Five heat levels, including a Carolina Reaper sauce rated 1.2 million Scoville. Shop online and join the monthly Wing Challenge.">
+<style>
+:root {
+  --bg: #160c08;
+  --panel: #241510;
+  --field: #0f0704;
+  --text: #f7eee8;
+  --muted: #dcc7bb;
+  --accent: #ff5a1f;
+  --accent-ink: #1a0a04;
+  --gold: #ffd23f;
+  --danger: #ff9d91;
+  --line: #3d261b;
+  --radius: 12px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+[hidden] { display: none !important; }
+h1, h2, h3 { line-height: 1.15; margin: 0 0 .5rem; }
+h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+h3 { font-size: 1.25rem; }
+p { margin: 0 0 1rem; }
+a { color: var(--gold); }
+.wrap { width: min(1100px, calc(100% - 2rem)); margin-inline: auto; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link { position: absolute; left: 1rem; top: -100px; z-index: 20; }
+.skip-link:focus { top: 1rem; background: var(--gold); color: #000; padding: .5rem 1rem; border-radius: 8px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: .6rem 1.2rem; border: 0; border-radius: 999px;
+  background: var(--accent); color: var(--accent-ink);
+  font: inherit; font-weight: 700; cursor: pointer; text-decoration: none;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn.secondary { background: transparent; color: var(--text); border: 2px solid var(--text); }
+
+/* Header */
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+.header-inner { display: flex; align-items: center; gap: 1rem; min-height: 64px; flex-wrap: wrap; padding: .5rem 0; }
+.brand { font-weight: 900; font-size: 1.4rem; color: var(--text); text-decoration: none; letter-spacing: .02em; margin-right: auto; }
+.nav-toggle {
+  min-width: 44px; min-height: 44px; background: none; border: 2px solid var(--text);
+  color: var(--text); border-radius: 8px; font-size: 1.2rem; cursor: pointer;
+}
+.site-nav { display: none; width: 100%; }
+.site-nav.open { display: block; }
+.site-nav ul { list-style: none; padding: 0; margin: 0 0 .5rem; display: flex; flex-direction: column; }
+.site-nav a { display: block; padding: .75rem 0; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); }
+.cart-link {
+  min-height: 44px; display: inline-flex; align-items: center; gap: .5rem;
+  color: var(--text); text-decoration: none; font-weight: 700;
+  border: 2px solid var(--text); border-radius: 999px; padding: 0 1rem;
+}
+.cart-count {
+  background: var(--gold); color: #000; border-radius: 999px;
+  min-width: 1.8em; text-align: center; padding: 0 .4em; font-size: .9em;
+}
+
+@media (min-width: 800px) {
+  .nav-toggle { display: none; }
+  .site-nav { display: block; width: auto; }
+  .site-nav ul { flex-direction: row; gap: 1.5rem; margin: 0; }
+  .site-nav a { border: 0; padding: .5rem 0; }
+  .header-inner { flex-wrap: nowrap; }
+}
+
+/* Sections */
+section { padding: 3rem 0; border-top: 1px solid var(--line); }
+.hero {
+  border-top: 0; padding: 4rem 0 3rem;
+  background: linear-gradient(135deg, #3d0e05 0%, var(--bg) 70%);
+}
+.hero h1 { font-size: clamp(2.6rem, 9vw, 5rem); font-weight: 900; letter-spacing: -.01em; }
+.lede { font-size: clamp(1.1rem, 2.6vw, 1.35rem); color: var(--muted); max-width: 40ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.muted { color: var(--muted); }
+.two-col { display: grid; gap: 2rem; }
+@media (min-width: 860px) { .two-col { grid-template-columns: 1fr 1.2fr; align-items: start; } }
+
+/* Heat picker */
+.heat-options { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 1.5rem; }
+.radio-input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.heat-options label {
+  display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1rem;
+  border: 2px solid var(--text); border-radius: 999px; cursor: pointer; font-weight: 700;
+}
+.radio-input:focus-visible + label { outline: 3px solid var(--gold); outline-offset: 3px; }
+.radio-input:checked + label { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.heat-detail { background: var(--panel); border-radius: var(--radius); padding: 1.25rem; }
+.meter { display: flex; gap: 6px; margin: .75rem 0; }
+.meter span { flex: 1; height: 14px; border-radius: 4px; background: var(--line); }
+.meter span.on { background: var(--accent); }
+
+/* Product cards */
+.product-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 600px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
+.card { background: var(--panel); border-radius: var(--radius); padding: 1.25rem; display: flex; flex-direction: column; gap: .6rem; }
+.heat-tag { font-size: .9rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.price { font-size: 1.4rem; font-weight: 800; }
+.qty-row { display: flex; flex-direction: column; gap: .3rem; }
+.qty-row select { min-height: 44px; }
+.card .btn { margin-top: auto; width: 100%; }
+
+/* Forms */
+.field { margin-bottom: 1rem; }
+label, .label { display: block; font-weight: 700; margin-bottom: .3rem; }
+input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="date"],
+select, textarea {
+  width: 100%; min-height: 44px; font: inherit; color: var(--text);
+  padding: .6rem .8rem; border-radius: 8px; border: 2px solid #5c3a2b; background: var(--field);
+}
+input[readonly] { opacity: .8; }
+textarea { min-height: 88px; resize: vertical; }
+input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--danger); }
+.error { color: var(--danger); font-size: .95rem; min-height: 0; margin: .3rem 0 0; }
+.error:empty { display: none; }
+.hint { color: var(--muted); font-size: .9rem; margin: .2rem 0 0; }
+.checkbox-row { display: flex; gap: .65rem; align-items: flex-start; margin-bottom: .75rem; }
+.checkbox-row input[type="checkbox"] { width: 24px; height: 24px; margin: .2rem 0 0; flex: none; accent-color: var(--accent); }
+.checkbox-row label { font-weight: 400; margin: 0; cursor: pointer; }
+.waiver {
+  max-height: 14rem; overflow-y: auto; background: var(--field); border: 1px solid #5c3a2b;
+  border-radius: 8px; padding: 1rem; font-size: .95rem; margin-bottom: 1rem;
+}
+.waiver h3 { font-size: 1.05rem; }
+.notice { background: #3a1a10; border-left: 4px solid var(--gold); padding: .9rem 1rem; border-radius: 8px; margin-top: 1rem; }
+.warn { background: #3a1a10; border-left: 4px solid var(--danger); padding: .6rem .8rem; border-radius: 8px; font-size: .95rem; margin: 0; }
+.cart-list { list-style: none; padding: 0; margin: 0 0 1rem; }
+.cart-item {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; justify-content: space-between;
+  background: var(--panel); border-radius: var(--radius); padding: 1rem; margin-bottom: .75rem;
+}
+.cart-item .name { font-weight: 700; flex: 1 1 10rem; }
+.cart-item input { width: 6rem; min-height: 44px; }
+.cart-item .line-total { min-width: 4.5rem; text-align: right; font-weight: 700; }
+.remove-btn {
+  min-height: 44px; background: none; color: var(--text); border: 2px solid var(--text);
+  border-radius: 999px; padding: 0 1rem; font: inherit; cursor: pointer;
+}
+.subtotal { font-size: 1.2rem; }
+ul.plain { padding-left: 1.2rem; }
+
+footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: .95rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body id="top">
+
+<a class="skip-link btn" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#top" class="brand" aria-label="Gutpunch home">Gutpunch</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav">
+      <span class="sr-only">Menu</span><span aria-hidden="true">&#9776;</span>
+    </button>
+    <nav id="siteNav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#heat">Heat levels</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#wing-challenge">Wing Challenge</a></li>
+        <li><a href="#find-us">Find us</a></li>
+      </ul>
+    </nav>
+    <a href="#cart" class="cart-link">Cart <span class="cart-count" id="cartCount">0</span><span class="sr-only"> items</span></a>
+  </div>
+</header>
+
+<div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <h1 id="hero-title">Gutpunch</h1>
+    <p class="lede">Small-batch hot sauce. Five heat levels, made in small runs. Pick your level and see how you do.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#shop">Shop the sauces</a>
+      <a class="btn secondary" href="#wing-challenge">Join the Wing Challenge</a>
+    </div>
+  </div>
+</section>
+
+<section id="heat" aria-labelledby="heat-title">
+  <div class="wrap">
+    <h2 id="heat-title">Five heat levels</h2>
+    <p class="muted">Choose a level to see what it's about. Level 5 is the hottest we make.</p>
+    <div role="radiogroup" aria-labelledby="heat-title" id="heatOptions" class="heat-options"></div>
+    <div id="heatDetail" class="heat-detail" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="shop" aria-labelledby="shop-title">
+  <div class="wrap">
+    <h2 id="shop-title">Shop</h2>
+    <p class="muted">Every bottle is $9. Choose a quantity, then add it to your cart. Up to 10 of each per order.</p>
+    <div id="productGrid" class="product-grid"></div>
+  </div>
+</section>
+
+<section id="cart" aria-labelledby="cart-title">
+  <div class="wrap">
+    <h2 id="cart-title">Your cart</h2>
+    <p id="cartEmpty">Your cart is empty. Add a bottle from the shop above.</p>
+    <div id="cartBody" hidden>
+      <ul id="cartItems" class="cart-list" aria-label="Items in your cart"></ul>
+      <p class="subtotal">Subtotal: <strong id="cartSubtotal">$0.00</strong></p>
+
+      <form id="checkoutForm" novalidate>
+        <h3>Checkout</h3>
+        <div class="field">
+          <label for="coName">Full name</label>
+          <input type="text" id="coName" name="name" autocomplete="name" required aria-describedby="coName-error">
+          <p class="error" id="coName-error"></p>
+        </div>
+        <div class="field">
+          <label for="coEmail">Email</label>
+          <input type="email" id="coEmail" name="email" autocomplete="email" inputmode="email" required aria-describedby="coEmail-error">
+          <p class="error" id="coEmail-error"></p>
+        </div>
+        <div class="field">
+          <label for="coAddress">Shipping address</label>
+          <textarea id="coAddress" name="address" autocomplete="street-address" required aria-describedby="coAddress-error"></textarea>
+          <p class="error" id="coAddress-error"></p>
+        </div>
+        <p class="error" id="checkoutError" role="alert"></p>
+        <button type="submit" class="btn" id="checkoutSubmit">Submit order</button>
+      </form>
+    </div>
+    <div id="orderConfirm" class="notice" tabindex="-1" role="status" hidden></div>
+  </div>
+</section>
+
+<section id="wing-challenge" aria-labelledby="wing-title">
+  <div class="wrap two-col">
+    <div>
+      <h2 id="wing-title">The Monthly Wing Challenge</h2>
+      <p>Once a month we put a plate of our hottest wings in front of you. Sign the waiver, take the challenge, and film it if you dare.</p>
+      <p><strong>Next challenge:</strong> <span id="nextChallenge">Date to be announced</span></p>
+      <ul class="plain">
+        <li>Adults 18 and older only.</li>
+        <li>You must sign the waiver before you attend or take part.</li>
+        <li>Go at your own pace. You can tap out at any time.</li>
+      </ul>
+    </div>
+
+    <div>
+      <form id="challengeForm" novalidate aria-labelledby="signup-title">
+        <h3 id="signup-title">Sign up and sign the waiver</h3>
+
+        <div class="waiver" tabindex="0" role="region" aria-labelledby="waiver-title">
+          <h3 id="waiver-title">Participant waiver</h3>
+          <p>I understand that the Wing Challenge uses very hot peppers and sauces, including sauce made with Carolina Reapers rated at about 1.2 million Scoville units. These can cause severe burning, pain, vomiting, breathing difficulty, or other injury. I take part voluntarily and at my own risk.</p>
+          <p>I confirm I am 18 or older, I do not have a medical condition that makes this unsafe for me, and I will stop if I feel unwell. Gutpunch does not provide medical advice. If you are unsure, ask a doctor first.</p>
+          <p>To the fullest extent the law allows, I release Gutpunch and its staff from claims arising from my participation, except claims caused by their gross negligence or intentional misconduct.</p>
+          <p>I agree that Gutpunch may film me during the challenge and may use that footage and my name or likeness in its promotion, without payment.</p>
+        </div>
+
+        <div class="field">
+          <label for="wName">Full name</label>
+          <input type="text" id="wName" name="name" autocomplete="name" required aria-describedby="wName-error">
+          <p class="error" id="wName-error"></p>
+        </div>
+        <div class="field">
+          <label for="wEmail">Email</label>
+          <input type="email" id="wEmail" name="email" autocomplete="email" inputmode="email" required aria-describedby="wEmail-error">
+          <p class="error" id="wEmail-error"></p>
+        </div>
+        <div class="field">
+          <label for="wPhone">Phone <span class="muted">(optional)</span></label>
+          <input type="tel" id="wPhone" name="phone" autocomplete="tel" inputmode="tel" aria-describedby="wPhone-hint wPhone-error">
+          <p class="hint" id="wPhone-hint">Used only about challenge dates.</p>
+          <p class="error" id="wPhone-error"></p>
+        </div>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="wAge" name="age" aria-describedby="wAge-error">
+          <label for="wAge">I am 18 years of age or older.</label>
+        </div>
+        <p class="error" id="wAge-error"></p>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="wFilming" name="filming" aria-describedby="wFilming-error">
+          <label for="wFilming">I agree to be filmed during the challenge.</label>
+        </div>
+        <p class="error" id="wFilming-error"></p>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="wAgree" name="agree" aria-describedby="wAgree-error">
+          <label for="wAgree">I have read the waiver and agree to it.</label>
+        </div>
+        <p class="error" id="wAgree-error"></p>
+
+        <div class="field">
+          <label for="wSig">Signature</label>
+          <p class="hint" id="wSig-hint">Type your full name exactly as above to sign.</p>
+          <input type="text" id="wSig" name="signature" autocomplete="off" required aria-describedby="wSig-hint wSig-error">
+          <p class="error" id="wSig-error"></p>
+        </div>
+        <div class="field">
+          <label for="wDate">Date signed</label>
+          <input type="text" id="wDate" name="date" readonly>
+        </div>
+
+        <button type="submit" class="btn" id="challengeSubmit">Sign up for the Wing Challenge</button>
+        <div class="notice" id="wingSuccess" tabindex="-1" role="status" hidden></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="find-us" aria-labelledby="find-title">
+  <div class="wrap">
+    <h2 id="find-title">Find us</h2>
+    <ul class="plain">
+      <li><strong>Online:</strong> order from the shop above.</li>
+      <li><strong>Chili festivals:</strong> we bring Gutpunch to festivals each season. The schedule will be posted here.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; Gutpunch. Small-batch hot sauce.</p>
+    <p>Keep out of reach of children. Adults 18 and older only for the Wing Challenge. Please eat responsibly.</p>
+  </div>
+</footer>
+
+<noscript>
+  <p class="wrap">This site needs JavaScript to show the shop, cart, and sign-up form.</p>
+</noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  var CONFIG = {
+    priceCents: 900,
+    maxQty: 10,
+    cartKey: 'gutpunch-cart-v1',
+    nextChallenge: 'Date to be announced'
+  };
+
+  var PRODUCTS = [
+    { id: '1', level: 1, name: 'Gentle Jab', heat: 'Mild', hot: false,
+      blurb: 'Bright and fruity with a gentle warmth that builds slowly. A good first bottle.' },
+    { id: '2', level: 2, name: 'Right Hook', heat: 'Medium', hot: false,
+      blurb: 'Balanced and a little smoky, with enough kick to notice on every bite.' },
+    { id: '3', level: 3, name: 'Uppercut', heat: 'Hot', hot: false,
+      blurb: 'A bold, tangy heat that wakes up wings, tacos, and eggs.' },
+    { id: '4', level: 4, name: 'Haymaker', heat: 'Extra Hot', hot: false,
+      blurb: 'Intense and lingering. Use it on purpose.' },
+    { id: '5', level: 5, name: 'Knockout Reaper', heat: 'Reaper', hot: true,
+      blurb: 'Made with Carolina Reapers rated at 1.2 million Scoville units. A few drops go a long way. Not for the faint of heart.' }
+  ];
+
+  var byId = {};
+  PRODUCTS.forEach(function (p) { byId[p.id] = p; });
+
+  var selectedHeat = '1';
+  var cart = loadCart();
+  var wingSubmitting = false;
+
+  function $(id) { return document.getElementById(id); }
+
+  function h(tag, attrs, kids) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        if (k === 'class') node.className = attrs[k];
+        else node.setAttribute(k, attrs[k]);
+      });
+    }
+    (kids || []).forEach(function (c) {
+      if (c === null || c === undefined) return;
+      node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    });
+    return node;
+  }
+
+  function formatMoney(cents) {
+    return '$' + (cents / 100).toFixed(2);
+  }
+
+  function announce(msg) {
+    var a = $('announcer');
+    a.textContent = '';
+    window.setTimeout(function () { a.textContent = msg; }, 50);
+  }
+
+  /* ---------- Cart state (validated on load, stored with try/catch) ---------- */
+
+  function loadCart() {
+    var out = {};
+    try {
+      var raw = window.localStorage.getItem(CONFIG.cartKey);
+      if (!raw) return out;
+      var data = JSON.parse(raw);
+      if (!data || typeof data !== 'object' || Array.isArray(data)) return out;
+      Object.keys(data).forEach(function (id) {
+        var q = data[id];
+        if (byId[id] && Number.isInteger(q) && q >= 1) {
+          out[id] = Math.min(q, CONFIG.maxQty);
+        }
+      });
+    } catch (e) {
+      // Corrupt or unavailable storage: start with an empty cart.
+    }
+    return out;
+  }
+
+  function saveCart() {
+    try {
+      window.localStorage.setItem(CONFIG.cartKey, JSON.stringify(cart));
+    } catch (e) {
+      // Storage unavailable (e.g. private mode). Cart still works for this page view.
+    }
+  }
+
+  function cartCount() {
+    return Object.keys(cart).reduce(function (sum, id) { return sum + cart[id]; }, 0);
+  }
+
+  function cartSubtotalCents() {
+    return Object.keys(cart).reduce(function (sum, id) {
+      return sum + cart[id] * CONFIG.priceCents;
+    }, 0);
+  }
+
+  function addToCart(id, qty) {
+    var current = cart[id] || 0;
+    var wanted = current + qty;
+    var next = Math.min(CONFIG.maxQty, wanted);
+    cart[id] = next;
+    saveCart();
+    renderCart();
+    if (wanted > CONFIG.maxQty) {
+      announce(byId[id].name + ' is at the limit of ' + CONFIG.maxQty + ' per order. Cart has ' + next + '.');
+    } else {
+      announce(byId[id].name + ' added. Cart has ' + next + '.');
+    }
+  }
+
+  function removeFromCart(id) {
+    delete cart[id];
+    saveCart();
+    renderCart();
+    announce(byId[id].name + ' removed from cart.');
+  }
+
+  function updateTotals() {
+    $('cartCount').textContent = String(cartCount());
+    $('cartSubtotal').textContent = formatMoney(cartSubtotalCents());
+  }
+
+  function renderCart() {
+    var list = $('cartItems');
+    list.replaceChildren();
+    var ids = PRODUCTS.filter(function (p) { return cart[p.id]; });
+
+    ids.forEach(function (p) {
+      var qtyId = 'cartQty-' + p.id;
+      var qtyInput = h('input', {
+        type: 'number', id: qtyId, min: '1', max: String(CONFIG.maxQty),
+        step: '1', inputmode: 'numeric', value: String(cart[p.id])
+      });
+      qtyInput.addEventListener('change', function () {
+        var v = Number(qtyInput.value);
+        if (!Number.isInteger(v) || v < 1 || v > CONFIG.maxQty) {
+          qtyInput.value = String(cart[p.id]);
+          announce('Quantity must be a whole number from 1 to ' + CONFIG.maxQty + '.');
+          return;
+        }
+        cart[p.id] = v;
+        saveCart();
+        updateTotals();
+        var lt = document.querySelector('[data-line="' + p.id + '"]');
+        if (lt) lt.textContent = formatMoney(v * CONFIG.priceCents);
+      });
+
+      var removeBtn = h('button', {
+        type: 'button', class: 'remove-btn',
+        'aria-label': 'Remove ' + p.name + ' from cart'
+      }, ['Remove']);
+      removeBtn.addEventListener('click', function () { removeFromCart(p.id); });
+
+      var li = h('li', { class: 'cart-item' }, [
+        h('span', { class: 'name' }, [p.name]),
+        h('label', { class: 'sr-only', for: qtyId }, ['Quantity for ' + p.name]),
+        qtyInput,
+        h('span', { class: 'line-total', 'data-line': p.id }, [formatMoney(cart[p.id] * CONFIG.priceCents)]),
+        removeBtn
+      ]);
+      list.appendChild(li);
+    });
+
+    var hasItems = ids.length > 0;
+    $('cartEmpty').hidden = hasItems;
+    $('cartBody').hidden = !hasItems;
+    updateTotals();
+  }
+
+  /* ---------- Heat picker ---------- */
+
+  function renderHeatOptions() {
+    var wrap = $('heatOptions');
+    wrap.replaceChildren();
+    PRODUCTS.forEach(function (p) {
+      var input = h('input', { type: 'radio', name: 'heat', id: 'heat-' + p.id, value: p.id, class: 'radio-input' });
+      if (p.id === selectedHeat) input.checked = true;
+      input.addEventListener('change', function () {
+        selectedHeat = p.id;
+        renderHeatDetail();
+      });
+      var label = h('label', { for: 'heat-' + p.id }, [p.level + ' · ' + p.heat]);
+      wrap.appendChild(input);
+      wrap.appendChild(label);
+    });
+  }
+
+  function renderHeatDetail() {
+    var p = byId[selectedHeat];
+    var meter = h('div', { class: 'meter', 'aria-hidden': 'true' });
+    for (var i = 1; i <= 5; i++) {
+      meter.appendChild(h('span', { class: i <= p.level ? 'on' : '' }));
+    }
+    var detail = $('heatDetail');
+    detail.replaceChildren(
+      h('h3', null, [p.name]),
+      h('p', { class: 'muted' }, ['Heat level ' + p.level + ' of 5: ' + p.heat]),
+      meter,
+      h('p', null, [p.blurb]),
+      p.hot ? h('p', { class: 'warn' }, ['Extreme heat. A few drops go a long way. Go slow.']) : null
+    );
+  }
+
+  /* ---------- Product grid ---------- */
+
+  function renderProducts() {
+    var grid = $('productGrid');
+    grid.replaceChildren();
+    PRODUCTS.forEach(function (p) {
+      var qtyId = 'qty-' + p.id;
+      var select = h('select', { id: qtyId, name: 'qty' });
+      for (var q = 1; q <= CONFIG.maxQty; q++) {
+        select.appendChild(h('option', { value: String(q) }, [String(q)]));
+      }
+      var btn = h('button', {
+        type: 'button', class: 'btn',
+        'aria-label': 'Add ' + p.name + ' to cart'
+      }, ['Add to cart']);
+      btn.addEventListener('click', function () {
+        addToCart(p.id, Number(select.value));
+      });
+
+      grid.appendChild(h('article', { class: 'card', 'aria-labelledby': 'name-' + p.id }, [
+        h('p', { class: 'heat-tag' }, ['Heat ' + p.level + ' of 5 · ' + p.heat]),
+        h('h3', { id: 'name-' + p.id }, [p.name]),
+        h('p', null, [p.blurb]),
+        p.hot ? h('p', { class: 'warn' }, ['Extreme heat. Read the Wing Challenge waiver before you try it.']) : null,
+        h('p', { class: 'price' }, [formatMoney(CONFIG.priceCents) + ' a bottle']),
+        h('div', { class: 'qty-row' }, [h('label', { for: qtyId }, ['Quantity']), select]),
+        btn
+      ]));
+    });
+  }
+
+  /* ---------- Checkout ---------- */
+
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function setFieldError(input, msg) {
+    var errEl = $(input.id + '-error');
+    if (errEl) errEl.textContent = msg || '';
+    if (msg) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+  }
+
+  function normalizeSpaces(s) {
+    return s.trim().replace(/\s+/g, ' ');
+  }
+
+  $('checkoutForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var err = $('checkoutError');
+    err.textContent = '';
+
+    if (cartCount() === 0) {
+      err.textContent = 'Your cart is empty. Add a bottle before checking out.';
+      return;
+    }
+
+    var name = $('coName');
+    var email = $('coEmail');
+    var address = $('coAddress');
+    var nameVal = normalizeSpaces(name.value);
+    var emailVal = email.value.trim();
+    var addrVal = address.value.trim();
+
+    var nameMsg = nameVal.length < 2 ? 'Please enter your full name.' :
+                  nameVal.length > 80 ? 'Name must be 80 characters or fewer.' : '';
+    var emailMsg = !EMAIL_RE.test(emailVal) || emailVal.length > 254 ? 'Please enter a valid email address.' : '';
+    var addrMsg = addrVal.length < 5 ? 'Please enter a shipping address.' :
+                  addrVal.length > 500 ? 'Address must be 500 characters or fewer.' : '';
+
+    setFieldError(name, nameMsg);
+    setFieldError(email, emailMsg);
+    setFieldError(address, addrMsg);
+
+    var firstBad = nameMsg ? name : emailMsg ? email : addrMsg ? address : null;
+    if (firstBad) {
+      firstBad.focus();
+      return;
+    }
+
+    // No payment processor or order backend is connected to this page yet.
+    // Keep this confirmation as the hook point for a real order submission.
+    var count = cartCount();
+    cart = {};
+    saveCart();
+    renderCart();
+    e.target.reset();
+    ['coName', 'coEmail', 'coAddress'].forEach(function (id) { setFieldError($(id), ''); });
+
+    var confirm = $('orderConfirm');
+    confirm.textContent = 'Thanks, ' + nameVal + '. Your order of ' + count + ' bottle' +
+      (count === 1 ? '' : 's') + ' has been received.';
+    confirm.hidden = false;
+    confirm.focus();
+  });
+
+  /* ---------- Wing Challenge signup ---------- */
+
+  function todayLabel() {
+    return new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  }
+
+  function validateWing() {
+    var fields = {};
+    var name = $('wName');
+    var email = $('wEmail');
+    var phone = $('wPhone');
+    var sig = $('wSig');
+    var age = $('wAge');
+    var filming = $('wFilming');
+    var agree = $('wAgree');
+
+    var nameVal = normalizeSpaces(name.value);
+    var emailVal = email.value.trim();
+    var phoneVal = phone.value.trim();
+    var sigVal = normalizeSpaces(sig.value).toLowerCase();
+
+    fields.wName = nameVal.length < 2 ? 'Please enter your full name (at least 2 characters).' :
+                   nameVal.length > 80 ? 'Name must be 80 characters or fewer.' : '';
+    fields.wEmail = !EMAIL_RE.test(emailVal) || emailVal.length > 254 ? 'Please enter a valid email address.' : '';
+
+    if (phoneVal && !/^\+?[\d\s().-]+$/.test(phoneVal)) {
+      fields.wPhone = 'Phone can only use numbers, spaces, and ( ) - + characters.';
+    } else {
+      var digits = phoneVal.replace(/\D/g, '');
+      fields.wPhone = phoneVal && (digits.length < 7 || digits.length > 15) ?
+        'Phone number should have 7 to 15 digits.' : '';
+    }
+
+    fields.wAge = age.checked ? '' : 'You must be 18 or older to sign up.';
+    fields.wFilming = filming.checked ? '' : 'Please confirm you agree to be filmed.';
+    fields.wAgree = agree.checked ? '' : 'Please read the waiver and agree to it.';
+
+    var nameNorm = nameVal.toLowerCase();
+    fields.wSig = sigVal === '' ? 'Type your full name to sign.' :
+                  sigVal !== nameNorm ? 'Your signature must match your full name above.' : '';
+
+    return fields;
+  }
+
+  $('wDate').value = todayLabel();
+
+  $('challengeForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (wingSubmitting) return;
+
+    var msgs = validateWing();
+    var order = ['wName', 'wEmail', 'wPhone', 'wAge', 'wFilming', 'wAgree', 'wSig'];
+    var firstBad = null;
+    order.forEach(function (id) {
+      var input = $(id);
+      setFieldError(input, msgs[id]);
+      if (msgs[id] && !firstBad) firstBad = input;
+    });
+    if (firstBad) {
+      firstBad.focus();
+      return;
+    }
+
+    wingSubmitting = true;
+    $('challengeSubmit').disabled = true;
+
+    var name = normalizeSpaces($('wName').value);
+    // No signup backend is connected to this page yet. Replace this block with a
+    // real submission; only then should a success message be shown.
+    var success = $('wingSuccess');
+    success.textContent = 'Thanks, ' + name + '. Your waiver is signed and you are on the Wing Challenge list.';
+    success.hidden = false;
+
+    e.target.reset();
+    $('wDate').value = todayLabel();
+    order.forEach(function (id) { setFieldError($(id), ''); });
+    $('challengeSubmit').disabled = false;
+    wingSubmitting = false;
+    success.focus();
+  });
+
+  /* ---------- Navigation ---------- */
+
+  var navToggle = $('navToggle');
+  var siteNav = $('siteNav');
+
+  function setNav(open) {
+    siteNav.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+  }
+
+  navToggle.addEventListener('click', function () {
+    setNav(!siteNav.classList.contains('open'));
+  });
+
+  siteNav.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') setNav(false);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && siteNav.classList.contains('open')) {
+      setNav(false);
+      navToggle.focus();
+    }
+  });
+
+  /* ---------- Init ---------- */
+
+  $('nextChallenge').textContent = CONFIG.nextChallenge;
+  renderHeatOptions();
+  renderHeatDetail();
+  renderProducts();
+  renderCart();
+})();
+</script>
+</body>
+</html>

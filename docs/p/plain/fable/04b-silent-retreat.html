@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stillwater | Silent meditation retreat in the mountains</title>
+<meta name="description" content="Stillwater is a silent meditation retreat in the mountains. Five-day and ten-day stays, simple rooms, no phones.">
+<meta name="color-scheme" content="light">
+<style>
+  :root {
+    --paper: #f4f0e7;
+    --paper-deep: #ebe5d8;
+    --card: #faf7f1;
+    --ink: #232d29;
+    --ink-soft: #4d5a54;
+    --pine: #2c463c;
+    --pine-deep: #1f332c;
+    --moss: #6f8573;
+    --line: #d6cebd;
+    --clay: #9a5a38;
+    --error: #8f3a26;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --measure: 62ch;
+    --wrap: 1120px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 { font-weight: 400; line-height: 1.15; margin: 0; text-wrap: balance; }
+  p { margin: 0 0 1em; }
+  p:last-child { margin-bottom: 0; }
+  a { color: var(--pine); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  a:hover { color: var(--clay); }
+
+  :focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
+
+  .label {
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--moss);
+    margin: 0 0 1.25rem;
+  }
+
+  .skip {
+    position: absolute; left: 1rem; top: -4rem; z-index: 100;
+    background: var(--pine); color: #fff; padding: 0.6rem 1rem; border-radius: 4px;
+    font-family: var(--sans); font-size: 0.9rem; text-decoration: none;
+  }
+  .skip:focus { top: 1rem; color: #fff; }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(244, 240, 231, 0.9);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .site-header.scrolled { border-bottom-color: var(--line); }
+  .site-header .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem; min-height: 4rem;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-size: 1.25rem; letter-spacing: 0.04em; color: var(--ink); text-decoration: none;
+  }
+  .brand:hover { color: var(--pine); }
+  .brand svg { width: 1.6rem; height: 1.6rem; flex: none; }
+  .nav { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2rem); }
+  .nav a {
+    font-family: var(--sans); font-size: 0.875rem; color: var(--ink-soft);
+    text-decoration: none; white-space: nowrap; padding: 0.4rem 0;
+  }
+  .nav a:hover { color: var(--pine); }
+  .nav a.nav-cta {
+    color: var(--pine); border: 1px solid var(--pine); border-radius: 999px;
+    padding: 0.45rem 1rem;
+  }
+  .nav a.nav-cta:hover { background: var(--pine); color: #fff; }
+  @media (max-width: 720px) {
+    .nav a:not(.nav-cta) { display: none; }
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-block; cursor: pointer;
+    font-family: var(--sans); font-size: 0.95rem; letter-spacing: 0.02em;
+    padding: 0.9rem 1.6rem; border-radius: 999px;
+    border: 1px solid var(--pine); background: var(--pine); color: #fff;
+    text-decoration: none; transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .btn:hover { background: var(--pine-deep); border-color: var(--pine-deep); color: #fff; }
+  .btn.ghost { background: transparent; color: var(--pine); }
+  .btn.ghost:hover { background: var(--pine); color: #fff; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background: linear-gradient(180deg, var(--paper) 0%, #e9ebe2 60%, #dfe5dd 100%);
+    overflow: hidden;
+  }
+  .hero-text {
+    padding: clamp(3.5rem, 10vh, 7rem) 0 clamp(2.5rem, 6vh, 4rem);
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 1.6rem + 5.2vw, 5.5rem);
+    letter-spacing: -0.01em;
+    max-width: 14ch; margin-inline: auto;
+  }
+  .hero .lede {
+    max-width: 38ch; margin: 1.5rem auto 2.25rem;
+    font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+    color: var(--ink-soft);
+  }
+  .hero-actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+  .hero-art { display: block; width: 100%; height: clamp(200px, 34vw, 440px); }
+
+  @keyframes drift { from { transform: translateX(-30px); } to { transform: translateX(30px); } }
+  .mist { animation: drift 28s ease-in-out infinite alternate; }
+
+  /* ---------- Sections ---------- */
+  section { padding: clamp(4rem, 9vw, 7.5rem) 0; }
+  section h2 { font-size: clamp(1.9rem, 1.4rem + 2.2vw, 3rem); margin-bottom: 1.5rem; }
+  .prose { max-width: var(--measure); }
+  .prose p { color: var(--ink-soft); }
+
+  .intro .wrap { display: grid; gap: clamp(2rem, 5vw, 5rem); }
+  @media (min-width: 860px) {
+    .intro .wrap { grid-template-columns: 5fr 6fr; align-items: start; }
+  }
+  .intro h2 { margin-bottom: 0; }
+
+  .facts {
+    list-style: none; padding: 0; margin: 2.5rem 0 0;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    border-top: 1px solid var(--line);
+  }
+  .facts li {
+    padding: 1.1rem 1rem 0 0;
+    font-family: var(--sans); font-size: 0.85rem; color: var(--ink-soft); line-height: 1.4;
+  }
+  .facts strong {
+    display: block; font-family: var(--serif); font-weight: 400;
+    font-size: 1.35rem; color: var(--ink); margin-bottom: 0.15rem;
+  }
+
+  /* ---------- Stays ---------- */
+  .stays { background: var(--paper-deep); }
+  .stay-grid { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
+  @media (min-width: 760px) { .stay-grid { grid-template-columns: 1fr 1fr; } }
+  .stay {
+    background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+    padding: clamp(1.75rem, 4vw, 3rem);
+    display: flex; flex-direction: column;
+  }
+  .stay .days {
+    font-size: clamp(3.5rem, 2.5rem + 4vw, 5.5rem); line-height: 1; color: var(--pine);
+    margin-bottom: 0.5rem;
+  }
+  .stay h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+  .stay p { color: var(--ink-soft); }
+  .stay ul {
+    list-style: none; padding: 0; margin: 0.5rem 0 2rem;
+    font-family: var(--sans); font-size: 0.92rem; color: var(--ink-soft);
+  }
+  .stay li { padding: 0.6rem 0; border-top: 1px solid var(--line); }
+  .stay li:last-child { border-bottom: 1px solid var(--line); }
+  .stay .btn { margin-top: auto; align-self: flex-start; }
+
+  /* ---------- Day ---------- */
+  .day .wrap { display: grid; gap: clamp(2rem, 5vw, 5rem); }
+  @media (min-width: 860px) { .day .wrap { grid-template-columns: 5fr 6fr; } }
+  .schedule { list-style: none; margin: 0; padding: 0; }
+  .schedule li {
+    display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem;
+    padding: 0.95rem 0; border-top: 1px solid var(--line);
+  }
+  .schedule li:last-child { border-bottom: 1px solid var(--line); }
+  .schedule .time {
+    font-family: var(--sans); font-size: 0.85rem; letter-spacing: 0.06em;
+    color: var(--moss); padding-top: 0.25em; font-variant-numeric: tabular-nums;
+  }
+  .schedule .what span {
+    display: block; font-family: var(--sans); font-size: 0.88rem; color: var(--ink-soft); line-height: 1.5;
+  }
+  .small-note { font-family: var(--sans); font-size: 0.85rem; color: var(--ink-soft); margin-top: 1.25rem; }
+
+  /* ---------- Place (dark) ---------- */
+  .place { background: var(--pine-deep); color: #e9e6dc; }
+  .place .label { color: #a9bcab; }
+  .place-grid { display: grid; gap: 2.5rem; margin-top: 2.5rem; }
+  @media (min-width: 760px) { .place-grid { grid-template-columns: repeat(3, 1fr); gap: 3rem; } }
+  .place-grid h3 { font-size: 1.4rem; margin-bottom: 0.75rem; }
+  .place-grid p { color: #c3cbc1; font-size: 0.98em; }
+  .place-grid svg { width: 2.25rem; height: 2.25rem; margin-bottom: 1.25rem; color: #a9bcab; }
+
+  /* ---------- Who ---------- */
+  .who blockquote {
+    margin: 0 auto; max-width: 30ch; text-align: center;
+    font-size: clamp(1.6rem, 1.2rem + 2vw, 2.6rem); line-height: 1.3; font-style: italic;
+    color: var(--pine);
+  }
+  .who .prose { margin: 2.5rem auto 0; text-align: center; max-width: 54ch; }
+
+  /* ---------- FAQ ---------- */
+  .faq { background: var(--paper-deep); }
+  .faq-list { max-width: 46rem; margin-top: 2rem; }
+  details { border-top: 1px solid var(--line); }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary {
+    cursor: pointer; list-style: none; padding: 1.2rem 2.5rem 1.2rem 0; position: relative;
+    font-size: 1.15em;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: ""; position: absolute; right: 0.4rem; top: 50%;
+    width: 0.6rem; height: 0.6rem; margin-top: -0.45rem;
+    border-right: 1.5px solid var(--moss); border-bottom: 1.5px solid var(--moss);
+    transform: rotate(45deg); transition: transform 0.2s;
+  }
+  details[open] summary::after { transform: rotate(-135deg); margin-top: -0.15rem; }
+  details p { color: var(--ink-soft); padding: 0 2.5rem 1.4rem 0; margin: 0; max-width: var(--measure); }
+
+  /* ---------- Enquiry ---------- */
+  .enquire .wrap { display: grid; gap: clamp(2rem, 5vw, 5rem); }
+  @media (min-width: 900px) { .enquire .wrap { grid-template-columns: 4fr 6fr; align-items: start; } }
+  .enquire-intro p { color: var(--ink-soft); max-width: 40ch; }
+
+  .panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+  }
+  form { display: grid; gap: 1.5rem; }
+  .row { display: grid; gap: 1.5rem; }
+  @media (min-width: 560px) { .row { grid-template-columns: 1fr 1fr; } }
+  .field { min-width: 0; }
+  .field label, fieldset legend {
+    display: block; font-family: var(--sans); font-size: 0.85rem; font-weight: 600;
+    color: var(--ink); margin-bottom: 0.45rem; padding: 0;
+  }
+  .optional { font-weight: 400; color: var(--ink-soft); }
+  input[type="text"], input[type="email"], select, textarea {
+    width: 100%; font: inherit; font-family: var(--sans); font-size: 1rem; color: var(--ink);
+    background: #fff; border: 1px solid #b9b1a0; border-radius: 4px;
+    padding: 0.75rem 0.85rem; line-height: 1.4;
+  }
+  select {
+    appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%234d5a54' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 0.9rem center; background-size: 0.7rem;
+    padding-right: 2.4rem;
+  }
+  textarea { min-height: 8.5rem; resize: vertical; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--pine); outline-offset: 1px; border-color: var(--pine);
+  }
+  [aria-invalid="true"] { border-color: var(--error) !important; }
+  .error {
+    font-family: var(--sans); font-size: 0.82rem; color: var(--error);
+    margin: 0.4rem 0 0; min-height: 0;
+  }
+  .error:empty { display: none; }
+
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .choices { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .choice { position: relative; }
+  .choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .choice span {
+    display: block; font-family: var(--sans); font-size: 0.95rem;
+    padding: 0.65rem 1.1rem; border: 1px solid #b9b1a0; border-radius: 999px;
+    background: #fff; color: var(--ink); transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .choice input:hover + span { border-color: var(--pine); }
+  .choice input:checked + span { background: var(--pine); border-color: var(--pine); color: #fff; }
+  .choice input:focus-visible + span { outline: 2px solid var(--clay); outline-offset: 2px; }
+
+  .form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+  .form-foot p { font-family: var(--sans); font-size: 0.82rem; color: var(--ink-soft); margin: 0; flex: 1 1 14rem; }
+
+  .sent h3 { font-size: 1.7rem; margin-bottom: 1rem; }
+  .sent p { color: var(--ink-soft); }
+  .sent pre {
+    font-family: var(--sans); font-size: 0.88rem; line-height: 1.55; white-space: pre-wrap; word-break: break-word;
+    background: #fff; border: 1px solid var(--line); border-radius: 4px;
+    padding: 1rem 1.1rem; margin: 1.25rem 0; color: var(--ink);
+  }
+  .sent-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .sent-actions .btn { padding: 0.7rem 1.25rem; font-size: 0.88rem; }
+  [hidden] { display: none !important; }
+
+  /* ---------- Footer ---------- */
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding: 2.5rem 0 3rem;
+    font-family: var(--sans); font-size: 0.85rem; color: var(--ink-soft);
+  }
+  .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; }
+  .site-footer .brand { font-family: var(--serif); font-size: 1.1rem; }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Stillwater, back to top">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 18 L12 6 L17 12 L21 8 L29 18"/>
+        <path d="M5 23 H27"/>
+        <path d="M10 27.5 H22"/>
+      </svg>
+      Stillwater
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#stays">The stays</a>
+      <a href="#day">A day</a>
+      <a href="#place">The place</a>
+      <a href="#questions">Questions</a>
+      <a class="nav-cta" href="#enquire">Ask about a stay</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap hero-text">
+      <p class="label">Silent meditation retreat</p>
+      <h1>A few quiet days in the mountains</h1>
+      <p class="lede">Five or ten days of silence. A simple room, good food, and no phone. Nothing to keep up with.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#enquire">Ask about a stay</a>
+        <a class="btn ghost" href="#stays">See the stays</a>
+      </div>
+    </div>
+    <svg class="hero-art" viewBox="0 0 1440 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#a9bbb0"/>
+          <stop offset="1" stop-color="#c9d3c8"/>
+        </linearGradient>
+        <linearGradient id="mistfade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e9ebe2" stop-opacity="0"/>
+          <stop offset="1" stop-color="#e9ebe2" stop-opacity="0.85"/>
+        </linearGradient>
+      </defs>
+      <circle cx="1040" cy="92" r="44" fill="#f6efdc" opacity="0.9"/>
+      <!-- far ridge -->
+      <path d="M0 250 L120 205 L240 232 L390 150 L520 215 L640 180 L790 96 L930 190 L1050 160 L1200 215 L1320 175 L1440 220 V340 H0 Z" fill="#b9c6bb"/>
+      <!-- mist -->
+      <g class="mist">
+        <rect x="-60" y="210" width="1560" height="100" fill="url(#mistfade)"/>
+      </g>
+      <!-- middle ridge -->
+      <path d="M0 290 L150 236 L290 276 L450 196 L600 262 L720 232 L880 170 L1010 250 L1160 214 L1300 266 L1440 236 V340 H0 Z" fill="#7d9484"/>
+      <!-- near ridge -->
+      <path d="M0 322 L110 290 L260 316 L400 262 L560 310 L700 286 L850 316 L1000 276 L1150 312 L1290 290 L1440 318 V340 H0 Z" fill="#3c594c"/>
+      <!-- water -->
+      <rect x="0" y="338" width="1440" height="102" fill="url(#water)"/>
+      <!-- reflections -->
+      <g opacity="0.28">
+        <path d="M0 356 L110 388 L260 362 L400 416 L560 368 L700 392 L850 362 L1000 402 L1150 366 L1290 388 L1440 360 V338 H0 Z" fill="#3c594c"/>
+      </g>
+      <ellipse cx="1040" cy="400" rx="30" ry="5" fill="#f6efdc" opacity="0.55"/>
+      <g stroke="#f4f0e7" stroke-width="1.5" stroke-linecap="round" opacity="0.6">
+        <path d="M180 372 H330"/><path d="M620 396 H820"/><path d="M1090 378 H1260"/><path d="M380 420 H500"/><path d="M900 424 H1040"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Intro -->
+  <section class="intro" id="about">
+    <div class="wrap">
+      <div>
+        <p class="label">What Stillwater is</p>
+        <h2>A place to stop, properly, for a while.</h2>
+      </div>
+      <div class="prose">
+        <p>Most people who come to us are tired in a way a weekend doesn't fix. They have been busy and reachable for years, and they want to find out what is left when the noise goes away.</p>
+        <p>So we keep things plain. You hand in your phone when you arrive. You sit, walk, eat and rest in silence, alongside a small group doing the same. There is nothing to achieve and no one to impress.</p>
+        <p>You don't need to have meditated before. You only need to be willing to be quiet.</p>
+        <ul class="facts">
+          <li><strong>5 or 10 days</strong>Two lengths of stay</li>
+          <li><strong>Silent</strong>From the first evening to the last morning</li>
+          <li><strong>No phones</strong>Or laptops, or screens</li>
+          <li><strong>Simple rooms</strong>A bed, a window, quiet</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stays -->
+  <section class="stays" id="stays">
+    <div class="wrap">
+      <p class="label">The stays</p>
+      <h2>Two ways to come</h2>
+      <div class="prose"><p>Both stays follow the same daily rhythm. The difference is how far the quiet has time to go.</p></div>
+
+      <div class="stay-grid">
+        <article class="stay">
+          <div class="days" aria-hidden="true">5</div>
+          <h3>The five-day stay</h3>
+          <p>Long enough for the first restlessness to pass and for sleep to come back. A good first retreat, and easier to fit around work.</p>
+          <ul>
+            <li>Suits a first silent retreat</li>
+            <li>Guided sitting and walking each day</li>
+            <li>Your own simple room, all meals</li>
+          </ul>
+          <a class="btn ghost" href="#enquire" data-stay="Five-day stay">Ask about five days</a>
+        </article>
+
+        <article class="stay">
+          <div class="days" aria-hidden="true">10</div>
+          <h3>The ten-day stay</h3>
+          <p>The first few days are for arriving. The rest is where the mind really settles. Guests often say the second half is the part they came for.</p>
+          <ul>
+            <li>For a deeper, slower rest</li>
+            <li>Guided sitting and walking each day</li>
+            <li>Your own simple room, all meals</li>
+          </ul>
+          <a class="btn ghost" href="#enquire" data-stay="Ten-day stay">Ask about ten days</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Day -->
+  <section class="day" id="day">
+    <div class="wrap">
+      <div>
+        <p class="label">A day in silence</p>
+        <h2>The same quiet shape, every day</h2>
+        <div class="prose">
+          <p>The days repeat, and that is the point. Once you know what comes next, you can stop planning and let the bell do the thinking.</p>
+          <p>Everything is optional except the silence. If you need to sleep through a sitting, sleep.</p>
+        </div>
+      </div>
+      <div>
+        <ol class="schedule">
+          <li><div class="time">Early</div><div class="what">Morning bell<span>Wake slowly. Tea is out.</span></div></li>
+          <li><div class="time">Dawn</div><div class="what">First sitting<span>Guided for those who want it.</span></div></li>
+          <li><div class="time">Morning</div><div class="what">Breakfast, then walking<span>Paths through the trees and along the ridge.</span></div></li>
+          <li><div class="time">Midday</div><div class="what">Sitting and the main meal<span>Simple food, eaten in silence.</span></div></li>
+          <li><div class="time">Afternoon</div><div class="what">Rest<span>Sleep, walk, or sit and look at the mountains.</span></div></li>
+          <li><div class="time">Dusk</div><div class="what">Evening sitting<span>Followed by a light supper.</span></div></li>
+          <li><div class="time">Night</div><div class="what">Lights low<span>Early to bed. Most people sleep deeply here.</span></div></li>
+        </ol>
+        <p class="small-note">We'll send the exact timetable for your dates when you get in touch.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Place -->
+  <section class="place" id="place">
+    <div class="wrap">
+      <p class="label">The place</p>
+      <h2>Very little, on purpose</h2>
+      <div class="place-grid">
+        <div>
+          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 26 V12"/><path d="M4 20 H32 V26"/><path d="M4 26 H32"/><path d="M10 20 V16 H18 V20"/><path d="M4 29 V26 M32 29 V26"/>
+          </svg>
+          <h3>Simple rooms</h3>
+          <p>A bed, a chair, a window. Clean and warm, with nothing in it that asks for your attention.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="12" y="5" width="12" height="26" rx="2.5"/><path d="M16.5 27 H19.5"/><path d="M5 31 L31 5"/>
+          </svg>
+          <h3>No phones</h3>
+          <p>Phones and laptops are put away when you arrive and handed back when you leave. Most guests dread this part, then find it is the biggest relief of the stay.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 27 L13 11 L19 20 L23 15 L33 27 Z"/><path d="M8 31 H28"/>
+          </svg>
+          <h3>The mountains</h3>
+          <p>High, quiet country. Clear air, long views, and walking paths that start at the door.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who -->
+  <section class="who">
+    <div class="wrap">
+      <blockquote>
+        <p>You don't have to be good at this. You only have to turn up and be quiet.</p>
+      </blockquote>
+      <div class="prose">
+        <p>Our guests are mostly people with demanding jobs who have run themselves down: doctors, lawyers, founders, teachers, carers. Few of them think of themselves as meditators. They come because they are worn out, and they leave rested.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="questions">
+    <div class="wrap">
+      <p class="label">Questions</p>
+      <h2>Things people ask first</h2>
+      <div class="faq-list">
+        <details>
+          <summary>I've never meditated. Can I still come?</summary>
+          <p>Yes. Many of our guests are new to it. The sittings are guided for anyone who wants guidance, and the five-day stay is a gentle place to begin.</p>
+        </details>
+        <details>
+          <summary>Is it really silent the whole time?</summary>
+          <p>Yes, from the first evening until the last morning. There is no talking between guests, and no reading or writing to fill the gap. You can always speak to one of us if you need something or if the silence gets hard.</p>
+        </details>
+        <details>
+          <summary>What if someone needs to reach me?</summary>
+          <p>Tell us when you enquire and we'll explain how family or work can contact the retreat in an emergency. You won't be out of reach for anything that truly matters.</p>
+        </details>
+        <details>
+          <summary>What if I find it too difficult?</summary>
+          <p>The first day or two can feel restless or strange. That is normal, and it usually passes. If it doesn't, come and talk to us. No one is kept here, and nothing is compulsory except the quiet.</p>
+        </details>
+        <details>
+          <summary>What should I bring?</summary>
+          <p>Comfortable, warm clothes, walking shoes, and anything you need for your health. Leave work behind. We'll send a short list once your stay is arranged.</p>
+        </details>
+        <details>
+          <summary>How much does it cost, and when can I come?</summary>
+          <p>Ask us using the form below and we'll reply with the coming dates and the cost for the stay you have in mind.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enquiry -->
+  <section class="enquire" id="enquire">
+    <div class="wrap">
+      <div class="enquire-intro">
+        <p class="label">Ask about a stay</p>
+        <h2>Tell us a little, and we'll write back</h2>
+        <p>There's no booking engine here and no commitment in asking. Tell us which stay you're thinking of and roughly when. We'll reply with dates, costs and answers to anything you want to know.</p>
+        <p>If you're not sure a silent retreat is right for you, say so. We're happy to talk it through.</p>
+      </div>
+
+      <div class="panel">
+        <form id="enquiry-form" novalidate>
+          <div class="row">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+              <p class="error" id="name-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+              <p class="error" id="email-error" role="alert"></p>
+            </div>
+          </div>
+
+          <fieldset>
+            <legend>Which stay?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="stay" value="Five-day stay"><span>Five days</span></label>
+              <label class="choice"><input type="radio" name="stay" value="Ten-day stay"><span>Ten days</span></label>
+              <label class="choice"><input type="radio" name="stay" value="Not sure yet" checked><span>Not sure yet</span></label>
+            </div>
+          </fieldset>
+
+          <div class="row">
+            <div class="field">
+              <label for="when">Roughly when? <span class="optional">(optional)</span></label>
+              <input type="text" id="when" name="when" placeholder="e.g. spring, or any time after March">
+            </div>
+            <div class="field">
+              <label for="experience">Been on a retreat before? <span class="optional">(optional)</span></label>
+              <select id="experience" name="experience">
+                <option value="">Prefer not to say</option>
+                <option>No, this would be my first</option>
+                <option>I meditate a little, but no retreats</option>
+                <option>Yes, I've done a silent retreat</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="message">Anything you'd like to ask or tell us <span class="optional">(optional)</span></label>
+            <textarea id="message" name="message" rows="5"></textarea>
+          </div>
+
+          <div class="form-foot">
+            <button class="btn" type="submit">Send enquiry</button>
+            <p>This opens your email app with your message written out, ready to send to us.</p>
+          </div>
+        </form>
+
+        <div class="sent" id="sent" hidden tabindex="-1" aria-live="polite">
+          <h3>One last step: press send</h3>
+          <p>Your email app should have opened with your enquiry written out. Send it from there and we'll reply as soon as we can.</p>
+          <p>If nothing opened, copy the message below and email it to <a id="sent-address" href="#"></a>.</p>
+          <pre id="sent-message"></pre>
+          <div class="sent-actions">
+            <button class="btn" type="button" id="copy-btn">Copy message</button>
+            <a class="btn ghost" id="reopen-btn" href="#">Open email again</a>
+            <button class="btn ghost" type="button" id="edit-btn">Edit enquiry</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="#top">Stillwater</a>
+    <span>Silent meditation retreat in the mountains. Five-day and ten-day stays.</span>
+    <a href="#enquire">Ask about a stay</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  // The address enquiries are sent to. Replace with the retreat's real address.
+  var ENQUIRY_EMAIL = 'hello@stillwater.example';
+
+  var header = document.querySelector('.site-header');
+  var form = document.getElementById('enquiry-form');
+  var sent = document.getElementById('sent');
+  var sentMessage = document.getElementById('sent-message');
+  var sentAddress = document.getElementById('sent-address');
+  var reopenBtn = document.getElementById('reopen-btn');
+  var copyBtn = document.getElementById('copy-btn');
+  var editBtn = document.getElementById('edit-btn');
+
+  // Header hairline once the page has scrolled
+  function onScroll() { header.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // "Ask about five/ten days" buttons pre-select the stay in the form
+  document.querySelectorAll('[data-stay]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var radio = form.querySelector('input[name="stay"][value="' + link.getAttribute('data-stay') + '"]');
+      if (radio) radio.checked = true;
+    });
+  });
+
+  // Validation
+  var rules = {
+    name: function (v) { return v ? '' : 'Please tell us your name.'; },
+    email: function (v) {
+      if (!v) return 'Please give an email address so we can reply.';
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'That email address doesn’t look right. Please check it.';
+    }
+  };
+
+  function check(id) {
+    var input = document.getElementById(id);
+    var msg = rules[id](input.value.trim());
+    document.getElementById(id + '-error').textContent = msg;
+    if (msg) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+    return !msg;
+  }
+
+  Object.keys(rules).forEach(function (id) {
+    var input = document.getElementById(id);
+    input.addEventListener('blur', function () { if (input.value.trim() || input.hasAttribute('aria-invalid')) check(id); });
+    input.addEventListener('input', function () { if (input.hasAttribute('aria-invalid')) check(id); });
+  });
+
+  function buildMessage() {
+    var data = new FormData(form);
+    var get = function (k) { return String(data.get(k) || '').trim(); };
+    var lines = [
+      'Name: ' + get('name'),
+      'Email: ' + get('email'),
+      'Stay: ' + get('stay')
+    ];
+    if (get('when')) lines.push('When: ' + get('when'));
+    if (get('experience')) lines.push('Retreat experience: ' + get('experience'));
+    if (get('message')) lines.push('', get('message'));
+    return { subject: 'Stay enquiry: ' + get('stay') + ' (' + get('name') + ')', body: lines.join('\n') };
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = Object.keys(rules).map(check);
+    var firstBad = ok.indexOf(false);
+    if (firstBad !== -1) {
+      document.getElementById(Object.keys(rules)[firstBad]).focus();
+      return;
+    }
+
+    var msg = buildMessage();
+    var mailto = 'mailto:' + ENQUIRY_EMAIL +
+      '?subject=' + encodeURIComponent(msg.subject) +
+      '&body=' + encodeURIComponent(msg.body);
+
+    sentMessage.textContent = msg.body;
+    sentAddress.textContent = ENQUIRY_EMAIL;
+    sentAddress.href = 'mailto:' + ENQUIRY_EMAIL;
+    reopenBtn.href = mailto;
+    copyBtn.textContent = 'Copy message';
+
+    form.hidden = true;
+    sent.hidden = false;
+    sent.focus({ preventScroll: true });
+    sent.scrollIntoView({ block: 'nearest' });
+
+    window.location.href = mailto;
+  });
+
+  editBtn.addEventListener('click', function () {
+    sent.hidden = true;
+    form.hidden = false;
+    document.getElementById('name').focus();
+  });
+
+  copyBtn.addEventListener('click', function () {
+    var text = sentMessage.textContent;
+    function done() { copyBtn.textContent = 'Copied'; }
+    function fallback() {
+      var range = document.createRange();
+      range.selectNodeContents(sentMessage);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      try { if (document.execCommand('copy')) done(); else copyBtn.textContent = 'Selected: press copy'; }
+      catch (err) { copyBtn.textContent = 'Selected: press copy'; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
+})();
+</script>
+</body>
+</html>
