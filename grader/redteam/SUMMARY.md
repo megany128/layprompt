@@ -1,4 +1,4 @@
-# Red-team of the Plain Ask grader (snapshot `snap-v1.mjs`)
+# Red-team of the LayPrompt grader (snapshot `snap-v1.mjs`)
 
 **62 reproducible fixtures, each graded with the snapshot: 37 pass-but-bad (all score 1.0) and 25 fail-but-good
 (0.90-0.96, plus one that crashes the grader to 0).** Each is `_base/` (1.0, all 17 checks applicable) with one thing

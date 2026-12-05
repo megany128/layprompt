@@ -1,5 +1,5 @@
 #!/bin/bash
-# Run one hosted model on a published Plain Ask dataset through Valkyrie.
+# Run one hosted model on a published LayPrompt dataset through Valkyrie.
 # usage: hosted_run.sh <label> <model-id> <openai-compatible base url> [dataset] [concurrency] [extra valk args...]
 # The model key is read from the Valkyrie secret named in $PLAIN_ASK_KEY_SECRET (default modal-model-key).
 set -u

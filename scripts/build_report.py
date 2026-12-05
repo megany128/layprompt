@@ -70,7 +70,7 @@ chips = "".join(f'<li class="chip {c.get("state","run")}">{e(c["text"])}</li>' f
 changes = "".join(f'<article class="change"><h3>{e(c["title"])}</h3><p>{c["body"]}</p></article>' for c in C["changes"]) or "<p>None so far. The concept is still craft first, range second, on plain-language requests.</p>"
 page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plain Ask progress</title>
+<title>LayPrompt progress</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* layout: one reading column, summary first, scoreboard full width, log newest first */
@@ -110,7 +110,7 @@ code {{ font:14px var(--mono); background:var(--panel); border:1px solid var(--l
 a {{ color:var(--accent); }}
 @media (max-width:560px) {{ .entry {{ grid-template-columns:1fr; gap:4px; }} h1 {{ font-size:28px; }} }}
 </style></head><body><main>
-<header><p class="meta">Updated {now}, Sat 5 Dec · submission due 6:00 PM</p><h1>Plain Ask progress</h1><p>{C["headline"]}</p><ul class="chips">{chips}</ul></header>
+<header><p class="meta">Updated {now}, Sat 5 Dec · submission due 6:00 PM</p><h1>LayPrompt progress</h1><p>{C["headline"]}</p><ul class="chips">{chips}</ul></header>
 <section><h2>Where it stands</h2>{items(C["standing"])}</section>
 <section><h2>Scores: round 2</h2><p>Revised tasks (every request asks for a form), current grader. Every page is re-scored from the saved model output with one copy of the grader, so all rows are comparable.</p>{table(2)}<h2 style="margin-top:28px">Scores: round 1 (development)</h2><p>Earlier wording, first-generation grader with 17 checks.</p>{table(1)}<p class="key">Craft is the mean of the category columns, each 0 to 1. Range is how far apart a model's pages for different businesses are, 0 to 1. {C.get("score_note","")}</p></section>
 <section><h2>Changes to the concept</h2>{changes}</section>
@@ -132,7 +132,7 @@ def md_table(rnd=2):
     for r in sorted(rs, key=lambda r: (r["arm"] != "plain", -r["d"].get("reward", 0))):
         out += f'| {r["arm"]} | {NAMES.get(r["model"], r["model"])} | {r["where"]} | {r["n"]} | ' + " | ".join(("" if r["d"].get(k) is None else f'{r["d"][k]*100:.0f}%' if k == "pale_share" else f'{r["d"][k]:.2f}') for k, _ in cols) + " |\n"
     return out
-doc = f"# Plain Ask progress log\n\nUpdated {now}, Sat 5 Dec 2026. {plain(C['headline'])}\n\n## Where it stands\n\n" + "".join(f"- {plain(x)}\n" for x in C["standing"])
+doc = f"# LayPrompt progress log\n\nUpdated {now}, Sat 5 Dec 2026. {plain(C['headline'])}\n\n## Where it stands\n\n" + "".join(f"- {plain(x)}\n" for x in C["standing"])
 doc += "\n## Scores: round 2 (revised tasks, current grader)\n\n" + md_table(2) + "\n## Scores: round 1 (development: earlier wording, first-generation grader)\n\n" + md_table(1) + "\n" + plain(C.get("score_note", "")) + "\n\n## Changes to the concept\n\n" + ("".join(f"### {c['title']}\n\n{plain(c['body'])}\n\n" for c in C["changes"]) or "None so far.\n\n")
 doc += "## Findings\n\n" + "".join(f"- {plain(x)}\n" for x in C["findings"]) + "\n## Work log (newest first)\n\n" + "".join(f"### {it['time']}: {it['title']}\n\n{plain(it['body'])}\n\n" + (f"Decision: {plain(it['decision'])}\n\n" if it.get("decision") else "") for it in C["log"])
 doc += "## Queue\n\n" + "".join(f"- {plain(x)}\n" for x in C["queue"])

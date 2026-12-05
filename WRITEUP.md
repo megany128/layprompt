@@ -1,14 +1,14 @@
-# Plain Ask: write-up
+# LayPrompt: write-up
 
 Frontier AI Evals hackathon at Cornell, Design track. Built solo in one day on Vals AI's Valkyrie with Modal sandboxes.
 
 ## The question
 
-Most people who ask an AI for a website are not designers. They write two sentences, they cannot tell a focus ring from a tap target, and they will not find out that the phone menu never opens until a customer tells them. **Plain Ask measures the design quality an ordinary person gets without knowing to ask for it, and what one sentence of asking would have bought them.**
+Most people who ask an AI for a website are not designers. They write two sentences, they cannot tell a focus ring from a tap target, and they will not find out that the phone menu never opens until a customer tells them. **LayPrompt measures the design quality an ordinary person gets without knowing to ask for it, and what one sentence of asking would have bought them.**
 
 ## What is new
 
-- **The grader uses the page.** Accessibility linters read markup. Plain Ask opens each page in a real browser as a phone and as a desktop and operates it: it tabs through every control, opens the menu, clicks every button, submits the form empty and filled in, follows every navigation link, measures contrast from the pixels, shrinks the screen to 320px, widens the text spacing, lengthens the headings, switches JavaScript off and asks for reduced motion.
+- **The grader uses the page.** Accessibility linters read markup. LayPrompt opens each page in a real browser as a phone and as a desktop and operates it: it tabs through every control, opens the menu, clicks every button, submits the form empty and filled in, follows every navigation link, measures contrast from the pixels, shrinks the screen to 320px, widens the text spacing, lengthens the headings, switches JavaScript off and asks for reduced motion.
 - **No model judges anything.** All 38 scored checks are code, and each is tied to a written rule (WCAG 2.2, Emil Kowalski's published design engineering rules, Apple and Material platform guidance). A check is scored only if a visitor could notice the failure and the sources agree; six contested or style-only rules are reported and not scored.
 - **The request is the experiment.** Every business is asked for twice: the **plain** ask (the benchmark) and the **savvy** ask (the plain ask plus one sentence asking for accessibility and tested edge cases). The plain score is what an ordinary person gets. The paired gap between the two is the cost of not knowing to ask, which is the part that is specific to a non-expert.
 

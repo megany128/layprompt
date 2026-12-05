@@ -1,10 +1,10 @@
-# Plain Ask progress log
+# LayPrompt progress log
 
-Updated 5:00 PM, Sat 5 Dec 2026. A benchmark of what AI builds when an ordinary person asks for a website in plain words. Every page is scored in code, with no model acting as judge.
+Updated 5:21 PM, Sat 5 Dec 2026. A benchmark of what AI builds when an ordinary person asks for a website in plain words. Every page is scored in code, with no model acting as judge.
 
 ## Where it stands
 
-- Public repository: github.com/megany128/plain-ask. It holds the tasks, grader, self-test, red-team pages, agent, run scripts, results, the results explorer and this log as PROGRESS.md.
+- Public repository: github.com/megany128/layprompt. It holds the tasks, grader, self-test, red-team pages, agent, run scripts, results, the results explorer and this log as PROGRESS.md.
 - Ten models have 24 pages each on the plain ask and on the savvy ask, all scored by one frozen copy of the grader.
 - The grader has 38 scored checks in six categories and six more that are reported only. The reference page scores 1.00, and each deliberately broken copy fails exactly the check it should.
 - The grader has been attacked by a red team (62 pages) and audited against 39 real pages by hand. Every false alarm found by reading real failures is listed in the work log with its fix.
@@ -74,7 +74,7 @@ Each of the 24 requests gained one plain sentence asking for a form (message, bo
 
 ### The grader now uses the page instead of only reading it
 
-17 static checks grew to 39 checks in seven categories. Two categories are new: Function (buttons, forms, navigation links, hover and press states) and Resilience (320px screens, wider text spacing, longer wording, a long word, JavaScript off). The pitch changes with it: Plain Ask measures what a non-designer cannot ask for and cannot inspect.
+17 static checks grew to 39 checks in seven categories. Two categories are new: Function (buttons, forms, navigation links, hover and press states) and Resilience (320px screens, wider text spacing, longer wording, a long word, JavaScript off). The pitch changes with it: LayPrompt measures what a non-designer cannot ask for and cannot inspect.
 
 ## Findings
 

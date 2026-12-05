@@ -39,7 +39,7 @@ for n, (task, a, b, gap) in enumerate(picked, 1):
     key.append({"pair": n, "task": task, "left": {"model": left[0], "score": left[1]}, "right": {"model": right[0], "score": right[1]}, "gap": round(gap, 4)})
     pairs.append({"n": n, "ask": biz[task]["plain"] + " " + biz[task].get("need", "")})
 (ROOT / "validation/key.json").write_text(json.dumps(key, indent=1))
-page = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Plain Ask blind picks</title>
+page = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LayPrompt blind picks</title>
 <style>
 :root { --bg:#f4f5f3; --panel:#fff; --ink:#18201f; --soft:#55615f; --line:#d5dbd8; --accent:#0d6b62; --on:#fff; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme:dark; --bg:#121716; --panel:#1b2221; --ink:#e8eeec; --soft:#a3b0ad; --line:#2f3a38; --accent:#6fd0c2; --on:#0c1413; } }

@@ -1,8 +1,8 @@
-# Plain Ask
+# LayPrompt
 
 **What does an AI build when an ordinary person asks for a website in plain words, and nobody checks the details?**
 
-Most people who ask an AI for a website are not designers. They write one or two sentences ("I run a funeral home in a small town, can you make me a website?"), they cannot tell a focus ring from a tap target, and they will not notice that the phone menu never opens until a customer tells them. Plain Ask measures the part of design quality those people cannot ask for and cannot inspect.
+Most people who ask an AI for a website are not designers. They write one or two sentences ("I run a funeral home in a small town, can you make me a website?"), they cannot tell a focus ring from a tap target, and they will not notice that the phone menu never opens until a customer tells them. LayPrompt measures the part of design quality those people cannot ask for and cannot inspect.
 
 Each task is a short request from a business owner. The model returns one self-contained page. The grader then **uses** the page the way a design engineer would in review: it tabs through it, opens the phone menu, clicks every button, submits the form empty and filled, follows the navigation links, shrinks the screen, widens the text spacing, lengthens the headings, switches JavaScript off and asks for reduced motion. Every check is code. No model judges anything.
 
@@ -89,7 +89,7 @@ Every number opens to its page and its reasons in the explorer: `docs/index.html
 
 ## Why this is different from existing design benchmarks
 
-| Existing work | What it covers | What Plain Ask adds |
+| Existing work | What it covers | What LayPrompt adds |
 | --- | --- | --- |
 | Accessibility linting of generated pages (axe-based suites) | Static rules on the markup | Behaviour: the grader operates the page (keyboard, menu, form, anchors, 320px, text spacing, longer text, no JavaScript, reduced motion) |
 | Design Creativity Bench (Kombai, 2026) | Originality and range, scored with a trained embedding model against human designers | The non-designer's request, and a transparent code fingerprint that shows what asking for care does to variety |
@@ -108,6 +108,8 @@ Every number opens to its page and its reasons in the explorer: `docs/index.html
 Both arms share the grader and the sandbox. The plain score is the headline. The gap between plain and savvy, paired by business, is the cost of not knowing what to ask for, which is the part of the result that is specific to a non-expert.
 
 Two control sets back this up and are not part of the benchmark. `tasks/savvy2` repeats the savvy ask in different words on three models, to check the gap does not hang on one wording. `tasks/designer` gives the same jobs as long designer-written briefs with no request for care, to check the gap is not just the effect of a longer prompt.
+
+(The benchmark was built under the working name Plain Ask, so the Valkyrie datasets and some script variables are still called `plain-ask`.)
 
 Every instruction ends with the same line: save a single `index.html`, inline CSS and JavaScript, no network requests.
 
